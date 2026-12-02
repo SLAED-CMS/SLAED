@@ -1,0 +1,833 @@
+/* The block "Administration", the floating menu and the watch window: one component bundled between base and theme */
+
+/* Summary: the ring of shares in the legend of the lines, the same partial the site draws */
+
+.sl-session-summary {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--sl-space-6);
+  align-items: center;
+  padding-top: var(--sl-space-4);
+}
+
+.sl-session-donut {
+  display: grid;
+  place-items: center;
+  width: var(--sl-donut-width);
+  height: var(--sl-donut-height);
+  border-radius: var(--sl-radius-circle);
+  background: conic-gradient(
+    var(--sl-accent) 0 var(--sl-d-admins, 0%),
+    var(--sl-success) var(--sl-d-admins, 0%) var(--sl-d-members),
+    var(--sl-warning) var(--sl-d-members) var(--sl-d-bots),
+    var(--sl-primary) var(--sl-d-bots) 100%
+  );
+}
+
+.sl-session-donut > span {
+  display: grid;
+  place-items: center;
+  width: calc(var(--sl-donut-width) - var(--sl-donut-ring) * 2);
+  height: calc(var(--sl-donut-height) - var(--sl-donut-ring) * 2);
+  border-radius: var(--sl-radius-circle);
+  background: var(--sl-bg);
+  line-height: 1;
+}
+
+.sl-session-donut b { align-self: end; font-size: var(--sl-font-h3); }
+.sl-session-donut small { align-self: start; color: var(--sl-text-muted); font-size: var(--sl-font-micro); }
+
+.sl-session-summary .sl-session-line {
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: var(--sl-space-3);
+  padding: var(--sl-space-1) 0;
+  font-size: var(--sl-font-small);
+}
+
+.sl-session-line[data-sl-audience="admins"] > .bi { color: var(--sl-accent); }
+.sl-session-line[data-sl-audience="users"] > .bi { color: var(--sl-success); }
+.sl-session-line[data-sl-audience="bots"] > .bi { color: var(--sl-warning); }
+.sl-session-line[data-sl-audience="guests"] > .bi { color: var(--sl-primary); }
+
+/* The total carries its own mark, so it stands in the column of the lines above it instead of being indented to it */
+.sl-session-summary .sl-session-total {
+  color: var(--sl-text);
+  font-weight: var(--sl-weight-semibold);
+}
+
+/* A zero stays readable and steps back in tone, so the figures that count stand out */
+.sl-session-summary .sl-zero { color: var(--sl-text-muted); }
+
+/* The summary dims while the key that refreshes it waits for the answer */
+[aria-busy="true"] > .sl-session-summary {
+  opacity: var(--sl-fade-muted);
+}
+
+/* Keys: square, icons only, each washed in the tone of its meaning */
+
+.sl-adm-keys {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--sl-space-2);
+  margin-top: var(--sl-space-5);
+}
+
+.sl-adm-keys > :is(a, button) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor calc(var(--sl-adm-mix) * 3), transparent);
+  border-radius: var(--sl-radius-2);
+  background: color-mix(in srgb, currentColor var(--sl-adm-mix), var(--sl-bg));
+  color: var(--sl-primary);
+  font: inherit;
+  font-size: var(--sl-font-h4);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--sl-time-fast) var(--sl-ease-out), transform var(--sl-time-fast) var(--sl-ease-out);
+}
+
+.sl-adm-keys > :is(a, button):hover,
+.sl-adm-keys > :is(a, button):focus-visible,
+.sl-adm-keys > .sl-adm-links.sl-is-open {
+  background: color-mix(in srgb, currentColor calc(var(--sl-adm-mix) * 2), var(--sl-bg));
+}
+
+.sl-adm-keys > :is(a, button):hover,
+.sl-adm-keys > :is(a, button):focus-visible {
+  transform: translateY(calc(var(--sl-space-1) * -1));
+}
+
+.sl-adm-keys > .sl-adm-site { color: var(--sl-text-muted); }
+.sl-adm-keys > .sl-adm-links { color: var(--sl-success); }
+.sl-adm-keys > .sl-adm-out { color: var(--sl-danger); }
+
+/* The number of the owner's links on the corner of their key */
+.sl-adm-n {
+  position: absolute;
+  top: calc(var(--sl-space-2) * -1);
+  right: calc(var(--sl-space-2) * -1);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: var(--sl-space-6);
+  height: var(--sl-space-6);
+  padding: 0 var(--sl-space-2);
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-success);
+  box-shadow: 0 0 0 var(--sl-space-1) var(--sl-bg);
+  color: var(--sl-on-solid);
+  font-size: var(--sl-font-micro);
+  font-weight: var(--sl-weight-bold);
+  line-height: 1;
+}
+
+/* A dead link among the owner's ones puts a warning dot on their key */
+.sl-adm-dead::after {
+  position: absolute;
+  right: var(--sl-space-1);
+  bottom: var(--sl-space-1);
+  width: var(--sl-space-3);
+  height: var(--sl-space-3);
+  border-radius: var(--sl-radius-circle);
+  background: var(--sl-warning);
+  content: "";
+}
+
+/* Owner links: the rows of the site's user block, a flag where a file is missing */
+
+.sl-adm-own {
+  margin-top: var(--sl-space-3);
+}
+
+.sl-block-pm {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sl-block-pm a {
+  display: grid;
+  grid-template-columns: var(--sl-space-7) minmax(0, 1fr) auto auto;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--sl-item-height);
+  padding: var(--sl-space-3) var(--sl-space-2);
+  border-bottom: 1px solid var(--sl-border);
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-body);
+  transition: padding-left var(--sl-time-base) var(--sl-ease-out), color var(--sl-time-base) var(--sl-ease-out);
+}
+
+.sl-block-pm a:hover,
+.sl-block-pm a:focus-visible {
+  padding-left: var(--sl-space-3);
+  color: var(--sl-primary-strong);
+}
+
+.sl-block-pm a > .bi:first-child { color: var(--sl-primary); }
+
+.sl-block-pm a > span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sl-block-pm a > .bi:last-child { font-size: var(--sl-font-micro); }
+
+.sl-adm-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sl-space-1);
+  margin-right: var(--sl-space-3);
+  padding: 0 var(--sl-space-3);
+  border-radius: var(--sl-radius-pill);
+  border: 1px solid color-mix(in srgb, currentColor calc(var(--sl-adm-mix) * 3), transparent);
+  color: var(--sl-warning-strong);
+  font-size: var(--sl-font-micro);
+  font-weight: var(--sl-weight-medium);
+  white-space: nowrap;
+}
+
+/* Watch window: who is on the site now, read from the live sessions alone */
+
+/* The ring of the summary opens the window, so it is a button that keeps the look of the ring */
+button.sl-session-donut {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.sl-session-donut:focus-visible {
+  outline: var(--sl-ring-width) solid var(--sl-ring-bg);
+  outline-offset: var(--sl-ring-gap);
+}
+
+.sl-adm-keys > .sl-adm-stat { color: var(--sl-accent); }
+
+/* The kinds are cells of the segmented switch with words or an icon and their count */
+.sl-stats-kinds .sl-seg-cell {
+  gap: var(--sl-space-2);
+  padding: 0 var(--sl-space-4);
+  font-size: var(--sl-font-small);
+}
+
+.sl-stats-box {
+  padding: var(--sl-space-4);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-2);
+  background: var(--sl-bg);
+}
+
+/* The bar of shares under the figures, in the tones of the ring */
+.sl-stats-shares {
+  display: flex;
+  overflow: hidden;
+  height: var(--sl-space-3);
+  gap: var(--sl-space-1);
+  margin-top: var(--sl-space-4);
+  border-radius: var(--sl-radius-pill);
+}
+
+.sl-stats-shares > i {
+  width: var(--sl-d-part);
+  background: currentColor;
+}
+
+.sl-stats-shares > i,
+.sl-stats-row > :is(img, .sl-stats-kind) { color: var(--sl-primary); }
+
+.sl-stats-shares > [data-kind="admin"],
+.sl-stats-row[data-kind="admin"] > :is(img, .sl-stats-kind) { color: var(--sl-accent); }
+
+.sl-stats-shares > [data-kind="user"],
+.sl-stats-row[data-kind="user"] > :is(img, .sl-stats-kind) { color: var(--sl-success); }
+
+.sl-stats-shares > [data-kind="bot"],
+.sl-stats-row[data-kind="bot"] > :is(img, .sl-stats-kind) { color: var(--sl-warning); }
+
+.sl-stats-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--sl-space-4);
+  margin-top: var(--sl-space-5);
+}
+
+.sl-stats-side {
+  display: grid;
+  gap: var(--sl-space-4);
+  align-content: start;
+}
+
+.sl-stats-cap {
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-2);
+  margin: 0 0 var(--sl-space-3);
+  font-size: var(--sl-font-body);
+  font-weight: var(--sl-weight-semibold);
+}
+
+.sl-stats-cap small {
+  margin-left: auto;
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-micro);
+  font-weight: var(--sl-weight-normal);
+}
+
+.sl-stats-rows,
+.sl-stats-top {
+  display: grid;
+  gap: var(--sl-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sl-stats-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: var(--sl-space-3);
+  align-items: center;
+  padding: var(--sl-space-2);
+  border-radius: var(--sl-radius-2);
+}
+
+.sl-stats-row:hover {
+  background: var(--sl-bg-muted);
+}
+
+.sl-stats-row > img {
+  width: var(--sl-size-control);
+  height: var(--sl-size-control);
+  border-radius: var(--sl-radius-circle);
+  object-fit: cover;
+  box-shadow: 0 0 0 var(--sl-ring-width) currentColor;
+}
+
+.sl-stats-row > span:nth-child(2) {
+  display: grid;
+  min-width: 0;
+  line-height: var(--sl-line-tight);
+}
+
+.sl-stats-row > span > :is(a, span),
+.sl-stats-where small,
+.sl-stats-top > li > :first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Links over each other, the name and the address of a row and the pages of the top: 24 between them is what WCAG 2.5.8 asks */
+.sl-stats-row > span > a,
+.sl-stats-row > span > b > a,
+.sl-stats-top > li > a {
+  display: block;
+  min-height: var(--sl-space-8);
+}
+
+.sl-stats-row > span > :is(a, span),
+.sl-stats-where small,
+.sl-dock-me-head small,
+.sl-dock-facts dt,
+.sl-dock-note {
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-micro);
+}
+
+.sl-stats-where {
+  display: grid;
+  justify-items: end;
+  font-size: var(--sl-font-small);
+}
+
+.sl-stats-top > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--sl-size-tile) * 2) auto;
+  gap: var(--sl-space-3);
+  align-items: center;
+  font-size: var(--sl-font-small);
+}
+
+.sl-stats-top > li > i {
+  height: var(--sl-space-2);
+  border-radius: var(--sl-radius-pill);
+  background: linear-gradient(to right, var(--sl-primary) var(--sl-d-part), var(--sl-bg-muted) var(--sl-d-part));
+}
+
+.sl-stats-more {
+  margin: 0;
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-small);
+  line-height: var(--sl-line-normal);
+}
+
+@media (max-width: 768px) {
+  .sl-stats-cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Floating menu: a layer over the panel; the column, the head and the content stay as they are */
+
+.sl-dock {
+  position: fixed;
+  z-index: var(--sl-z-sticky);
+  top: var(--sl-d-dock-y, auto);
+  left: var(--sl-d-dock-x, 50%);
+  transform: translate(-50%, -50%);
+}
+
+.sl-dock:not([data-placed]) {
+  top: auto;
+  bottom: var(--sl-space-4);
+  transform: translateX(-50%);
+}
+
+/* The script stands the layer on its place before it shows, so a pill kept on another edge never jumps there */
+.sl-dock:not([data-to]) {
+  visibility: hidden;
+}
+
+/* Off in Options the layer goes; the block of the home stands either way */
+:root[data-sl-dock-off] .sl-dock {
+  display: none;
+}
+
+/* WCAG 2.4.11: a field reached by Tab never ends under the pill at the bottom */
+:root:has(.sl-dock):not([data-sl-dock-off]) {
+  scroll-padding-bottom: calc(var(--sl-dock-height) + var(--sl-space-4) * 4);
+}
+
+.sl-dock-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-1);
+  box-sizing: border-box;
+  padding: var(--sl-space-3) var(--sl-space-4);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-bg);
+  box-shadow: var(--sl-shadow-float);
+}
+
+/* Upright the pill is as thick as it is long across: the same tile, the padding turned with the axis */
+.sl-dock[data-dir="col"] .sl-dock-bar {
+  flex-direction: column;
+  padding: var(--sl-space-4) var(--sl-space-3);
+}
+
+.sl-dock[data-drag] .sl-dock-bar {
+  box-shadow: var(--sl-shadow-float), 0 0 0 var(--sl-ring-width) var(--sl-tint-strong);
+}
+
+/* The body that folds carries its own gap and the step after it, so a body run down to nothing leaves no seam */
+.sl-dock-body {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sl-dock-gap);
+  padding-inline: var(--sl-dock-gap);
+}
+
+.sl-dock[data-dir="col"] .sl-dock-body {
+  flex-direction: column;
+  padding: var(--sl-dock-gap) 0;
+}
+
+.sl-dock-sep {
+  flex: none;
+  width: 1px;
+  height: calc(var(--sl-d-dock-tile, var(--sl-dock-height)) * 0.7);
+  background: var(--sl-border);
+}
+
+.sl-dock[data-dir="col"] .sl-dock-sep {
+  width: calc(var(--sl-d-dock-tile, var(--sl-dock-height)) * 0.7);
+  height: 1px;
+}
+
+.sl-dock-sep-end {
+  margin-inline: var(--sl-space-2);
+}
+
+.sl-dock[data-dir="col"] .sl-dock-sep-end {
+  margin: var(--sl-space-2) 0;
+}
+
+/* Apps: a round app in the tone it carries grows towards the room, the pill keeps its size */
+
+.sl-dock-app {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--sl-d-dock-tile, var(--sl-dock-height));
+  height: var(--sl-d-dock-tile, var(--sl-dock-height));
+  padding: 0;
+  border: 0;
+  border-radius: var(--sl-radius-circle);
+  background: linear-gradient(160deg, color-mix(in srgb, currentColor var(--sl-dock-mix), var(--sl-solid-text)), currentColor);
+  box-shadow: var(--sl-shadow-xs);
+  color: var(--sl-primary);
+  font: inherit;
+  font-size: calc(var(--sl-d-dock-tile, var(--sl-dock-height)) * 0.44);
+  text-decoration: none;
+  cursor: pointer;
+  transform: scale(var(--sl-d-dock-s, 1));
+  transform-origin: bottom;
+  transition: transform var(--sl-time-fast) linear;
+}
+
+.sl-dock-app:hover,
+.sl-dock-app:focus-visible {
+  z-index: var(--sl-z-raised);
+}
+
+.sl-dock-app:not(.sl-dock-plain) > .bi {
+  color: var(--sl-solid-text);
+}
+
+.sl-dock[data-to="down"] .sl-dock-app { transform-origin: top; }
+.sl-dock[data-to="right"] .sl-dock-app { transform-origin: left; }
+.sl-dock[data-to="left"] .sl-dock-app { transform-origin: right; }
+
+.sl-dock-app img {
+  width: var(--sl-size-icon-md);
+  height: var(--sl-size-icon-md);
+}
+
+.sl-dock-plain {
+  background: linear-gradient(160deg, var(--sl-bg), var(--sl-bg-muted));
+  box-shadow: var(--sl-shadow-xs), inset 0 0 0 1px var(--sl-border);
+}
+
+.sl-dock-out {
+  color: var(--sl-text-muted);
+}
+
+.sl-dock-out:hover,
+.sl-dock-out:focus-visible {
+  color: var(--sl-danger);
+}
+
+/* The pins are a group of their own, each in the next of four tones; with none the group and its rule step away */
+.sl-dock-pins {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sl-dock-gap);
+}
+.sl-dock[data-dir="col"] .sl-dock-pins {
+  flex-direction: column;
+}
+.sl-dock-pins:empty,
+.sl-dock-pins:empty + .sl-dock-sep {
+  display: none;
+}
+.sl-dock-pins > :nth-child(4n + 2) { color: var(--sl-success); }
+.sl-dock-pins > :nth-child(4n + 3) { color: var(--sl-accent); }
+.sl-dock-pins > :nth-child(4n) { color: var(--sl-warning); }
+/* The open section: a short bar of the brand with a soft glow, on the side of the icon away from the room */
+.sl-dock-here::after {
+  position: absolute;
+  bottom: calc(var(--sl-space-3) * -1);
+  left: 50%;
+  width: var(--sl-space-6);
+  height: var(--sl-space-2);
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-primary);
+  box-shadow: 0 0 var(--sl-space-3) var(--sl-tint-strong);
+  transform: translateX(-50%);
+  content: "";
+}
+.sl-dock[data-to="down"] .sl-dock-here::after { top: calc(var(--sl-space-3) * -1); bottom: auto; }
+.sl-dock:is([data-to="right"], [data-to="left"]) .sl-dock-here::after { top: 50%; bottom: auto; width: var(--sl-space-2); height: var(--sl-space-6); transform: translateY(-50%); }
+.sl-dock[data-to="right"] .sl-dock-here::after { left: calc(var(--sl-space-3) * -1); }
+.sl-dock[data-to="left"] .sl-dock-here::after { right: calc(var(--sl-space-3) * -1); left: auto; }
+/* The quick jump is the palette of Ctrl+K */
+.sl-dock-launch {
+  color: var(--sl-primary-strong);
+}
+/* The watch: the ring of shares of the summary, the figure of the visitors in its hole */
+.sl-dock-watch {
+  background: conic-gradient(
+    var(--sl-accent) 0 var(--sl-d-admins, 0%),
+    var(--sl-success) var(--sl-d-admins, 0%) var(--sl-d-members),
+    var(--sl-warning) var(--sl-d-members) var(--sl-d-bots),
+    var(--sl-primary) var(--sl-d-bots) 100%
+  );
+  color: var(--sl-text);
+  font-size: var(--sl-font-small);
+  font-weight: var(--sl-weight-bold);
+}
+.sl-dock-watch > span {
+  display: grid;
+  place-items: center;
+  width: calc(100% - var(--sl-space-4));
+  height: calc(100% - var(--sl-space-4));
+  border-radius: var(--sl-radius-circle);
+  background: var(--sl-bg);
+}
+/* The admin: the mark of a role in a ring of the brand, no picture of a person */
+.sl-dock-me {
+  color: var(--sl-accent);
+  box-shadow: var(--sl-shadow-xs), 0 0 0 var(--sl-ring-width) var(--sl-primary);
+}
+.sl-dock-me-head {
+  display: grid;
+  justify-items: center;
+  gap: var(--sl-space-2);
+  margin-bottom: var(--sl-space-4);
+  text-align: center;
+}
+.sl-dock-me-head > .bi {
+  display: grid;
+  place-items: center;
+  width: var(--sl-size-tile);
+  height: var(--sl-size-tile);
+  border-radius: var(--sl-radius-circle);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--sl-accent) var(--sl-dock-mix), var(--sl-solid-text)), var(--sl-accent));
+  box-shadow: 0 0 0 var(--sl-ring-width) var(--sl-primary);
+  color: var(--sl-solid-text);
+  font-size: var(--sl-font-h3);
+}
+.sl-dock-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sl-space-2) var(--sl-space-4);
+  margin: 0 0 var(--sl-space-4);
+  font-size: var(--sl-font-small);
+}
+.sl-dock-facts dd {
+  margin: 0;
+  text-align: right;
+}
+.sl-dock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sl-space-3);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--sl-space-3) 0;
+  border: 0;
+  border-top: 1px solid var(--sl-border);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--sl-font-small);
+  text-align: left;
+}
+button.sl-dock-row {
+  cursor: pointer;
+}
+button.sl-dock-row:hover,
+button.sl-dock-row:focus-visible {
+  color: var(--sl-primary);
+}
+.sl-dock-pair {
+  display: flex;
+  gap: var(--sl-space-1);
+}
+.sl-dock-pair button {
+  display: grid;
+  place-items: center;
+  width: var(--sl-size-chip);
+  height: var(--sl-size-control);
+  padding: 0;
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-1);
+  background: var(--sl-bg);
+  color: var(--sl-text-muted);
+  cursor: pointer;
+}
+.sl-dock-pair button[aria-pressed="true"] {
+  border-color: var(--sl-primary);
+  background: var(--sl-primary);
+  color: var(--sl-on-solid);
+}
+.sl-dock-note {
+  margin: var(--sl-space-3) 0 0;
+  line-height: var(--sl-line-normal);
+}
+/* A dead own link puts a warning mark on the key of the links */
+.sl-dock-badge {
+  position: absolute;
+  top: calc(var(--sl-space-2) * -1);
+  right: calc(var(--sl-space-2) * -1);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: var(--sl-space-6);
+  height: var(--sl-space-6);
+  padding: 0 var(--sl-space-2);
+  border: var(--sl-ring-width) solid var(--sl-bg);
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-warning-strong);
+  color: var(--sl-on-solid);
+  font-size: var(--sl-font-micro);
+  font-weight: var(--sl-weight-bold);
+  line-height: var(--sl-line-tight);
+}
+
+/* The tip on the side of the room, at its own size over a grown icon */
+.sl-dock-app[data-tip]::before {
+  position: absolute;
+  z-index: var(--sl-z-raised);
+  padding: var(--sl-space-2) var(--sl-space-4);
+  border-radius: var(--sl-radius-2);
+  background: var(--sl-text);
+  color: var(--sl-bg);
+  font-size: var(--sl-font-small);
+  font-weight: var(--sl-weight-normal);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  scale: calc(1 / var(--sl-d-dock-s, 1));
+  transition: opacity var(--sl-time-fast) var(--sl-ease-out);
+  content: attr(data-tip);
+}
+
+.sl-dock[data-to="up"] .sl-dock-app[data-tip]::before { bottom: calc(100% + var(--sl-space-4)); left: 50%; transform: translateX(-50%); transform-origin: bottom left; }
+.sl-dock[data-to="down"] .sl-dock-app[data-tip]::before { top: calc(100% + var(--sl-space-4)); left: 50%; transform: translateX(-50%); transform-origin: top left; }
+.sl-dock[data-to="right"] .sl-dock-app[data-tip]::before { top: 50%; left: calc(100% + var(--sl-space-4)); transform: translateY(-50%); transform-origin: top left; }
+.sl-dock[data-to="left"] .sl-dock-app[data-tip]::before { top: 50%; right: calc(100% + var(--sl-space-4)); transform: translateY(-50%); transform-origin: top right; }
+
+.sl-dock-app:hover::before,
+.sl-dock-app:focus-visible::before {
+  opacity: 1;
+}
+
+.sl-dock[data-open] .sl-dock-app::before,
+.sl-dock[data-drag] .sl-dock-app::before {
+  display: none;
+}
+
+/* Tools: the buttons of the system window, each showing the icon of its axis */
+
+.sl-dock[data-dir="col"] .sl-dock-tools {
+  flex-direction: column;
+}
+
+.sl-dock-grip {
+  touch-action: none;
+}
+
+.sl-dock[data-drag] .sl-dock-grip {
+  cursor: grabbing;
+}
+
+.sl-dock-tool .bi {
+  display: none;
+}
+
+.sl-dock[data-dir="row"] :is(.sl-dock-grip, .sl-dock-turn) .sl-dock-ax-row,
+.sl-dock[data-dir="col"] :is(.sl-dock-grip, .sl-dock-turn) .sl-dock-ax-col,
+.sl-dock[data-dir="row"]:not([data-min]) .sl-dock-fold .sl-dock-ax-row.sl-dock-open,
+.sl-dock[data-dir="row"][data-min] .sl-dock-fold .sl-dock-ax-row.sl-dock-shut,
+.sl-dock[data-dir="col"]:not([data-min]) .sl-dock-fold .sl-dock-ax-col.sl-dock-open,
+.sl-dock[data-dir="col"][data-min] .sl-dock-fold .sl-dock-ax-col.sl-dock-shut {
+  display: inline-block;
+}
+
+/* Pops: on the side where the room is */
+
+.sl-dock-pop {
+  position: absolute;
+  box-sizing: border-box;
+  width: min(var(--sl-dock-max-width), calc(100vw - var(--sl-space-6) * 2));
+  max-height: var(--sl-dock-max-height);
+  overflow: auto;
+  padding: var(--sl-space-5);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-3);
+  background: var(--sl-bg);
+  box-shadow: var(--sl-shadow-float);
+}
+
+.sl-dock-pop[hidden] {
+  display: none;
+}
+
+.sl-dock[data-to="up"] .sl-dock-pop { bottom: calc(100% + var(--sl-space-5)); left: var(--sl-d-dock-px, 50%); transform: translateX(-50%); }
+.sl-dock[data-to="down"] .sl-dock-pop { top: calc(100% + var(--sl-space-5)); left: var(--sl-d-dock-px, 50%); transform: translateX(-50%); }
+.sl-dock[data-to="right"] .sl-dock-pop { top: var(--sl-d-dock-py, 50%); left: calc(100% + var(--sl-space-5)); transform: translateY(-50%); }
+.sl-dock[data-to="left"] .sl-dock-pop { top: var(--sl-d-dock-py, 50%); right: calc(100% + var(--sl-space-5)); transform: translateY(-50%); }
+
+.sl-dock-cap {
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-2);
+  margin: 0 0 var(--sl-space-4);
+  font-weight: var(--sl-weight-semibold);
+}
+
+.sl-dock-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sl-space-4) var(--sl-space-3);
+}
+
+.sl-dock-grid a {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--sl-space-2);
+  color: var(--sl-text);
+  font-size: var(--sl-font-micro);
+  text-align: center;
+  text-decoration: none;
+}
+
+.sl-dock-grid a > span:first-child {
+  display: grid;
+  place-items: center;
+  width: var(--sl-size-tile);
+  height: var(--sl-size-tile);
+  border-radius: var(--sl-radius-circle);
+  background: linear-gradient(160deg, color-mix(in srgb, currentColor var(--sl-dock-mix), var(--sl-solid-text)), currentColor);
+  color: var(--sl-primary);
+  font-size: var(--sl-font-h3);
+}
+
+.sl-dock-grid a > span:first-child > .bi {
+  color: var(--sl-solid-text);
+}
+
+.sl-dock-grid a:hover > span:last-of-type,
+.sl-dock-grid a:focus-visible > span:last-of-type {
+  color: var(--sl-primary);
+}
+
+.sl-dock-dead {
+  position: absolute;
+  top: 0;
+  right: var(--sl-space-6);
+  width: var(--sl-space-4);
+  height: var(--sl-space-4);
+  box-sizing: border-box;
+  border: var(--sl-ring-width) solid var(--sl-bg);
+  border-radius: var(--sl-radius-circle);
+  background: var(--sl-warning);
+}
+
+/* A phone: the pill lies across at the bottom with the tile of a control; the pins go to the quick jump, the admin card, the grip and the turn stay away */
+@media (max-width: 560px) {
+  .sl-dock-pins, .sl-dock-pins + .sl-dock-sep, .sl-dock-me { display: none; }
+  .sl-dock-app { width: var(--sl-size-control); height: var(--sl-size-control); font-size: var(--sl-font-body); transform: none; }
+  .sl-dock-app img { width: var(--sl-size-icon-xs); height: var(--sl-size-icon-xs); }
+  .sl-dock-sep { height: calc(var(--sl-size-control) * 0.7); }
+  .sl-dock-body { gap: var(--sl-space-2); padding-inline: var(--sl-space-2); }
+  .sl-dock-tools > :is(.sl-dock-grip, .sl-dock-turn) { display: none; }
+}
+
+/* The bar of a pick takes the foot of a narrow screen, so the pill gives way to it */
+@media (max-width: 900px) {
+  body:has([data-sl-density] tbody .sl-col-check input:checked) .sl-dock { display: none; }
+}

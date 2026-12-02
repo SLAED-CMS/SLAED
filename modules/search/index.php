@@ -1,0 +1,272 @@
+<?php
+# Author: Eduard Laas
+# 2005 - 2026 SLAED
+# License: MIT
+# Website: slaed.net
+
+if (!defined('MODULE_FILE')) {
+    header('Location: ../../index.php');
+    exit;
+}
+
+# The searchable sections: the modules of search.mods open to every visitor that carry a search handler, then every active Node type with the search integration on
+function getSearchMods(): array {
+    global $conf;
+    $mods = [];
+    foreach (explode(',', is_array($conf['search']) ? (string)($conf['search']['mods'] ?? '') : '') as $mod) {
+        $mod = trim($mod);
+        if ($mod === '' || !is_active($mod) || isset($conf['node']['types'][$mod]) || getSearchHandler($mod) === null) continue;
+        $mods[] = $mod;
+    }
+    foreach (getNodeTypeMap() as $type) if ($type->active && $type->settings['integrations']['search']) $mods[] = $type->name;
+    return $mods;
+}
+
+function getSearchState(): array {
+    global $conf;
+    $mods = getSearchMods();
+    $word = trim(getVar('req', 'word', 'word', ''));
+    $mod = getVar('req', 'mod', 'var', '');
+    $mod = in_array($mod, $mods, true) ? $mod : '';
+    $num = getVar('req', 'page', 'num', 1);
+    $stop = ($word !== '' && mb_strlen($word) < (int)$conf['search']['slet']) ? _SEARCHLETMIN.': '.$conf['search']['slet'] : '';
+    return [
+        'mods' => $mods,
+        'word' => $word,
+        'mod' => $mod,
+        'num' => $num,
+        'stop' => $stop,
+        'lim' => (int)($conf['search']['slimit'] ?? 500),
+        'snum' => getPageRows($conf['search']),
+        'snump' => getPageSpan($conf['search']),
+    ];
+}
+
+function getSearchModOpts(array $mods, string $curr): array {
+    $cont = [];
+    foreach ($mods as $mod) {
+        $cont[] = ['value_attr' => $mod, 'label_text' => getModuleName($mod), 'is_selected' => $mod === $curr];
+    }
+    return $cont;
+}
+
+# One-row search panel: module select, query input, submit
+function getSearchForm(array $state): string {
+    global $conf, $tpl;
+    $mod_html = $tpl->getHtmlFrag('select', [
+        'name_attr' => 'mod',
+        'aria_label' => _MODUL,
+        'options' => [['value_attr' => '', 'label_text' => _SEARCHALL, 'is_selected' => false], ...getSearchModOpts($state['mods'],(string)$state['mod'])],
+    ]);
+    $word_html = $tpl->getHtmlFrag('input', [
+        'itype' => 'text',
+        'name_attr' => 'word',
+        'aria_label' => _SEARCH,
+        'value_attr' => (string)$state['word'],
+        'maxlength_num' => '100',
+        'placeholder_text' => _SEARCH,
+        'is_required' => true,
+    ]);
+    return $tpl->getHtmlFrag('search-form', [
+        'action' => getSeoUrl(['name' => $conf['name']]),
+        'mod_html' => $mod_html,
+        'word_html' => $word_html,
+        'ok_label' => _SEARCH,
+    ]);
+}
+
+function addSearchStat(array $state): void {
+    global $db, $conf;
+    if (!$conf['search']['asearch'] || $state['word'] === '' || getVisitBot()['name'] !== '') return;
+    $pars = ['word' => filterCutText($state['word'], 255), 'modul' => $state['mod']];
+    $result = $db->getSqlQuery('SELECT id FROM '.PREFIX_DB.'_search WHERE word = :word AND modul = :modul', $pars);
+    if ($db->getSqlRowCount($result) > 0) {
+        $db->getSqlQuery('UPDATE '.PREFIX_DB.'_search SET time = NOW(), score = score + 1 WHERE word = :word AND modul = :modul', $pars);
+    } else {
+        $db->getSqlQuery('INSERT INTO '.PREFIX_DB.'_search VALUES (NULL, :word, :modul, NOW(), :score)', $pars + ['score' => 1]);
+    }
+}
+
+function getSearchItem(string $mod, string $url, string $edithref, array $data): array {
+    return [
+        'mod' => $mod, 'url' => $url, 'edithref' => $edithref,
+        'title' => (string)($data['title'] ?? ''),
+        'time' => (string)($data['time'] ?? ''),
+        'cid' => (int)($data['cid'] ?? 0),
+        'content' => (string)($data['content'] ?? ''),
+        'safe' => (bool)($data['safe'] ?? false),
+        'trust' => (bool)($data['trust'] ?? false),
+        'nick' => $data['nick'] ?? null,
+        'upath' => $data['upath'] ?? null,
+        'user' => $data['user'] ?? null,
+        'post' => (bool)($data['post'] ?? false),
+        'comments' => isset($data['comments']) && $data['comments'] !== null ? (int)$data['comments'] : null,
+        'reads' => isset($data['reads']) && $data['reads'] !== null ? (int)$data['reads'] : null,
+    ];
+}
+
+function getSearchUrl(array $params, string $word, string $anchor = ''): string {
+    return getSeoUrl($params + (($word !== '') ? ['word' => urlencode($word)] : [])).$anchor;
+}
+
+# The search handler a module carries in modules/<name>/search.php, read once per request: a closure that takes the state of the search and returns the rows of its module
+function getSearchHandler(string $mod): ?Closure {
+    static $list = [];
+    if (array_key_exists($mod, $list)) return $list[$mod];
+    $file = BASE_DIR.'/modules/'.$mod.'/search.php';
+    $call = is_file($file) ? require $file : null;
+    return $list[$mod] = ($call instanceof Closure) ? $call : null;
+}
+
+# Node rows of a search page through one reader; the word goes in literal, as NodeQuery escapes it for LIKE, and skip counts the rows of fixed modules before them
+function getSearchNode(array $state, array $types, int $skip): array {
+    global $conf, $afile;
+    $rows = [];
+    $size = intval($conf['node']['limits']['maxlist'] ?? 0);
+    foreach ($types as $type) $size = min($size, $type->settings['list']['limit']);
+    if (!$types || $size < 1) return [$rows, 0];
+    try {
+        $query = getNodeReader()->setNodeSearch(mb_substr($state['word'], 0, 255, 'UTF-8'));
+        if (count($types) === 1) $query->setNodeType($types[0])->setNodeExtension(getNodeHandler($types[0]));
+        else $query->setNodeTypes($types);
+        $total = min($query->getNodeCount(), $state['lim']);
+        $need = min($total, max(1, (int)$state['num']) * max(1, (int)$state['snum']) - $skip);
+        $tmap = array_column(array_map(fn(NodeType $v): array => ['id' => $v->id, 'type' => $v], $types), 'type', 'id');
+        for ($num = 1; count($rows) < $need; $num++) {
+            $list = $query->setNodePage($num, $size)->getNodeList();
+            foreach ($list as $node) {
+                $type = $tmap[$node->tid];
+                $url = getSearchUrl(['name' => $type->name, 'op' => 'view', 'id' => $node->id, 'route' => $node->path], $state['word']);
+                $rows[] = getSearchItem($type->name, $url, HOME_PATH.$afile.'.php?name=node&op=edit&id='.$node->id.'&type='.$type->name, [
+                    'title' => htmlspecialchars($node->title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), 'time' => (string)$node->pubdate, 'cid' => $node->cid,
+                    'content' => $node->intro, 'safe' => true, 'trust' => true,
+                    'comments' => $type->settings['features']['comments'] ? $node->comnum : null, 'reads' => $node->views,
+                ]);
+            }
+            if (count($list) < $size) break;
+        }
+    } catch (NodeException $err) {
+        Logger::addSite('error', 'Search: the Node types cannot be searched', ['code' => $err->getCode()]);
+        return [[], 0];
+    }
+    return [array_slice($rows, 0, max(0, $need)), $total];
+}
+
+# The rows of every searched section and their total: the modules by their handlers within search.slimit each, a row without its address skipped and logged, then the Node types
+function getSearchRows(array $state): array {
+    $rows = [];
+    $types = [];
+    foreach ($state['mods'] as $mod) {
+        if ($state['mod'] !== '' && $state['mod'] !== $mod) continue;
+        $type = getNodeTypeMap()[$mod] ?? null;
+        if ($type !== null) {
+            $types[] = $type;
+            continue;
+        }
+        $list = getSearchHandler($mod)($state);
+        $good = array_filter(is_array($list) ? $list : [], fn(mixed $row): bool => is_array($row) && is_array($row['link'] ?? null));
+        if (!is_array($list) || count($good) < count($list)) Logger::addSite('error', 'Search: a handler returned what the search cannot read', ['module' => $mod]);
+        foreach ($good as $row) $rows[] = getSearchItem($mod, getSearchUrl($row['link'], $state['word']), is_string($row['edit'] ?? null) ? $row['edit'] : '', $row);
+    }
+    [$more, $total] = getSearchNode($state, $types, count($rows));
+    return [array_merge($rows, $more), count($rows) + $total];
+}
+
+function getSearchSnippet(string $html, string $word, string $mod, bool $safe, bool $trust = false, int $len = 180): string {
+    global $prs;
+    if ($html === '') return '';
+    $body = (string)preg_replace('#<(script|style)\b[^>]*>.*?</\1\s*>#is', ' ', $prs->filterContent($html, $safe, $mod, 0, '', [], $trust));
+    $text = html_entity_decode(strip_tags($body), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $text = trim((string)preg_replace('/\s+/u', ' ', $text));
+    if ($text === '') return '';
+    $needle = mb_strtolower(trim($word), 'UTF-8');
+    if ($needle !== '') {
+        $first = explode(' ', $needle)[0];
+        $pos = mb_strpos(mb_strtolower($text, 'UTF-8'), $first, 0, 'UTF-8');
+        if ($pos !== false && $pos > 60) $text = '…'.ltrim(mb_substr($text, $pos - 60, null, 'UTF-8'));
+    }
+    $text = cutstr($text, $len);
+    return filterTextHighlight(htmlspecialchars($text, ENT_QUOTES, 'UTF-8'), $word);
+}
+
+function getSearchLine(array $row, array $state, int $numb): string {
+    global $tpl, $conf;
+    $word = $state['word'];
+    $sep = $conf[$row['mod']]['defis'] ?? '';
+    $link = $tpl->getHtmlFrag('link', [
+        'href' => $row['url'],
+        'title' => html_entity_decode($row['title'], ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+        'label_html' => filterTextHighlight($row['title'], $word),
+        'suffix_html' => getTplNewGraphic($row['time']),
+    ]);
+    $meta = $tpl->getHtmlFrag('date-badge', ['iso' => date('c', strtotime($row['time'])), 'title' => _CHNGSTORY, 'text' => format_time($row['time'])]);
+    if ($row['comments'] !== null) {
+        $meta .= $tpl->getHtmlFrag('link', ['href' => $row['url'].'#comm', 'title' => _COMMENTS, 'label' => (string)$row['comments'], 'is_comments' => true]);
+    }
+    if ($row['reads'] !== null) {
+        $meta .= $tpl->getHtmlFrag('span', ['is_card_reads' => true, 'title' => _READS, 'text' => (string)$row['reads']]);
+    }
+    if ($row['post']) {
+        $pval = $row['nick'] ? user_info($row['nick'], $row['upath']) : htmlspecialchars($row['user'] ?: _ANONYM, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $meta .= $tpl->getHtmlFrag('inline-badge', ['title_text' => _POSTEDBY, 'label_html' => $pval, 'is_media_post' => true]);
+    }
+    $aside = '';
+    if ($row['edithref'] !== '' && is_moder($row['mod'])) {
+        $aside = getActionMenu([
+            ['href' => $row['edithref'], 'title' => _FULLEDIT, 'icon_name' => 'pencil'],
+            ['href' => $row['url'], 'title' => _WINDOWNEW, 'icon_name' => 'box-arrow-up-right', 'is_blank' => true],
+        ]);
+    }
+    $aside .= $tpl->getHtmlFrag('link', ['href' => '#'.$numb, 'title' => (string)$numb, 'label' => (string)$numb, 'is_num_anchor' => true]);
+    $snippet = getSearchSnippet($row['content'], $word, $row['mod'], $row['safe'], $row['trust']);
+    $body = $tpl->getHtmlFrag('block-content', ['is_pull_right' => true, 'content' => $aside])
+        .$tpl->getHtmlFrag('category-nav', ['label' => _CATEGORIES, 'crumbs' => getTplCategoryTrail($row['mod'], $row['cid'], $sep, getModuleName($row['mod']))])
+        .$tpl->getHtmlFrag('title', ['title_html' => $link, 'is_level_two' => true])
+        .($snippet !== '' ? $tpl->getHtmlFrag('block-content', ['is_snippet' => true, 'content' => $snippet]) : '')
+        .$tpl->getHtmlFrag('block-content', ['is_search_meta' => true, 'content' => $meta]);
+    return $tpl->getHtmlFrag('block-content', ['id' => (string)$numb, 'is_search_line' => true, 'content' => $body]);
+}
+
+function getSearchList(array $rows, int $anum, array $state): string {
+    global $conf, $tpl;
+    $cont = '';
+    $snum = max(1, (int)$state['snum']);
+    $pnum = max(1, (int)ceil($anum / $snum));
+    $page = min(max(1, (int)$state['num']), $pnum);
+    $from = ($page - 1) * $snum;
+    $slice = array_slice($rows, $from, $snum);
+    $numb = $from + 1;
+    foreach ($slice as $row) {
+        $cont .= getSearchLine($row, $state, $numb);
+        $numb++;
+    }
+    if (!$anum) $cont .= $tpl->getHtmlFrag('empty', ['is_found' => true, 'act_url' => getSeoUrl(['name' => $conf['name']])]);
+    $pref = ['mod' => $state['mod'], 'word' => urlencode($state['word'])];
+    $cont .= ($anum > $snum) ? getPageNumbers($conf['name'], $anum, $pnum, $snum, $pref, $state['snump'], $page) : $tpl->getHtmlPart('navi-lower', [
+        'back_button' => ['button_type' => 'button', 'title' => _BACK, 'label' => _BACK, 'is_back' => true, 'is_navi_lower' => true],
+        'home_link' => ['href' => getSeoUrl(['name' => $conf['name']]), 'title' => _PAGEHOME, 'label' => _PAGEHOME, 'icon_name' => 'house-door', 'is_navi_lower' => true],
+        'top_link' => ['href' => '#top', 'title' => _PAGETOP, 'label' => _PAGETOP, 'icon_name' => 'arrow-up', 'is_navi_lower' => true],
+    ]);
+    return $cont;
+}
+
+function search(): void {
+    global $conf, $tpl;
+    $state = getSearchState();
+    setHead(['title' => _SEARCH]);
+    $cont = $tpl->getHtmlFrag('title', ['title' => _SEARCH, 'is_level_one' => true]);
+    $cont .= getSearchForm($state);
+    if (!$state['stop'] && $state['word'] !== '') {
+        addSearchStat($state);
+        [$rows, $anum] = getSearchRows($state);
+        $cont .= getSearchList($rows, $anum, $state);
+    } else {
+        $cont .= $tpl->getHtmlFrag('alert', ['is_warn' => $state['stop'] !== '', 'text' => $state['stop'] ?: _SEARCHINFO]);
+    }
+    echo $cont;
+    setFoot();
+}
+
+switch ($op) {
+    default: search(); break;
+}

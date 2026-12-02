@@ -1,0 +1,114 @@
+<?php
+# Author: Eduard Laas
+# 2005 - 2026 SLAED
+# License: MIT
+# Website: slaed.net
+
+if (!defined('BLOCK_FILE')) {
+    header('Location: ../index.php');
+    exit;
+}
+
+global $db, $conf, $tpl, $prv, $pnt;
+$bicon = 'people';
+if (is_user()) {
+    $userinfo = getUserInfo();
+    $uid = intval($userinfo['id']);
+    $prin = 0;
+    $prout = 0;
+    if ($conf['privat']['act']) {
+        $prin = $prv->getUnreadCount($uid);
+        $prout = $prv->getUnreadOutCount($uid);
+    }
+    $gname = '';
+    $rank = '';
+    $grank = '';
+    $gcolor = '';
+    $ngname = '';
+    $ngpts = 0;
+    $points = intval($userinfo['points'] ?? 0);
+    $grp = intval($userinfo['grp'] ?? 0);
+    if ($pnt->active || $grp) {
+        $result = $db->getSqlQuery('SELECT id, name, points, extra, `rank`, color FROM '.PREFIX_DB.'_groups ORDER BY points ASC');
+        while ([$gid, $name, $gpts, $extra, $grimg, $color] = $db->getSqlRow($result)) {
+            if ($extra == 1) {
+                if ($grp && $gid == $grp) {
+                    $gname = $name;
+                    $grank = $grimg;
+                    $gcolor = $color;
+                }
+                continue;
+            }
+            if (!$pnt->active) continue;
+            if ($gpts <= $points) {
+                $rank = $name;
+                if ($gname === '') {
+                    $grank = $grimg;
+                    $gcolor = $color;
+                }
+            } elseif ($ngname === '') {
+                $ngname = $name;
+                $ngpts = intval($gpts);
+            }
+        }
+        if ($gname === '' && $points) $gname = $rank;
+    }
+    $gcolor = getRingColor($gcolor);
+    $level = ($pnt->active && $points) ? (($ngpts > 0) ? min(99, intval(floor($points / $ngpts * 100))) : 100) : (($grp) ? 100 : 0);
+    $data = [
+        'is_user' => true,
+        'avatar_url' => getUserAvatarUrl($userinfo),
+        'greeting_label' => _HELLO.',',
+        'greeting_name' => $userinfo['name'],
+        'has_meta' => ($gname !== '' || ($pnt->active && $points)),
+        'group_name' => $gname,
+        'group_color' => $gcolor,
+        'rank_html' => getRankView($grank, ($gname !== '') ? _GROUP.': '.$gname : _RANK),
+        'points_label' => ($pnt->active && $points) ? _POINTS : '',
+        'points_count' => number_format($points, 0, '', ' '),
+        'ngroup_pct' => $level,
+        'has_privat' => $conf['privat']['act'],
+        'privat_label' => _PRIVAT,
+        'inbox_label' => _PRINNO,
+        'inbox_count' => $prin,
+        'has_new_in' => ($prin > 0),
+        'outbox_label' => _PROUTNO,
+        'outbox_count' => $prout,
+        'has_fav' => $conf['favorites']['favact'],
+        'favorites_label' => _FAVORITES,
+        'profile_label' => _PERSONALINFO,
+        'change_label' => _CHANGE,
+        'logout_label' => _LOGOUT,
+        'logout_token' => getSiteToken('account'),
+    ];
+} else {
+    $captcha = getCaptcha('login');
+    $data = [
+        'is_user' => false,
+        'avatar_url' => getUserAvatarUrl(),
+        'greeting_label' => _WELCOMETO.',',
+        'greeting_name' => _ANONYM,
+        'register_label' => _BREG,
+        'passfor_label' => _PASSFOR,
+        'nickname_label' => _NICKNAME,
+        'password_label' => _PASSWORD,
+        'name_input' => $tpl->getHtmlFrag('input', [
+            'maxlength_num' => 25,
+            'placeholder_text' => _NICKNAME,
+            'autocomplete_attr' => 'username',
+            'is_required' => true,
+            'is_block' => true,
+            'itype' => 'text',
+            'name_attr' => 'user_name',
+            'value_attr' => '',
+        ]),
+        'captcha_html' => $captcha,
+        'hidden_inputs' => $tpl->getHtmlFrag('hidden', ['name_attr' => 'back', 'value_attr' => getBackUrl(), 'input_attr' => ''])
+            .$tpl->getHtmlFrag('hidden', ['name_attr' => 'op', 'value_attr' => 'login', 'input_attr' => ''])
+            .$tpl->getHtmlFrag('hidden', ['name_attr' => 'token', 'value_attr' => getSiteToken('account'), 'input_attr' => '']),
+        'login_label' => _LOGIN,
+        'oauth_html' => Oauth::getButtons(),
+    ];
+}
+$data['session_html'] = ($conf['session']) ? getUserSessionInfo(1) : '';
+$content = $tpl->getHtmlPart('block-user-info', $data);

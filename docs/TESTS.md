@@ -1,0 +1,300 @@
+# Testing Guide
+
+All commands in this document must be run from the project root.
+
+## Tooling
+The repository currently ships with:
+- PHPUnit
+- PHPStan
+- PHP-CS-Fixer
+- PHP syntax checks via `php -l`
+- browser audit scripts backed by Playwright and Chrome Remote Interface
+
+Configuration files:
+- `phpunit.xml`
+- `phpstan.neon`
+- `.php-cs-fixer.dist.php`
+- `package.json`
+
+Composer scripts currently present in `composer.json`:
+
+- `composer test`
+- `composer test:fast`
+- `composer test:release`
+- `composer analyse`
+- `composer quality`
+
+NPM scripts currently present in `package.json`:
+
+- `npm run browser:audit`
+- `npm run browser:inspect`
+- `npm run browser:attach`
+- `npm run ui:gates`
+- `npm run ui:before`
+- `npm run ui:after`
+- `npm run ui:label`
+- `npm run ui:hooks`
+- `npm run perf:frame`
+
+The `ui:*` scripts are the theme gates; [TEMPLATES.md](TEMPLATES.md) carries the
+full table of what each one checks. `tools/hooks/pre-commit` runs the fast set
+on every commit that carries a file able to move a count. `perf:frame` measures
+the cost of a frame, as [PERFORMANCE.md](PERFORMANCE.md) describes.
+
+It is enabled per machine, not per repository: `core.hooksPath` lives in
+`.git/config`, which a clone and a pull both leave behind. `npm install` sets it
+through `postinstall`, and `npm run ui:hooks` sets it by hand. Skip a single
+commit with `SLAED_SKIP_GATES=1`. The hook stops with a named reason when `php`
+is not on the PATH of the shell git runs hooks in or when `vendor/` is absent -
+a gate that steps aside when its tools are missing is the failure it exists to
+catch.
+
+## Installation
+Install dev dependencies first:
+
+```bash
+composer install
+```
+
+If Composer is not in PATH:
+
+```bash
+php composer.phar install
+```
+
+If you use the Composer scripts instead of direct binaries, they resolve to the current repository toolchain defined in `composer.json`.
+
+## Core Commands
+
+### PHPUnit
+```bash
+vendor/bin/phpunit
+```
+
+### PHPUnit In Parallel
+```bash
+vendor/bin/paratest --processes=8 --order-by=duration,reverse --exclude-group=release
+```
+
+The suite through ParaTest (`composer test:fast`): one test class per worker,
+the longest classes first by the durations PHPUnit keeps in `.phpunit.cache`, about
+four times faster than the serial run. It leaves out the group `release`: the clean
+installation (`NodeProfileTest`), the installation of a package (`UpdateApplyTest`)
+and the data update of `public/update.php` (`UpdateSiteTest`, `PrivatMigrationTest` and
+the units `Update{Archive,Attach,Config,Fields,Mails,Points,Ratings,Text}Test`), which
+copy the tree or a site and walk it over HTTP. `composer test:release` runs that group
+alone; the serial `vendor/bin/phpunit` runs everything. Every probe that creates its own disposable
+database and scratch runs alongside the others; a probe started without a scratch
+of its own shares the database of the stand, so `tests/Support/probe_boot.php`
+lines such probes up on one lock. A test class must therefore stand alone: what
+it calls it stubs or loads itself, never relying on a class that ran before it.
+A class that memoizes its probe keeps the raw answer in `self::$outs` before any
+assertion, so a probe that fails costs its class one run, not one per test.
+
+### PHPUnit By Suite
+```bash
+vendor/bin/phpunit --testsuite Unit
+vendor/bin/phpunit --testsuite Validation
+```
+
+### PHPUnit By File
+```bash
+vendor/bin/phpunit tests/Unit/PasswordHashTest.php
+```
+
+### PHPStan
+```bash
+vendor/bin/phpstan analyse
+```
+
+### PHP-CS-Fixer Dry Run
+```bash
+vendor/bin/php-cs-fixer fix --dry-run --diff --using-cache=no --config=.php-cs-fixer.dist.php <paths>
+```
+
+### PHP-CS-Fixer Apply
+```bash
+vendor/bin/php-cs-fixer fix --using-cache=no --config=.php-cs-fixer.dist.php <paths>
+```
+
+### Unused Code Audit
+```bash
+php tools/unused.php
+php tools/unused.php --only=func
+php tools/unused.php --only=const
+php tools/unused.php --only=var
+```
+
+Lists the plain functions of `core/*.php`, the language constants and the local variables that nothing uses, each with
+the file and line of its definition. It is a token scan run by hand, never by PHPUnit or the commit hook, and it always
+exits 0: a name reached only through a string built at run time reads as unused, so a name goes only after a search of
+the whole repository.
+
+### Syntax Check
+```bash
+php -l path/to/file.php
+```
+
+### Browser Audit
+```bash
+npm run browser:audit
+npm run browser:inspect
+npm run browser:attach
+node tools/browser-audit.mjs --as admin --axe "/admin.php?name=comments"
+```
+
+`--as admin` or `--as site` signs in through the form of `tools/ui-shots.json` with `SLAED_UI_USER` and
+`SLAED_UI_PASS`, and a path starting with `/` is read from its `base`. `--axe` runs `axe-core` against WCAG 2.2 AA
+after load and reports one finding per broken rule. In Git Bash set `MSYS_NO_PATHCONV=1`, or the path becomes a file.
+
+### Theme Independence Audits
+
+`TemplateValidationTest` discovers installed frontend themes dynamically, validates each theme's local runtime directories and CSS files, rejects cross-theme includes/assets, and requires non-zero PHP and template reference counters. Its mixed Windows/POSIX path cases protect the reference scan from silently becoming vacuous.
+
+### CSS Normalization Verification
+
+CSS formatting must be verified per file with a parser-normalized, comment-independent token stream. Record line and comment counts, before/after SHA-256 hashes, property value changes, and removed selectors. Formatting and adjacent-rule consolidation are separate diffs: consolidation additionally compares the flattened at-rule, selector, and declaration stream and checks computed styles against captured DOM at desktop and mobile viewports.
+
+The `admin` and `aurora` reports are independent. Never compare token values, selector inventories, or computed styles across themes.
+
+### Theme Browser Route Matrices
+
+Admin coverage includes login, dashboard/menu grid, module list/searchbox, config forms, monitor charts, voting tables, message/error UI, and desktop/mobile responsive states. Authenticate through the real admin form before checking protected routes.
+
+Frontend coverage includes home and presentation page, voting page/widget, search, account forms, forum list/topic, category list, message/error UI, and desktop/mobile responsive states. Record HTTP status, console/page errors, failed resources, screenshots, and relevant DOM or computed-style assertions. Static fixture rendering alone is not a browser check.
+
+### SEO HTTP Audit
+```bash
+php tools/seo-audit.php https://slaed.loc
+php tools/seo-audit.php https://slaed.loc '/index.php?name=presentation'
+```
+
+The default audit discovers one current detail URL for each active content module from its landing page. Additional installation-specific routes may be passed as further arguments. The audit fails on HTTP errors, a missing or duplicate `H1` inside `main`, a heading level that deepens by more than one step, invalid JSON-LD, a missing schema type, an invalid canonical, an Open Graph URL mismatch, or an indexability mismatch. Each route report includes the full `main` heading sequence.
+
+## PHPUnit Layout
+`phpunit.xml` defines two suites:
+
+### Unit
+Directory:
+- `tests/Unit`
+
+Current unit test files include:
+- `AdminLoginBridgeFlowTest.php`
+- `AdminPageRenderFlowTest.php`
+- `AdminPreviewBridgeFlowTest.php`
+- `ApiEntryTest.php`
+- `ApiRouterTest.php`
+- `BackupContractTest.php`
+- `BackupIntegrationTest.php`
+- `BackupPartTest.php`
+- `CacheContractTest.php`
+- `CommentIsolationTest.php`
+- `CommentNotifyTest.php`
+- `CommentReadTest.php`
+- `CommentStateTest.php`
+- `CommentTargetTest.php`
+- `CommentThreadTest.php`
+- `CommentTransportTest.php`
+- `CommentTrustBoundaryTest.php`
+- `CommentWriteTest.php`
+- `DatabaseBatchTest.php`
+- `DatabaseTest.php`
+- `DeskKeysTest.php`
+- `EditorFormatTest.php`
+- `EditorRoomTest.php`
+- `EditorWindowTest.php`
+- `FileManagerCatalogTest.php`
+- `FileManagerEditTest.php`
+- `FileManagerLockTest.php`
+- `FileManagerOpsTest.php`
+- `FileManagerPathTest.php`
+- `GeoipReaderTest.php`
+- `ImageThumbTest.php`
+- `InputFilterTest.php`
+- `InputVarContractTest.php`
+- `MailCampaignTest.php`
+- `MailConfigTest.php`
+- `MailDrainTest.php`
+- `MailHeaderTest.php`
+- `MailQueueTest.php`
+- `MailSmtpTest.php`
+- `MailTransportTest.php`
+- `MasterTest.php`
+- `OauthLinkTest.php`
+- `OauthTest.php`
+- `ParserFixturesTest.php`
+- `PasswordHashTest.php`
+- `PrivatClassTest.php`
+- `PrivatMigrationTest.php`
+- `ReleaseToolTest.php`
+- `RouteBuildTest.php`
+- `RouteMoveTest.php`
+- `RouteParseTest.php`
+- `RouteRegistryTest.php`
+- `RouteWriterTest.php`
+- `SchedulerLockTest.php`
+- `StatsContractTest.php`
+- `StructureTest.php`
+- `ThemeContractTest.php`
+- `ThemeCreationTest.php`
+- `UiAuditTest.php`
+- `UpdateApplyTest.php`
+- `UpdateClientTest.php`
+- `UpdateFetchTest.php`
+- `UpdateGateTest.php`
+- `UpdateMergeTest.php`
+- `UpdateSignTest.php`
+- `UploadContractTest.php`
+- `UploadFallbackTest.php`
+- `UploadFormatTest.php`
+- `UploadIntegrationTest.php`
+- `ViewBridgeSmokeTest.php`
+
+The updater tests and what each holds are listed in `docs/UPDATE.md`, "Tests". A test run trusts the test keys of
+`tests/Fixtures/update/` through `UPDATE_KEYS`, which `tests/Support/test_keys.php` defines before the core.
+
+Contract tests (`CommentNotifyTest`, `CommentReadTest`, `CommentStateTest`, `CommentTargetTest`,
+`CommentThreadTest`, `CommentTrustBoundaryTest`, `CommentWriteTest`, `FeedTest`, `FieldViewTest`, `ForumRightTest`,
+`GeoipReaderTest`, `InputFilterTest`, `InputVarContractTest`, `ListPortionTest`, `StatsContractTest`,
+`VotingViewTest`) drive
+production code through `tests/Support/contract_probe.php`, which boots the real
+core in an isolated CLI process per scenario. Prefer that route over copying an algorithm into a test:
+a replica drifts silently away from the functions it claims to cover.
+
+### Validation
+Directory:
+- `tests/`
+
+Excludes:
+- `tests/Unit`
+- `tests/bootstrap.php`
+
+Current validation test files include:
+- `BlockValidationTest.php`
+- `ConfigValidationTest.php`
+- `ErrorPageContractTest.php`
+- `InsertValidationTest.php`
+- `LanguageValidationTest.php`
+- `ModuleStructureTest.php`
+- `PhpFileFormatTest.php`
+- `TextFileEncodingTest.php`
+- `SchemaConventionTest.php`
+- `SchemaUpdateValidationTest.php`
+- `SecurityValidationTest.php`
+- `SeoSemanticsValidationTest.php`
+- `SetupFileWarningTest.php`
+- `TemplateValidationTest.php`
+
+## Recommended Order
+For focused code work:
+1. run `php -l` on changed PHP files
+2. run relevant PHPUnit
+3. run `phpstan analyse` when the change touches shared logic
+4. run PHP-CS-Fixer dry-run on changed paths when style is relevant
+5. run browser audit scripts when the change touches browser behavior, frontend
+   rendering, or live UI flows
+
+## Notes
+- test names such as `ViewBridgeSmokeTest` are repository filenames
+- the runtime target is `Template`, not `View`
+- run only relevant checks, but never claim a check that was not run

@@ -1,0 +1,38 @@
+{
+    "title": "_LAYOUT_HERO",
+    "note": "_LAYOUT_HERO_INFO",
+    "icon": "image",
+    "group": "base",
+    "order": 1,
+    "frame": false,
+    "fields": [
+        {"key": "over", "label": "_LAYOUT_OVER", "type": "text"},
+        {"key": "title", "label": "_TITLE", "type": "text"},
+        {"key": "accent", "label": "_LAYOUT_ACCENT", "type": "text"},
+        {"key": "title2", "label": "_LAYOUT_LINE2", "type": "text"},
+        {"key": "text", "label": "_TEXT", "type": "textarea"},
+        {"key": "btn", "label": "_LAYOUT_BTN", "type": "text"},
+        {"key": "href", "label": "_LAYOUT_HREF", "type": "url", "for": "btn"},
+        {"key": "btn2", "label": "_LAYOUT_BTN2", "type": "text"},
+        {"key": "href2", "label": "_LAYOUT_HREF2", "type": "url", "for": "btn2"},
+        {"key": "pic", "label": "_LAYOUT_PICRIGHT", "type": "bool", "show": "switch", "tab": "look"},
+        {"key": "photo", "label": "_IMG", "type": "file", "tab": "look", "when": ["pic", "1"]},
+        {"key": "alt", "label": "_LAYOUT_ALT", "type": "text", "tab": "look", "when": ["pic", "1"]},
+        {"key": "focus", "label": "_LAYOUT_FOCUS", "type": "focus", "tab": "look", "when": ["pic", "1"]}
+    ],
+    "make": {
+        "over": "_LAYOUT_OVER",
+        "title": "_TITLE",
+        "accent": "_LAYOUT_HERO_ACC",
+        "title2": "",
+        "text": "_LAYOUT_HERO_TEXT",
+        "btn": "",
+        "href": "",
+        "btn2": "",
+        "href2": "",
+        "pic": true,
+        "photo": "presentation/brand/background-1.png",
+        "alt": "",
+        "focus": "center"
+    }
+}

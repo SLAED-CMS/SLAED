@@ -1,0 +1,12 @@
+<div class="sl-box">
+  <section class="sl-pane">
+    {% include 'fragments/pane-cap.html' with cap %}
+    <div class="sl-pane-body">
+      <ol class="sl-ladder{% if is_extra %} sl-ladder-extra{% endif %}" id="{{ list_id }}">
+        {% for step in steps %}
+        {% include 'fragments/group-step.html' with step %}
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+</div>

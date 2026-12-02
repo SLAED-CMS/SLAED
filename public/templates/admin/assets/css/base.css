@@ -1,0 +1,912 @@
+/* Fonts: the numero sign alone, drawn by a face of the running text, because a mono face squeezes it into one cell */
+@font-face {
+  font-family: "Numero";
+  src: local("Tahoma"), local("Arial"), local("Verdana"), local("Liberation Sans");
+  unicode-range: U+2116;
+}
+
+/* Root variables: the theme API. A new theme repaints this block and nothing below the marker */
+:root {
+  /* Both modes resolve through light-dark() against the used color-scheme, so the scheme is declared here */
+  color-scheme: light dark;
+
+  /* Colour: page, surfaces, borders */
+  --sl-bg: light-dark(#ffffff, #111827);
+  --sl-bg-subtle: light-dark(#f3f4f6, #1a2130);
+  --sl-bg-muted: light-dark(#f4f6f8, #182030);
+  --sl-surface: light-dark(#f7fbfd, #151d2b);
+  --sl-border: light-dark(#e8ebee, #2a3444);
+  --sl-border-strong: light-dark(#cad2da, #3b4757);
+
+  /* Colour: text */
+  --sl-text: light-dark(#111827, #e5e7eb);
+  --sl-text-muted: light-dark(#636976, #9aa4b2);
+  --sl-text-subtle: light-dark(#9ca3af, #6b7684);
+  --sl-text-strong: var(--sl-text);
+
+  /* Colour: brand and status */
+  --sl-primary: light-dark(#0877b1, #38a9de);
+  --sl-primary-strong: light-dark(#1c6e9e, #5cbcea);
+  --sl-primary-muted: light-dark(#8fc5d9, #2b5f7d);
+  --sl-primary-subtle: light-dark(#d9eef6, #16323f);
+  --sl-success: light-dark(#268637, #46c95d);
+  --sl-success-strong: light-dark(#1a6f2b, #6ada7d);
+  --sl-success-subtle: light-dark(#eaf7ed, #14301b);
+  --sl-danger: light-dark(#cd4545, #f06a6a);
+  --sl-danger-strong: light-dark(#ad2a2a, #ff8b8b);
+  --sl-warning: light-dark(#d97706, #f0932b);
+  --sl-warning-strong: light-dark(#b23b0b, #ffb057);
+  --sl-warning-subtle: light-dark(#fff4e5, #3a2a12);
+  --sl-accent: light-dark(#8e44ad, #b370cf);
+  --sl-info-subtle: light-dark(#e8f4fd, #14283a);
+  /* Text on a solid brand fill: white in light, dark in dark, where the ramp reverses and the fill is the bright one */
+  --sl-on-solid: light-dark(#ffffff, #0b1220);
+  --sl-scrim-subtle: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
+  --sl-scrim: color-mix(in srgb, var(--sl-text-strong) 34%, transparent);
+  --sl-scrim-strong: color-mix(in srgb, var(--sl-text-strong) 58%, transparent);
+  /* A translucent wash of the brand colour: a selection, a drop target, a pointed row, over whatever is behind it */
+  --sl-tint: color-mix(in srgb, var(--sl-primary) 10%, transparent);
+  --sl-tint-strong: color-mix(in srgb, var(--sl-primary) 24%, transparent);
+
+  /* Categorical: the monitor series, a set with no order */
+  --sl-chart-up: var(--sl-warning);
+  --sl-chart-down: var(--sl-success);
+  --sl-chart-cpu: var(--sl-danger);
+  --sl-chart-ram: var(--sl-primary);
+
+  /* Control and icon sizes */
+  --sl-size-control: 28px;
+  --sl-size-chip: 26px;
+  --sl-size-tile: 44px;
+  --sl-size-icon-xs: 16px;
+  --sl-size-icon-sm: 18px;
+  --sl-size-icon-md: 24px;
+  --sl-size-icon-lg: 32px;
+  --sl-size-icon-xl: 48px;
+
+  /* Type: the size ladder, and the three line heights every block of text sits on */
+  /* The smallest step reads 12 in both themes and the small one 13: 11 read too small */
+  --sl-font-micro: 12px;
+  --sl-font-small: 13px;
+  --sl-font-body: 14px;
+  --sl-font-h4: 16px;
+  --sl-font-h3: 18px;
+  --sl-font-h2: 20px;
+  --sl-font-h1: 24px;
+  --sl-font-display: 32px;
+  /* The step above every heading: the figure inside a gauge of the cockpit, the largest type the panel carries */
+  --sl-font-hero: 38px;
+  --sl-line-tight: 1.2;
+  --sl-line-normal: 1.45;
+  --sl-line-loose: 1.6;
+  /* The face of code: the mono font each system already carries, so no file is fetched for it */
+  --sl-face-mono: "Numero", ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  /* The face of a quotation: a serif in italic sets the quoted words apart from the running text */
+  --sl-face-quote: Georgia, "Times New Roman", serif;
+  --sl-weight-normal: 400;
+  --sl-weight-medium: 500;
+  --sl-weight-semibold: 600;
+  --sl-weight-bold: 700;
+  --sl-track-wide: 0.4px;
+  /* A figure at the hero step is set tighter than the face spaces it, so the digits read as one number */
+  --sl-track-tight: -1px;
+
+  /* Opacity: the three steps a faded element sits on; 0 and 1 stay neutral */
+  --sl-fade-subtle: 0.8;
+  --sl-fade-muted: 0.55;
+  --sl-fade-disabled: 0.45;
+
+  /* Spacing: the eight measured steps every padding, margin and gap sits on */
+  --sl-space-1: 2px;
+  --sl-space-2: 4px;
+  --sl-space-3: 8px;
+  --sl-space-4: 10px;
+  --sl-space-5: 12px;
+  --sl-space-6: 16px;
+  --sl-space-7: 20px;
+  --sl-space-8: 24px;
+
+  /* Radius: three steps, plus the pill and the circle a shape asks for rather than a scale */
+  --sl-radius-1: 4px;
+  --sl-radius-2: 8px;
+  --sl-radius-3: 12px;
+  --sl-radius-pill: 999px;
+  --sl-radius-circle: 50%;
+
+  /* Shadows */
+  --sl-shadow-color: light-dark(rgba(32, 75, 102, 0.18), rgba(0, 0, 0, 0.62));
+  --sl-shadow-xs: 0 1px 2px light-dark(rgba(32, 75, 102, 0.08), rgba(0, 0, 0, 0.5));
+  --sl-shadow-raised: 0 2px 6px light-dark(rgba(35, 52, 70, 0.12), rgba(0, 0, 0, 0.55));
+  --sl-shadow-float: 0 6px 18px light-dark(rgba(0, 90, 130, 0.18), rgba(0, 0, 0, 0.66));
+  --sl-shadow-inset: inset 0 1px 4px 0 light-dark(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.55));
+  --sl-shadow-focus: 0 0 0 2px light-dark(rgba(11, 135, 201, 0.22), rgba(92, 188, 234, 0.34));
+
+  /* Components: the window canon, one dialog with four axes */
+  --sl-modal-width: 560px;
+  --sl-modal-height: 42px;
+  --sl-modal-gap: 24px;
+  --sl-modal-pad-x: 20px;
+
+  /* Components */
+  --sl-btn-shadow:
+    0 2px 4px light-dark(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.7)), inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.05)),
+    inset 0 -1px 0 light-dark(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.55));
+  /* A solid bar reads its own fill, the light tone under a 70% shade in dark, where the tone tokens turn into glaring tints */
+  --sl-solid-bg: linear-gradient(
+    to bottom,
+    light-dark(var(--sl-primary-strong), #144d6f) 0%,
+    light-dark(var(--sl-primary-strong), #144d6f) 48%,
+    light-dark(var(--sl-primary), #06537c) 100%
+  );
+  --sl-solid-border: light-dark(var(--sl-primary-strong), #1c6e9e);
+  --sl-solid-text: light-dark(var(--sl-on-solid), #ffffff);
+  --sl-solid-shadow: 0 2px 4px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  --sl-solid-good-bg: linear-gradient(
+    to bottom,
+    light-dark(var(--sl-success), #1b5e27) 0%,
+    light-dark(var(--sl-success), #1b5e27) 48%,
+    light-dark(var(--sl-success-strong), #165a22) 100%
+  );
+  --sl-solid-good-border: light-dark(var(--sl-success-strong), #1f8031);
+  --sl-solid-warn-bg: linear-gradient(
+    to bottom,
+    light-dark(var(--sl-warning), #985304) 0%,
+    light-dark(var(--sl-warning), #985304) 48%,
+    light-dark(var(--sl-warning-strong), #882e08) 100%
+  );
+  --sl-solid-warn-border: light-dark(var(--sl-warning-strong), #c2410c);
+  --sl-solid-bad-bg: linear-gradient(
+    to bottom,
+    light-dark(var(--sl-danger), #8f3030) 0%,
+    light-dark(var(--sl-danger), #8f3030) 48%,
+    light-dark(var(--sl-danger-strong), #8b2525) 100%
+  );
+  --sl-solid-bad-border: light-dark(var(--sl-danger-strong), #c73535);
+  /* A link glyph on a solid band, in hand */
+  --sl-solid-link-text: light-dark(var(--sl-primary-subtle), #d9eef6);
+  /* The beam that crosses a solid head: how wide the shaft is, how long one cycle takes, and its light */
+  --sl-beam-width: 34%;
+  --sl-beam-dur: calc(7s * var(--sl-time-scale));
+  --sl-fav-dur: calc(0.55s * var(--sl-time-scale));
+  /* The overshoot a pressed button pops its icon with: a curve leaving the 0-1 range is a different kind of motion */
+  --sl-fav-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* The burst of a pressed button: the ring, its share of the brand colour and two spark sets, one per pseudo-element */
+  --sl-fav-ring: 14px;
+  --sl-fav-mix: 60%;
+  --sl-fav-shadow:
+    13px -13px var(--sl-warning), -13px -13px var(--sl-primary), 15px 7px var(--sl-warning);
+  --sl-spark-shadow:
+    -15px 7px var(--sl-primary), 10px 14px var(--sl-warning), -10px 14px var(--sl-primary);
+  --sl-beam-bg: rgba(255, 255, 255, 0.42);
+  /* The light that follows the pointer over the page */
+  --sl-pointer-width: 300px;
+  --sl-panel-shadow: 0 1px 3px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.4));
+  --sl-panel-height: 32px;
+  --sl-pager-height: 30px;
+  --sl-placeholder-height: 64px;
+  --sl-field-bg: var(--sl-bg);
+  --sl-field-border: var(--sl-border-strong);
+  --sl-field-radius: var(--sl-radius-1);
+  --sl-field-text: var(--sl-text-muted);
+  --sl-field-ring: light-dark(rgba(11, 135, 201, 0.22), rgba(92, 188, 234, 0.34));
+  --sl-field-shadow:
+    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.06)), 0 1px 1px light-dark(rgba(43, 87, 112, 0.08), rgba(0, 0, 0, 0.45));
+
+  /* Motion: the switch every duration is multiplied by, three durations and two curves; the property a transition animates stays literal */
+  --sl-time-scale: 1;
+  --sl-time-fast: calc(0.15s * var(--sl-time-scale));
+  --sl-time-base: calc(0.2s * var(--sl-time-scale));
+  --sl-time-slow: calc(0.35s * var(--sl-time-scale));
+  --sl-ease-out: ease;
+  --sl-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layers in overlap order: a value between two of them is a missing step, never a number picked to win */
+  --sl-z-base: 0;
+  --sl-z-raised: 1;
+  --sl-z-overlay: 3;
+  --sl-z-dropdown: 30;
+  --sl-z-sticky: 40;
+  --sl-z-popover: 1000;
+  --sl-z-modal: 3000;
+  --sl-z-toast: 10000;
+
+  /* Gradients: each one at a single address, its stops read from the colour tokens */
+  --sl-grad-line: linear-gradient(
+    90deg,
+    light-dark(rgba(208, 240, 254, 0), rgba(60, 100, 140, 0)) 0%,
+    light-dark(rgba(208, 240, 254, 0.35), rgba(60, 100, 140, 0.35)) 10%,
+    light-dark(rgba(138, 183, 216, 0.68), rgba(100, 145, 185, 0.68)) 28%,
+    light-dark(rgba(79, 122, 166, 0.9), rgba(130, 180, 220, 0.9)) 44%,
+    light-dark(#174372, #a8d6f5) 47.5%,
+    light-dark(#174372, #a8d6f5) 52.5%,
+    light-dark(rgba(79, 122, 166, 0.9), rgba(130, 180, 220, 0.9)) 56%,
+    light-dark(rgba(138, 183, 216, 0.68), rgba(100, 145, 185, 0.68)) 72%,
+    light-dark(rgba(208, 240, 254, 0.35), rgba(60, 100, 140, 0.35)) 90%,
+    light-dark(rgba(208, 240, 254, 0), rgba(60, 100, 140, 0)) 100%
+  );
+  /* The stripe alpha is bound by the white text of the footer band: 8% over its bottom stop reads 4.26:1 */
+  --sl-grad-stripe:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.04) 0,
+      rgba(255, 255, 255, 0.04) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    linear-gradient(
+      to bottom,
+      light-dark(var(--sl-primary-strong), #144d6f) 0%,
+      light-dark(var(--sl-primary), #06537c) 100%
+    );
+  --sl-grad-progress-1: linear-gradient(to top, light-dark(#00adee, #5cc6f0) 10%, var(--sl-progress-1) 90%);
+  --sl-grad-progress-2: linear-gradient(to top, light-dark(#8fc857, #a9d97a) 10%, var(--sl-progress-2) 90%);
+  --sl-grad-progress-3: linear-gradient(to top, light-dark(#faa51a, #ffbe7a) 10%, var(--sl-progress-3) 90%);
+  --sl-grad-progress-4: linear-gradient(to top, light-dark(#dd5f5f, #f08c8c) 10%, var(--sl-progress-4) 90%);
+  --sl-grad-progress-5: linear-gradient(to top, light-dark(#bf5fdd, #d494ea) 10%, var(--sl-progress-5) 90%);
+
+  /* Categorical: the five level-meter tones; a poll cycles them by option number, so none carries a rank */
+  --sl-progress-1: light-dark(#0078a5, #33a6cf);
+  --sl-progress-2: light-dark(#5c9425, #8cc44f);
+  --sl-progress-3: light-dark(#f47a20, #ffa054);
+  --sl-progress-4: light-dark(#a92c2c, #e06666);
+  --sl-progress-5: light-dark(#8c2ca9, #c06fdd);
+
+  /* Components: the level meter track. The fill takes the track less its own hairline on each side */
+  --sl-progress-bg: light-dark(#f4f6f8, #182030);
+  --sl-progress-border: light-dark(#e8ebee, #2a3444);
+  --sl-progress-radius: var(--sl-radius-1);
+  --sl-progress-height: 10px;
+
+  /* Components: the header rule, its bright centre over the brand column rather than the middle of the page */
+  --sl-header-bg: linear-gradient(
+    90deg,
+    light-dark(rgba(208, 240, 254, 0), rgba(60, 100, 140, 0)) 0%,
+    light-dark(rgba(208, 240, 254, 0.18), rgba(60, 100, 140, 0.18)) 2%,
+    light-dark(rgba(138, 183, 216, 0.38), rgba(100, 145, 185, 0.38)) 4.5%,
+    light-dark(rgba(79, 122, 166, 0.72), rgba(130, 180, 220, 0.72)) 6.5%,
+    light-dark(#174372, #a8d6f5) 8.8%,
+    light-dark(#174372, #a8d6f5) 11.4%,
+    light-dark(rgba(79, 122, 166, 0.72), rgba(130, 180, 220, 0.72)) 13.8%,
+    light-dark(rgba(138, 183, 216, 0.38), rgba(100, 145, 185, 0.38)) 18%,
+    light-dark(rgba(208, 240, 254, 0.22), rgba(60, 100, 140, 0.22)) 34%,
+    light-dark(rgba(208, 240, 254, 0.24), rgba(60, 100, 140, 0.24)) 56%,
+    light-dark(rgba(208, 240, 254, 0.22), rgba(60, 100, 140, 0.22)) 76%,
+    light-dark(rgba(208, 240, 254, 0.2), rgba(60, 100, 140, 0.2)) 90%,
+    light-dark(rgba(208, 240, 254, 0.12), rgba(60, 100, 140, 0.12)) 96%,
+    light-dark(rgba(208, 240, 254, 0.08), rgba(60, 100, 140, 0.08)) 100%
+  );
+
+  /* Layout: the widest the page shell ever grows, and the column of its menu */
+  --sl-layout-container: 1440px;
+  --sl-layout-sidebar: 300px;
+
+  /* Components: the focus ring; a status ring mixes its colour at the same alpha, never a fourth spelling */
+  --sl-ring-width: 2px;
+  --sl-ring-gap: 2px;
+  --sl-ring-mix: 30%;
+  --sl-ring-bg: color-mix(in srgb, var(--sl-primary-strong) var(--sl-ring-mix), transparent);
+
+  /* Components: the animation durations of one element; the modal opens and closes on a transition step instead */
+  --sl-dial-dur: calc(0.05s * var(--sl-time-scale));
+  --sl-row-dur: calc(0.9s * var(--sl-time-scale));
+  --sl-led-dur: calc(2s * var(--sl-time-scale));
+  --sl-alert-dur: calc(1.8s * var(--sl-time-scale));
+  --sl-skel-dur: calc(1.2s * var(--sl-time-scale));
+  --sl-flash-dur: calc(5s * var(--sl-time-scale));
+  --sl-modal-dur: calc(0.22s * var(--sl-time-scale));
+  /* Panel motion: a light round a frame under the hand, a home tile or a part of a ground rising, a press spreading, a chart drawn, an arc filling and a changed figure lighting */
+  --sl-aurora-dur: calc(5.4s * var(--sl-time-scale));
+  --sl-ripple-dur: calc(0.65s * var(--sl-time-scale));
+  --sl-graph-dur: calc(1.2s * var(--sl-time-scale));
+  --sl-knob-dur: calc(1.4s * var(--sl-time-scale));
+  /* A running figure, one series in both themes: how long it runs, which setFigureRun() of slaed.js reads off its flare, the colour it runs in and its glow */
+  --sl-figure-dur: calc(0.9s * var(--sl-time-scale));
+  --sl-figure-text: var(--sl-success-strong);
+  --sl-figure-shadow: 0 0 var(--sl-space-5) var(--sl-success);
+  /* The series of the panel: the lamps of a window head fading in turn */
+  --sl-pane-dur: calc(2.8s * var(--sl-time-scale));
+  /* The window of the series: its frame, its ground, a gradient down the whole window under a head whose own ground is clear, its inset and its shade */
+  --sl-pane-border: var(--sl-border);
+  --sl-pane-radius: var(--sl-radius-2);
+  --sl-pane-bg: linear-gradient(var(--sl-surface), var(--sl-bg));
+  --sl-pane-cap-bg: linear-gradient(transparent, transparent);
+  --sl-pane-pad-x: var(--sl-space-4);
+  --sl-pane-pad-y: var(--sl-space-3);
+  --sl-pane-shadow: var(--sl-shadow-xs);
+  /* The overshoot a dialog opens with: a curve leaving the 0-1 range is a different kind of motion, not a ladder step */
+  --sl-modal-ease: cubic-bezier(0.34, 1.3, 0.64, 1);
+  /* The overshoot of an alert: a flash springs onto its place, a success tick lands; the installer, the screensaver badge, a home tile and a cockpit arc land on it too */
+  --sl-alert-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* The installer card: the beat its stops move to, every motion of it measured in that beat */
+  --sl-setup-dur: calc(0.5s * var(--sl-time-scale));
+  /* The screensaver: the logo wakes from its shadow, the release badge springs, pops and shines, the ground fades under the page */
+  --sl-phx-dur: calc(0.8s * var(--sl-time-scale));
+  --sl-phx-badge-dur: calc(0.5s * var(--sl-time-scale));
+  --sl-phx-pop-dur: calc(1s * var(--sl-time-scale));
+  --sl-phx-shine-dur: calc(0.9s * var(--sl-time-scale));
+  --sl-phx-ground-dur: calc(0.4s * var(--sl-time-scale));
+
+  /* Components: geometry, tints and shadows. A figure sizing a control, a panel or a column has one address here */
+  --sl-alert-height: 40px;
+  --sl-alert-border: 4px;
+  /* The action of an alert is a chip: under the hand a ring of the alert tone this wide, and the share of a tone its ring and a quiet disc carry */
+  --sl-alert-act-ring: 3px;
+  --sl-alert-act-mix: 18%;
+  --sl-arrow-width: 8px;
+  --sl-bar-shadow:
+    0 1px 3px light-dark(rgba(43, 87, 112, 0.18), rgba(0, 0, 0, 0.58)), inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.06));
+  --sl-brand-width: 256px;
+  --sl-brand-height: 90px;
+  --sl-btn-width: 80px;
+  --sl-btn-mini-width: 44px;
+  --sl-check-width: 16px;
+  --sl-check-height: 16px;
+  --sl-check-ring:
+    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.07)), 0 0 0 var(--sl-ring-width) light-dark(rgba(11, 135, 201, 0.08), rgba(92, 188, 234, 0.14));
+  --sl-check-shadow:
+    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04)), 0 1px 2px light-dark(rgba(43, 87, 112, 0.18), rgba(0, 0, 0, 0.58));
+  --sl-chip-height: 20px;
+  --sl-chip-width: 20px;
+  /* The tint reads the chip's own colour, so one declaration serves every tone the chip is painted in */
+  --sl-chip-bg: color-mix(in srgb, currentColor 13%, transparent);
+  --sl-col-id-width: 42px;
+  --sl-col-check-width: var(--sl-size-icon-xs);
+  --sl-col-author-width: 100px;
+  --sl-col-status-width: 96px;
+  --sl-col-actions-width: var(--sl-size-icon-lg);
+  /* The release badge of the screensaver: a warm pill, the glow of a glint and the light that runs over it, white in both modes */
+  --sl-phx-badge-bg: linear-gradient(to right, var(--sl-warning-strong), var(--sl-danger));
+  --sl-phx-badge-shadow: 0 0 18px color-mix(in srgb, var(--sl-warning) var(--sl-knob-mix), transparent);
+  --sl-phx-shine-bg: linear-gradient(100deg, transparent 30%, #fff 50%, transparent 70%);
+  --sl-col-date-width: 128px;
+  --sl-col-count-width: 88px;
+  --sl-col-sent-width: 144px;
+  --sl-col-ip-width: 150px;
+  --sl-col-ip-height: 24px;
+  --sl-col-lang-width: 58px;
+  /* A code block opens folded to this height when it is long: twenty of its lines */
+  --sl-code-max-height: 20lh;
+  --sl-col-module-width: 88px;
+  --sl-count-height: 22px;
+  --sl-row-border: 2px;
+  --sl-editor-height: 250px;
+  --sl-editor-max-height: 50vh;
+  /* The command capsule of an editor beside its tab: wider than this it scrolls instead of pushing the tab off its line */
+  --sl-capsule-max-width: 60%;
+  --sl-editor-mode-height: 28px;
+  --sl-editor-tab-height: 24px;
+  --sl-editor-tab-width: 70px;
+  --sl-emoji-max-height: 420px;
+  --sl-emoji-grid-height: 292px;
+  --sl-emoji-full-gap: 150px;
+  --sl-empty-width: 440px;
+  --sl-field-min-height: 180px;
+  --sl-field-mix: 8%;
+  --sl-flash-height: 160px;
+  /* The countdown of a flash is a ring round its tick: how thick the ring is, and how much of the tone its track carries */
+  --sl-flash-ring: 3px;
+  --sl-flash-mix: 16%;
+  /* The keys of the admin block are washed in their own tone: the ground carries this much of it, the border three times, a pointer twice */
+  --sl-adm-mix: 8%;
+  /* The floating menu: a round app is one tile, the light end of its disc keeps this much of its tone, a pop stops at this size */
+  --sl-dock-height: var(--sl-size-tile);
+  --sl-dock-gap: var(--sl-space-3);
+  --sl-dock-mix: 62%;
+  --sl-dock-max-width: 340px;
+  --sl-dock-max-height: min(72vh, 560px);
+  --sl-fm-as-height: 30px;
+  --sl-fm-bar-width: 250px;
+  --sl-fm-body-height: 56vh;
+  --sl-fm-busy-bg: color-mix(in srgb, var(--sl-bg) 74%, transparent);
+  --sl-fm-drop-height: 140px;
+  --sl-fm-edit-height: 420px;
+  --sl-fm-empty-width: 440px;
+  --sl-fm-field-height: 34px;
+  --sl-fm-filter-height: 28px;
+  --sl-fm-kind-bg: color-mix(in srgb, var(--sl-bg) 88%, transparent);
+  --sl-fm-kind-height: 17px;
+  --sl-fm-mode-width: 28px;
+  --sl-fm-panel-height: 420px;
+  --sl-fm-pick-width: 24px;
+  --sl-fm-pick-height: 24px;
+  --sl-fm-pick-bg: color-mix(in srgb, var(--sl-bg) 88%, transparent);
+  --sl-fm-preview-height: 132px;
+  --sl-fm-props-height: 108px;
+  --sl-fm-quota-height: 6px;
+  --sl-fm-row-height: 32px;
+  --sl-fm-row-width: 44px;
+  --sl-fm-search-height: 32px;
+  --sl-fm-search-width: 130px;
+  --sl-fm-sep-height: 18px;
+  --sl-fm-split-height: 470px;
+  --sl-fm-thumb-width: 30px;
+  --sl-fm-thumb-height: 24px;
+  --sl-fm-tile-height: 74px;
+  --sl-footer-height: 58px;
+  --sl-footer-border: light-dark(var(--sl-primary), #0877b1);
+  --sl-footer-shadow: 0 1px 0 light-dark(rgba(255, 255, 255, 0.25), rgba(0, 0, 0, 0.35));
+  --sl-form-width: 545px;
+  --sl-form-label-width: 160px;
+  /* The one column of labels of a form in a side panel, narrower than the label of a page form */
+  --sl-form-side-width: 112px;
+  /* The inspector of the site builder, the column at the right of its screen */
+  --sl-builder-width: 360px;
+  /* The schema of a section on a card of the library of the site builder */
+  --sl-builder-thumb-width: 96px;
+  --sl-builder-thumb-height: 56px;
+  /* The choice of a page in the top bar of the site builder, wide enough for the title of a page */
+  --sl-builder-pick-width: 170px;
+  /* The width a gauge of the home cockpit grows to; the lamp in their row is a step larger */
+  --sl-gauge-width: 150px;
+  /* The one share of its tone every glow of the panel carries: bars, rings, the lamp, dots, traces and flares; a ring of focus or a tint is not a glow */
+  --sl-knob-mix: 50%;
+  /* The light that runs round the frame of a block under the hand: the line it burns on, the share of the frame it covers, the colour it starts in and the one of its head; --sl-aurora-dur at 0s turns it off */
+  --sl-aurora-width: 1px;
+  --sl-aurora-mix: 20%;
+  --sl-aurora-border: var(--sl-primary);
+  --sl-aurora-ring: var(--sl-accent);
+  /* The glass of the lamp: gloss, a shaded rim and a disc a step off the plate give a light page the volume a dark one has from its gloss */
+  --sl-gauge-bg:
+    radial-gradient(ellipse 62% 34% at 50% 12%, light-dark(var(--sl-bg), var(--sl-beam-bg)), transparent 72%),
+    radial-gradient(circle at 50% 22%, transparent 50%, light-dark(var(--sl-shadow-color), transparent) 100%),
+    radial-gradient(circle at 50% 30%, light-dark(var(--sl-bg-subtle), var(--sl-bg)), light-dark(var(--sl-bg-muted), var(--sl-surface)) 60%,
+      light-dark(var(--sl-border), var(--sl-bg-subtle)));
+  --sl-gauge-shadow:
+    drop-shadow(0 var(--sl-space-3) var(--sl-space-6) var(--sl-shadow-color))
+    drop-shadow(0 var(--sl-space-4) var(--sl-space-7) light-dark(var(--sl-shadow-color), transparent))
+    drop-shadow(0 var(--sl-space-1) var(--sl-space-2) light-dark(var(--sl-shadow-color), transparent));
+  --sl-graph-height: 285px;
+  /* The floor of a chart drawn by the series and the room of the figures of its scale at its left */
+  --sl-graph-min-height: 240px;
+  --sl-graph-pad-x: 40px;
+  /* The strip of the months of an archive with the years under its bars */
+  --sl-archive-height: 96px;
+  /* The width under which a tile of figures takes the next row */
+  --sl-metric-min-width: 150px;
+  /* A painted group name keeps the hue of its group, taken from its parent, and the lightness its scheme reads: 4.5:1 for any stored colour */
+  --sl-group-text: light-dark(oklch(from currentColor min(l, 0.5) c h), oklch(from currentColor max(l, 0.7) c h));
+  --sl-header-height: 72px;
+  /* The module tile paints its border and its ground from its own colour, which is what makes one rule serve four tones */
+  --sl-ico-bg: color-mix(in srgb, currentColor 10%, var(--sl-bg));
+  --sl-ico-border: color-mix(in srgb, currentColor 26%, var(--sl-border));
+  --sl-item-height: 38px;
+  /* The ladder of the groups: its rail, the ring of a node, the share bar and how much of the group colour the bar carries */
+  --sl-ladder-width: 2px;
+  --sl-ladder-ring: 3px;
+  --sl-ladder-bar-height: 6px;
+  --sl-ladder-bar-mix: 70%;
+  --sl-lang-shadow: inset 1px 0 0 light-dark(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.05));
+  --sl-led-width: 12px;
+  --sl-led-height: 12px;
+  --sl-led-border: 2px;
+  --sl-led-ring: 6px;
+  --sl-led-shadow: 0 0 0 var(--sl-led-ring) transparent;
+  --sl-donut-width: 76px;
+  --sl-donut-height: 76px;
+  /* The thickness of the session ring, which is the donut less its hole, halved */
+  --sl-donut-ring: 8px;
+  --sl-login-width: 420px;
+  --sl-login-max-width: 390px;
+  --sl-login-header-height: 104px;
+  --sl-login-footer-height: 34px;
+  /* The installer widens the login card for its forms, its run leads the progress line with a glowing head, and its last stop carries a seal */
+  --sl-setup-width: 480px;
+  --sl-setup-shadow: 0 0 10px 3px color-mix(in srgb, var(--sl-primary) var(--sl-knob-mix), transparent);
+  --sl-setup-seal-width: 72px;
+  --sl-menu-height: 36px;
+  --sl-modal-act-width: var(--sl-size-control);
+  --sl-modal-act-height: var(--sl-size-control);
+  --sl-modal-act-bg: color-mix(in srgb, currentColor 13%, transparent);
+  --sl-modal-btn-width: 116px;
+  --sl-modal-btn-height: 32px;
+  /* How much of the tone the pressed main button keeps; the rest is the page text colour, which inverts with the mode */
+  --sl-modal-btn-mix: 86%;
+  --sl-modal-border: 3px;
+  --sl-module-head-height: 41px;
+  --sl-monitor-table-width: 45%;
+  --sl-msg-width: 460px;
+  --sl-msg-brand-width: 240px;
+  --sl-popover-min-width: 220px;
+  --sl-popover-max-width: 520px;
+  --sl-popover-shadow: 0 6px 14px var(--sl-shadow-color);
+  --sl-rail-width: 3px;
+  --sl-rail-max-width: 150px;
+  --sl-ratings-width: 4ch;
+  --sl-row-bg: color-mix(in srgb, var(--sl-success) 25%, transparent);
+  --sl-search-min-width: 120px;
+  --sl-search-max-width: 220px;
+  /* The plain segmented switch: a sunken track, cells over it and a raised plate under the chosen one; a line round the plate and round the track in both schemes */
+  --sl-seg-height: var(--sl-size-control);
+  --sl-seg-pad-x: 0;
+  --sl-seg-pad-y: 0;
+  --sl-seg-bg: var(--sl-bg-muted);
+  --sl-seg-border: light-dark(var(--sl-border-strong), var(--sl-border));
+  --sl-seg-shadow: var(--sl-shadow-inset), inset 0 0 0 1px var(--sl-seg-border);
+  --sl-seg-text: var(--sl-text-muted);
+  --sl-seg-knob-bg: var(--sl-bg);
+  --sl-seg-knob-text: var(--sl-text);
+  --sl-seg-knob-shadow: var(--sl-shadow-raised), inset 0 0 0 1px var(--sl-border-strong);
+  --sl-select-width: 350px;
+  --sl-mode-width: var(--sl-set-width);
+  --sl-mode-height: var(--sl-size-control);
+  --sl-set-width: 220px;
+  /* A list that picks several options grows up to this height, and a longer one scrolls inside it */
+  --sl-select-height: 240px;
+  --sl-shot-max-height: min(62vh, 460px);
+  --sl-shot-side-height: 40vh;
+  --sl-skel-height: 24px;
+  --sl-skel-width: 54%;
+  --sl-skel-row-height: 10px;
+  --sl-skel-tile-height: 78px;
+  --sl-sort-width: 10px;
+  --sl-switch-bg: color-mix(in srgb, var(--sl-primary) 35%, var(--sl-bg));
+  /* The switch is the segmented switch of two answers and reads its tokens; this is the least width it takes */
+  --sl-switch-width: 58px;
+  /* Components: the extended statistics panel - ring, arc, dimension bar and figure columns */
+  --sl-statx-max-width: 120px;
+  --sl-statx-ring: 12px;
+  --sl-statx-height: 8px;
+  --sl-statx-min-width: 40px;
+  --sl-t-icon-width: 32px;
+  --sl-tab-height: 26px;
+  --sl-table-height: 30px;
+  --sl-toolbar-height: 36px;
+  --sl-toolbar-min-height: 42px;
+  --sl-toolbar-row-height: 34px;
+  --sl-tree-width: 22px;
+  /* The own-colour swatch: a hue wheel with the chosen value in its eye */
+  --sl-wheel-bg: conic-gradient(#e5484d, #ffd170, #26d927, #81cafb, #2e8fff, #8800ff, #e5484d);
+  --sl-wheel-eye-width: 12px;
+  --sl-wrap-height: 22px;
+  --sl-wrap-shadow: 0 2px 6px light-dark(rgba(41, 86, 109, 0.28), rgba(0, 0, 0, 0.7));
+}
+
+/* Motion off: the reduced-motion setting and the option of the panel set the one switch every duration of the API block is multiplied by */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sl-time-scale: 0;
+  }
+}
+
+:root[data-sl-still] {
+  --sl-time-scale: 0;
+}
+
+/* --- end tokens --- */
+
+/* The mode switch: data-theme is light, dark or auto; any other value or none follows the operating system */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Navigation: an in-page anchor, the link back to #top among them, scrolls smoothly unless the reader asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-sl-still]) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Reset: the attribute wins over every class, because a component setting display would otherwise keep on the screen what the page has taken off it */
+[hidden] {
+  display: none !important;
+}
+
+/* Reset: base element styles and box defaults */
+html,
+body,
+div,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+pre,
+form,
+p,
+blockquote,
+input {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100%;
+  background: var(--sl-primary-subtle);
+  background: linear-gradient(
+    180deg,
+    var(--sl-primary-muted) 0%,
+    var(--sl-primary-subtle) 52%,
+    var(--sl-surface) 100%
+  );
+}
+
+body {
+  min-height: 100vh;
+  background: transparent;
+}
+
+body,
+select,
+input,
+textarea,
+button {
+  font-family: Tahoma, Arial, Verdana, sans-serif, system-ui;
+  font-size: var(--sl-font-body);
+  line-height: var(--sl-line-tight);
+  color: var(--sl-text);
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: var(--sl-weight-bold);
+  line-height: var(--sl-line-tight);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  font-size: var(--sl-font-h1);
+  margin: 0;
+  display: block;
+  color: var(--sl-text);
+}
+
+h2 {
+  font-size: var(--sl-font-h2);
+  margin: 0;
+  display: block;
+  color: var(--sl-primary-strong);
+}
+
+h3 {
+  font-size: var(--sl-font-h3);
+  margin: 0;
+  display: block;
+  color: var(--sl-text);
+}
+
+h4 {
+  font-size: var(--sl-font-h4);
+  margin: 0;
+  display: block;
+  color: var(--sl-text);
+}
+
+h5 {
+  font-size: var(--sl-font-body);
+  margin: 0;
+  display: block;
+  color: var(--sl-primary-strong);
+}
+
+p {
+  margin-bottom: var(--sl-space-2);
+}
+
+hr {
+  margin-top: var(--sl-space-3);
+  margin-bottom: var(--sl-space-3);
+  border: 0;
+  border-top: 1px solid var(--sl-border);
+}
+
+/* The type is left to the browser: a list-style shorthand would reset it and flatten a nested list's mark back to a disc */
+ul {
+  padding-left: var(--sl-space-6);
+  list-style-position: outside;
+  list-style-image: none;
+}
+
+ol {
+  padding-left: var(--sl-space-8);
+  list-style: decimal outside;
+}
+
+legend {
+  color: var(--sl-primary-strong);
+  font-weight: var(--sl-weight-bold);
+  padding: var(--sl-space-3);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-1);
+}
+
+fieldset {
+  overflow: auto;
+  padding: var(--sl-space-3);
+  margin: var(--sl-space-3);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-1);
+}
+
+/* Links: default anchor colors and hover */
+a {
+  color: var(--sl-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  cursor: pointer;
+  color: var(--sl-primary-strong);
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: var(--sl-ring-width) solid var(--sl-ring-bg);
+  outline-offset: var(--sl-ring-gap);
+}
+
+a img {
+  border: 0 none;
+}
+
+/* Forms: inputs, textarea, select */
+input,
+textarea,
+select {
+  min-height: var(--sl-size-control);
+  background: var(--sl-surface);
+  color: var(--sl-text-muted);
+  border: 1px solid var(--sl-border-strong);
+  border-radius: var(--sl-radius-1);
+  transition:
+    background-color var(--sl-time-base) var(--sl-ease-out),
+    border-color var(--sl-time-base) var(--sl-ease-out),
+    box-shadow var(--sl-time-base) var(--sl-ease-out);
+}
+
+/* A one-line field is the control height of the theme wherever it stands, its border inside that height */
+input:where(
+    :not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="radio"]):not(
+        [type="checkbox"]
+      ):not([type="file"]):not([type="hidden"]):not([type="range"]):not([type="color"]):not([type="image"])
+  ),
+select:where(:not([multiple]):not([size])) {
+  box-sizing: border-box;
+  height: var(--sl-size-control);
+}
+
+input:where(
+    :not([type="button"]):not([type="submit"]):not([type="reset"]):not(
+        [type="radio"]
+      ):not([type="checkbox"]):not([type="file"]):not([type="hidden"]):not(
+        :disabled
+      )
+  ):hover,
+textarea:where(:not(:disabled)):hover,
+select:where(:not(:disabled)):hover {
+  background-color: var(--sl-bg);
+  border-color: var(--sl-primary-muted);
+  box-shadow: 0 0 0 var(--sl-ring-width) color-mix(in srgb, var(--sl-primary-strong) var(--sl-field-mix), transparent);
+}
+
+input:user-invalid,
+textarea:user-invalid,
+select:user-invalid {
+  border-color: var(--sl-danger);
+}
+
+input:user-invalid:focus,
+textarea:user-invalid:focus,
+select:user-invalid:focus {
+  border-color: var(--sl-danger);
+  box-shadow: 0 0 0 var(--sl-ring-width) color-mix(in srgb, var(--sl-danger) var(--sl-ring-mix), transparent);
+}
+
+input:user-valid:required:focus,
+textarea:user-valid:required:focus,
+select:user-valid:required:focus {
+  border-color: var(--sl-success);
+  box-shadow: 0 0 0 var(--sl-ring-width) color-mix(in srgb, var(--sl-success) var(--sl-ring-mix), transparent);
+}
+
+input[placeholder] {
+  text-overflow: ellipsis;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  min-height: 0;
+  line-height: var(--sl-line-tight);
+  margin: 0 var(--sl-space-1) var(--sl-space-1) 0;
+  vertical-align: middle;
+  accent-color: var(--sl-primary);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--sl-primary-strong);
+  box-shadow: 0 0 0 var(--sl-ring-width) var(--sl-ring-bg);
+}
+
+input,
+textarea,
+select {
+  outline: none;
+}
+
+/* Code reads in the face of code wherever it stands: inline, in a block, as a key or as the output of a program */
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--sl-face-mono);
+}
+
+/* Blockquote: quoted text framing */
+blockquote {
+  background: var(--sl-bg);
+  border-left: 1px solid var(--sl-border-strong);
+  border-right: 1px solid var(--sl-border-strong);
+  color: var(--sl-text-muted);
+  font-family: var(--sl-face-quote);
+  font-style: italic;
+  margin: var(--sl-space-2);
+  padding: var(--sl-space-2);
+  border-radius: var(--sl-radius-2);
+}
+
+blockquote::before {
+  color: var(--sl-border-strong);
+  content: "\201c";
+  font-size: var(--sl-font-display);
+  line-height: 0.1em;
+  margin-right: var(--sl-space-3);
+  vertical-align: -0.4em;
+}
+
+blockquote::after {
+  color: var(--sl-border-strong);
+  content: "\201d";
+  font-size: var(--sl-font-display);
+  line-height: 0.1em;
+  margin-left: var(--sl-space-2);
+  vertical-align: -0.4em;
+}
+
+blockquote > p:first-child {
+  display: inline;
+}
+
+/* Attachments: parser [attach] thumbnails and full-size images, framing and alignment modifiers */
+.sl-attach {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 var(--sl-space-3) var(--sl-space-3) 0;
+}
+
+.sl-attach img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.sl-attach-left {
+  float: left;
+}
+
+.sl-attach-right {
+  float: right;
+  margin: 0 0 var(--sl-space-3) var(--sl-space-3);
+}
+
+.sl-attach-center {
+  display: block;
+  float: none;
+  margin: 0 auto var(--sl-space-3);
+}

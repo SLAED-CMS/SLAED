@@ -1,0 +1,455 @@
+<?php
+# Author: Eduard Laas
+# 2005 - 2026 SLAED
+# License: MIT
+# Website: slaed.net
+
+if (!defined('ADMIN_FILE') || !isAdmin(true)) die('Illegal file access');
+
+# The filter of the moderation list as the request carries it, the modules it is checked against and the addresses that keep it
+function getCommentsFilter(string $src = 'get'): array {
+    global $com;
+    $mods = $com->getModuleList();
+    $modul = strtolower(getVar($src, 'modul', 'var'));
+    if (!in_array($modul, $mods, true)) $modul = '';
+    $search = getVar($src, 'search', 'num', 2);
+    $search = ($search >= 1 && $search <= 5) ? $search : 2;
+    $chng = trim(getVar($src, 'chng'));
+    $status = getVar($src, 'status', 'num') ? 1 : 0;
+    $num = max(1, intval(getVar($src, 'num', 'num', 1)));
+    $base = 'name=comments'.(($modul !== '') ? '&modul='.rawurlencode($modul) : '').'&search='.$search.(($chng !== '') ? '&chng='.rawurlencode($chng) : '');
+    $cur = $base.($status ? '&status=1' : '');
+    return ['mods' => $mods, 'modul' => $modul, 'search' => $search, 'chng' => $chng, 'status' => $status, 'num' => $num, 'base' => $base, 'cur' => $cur,
+        'back' => $cur.(($num > 1) ? '&num='.$num : '')];
+}
+
+function getCommentsSearch(array $flt, bool $part): string {
+    global $afile, $tpl;
+    $mods = [['value_attr' => '', 'label_text' => _ALL, 'is_selected' => $flt['modul'] === '']];
+    foreach ($flt['mods'] as $one) $mods[] = ['value_attr' => $one, 'label_text' => getModuleTitle($one), 'is_selected' => $flt['modul'] === $one];
+    $finds = [];
+    foreach ([1 => _ID, 2 => _COMMENT, 3 => _POSTEDBY, 4 => _MODUL, 5 => _IP] as $key => $label) {
+        $finds[] = ['value_attr' => (string)$key, 'label_text' => $label, 'is_selected' => $flt['search'] === $key];
+    }
+    return $tpl->getHtmlFrag('list-filter', [
+        'action_url' => $afile.'.php',
+        'label' => _SEARCH,
+        'is_part' => $part,
+        'hidden' => array_values(array_filter([
+            ['nameattr' => 'name', 'valueattr' => 'comments'],
+            $flt['status'] ? ['nameattr' => 'status', 'valueattr' => '1'] : null,
+        ])),
+        'fields' => [
+            ['field_id' => 'sl-com-mod', 'label' => _MODUL, 'name_attr' => 'modul', 'options' => $mods, 'is_now' => true],
+            ['field_id' => 'sl-com-in', 'label' => _SEARCH, 'name_attr' => 'search', 'options' => $finds,
+                'find_id' => 'sl-com-q', 'find_name' => 'chng', 'find_value' => $flt['chng']],
+        ],
+    ]);
+}
+
+# The moderation list of the canon; a counter drift is shown and not repaired, since every write recomputes the counter of its own target
+function comments(): void {
+    global $conf, $afile, $tpl, $prs, $com;
+    setHead();
+    $flt = getCommentsFilter();
+    $status = $flt['status'];
+    $chng = $flt['chng'];
+    $head = getTplAdminTabs([
+        'ops' => [$flt['base'], $flt['base'].'&status=1', $flt['cur'].'&op=config', $flt['cur'].'&op=info'],
+        'tabs' => [_HOME, _COMMENTS_MOD, _PREFERENCES, _MANUAL],
+        'tab' => $status,
+        'part' => [0, 1],
+        'subtitle_html' => getCommentsSearch($flt, true),
+    ]);
+    $drift = $com->getCountDrift();
+    $note = $drift ? $tpl->getHtmlFrag('alert', [
+        'is_warn' => true,
+        'text' => sprintf(_COMMENTS_DRIFT, count($drift)),
+        'acts_html' => getTplPostButton(['name' => 'comments', 'op' => 'recount'], 'arrow-repeat', _COMMENTS_SYNC, '', 'act'),
+    ]) : '';
+    $data = $com->getAdminList($status ? CommentStatus::Pending : CommentStatus::Published, $flt['modul'], $flt['search'], $chng, $flt['num']);
+    $back = $flt['cur'].(($data['page'] > 1) ? '&num='.$data['page'] : '');
+    parse_str($back, $keep);
+    $rows = [];
+    foreach ($data['rows'] as $val) {
+        $id = $val['id'];
+        $cid = $val['cid'];
+        $cmod = $val['modul'];
+        $time = $val['time'];
+        $ip = $val['ip'];
+        $stat = $val['status'];
+        $nick = $val['nick'];
+        $modlabel = getModuleTitle($cmod);
+        $post = $nick ? user_info($nick, null) : htmlspecialchars($val['name'] ?: _ANONYM, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $post = filterTextHighlight($post, $chng);
+        $comment = trim(strip_tags((string)$prs->filterContent($val['body'], true, $cmod, 0, 'breaks')));
+        $comment = cutstr($comment, 120);
+        $comment = filterTextHighlight($comment, $chng);
+        $iptext = $ip ? Geoip::getIpHtml($ip) : _NO;
+        $act = $stat ? 0 : 1;
+        $who = $nick ?: (string)$val['name'];
+        $page = 'index.php?name='.$cmod.'&op=view&id='.$cid.'&at='.$id;
+        $find = $afile.'.php?name=comments'.($status ? '&status=1' : '');
+        $items = [
+            ['href' => $page.'#'.$id, 'icon_name' => 'eye', 'title' => _MVIEW],
+            ['href' => $page.'#reply-'.$id, 'icon_name' => 'reply', 'title' => _COMMENTS_ONSITE],
+            ['href' => $afile.'.php?'.$back.'&op=edit&id='.$id, 'icon_name' => 'pencil', 'title' => _FULLEDIT, 'is_edit' => true],
+        ];
+        if ($who !== '') $items[] = ['href' => $find.'&search=3&chng='.rawurlencode($who), 'icon_name' => 'person-lines-fill', 'title' => _COMMENTS_AUTHOR, 'is_find' => true];
+        if ($ip) $items[] = ['href' => $find.'&search=5&chng='.rawurlencode($ip), 'icon_name' => 'hdd-network', 'title' => _COMMENTS_ADDR, 'is_find' => true];
+        $rows[] = ['name' => _COMMENT.' '.$id, 'details' => [
+            ['label' => _MODUL, 'value' => $modlabel],
+            ['label' => 'CID', 'value' => (string)$cid],
+            ['label' => _DATE, 'value' => format_time($time, _TIMESTRING)],
+            ['label' => _IP, 'value' => $iptext],
+        ], 'drop' => getTplPostAction($keep + ['op' => 'delete', 'id[]' => $id], 'trash', _ONDELETE), 'cells' => [
+            ['is_col_id' => true, 'content_html' => filterTextHighlight((string)$id, $chng)],
+            ['is_truncate' => true, 'title_text' => strip_tags($comment), 'text_html' => $comment],
+            ['class_name' => 'sl-col-module', 'is_truncate' => true, 'title_text' => $modlabel, 'content_html' => filterTextHighlight($modlabel, $chng)],
+            ['is_col_author' => true, 'content_html' => $post],
+            ['is_col_date' => true, 'moment' => $time],
+            ['is_col_status' => true, 'stat' => getTplPostAction($keep + ['op' => 'approve', 'id[]' => $id, 'typ' => $act], 'power', $stat ? _DEACTIVATE : _ACTIVATE)
+                + ['is_on' => (bool)$stat, 'later' => 'gone '.($act ? 'on' : 'off')]],
+            ['is_col_actions' => true, 'dial' => $items],
+        ]];
+    }
+    echo getTplAdminList([
+        'head_html' => $head,
+        'note_html' => $note,
+        'is_fixed' => true,
+        'head' => [
+            ['content' => _ID, 'is_col_id' => true],
+            ['content' => _COMMENT, 'is_truncate' => true],
+            ['content' => _MODUL, 'is_truncate' => true],
+            ['content' => _POSTEDBY, 'is_col_author' => true],
+            ['content' => _DATE, 'is_col_date' => true],
+            ['content' => _STATUS, 'is_col_status' => true, 'is_head_status' => true],
+            ['content' => _FUNCTIONS, 'is_col_actions' => true, 'nosort' => true],
+        ],
+        'rows' => $rows,
+        'href' => $afile.'.php?'.$flt['cur'].'&',
+        'page' => $data['page'],
+        'pages' => $data['pages'],
+        'count' => $data['total'],
+        'limit' => $data['limit'],
+        'upto' => $data['upto'],
+        'reset_url' => ($flt['modul'] !== '' || $chng !== '') ? $afile.'.php?name=comments'.($status ? '&status=1' : '') : '',
+        'is_calm' => $status && $flt['modul'] === '' && $chng === '',
+    ]);
+    setFoot();
+}
+
+function edit(): void {
+    global $afile, $tpl, $com;
+    $id = getVar('get', 'id', 'num');
+    $flt = getCommentsFilter();
+    $row = $com->getComment($id) ?: setRedirect($afile.'.php?'.$flt['back'], false, 302, _NONE_FOUND, true);
+    setHead();
+    $cont = getTplAdminTabs([
+        'ops' => [$flt['base'], $flt['base'].'&status=1', $flt['cur'].'&op=config', $flt['cur'].'&op=info'],
+        'tabs' => [_HOME, _COMMENTS_MOD, _PREFERENCES, _MANUAL],
+        'tab' => $flt['status'],
+        'subtitle_html' => getCommentsSearch($flt, false),
+    ]);
+    $cmod = (string)($row['modul'] ?? '');
+    $nick = (string)($row['nick'] ?? '');
+    $ip = (string)($row['ip'] ?? '');
+    $modlabel = getModuleTitle($cmod);
+    $post = $nick ? user_info($nick, null) : htmlspecialchars(($row['name'] ?? '') ?: _ANONYM, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $iptext = $ip ? Geoip::getIpHtml($ip) : _NO;
+    $rows = [
+        ['label_html' => _MODUL, 'field_html' => htmlspecialchars($modlabel, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')],
+        ['label_html' => _ID, 'field_html' => (string)($row['cid'] ?? '')],
+        ['label_html' => _POSTEDBY, 'field_html' => $post],
+        ['label_html' => _DATE, 'field_html' => format_time((string)($row['time'] ?? ''), _TIMESTRING)],
+        ['label_html' => _CHANGED, 'field_html' => ((string)($row['edited'] ?? '') !== '') ? format_time((string)$row['edited'], _TIMESTRING) : (string)_NO],
+        ['label_html' => _IP, 'field_html' => $iptext],
+        ['label_html' => _STATUS, 'field_html' => ad_status('', $row['status'] ?? null)],
+        [
+            'label_for' => 'f-comment',
+            'label_html' => _COMMENT,
+            'field_html' => $tpl->getHtmlFrag('textarea', [
+                'name_attr' => 'comment',
+                'input_id' => 'f-comment',
+                'rows_num' => 12,
+                'value_text' => (string)($row['body'] ?? ''),
+            ]),
+            'is_full' => true,
+        ],
+    ];
+    parse_str($flt['back'], $keep);
+    $cont .= $tpl->getHtmlPart('box', ['content_html' => $tpl->getHtmlPart('form', [
+        'action_url' => $afile.'.php?'.$flt['back'].'&op=editsave',
+        'hidden' => array_merge([
+            ['nameattr' => 'id', 'valueattr' => (string)($row['id'] ?? '')],
+            ['nameattr' => 'op', 'valueattr' => 'editsave'],
+            ['nameattr' => 'token', 'valueattr' => getSiteToken('comments')],
+        ], array_map(static fn($k, $v): array => ['nameattr' => $k, 'valueattr' => (string)$v], array_keys($keep), $keep)),
+        'content_html' => $tpl->getHtmlFrag('pane', ['icon' => 'chat-text', 'title' => _COMMENT, 'content_html' => $tpl->getHtmlPart('div', ['rows' => $rows])]),
+        'submit_label' => _SAVE,
+    ])]);
+    echo $cont;
+    setFoot();
+}
+
+function editsave(): void {
+    global $afile, $com;
+    $warn = !checkAdminPost('comments');
+    $id = getVar('post', 'id', 'num');
+    $text = trim(getVar('post', 'comment', 'raw', ''));
+    $flt = getCommentsFilter('post');
+    $room = $warn ? '' : $com->updateBody($id, $text);
+    setRedirect($afile.'.php?'.$flt['back'], false, 302, $warn ? _TOKENMISS : ($room ?: _SUCCSAVE), $warn || $room !== '');
+}
+
+function config(): void {
+    global $afile, $conf, $tpl;
+    setHead();
+    $cont = getTplAdminTabs([
+        'ops' => ['name=comments', 'name=comments&status=1', 'name=comments&op=config', 'name=comments&op=info'],
+        'tabs' => [_HOME, _COMMENTS_MOD, _PREFERENCES, _MANUAL],
+        'tab' => 2,
+    ]);
+    $cont .= checkPerms(CONFIG_DIR.'/comments.php');
+    $rows = [
+        ...getTplPagerFields($conf['comments']),
+        [
+            'label_for' => 'f-reps',
+            'label_html' => _COMMENTS_REPS,
+            'field_html' => $tpl->getHtmlFrag('input', [
+                'itype' => 'number',
+                'name_attr' => 'reps',
+                'input_id' => 'f-reps',
+                'value_attr' => (string)($conf['comments']['reps'] ?? 5),
+            ]),
+        ],
+        [
+            'label_for' => 'f-letter',
+            'label_html' => _COMLETTER,
+            'hint_html' => _CONFINES,
+            'hint_id' => $hntid = getFieldIds('f-letter')['hint'],
+            'field_html' => $tpl->getHtmlFrag('input', [
+                'describedby' => $hntid,
+                'itype' => 'number',
+                'name_attr' => 'letter',
+                'input_id' => 'f-letter',
+                'value_attr' => (string)$conf['comments']['letter'],
+            ]),
+        ],
+        [
+            'label_for' => 'f-edit',
+            'label_html' => _CEDITT,
+            'field_html' => $tpl->getHtmlFrag('input', [
+                'itype' => 'number',
+                'name_attr' => 'edit',
+                'input_id' => 'f-edit',
+                'value_attr' => (string)intval($conf['comments']['edit'] / 60),
+            ]),
+        ],
+        [
+            'label_for' => 'f-send',
+            'label_html' => _CSEND,
+            'hint_html' => _CONFINES,
+            'hint_id' => $hntid = getFieldIds('f-send')['hint'],
+            'field_html' => $tpl->getHtmlFrag('input', [
+                'describedby' => $hntid,
+                'itype' => 'number',
+                'name_attr' => 'send',
+                'input_id' => 'f-send',
+                'value_attr' => (string)$conf['comments']['send'],
+            ]),
+        ],
+        [
+            'label_for' => 'f-sort',
+            'label_html' => _SORT,
+            'field_html' => $tpl->getHtmlFrag('select', [
+                'name_attr' => 'sort',
+                'selectid' => 'f-sort',
+                'options' => [[
+                    'value_attr' => '1',
+                    'label_text' => _ASC,
+                    'is_selected' => (string)($conf['comments']['sort'] ?? '1') === '1',
+                ], ['value_attr' => '0', 'label_text' => _DESC, 'is_selected' => (string)($conf['comments']['sort'] ?? '1') === '0']],
+            ]),
+        ],
+        ['label_for' => 'f-anonpost', 'label_html' => _ALLOWANONPOST, 'field_html' => $tpl->getHtmlFrag('select', [
+            'name_attr' => 'anonpost',
+            'selectid' => 'f-anonpost',
+            'is_config' => true,
+            'options' => [[
+                'value_attr' => '0',
+                'label_text' => _DEACTIVATE,
+                'is_selected' => (string)($conf['comments']['anonpost'] ?? '0') === '0',
+            ], [
+                'value_attr' => '1',
+                'label_text' => _APOSTMOD,
+                'is_selected' => (string)($conf['comments']['anonpost'] ?? '0') === '1',
+            ], [
+                'value_attr' => '2',
+                'label_text' => _APOSTNOMOD,
+                'is_selected' => (string)($conf['comments']['anonpost'] ?? '0') === '2',
+            ]],
+        ])],
+        [
+            'label_for' => 'f-link',
+            'label_html' => _NOLINKP,
+            'hint_html' => _NOAUM,
+            'hint_id' => $hntid = getFieldIds('f-link')['hint'],
+            'field_html' => $tpl->getHtmlFrag('select', [
+                'describedby' => $hntid,
+                'name_attr' => 'link',
+                'selectid' => 'f-link',
+                'options' => [[
+                    'value_attr' => '0',
+                    'label_text' => _NO,
+                    'is_selected' => (string)($conf['comments']['link'] ?? '0') === '0',
+                ], [
+                    'value_attr' => '1',
+                    'label_text' => _ANONIMP,
+                    'is_selected' => (string)($conf['comments']['link'] ?? '0') === '1',
+                ], ['value_attr' => '2', 'label_text' => _ALLUSER, 'is_selected' => (string)($conf['comments']['link'] ?? '0') === '2']],
+            ]),
+        ],
+        [
+            'label_html' => _ADDAMAIL,
+            'label_id' => $labid = getFieldIds('', 'addmail')['label'],
+            'field_html' => getTplRadioGroup([
+                'labelledby' => $labid,
+                'name' => 'addmail',
+                'value' => (string)(int)$conf['comments']['addmail'],
+                'options' => [['value' => '1', 'label' => _YES], ['value' => '0', 'label' => _NO]],
+            ]),
+        ],
+        [
+            'label_html' => _VPRIVAT,
+            'label_id' => $labid = getFieldIds('', 'privat')['label'],
+            'field_html' => getTplRadioGroup([
+                'labelledby' => $labid,
+                'name' => 'privat',
+                'value' => (string)(int)$conf['comments']['privat'],
+                'options' => [['value' => '1', 'label' => _YES], ['value' => '0', 'label' => _NO]],
+            ]),
+        ],
+        [
+            'label_html' => _VPROFIL,
+            'label_id' => $labid = getFieldIds('', 'profil')['label'],
+            'field_html' => getTplRadioGroup([
+                'labelledby' => $labid,
+                'name' => 'profil',
+                'value' => (string)(int)$conf['comments']['profil'],
+                'options' => [['value' => '1', 'label' => _YES], ['value' => '0', 'label' => _NO]],
+            ]),
+        ],
+        [
+            'label_html' => _VWEB,
+            'label_id' => $labid = getFieldIds('', 'web')['label'],
+            'field_html' => getTplRadioGroup([
+                'labelledby' => $labid,
+                'name' => 'web',
+                'value' => (string)(int)$conf['comments']['web'],
+                'options' => [['value' => '1', 'label' => _YES], ['value' => '0', 'label' => _NO]],
+            ]),
+        ],
+    ];
+    echo $cont.$tpl->getHtmlPart('box', ['content_html' => $tpl->getHtmlPart('form', [
+        'action_url' => $afile.'.php?name=comments&op=save',
+        'hidden' => [
+            ['nameattr' => 'name', 'valueattr' => 'comments'],
+            ['nameattr' => 'op', 'valueattr' => 'save'],
+            ['nameattr' => 'token', 'valueattr' => getSiteToken('comments')],
+        ],
+        'content_html' => $tpl->getHtmlFrag('pane', ['icon' => 'sliders', 'title' => _GENPREF, 'content_html' => $tpl->getHtmlPart('div', ['rows' => $rows])]),
+        'submit_label' => _SAVE,
+    ])]);
+    setFoot();
+}
+
+function save(): void {
+    global $afile;
+    $warn = !checkAdminPost('comments');
+    $text = $warn ? _TOKENMISS : _SUCCSAVE;
+    $note = $warn ? '' : checkNumPost(['reps' => [_COMMENTS_REPS, 1, 100], 'letter' => [_COMLETTER, 0, 1000], 'edit' => [_CEDITT, 0, 525600], 'send' => [_CSEND, 0, 86400]], true);
+    if ($note !== '') [$warn, $text] = [true, $note];
+    if (!$warn) {
+        $cont = [
+            ...getPagerPost(),
+            'reps' => getVar('post', 'reps', 'num', 5),
+            'letter' => getVar('post', 'letter', 'num', 50),
+            'edit' => getVar('post', 'edit', 'num', 600) * 60,
+            'send' => getVar('post', 'send', 'num', 30),
+            'sort' => getVar('post', 'sort', 'num'),
+            'anonpost' => getVar('post', 'anonpost', 'num'),
+            'link' => getVar('post', 'link', 'num'),
+            'addmail' => getVar('post', 'addmail', 'num'),
+            'privat' => getVar('post', 'privat', 'num'),
+            'profil' => getVar('post', 'profil', 'num'),
+            'web' => getVar('post', 'web', 'num'),
+        ];
+        $warn = !setConfigFile('comments.php', $cont);
+        if ($warn) $text = getConfigJournal() ? _CONFIG_PENDING : _ERROR_UP;
+    }
+    setRedirect($afile.'.php?name=comments&op=config', false, 302, $text, $warn);
+}
+
+function approve(): void {
+    global $afile, $com;
+    $warn = !checkAdminPost('comments');
+    $typ = getVar('post', 'typ', 'num');
+    $flt = getCommentsFilter('post');
+    $act = static fn(int $id): bool => $com->setStatus($id, (bool)$typ);
+    [$from, $where, $pars] = $com->getAdminScope($flt['status'] ? CommentStatus::Pending : CommentStatus::Published, $flt['modul'], $flt['search'], $flt['chng']);
+    if (!$warn && setListPortion('s.id', $from, $where, $pars, $act)) exit;
+    $id = getVar('post', 'id[]', 'num');
+    $fail = false;
+    if (!$warn && is_array($id)) {
+        foreach ($id as $val) {
+            if (intval($val) && !$act(intval($val))) $fail = true;
+        }
+    }
+    $tab = $typ ? 0 : 1;
+    $back = ($tab === $flt['status']) ? $flt['back'] : $flt['base'].($tab ? '&status=1' : '');
+    setRedirect($afile.'.php?'.$back, true, 302, $warn ? _TOKENMISS : ($fail ? _ERROR : _SUCCSTATUS), $warn || $fail);
+}
+
+function delete(): void {
+    global $afile, $com;
+    $warn = !checkAdminPost('comments');
+    $flt = getCommentsFilter('post');
+    $act = static fn(int $id): bool => $com->deleteComment($id);
+    [$from, $where, $pars] = $com->getAdminScope($flt['status'] ? CommentStatus::Pending : CommentStatus::Published, $flt['modul'], $flt['search'], $flt['chng']);
+    if (!$warn && setListPortion('s.id', $from, $where, $pars, $act)) exit;
+    $id = getVar('post', 'id[]', 'num');
+    $fail = false;
+    if (!$warn && is_array($id)) {
+        foreach ($id as $val) {
+            if (intval($val) && !$act(intval($val))) $fail = true;
+        }
+    }
+    setRedirect($afile.'.php?'.$flt['back'], true, 302, $warn ? _TOKENMISS : ($fail ? _ERROR : _SUCCDELETE), $warn || $fail);
+}
+
+function recount(): void {
+    global $afile, $com;
+    $warn = !checkAdminPost('comments');
+    $done = $warn ? 0 : $com->updateCountDrift($com->getCountDrift());
+    setRedirect($afile.'.php?name=comments', true, 302, $warn ? _TOKENMISS : sprintf(_COMMENTS_FIXED, $done), $warn);
+}
+
+function info(): void {
+    setTplAdminInfoPage([
+        'ops' => ['name=comments', 'name=comments&status=1', 'name=comments&op=config', 'name=comments&op=info'],
+        'tabs' => [_HOME, _COMMENTS_MOD, _PREFERENCES, _MANUAL],
+    ]);
+}
+
+switch ($op) {
+    default: comments(); break;
+    case 'edit': edit(); break;
+    case 'editsave': editsave(); break;
+    case 'config': config(); break;
+    case 'save': save(); break;
+    case 'approve': approve(); break;
+    case 'delete': delete(); break;
+    case 'recount': recount(); break;
+    case 'info': info(); break;
+}

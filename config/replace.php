@@ -1,0 +1,12 @@
+<?php
+# Author: Eduard Laas
+# 2005 - 2026 SLAED
+# License: MIT
+# Website: slaed.net
+
+return [
+    'replace' => [
+        'content' => 'Open SLAED|<a href="//slaed.net/index.php?name=files&op=view&id=1103" title="Open SLAED">Open SLAED</a>||SLAED CMS|<a href="//slaed.net/index.php?name=files&op=view&id=1529" title="SLAED CMS">SLAED CMS</a>',
+        'news' => 'Open SLAED|<a href="//slaed.net/index.php?name=files&op=view&id=1103" title="Open SLAED">Open SLAED</a>||SLAED CMS|<a href="//slaed.net/index.php?name=files&op=view&id=1529" title="SLAED CMS">SLAED CMS</a>',
+    ],
+];

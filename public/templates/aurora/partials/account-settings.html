@@ -1,0 +1,50 @@
+{% if alert_html %}{{{ alert_html }}}{% endif %}
+{% if lamps %}{% include 'fragments/opt-lamps.html' %}{% endif %}
+{% if rail %}
+<nav class="sl-opt-rail" data-sl-spy aria-label="{{ rail_label }}">
+  {% for mark in rail %}
+  <button class="sl-opt-mark" type="button" title="{{ mark.title }}" data-sl-spy-mark="{{ mark.id }}" style="--sl-d-at:{{ mark.at }};--sl-d-of:{{ mark.of }};"><i class="bi bi-{{ mark.icon }}" aria-hidden="true"></i><span>{{ mark.title }}</span></button>
+  {% endfor %}
+</nav>
+{% endif %}
+{% for sec in sections %}
+{% if sec.form_open %}
+<form action="{{ form_action }}" method="post" name="post" enctype="multipart/form-data" data-sl-dirty>
+  {{{ form_hidden }}}
+{% endif %}
+<section class="sl-opt-sec" id="{{ sec.id }}">
+  <h2><i class="bi bi-{{ sec.icon }}" aria-hidden="true"></i> {{ sec.title }}</h2>
+  {% if sec.alert_html %}{{{ sec.alert_html }}}{% endif %}
+  <div class="sl-opt-grid">
+    {% for tile in sec.tiles %}
+    <section class="sl-pane sl-opt-w{{ tile.width }} sl-cat-tone-{{ tile.tone }}"{% if tile.hx_post %} hx-post="{{ tile.hx_post }}" hx-trigger="change" hx-params="{{ tile.hx_params }}" hx-target="{{ tile.hx_target }}" hx-swap="innerHTML" hx-push-url="false" data-sl-done="{{ tile.done_text }}"{% endif %}>
+      {% include 'fragments/pane-cap.html' with tile %}
+      <div class="sl-pane-body">
+        {% if tile.face_src %}
+        <div class="sl-opt-face"{% if tile.face_id %} id="{{ tile.face_id }}"{% endif %}><img src="{{ tile.face_src }}" alt="{{ tile.face_alt }}" title="{{ tile.face_alt }}"></div>
+        {% endif %}
+        {% if tile.text %}
+        <p{% if tile.text_id %} id="{{ tile.text_id }}"{% endif %}>{{ tile.text }}</p>
+        {% endif %}
+        {% for fld in tile.fields %}
+        <div class="sl-form-row">
+          <div>{% include 'fragments/label.html' with fld %}{% if fld.hint %}<small id="{{ fld.hint_id }}">{{ fld.hint }}</small>{% endif %}</div>
+          <div class="sl-form-field">
+            {{{ fld.control_html }}}
+          </div>
+        </div>
+        {% endfor %}
+        {% if tile.rows_html %}{{{ tile.rows_html }}}{% endif %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+</section>
+{% if sec.form_close %}
+<div class="sl-opt-save">
+  <span><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ save_note }}</span>
+  <span><button class="sl-but-mini" type="button" data-sl-clean><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> {{ save_undo }}</button> {{{ form_submit }}}</span>
+</div>
+</form>
+{% endif %}
+{% endfor %}

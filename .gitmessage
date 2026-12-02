@@ -1,0 +1,32 @@
+<Type>: <Short description of changes>
+
+<Extended description: 1-3 sentences explaining what this commit does
+and why it matters in the context of the project architecture.>
+
+Core changes:
+
+1. <Feature/Component description> (<filename.php>):
+- <Main change or addition>
+  * <Detail or sub-point>
+  * <Another detail>
+- <Another main change>
+
+2. <Another component> (<filename.php>):
+- <Change description>
+- <Implementation detail>
+
+Benefits:
+- <Performance/reliability improvement>
+- <Maintainability gain>
+- <Architecture alignment>
+
+Technical notes:
+- <Storage/format changes>
+- <API/interface notes>
+- <Backward compatibility status>
+
+# --------------------------------------------------------------------
+# Types: Refactor | Feature | Fix | Docs | Style | Test | Chore | Perf
+# One task, one commit: every area of the task is a numbered section above
+# Bullets: - main point, * sub-detail
+# --------------------------------------------------------------------

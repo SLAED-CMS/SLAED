@@ -1,0 +1,53 @@
+{
+    "name": "slaed/cms",
+    "description": "SLAED CMS - Modern, Secure, High-Performance Content Management System",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Eduard Laas",
+            "email": "info@slaed.net",
+            "homepage": "https://slaed.net"
+        }
+    ],
+    "require": {
+        "php": ">=8.4",
+        "ext-curl": "*",
+        "ext-gd": "*",
+        "ext-mbstring": "*",
+        "ext-pdo": "*",
+        "ext-json": "*"
+    },
+    "suggest": {
+        "ext-sodium": "Verifies the signature of an update directly; without it the class Signature of the core verifies it in pure PHP, about a tenth of a second per check",
+        "ext-fileinfo": "Names an uploaded file by the magic database; without it the upload service falls back to its own structural validators",
+        "ext-zip": "Opens an uploaded zip archive as a second proof beside the structural walk of its central directory",
+        "ext-zlib": "Decompresses an uploaded gzip member to hold it against its own checksum and length"
+    },
+    "require-dev": {
+        "brianium/paratest": "^7.17",
+        "friendsofphp/php-cs-fixer": "^3.93",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "process-timeout": 0,
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:fast": "paratest --processes=8 --order-by=duration,reverse --exclude-group=release",
+        "test:release": "paratest --processes=8 --order-by=duration,reverse --group=release",
+        "analyse": "phpstan analyse",
+        "quality": [
+            "@analyse",
+            "@test"
+        ]
+    }
+}

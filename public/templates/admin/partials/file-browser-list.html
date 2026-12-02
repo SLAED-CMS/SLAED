@@ -1,0 +1,42 @@
+<div class="sl-fm-scroll">
+  <div class="sl-skel" aria-hidden="true" hidden>
+    <div class="sl-skel-row"><span class="sl-skel-cell"></span><span class="sl-skel-line"></span><span class="sl-skel-line sl-skel-line-half"></span><span class="sl-skel-line"></span></div>
+    <div class="sl-skel-row"><span class="sl-skel-cell"></span><span class="sl-skel-line"></span><span class="sl-skel-line sl-skel-line-half"></span><span class="sl-skel-line"></span></div>
+    <div class="sl-skel-row"><span class="sl-skel-cell"></span><span class="sl-skel-line"></span><span class="sl-skel-line sl-skel-line-half"></span><span class="sl-skel-line"></span></div>
+    <div class="sl-skel-row"><span class="sl-skel-cell"></span><span class="sl-skel-line"></span><span class="sl-skel-line sl-skel-line-half"></span><span class="sl-skel-line"></span></div>
+    <div class="sl-skel-row"><span class="sl-skel-cell"></span><span class="sl-skel-line"></span><span class="sl-skel-line sl-skel-line-half"></span><span class="sl-skel-line"></span></div>
+    <div class="sl-skel-row"><span class="sl-skel-cell"></span><span class="sl-skel-line"></span><span class="sl-skel-line sl-skel-line-half"></span><span class="sl-skel-line"></span></div>
+  </div>
+  <div class="sl-empty sl-is-fail" data-sl-fm-fail hidden>
+    <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+    <b>{{ fail_title }}</b>
+    <p>{{ fail_text }}</p>
+    <button type="button" class="sl-but" data-sl-fm-go="self"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> {{ retry_text }}</button>
+  </div>
+  <div data-sl-fm-real>
+    {% if empty %}
+    {% include 'fragments/empty.html' with empty %}
+    {% else %}
+    <div class="sl-table-shell" data-sl-fm-view="list">
+      <table class="sl-table-list-sort" data-sl-table-sort data-sort-ready="1">
+        <thead>
+          <tr>
+            <th class="sl-col-check" data-sort-method="none">{% if can_mark %}<input type="checkbox" aria-label="{{ mark_all_text }}" data-sl-fm-all>{% else %}<span class="sl-visually-hidden">{{ mark_all_text }}</span>{% endif %}</th>
+            {% for col in cols %}
+            <th{% if col.is_date %} class="sl-col-date"{% endif %} role="columnheader" tabindex="0" aria-sort="{{ col.state }}" hx-get="{{ col.url }}" hx-trigger="click, keydown[key=='Enter']" hx-target="#slfmbody" hx-swap="innerHTML" hx-push-url="false">{{ col.name }}</th>
+            {% endfor %}
+            <th class="sl-col-actions" data-sort-method="none">{{ acts_text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{{ rows_html }}}
+        </tbody>
+      </table>
+    </div>
+    <div class="sl-fm-grid" data-sl-fm-view="grid" hidden>
+      {{{ tiles_html }}}
+    </div>
+    {{{ pager_html }}}
+    {% endif %}
+  </div>
+</div>

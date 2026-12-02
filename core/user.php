@@ -1,0 +1,1728 @@
+<?php
+# Author: Eduard Laas
+# 2005 - 2026 SLAED
+# License: MIT
+# Website: slaed.net
+
+if (!defined('FUNC_FILE')) die('Illegal file access');
+
+# Render the body of one stored comment and its edited mark; the mark wrapper is printed even when empty, because an out-of-band swap only replaces an element already there
+function getCommentBody(array $val, bool $oob = false): array {
+    global $conf, $tpl, $prs;
+    $own = isset($conf['node']['types'][$val['modul']]) ? ['node', intval($val['cid'] ?? 0)] : ['comment', intval($val['id'])];
+    $sent = (string)($val['edited'] ?? '');
+    $badge = ($sent !== '') ? $tpl->getHtmlFrag('inline-badge', ['title_text' => (string)_CHANGED, 'label' => format_time($sent, _TIMESTRING),
+        'is_comment_edit' => true]) : '';
+    return [
+        'text' => $prs->filterContent($val['body'], true, getCommentPlace($val['modul']), 2, 'breaks', $own),
+        'mark' => $tpl->getHtmlFrag('quick-edit', ['is_mark' => true, 'is_oob' => $oob, 'mark_id' => 'quick-mark-comment-'.$val['id'], 'mark_html' => $badge]),
+    ];
+}
+
+# Render one stored comment with author card, actions and body; the token rides a request header the element declares, and a comment offering no action declares none
+function getCommentView(array $val, int $numb, string $token): string {
+    global $conf, $user, $tpl;
+    $cmid = $val['id'];
+    $cmod = $val['modul'];
+    $when = $val['time'];
+    $cnam = $val['name'];
+    $stat = $val['status'];
+    $deep = intval($val['depth'] ?? 0);
+    if (($val['deleted'] ?? '') !== '') {
+        return $tpl->getHtmlFrag('comment', [
+            'id' => $cmid,
+            'depth' => $deep,
+            'is_gone' => true,
+            'username' => _ANONYM,
+            'username_html' => htmlspecialchars((string)_ANONYM, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
+            'date' => $tpl->getHtmlFrag('inline-badge', ['title_text' => (string)_PADD, 'label' => format_time($when, _TIMESTRING), 'is_comment_date' => true]),
+            'text' => $tpl->getHtmlFrag('alert', ['text' => _COMMENTS_GONE, 'meta' => '', 'type' => 'info', 'is_warn' => false]),
+            'closed_title' => _COMMENTS_GONE,
+            'share_url' => '#'.$cmid,
+        ]);
+    }
+    $usr = $val['user'] ?? [];
+    $auid = intval($usr['id'] ?? 0);
+    $anam = (string)($usr['name'] ?? '');
+    $mods = is_moder($cmod);
+    $avname = (!empty($anam)) ? $anam : ($cnam ?: (string)_ANONYM);
+    $date = $tpl->getHtmlFrag('inline-badge', ['title_text' => (string)_PADD, 'label' => format_time($when, _TIMESTRING), 'is_comment_date' => true]);
+    $ip = $mods ? Geoip::getIpHtml((string)$val['ip'], true) : '';
+    $amess = $numb ? $tpl->getHtmlFrag('link', ['href' => '#'.$cmid, 'title' => (string)_COMMENT.': '.(string)$numb, 'label' => (string)$numb, 'is_card_id' => true]) : '';
+    $gone = (intval($val['uid']) > 0 && empty($cnam));
+    $avatar = (!empty($anam)) ? getUserAvatarUrl(['avatar' => (string)($usr['avatar'] ?? '')]) : getUserAvatarUrl([], $gone);
+    $agnam = (string)($usr['gname'] ?? '');
+    $trank = (!empty($agnam)) ? _GROUP.': '.$agnam : _RANK;
+    $rate = $auid ? getRatingAsync(0, $auid, 'account', $usr['votes'] ?? 0, $usr['tvotes'] ?? 0, $cmid, 1) : '';
+    $utip = getUserTip(
+        $agnam,
+        $usr['points'] ?? 0,
+        (string)($usr['regdate'] ?? ''),
+        (int)($usr['gender'] ?? 0),
+        (string)($usr['origin'] ?? ''),
+        (string)($usr['warnings'] ?? ''),
+        empty($anam),
+        $gone
+    );
+    $unam = (!empty($anam)) ? user_info($anam, $usr['path'] ?? null, false) : htmlspecialchars($avname, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $sig = (!empty($usr['sig'])) ? $tpl->getHtmlFrag('block-content', ['is_signature' => true, 'content' => getUserSign((string)$usr['sig'], $auid, 2)]) : '';
+    $aweb = (string)($usr['website'] ?? '');
+    $uitems = [];
+    if (($mods || is_user() || $conf['comments']['anonpost'] != 0) && $deep + 2 <= 20) {
+        $uitems[] = ['href' => '#formcsave', 'title' => _REPLY, 'icon_name' => 'reply', 'link_attr' => 'data-sl-reply="'.$cmid.'"'];
+    }
+    if ($conf['comments']['privat'] && $conf['privat']['act'] && !empty($anam)) {
+        $uitems[] = ['href' => getSeoUrl(['name' => 'account', 'op' => 'privat', 'uname' => rawurlencode($anam)]), 'title' => _SENDMES, 'icon_name' => 'envelope'];
+    }
+    if ($conf['comments']['profil'] && !empty($anam)) {
+        $uitems[] = ['href' => getSeoUrl(['name' => 'account', 'op' => 'view', 'uname' => rawurlencode($anam), 'route' => $usr['path'] ?? null]), 'title' => _PERSONALINFO,
+            'icon_name' => 'person'];
+    }
+    if ($conf['comments']['web'] && !empty($aweb)) {
+        $uitems[] = ['href' => $aweb, 'title' => _DOWNLLINK, 'icon_name' => 'globe', 'is_blank' => true];
+    }
+    $act = HOME_PATH.'index.php?go=1&op=';
+    $one = '[id=\''.$cmid.'\']';
+    $form = ['href' => $act.'getQuickEdit&kind=comment&id='.$cmid.'&field=body', 'title' => _ONEDIT, 'icon_name' => 'pencil-square', 'is_htmx' => true,
+        'hx_target' => '#repcom'.$cmid];
+    $items = [];
+    if ($mods) {
+        $items[] = $form;
+        $items[] = ['href' => $act.'updateCommentStatus&id='.$cmid.'&typ=0&numb='.$numb, 'title' => _FMODC, 'icon_name' => 'eye-slash',
+            'is_htmx' => true, 'is_post' => true, 'hx_target' => $one, 'hx_swap' => 'none'];
+        $items[] = ['href' => $act.'updateCommentStatus&id='.$cmid.'&typ=1&numb='.$numb, 'title' => _ACTIVATE, 'icon_name' => 'eye',
+            'is_htmx' => true, 'is_post' => true, 'hx_target' => $one, 'hx_swap' => 'none'];
+        $items[] = ['href' => $act.'deleteComment&id='.$cmid, 'title' => _ONDELETE, 'icon_name' => 'trash', 'confirm_text' => (string)_ONDELETE.'?',
+            'is_htmx' => true, 'is_post' => true, 'hx_target' => $one, 'hx_swap' => 'none'];
+    } elseif (is_user() && $auid > 0 && $auid === intval($user[0]) && time() < strtotime($when) + $conf['comments']['edit']) {
+        $items[] = $form;
+    }
+    $body = getCommentBody($val);
+    $text = $tpl->getHtmlFrag('block-content', ['id' => 'repcom'.$cmid, 'is_quick' => true, 'content' => $body['text']]);
+    $mark = $body['mark'];
+    return $tpl->getHtmlFrag('comment', [
+        'id' => $cmid,
+        'depth' => $deep,
+        'token' => $items ? $token : '',
+        'username' => $avname,
+        'username_html' => $unam,
+        'report' => $utip,
+        'date' => $date,
+        'edited' => $mark,
+        'ip' => $ip,
+        'post_count' => $amess,
+        'avatar' => $avatar,
+        'avatar_html' => $tpl->getHtmlFrag('image', [
+            'src' => $avatar,
+            'alt' => $avname,
+            'title' => $avname,
+            'is_avatar' => true,
+        ]),
+        'ring' => getRingColor($usr['gcolor'] ?? ''),
+        'rank' => (string)($usr['rank'] ?? ''),
+        'rank_html' => getRankView((string)($usr['grank'] ?? ''), $trank),
+        'user_rate' => $rate,
+        'text' => $text,
+        'sig' => $sig,
+        'btn_user' => getActionMenu($uitems, true),
+        'btn_warn' => '',
+        'btn_thank' => '',
+        'btn_edit' => getActionMenu($items),
+        'is_closed' => !$stat,
+        'closed_title' => _PCLOSED,
+        'share_url' => '#'.$cmid,
+    ]);
+}
+
+# Render the comment rows of one page; a capped branch closes with the control that appends its rest and replaces itself, the next page is the business of the foot
+function getCommentRows(array $data, string $token, array $pag): string {
+    global $conf, $tpl;
+    $numb = $data['first'];
+    $cont = '';
+    $open = [];
+    $more = static function (array $val) use ($tpl, $token, $pag): string {
+        return $tpl->getHtmlFrag('link', [
+            'href' => getSeoUrl($pag + ['all' => $val['id']]).'#'.$val['id'],
+            'hx_url' => HOME_PATH.'index.php?go=1&op=getCommentBranch&id='.$val['id'].'&skip='.$val['shown'],
+            'hx_headers' => $token,
+            'title' => (string)_COMMENTS_REPLIES,
+            'label' => (string)_COMMENTS_REPLIES.' ('.($val['kids'] - $val['shown']).')',
+            'is_htmx' => true,
+            'hx_target' => 'this',
+            'hx_swap' => 'outerHTML',
+            'is_card_id' => true,
+        ]);
+    };
+    foreach ($data['rows'] as $val) {
+        if ($val['depth']) {
+            $cont .= getCommentView($val, 0, $token);
+            continue;
+        }
+        if ($open) $cont .= $more($open);
+        $open = (intval($val['kids'] ?? 0) > intval($val['shown'] ?? 0)) ? $val : [];
+        $cont .= getCommentView($val, $numb, $token);
+        if ($conf['comments']['sort']) { $numb++; } else { $numb--; }
+    }
+    if ($open) $cont .= $more($open);
+    return $cont;
+}
+
+# Render the foot under the comment window, the pager and the control of the next page in the row of a topic foot; an appended page answers it again, swapped by id
+function getCommentFoot(array $data, string $mod, int $cid, string $token, array $pag): string {
+    global $conf, $tpl;
+    if ($data['pages'] < 2) return '';
+    $next = $data['page'] + 1;
+    $more = ($next > $data['pages']) ? '' : $tpl->getHtmlFrag('link', [
+        'href' => getSeoUrl($pag + ['com' => $next]).'#comm',
+        'hx_url' => HOME_PATH.'index.php?go=1&op=getCommentPage&id='.$cid.'&mod='.$mod.'&com='.$next,
+        'hx_headers' => $token,
+        'title' => (string)_MORE,
+        'label' => (string)_MORE,
+        'is_htmx' => true,
+        'hx_target' => '#repcrows',
+        'hx_swap' => 'beforeend',
+        'link_attr' => 'hx-select-oob="#repcfoot"',
+        'icon_name' => 'chat-dots',
+        'is_button_blue' => true,
+    ]);
+    $pager = getPageNumbers($mod, $data['total'], $data['pages'], $data['limit'], $pag, getPageSpan($conf['comments']), $data['page'], '#comm', 'com');
+    return $tpl->getHtmlFrag('block-content', ['id' => 'repcfoot', 'content' => $tpl->getHtmlFrag('forum-topic-view', ['pager' => $pager, 'button' => $more])]);
+}
+
+# Render the comment list of one target as a window with its foot under it; the rows get a container of their own, as a fragment appends to them, and the chip is refilled by id
+function getCommentList(int $cid, string $mod, int $page, int $full, ?string $route): string {
+    global $tpl, $com;
+    $mod = filterVar($mod);
+    $data = $com->getList($mod, $cid, $page ?: 1, $full);
+    $pag = ['name' => $mod, 'op' => 'view', 'id' => $cid, 'route' => $route, 'page' => getVar('get', 'page', 'num')];
+    $rows = ($data['total'] < 1)
+        ? $tpl->getHtmlFrag('empty', ['is_small' => true, 'is_pane' => true, 'icon_name' => 'chat-left-text', 'title_text' => _NOCOMMENTS])
+        : getCommentRows($data, getSiteToken(), $pag);
+    $out = $tpl->getHtmlFrag('pane', [
+        'icon' => getIconName('comm'),
+        'title' => _COMMENTS,
+        'level' => 2,
+        'chips' => [['tone' => 'neutral', 'label' => $data['total'] ? $com->getTargetCount($mod, $cid) : 0, 'title' => _COMMENTS, 'id' => 'repcnum', 'is_live' => true]],
+        'content_html' => $tpl->getHtmlFrag('block-content', ['id' => 'repcrows', 'content' => $rows]),
+    ]);
+    if ($data['total'] < 1) return $out;
+    return $out.getCommentFoot($data, $mod, $cid, getSiteToken(), $pag);
+}
+
+# Answer one further page of comments as its rows and its foot; a page beyond the last is refused, not clamped, as the clamp would answer the last page twice
+function getCommentPage(): void {
+    global $com, $db;
+    $id = getVar('req', 'id', 'num', 0);
+    $mod = filterVar(getVar('req', 'mod', 'text', ''));
+    $page = getVar('req', 'com', 'num', 1);
+    $data = $com->getList($mod, $id, $page);
+    if ($data['total'] < 1 || $data['page'] !== $page) return;
+    $path = (new Route($db))->getRouteList(['account' => 'user', 'voting' => 'poll'][$mod] ?? 'node', [$id])[$id] ?? null;
+    $pag = ['name' => $mod, 'op' => 'view', 'id' => $id, 'route' => $path];
+    $token = getSiteToken();
+    echo getCommentRows($data, $token, $pag).getCommentFoot($data, $mod, $id, $token, $pag);
+}
+
+# Answer the next slice of replies of one comment as fragments; the closing control carries the new offset, so a branch is walked in slices and never loaded whole
+function getCommentBranch(): void {
+    global $conf, $tpl, $com;
+    $id = getVar('req', 'id', 'num', 0);
+    $skip = getVar('req', 'skip', 'num', 0);
+    $reps = max(1, intval($conf['comments']['reps'] ?? 5));
+    $data = $com->getBranch($id, $reps, $skip);
+    if (!$data['rows']) return;
+    $token = getSiteToken();
+    $cont = '';
+    foreach ($data['rows'] as $val) $cont .= getCommentView($val, 0, $token);
+    if ($data['left'] > 0) {
+        $seen = $skip + count($data['rows']);
+        $cont .= $tpl->getHtmlFrag('link', [
+            'href' => '#'.$id,
+            'hx_url' => HOME_PATH.'index.php?go=1&op=getCommentBranch&id='.$id.'&skip='.$seen,
+            'hx_headers' => $token,
+            'title' => (string)_COMMENTS_REPLIES,
+            'label' => (string)_COMMENTS_REPLIES.' ('.$data['left'].')',
+            'is_htmx' => true,
+            'hx_target' => 'this',
+            'hx_swap' => 'outerHTML',
+            'is_card_id' => true,
+        ]);
+    }
+    echo $cont;
+}
+
+# Render the comments of an item as two windows, the list and the form with the status zone in its body; the editor field is named, as a numeric id collides with comment ids
+function setComShow(int $id, int $acomm, ?string $route): string {
+    global $conf, $tpl, $com;
+    $full = getVar('get', 'all', 'num', 0);
+    $page = getVar('get', 'com', 'num', 0) ?: $com->getRootPage($full ?: getVar('get', 'at', 'num', 0));
+    $mode = CommentMode::tryFrom($acomm) ?? CommentMode::Disabled;
+    $cont = $tpl->getHtmlFrag('block-content', ['id' => 'repcsave', 'content' => getCommentList($id, $conf['name'], $page, $full, $route)]);
+    $stat = '';
+    $form = $tpl->getHtmlFrag('block-content', ['id' => 'repcstat', 'content' => '']);
+    if ($mode !== CommentMode::Disabled && !is_user() && $conf['comments']['anonpost'] == 0) {
+        $form .= $tpl->getHtmlFrag('alert', ['text' => sprintf(_NOANONCOMMENTS, getLoginUrl()), 'meta' => '', 'type' => 'warn', 'is_warn' => true]);
+    } elseif ($mode !== CommentMode::Disabled) {
+        $userinfo = getUserInfo();
+        $note = !is_moder($conf['name']) && ($mode === CommentMode::Moderated || !empty($userinfo['access']) || (!is_user() && $conf['comments']['anonpost'] == 1));
+        if ($note) $stat = $tpl->getHtmlFrag('alert', ['text' => _POSTNOTE, 'meta' => '', 'type' => 'info', 'is_warn' => false]);
+        $fields = is_user() ? '' : $tpl->getHtmlFrag('form-field-row', [
+            'label_for' => 'f-name',
+            'label' => _YOURNAME,
+            'field_html' => $tpl->getHtmlFrag('input', [
+                'input_attr' => 'maxlength="25"',
+                'itype' => 'text',
+                'name_attr' => 'name',
+                'input_id' => 'f-name',
+                'value_attr' => _ANONYM,
+            ]),
+        ]);
+        $fields .= $tpl->getHtmlFrag('form-field-row', [
+            'label' => _COMMENT,
+            'is_label_hidden' => true,
+            'label_id' => $labid = getFieldIds('', 'text')['label'],
+            'field_html' => getTplTextarea(['labelledby' => $labid, 'label' => _COMMENT,
+                'id' => 'ctext',
+                'name' => 'text',
+                'value' => '',
+                'mod' => getCommentPlace($conf['name']),
+                'store' => 'comment.body',
+                'rows' => '5',
+                'placeholder' => _COMMENT,
+            ]),
+        ])
+            .$tpl->getHtmlFrag('hidden', ['name_attr' => 'reqkey', 'value_attr' => '', 'input_attr' => 'data-sl-reqkey'])
+            .$tpl->getHtmlFrag('hidden', ['name_attr' => 'pid', 'value_attr' => '', 'input_attr' => 'data-sl-reply-to'])
+            .$tpl->getHtmlFrag('hidden', ['name_attr' => 'token', 'value_attr' => getSiteToken()]);
+        $post = HOME_PATH.'index.php?go=1&op=addComment&id='.$id.'&mod='.$conf['name'].'&com='.$page;
+        $submit = $tpl->getHtmlFrag('form-submit', ['button_type' => 'submit',
+            'label' => _COMMENTREPLY,
+            'icon_name' => 'reply',
+            'title' => _COMMENTREPLY,
+            'hx_post' => $post,
+            'hx_include' => '#formcsave',
+            'hx_target' => '#repcrows',
+            'hx_swap' => 'afterbegin',
+        ]);
+        $form = $tpl->getHtmlPart('form-add', [
+            'icon' => 'reply',
+            'title' => _COMMENTREPLY,
+            'note_html' => $tpl->getHtmlFrag('block-content', ['id' => 'repcstat', 'content' => $stat]),
+            'action' => $post,
+            'form_id' => 'formcsave',
+            'form_name' => 'post',
+            'no_enctype' => true,
+            'fields' => $fields,
+            'captcha' => getCaptcha('comment'),
+            'submit' => $submit,
+        ]);
+    }
+    $cont .= $form;
+    return $tpl->getHtmlFrag('block-content', ['id' => 'comm', 'is_comments_section' => true, 'content' => $cont]);
+}
+
+# Build the account navigation items; only the inner strip names its unread badge, the one an out-of-band swap reaches, and the badge caps at 99+ for the round tile
+function getUserNavItems(bool $home = false): array {
+    global $db, $conf, $prv;
+    $info = getUserInfo();
+    $uid = intval($info['id'] ?? 0);
+    if ($conf['name'] !== 'account') getLang('account');
+    $items = [];
+    if ($home) $items[] = ['label' => _HOME, 'title' => _RETURNACCOUNT, 'href' => getSeoUrl(['name' => 'account']), 'icon' => getIconName('cabinet')];
+    if ($conf['privat']['act']) {
+        $new = $prv->getUnreadCount($uid);
+        $mark = ($new > 99) ? '99+' : (string)$new;
+        $items[] = [
+            'label' => _MESSAGES, 'title' => _PRIVAT, 'href' => getSeoUrl(['name' => 'account', 'op' => 'privat']), 'icon' => getIconName('messages'),
+            'badge' => $new ? $mark : '', 'badge_id' => $home ? 'pmbadgenav' : '',
+        ];
+    }
+    foreach (getNodeTypeMap() as $type) {
+        if (!$type->active || $type->ext !== 'support') continue;
+        $label = getModuleName($type->name);
+        $items[] = ['label' => $label, 'title' => ($type->intro !== '') ? getConst($type->intro) : $label, 'href' => getSeoUrl(['name' => $type->name]),
+            'icon' => getIconName($type->name)];
+    }
+    if (array_filter(getNodeTypeMap(), fn(NodeType $v): bool => $v->active && $v->settings['workflow']['lifetime'] > 0)) {
+        $items[] = ['label' => _ACCOUNT_MINE, 'title' => _ACCOUNT_MINE, 'href' => getSeoUrl(['name' => 'account', 'op' => 'materials']), 'icon' => getIconName('terms'),
+            'sub' => _ACCOUNT_MINENOTE];
+    }
+    if ($conf['favorites']['favact']) {
+        [$fnum] = $db->getSqlRow($db->getSqlQuery('SELECT COUNT(id) FROM '.PREFIX_DB.'_favorites WHERE uid = :uid', ['uid' => $uid]));
+        $items[] = [
+            'label' => _FAVORITES, 'title' => _FAVORITES, 'href' => getSeoUrl(['name' => 'account', 'op' => 'favorites']),
+            'icon' => getIconName('favorites'), 'sub' => sprintf(_NUMOF, $fnum, $conf['favorites']['favorites']),
+        ];
+    }
+    $self = getSeoUrl(['name' => 'account', 'op' => 'view', 'id' => $uid, 'route' => $info['path'] ?? null]);
+    $items[] = ['label' => _INFO, 'title' => _PERSONALINFO, 'href' => $self, 'icon' => getIconName('profile')];
+    $items[] = ['label' => _CHANGE, 'title' => _CHANGE, 'href' => getSeoUrl(['name' => 'account', 'op' => 'edithome']), 'icon' => getIconName('settings'),
+        'sub' => _ACCOUNT_SETUPNOTE];
+    $items[] = ['label' => _ACCOUNT_LOGINS, 'title' => _ACCOUNT_LOGINS, 'href' => getSeoUrl(['name' => 'account', 'op' => 'logins']), 'icon' => getIconName('logins'),
+        'sub' => _ACCOUNT_LOGSNOTE];
+    $items[] = ['label' => _LOGOUT, 'title' => _LOGOUT, 'href' => getSeoUrl(['name' => 'account', 'op' => 'logout']), 'icon' => getIconName('logout'), 'sub' => _ACCOUNT_EXITNOTE,
+        'post' => getSiteToken('account')];
+    foreach ($items as $pos => $item) {
+        $items[$pos]['tone'] = $pos % 6;
+        if (!isset($item['sub'])) $items[$pos]['sub'] = ($item['title'] !== $item['label']) ? $item['title'] : '';
+    }
+    return $items;
+}
+
+# Render the compact account navigation strip with icon tiles for inner cabinet pages
+function getUserNav(): string {
+    global $tpl;
+    return $tpl->getHtmlFrag('account-nav', ['items' => getUserNavItems(true)]);
+}
+
+# Check whether the signed-in user may enter a module its group limits: a special group (extra) by membership, a point group by the points reached
+function isModGroup(string $name): int {
+    global $db, $conf, $user;
+    if (!is_user()) return 0;
+    $mgroup = intval($conf['modules'][$name]['group'] ?? 0);
+    if ($mgroup === 0) return 1;
+    $row = $db->getSqlRow($db->getSqlQuery('SELECT points, grp FROM '.PREFIX_DB.'_users WHERE id = :id', ['id' => intval($user[0])]));
+    $ginfo = $db->getSqlRow($db->getSqlQuery('SELECT points, extra FROM '.PREFIX_DB.'_groups WHERE id = :id', ['id' => $mgroup]));
+    if (intval($ginfo['extra'] ?? 0) === 1) return (intval($row['grp'] ?? 0) === $mgroup) ? 1 : 0;
+    $points = intval($row['points'] ?? 0);
+    return ($points > 0 && $points >= intval($ginfo['points'] ?? 0)) ? 1 : 0;
+}
+
+# Fetch the full database record for the currently logged-in user, or an empty array for a guest and for an account that no longer exists
+function getUserInfo(): array {
+    global $db, $user;
+    $uid = (isset($user[0])) ? intval($user[0]) : 0;
+    if (!is_user() || !$uid) return [];
+    return $db->getSqlRow($db->getSqlQuery('SELECT u.*, r.path FROM '.PREFIX_DB.'_users AS u'
+        .' LEFT JOIN '.PREFIX_DB.'_routes AS r ON r.kind = \'user\' AND r.oid = u.id AND r.cur = 1 WHERE u.id = :uid', ['uid' => $uid])) ?: [];
+}
+
+# Resolve the avatar URL of a user record: system avatars and presets from the active theme, uploads in the avatar folder relative to UPLOADS_DIR through getUploadUrl()
+function getUserAvatarUrl(array $userinfo = [], bool $deleted = false): string {
+    global $conf;
+    $base = getThemeFileUrl('images/avatars/');
+    if ($deleted) return $base.'system/deleted.svg';
+    if (!$userinfo) return $base.'system/guest.svg';
+    $ava = $userinfo['avatar'] ?? '';
+    $preset = preg_match('#^presets/[\w.-]+\.(gif|png|jpe?g|svg)$#i', $ava) && file_exists(PUBLIC_DIR.'/'.getThemeFilePath('images/avatars/'.$ava));
+    if (str_starts_with($ava, 'presets/')) return $preset ? $base.$ava : $base.'system/user.svg';
+    $room = preg_replace('#^uploads(?:/|$)#', '', trim(str_replace('\\', '/', (string)($conf['users']['adirectory'] ?? '')), '/'));
+    $href = ($ava !== '' && $room !== '' && is_file(UPLOADS_DIR.'/'.$room.'/'.$ava)) ? getUploadUrl($room.'/'.$ava) : '';
+    return ($href !== '') ? $href : $base.'system/user.svg';
+}
+
+# Answer the colour of a group for the ring of an avatar, #rrggbb or empty: a template writes it into a style attribute, so any other value is dropped
+function getRingColor(?string $color): string {
+    return preg_match('/^#[0-9a-f]{6}$/i', $color ?? '') ? $color : '';
+}
+
+# Resolve point-level data for a user: reached point groups, ring color, progress percent and next-group hint; group color/rank override the point-group ones
+function getUserLevelData(int $point, string $gcolor = '', string $grank = ''): array {
+    global $db, $pnt;
+    $rgroup = [];
+    $uranks = '';
+    $ucolor = '';
+    $base = 0;
+    $next = 0;
+    $level = 0;
+    $nextlab = '';
+    if ($pnt->active && $point) {
+        $result = $db->getSqlQuery('SELECT name, `rank`, points, color FROM '.PREFIX_DB."_groups WHERE extra != '1' ORDER BY points ASC");
+        while ([$guname, $gurank, $gupts, $gucol] = $db->getSqlRow($result)) {
+            if ((int)$gupts > $point) {
+                if (!$next) $next = (int)$gupts;
+                continue;
+            }
+            $rgroup[] = $guname;
+            $uranks = $gurank;
+            $ucolor = $gucol;
+            $base = (int)$gupts;
+        }
+        if ($next > $base) {
+            $level = min(99, intval(($point - $base) / ($next - $base) * 100));
+            $nextlab = sprintf(_ACCOUNT_NEXT, $next - $point);
+        } else {
+            $level = 100;
+        }
+    }
+    return [
+        'groups' => $rgroup,
+        'rank' => $grank ?: $uranks,
+        'ring' => getRingColor($gcolor ?: $ucolor),
+        'level' => $level,
+        'nextlab' => $nextlab,
+    ];
+}
+
+# Render the user's custom sidebar block if enabled
+function getUserBlock(): string {
+    global $db, $user, $tpl, $prs;
+    $uid = (isset($user[0])) ? intval($user[0]) : 0;
+    $block = (isset($user[3])) ? intval($user[3]) : 0;
+    if (is_user() && $block) {
+        [$userblock] = $db->getSqlRow($db->getSqlQuery('SELECT block FROM '.PREFIX_DB.'_users WHERE id = :uid', ['uid' => $uid]));
+        $userblock = $prs->filterContent($userblock, true, 'profile', 2, '', ['profile', $uid], true);
+        return $tpl->getHtmlFrag('block-all', ['title' => _OWNMENU, 'content' => $userblock, 'icon' => 'list-ul', 'level' => 2]);
+    }
+    return '';
+}
+
+# Store a new comment and queue the admin mail in the transaction the handler owns, so an uncommitted comment leaves no mail; a support reply notifies through its extension
+function addComment(): void {
+    global $conf, $tpl, $com, $db;
+    $id   = getVar('req', 'id',   'num',  0);
+    $mod  = filterVar(getVar('req', 'mod',  'text', ''));
+    $name = filterCutText(filterText(getVar('post', 'name', 'raw', '')), 25);
+    $body = trim(getVar('post', 'text', 'raw', ''));
+    $key = getVar('req', 'reqkey', 'var', '');
+    $page = getVar('req', 'com', 'num', 1);
+    $pid = getVar('req', 'pid', 'num', 0);
+    $route = (new Route($db))->getRouteList(['account' => 'user', 'voting' => 'poll'][$mod] ?? 'node', [$id])[$id] ?? null;
+    $addr = ['name' => $mod, 'op' => 'view', 'id' => $id, 'route' => $route];
+    $back = getSeoUrl($addr);
+    $live = !empty($_SERVER['HTTP_HX_REQUEST']);
+    $own = $db->setSqlBegin();
+    $new = $com->addComment($mod, $id, $body, $name, $key, $pid);
+    if ($new['error'] === '' && $new['new'] && (getNodeTypeMap()[$mod] ?? null)?->ext !== 'support') {
+        $link = getPublicUrl($addr + ['at' => $new['id']]).'#'.$new['id'];
+        $clink = $tpl->getHtmlFrag('link', ['href' => $link, 'title' => '', 'label_html' => $link]);
+        addAdminMail($conf['comments']['addmail'], $mod, $new['name'], getModuleName($mod), 1, $clink);
+    }
+    if ($new['error'] !== '' || ($own && !$db->setSqlCommit())) {
+        if ($own) $db->setSqlRollback();
+        if (!$live) setRedirect($back.'#comm', false, 303, $new['error'] ?: (string)_ERROR, true);
+        header('HX-Retarget: #repcstat');
+        header('HX-Reswap: innerHTML');
+        echo $tpl->getHtmlFrag('alert', ['text' => $new['error'] ?: _ERROR, 'meta' => '', 'type' => 'warn', 'is_warn' => true]);
+        return;
+    }
+    $row = $new['id'] ? $com->getComment(intval($new['id'])) : [];
+    $open = $row && $row['status'] === CommentStatus::Published->value;
+    if (!$live) setRedirect($back.($open ? '#'.$row['id'] : '#comm'), false, 303, $open ? '' : (string)_COMMENTS_WAIT, false);
+    header('HX-Trigger: sl-comment-add');
+    $note = static function (string $text, string $meta, string $type = 'info') use ($tpl): void {
+        header('HX-Retarget: #repcstat');
+        header('HX-Reswap: innerHTML');
+        echo $tpl->getHtmlFrag('alert', ['text' => $text, 'meta' => $meta, 'type' => $type, 'is_warn' => false]);
+    };
+    if (!$open) {
+        $note((string)_COMMENTS_WAIT, '', 'success');
+        return;
+    }
+    $data = $com->getList($mod, $id, $page);
+    $chip = $tpl->getHtmlFrag('swap-oob', ['id' => 'repcnum', 'is_fill' => true, 'text' => $com->getTargetCount($mod, $id)]);
+    $numb = $data['first'];
+    $at = -1;
+    foreach ($data['rows'] as $pos => $one) {
+        if ($one['id'] === $row['id']) {
+            $at = $pos;
+            break;
+        }
+        if ($one['depth']) continue;
+        if ($conf['comments']['sort']) { $numb++; } else { $numb--; }
+    }
+    if ($at < 0) {
+        $seen = getSeoUrl($addr + ['at' => $row['id']]).'#'.$row['id'];
+        $note((string)_COMMENTS_ADDED, $tpl->getHtmlFrag('link', [
+            'href' => $seen,
+            'title' => (string)_COMMENT,
+            'label' => (string)_COMMENT.': '.$row['id'],
+            'is_card_id' => true,
+        ]));
+        echo $chip;
+        return;
+    }
+    $size = $data['limit'];
+    $total = $data['total'];
+    $drop = 0;
+    if (!$row['pid']) {
+        if ($data['isasc']) {
+            if ($total > 1 && ($total - 1) % $size === 0) $drop = intdiv($total - 1, $size);
+        } elseif ($total > $size) {
+            $drop = 2;
+        }
+    }
+    $off = $drop ? intval($com->getList($mod, $id, $drop)['rows'][0]['id'] ?? 0) : 0;
+    $oob = $off ? $tpl->getHtmlFrag('swap-oob', ['id' => $off]) : '';
+    foreach ($off ? $com->getBranch($off, 500)['rows'] : [] as $kid) $oob .= $tpl->getHtmlFrag('swap-oob', ['id' => $kid['id']]);
+    if ($at > 0) header('HX-Retarget: [id=\''.$data['rows'][$at - 1]['id'].'\']');
+    header('HX-Reswap: '.($at > 0 ? 'afterend' : ($total === 1 ? 'innerHTML' : 'afterbegin')));
+    echo getCommentView(['depth' => $data['rows'][$at]['depth']] + $row, $row['pid'] ? 0 : $numb, getSiteToken()).$oob.$chip;
+}
+
+# Read the place of one forum post from its rows, never from the request: category, topic with its status, author; a missing post answers category 0 and no right is read
+function getForumPlace(int $id): array {
+    global $db;
+    $row = ($id > 0) ? $db->getSqlRow($db->getSqlQuery('SELECT pid, cid, uid, status FROM '.PREFIX_DB.'_forum WHERE id = :id', ['id' => $id])) : false;
+    if (!$row) return ['cid' => 0, 'topic' => 0, 'uid' => 0, 'status' => 0];
+    $top = intval($row['pid']) ?: $id;
+    $stat = ($top === $id) ? $row : $db->getSqlRow($db->getSqlQuery('SELECT status FROM '.PREFIX_DB.'_forum WHERE id = :id', ['id' => $top]));
+    return ['cid' => intval($row['cid']), 'topic' => $top, 'uid' => intval($row['uid']), 'status' => intval($stat['status'] ?? 0)];
+}
+
+# One right over a forum post for the buttons and every handler: the category moderator always, the author only signed in, with the category right, while the topic is open
+function checkForumRight(bool $mod, bool $may, int $uid, int $stat = 3): bool {
+    global $user;
+    return $mod || ($may && is_user() && $uid > 0 && $uid === intval($user[0]) && $stat > 2);
+}
+
+# Read one forum post for the quick edit with its right and stamp; the forum moderator is asked by name, because a fragment request names no module for is_acess() to ask
+function getForumSource(int $id): array {
+    global $db, $conf;
+    $place = getForumPlace($id);
+    if (!$place['cid']) return [];
+    $sql = 'SELECT f.body, f.etime, c.pedit, c.pmod FROM '.PREFIX_DB.'_forum AS f LEFT JOIN '.PREFIX_DB.'_categories AS c ON (c.id = f.cid) WHERE f.id = :id';
+    $row = $db->getSqlRow($db->getSqlQuery($sql, ['id' => $id]));
+    if (!$row) return [];
+    $mod = is_moder('forum') || is_acess((string)$row['pmod']);
+    $body = (string)$row['body'];
+    $time = (string)($row['etime'] ?? '');
+    return ['allow' => !empty($conf['forum']['add']) && checkForumRight($mod, is_acess((string)$row['pedit']), $place['uid'], $place['status']),
+        'body' => $body, 'etime' => $time, 'stamp' => QuickEdit::getStamp($body, $time), 'see' => $mod || !empty($conf['forum']['ledit'])];
+}
+
+# Render the body of one forum post and its edited mark; the mark wrapper is printed even when empty for the out-of-band swap, and the quick edit skips the search highlight
+function getForumBody(int $id, string $body, string $etime, bool $see, string $word = '', bool $oob = false): array {
+    global $tpl, $prs;
+    $badge = ($see && $etime !== '') ? $tpl->getHtmlFrag('inline-badge', ['title_text' => _PEDIT, 'is_topic_edit' => true, 'label' => format_time($etime, _TIMESTRING)]) : '';
+    return [
+        'text' => filterTextHighlight($prs->filterContent($body, true, 'forum', 2, 'breaks', ['forum', $id], true), $word),
+        'mark' => $tpl->getHtmlFrag('quick-edit', ['is_mark' => true, 'is_oob' => $oob, 'mark_id' => 'quick-mark-forum-'.$id, 'mark_html' => $badge]),
+    ];
+}
+
+# Store one quick edit of a forum post at its stamp; the topic row is locked before the post row, the order the forum rating takes, and right and topic status are read again there
+function updateForumBody(int $id, string $text, string $stamp): array {
+    global $db, $conf, $user;
+    $long = 0;
+    foreach (preg_split('/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY) ?: [] as $word) $long = max($long, mb_strlen($word));
+    $body = filterSourceText($text, isAdmin(true));
+    $limit = intval($conf['forum']['letter'] ?? 0);
+    $stop = array_values(array_filter([$text === '' ? _CERROR1 : '', ($limit > 0 && $long > $limit) ? _CERROR2 : '', checkEditorTextRoom($body, 'forum.body')]));
+    $head = getForumPlace($id);
+    if (!$head['cid']) return ['code' => 'unavailable', 'error' => []];
+    if (empty($conf['forum']['add'])) return ['code' => 'denied', 'error' => []];
+    if ($stop) return ['code' => 'rules', 'error' => $stop];
+    if (!$db->setSqlBegin()) return ['code' => 'storage', 'error' => []];
+    $top = $db->getSqlQuery('SELECT status FROM '.PREFIX_DB.'_forum WHERE id = :id FOR UPDATE', ['id' => $head['topic']]);
+    $res = ($top === false) ? false : $db->getSqlQuery('SELECT pid, cid, uid, body, etime FROM '.PREFIX_DB.'_forum WHERE id = :id FOR UPDATE', ['id' => $id]);
+    $lock = ($top === false) ? [] : $db->getSqlRow($top);
+    $row = ($res === false) ? [] : $db->getSqlRow($res);
+    $cat = $row ? $db->getSqlRow($db->getSqlQuery('SELECT pedit, pmod FROM '.PREFIX_DB.'_categories WHERE id = :cid', ['cid' => intval($row['cid'])])) : [];
+    $bad = $row ? checkForumNames($body, (string)$row['body'], $head['topic']) : '';
+    $code = match (true) {
+        $res === false => 'storage',
+        !$row || !$lock => 'unavailable',
+        !$cat || (intval($row['pid']) ?: $id) !== $head['topic'] => 'denied',
+        !checkForumRight(is_moder('forum') || is_acess((string)$cat['pmod']), is_acess((string)$cat['pedit']), intval($row['uid']), intval($lock['status'])) => 'denied',
+        $bad !== '' => 'rules',
+        $body === (string)$row['body'] => 'equal',
+        !hash_equals(QuickEdit::getStamp((string)$row['body'], (string)($row['etime'] ?? '')), $stamp) => 'conflict',
+        default => 'write',
+    };
+    $pars = ['body' => $body, 'euid' => is_user() ? intval($user[0]) : 0, 'eip' => getIp(), 'id' => $id];
+    if ($code === 'write') $code = $db->getSqlQuery('UPDATE '.PREFIX_DB.'_forum SET body = :body, euid = :euid, eip = :eip, etime = NOW() WHERE id = :id', $pars)
+        !== false ? 'moved' : 'storage';
+    if ($code !== 'equal' && $code !== 'moved') {
+        $db->setSqlRollback();
+        return ['code' => $code, 'error' => ($code === 'rules') ? [$bad] : []];
+    }
+    if (!$db->setSqlCommit()) {
+        $db->setSqlRollback();
+        Logger::addSite('error', 'Forum: the outcome of a quick edit commit is unknown', ['id' => $id]);
+        return ['code' => 'storage', 'error' => []];
+    }
+    return ['code' => 'saved', 'error' => []];
+}
+
+# Answer whether the reader gets one forum file: a name a visible post carries is served whatever extensions the upload rule takes today, a preview only by that rule
+function checkForumFile(string $mod, int $id, string $key): bool {
+    global $db, $conf;
+    $mods = checkUploadModer('forum');
+    $show = intval($conf['modules']['forum']['view'] ?? 0);
+    $open = $mods || (!empty($conf['modules']['forum']['active']) && ($show === 0 || ($show === 1 && is_user() && isModGroup('forum'))));
+    if (!$open) return false;
+    if ($id < 1) return $mod === 'forum' && checkUploadPreview('forum', $key);
+    $sql = 'SELECT f.pid, f.body, f.status, f.time <= NOW() AS live, c.pread, c.pmod FROM '.PREFIX_DB.'_forum AS f'
+        .' LEFT JOIN '.PREFIX_DB.'_categories AS c ON (c.id = f.cid) WHERE f.id = :id';
+    $row = $db->getSqlRow($db->getSqlQuery($sql, ['id' => $id]));
+    if (!$row) return false;
+    $top = intval($row['pid']);
+    $head = $top ? $db->getSqlRow($db->getSqlQuery('SELECT status, time <= NOW() AS live FROM '.PREFIX_DB.'_forum WHERE id = :id', ['id' => $top])) : $row;
+    $gate = is_acess((string)$row['pmod']) || (is_acess((string)$row['pread']) && intval($head['status'] ?? 0) > 1 && intval($head['live'] ?? 0) === 1);
+    $seen = $mods || ($gate && intval($row['status']) !== 0 && intval($row['live']) === 1);
+    return $seen && in_array($key, (new Parser())->getAttachList((string)$row['body']), true);
+}
+
+# Answer the refusal of the first new [attach] name of a post that is no own upload, no file for a forum moderator and no name the topic carries, or an empty string
+function checkForumNames(string $text, string $old, int $topic): string {
+    global $db;
+    $prs = new Parser();
+    $fresh = array_values(array_diff($prs->getAttachList($text), ($old !== '') ? $prs->getAttachList($old) : []));
+    if (!$fresh) return '';
+    $seen = [];
+    $sql = 'SELECT body FROM '.PREFIX_DB.'_forum WHERE (id = :id OR pid = :pid) AND status != \'0\' AND time <= NOW() AND body LIKE \'%[attach=%\'';
+    $res = ($topic > 0) ? $db->getSqlQuery($sql, ['id' => $topic, 'pid' => $topic]) : false;
+    while ($res && ($one = $db->getSqlRow($res))) $seen = array_merge($seen, $prs->getAttachList((string)$one['body']));
+    return checkUploadNames('forum', $fresh, $seen);
+}
+
+# Answer whether the reader gets one file of a private message: sender and recipient while their side holds it, any to a moderator of account, a preview the own upload
+function checkPrivatFile(string $mod, int $id, string $key): bool {
+    global $conf, $user, $prv;
+    $mods = checkUploadModer('account');
+    if (!$mods && (!is_user() || empty($conf['privat']['act']))) return false;
+    if ($id < 1) return $mod === 'account' && checkUploadPreview('account', $key);
+    $body = $prv->getMessageBody(is_user() ? intval($user[0]) : 0, $id, $mods);
+    return in_array($key, (new Parser())->getAttachList($body), true);
+}
+
+# Answer the refusal of the first [attach] name of a message, or an empty string; a name another message of the writer carries passes, so a reply quotes and a forward keeps files
+function checkPrivatNames(string $text): string {
+    global $user, $prv;
+    $prs = new Parser();
+    $fresh = $prs->getAttachList($text);
+    if (!$fresh) return '';
+    $seen = [];
+    foreach ($prv->getAttachBodies(is_user() ? intval($user[0]) : 0) as $body) $seen = array_merge($seen, $prs->getAttachList($body));
+    return checkUploadNames('account', $fresh, $seen);
+}
+
+# Answer whether the reader gets one file of an account text: a name of the signature to whom may open the profile, of the own block to its owner, a preview the own upload
+function checkProfileFile(string $mod, int $id, string $key): bool {
+    global $db, $conf, $user;
+    if (intval($conf['users']['prof'] ?? 0) === 1 && !is_user() && !is_moder('account')) return false;
+    if ($id < 1) return $mod === 'profile' && checkUploadPreview('profile', $key);
+    $row = $db->getSqlRow($db->getSqlQuery('SELECT sig, block FROM '.PREFIX_DB.'_users WHERE id = :id', ['id' => $id]));
+    if (!$row) return false;
+    $prs = new Parser();
+    $mine = is_user() && intval($user[0]) === $id;
+    return in_array($key, array_merge($prs->getAttachList((string)$row['sig']), $mine ? $prs->getAttachList((string)$row['block']) : []), true);
+}
+
+# Answer whether the reader gets one file of a comment on a poll or a profile: a name of a published comment its target shows, any to a moderator, a preview the own upload
+function checkCommentFile(string $mod, int $id, string $key, array $row): bool {
+    global $conf, $com;
+    if ($id < 1) return getUploadOwner($mod) === 'comment' && checkUploadPreview($mod, $key);
+    $cmod = (string)($row['modul'] ?? '');
+    if ($cmod === '' || getUploadOwner($cmod) === 'node') return false;
+    $mods = is_moder($cmod) === 1;
+    $show = intval($conf['modules'][$cmod]['view'] ?? 0);
+    $open = $mods || (!empty($conf['modules'][$cmod]['active']) && ($show === 0 || ($show === 1 && is_user() && isModGroup($cmod))));
+    $live = $mods || $row['status'] === CommentStatus::Published->value;
+    if (!$open || !$live || $com->getTargetMode($cmod, intval($row['cid'])) === CommentMode::Disabled) return false;
+    return in_array($key, (new Parser())->getAttachList((string)$row['body']), true);
+}
+
+# Answer the refusal of the first new [attach] name of an account text that is no own upload of profile and no file for a moderator of account, or an empty string
+function checkProfileNames(string $text, string $old): string {
+    $prs = new Parser();
+    return checkUploadNames('profile', array_values(array_diff($prs->getAttachList($text), ($old !== '') ? $prs->getAttachList($old) : [])), []);
+}
+
+# Render one signature in the file context of its account, so every page that shows it resolves its attachments against the one folder and owner of the account texts
+function getUserSign(string $sig, int $uid, int $hoff = 0): string {
+    global $prs;
+    return ($sig === '') ? '' : $prs->filterContent($sig, true, 'profile', $hoff, 'breaks', ($uid > 0) ? ['profile', $uid] : [], true);
+}
+
+# Render the mailbox shelves of the private message page with their quota rings; a shelf badge keeps its element at zero, because an out-of-band swap needs one to replace
+function getPrivatShelves(int $typ = 1): string {
+    global $conf, $user, $tpl, $prv;
+    if (!is_user() || !$conf['privat']['act']) return '';
+    $uid = intval($user[0]);
+    $items = [];
+    foreach ([
+        [PrivatBox::Inbox, (string)_PRIN, 'envelope', 'pmbadgein', 1],
+        [PrivatBox::Outbox, (string)_PROUT, 'send', '', 2],
+        [PrivatBox::Saved, (string)_PRSAVE, 'bookmark', 'pmbadgesv', 3],
+    ] as [$box, $lab, $icon, $mark, $num]) {
+        ['has' => $has, 'max' => $max, 'part' => $part] = $prv->getBoxFill($uid, $box);
+        $new = $mark ? $prv->getUnreadBoxCount($uid, $box) : 0;
+        $tone = ($max > 0) ? getPercentTone($part) : 'none';
+        $items[] = [
+            'label' => $lab,
+            'icon' => $icon,
+            'tone' => $tone,
+            'href' => getSeoUrl(['name' => 'account', 'op' => 'privat', 'typ' => $num]),
+            'current' => $typ === $num,
+            'part' => number_format($part, 1, '.', ''),
+            'full' => $max < 1 || $part >= 100,
+            'ring' => ($max > 0) ? sprintf(_PRFILLED, $lab, round($part)) : '',
+            'count' => ($max > 0) ? sprintf(_NUMOF, $has, $max) : (string)$has,
+            'note' => ($max > 0) ? '' : (string)_PRNOLIMIT,
+            'free' => ($tone === 'danger') ? sprintf(_PRFREE, max(0, $max - $has)) : '',
+            'badge' => $new ? (($new > 99) ? '99+' : (string)$new) : '',
+            'badge_id' => $mark,
+        ];
+    }
+    $items[] = [
+        'label' => (string)_PRWRITE, 'icon' => getIconName('write'), 'tone' => 'info', 'part' => '0.0', 'full' => true,
+        'href' => getSeoUrl(['name' => 'account', 'op' => 'privat', 'typ' => 4]), 'current' => $typ === 4,
+        'ring' => '', 'count' => '', 'note' => (string)_PRNEW, 'free' => '', 'badge' => '', 'badge_id' => '',
+    ];
+    return $tpl->getHtmlFrag('privat-shelves', ['nav_label' => _PRIVAT, 'items' => $items]);
+}
+
+# Render the focus deck of unread received messages over the inbox; it reads the unread predicate of the cabinet badge, not a mailbox, so a saved unread message shows too
+function getPrivatFocus(int $typ = 1): string {
+    global $conf, $user, $tpl, $prv;
+    if (!is_user() || !$conf['privat']['act'] || $typ !== 1) return '';
+    $uid = intval($user[0]);
+    $new = $prv->getUnreadCount($uid);
+    if ($new < 1) return '';
+    $rows = $prv->getRecentList($uid, 6, true);
+    $tok = getSiteToken();
+    $past = date('Y-m-d', strtotime('-1 day'));
+    $state = '&pnum='.getVar('req', 'pnum', 'num', 1).getPrivatPick()['link'];
+    $slots = [];
+    foreach ($rows as $one) {
+        $when = strtotime($one['time']);
+        $open = HOME_PATH.'index.php?go=1&op=setPrivateMessageRead&id='.$one['id'].'&cid=1';
+        $base = HOME_PATH.'index.php?go=1&op=updatePrivatBox&typ=1'.$state.'&id%5B%5D='.$one['id'].'&act=';
+        $mkact = static fn(string $href, string $title, string $icon, bool $view = false, bool $reply = false): array => [
+            'href' => $href, 'title' => $title, 'icon' => $icon, 'is_reply' => $reply,
+            'target' => $view ? 'prview' : 'prlist', 'confirm' => ($icon === 'trash') ? (string)_ONDELETE : '',
+        ];
+        $acts = [$mkact($open, (string)_SHOW, 'eye', true), $mkact($open, (string)_PRREP, 'reply', true, true)];
+        $acts[] = $mkact($base.'read', (string)_PRIVAT_READ, 'check2');
+        $acts[] = $one['saved']
+            ? $mkact($base.'unsave', (string)_PRIVAT_UNSAVE, 'bookmark-dash')
+            : $mkact($base.'save', (string)_SAVE, 'archive');
+        $acts[] = $mkact($base.'delete', (string)_DELETE, 'trash');
+        $slots[] = [
+            'avatar' => ($one['name'] !== '') ? getUserAvatarUrl(['avatar' => $one['avatar']]) : getUserAvatarUrl([], true),
+            'author' => ($one['name'] !== '') ? $one['name'] : (string)_ANONYM,
+            'stamp' => date('Y-m-d\TH:i', $when),
+            'when' => match (true) {
+                date('Y-m-d', $when) === date('Y-m-d') => date('H:i', $when),
+                date('Y-m-d', $when) === $past => (string)_YESTERDAY,
+                default => date('d.m', $when),
+            },
+            'title' => $one['title'],
+            'snip' => $one['snip'],
+            'href' => getSeoUrl(['name' => 'account', 'op' => 'privat', 'id' => $one['id']]),
+            'open' => $open,
+            'is_keep' => $one['saved'] > 0,
+            'tone' => count($slots) % 6,
+            'acts' => $acts,
+        ];
+    }
+    return $tpl->getHtmlFrag('privat-focus', [
+        'head' => [
+            'icon' => getIconName('focus'), 'title' => _PRFOCUS, 'id' => 'prfocus', 'is_fold' => true, 'is_open' => true, 'plus_text' => _OPCL.': '._PRFOCUS,
+            'chips' => [['tone' => 'neutral', 'title' => _PRFOCUS, 'label' => sprintf(_PRFOCUSN, $new)]],
+        ],
+        'token' => $tok,
+        'slots' => $slots,
+        'more' => ($new > count($slots)) ? (string)($new - count($slots)) : '',
+        'more_label' => (string)_MORE,
+        'more_href' => getSeoUrl(['name' => 'account', 'op' => 'privat', 'typ' => 1, 'stat' => 'unread']),
+    ]);
+}
+
+# Render the three unread counters as out-of-band swaps; they count the mailbox, never the current selection, and the two shelf badges add up to the cabinet one
+function getPrivatBadges(): string {
+    global $user, $tpl, $prv;
+    $uid = intval($user[0] ?? 0);
+    $out = '';
+    foreach ([
+        ['pmbadgein', $prv->getUnreadBoxCount($uid, PrivatBox::Inbox)],
+        ['pmbadgesv', $prv->getUnreadBoxCount($uid, PrivatBox::Saved)],
+        ['pmbadgenav', $prv->getUnreadCount($uid)],
+    ] as [$key, $new]) {
+        $out .= $tpl->getHtmlFrag('span', [
+            'id' => $key,
+            'is_cab_badge' => true,
+            'is_oob' => true,
+            'is_hidden' => $new < 1,
+            'text' => ($new > 99) ? '99+' : (string)$new,
+        ]);
+    }
+    return $out;
+}
+
+# Read the mailbox selection under fixed names and values; the term keeps % and _ because the subsystem escapes them against the escape character its statement declares
+function getPrivatPick(): array {
+    $stat = getVar('req', 'stat', 'var', '');
+    $perd = getVar('req', 'perd', 'var', '');
+    $sort = getVar('req', 'sort', 'var', '');
+    $out = [
+        'find' => trim(getVar('req', 'query', 'word', '')),
+        'stat' => in_array($stat, ['unread', 'read'], true) ? $stat : '',
+        'perd' => in_array($perd, ['new', 'old'], true) ? $perd : '',
+        'sort' => in_array($sort, ['old', 'unread', 'name'], true) ? $sort : '',
+    ];
+    $link = '';
+    foreach (['query' => $out['find'], 'stat' => $out['stat'], 'perd' => $out['perd'], 'sort' => $out['sort']] as $key => $val) {
+        if ($val !== '') $link .= '&'.$key.'='.urlencode($val);
+    }
+    return $out + ['link' => $link];
+}
+
+# Build one mailbox list row, the same in the list and out of band; row actions put id and act in the address and send no body, as the selection form would override both
+function getPrivatRowData(array $row, int $typ, string $tok, int $pick = 0, string $state = ''): array {
+    global $tpl;
+    $when = strtotime($row['time']);
+    $past = date('Y-m-d', strtotime('-1 day'));
+    $link = HOME_PATH.'index.php?go=1&op=setPrivateMessageRead&id='.$row['id'].'&cid='.(($typ == 2) ? 2 : 1).'&row=1'.$state;
+    $base = HOME_PATH.'index.php?go=1&op=updatePrivatBox&typ='.$typ.$state.'&id%5B%5D='.$row['id'].'&act=';
+    $mkact = static fn(string $href, string $title, string $icon, bool $stay = false): array => [
+        'href' => $href, 'title' => $title, 'icon_name' => $icon,
+        'is_htmx' => true, 'is_post' => true, 'hx_headers' => $tok, 'no_params' => true,
+        'hx_target' => $stay ? '#prview' : '#prlist',
+        'confirm_text' => ($icon === 'trash') ? (string)_ONDELETE : '',
+    ];
+    $mark = match ($typ) {
+        3 => $tpl->getHtmlFrag('span', ['title' => _PRMOVE, 'is_message_save' => true, 'text' => '']),
+        2 => $tpl->getHtmlFrag('span', [
+            'title' => $row['viewed'] ? _PROLD : _PROUTNEW,
+            'is_message_out' => !$row['viewed'], 'is_message_read' => $row['viewed'] > 0, 'text' => '',
+        ]),
+        default => $tpl->getHtmlFrag('span', [
+            'title' => $row['viewed'] ? _PROLD : _PRNEW,
+            'is_message_in' => true, 'is_dimmed' => $row['viewed'] > 0, 'text' => '',
+        ]),
+    };
+    $acts = [$mkact($link, (string)_SHOW, 'eye', true)];
+    if ($typ == 1) $acts[] = $mkact($base.'save', (string)_SAVE, 'archive');
+    if ($typ == 3) $acts[] = $mkact($base.'unsave', (string)_PRIVAT_UNSAVE, 'bookmark-dash');
+    if ($typ != 2) {
+        $acts[] = $row['viewed']
+            ? $mkact($base.'unread', (string)_PRIVAT_NEW, 'envelope')
+            : $mkact($base.'read', (string)_PRIVAT_READ, 'envelope-open');
+    }
+    $acts[] = $mkact($base.'delete', (string)_DELETE, 'trash');
+    return [
+        'row_id' => 'pmrow'.$row['id'],
+        'is_new' => !$row['viewed'] && $typ != 2,
+        'is_open' => $pick === $row['id'],
+        'pick_label' => $row['title'],
+        'pick_html' => $tpl->getHtmlFrag('checkbox', ['name_attr' => 'id[]', 'value_attr' => (string)$row['id'], 'is_check' => true]),
+        'avatar' => ($row['name'] !== '') ? getUserAvatarUrl(['avatar' => $row['avatar']]) : getUserAvatarUrl([], true),
+        'open_href' => getSeoUrl(['name' => 'account', 'op' => 'privat', 'id' => $row['id']]).(($state !== '') ? '?'.substr($state, 1) : ''),
+        'open_post' => $link,
+        'token' => $tok,
+        'title' => $row['title'],
+        'stamp' => date('Y-m-d\TH:i', $when),
+        'when' => (date('Y-m-d', $when) >= $past) ? date('H:i', $when) : date('d.m', $when),
+        'author' => (string)_ANONYM,
+        'author_html' => ($row['name'] !== '') ? user_info($row['name'], $row['path'] ?? null) : '',
+        'snip' => $row['snip'],
+        'mark_html' => $mark,
+        'actions_html' => getActionMenu($acts),
+    ];
+}
+
+# The range a mailbox column shows is written by the column and read by whoever prints the filter bar (the page or the htmx wrapper), so one list query answers both
+function getPrivatShown(?string $set = null): string {
+    static $last = '';
+    if ($set !== null) $last = $set;
+    return $last;
+}
+
+# The notices of a cabinet page stand in one slot, never inside a column or a list; the slot is rebuilt whole, so a note of the previous action never outlives the next one
+function getCabinetNotes(string|array $stop, string $info, int $typ, bool $oob = false): string {
+    global $user, $tpl, $prv;
+    $note = '';
+    if ($stop) {
+        $note = $tpl->getHtmlFrag('alert', [
+            'text' => is_array($stop) ? '' : $stop, 'messages' => is_array($stop) ? $stop : [],
+            'meta' => '', 'type' => 'error', 'is_warn' => true,
+        ]);
+    } elseif ($info) {
+        $note = $tpl->getHtmlFrag('alert', ['text' => $info, 'meta' => '', 'type' => 'info', 'is_warn' => false]);
+    }
+    if ($typ >= 1 && $typ <= 3) {
+        $box = match ($typ) {2 => PrivatBox::Outbox, 3 => PrivatBox::Saved, default => PrivatBox::Inbox};
+        $max = $prv->getBoxLimit($box);
+        if ($max > 0 && $prv->getMessageCount(intval($user[0] ?? 0), $box) >= $max) {
+            $note .= $tpl->getHtmlFrag('alert', [
+                'text' => sprintf(($typ == 3) ? _PRSAVEEXIT : _PRINEXIT, $max),
+                'meta' => '', 'type' => 'error', 'is_warn' => true,
+            ]);
+        }
+    }
+    return $tpl->getHtmlFrag('cabinet-notes', ['notes_html' => $note, 'is_oob' => $oob]);
+}
+
+# Answer the column an htmx call asked for with the notice slot out of band: a mailbox always, as its quota may have moved, a message or compose only with something to say
+function getPrivateMessageView(string|array $stop = '', string $info = '', int $typ = -1, array $view = []): string {
+    global $tpl;
+    if ($typ < 0) $typ = getVar('req', 'typ', 'num', 0);
+    $cont = getPrivateMessagePane($stop, $info, $typ, $view);
+    if (empty($_SERVER['HTTP_HX_REQUEST']) || !is_user()) return $cont;
+    if (($typ >= 1 && $typ <= 3) || $stop || $info) $cont .= getCabinetNotes($stop, $info, $typ, true);
+    if ($typ >= 1 && $typ <= 3) $cont .= $tpl->getHtmlFrag('span', ['id' => 'prshown', 'class' => 'sl-pmf-shown', 'title' => '', 'text' => getPrivatShown(), 'is_oob' => true]);
+    return $cont;
+}
+
+# Render one private message column: a mailbox for typ 1-3, a message or compose for 4, the empty pane for 0; the bulk controls reach the selection form by name, not nesting
+function getPrivateMessagePane(string|array $stop, string $info, int $typ, array $view): string {
+    global $db, $user, $conf, $tpl, $prs, $prv;
+    if (!is_user() || !$conf['privat']['act']) return $tpl->getHtmlFrag('alert', ['text' => _ERROR, 'meta' => '', 'type' => 'warn', 'is_warn' => true]);
+    if ($typ < 0) $typ = getVar('req', 'typ', 'num', 0);
+    $uid = intval($user[0]);
+    $tok = getSiteToken();
+    $conf['name'] = 'account';
+    if ($typ >= 1 && $typ <= 3) {
+        $box = match ($typ) {2 => PrivatBox::Outbox, 3 => PrivatBox::Saved, default => PrivatBox::Inbox};
+        $pick = getPrivatPick();
+        $data = $prv->getMessageList($uid, $box, getVar('req', 'pnum', 'num', 1), $pick);
+        $seek = $pick['find'] !== '' || $pick['stat'] !== '' || $pick['perd'] !== '';
+        $state = '&pnum='.$data['page'].$pick['link'];
+        $open = getVar('req', 'id', 'num', 0);
+        $past = date('Y-m-d', strtotime('-1 day'));
+        $days = [];
+        foreach ($data['rows'] as $one) {
+            $day = date('Y-m-d', strtotime($one['time']));
+            if (!isset($days[$day])) {
+                $days[$day] = [
+                    'label' => match ($day) {
+                        date('Y-m-d') => (string)_TODAY,
+                        $past => (string)_YESTERDAY,
+                        default => format_time($one['time'], _DATESTRING),
+                    },
+                    'count' => 0,
+                    'rows' => [],
+                ];
+            }
+            $days[$day]['count']++;
+            $days[$day]['rows'][] = getPrivatRowData($one, $typ, $tok, $open, $state);
+        }
+        $mass = [];
+        if ($typ != 2) {
+            $mass['read'] = (string)_PRIVAT_READ;
+            $mass['unread'] = (string)_PRIVAT_NEW;
+        }
+        if ($typ == 1) $mass['save'] = (string)_SAVE;
+        if ($typ == 3) $mass['unsave'] = (string)_PRIVAT_UNSAVE;
+        $mass['delete'] = (string)_DELETE;
+        $opts = [];
+        foreach ($mass as $key => $lab) $opts[] = ['value_attr' => $key, 'label_text' => $lab];
+        $bulk = $tpl->getHtmlFrag('select', [
+                'name_attr' => 'act', 'title' => _CHECKOP, 'aria_label' => _CHECKOP, 'options' => $opts, 'select_attr' => 'form="prbulk"',
+            ])
+            .$tpl->getHtmlFrag('button', [
+                'button_type' => 'submit', 'submit_label' => _OK, 'title' => _CHECKOP, 'input_attr' => 'form="prbulk"',
+                'hx_post' => HOME_PATH.'index.php?go=1&op=updatePrivatBox',
+                'hx_include' => '#prbulk', 'hx_target' => '#prlist',
+            ]);
+        $keys = $tpl->getHtmlFrag('hidden', ['name_attr' => 'token', 'value_attr' => $tok, 'input_attr' => ''])
+            .$tpl->getHtmlFrag('hidden', ['name_attr' => 'typ', 'value_attr' => (string)$typ, 'input_attr' => ''])
+            .$tpl->getHtmlFrag('hidden', ['name_attr' => 'pnum', 'value_attr' => (string)$data['page'], 'input_attr' => '']);
+        foreach (['query' => $pick['find'], 'stat' => $pick['stat'], 'perd' => $pick['perd'], 'sort' => $pick['sort']] as $key => $val) {
+            if ($val !== '') $keys .= $tpl->getHtmlFrag('hidden', ['name_attr' => $key, 'value_attr' => $val, 'input_attr' => '']);
+        }
+        $found = $seek ? sprintf(_PRFOUND, $data['total'], $prv->getMessageCount($uid, $box)) : '';
+        getPrivatShown(($found !== '') ? $found : ($data['total'] ? sprintf(_PAGERANGE, $data['offset'] + 1, min($data['offset'] + $data['limit'], $data['total'])) : ''));
+        return $tpl->getHtmlPart('privat-list', [
+            'groups' => array_values($days),
+            'empty' => $seek ? ['is_found' => true, 'act_url' => getSeoUrl(['name' => 'account', 'op' => 'privat', 'typ' => $typ])] : [],
+            'bulk_url' => HOME_PATH.'index.php?go=1&op=updatePrivatBox',
+            'hidden_html' => $keys,
+            'pager_html' => getTplPagerView($data['page'], $data['pages'], getPageSpan($conf['privat']), static fn(int $i): array => [
+                'query' => HOME_PATH.'index.php?go=1&op=getPrivateMessageView&typ='.$typ.'&pnum='.$i.$pick['link'],
+                'target_id' => 'prlist',
+            ], ['count' => $data['total'], 'limit' => $data['limit'], 'page' => $data['limit']]),
+            'bulk_html' => $tpl->getHtmlFrag('block-content', ['is_bulk_bar' => true, 'content' => $bulk]),
+        ]);
+    }
+    if ($typ == 4) {
+        if (!$view) {
+            $post = filterText(mb_substr(urldecode(getVar('req', 'uname', 'raw', '')), 0, 25));
+            $back = '';
+            $head = '';
+            $from = getVar('req', 'id', 'num', 0);
+            if ($from && getVar('req', 'fwd', 'num', 0) == 1) {
+                $side = (getVar('req', 'cid', 'num', 0) == 2) ? PrivatBox::Outbox : PrivatBox::Inbox;
+                $old = $prv->getMessageView($uid, $from, $side);
+                if ($old) {
+                    $post = '';
+                    $back = $old['body'];
+                    $head = _PRFWD.': '.$old['title'];
+                }
+            }
+            $wait = intval($conf['privat']['send']);
+            $chips = $wait ? $tpl->getHtmlFrag('span', ['title' => '', 'chip_tone' => 'info', 'icon_name' => 'hourglass-split', 'text' => sprintf(_PRWAIT, $wait)]) : '';
+            $chips .= $tpl->getHtmlFrag('span', ['title' => '', 'chip_tone' => 'neutral', 'icon_name' => 'person', 'text' => sprintf(_PRLIMTO, 25)]);
+            $chips .= $tpl->getHtmlFrag('span', ['title' => '', 'chip_tone' => 'neutral', 'icon_name' => 'type', 'text' => sprintf(_PRLIMSUB, 100)]);
+            return $tpl->getHtmlPart('privat-view', [
+                'token' => $tok,
+                'title' => (string)_PRNEW,
+                'chips_html' => $chips,
+                'is_wipe' => true,
+                'wipe_label' => (string)_CLEAN,
+                'is_carry' => $post !== '' || $head !== '' || $info !== '',
+                'carry_name' => $post,
+                'carry_title' => $head,
+                'carry_body' => $back,
+            ]);
+        }
+        $sql = 'SELECT u.id, u.name, u.avatar, u.website, u.sig, g.name AS gname, g.color AS gcolor, r.path FROM '.PREFIX_DB.'_users AS u'
+            .' LEFT JOIN '.PREFIX_DB.'_routes AS r ON r.kind = \'user\' AND r.oid = u.id AND r.cur = 1'
+            .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points >= g.points))'
+            .' WHERE u.id = :pid ORDER BY g.extra DESC, g.points DESC';
+        $mate = $db->getSqlRow($db->getSqlQuery($sql, ['pid' => $view['partner']])) ?: [];
+        $pname = (string)($mate['name'] ?? '');
+        $show = ($pname !== '') ? $pname : (string)_ANONYM;
+        $gname = (string)($mate['gname'] ?? '');
+        $mine = $view['uidin'] === $uid;
+        $mod = $mine ? ($view['saved'] ? 3 : 1) : 2;
+        $base = HOME_PATH.'index.php?go=1&op=updatePrivatBox&typ='.$mod.'&id%5B%5D='.$view['id'].'&act=';
+        $acts = [];
+        if ($mine) {
+            $acts[] = $view['saved']
+                ? ['href' => $base.'unsave', 'title' => (string)_PRIVAT_UNSAVE, 'icon' => getIconName('unsave'), 'on' => true, 'confirm' => '']
+                : ['href' => $base.'save', 'title' => (string)_SAVE, 'icon' => getIconName('save'), 'on' => false, 'confirm' => ''];
+            $acts[] = $view['viewed']
+                ? ['href' => $base.'unread', 'title' => (string)_PRIVAT_NEW, 'icon' => getIconName('unread'), 'on' => false, 'confirm' => '']
+                : ['href' => $base.'read', 'title' => (string)_PRIVAT_READ, 'icon' => getIconName('read'), 'on' => false, 'confirm' => ''];
+        }
+        $acts[] = ['href' => $base.'delete', 'title' => (string)_DELETE, 'icon' => getIconName('delete'), 'on' => false, 'confirm' => (string)_ONDELETE];
+        $chips = $tpl->getHtmlFrag('inline-badge', [
+            'title_text' => _PADD, 'label' => format_time($view['time'], _TIMESTRING), 'is_comment_date' => true,
+        ]);
+        if ($view['saved']) {
+            $chips .= $tpl->getHtmlFrag('span', ['title' => _PRMOVE, 'is_message_save' => true, 'text' => _PRMOVE]);
+        } elseif (!$mine) {
+            $chips .= $tpl->getHtmlFrag('span', [
+                'title' => $view['viewed'] ? _PROLD : _PROUTNEW, 'text' => $view['viewed'] ? _READS : _PROUTNEW,
+                'is_message_out' => !$view['viewed'], 'is_message_read' => $view['viewed'] > 0,
+            ]);
+        } else {
+            $chips .= $tpl->getHtmlFrag('span', [
+                'title' => $view['viewed'] ? _PROLD : _PRNEW, 'text' => $view['viewed'] ? _READS : _PRNEW,
+                'is_message_in' => true,
+            ]);
+        }
+        if ($conf['privat']['profil'] && $pname !== '') {
+            $chips .= $tpl->getHtmlFrag('link', [
+                'href' => getSeoUrl(['name' => 'account', 'op' => 'view', 'uname' => rawurlencode($pname), 'route' => $mate['path'] ?? null]),
+                'title' => _PERSONALINFO, 'label' => _ACCOUNT, 'icon_name' => 'person-vcard', 'chip_tone' => 'neutral',
+            ]);
+        }
+        if ($conf['privat']['web'] && ($mate['website'] ?? '')) {
+            $chips .= $tpl->getHtmlFrag('link', [
+                'href' => (string)$mate['website'], 'title' => _DOWNLLINK, 'label' => _SITE,
+                'icon_name' => 'globe', 'chip_tone' => 'neutral', 'is_blank' => true,
+            ]);
+        }
+        if (is_moder($conf['name'])) $chips .= Geoip::getIpHtml($view['ip'], true);
+        $quote = preg_replace('/^/m', '> ', $view['body'])."\n\n";
+        return $tpl->getHtmlPart('privat-view', [
+            'token' => $tok,
+            'title' => $view['title'],
+            'avatar' => ($pname !== '') ? getUserAvatarUrl(['avatar' => (string)($mate['avatar'] ?? '')]) : getUserAvatarUrl([], true),
+            'ring' => getRingColor($mate['gcolor'] ?? ''),
+            'author' => $show,
+            'author_html' => ($pname !== '') ? user_info($pname, $mate['path'] ?? null, false) : '',
+            'note' => ($gname !== '') ? _GROUP.': '.$gname : (string)_RANK,
+            'chips_html' => $chips,
+            'text_html' => $prs->filterContent($view['body'], true, $conf['name'], 2, 'breaks', ['privat', $view['id']]),
+            'sig_html' => getUserSign((string)($mate['sig'] ?? ''), intval($view['partner']), 2),
+            'is_reply' => true,
+            'reply_label' => (string)_PRREP,
+            'forward_href' => HOME_PATH.'index.php?go=1&op=getPrivateMessageView&typ=4&id='.$view['id'].'&fwd=1&cid='.($mine ? 1 : 2),
+            'forward_label' => (string)_PRFORWARD,
+            'acts' => $acts,
+            'is_carry' => true,
+            'carry_name' => $pname,
+            'carry_title' => _PRREP.': '.$view['title'],
+            'carry_body' => $quote,
+        ]);
+    }
+    return $tpl->getHtmlPart('privat-view', [
+        'token' => $tok,
+        'is_blank' => true,
+        'blank' => ['is_pane' => true, 'icon_name' => 'envelope-open', 'title_text' => _PRPICK, 'text' => _PRPICKT],
+    ]);
+}
+
+# Send a new private message and answer the compose view; the notice mail goes to the recipient read back from the stored message, under its psmail preference
+function addPrivateMessage(): void {
+    global $user, $conf, $tpl, $mailer, $db, $prv, $pnt;
+    $name = filterText(mb_substr(getVar('post', 'name', 'raw', ''), 0, 25));
+    $uid = (is_user()) ? intval($user[0]) : 0;
+    if (!$conf['privat']['act'] || !$uid) {
+        echo getPrivateMessageView((string)_ERROR, '', 4);
+        return;
+    }
+    $body = getVar('post', 'text', 'raw', '');
+    if ($bad = checkPrivatNames($body)) {
+        echo getPrivateMessageView($bad, '', 4);
+        return;
+    }
+    $new = $prv->addMessage($uid, $name, getVar('post', 'title', 'raw', ''), $body, getIp());
+    if ($new['error'] !== 'ok') {
+        $note = match ($new['error']) {
+            'no_recipient' => (string)_CERROR6,
+            'unknown_recipient' => (string)_CERROR7,
+            'self' => (string)_CERROR8,
+            'no_title' => (string)_CERROR,
+            'no_body' => (string)_CERROR1,
+            'word_long' => (string)_CERROR2,
+            'not_logged' => (string)_CERROR3,
+            'flood' => sprintf(_CERROR5, intval($conf['privat']['send'])),
+            'quota' => sprintf(_PRSENDOVER, $name),
+            'no_room' => (string)($new['note'] ?? _ERROR),
+            default => (string)_ERROR,
+        };
+        echo getPrivateMessageView($note, '', 4);
+        return;
+    }
+    $pnt->addEvent('message', 'privat', 'privat:'.$new['id'], $uid);
+    if ($conf['privat']['newmail']) {
+        $sent = $prv->getMessageView($uid, $new['id'], PrivatBox::Outbox);
+        [$mail, $wish] = $db->getSqlRow($db->getSqlQuery(
+            'SELECT email, psmail FROM '.PREFIX_DB.'_users WHERE id = :uidin',
+            ['uidin' => intval($sent['partner'] ?? 0)]
+        ));
+        if ($mail && $wish) {
+            $back = getPublicUrl(['name' => 'account', 'op' => 'privat', 'id' => $new['id']]).'#prmess';
+            $link = $tpl->getHtmlFrag('link', ['href' => $back, 'title' => '', 'label_html' => $back]);
+            $text = getMailFrame(sprintf(_PRNEWMAIL, filterText(mb_substr($user[1], 0, 25)), $link));
+            $mailer->addQueue([
+                'kind' => 'privat', 'email' => $mail, 'title' => $conf['sitename'].' - '._PRIVAT,
+                'body' => $text, 'sender' => $conf['adminmail'], 'prio' => 3,
+            ]);
+        }
+    }
+    header('HX-Trigger: '.json_encode(['sl-sound' => 'send']));
+    echo getPrivateMessageView('', sprintf(_PRSENDED, $name), 4);
+}
+
+# Answer the poll of the private messages: the unread number the badges show, so a new message is heard and counted without a reload
+function getPrivateCountData(): void {
+    global $user, $conf, $prv;
+    header('Content-Type: application/json; charset=UTF-8');
+    echo json_encode(['num' => (is_user() && $conf['privat']['act']) ? $prv->getUnreadCount(intval($user[0])) : 0]);
+}
+
+# Open one message and answer the right column; reading marks it read, so this is a POST route, and the row swaps back only where the caller stands on it
+function setPrivateMessageRead(): void {
+    global $conf, $user, $tpl, $prv;
+    $uid = (is_user()) ? intval($user[0]) : 0;
+    $id = getVar('req', 'id', 'num', 0);
+    $box = (getVar('req', 'cid', 'num', 0) == 2) ? PrivatBox::Outbox : PrivatBox::Inbox;
+    if (!$uid || !$conf['privat']['act'] || !$id) {
+        echo getPrivateMessageView((string)_ERROR, '', 4);
+        return;
+    }
+    $view = $prv->getMessageView($uid, $id, $box);
+    if (!$view) {
+        echo getPrivateMessageView('', '', 0);
+        return;
+    }
+    $seen = $box === PrivatBox::Inbox && !$view['viewed'] && $prv->setMessageRead($uid, [$id], true);
+    if ($seen) $view['viewed'] = 1;
+    echo getPrivateMessageView('', '', 4, $view);
+    if (!$seen) return;
+    if (getVar('req', 'row', 'num', 0) == 1) {
+        $state = '&pnum='.getVar('req', 'pnum', 'num', 1).getPrivatPick()['link'];
+        echo $tpl->getHtmlFrag('privat-row', getPrivatRowData($view, $view['saved'] ? 3 : 1, getSiteToken(), $id, $state) + ['is_oob' => true]);
+    }
+    echo getPrivatBadges();
+}
+
+# Apply one mailbox action to the selected messages and answer that mailbox; the action comes from the set its box offers, and the inbox offers unsave for the focus deck
+function updatePrivatBox(): void {
+    global $conf, $user, $prv;
+    $uid = (is_user()) ? intval($user[0]) : 0;
+    $typ = getVar('req', 'typ', 'num', 1);
+    $typ = ($typ >= 1 && $typ <= 3) ? $typ : 1;
+    $act = getVar('req', 'act', 'var', '');
+    $ids = getVar('req', 'id[]', 'num', []);
+    $box = match ($typ) {2 => PrivatBox::Outbox, 3 => PrivatBox::Saved, default => PrivatBox::Inbox};
+    $keep = match ($typ) {
+        2 => ['delete'],
+        3 => ['read', 'unread', 'unsave', 'delete'],
+        default => ['read', 'unread', 'save', 'unsave', 'delete'],
+    };
+    if (!$uid || !$conf['privat']['act'] || !in_array($act, $keep, true)) {
+        echo getPrivateMessageView((string)_ERROR, '', $typ);
+        return;
+    }
+    if (!$ids) {
+        echo getPrivateMessageView((string)_PRIVAT_NOSEL, '', $typ);
+        return;
+    }
+    $done = match ($act) {
+        'read' => $prv->setMessageRead($uid, $ids, true),
+        'unread' => $prv->setMessageRead($uid, $ids, false),
+        'save' => $prv->setMessageSaved($uid, $ids, true),
+        'unsave' => $prv->setMessageSaved($uid, $ids, false),
+        default => $prv->deleteMessage($uid, $ids, $box),
+    };
+    $max = $prv->getBoxLimit(PrivatBox::Saved);
+    $has = ($act === 'save') ? $prv->getMessageCount($uid, PrivatBox::Saved) : 0;
+    $stop = ($act === 'save' && $max > 0 && ($has + count($ids)) > $max) ? sprintf(_PRSAVEEXIT, $max) : (string)_ERROR;
+    echo getPrivateMessageView($done ? '' : $stop, '', $typ);
+    echo getPrivatBadges();
+}
+
+# Map the modules of the profile contribution views; comments carry no table, because their rows are read through the comment subsystem that owns it
+function getProfileModules(int $uid = 0): array {
+    static $memo = [];
+    $out = [
+        'comm' => ['title' => _COMMENTS, 'icon' => getIconName('comm'), 'fav' => ''],
+        'forum' => [
+            'title' => _FORUM,
+            'icon' => getIconName('forum'),
+            'table' => 'forum',
+            'kind' => 'topic',
+            'where' => "uid = :uid AND pid = '0' AND time <= NOW() AND status > '1'",
+            'rate' => ['ratings', 'score'],
+            'fav' => 'forum',
+        ],
+    ];
+    $types = array_values(array_filter(getNodeTypeMap(), fn(NodeType $v): bool => $v->active && $v->ext !== 'support'));
+    if ($uid > 0 && $types && !isset($memo[$uid])) {
+        $memo[$uid] = [];
+        try {
+            $query = getNodeReader()->setNodeAuthor($uid)->setNodeStatus(NodeStatus::Published);
+            if (count($types) === 1) $query->setNodeType($types[0])->setNodeExtension(getNodeHandler($types[0]));
+            else $query->setNodeTypes($types);
+            $memo[$uid] = $query->getNodeAuthorStat();
+        } catch (NodeException $err) {
+            Logger::addSite('error', 'Profile: the Node materials of an author cannot be counted', ['code' => $err->getCode()]);
+        }
+    }
+    foreach ($types as $type) {
+        $out[$type->name] ??= ['title' => getModuleName($type->name), 'icon' => getIconName($type->name), 'type' => $type, 'fav' => $type->name,
+            'stat' => $memo[$uid][$type->id] ?? ['num' => 0, 'score' => 0, 'ratings' => 0, 'favs' => 0]];
+    }
+    return $out;
+}
+
+# Build the "last activity" feed with per-module tabs for a public profile, the fixed modules read in one UNION ALL round-trip
+function getProfileLastView(int $uid, int $tone = 1): string {
+    global $db, $conf, $tpl, $prs, $com;
+    if ($uid < 1 || ($conf['users']['prof'] == 1 && !is_user() && !is_moder('account'))) return '';
+    $limit = 25;
+    $mods = getProfileModules($uid);
+    $parts = [];
+    $params = [];
+    $lists = ['comm' => []];
+    foreach ($mods as $mod => $inf) {
+        if ($mod == 'comm' || isset($inf['type']) || !is_active($mod)) continue;
+        $ron = !empty(getRatingService()->getRule($mod)['active']);
+        $rsel = ($ron && $inf['rate']) ? $inf['rate'][0].' AS rc, '.$inf['rate'][1].' AS rt' : '0 AS rc, 0 AS rt';
+        $from = PREFIX_DB.'_'.$inf['table'].' AS t WHERE '.str_replace(':uid', ':u'.$mod, $inf['where']);
+        $rcol = '(SELECT r.path FROM '.PREFIX_DB.'_routes AS r WHERE r.kind = \''.$inf['kind'].'\' AND r.oid = t.id AND r.cur = 1)';
+        $parts[] = "(SELECT '".$mod."' AS mkey, id, 0 AS ref, '' AS sub, title, time, ".$rsel.', '.$rcol.' AS path FROM '.$from.' ORDER BY id DESC LIMIT 0,'.$limit.')';
+        $params['u'.$mod] = $uid;
+        $lists[$mod] = [];
+    }
+    foreach ($com->getUserList($uid, $limit) as $row) {
+        $when = $row['time'];
+        $text = cutstr(str_replace([_QUOTE, _CODE], '', filterSeoText($prs->filterContent($row['body'], true, $conf['name'], 0, 'breaks'), true)), 70);
+        $lists['comm'][] = [
+            'datehtml' => $tpl->getHtmlFrag('date-badge', ['iso' => date('c', strtotime($when)), 'title' => format_time($when, _TIMESTRING), 'text' => format_time($when)]),
+            'href' => getSeoUrl(['name' => $row['modul'], 'op' => 'view', 'id' => $row['cid'], 'route' => $row['path']]).'#'.$row['id'],
+            'label' => $text,
+            'rating' => '',
+        ];
+    }
+    if ($parts) {
+        $result = $db->getSqlQuery(implode(' UNION ALL ', $parts), $params);
+        while ([$key, $id, $cid, $cmod, $label, $time, $cnt, $tot, $path] = $db->getSqlRow($result)) {
+            $lists[$key][] = [
+                'datehtml' => $tpl->getHtmlFrag('date-badge', ['iso' => date('c', strtotime($time)), 'title' => format_time($time, _TIMESTRING), 'text' => format_time($time)]),
+                'href' => getSeoUrl(['name' => $key, 'op' => 'view', 'id' => $id, 'route' => $path]),
+                'label' => $label,
+                'rating' => ($cnt > 0) ? number_format($tot / $cnt, 2) : '',
+            ];
+        }
+    }
+    foreach ($mods as $mod => $inf) {
+        if (!isset($inf['type'])) continue;
+        $lists[$mod] = [];
+        $type = $inf['type'];
+        if ($inf['stat']['num'] < 1) continue;
+        try {
+            $query = getNodeReader($type)->setNodeType($type)->setNodeAuthor($uid)
+                ->setNodeStatus(NodeStatus::Published)->setNodeSets(false)->setNodePage(1, min($limit, $type->settings['list']['limit']));
+            $query->setNodeOrder('published', 'desc');
+            foreach ($query->getNodeList() as $node) {
+                $when = (string)$node->pubdate;
+                $lists[$mod][] = [
+                    'datehtml' => $tpl->getHtmlFrag('date-badge', ['iso' => date('c', strtotime($when)), 'title' => format_time($when, _TIMESTRING), 'text' => format_time($when)]),
+                    'href' => getSeoUrl(['name' => $mod, 'op' => 'view', 'id' => $node->id, 'route' => $node->path]),
+                    'label' => $node->title,
+                    'rating' => $type->settings['features']['rating'] ? (Rating::getAverage($node->score, $node->ratings, 2) ?? '') : '',
+                ];
+            }
+        } catch (NodeException $err) {
+            Logger::addSite('error', 'Profile: the Node materials of an author cannot be read', ['type' => $mod, 'code' => $err->getCode()]);
+        }
+    }
+    $tabs = [];
+    $texts = [];
+    foreach ($mods as $mod => $inf) {
+        if (!isset($lists[$mod])) continue;
+        $tabs[] = $inf['title'];
+        $texts[] = $tpl->getHtmlPart('account-profile-feed-list', ['entries' => $lists[$mod], 'icon_name' => $inf['icon'], 'empty' => ['is_small' => true]]);
+    }
+    return $tpl->getHtmlPart('account-profile-feed', [
+        'tone' => $tone,
+        'head' => ['icon' => getIconName('activity'), 'title' => _LASTACTIVITY, 'live_title' => _LASTACTIVITY],
+        'tabs_html' => getNaviTabs(0, 'profeed', $tabs, $texts),
+    ]);
+}
+
+# Render the favorites star of an item; it posts with the page token in its header, and the favorites of the user load once per request so a list needs no query per star
+function getFavoriteButton(?int $fid, string $mod): string {
+    global $db, $conf, $user, $tpl;
+    static $cache = null;
+    $fid = (int)$fid;
+    $uid = (is_user()) ? intval($user[0]) : 0;
+    if (!$conf['favorites']['favact'] || !$uid || $fid < 1) return '';
+    if ($cache === null || $cache['uid'] !== $uid) {
+        $cache = ['uid' => $uid, 'num' => 0, 'items' => []];
+        $result = $db->getSqlQuery('SELECT fid, modul FROM '.PREFIX_DB.'_favorites WHERE uid = :uid', ['uid' => $uid]);
+        while ([$itemid, $itemmod] = $db->getSqlRow($result)) {
+            $cache['items'][$itemmod.'-'.$itemid] = true;
+            $cache['num']++;
+        }
+    }
+    $repid = 'rep'.$fid.$mod;
+    if (!empty($cache['items'][$mod.'-'.$fid])) return $tpl->getHtmlFrag('favorite', ['rep_id' => $repid, 'is_on' => true]);
+    if ($cache['num'] >= $conf['favorites']['favorites']) return $tpl->getHtmlFrag('favorite', [
+        'rep_id' => $repid,
+        'is_limit' => true,
+        'title' => sprintf(_FAVOR_EXIT, $conf['favorites']['favorites']),
+    ]);
+    return $tpl->getHtmlFrag('favorite', ['rep_id' => $repid, 'href' => HOME_PATH.'index.php?go=1&op=addFavorite&id='.$fid.'&mod='.$mod, 'token' => getSiteToken()]);
+}
+
+# Add an item to the favorites and echo the star; the account row is locked after the material and before the recount, so parallel requests never pass the limit together
+function addFavorite(): void {
+    global $db, $conf, $user, $pnt;
+    $id = getVar('get', 'id', 'num', 0);
+    $mod = filterVar(getVar('get', 'mod', 'text', ''));
+    $uid = (is_user()) ? intval($user[0]) : 0;
+    $isnode = $mod !== '' && isset($conf['node']['types'][$mod]);
+    $type = $isnode ? (getNodeTypeMap()[$mod] ?? null) : null;
+    $pars = ['uid' => $uid, 'fid' => $id, 'modul' => $mod];
+    $room = $uid && $id && intval($db->getSqlRow($db->getSqlQuery('SELECT COUNT(id) FROM '.PREFIX_DB.'_favorites WHERE uid = :uid', ['uid' => $uid]))[0] ?? 0)
+        < intval($conf['favorites']['favorites']);
+    if ($conf['favorites']['favact'] && $room && $type !== null) {
+        try {
+            $ext = getNodeHandler($type);
+            $serv = getNodeWriter();
+            if (!$db->setSqlBegin()) throw new NodeException('The transaction of a favorite cannot be started', NodeException::STORAGE);
+            try {
+                $serv->setTargetLock($id, $type);
+            } catch (NodeException $err) {
+                if ($err->getCode() !== NodeException::NOTFOUND) throw $err;
+            }
+            $lock = $db->getSqlQuery('SELECT id FROM '.PREFIX_DB.'_users WHERE id = :uid FOR UPDATE', ['uid' => $uid]);
+            $seen = $lock ? $db->getSqlQuery('SELECT COUNT(id), COALESCE(SUM(fid = :fid AND modul = :modul), 0) FROM '.PREFIX_DB.'_favorites WHERE uid = :uid', $pars) : false;
+            if ($seen === false) throw new RuntimeException('the favorites of the user could not be read');
+            [$all, $have] = $db->getSqlRow($seen);
+            $tgt = $serv->getLockedTarget($id, $type);
+            $open = $tgt !== null && $type->settings['features']['favorites'] && ($ext === null || $ext->checkNodeAction($type, $tgt, 'favorite'));
+            if ($open && !$have && $all < intval($conf['favorites']['favorites'])) {
+                $done = $db->getSqlQuery('INSERT INTO '.PREFIX_DB.'_favorites VALUES (NULL, :uid, :fid, :modul, NOW())', $pars);
+                if ($done === false) throw new RuntimeException('the favorite was not stored');
+                $ext?->updateNodeAction($type, $tgt, 'favorite', $uid);
+                $pnt->addEvent('favorite', 'favorites', $mod.':'.$id, $uid, ['mid' => $id]);
+            }
+            if (!$db->setSqlCommit()) throw new RuntimeException('the commit of a favorite is uncertain');
+        } catch (Throwable $err) {
+            if ($db->checkSqlActive()) $db->setSqlRollback();
+            Logger::addSite('error', 'Node: a favorite could not be added', ['type' => $mod, 'nid' => $id, 'error' => $err->getMessage()]);
+        }
+    } elseif ($conf['favorites']['favact'] && $room && $mod === 'forum') {
+        $live = 'SELECT COUNT(id) FROM '.PREFIX_DB.'_forum WHERE id = :fid AND pid = 0 AND cid IN ('.implode(', ', getForumCats() ?: [0]).') AND time <= NOW() AND status '
+            .(is_moder('forum') ? "!= '0'" : "> '1'");
+        try {
+            if (!$db->setSqlBegin()) throw new RuntimeException('the transaction of a favorite cannot be started');
+            $lock = $db->getSqlQuery('SELECT id FROM '.PREFIX_DB.'_users WHERE id = :uid FOR UPDATE', ['uid' => $uid]);
+            $seen = $lock ? $db->getSqlQuery('SELECT COUNT(id), COALESCE(SUM(fid = :fid AND modul = :modul), 0) FROM '.PREFIX_DB.'_favorites WHERE uid = :uid', $pars) : false;
+            if ($seen === false) throw new RuntimeException('the favorites of the user could not be read');
+            [$all, $fav] = $db->getSqlRow($seen);
+            [$have] = $db->getSqlRow($db->getSqlQuery($live, ['fid' => $id]));
+            if ($have && !$fav && $all < intval($conf['favorites']['favorites'])) {
+                $done = $db->getSqlQuery('INSERT INTO '.PREFIX_DB.'_favorites VALUES (NULL, :uid, :fid, :modul, NOW())', $pars);
+                if ($done === false) throw new RuntimeException('the favorite was not stored');
+                $pnt->addEvent('favorite', 'favorites', $mod.':'.$id, $uid, ['mid' => $id]);
+            }
+            if (!$db->setSqlCommit()) throw new RuntimeException('the commit of a favorite is uncertain');
+        } catch (Throwable $err) {
+            if ($db->checkSqlActive()) $db->setSqlRollback();
+            Logger::addSite('error', 'Favorites: a favorite could not be added', ['modul' => $mod, 'fid' => $id, 'error' => $err->getMessage()]);
+        }
+    }
+    echo getFavoriteButton($id, $mod);
+}
+
+# Render the favorites of the user as shelves per module; it only reads, so its address carries no token, and a bookmark stored before the time column shows its module
+function getFavoriteList(int $obj = 0): string {
+    global $db, $conf, $user, $tpl;
+    if (!is_user()) return '';
+    $uid = intval($user[0]);
+    $max = intval($conf['favorites']['favorites']);
+    $mod = filterVar(getVar('req', 'mod', 'text', ''));
+    $seek = mb_substr(trim(getVar('req', 'q', 'word', '')), 0, 60, 'utf-8');
+    $part = getVar('get', 'part', 'text', '') === 'shelves';
+    $tables = ['forum' => 'forum'];
+
+    $fmap = [];
+    $times = [];
+    $num = 0;
+    $result = $db->getSqlQuery('SELECT id, fid, modul, time FROM '.PREFIX_DB.'_favorites WHERE uid = :uid ORDER BY id DESC', ['uid' => $uid]);
+    while ([$id, $fid, $modul, $time] = $db->getSqlRow($result)) {
+        $num++;
+        if ((!isset($tables[$modul]) && !isset($conf['node']['types'][$modul])) || intval($fid) < 1) continue;
+        $fmap[$modul][intval($fid)][] = intval($id);
+        $times[intval($id)] = (string)$time;
+    }
+
+    $shelves = [];
+    $last = [];
+    $paths = (new Route($db))->getRouteList('node', array_merge(...array_map('array_keys', array_values(array_diff_key($fmap, $tables)))));
+    $tops = [];
+    foreach ($fmap as $modul => $fids) {
+        $titles = [];
+        if (isset($tables[$modul])) {
+            $pp = [];
+            $pm = [];
+            foreach (array_keys($fids) as $idx => $val) {
+                $pp[] = ':f'.$idx;
+                $pm['f'.$idx] = $val;
+            }
+            $result = $db->getSqlQuery('SELECT t.id, t.title, r.path FROM '.PREFIX_DB.'_'.$tables[$modul].' AS t LEFT JOIN '.PREFIX_DB.'_routes AS r'
+                .' ON r.kind = \'topic\' AND r.oid = t.id AND r.cur = 1 WHERE t.id IN ('.implode(', ', $pp).') AND t.cid IN ('.implode(', ', getForumCats() ?: [0]).')'
+                .(is_moder('forum') ? '' : " AND t.time <= NOW() AND t.status > '1'"), $pm);
+            while ($row = $db->getSqlRow($result)) [$titles[intval($row[0])], $tops[intval($row[0])]] = [(string)$row[1], $row[2]];
+        } else {
+            $titles = getNodeTitleMap(array_fill_keys(array_keys($fids), $modul));
+        }
+        $rows = [];
+        foreach ($titles as $fid => $title) {
+            foreach ($fids[$fid] ?? [] as $id) {
+                $rows[$id] = [
+                    'title' => $title,
+                    'label_html' => filterTextHighlight(htmlspecialchars(cutstr($title, 100), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), $seek),
+                    'href' => getSeoUrl(['name' => $modul, 'op' => 'view', 'id' => $fid, 'route' => (isset($tables[$modul]) ? $tops : $paths)[$fid] ?? null]),
+                    'del_href' => HOME_PATH.'index.php?go=1&op=deleteFavorite&id='.$id,
+                ];
+            }
+        }
+        if (!$rows) continue;
+        krsort($rows);
+        $top = array_key_first($rows);
+        if (!$last || $top > $last['id']) $last = ['id' => $top, 'title' => $rows[$top]['title'], 'mod' => $modul, 'time' => $times[$top] ?? ''];
+        $shelves[$modul] = [
+            'key' => $modul, 'title' => getModuleName($modul), 'hint' => getModuleName($modul),
+            'id' => 'favshelf-'.$modul, 'is_fold' => true, 'is_open' => true, 'plus_text' => _OPCL.': '.getModuleName($modul),
+            'title_html' => filterTextHighlight(htmlspecialchars(getModuleName($modul), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), $seek),
+            'icon' => getIconName($modul), 'count' => count($rows), 'rows' => array_values($rows),
+        ];
+    }
+    if (!$shelves) {
+        $none = $tpl->getHtmlFrag('empty', []);
+        if ($obj) return $none;
+        echo $none;
+        return '';
+    }
+    uasort($shelves, static fn(array $a, array $b): int => $b['count'] <=> $a['count']);
+    if (!isset($shelves[$mod])) $mod = '';
+    $total = array_sum(array_column($shelves, 'count'));
+    $lead = array_key_first($shelves);
+    $base = HOME_PATH.'index.php?go=1&op=getFavoriteList&part=shelves';
+    $link = ['name' => 'account', 'op' => 'favorites'] + (($seek !== '') ? ['q' => rawurlencode($seek)] : []);
+    $chips = [];
+    $view = [];
+    $pos = 0;
+    foreach ($shelves as $key => $shelf) {
+        $shelf['tone'] = $pos++ % 6;
+        $chips[] = ['label' => $shelf['title'], 'icon' => $shelf['icon'], 'href' => getSeoUrl($link + ['mod' => $key]), 'hx_url' => $base.'&mod='.$key, 'is_now' => $key === $mod];
+        if ($mod !== '' && $key !== $mod) continue;
+        if ($seek !== '' && mb_stripos($shelf['title'], $seek, 0, 'utf-8') === false) {
+            $shelf['rows'] = array_values(array_filter($shelf['rows'], static fn(array $row): bool => mb_stripos($row['title'], $seek, 0, 'utf-8') !== false));
+            $shelf['count'] = count($shelf['rows']);
+        }
+        $shelf['chips'] = [['tone' => 'neutral', 'title' => _FAVORITES, 'label' => (string)$shelf['count']]];
+        if ($shelf['rows']) $view[] = $shelf;
+    }
+    $chips[] = ['label' => _ALL, 'icon' => getIconName('all'), 'href' => getSeoUrl($link), 'hx_url' => $base.'&mod=', 'is_now' => $mod === ''];
+    $tally = sprintf(_NUMOF, array_sum(array_column($view, 'count')), $total);
+    $quota =($num >= $max) ? ['tone' => 'warn', 'cat' => 0] : ['tone' => 'info', 'cat' => 4];
+    $lamps = [
+        $quota + ['label' => _FAVORITES, 'value' => sprintf(_NUMOF, $num, $max), 'note' => sprintf(_FAVOR_FREE, max($max - $num, 0), $max)],
+        ['tone' => 'ok', 'cat' => 1, 'label' => _FAVOR_MODS, 'value' => (string)count($shelves), 'note' => implode(', ', array_column($shelves, 'title'))],
+        ['tone' => 'info', 'cat' => 4, 'label' => _FAVOR_TOP, 'value' => $shelves[$lead]['title'], 'note' => sprintf(_NUMOF, $shelves[$lead]['count'], $total)],
+        [
+            'tone' => 'ok',
+            'cat' => 1,
+            'label' => _FAVOR_LAST,
+            'value' => ($last['time'] !== '') ? format_time($last['time']) : getModuleName($last['mod']),
+            'note' => $last['title'],
+        ],
+    ];
+    $cont = $tpl->getHtmlPart($part ? 'account-favorites-part' : 'account-favorites', [
+        'is_oob' => $part,
+        'lamps' => $lamps,
+        'chips' => $chips,
+        'shelves' => $view,
+        'mod' => $mod,
+        'seek' => $seek,
+        'seek_url' => $base,
+        'token' => getSiteToken(),
+        'tally' => $tally,
+        'seek_head' => [
+            'icon' => getIconName('search'),
+            'title' => _FAVOR_SEEK,
+            'chips' => [['tone' => 'info', 'id' => 'favtally', 'title' => _FAVORITES, 'label' => $tally, 'is_live' => true]],
+        ],
+        'seek_label' => _FAVOR_SEEK,
+        'seek_note' => _FAVOR_SEEKNOTE,
+        'none' => ['is_found' => true, 'act_url' => getSeoUrl(['name' => 'account', 'op' => 'favorites'])],
+        'fav_label' => _FAVORITES,
+        'fold_note' => _FAVOR_FOLD,
+        'show_label' => _SHOW,
+        'del_label' => _DELETE,
+    ]);
+    if ($obj) return $cont;
+    echo $cont;
+    return '';
+}
+
+# Delete a favorite entry and return the refreshed favorites list; the entry posts with the token in its header, as the star that added it
+function deleteFavorite(): string {
+    global $db, $conf, $user;
+    $uid = (is_user()) ? intval($user[0]) : 0;
+    $id = getVar('get', 'id', 'num', 0);
+    if ($conf['favorites']['favact'] && $uid && $id) $db->getSqlQuery('DELETE FROM '.PREFIX_DB.'_favorites WHERE id = :id AND uid = :uid', ['id' => $id, 'uid' => $uid]);
+    return getFavoriteList(0);
+}
+
+# Output the RSS 2.0 feed of a Node type and an optional category; every address is escaped for XML, where a bare ampersand makes a strict reader reject the whole feed
+function getRssChannel(): string {
+    global $conf, $prs, $fld;
+    $feeds = getRssFeeds();
+    $name = filterVar(getVar('post', 'name', 'text', '') ?: getVar('get', 'name', 'text', ''));
+    $hmod = trim(explode(',', $conf['module'])[0]);
+    if ($name === '') $name = isset($feeds[$hmod]) ? $hmod : (string)array_key_first($feeds);
+    if (!isset($feeds[$name])) setError(404);
+    $base = rtrim($conf['homeurl'], '/').'/';
+    $full = static fn(string $html): string => preg_replace('#(\s(?:href|src)=")(?![a-z][a-z0-9+.-]*:|//|\#)(?:'.preg_quote(HOME_PATH, '#').'|/)?#i', '${1}'.$base, $html) ?? $html;
+    $cat = getVar('post', 'cat', 'num', 0) ?: getVar('get', 'cat', 'num', 0);
+    $num = getVar('post', 'num', 'num', 0) ?: getVar('get', 'num', 'num', 0);
+    $num = ($num) ? (($num <= $conf['rss']['max']) ? $num : $conf['rss']['max']) : $conf['rss']['min'];
+    $id = getVar('post', 'id', 'num', 0) ?: getVar('get', 'id', 'num', 0);
+    $self = htmlspecialchars($conf['homeurl'].'/index.php?go=rss&name='.$name.(($cat) ? '&cat='.$cat : '').(($id) ? '&id='.$id : '').'&num='.$num);
+    $type = getNodeTypeMap()[$name];
+    $cats = getCategoryMap($name);
+    $nodes = [];
+    $size = min($num, $type->settings['list']['limit'], intval($conf['node']['limits']['maxlist'] ?? 0));
+    try {
+        $query = getNodeReader($type)->setNodeType($type)->setNodePage(1, max(1, $size));
+        if ($cat && (!isset($cats[$cat]) || !$query->checkNodeCategory($type, $cat))) setError(404);
+        if ($cat) $query->setNodeCategory($cat);
+        $query->setNodeOrder('published', 'desc');
+        $nodes = $query->getNodeList();
+    } catch (NodeException $err) {
+        Logger::addSite('error', 'RSS: a Node type cannot be read', ['type' => $name, 'code' => $err->getCode()]);
+    }
+    $title = implode(' — ', array_filter([$conf['sitename'], $feeds[$name], $cat ? getConst($cats[$cat]['title']) : '']));
+    $last = $nodes ? max(array_map(fn(Node $v): int => strtotime((string)$v->pubdate) ?: 0, $nodes)) : 0;
+    $mtime = $nodes ? max($last, ...array_map(fn(Node $v): int => strtotime($v->updated) ?: 0, $nodes)) : 0;
+    $sum = [$title, $conf['slogan'], $conf['version'], _LOCALE, $num];
+    foreach ($nodes as $node) $sum[] = $node->id.'|'.$node->updated.'|'.$node->pubdate;
+    $etag = '"'.substr(sha1(implode("\n", $sum)), 0, 32).'"';
+    Cache::setHeaders('private', 'application/rss+xml; charset='._CHARSET, $mtime, $etag);
+    header_remove('X-Content-Type-Options');
+    if (Cache::checkNotModified(0, $etag)) return '';
+    $content = '<?xml version="1.0" encoding="'._CHARSET."\"?>\n"
+    ."<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n"
+    ."<channel>\n"
+    .'<title>'.htmlspecialchars($title)."</title>\n"
+    .'<link>'.htmlspecialchars(getPublicUrl(['name' => $name] + ($cat ? ['cat' => $cat] : [])))."</link>\n"
+    .'<atom:link href="'.$self."\" rel=\"self\" type=\"application/rss+xml\"/>\n"
+    .'<description>'.htmlspecialchars($conf['slogan'])."</description>\n"
+    .'<generator>SLAED CMS '.$conf['version']."</generator>\n"
+    .'<copyright>Copyright (c) '.htmlspecialchars($conf['sitename'])."</copyright>\n"
+    .'<language>'.htmlspecialchars(substr(_LOCALE, 0, 2))."</language>\n"
+    .($last ? '<lastBuildDate>'.date('D, j M Y H:i:s O', $last)."</lastBuildDate>\n" : '')."\n";
+    foreach ($nodes as $node) {
+        $view = (new NodeView($prs, $fld))->getNodeView($type, $node, 'card');
+        $rurl = htmlspecialchars(getPublicUrl($view['href']));
+        $content .= "<item>\n"
+        .'<title>'.htmlspecialchars($node->title)."</title>\n"
+        .'<pubDate>'.htmlspecialchars(date('D, j M Y H:i:s O', strtotime((string)$node->pubdate)))."</pubDate>\n"
+        .'<guid>'.$rurl."</guid>\n"
+        .'<link>'.$rurl."</link>\n"
+        .'<description>'.htmlspecialchars($full($view['intro_html']))."</description>\n"
+        .($type->settings['features']['comments'] ? '<comments>'.$rurl."#comm</comments>\n" : '')
+        .(($view['ctitle'] !== '') ? '<category>'.htmlspecialchars($view['ctitle'])."</category>\n" : '')
+        .(in_array('author', $type->settings['list']['show'], true) ? '<dc:creator>'.htmlspecialchars($view['author'] ?: _ANONYM)."</dc:creator>\n" : '')
+        ."</item>\n\n";
+    }
+    $content .= "</channel>\n</rss>";
+    return $content;
+}
+
+# The links to the first five materials the search of a Node type finds for a word under the visitor's rights, read in list pages; a word too short answers nothing
+function getNodeHint(): string {
+    global $conf, $tpl;
+    $name = getVar('get', 'name', 'var', '');
+    $word = trim(getVar('get', 'word', 'word', ''));
+    $type = getNodeTypeMap()[$name] ?? null;
+    if (!$type || !is_active('search') || !$type->settings['integrations']['search'] || mb_strlen($word) < max(1, intval($conf['search']['slet']))) return '';
+    $size = max(1, min(5, $type->settings['list']['limit'], intval($conf['node']['limits']['maxlist'] ?? 0)));
+    $list = [];
+    try {
+        $query = getNodeReader($type)->setNodeType($type)->setNodeSets(false)->setNodeSearch(mb_substr($word, 0, 255, 'UTF-8'));
+        for ($num = 1; count($list) < 5; $num++) {
+            $page = $query->setNodePage($num, $size)->getNodeList();
+            $list = array_merge($list, $page);
+            if (count($page) < $size) break;
+        }
+        $hints = array_map(fn(Node $v): array => ['href' => getSeoUrl(['name' => $name, 'op' => 'view', 'id' => $v->id, 'route' => $v->path]), 'label' => $v->title],
+            array_slice($list, 0, 5));
+    } catch (NodeException $err) {
+        Logger::addSite('error', 'Hints: a Node type cannot be searched', ['type' => $name, 'code' => $err->getCode()]);
+        return '';
+    }
+    return $hints ? $tpl->getHtmlPart('node/hints', ['hints' => $hints]) : '';
+}
+
+# Output the OpenSearch description XML; every address is escaped, because a bare ampersand of a query string makes a strict parser drop the whole file
+function getOpenSearch() {
+    global $conf;
+    header('Content-Type: application/opensearchdescription+xml');
+    $find = htmlspecialchars(getPublicUrl(['name' => 'search']).'?word={searchTerms}');
+    return '<?xml version="1.0" encoding="'._CHARSET."\"?>\n"
+    ."<OpenSearchDescription xmlns=\"http://a9.com/-/spec/opensearch/1.1/\">\n"
+    .'<ShortName>'.htmlspecialchars($conf['sitename'])."</ShortName>\n"
+    .'<Description>'.htmlspecialchars($conf['slogan'])."</Description>\n"
+    .'<Url type="application/atom+xml" template="'.$find."\"/>\n"
+    .'<Url type="application/rss+xml" template="'.$find."\"/>\n"
+    .'<Url type="text/html" template="'.$find."\"/>\n"
+    .(is_file(PUBLIC_DIR.'/templates/'.$conf['theme'].'/images/favicon.svg')
+        ? '<Image height="16" width="16" type="image/svg+xml">'.htmlspecialchars($conf['homeurl'].'/templates/'.$conf['theme'].'/images/favicon.svg')."</Image>\n"
+        : '')
+    .'<Attribution>Copyright (c) SLAED CMS '.$conf['version']."</Attribution>\n"
+    .'<Language>'.htmlspecialchars(substr(_LOCALE, 0, 2))."</Language>\n"
+    ."</OpenSearchDescription>\n";
+}
+
+# Return the processed sitemap XSL template with localized placeholder strings
+function getOpenXsl(): string {
+    global $conf;
+    $path = SITEMAP_DIR.'/sitemap.xsl';
+    if (file_exists($path)) {
+        $file = file_get_contents($path);
+        $licens = getLicenseHtml();
+        $title = $conf['sitename'].' - '._SITEMAP;
+        $langs = ['$lan[0]' => $title, '$lan[1]' => $licens, '$lan[2]' => _SITEMAP_XML, '$lan[3]' => _URL, '$lan[4]' => _PRIORITY, '$lan[5]' => _CHANGEFREQ, '$lan[6]' => _LASTMOD];
+        $cont = strtr($file, $langs);
+    } else {
+        $cont = '';
+    }
+    return $cont;
+}

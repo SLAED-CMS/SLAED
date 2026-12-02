@@ -1,0 +1,29 @@
+<?php
+# Author: Eduard Laas
+# 2005 - 2026 SLAED
+# License: MIT
+# Website: slaed.net
+
+define('_CHLOG_FILTER','Filter & Search');
+define('_CHLOG_SEARCH_PH','Search commit messages...');
+define('_CHLOG_AUTHOR_PH','e.g. Eduard Laas');
+define('_CHLOG_FILE_PH','e.g. config/config.php');
+define('_CHLOG_FILTER_BTN','Filter');
+define('_CHLOG_RESET_BTN','Reset');
+define('_CHLOG_FILTERED','Filtered');
+define('_CHLOG_COMMITS','Commits');
+define('_CHLOG_COMMITS_REPO','Available commits');
+define('_CHLOG_CHANGES','Changes');
+define('_CHLOG_COMMIT','Commit');
+define('_CHLOG_FILES','File(s)');
+define('_CHLOG_GENERATED','Generated on');
+define('_CHLOG_THIS_WEEK','This week');
+define('_CHLOG_ERR_GH_CONF','GitHub owner/repo not configured.');
+define('_CHLOG_ERR_NO_COMMITS','No commits found.');
+define('_CHLOG_ERR_GH_CONNECT','GitHub API: connection failed.');
+define('_CHLOG_ERR_GH_API','GitHub API error: HTTP %1$s');
+define('_CHLOG_ERR_GH_API_JSON','GitHub API: invalid JSON.');
+define('_CHLOG_ERR_GIT_MISSING','Git repository not found: %1$s');
+define('_CHLOG_ERR_GIT_CHDIR','Cannot change directory: %1$s');
+define('_CHLOG_ERR_GIT_CMD','Git command failed (code: %1$s)');
+define('_CHANGELOG','Changelog');

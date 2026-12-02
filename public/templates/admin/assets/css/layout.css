@@ -1,0 +1,913 @@
+/* Site builder: the screen of admin/modules/layout.php over the whole window - the top bar, the tree, the page of the draft in its frame, the inspector */
+
+/* Screen: three columns under the top bar, laid over the shell of the panel */
+.sl-lay-app {
+  position: fixed;
+  inset: 0;
+  z-index: var(--sl-z-sticky);
+  display: grid;
+  grid-template-columns: var(--sl-layout-sidebar) minmax(0, 1fr) var(--sl-builder-width);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "top top top" "left stage right";
+  background: var(--sl-bg-muted);
+}
+
+/* Top bar: the way back and the state of the draft are chips of the panel, every group of icons a capsule shown at once */
+.sl-lay-top {
+  grid-area: top;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sl-space-5);
+  padding: var(--sl-space-5);
+  border-bottom: 1px solid var(--sl-border);
+  background: var(--sl-bg);
+}
+
+.sl-lay-back {
+  text-decoration: none;
+}
+
+.sl-lay-back:hover,
+.sl-lay-back:focus-visible {
+  border-color: var(--sl-primary);
+  color: var(--sl-primary);
+}
+
+.sl-lay-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sl-space-2);
+  padding-left: var(--sl-space-4);
+  border-left: 1px solid var(--sl-border);
+  color: var(--sl-text-strong);
+  font-weight: var(--sl-weight-semibold);
+  white-space: nowrap;
+}
+
+.sl-lay-brand > .bi {
+  color: var(--sl-primary);
+}
+
+.sl-lay-page > .sl-select {
+  min-width: var(--sl-builder-pick-width);
+}
+
+.sl-lay-devices {
+  margin-left: auto;
+}
+
+/* The capsule of tools with the steps, the help and the settings, then at the edge the chip and the publication: the chip keeps its own room on both sides */
+.sl-lay-tools,
+.sl-lay-state {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sl-space-2);
+}
+
+.sl-lay-state > .sl-chip {
+  margin: 0 var(--sl-space-3);
+}
+
+/* A capsule of the canon is capped in width and scrolls its overflow, which in a narrow bar hides icons: here it keeps its width and moves to the next line whole */
+.sl-lay-tools > .sl-editor-pill {
+  flex: none;
+  max-width: none;
+}
+
+/* Tree: its tabs over the rows, the rows scroll on their own */
+.sl-lay-left {
+  grid-area: left;
+  min-height: 0;
+  border-right: 1px solid var(--sl-border);
+  background: var(--sl-bg);
+}
+
+.sl-lay-tree {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sl-lay-fill {
+  display: flex;
+  margin: var(--sl-space-4);
+}
+
+.sl-lay-fill > .sl-seg-cell {
+  flex: 1 1 0;
+  gap: var(--sl-space-2);
+}
+
+.sl-lay-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 var(--sl-space-4) var(--sl-space-7);
+}
+
+/* The switch of the menus stands in a block, where the inline segmented control of the canon would keep only the width of its words */
+.sl-lay-scroll > .sl-lay-fill {
+  width: 100%;
+  margin: 0 0 var(--sl-space-4);
+}
+
+.sl-lay-group {
+  margin: 0 0 var(--sl-space-5);
+}
+
+/* The caption of a group is the one caption of the panel (theme.css); a zone of blocks under it keeps the case of its words */
+.sl-lay-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-2);
+  margin: var(--sl-space-6) 0 var(--sl-space-3);
+  padding: 0 var(--sl-space-2);
+}
+
+.sl-lay-head.sl-lay-head-sub {
+  margin-top: var(--sl-space-5);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* A zone right under the head of the blocks sits on its gap alone, as the head of a group over its rows */
+.sl-lay-head + .sl-lay-head.sl-lay-head-sub {
+  margin-top: 0;
+}
+
+.sl-lay-head > .sl-chip {
+  margin-left: auto;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* One column no wider than the tree, so a long second line of a row ends in its ellipsis instead of widening the row past the edge */
+.sl-lay-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sl-space-1);
+}
+
+.sl-lay-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sl-space-2);
+  width: 100%;
+  margin: var(--sl-space-3) 0 0;
+  padding: var(--sl-space-3);
+  border: 1px dashed var(--sl-border-strong);
+  border-radius: var(--sl-radius-2);
+  background: none;
+  color: var(--sl-primary);
+  cursor: pointer;
+}
+
+.sl-lay-add:not(:disabled):hover,
+.sl-lay-add:not(:disabled):focus-visible {
+  border-style: solid;
+  border-color: var(--sl-primary);
+  background: var(--sl-tint);
+}
+
+.sl-lay-add:disabled,
+.sl-lay-top .sl-but-blue:disabled {
+  opacity: var(--sl-fade-disabled);
+  cursor: default;
+}
+
+/* Rows of the tree: rows of the panel menu, the picked one in the tint with the brand bar, the handle and "…" under the pointer */
+.sl-lay-tree .sl-menu-list-item {
+  gap: var(--sl-space-2);
+}
+
+.sl-lay-tree .sl-menu-list-item > a {
+  flex: 1 1 auto;
+  color: var(--sl-text-strong);
+  text-decoration: none;
+}
+
+.sl-lay-tree .sl-menu-list-item > a > .bi {
+  color: var(--sl-text-muted);
+}
+
+.sl-lay-tree .sl-menu-name {
+  min-width: 0;
+}
+
+.sl-lay-tree .sl-menu-list-item:has(> a[aria-current="page"]) {
+  background: var(--sl-tint);
+  box-shadow: inset var(--sl-rail-width) 0 0 var(--sl-primary);
+}
+
+.sl-lay-tree .sl-menu-list-item > a[aria-current="page"],
+.sl-lay-tree .sl-menu-list-item > a[aria-current="page"] > .bi {
+  color: var(--sl-primary-strong);
+}
+
+.sl-lay-tree .sl-menu-list-item > .sl-drag-handle {
+  flex: none;
+}
+
+/* The order of a block in its zone, the number the list of blocks shows as its position */
+.sl-lay-tree .sl-menu-order {
+  flex: none;
+  min-width: var(--sl-size-chip);
+  margin-right: var(--sl-space-3);
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-small);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* Stage: the page of the draft drawn at the width of the device chosen in the top bar and scaled down to the stage; layout.js writes the width,
+   the height the page needs at that scale and the scale */
+.sl-lay-stage {
+  grid-area: stage;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--sl-space-5);
+  overflow: auto;
+}
+
+.sl-lay-frame {
+  justify-self: center;
+  width: calc(var(--sl-d-device, 100%) * var(--sl-d-scale, 1));
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--sl-radius-2);
+  background: var(--sl-bg);
+  box-shadow: var(--sl-shadow-raised);
+  transition: width var(--sl-time-base) var(--sl-ease-out);
+}
+
+.sl-lay-frame > iframe {
+  display: block;
+  width: var(--sl-d-device, 100%);
+  height: var(--sl-d-device-h, 100%);
+  border: 0;
+  transform: scale(var(--sl-d-scale, 1));
+  transform-origin: 0 0;
+}
+
+/* Inspector: the parts of a window in a column, its body scrolling between the head and the foot */
+.sl-lay-app > .sl-lay-right {
+  grid-area: right;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+  border-left: 1px solid var(--sl-border);
+  background: var(--sl-bg);
+}
+
+.sl-lay-app > .sl-lay-right > .sl-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.sl-lay-right > .sl-modal-foot {
+  justify-content: flex-start;
+}
+
+.sl-lay-right > .sl-modal-foot > :is(.sl-but-red, .sl-but-blue) {
+  margin-left: auto;
+}
+
+/* The red icon and the main action stand as one pair at the right edge, the main action last */
+.sl-lay-right > .sl-modal-foot > .sl-but-red + .sl-but-blue {
+  margin-left: 0;
+}
+
+/* The acts of a pick stand in sight whole: the capsule takes the width the red icon leaves, not the share an editor gives it */
+.sl-lay-right > .sl-modal-foot > .sl-editor-pill {
+  max-width: none;
+}
+
+.sl-lay-right .sl-div-grid {
+  margin-bottom: 0;
+}
+
+/* A picture of a field, the logo of the theme among them, is drawn at its own size and the column of the inspector is narrower */
+.sl-lay-right .sl-div-field img {
+  max-width: 100%;
+  height: auto;
+}
+
+.sl-lay-tabs .sl-tabs-link {
+  gap: var(--sl-space-2);
+}
+
+/* Items of a section or a part: windows inside the frame of the inspector, so without shadow and gradient, each its name with its moves over its own rows */
+.sl-lay-items .sl-lay-head {
+  margin-top: 0;
+}
+
+.sl-lay-items > .sl-pane {
+  margin-bottom: 0;
+  box-shadow: none;
+}
+
+.sl-lay-items > .sl-pane + .sl-pane {
+  margin-top: var(--sl-space-2);
+}
+
+.sl-lay-items .sl-pane-cap {
+  background: none;
+}
+
+.sl-lay-item-acts {
+  display: inline-flex;
+  flex: none;
+  gap: var(--sl-space-1);
+  margin-left: auto;
+}
+
+/* Fields the canon has no control for: the point of focus as a grid of nine, the tones as swatches, a number on a range */
+.sl-lay-focus {
+  display: inline-grid;
+  grid-template-columns: repeat(3, var(--sl-size-chip));
+  gap: var(--sl-space-1);
+}
+
+.sl-lay-focus-cell {
+  display: grid;
+  place-items: center;
+  width: var(--sl-size-chip);
+  height: var(--sl-size-chip);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-1);
+  background: var(--sl-surface);
+  cursor: pointer;
+}
+
+.sl-lay-focus .sl-lay-focus-cell > input {
+  width: var(--sl-space-3);
+  min-width: 0;
+  height: var(--sl-space-3);
+  min-height: 0;
+  margin: 0;
+  border-radius: var(--sl-radius-circle);
+  background: var(--sl-border-strong);
+  cursor: pointer;
+  appearance: none;
+}
+
+.sl-lay-focus-cell:has(> input:checked) {
+  border-color: var(--sl-primary);
+  background: var(--sl-tint);
+}
+
+.sl-lay-focus .sl-lay-focus-cell > input:checked {
+  background: var(--sl-primary);
+}
+
+.sl-lay-focus-cell:has(> input:focus-visible),
+.sl-lay-tone:has(> input:focus-visible) {
+  outline: var(--sl-ring-width) solid var(--sl-ring-bg);
+  outline-offset: var(--sl-ring-gap);
+}
+
+.sl-lay-tone {
+  display: inline-grid;
+  width: var(--sl-size-control);
+  height: var(--sl-size-control);
+  border-radius: var(--sl-radius-circle);
+  cursor: pointer;
+}
+
+.sl-rank-tones .sl-lay-tone > input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  border-radius: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+.sl-lay-tone:has(> input:checked) {
+  box-shadow: 0 0 0 var(--sl-ring-gap) var(--sl-surface), 0 0 0 calc(var(--sl-ring-gap) + var(--sl-ring-width)) var(--sl-primary);
+}
+
+.sl-lay-tone-primary {
+  background: var(--sl-primary);
+}
+
+.sl-lay-tone-success {
+  background: var(--sl-success);
+}
+
+.sl-lay-tone-warning {
+  background: var(--sl-warning);
+}
+
+.sl-lay-tone-accent {
+  background: var(--sl-accent);
+}
+
+.sl-lay-tone-danger {
+  background: var(--sl-danger);
+}
+
+.sl-lay-range {
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-3);
+}
+
+.sl-lay-range > input {
+  flex: 1 1 auto;
+  accent-color: var(--sl-primary);
+}
+
+.sl-lay-range > output {
+  min-width: var(--sl-size-control);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* The own address under the choice of an address, and the button of a text under its beginning */
+.sl-lay-own {
+  display: block;
+  margin-top: var(--sl-space-2);
+}
+
+.sl-lay-right button[data-sl-lay-edit] {
+  margin-top: var(--sl-space-2);
+}
+
+/* The chip of a picked file keeps the width of its row: the name is cut with an ellipsis and its title holds it whole, the cross stays in sight */
+.sl-lay-right .sl-file-door > .sl-chip {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.sl-lay-right .sl-file-door [data-sl-field="name"] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Keys of the start of the inspector: each line its keys, then what they do */
+.sl-lay-keys {
+  display: grid;
+  gap: var(--sl-space-2);
+  margin: 0;
+  padding: 0;
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-small);
+  list-style: none;
+}
+
+.sl-lay-keys > li {
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-1);
+}
+
+.sl-lay-keys span {
+  margin-left: var(--sl-space-2);
+}
+
+/* Library: cards of the panel menu, three to a row, the schema of a section in place of the icon */
+.sl-lay-groups {
+  flex: none;
+}
+
+.sl-lay-find {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sl-menu-grid.sl-lay-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sl-space-3);
+}
+
+.sl-lay-cards .sl-menu-grid-item {
+  max-width: none;
+}
+
+/* A card of the library without a dial keeps no room for one at its right, so its words run to the edge; a card of my sections keeps it */
+.sl-lay-cards .sl-mcard-link:last-child {
+  padding-right: var(--sl-space-3);
+}
+
+/* The schema of a section on its card: four bars laid as the section lays its parts, so each type of the library has a shape of its own */
+.sl-lay-thumb {
+  display: grid;
+  flex: none;
+  gap: var(--sl-space-1);
+  width: var(--sl-builder-thumb-width);
+  height: var(--sl-builder-thumb-height);
+  padding: var(--sl-space-2);
+  border-radius: var(--sl-radius-1);
+  background: var(--sl-bg-muted);
+  box-sizing: border-box;
+}
+
+.sl-lay-thumb > i {
+  border-radius: var(--sl-radius-1);
+  background: var(--sl-border-strong);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="hero"] {
+  align-content: center;
+  background: var(--sl-primary);
+}
+
+/* A bar shorter than its row is a span of ten columns, each bar on a row of its own */
+.sl-lay-thumb:is([data-sl-lay-thumb="hero"], [data-sl-lay-thumb="item"], [data-sl-lay-thumb="html"], [data-sl-lay-thumb="text"]) {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+
+.sl-lay-thumb:is([data-sl-lay-thumb="hero"], [data-sl-lay-thumb="item"], [data-sl-lay-thumb="html"], [data-sl-lay-thumb="text"]) > i {
+  grid-column: 1 / -1;
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="hero"] > i {
+  height: var(--sl-space-2);
+  background: var(--sl-on-solid);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="hero"] > i:nth-child(1) {
+  grid-column: 1 / span 7;
+  height: var(--sl-space-3);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="hero"] > i:nth-child(2) {
+  grid-column: 1 / span 5;
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="hero"] > i:nth-child(3) {
+  grid-column: 1 / span 3;
+  height: var(--sl-space-3);
+  border-radius: var(--sl-radius-pill);
+}
+
+.sl-lay-thumb:is([data-sl-lay-thumb="features"], [data-sl-lay-thumb="stats"], [data-sl-lay-thumb="sites"], [data-sl-lay-thumb="gallery"]) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sl-lay-thumb:is([data-sl-lay-thumb="feed"], [data-sl-lay-thumb="voices"], [data-sl-lay-thumb="team"], [data-sl-lay-thumb="prices"]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sl-lay-thumb:is([data-sl-lay-thumb="feed"], [data-sl-lay-thumb="voices"], [data-sl-lay-thumb="team"], [data-sl-lay-thumb="prices"]) > i:nth-child(4),
+.sl-lay-thumb:is([data-sl-lay-thumb="hero"], [data-sl-lay-thumb="media"], [data-sl-lay-thumb="map"]) > i:nth-child(4),
+.sl-lay-thumb:is([data-sl-lay-thumb="cta"], [data-sl-lay-thumb="video"], [data-sl-lay-thumb="embed"]) > i:nth-child(n+3),
+.sl-lay-thumb[data-sl-lay-thumb="video"] > i:nth-child(2) {
+  display: none;
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="stats"] > i {
+  border-left: var(--sl-space-1) solid var(--sl-primary);
+  background: none;
+}
+
+.sl-lay-thumb:is([data-sl-lay-thumb="features"], [data-sl-lay-thumb="prices"]) > i,
+.sl-lay-thumb[data-sl-lay-thumb="prices"] > i:nth-child(2) {
+  box-shadow: inset 0 0 0 var(--sl-space-1) var(--sl-primary);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="voices"] > i {
+  background: var(--sl-bg);
+  box-shadow: inset 0 var(--sl-space-1) 0 var(--sl-primary), inset 0 0 0 1px var(--sl-border-strong);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="team"] > i {
+  background: var(--sl-bg);
+  box-shadow: inset 0 var(--sl-space-6) 0 var(--sl-primary), inset 0 0 0 1px var(--sl-border-strong);
+}
+
+.sl-lay-thumb:is([data-sl-lay-thumb="media"], [data-sl-lay-thumb="map"]) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+
+.sl-lay-thumb:is([data-sl-lay-thumb="media"], [data-sl-lay-thumb="map"]) > i:first-child {
+  grid-row: 1 / -1;
+  background: var(--sl-primary);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="map"] > i:first-child {
+  background: var(--sl-success);
+  opacity: var(--sl-fade-disabled);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="gallery"] > i {
+  background: var(--sl-primary);
+  opacity: var(--sl-fade-disabled);
+}
+
+.sl-lay-thumb:is([data-sl-lay-thumb="faq"], [data-sl-lay-thumb="steps"], [data-sl-lay-thumb="html"]) {
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="faq"] > i {
+  border-bottom: 1px solid var(--sl-border-strong);
+  border-radius: 0;
+  background: none;
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="steps"] > i {
+  border-left: var(--sl-space-3) solid var(--sl-primary);
+  background: none;
+  box-shadow: inset 0 -1px 0 var(--sl-border-strong);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="cta"] {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border-left: var(--sl-space-1) solid var(--sl-primary);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="cta"] > i:nth-child(1) {
+  height: var(--sl-space-3);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="cta"] > i:nth-child(2) {
+  width: var(--sl-space-8);
+  height: var(--sl-space-4);
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-primary);
+}
+
+.sl-lay-thumb:is([data-sl-lay-thumb="block"], [data-sl-lay-thumb="item"]) {
+  grid-template-rows: var(--sl-space-3) repeat(3, minmax(0, 1fr));
+}
+
+.sl-lay-thumb:is([data-sl-lay-thumb="block"], [data-sl-lay-thumb="item"]) > i:first-child {
+  background: var(--sl-primary);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="item"] > i:first-child {
+  grid-column: 1 / span 6;
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="item"] > i:nth-child(4),
+.sl-lay-thumb[data-sl-lay-thumb="html"] > i:nth-child(odd) {
+  grid-column: 1 / span 7;
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="html"] > i:nth-child(even) {
+  grid-column: 2 / span 5;
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="video"] {
+  place-items: center;
+  background: var(--sl-text-strong);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="video"] > i:first-child {
+  width: var(--sl-space-6);
+  height: var(--sl-space-6);
+  border-radius: var(--sl-radius-circle);
+  background: var(--sl-primary);
+}
+
+/* A text as its heading over its lines, an embedding as a window under its bar, the slot of a module as a frame waiting for its answer */
+.sl-lay-thumb[data-sl-lay-thumb="text"] {
+  grid-template-rows: repeat(4, var(--sl-space-2));
+  align-content: center;
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="text"] > i:nth-child(1) {
+  grid-column: 1 / span 5;
+  background: var(--sl-text-muted);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="text"] > i:nth-child(3) {
+  grid-column: 1 / span 8;
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="text"] > i:nth-child(4) {
+  grid-column: 1 / span 7;
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="embed"] {
+  grid-template-rows: var(--sl-space-3) minmax(0, 1fr);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="embed"] > i:nth-child(1) {
+  background: var(--sl-text-strong);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="module"] {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--sl-border-strong);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="module"] > i {
+  background: var(--sl-tint);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="module"] > i:nth-child(1) {
+  box-shadow: inset 0 0 0 1px var(--sl-primary);
+}
+
+/* A ready page: a column of thin bars, one per section of its set, the cover and the claim toned, the slot of a module a frame waiting for its answer */
+.sl-lay-thumb[data-sl-lay-thumb="page"] {
+  align-content: start;
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="page"] > i {
+  height: var(--sl-space-1);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="page"] > :is([data-sl-lay-mini="hero"], [data-sl-lay-mini="cta"]) {
+  height: var(--sl-space-3);
+  background: var(--sl-primary);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="page"] > [data-sl-lay-mini="cta"] {
+  width: var(--sl-size-icon-sm);
+  justify-self: center;
+  border-radius: var(--sl-radius-pill);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="page"] > [data-sl-lay-mini="module"] {
+  height: var(--sl-space-3);
+  background: var(--sl-tint);
+  box-shadow: inset 0 0 0 1px var(--sl-primary);
+}
+
+.sl-lay-thumb[data-sl-lay-thumb="page"] > [data-sl-lay-mini="empty"] {
+  height: var(--sl-space-8);
+  border: 1px dashed var(--sl-border-strong);
+  background: none;
+}
+
+/* The library: the recent types and my sections stand over the types, each its caption and its row of cards */
+.sl-lay-sect:not([hidden]) {
+  margin-bottom: var(--sl-space-5);
+}
+
+.sl-lay-sect > .sl-lay-head {
+  margin-top: 0;
+}
+
+/* Settings: the screens of the panel that keep what the builder does not, each a row leading to its screen */
+.sl-lay-links {
+  display: grid;
+  gap: var(--sl-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sl-lay-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "icon name end" "icon text end";
+  align-items: center;
+  column-gap: var(--sl-space-3);
+  padding: var(--sl-space-3) var(--sl-space-4);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-2);
+  color: var(--sl-text);
+  text-decoration: none;
+}
+
+.sl-lay-link:hover,
+.sl-lay-link:focus-visible {
+  border-color: var(--sl-primary);
+  background: var(--sl-tint);
+}
+
+.sl-lay-link > .bi:first-child {
+  grid-area: icon;
+  color: var(--sl-primary);
+  font-size: var(--sl-size-icon-sm);
+}
+
+.sl-lay-link > .bi:last-child {
+  grid-area: end;
+  color: var(--sl-text-muted);
+}
+
+.sl-lay-link-name {
+  grid-area: name;
+  color: var(--sl-text-strong);
+  font-weight: var(--sl-weight-semibold);
+}
+
+.sl-lay-link-text {
+  grid-area: text;
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-small);
+}
+
+/* The changes, the remarks, the pages to copy to and the sections of a publication: the findings list of the editors laid open in a window, each row
+   leading to its place */
+.sl-editor-issues.sl-lay-issues {
+  max-height: none;
+  margin: 0 0 var(--sl-space-5);
+  padding: 0;
+  overflow: visible;
+  border-top: 0;
+}
+
+.sl-lay-issues > li {
+  padding: 0 var(--sl-space-3);
+  border-radius: var(--sl-radius-1);
+}
+
+.sl-lay-issues .sl-editor-issue:disabled {
+  cursor: default;
+}
+
+.sl-lay-issues .sl-editor-issue > .bi:last-child:not(:first-child) {
+  color: var(--sl-text-muted);
+}
+
+/* History sections: those of one publication fold under the plus of a window, which stands before their count */
+.sl-lay-story-secs {
+  margin: var(--sl-space-2) 0 0 var(--sl-space-4);
+}
+
+.sl-lay-story-secs > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sl-space-3);
+  color: var(--sl-primary-strong);
+}
+
+.sl-lay-story-secs .sl-pane-fold {
+  margin-left: 0;
+}
+
+.sl-lay-story-secs .sl-lay-issues {
+  margin: var(--sl-space-2) 0 0;
+}
+
+/* The way back of the window before a publication stands at the left of its foot, away from the publication */
+.sl-modal-foot > .sl-lay-foot-start {
+  margin-right: auto;
+}
+
+/* The way back of a field to the site stands after its label */
+.sl-lay-live {
+  margin-left: var(--sl-space-2);
+}
+
+.sl-lay-live[hidden] {
+  display: none;
+}
+
+/* The full preview: the panels step aside, the page takes the window under the thin bar of the way back */
+.sl-lay-preview {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-4);
+  padding: var(--sl-space-3) var(--sl-space-5);
+  border-bottom: 1px solid var(--sl-border);
+  background: var(--sl-bg);
+}
+
+.sl-lay-preview[hidden] {
+  display: none;
+}
+
+.sl-lay-preview-note {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--sl-space-2);
+  color: var(--sl-text-muted);
+}
+
+.sl-lay-app[data-sl-lay-full] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "top" "stage";
+}
+
+.sl-lay-app[data-sl-lay-full] > :is(.sl-lay-top, .sl-lay-left, .sl-lay-right) {
+  display: none;
+}
+
+/* A narrow window stacks the columns: the top bar, the tree, the page, the inspector, scrolled as one */
+@media (max-width: 900px) {
+  .sl-lay-app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "top" "left" "stage" "right";
+    overflow: auto;
+  }
+
+  .sl-lay-stage {
+    min-height: 100vh;
+  }
+
+  .sl-menu-grid.sl-lay-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

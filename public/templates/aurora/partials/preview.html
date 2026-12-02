@@ -1,0 +1,29 @@
+<section{% if id %} id="{{ id }}"{% endif %} class="sl-preview">
+  {% include 'fragments/pane-cap.html' %}
+  {% if content_html %}
+  {{{ content_html }}}
+  {% else %}
+  <article class="sl-pane">
+    {% if head %}
+    {% include 'fragments/pane-cap.html' with head %}
+    {% endif %}
+    <div class="sl-pane-body">
+      {% if body_a %}
+      <div class="sl-entry-content">
+        {{{ body_a }}}
+      </div>
+      {% endif %}
+      {% if body_b %}
+      <div class="sl-entry-content">
+        {{{ body_b }}}
+      </div>
+      {% endif %}
+      {% if body_c %}
+      <div class="sl-section">
+        {{{ body_c }}}
+      </div>
+      {% endif %}
+    </div>
+  </article>
+  {% endif %}
+</section>

@@ -1,0 +1,200 @@
+/* The window of the site on the page of one forum topic (assets/frm.js). The window itself is .sl-pane of the theme:
+   an axis of the window writes a value of a token --sl-pane-* on <html>, which a block of the side column reads too.
+   The theme draws the window of the messages, its rule and its step to the pager by itself, so besides the axes this
+   file holds the desk and the parts of the one window round the whole page, which the theme does not draw */
+.fr-desk {
+  display: grid;
+  gap: var(--sl-space-4);
+  margin-bottom: var(--sl-space-7);
+  padding: var(--sl-space-4) var(--sl-space-5);
+  border: 1px dashed var(--sl-border-strong);
+  border-radius: var(--sl-radius-2);
+  background: var(--sl-surface);
+}
+
+.fr-desk-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sl-space-3) var(--sl-space-6);
+}
+
+.fr-desk-cap,
+.fr-axis-cap {
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-micro);
+  font-weight: var(--sl-weight-bold);
+  letter-spacing: var(--sl-track-wide);
+  text-transform: uppercase;
+}
+
+.fr-axis {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sl-space-3);
+}
+
+.fr-desk .sl-seg-cell {
+  width: auto;
+  padding: 0 var(--sl-space-4);
+  font-size: var(--sl-font-small);
+}
+
+.fr-desk-set {
+  flex: 1 1 20em;
+  margin: 0;
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-small);
+}
+
+.fr-desk-reset {
+  margin-left: auto;
+}
+
+/* Axis: the rule between two messages is the dashed one a window of the series draws between its rows */
+.fr-root[data-fr-rule="dash"] .fr-post + .fr-post {
+  border-top: 1px dashed var(--sl-border);
+}
+
+/* The theme draws that rule in a window of messages by itself, so the value "no rule" takes it off again */
+.fr-root[data-fr-rule="off"] .fr-post + .fr-post {
+  border-top: 0;
+}
+
+/* Axis: the frame, the radius, the inset and the shadow are values of the tokens of the window; every value writes its
+   own, so the desk shows the same whatever the theme holds at the moment */
+:root[data-fr-frame="soft"] {
+  --sl-pane-border: var(--sl-border-subtle);
+}
+
+:root[data-fr-frame="strong"] {
+  --sl-pane-border: var(--sl-border-strong);
+}
+
+:root[data-fr-radius="2"] {
+  --sl-pane-radius: var(--sl-radius-2);
+}
+
+:root[data-fr-radius="3"] {
+  --sl-pane-radius: var(--sl-radius-3);
+}
+
+:root[data-fr-inset="tight"] {
+  --sl-pane-pad-x: var(--sl-space-5);
+  --sl-pane-pad-y: var(--sl-space-3);
+}
+
+:root[data-fr-inset="mid"] {
+  --sl-pane-pad-x: var(--sl-space-6);
+  --sl-pane-pad-y: var(--sl-space-5);
+}
+
+:root[data-fr-inset="wide"] {
+  --sl-pane-pad-x: var(--sl-space-7);
+  --sl-pane-pad-y: var(--sl-space-6);
+}
+
+/* Axis: the inset under the content of a window and of a block, a step of the spacing ladder whatever the inset of the sides is */
+:root[data-fr-foot="tight"] :is(.sl-pane-body, .sl-block-content) {
+  padding-bottom: var(--sl-space-3);
+}
+
+:root[data-fr-foot="even"] :is(.sl-pane-body, .sl-block-content) {
+  padding-bottom: var(--sl-space-5);
+}
+
+:root[data-fr-shade="none"] {
+  --sl-pane-shadow: none;
+}
+
+:root[data-fr-shade="xs"] {
+  --sl-pane-shadow: var(--sl-shadow-xs);
+}
+
+/* Axis: the surface. Both gradients are the one of the panel, from --sl-surface down to --sl-bg; a clear head is a clear gradient, as the theme writes it */
+:root[data-fr-ground="flat"] {
+  --sl-pane-bg: var(--sl-surface);
+  --sl-pane-cap-bg: linear-gradient(transparent, transparent);
+}
+
+:root[data-fr-ground="grad"] {
+  --sl-pane-bg: linear-gradient(var(--sl-surface), var(--sl-bg));
+  --sl-pane-cap-bg: linear-gradient(transparent, transparent);
+}
+
+:root[data-fr-ground="cap"] {
+  --sl-pane-bg: var(--sl-bg);
+  --sl-pane-cap-bg: linear-gradient(var(--sl-surface), var(--sl-bg));
+}
+
+/* A block keeps its head inside its own inset, so under a gradient of the head the head is drawn out to the frame */
+:root[data-fr-ground="cap"] .sl-block > .sl-pane-cap {
+  min-height: calc(var(--sl-size-chip) + var(--sl-pane-pad-y) * 2);
+  margin: calc(var(--sl-pane-pad-y) * -1) calc(var(--sl-pane-pad-x) * -1) 0;
+  padding: var(--sl-pane-pad-y) var(--sl-pane-pad-x);
+}
+
+/* Axis: the size of the name of a head, for a window and for a block; 18 regular is what the theme draws, the small ones are semibold */
+:root[data-fr-type="micro"] .sl-pane-title {
+  font-size: var(--sl-font-micro);
+  font-weight: var(--sl-weight-semibold);
+}
+
+:root[data-fr-type="small"] .sl-pane-title {
+  font-size: var(--sl-font-small);
+  font-weight: var(--sl-weight-semibold);
+}
+
+:root[data-fr-type="h4"] .sl-pane-title {
+  font-size: var(--sl-font-h4);
+  font-weight: var(--sl-weight-semibold);
+}
+
+:root[data-fr-type="h2"] .sl-pane-title {
+  font-size: var(--sl-font-h2);
+}
+
+/* Axis: the head in mono capitals, as the window of the panel sets its name; the size stays with the axis above */
+:root[data-fr-head="caps"] .sl-pane-title {
+  color: var(--sl-text-muted);
+  font-family: var(--sl-face-mono);
+  font-weight: var(--sl-weight-normal);
+  letter-spacing: var(--sl-track-wide);
+  text-transform: uppercase;
+}
+
+/* Axis: the size of the bare icon of a head; 18 is what the theme draws, the other three are the steps beside it */
+:root[data-fr-isize="xs"] .sl-pane-cap > .bi {
+  font-size: var(--sl-size-icon-xs);
+}
+
+:root[data-fr-isize="md"] .sl-pane-cap > .bi {
+  font-size: var(--sl-size-icon-md);
+}
+
+:root[data-fr-isize="lg"] .sl-pane-cap > .bi {
+  font-size: var(--sl-size-icon-lg);
+}
+
+/* Inside the one window the pager and the form are parts of it, each under the dashed rule of the series */
+.fr-part {
+  padding-top: var(--sl-space-5);
+  border-top: 1px dashed var(--sl-border);
+}
+
+.fr-part > .sl-forum-foot {
+  margin-bottom: var(--sl-space-5);
+}
+
+.fr-part > h2 {
+  margin-top: 0;
+}
+
+.fr-part > form > .sl-form {
+  margin-bottom: 0;
+}
+
+/* The still of the editor keeps the height the live form gives its mount */
+.fr-editor {
+  height: 300px;
+}

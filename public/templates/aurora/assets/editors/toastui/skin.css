@@ -1,0 +1,636 @@
+/* Toast UI editor skin: consumes design tokens from base.css; the vendor engine CSS stays in the plugin */
+/* Keep the editor mount div at the full width of its form field */
+div[id$="_toast"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    position: relative;
+    width: 100%;
+}
+
+/* Clip transient toolbar overflow horizontally while leaving downward popups visible */
+.toastui-editor-toolbar {
+    overflow-x: clip;
+    overflow-y: visible;
+}
+
+.toastui-editor-defaultUI-toolbar button.toastui-editor-toolbar-icons {
+    height: var(--sl-size-icon-lg);
+    margin-left: 1px;
+    margin-right: 1px;
+    width: var(--sl-size-icon-lg);
+}
+
+.toastui-editor-defaultUI-toolbar .toastui-editor-toolbar-divider {
+    margin-left: var(--sl-space-2);
+    margin-right: var(--sl-space-2);
+}
+
+button.toastui-editor-toolbar-icons {
+    background-image: none;
+    color: var(--sl-text-muted);
+    font-size: 0;
+    position: relative;
+}
+
+.toastui-editor-toolbar-icons::before {
+    display: block;
+    font-family: "bootstrap-icons";
+    font-size: var(--sl-size-icon-sm);
+    font-style: normal;
+    font-weight: var(--sl-weight-normal);
+    left: 0;
+    line-height: var(--sl-size-icon-lg);
+    position: absolute;
+    speak: never;
+    text-align: center;
+    top: 0;
+    width: var(--sl-size-icon-lg);
+}
+
+.toastui-editor-toolbar-icons.heading::before {
+    content: "\f5f1";
+}
+
+.toastui-editor-toolbar-icons.bold::before {
+    content: "\f5f0";
+}
+
+.toastui-editor-toolbar-icons.italic::before {
+    content: "\f5f4";
+}
+
+.toastui-editor-toolbar-icons.strike::before {
+    content: "\f5f5";
+}
+
+.toastui-editor-toolbar-icons.hrline::before {
+    content: "\f63b";
+}
+
+.toastui-editor-toolbar-icons.quote::before {
+    content: "\f6b0";
+}
+
+.toastui-editor-toolbar-icons.bullet-list::before {
+    content: "\f478";
+}
+
+.toastui-editor-toolbar-icons.ordered-list::before {
+    content: "\f475";
+}
+
+.toastui-editor-toolbar-icons.task-list::before {
+    content: "\f26d";
+}
+
+.toastui-editor-toolbar-icons.indent::before {
+    content: "\f7fe";
+}
+
+.toastui-editor-toolbar-icons.outdent::before {
+    content: "\f823";
+}
+
+.toastui-editor-toolbar-icons.table::before {
+    content: "\f5aa";
+}
+
+.toastui-editor-toolbar-icons.image::before {
+    content: "\f42a";
+}
+
+.toastui-editor-toolbar-icons.link::before {
+    content: "\f470";
+}
+
+.toastui-editor-toolbar-icons.code::before {
+    content: "\f2c6";
+}
+
+.toastui-editor-toolbar-icons.codeblock::before {
+    content: "\f2c7";
+}
+
+.toastui-editor-toolbar-icons.more::before {
+    content: "\f5d4";
+}
+
+.toastui-editor-toolbar-icons.sl-editor-icon-hide::before {
+    content: "\f340";
+}
+
+.toastui-editor-toolbar-icons.sl-editor-icon-tabs::before {
+    content: "\f52b";
+}
+
+.toastui-editor-toolbar-icons.sl-editor-icon-html::before {
+    content: "\f749";
+}
+
+.toastui-editor-toolbar-icons.sl-editor-icon-php::before {
+    content: "\f757";
+}
+
+.toastui-editor-toolbar-icons.sl-editor-icon-files::before {
+    content: "\f3d7";
+}
+
+.toastui-editor-toolbar-icons.sl-editor-icon-fullscreen::before {
+    content: "\f3df";
+}
+
+.toastui-editor-toolbar-icons.sl-editor-icon-fullscreen.sl-toastui-fullscreen-active::before {
+    content: "\f3de";
+}
+
+html.sl-toastui-page-locked,
+body.sl-toastui-page-locked {
+    overflow: hidden;
+}
+
+div[id$="_toast"].sl-toastui-editor-fullscreen {
+    background: var(--sl-bg);
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: var(--sl-z-toast);
+}
+
+/* Fullscreen height is driven by the engine setHeight('100%') call from editor-tags.js; CSS only resets the chrome */
+div[id$="_toast"].sl-toastui-editor-fullscreen .toastui-editor-defaultUI {
+    border-radius: 0;
+}
+
+/* !important beats the inline display and width set at runtime; no shrink, or the wysiwyg pane pushes the mode tabs off the frame */
+
+.toastui-editor-mode-switch {
+    align-items: flex-start;
+    display: flex !important;
+    flex: 0 0 auto;
+    justify-content: flex-end;
+    padding-left: var(--sl-space-4);
+}
+
+.toastui-editor-mode-switch .toastui-editor-md-tab-container {
+    background: transparent;
+    border: 0;
+    float: none;
+    flex: 0 0 auto;
+    height: var(--sl-editor-mode-height);
+    margin-right: auto;
+    width: fit-content !important;
+}
+
+.toastui-editor-mode-switch .toastui-editor-md-tab-container .toastui-editor-tabs {
+    height: var(--sl-editor-mode-height);
+    margin-left: 0;
+}
+
+.toastui-editor-mode-switch .toastui-editor-md-tab-container .tab-item {
+    border: 1px solid var(--sl-border);
+    border-radius: 0 0 var(--sl-radius-1) var(--sl-radius-1);
+    height: var(--sl-editor-tab-height);
+    line-height: var(--sl-editor-tab-height);
+    margin-right: -1px;
+    margin-top: -1px;
+    width: var(--sl-editor-tab-width);
+}
+
+.toastui-editor-mode-switch .toastui-editor-md-tab-container .tab-item.active {
+    background: var(--sl-bg);
+    border-top-color: var(--sl-bg);
+    color: var(--sl-text);
+}
+
+/* Two editor dialogs mount inside the vendor root, which forces its button height and font; the window itself is .sl-fm-win */
+.sl-toastui-upload {
+    font-family: inherit;
+    font-size: var(--sl-font-body);
+}
+
+.sl-toastui-upload button,
+.sl-toastui-upload input {
+    font-family: inherit;
+    font-size: var(--sl-font-small);
+}
+
+.toastui-editor-toolbar-icons.sl-editor-icon-emoji::before {
+    content: "\f327";
+}
+
+/* Vendor alignment: engine surfaces mapped to theme tokens (chrome) */
+/* The theme font everywhere: kills the vendor font stack so every window inherits one chain from the page */
+.toastui-editor-defaultUI {
+    border: 1px solid var(--sl-border);
+    border-radius: var(--sl-radius-2);
+    font-family: inherit;
+}
+
+.toastui-editor-md-container,
+.toastui-editor-ww-container {
+    background-color: var(--sl-bg);
+}
+
+.toastui-editor-main .toastui-editor-md-splitter {
+    background-color: var(--sl-border);
+}
+
+.toastui-editor-toolbar {
+    background-color: var(--sl-surface);
+    border-bottom: 1px solid var(--sl-border);
+    border-radius: calc(var(--sl-radius-2) - 1px) calc(var(--sl-radius-2) - 1px) 0 0;
+}
+
+.toastui-editor-defaultUI-toolbar {
+    background-color: transparent;
+    border-bottom: 0;
+    border-radius: 0;
+}
+
+.toastui-editor-defaultUI-toolbar button {
+    border: 1px solid var(--sl-surface);
+    border-radius: var(--sl-radius-1);
+}
+
+.toastui-editor-defaultUI-toolbar button:not(:disabled):hover {
+    background-color: var(--sl-bg);
+    border: 1px solid var(--sl-border);
+}
+
+.toastui-editor-dropdown-toolbar {
+    background-color: var(--sl-surface);
+    border: 1px solid var(--sl-border);
+    border-radius: var(--sl-radius-1);
+    box-shadow: var(--sl-panel-shadow);
+}
+
+.toastui-editor-defaultUI-toolbar .scroll-sync.active::before {
+    color: var(--sl-primary);
+}
+
+.toastui-editor-defaultUI-toolbar .switch {
+    background-color: var(--sl-border-strong);
+}
+
+.toastui-editor-defaultUI-toolbar .switch::before {
+    background-color: var(--sl-text-muted);
+}
+
+.toastui-editor-defaultUI-toolbar input:checked + .switch {
+    background-color: var(--sl-switch-bg);
+}
+
+.toastui-editor-defaultUI-toolbar input:checked + .switch::before {
+    background-color: var(--sl-primary);
+}
+
+.toastui-editor-mode-switch {
+    background-color: var(--sl-bg);
+    border-top: 1px solid var(--sl-border);
+    border-radius: 0 0 var(--sl-radius-2) var(--sl-radius-2);
+}
+
+/* One dress for all four tabs: the vendor's light frame on the two mode tabs stayed light on a dark page */
+.toastui-editor-mode-switch .tab-item {
+    background: var(--sl-surface);
+    border: 1px solid var(--sl-border);
+    color: var(--sl-text-muted);
+}
+
+.toastui-editor-mode-switch .tab-item.active {
+    background-color: var(--sl-bg);
+    border-top-color: var(--sl-bg);
+    color: var(--sl-text);
+}
+
+/* The vendor sizes every button under its root (28px, 13px, a 2px corner, #333) above a component class, so each control restates its own */
+.toastui-editor-defaultUI .sl-modal-act {
+    border-radius: var(--sl-radius-1);
+    color: var(--sl-text);
+    font-size: var(--sl-font-body);
+}
+
+.toastui-editor-defaultUI .sl-modal-act:hover {
+    color: var(--sl-modal-act-tone, var(--sl-primary));
+}
+
+.toastui-editor-defaultUI .sl-modal-btn {
+    border-radius: var(--sl-radius-1);
+    color: var(--sl-text-strong);
+    font-size: var(--sl-font-body);
+    height: var(--sl-modal-btn-height);
+}
+
+.toastui-editor-defaultUI .sl-modal-btn-main {
+    color: var(--sl-on-solid);
+}
+
+/* Geometry is the same for every chip of this window and carries no state, so one rule answers for all of them */
+.toastui-editor-defaultUI .sl-chip,
+.toastui-editor-defaultUI .sl-but-mini {
+    border-radius: var(--sl-radius-pill);
+    font-size: var(--sl-font-small);
+    height: var(--sl-size-chip);
+}
+
+/* Tone only on the button the vendor repainted; a dial item and a page link are anchors and keep the theme's */
+.toastui-editor-defaultUI .sl-chip {
+    color: var(--sl-text-strong);
+}
+
+.toastui-editor-defaultUI .sl-but-mini.sl-is-muted {
+    color: var(--sl-text-muted);
+}
+
+.toastui-editor-defaultUI .sl-dial-toggle {
+    color: var(--sl-text-strong);
+}
+
+.toastui-editor-defaultUI .sl-dial.sl-open .sl-dial-toggle,
+.toastui-editor-defaultUI .sl-dial:hover .sl-dial-toggle {
+    color: var(--sl-on-solid);
+}
+
+.toastui-editor-defaultUI .sl-chip-info {
+    color: var(--sl-primary-strong);
+}
+
+.toastui-editor-defaultUI .sl-chip-warn {
+    color: var(--sl-warning);
+}
+
+.toastui-editor-defaultUI .sl-chip-danger {
+    color: var(--sl-danger);
+}
+
+/* Vendor alignment: dialogs and controls */
+.toastui-editor-popup {
+    background: var(--sl-bg);
+    border: 1px solid var(--sl-border-strong);
+    border-radius: var(--sl-radius-2);
+    box-shadow: var(--sl-panel-shadow);
+}
+
+.toastui-editor-popup-body label {
+    color: var(--sl-text);
+    font-weight: var(--sl-weight-normal);
+}
+
+.toastui-editor-popup-body input[type="text"] {
+    background: var(--sl-field-bg);
+    border: 1px solid var(--sl-field-border);
+    border-radius: var(--sl-field-radius);
+    box-shadow: var(--sl-field-shadow);
+    color: var(--sl-text);
+    padding: 0 var(--sl-space-3);
+}
+
+.toastui-editor-popup-body input[type="text"]:focus,
+.toastui-editor-popup-body input[type="text"].disabled {
+    background-color: var(--sl-surface);
+    border-color: var(--sl-field-border);
+    color: var(--sl-text-muted);
+}
+
+.toastui-editor-popup-body input.wrong,
+.toastui-editor-popup-body span.wrong {
+    border-color: var(--sl-danger);
+}
+
+.toastui-editor-defaultUI .toastui-editor-ok-button {
+    background-color: var(--sl-primary);
+    border-radius: var(--sl-radius-1);
+    color: var(--sl-on-solid);
+    outline-color: var(--sl-primary-strong);
+    padding: 0 var(--sl-space-5);
+}
+
+.toastui-editor-defaultUI .toastui-editor-ok-button:hover {
+    background-color: var(--sl-primary-strong);
+}
+
+.toastui-editor-defaultUI .toastui-editor-close-button {
+    background-color: var(--sl-surface);
+    border: 1px solid var(--sl-border);
+    border-radius: var(--sl-radius-1);
+    color: var(--sl-text);
+    outline-color: var(--sl-border-strong);
+    padding: 0 var(--sl-space-5);
+}
+
+.toastui-editor-defaultUI .toastui-editor-close-button:hover {
+    border-color: var(--sl-border-strong);
+}
+
+.toastui-editor-popup-add-table .toastui-editor-table-cell {
+    background: var(--sl-bg);
+    border: 1px solid var(--sl-border);
+}
+
+.toastui-editor-popup-add-table .toastui-editor-table-cell.header {
+    background: var(--sl-surface);
+}
+
+.toastui-editor-popup-add-table .toastui-editor-table-selection-layer {
+    background: var(--sl-tint);
+    border: 1px solid var(--sl-primary);
+}
+
+.toastui-editor-popup-add-table .toastui-editor-table-description {
+    color: var(--sl-text);
+}
+
+.toastui-editor-popup-add-heading ul li:hover {
+    background-color: var(--sl-surface);
+}
+
+.toastui-editor-context-menu {
+    background-color: var(--sl-bg);
+    border: 1px solid var(--sl-border);
+    border-radius: var(--sl-radius-1);
+    box-shadow: var(--sl-panel-shadow);
+    color: var(--sl-text);
+}
+
+.toastui-editor-context-menu .menu-group {
+    border-bottom: 1px solid var(--sl-border);
+}
+
+.toastui-editor-context-menu .menu-item:hover {
+    background-color: var(--sl-surface);
+}
+
+/* Vendor alignment: states, focus, markdown syntax */
+.ProseMirror .placeholder,
+.toastui-editor-contents-placeholder::before {
+    color: var(--sl-field-text);
+}
+
+.toastui-editor-defaultUI button:focus-visible {
+    box-shadow: 0 0 0 var(--sl-ring-width) var(--sl-field-ring);
+    outline: 0;
+}
+
+.toastui-editor-contents .toastui-editor-md-preview-highlight::after {
+    background-color: var(--sl-tint);
+}
+
+.toastui-editor-contents th.toastui-editor-md-preview-highlight,
+.toastui-editor-contents td.toastui-editor-md-preview-highlight {
+    background-color: var(--sl-tint);
+}
+
+.toastui-editor-md-delimiter,
+.toastui-editor-md-thematic-break,
+.toastui-editor-md-link,
+.toastui-editor-md-table,
+.toastui-editor-md-block-quote {
+    color: var(--sl-text-subtle);
+}
+
+.toastui-editor-md-meta,
+.toastui-editor-md-html,
+.toastui-editor-md-link.toastui-editor-md-link-url.toastui-editor-md-marked-text {
+    color: var(--sl-text-muted);
+}
+
+/* The vendor paints the source for a white page: a quote #555, strong words and table cells #222, code on a pale plate, whatever the scheme */
+.toastui-editor-md-block-quote .toastui-editor-md-marked-text,
+.toastui-editor-md-strong,
+.toastui-editor-md-emph,
+.toastui-editor-md-table .toastui-editor-md-table-cell,
+.toastui-editor-md-code.toastui-editor-md-marked-text,
+.toastui-editor-md-code-block {
+    color: var(--sl-text);
+}
+
+.toastui-editor-md-code,
+.toastui-editor-md-code-block,
+.toastui-editor-md-code-block-line-background,
+.toastui-editor-md-custom-block-line-background {
+    background-color: var(--sl-bg-muted);
+}
+
+/* The words of a link and the odd list markers take the link of the theme: the blue of the vendor holds 3:1 on white, under the 4.5:1 of text */
+.toastui-editor-md-link.toastui-editor-md-link-desc.toastui-editor-md-marked-text,
+.toastui-editor-md-list-item-style.toastui-editor-md-list-item-odd {
+    color: var(--sl-primary-strong);
+}
+
+.toastui-editor-ww-code-block-language {
+    background-color: var(--sl-bg);
+    border: 1px solid var(--sl-border-strong);
+    border-radius: var(--sl-radius-1);
+}
+
+.toastui-editor-custom-block .toastui-editor-custom-block-editor {
+    background: var(--sl-surface);
+    border: solid 1px var(--sl-border-strong);
+    color: var(--sl-text);
+}
+
+.toastui-editor-custom-block.ProseMirror-selectednode .toastui-editor-custom-block-view {
+    border: solid 1px var(--sl-border-strong);
+    border-radius: var(--sl-radius-1);
+}
+
+.toastui-editor-tooltip {
+    background-color: var(--sl-text);
+    border-radius: var(--sl-radius-1);
+    color: var(--sl-bg);
+}
+
+.toastui-editor-tooltip .arrow {
+    background-color: var(--sl-text);
+}
+
+/* Vendor alignment: WYSIWYG content, light colour pass only */
+/* The vendor paints .ProseMirror #222, and markdown source lines carry no paragraph the rules below would reach */
+.toastui-editor-md-container .ProseMirror,
+.toastui-editor-ww-container .ProseMirror {
+    color: var(--sl-text);
+}
+
+.toastui-editor-contents h1,
+.toastui-editor-contents h2,
+.toastui-editor-contents h3,
+.toastui-editor-contents h4,
+.toastui-editor-contents h5,
+.toastui-editor-contents h6 {
+    color: var(--sl-text-strong);
+}
+
+.toastui-editor-contents h1 {
+    border-bottom-color: var(--sl-border-strong);
+}
+
+.toastui-editor-contents h2 {
+    border-bottom-color: var(--sl-border);
+}
+
+.toastui-editor-contents p {
+    color: var(--sl-text);
+}
+
+.toastui-editor-contents del {
+    color: var(--sl-text-muted);
+}
+
+.toastui-editor-contents blockquote {
+    border-left-color: var(--sl-border-strong);
+}
+
+.toastui-editor-contents blockquote,
+.toastui-editor-contents blockquote p,
+.toastui-editor-contents blockquote ul,
+.toastui-editor-contents blockquote ol {
+    color: var(--sl-text-muted);
+}
+
+.toastui-editor-contents pre {
+    background-color: var(--sl-surface);
+}
+
+.toastui-editor-contents code {
+    background-color: var(--sl-surface);
+    border-radius: var(--sl-radius-1);
+    color: var(--sl-primary);
+}
+
+.toastui-editor-contents table {
+    border-color: var(--sl-border);
+    color: var(--sl-text);
+}
+
+.toastui-editor-contents table th,
+.toastui-editor-contents table td {
+    border-color: var(--sl-border);
+}
+
+.toastui-editor-contents table th,
+.toastui-editor-contents th p {
+    background-color: var(--sl-surface);
+    color: var(--sl-text);
+}
+
+.toastui-editor-contents td.toastui-editor-cell-selected {
+    background-color: var(--sl-tint);
+}
+
+.toastui-editor-contents th.toastui-editor-cell-selected {
+    background-color: var(--sl-tint-strong);
+}
+
+.toastui-editor-contents hr {
+    border-top-color: var(--sl-border-strong);
+}
+
+.toastui-editor-contents a {
+    color: var(--sl-primary);
+}
+
+.toastui-editor-contents a:hover {
+    color: var(--sl-primary-strong);
+}

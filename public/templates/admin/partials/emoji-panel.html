@@ -1,0 +1,23 @@
+<div hidden data-sl-emoji data-sl-emoji-words="{{ words_json }}" data-sl-emoji-src="{{ src_json }}">
+  <template data-tpl="emoji-panel">
+    <dialog class="sl-modal sl-modal-sm sl-editor-emoji-panel" data-sl-window>
+      <div class="sl-modal-title">
+        <i class="bi bi-emoji-smile" aria-hidden="true"></i>
+        <span class="sl-modal-cap"><strong>{{ emoji_label }}</strong></span>
+        <span class="sl-modal-acts">
+          <span class="sl-modal-act sl-modal-act-move" title="{{ move_label }}" aria-hidden="true"><i class="bi bi-grip-vertical"></i></span>
+          <button type="button" class="sl-modal-act" data-sl-full data-expand="{{ expand_label }}" data-restore="{{ restore_label }}" title="{{ expand_label }}" aria-label="{{ expand_label }}"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></button>
+          <button type="button" class="sl-modal-act sl-modal-act-close" data-sl-close title="{{ close_label }}" aria-label="{{ close_label }}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </span>
+      </div>
+      <input type="search" class="sl-editor-emoji-search">
+      <div class="sl-editor-emoji-tabs sl-seg"></div>
+      <div class="sl-editor-emoji-grid"></div>
+    </dialog>
+  </template>
+  <template data-tpl="emoji-tab"><button type="button" class="sl-editor-emoji-tab sl-seg-cell"></button></template>
+  <template data-tpl="emoji-item"><button type="button" class="sl-editor-emoji-item"></button></template>
+  <template data-tpl="emoji-empty">
+    <div class="sl-editor-emoji-empty"></div>
+  </template>
+</div>

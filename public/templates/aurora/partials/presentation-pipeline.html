@@ -1,0 +1,47 @@
+<section class="sl-pres-section" id="pipeline">
+  {% include 'fragments/presentation-head.html' with head %}
+  <div class="sl-pres-body">
+    <div class="sl-pres-arch" data-sl-pres="flow" data-sl-pres-store="{{ store }}" data-sl-pres-parsing="{{ parsing }}">
+      <div data-sl-pres-flows="" hidden>
+        {% for item in flows %}
+        <div data-sl-pres-on="{{ item.on }}" data-sl-pres-mode="{{ item.mode }}" data-sl-pres-badge="{{ item.badge }}" data-sl-pres-btone="{{ item.btone }}" data-sl-pres-route="{{ item.route }}" data-sl-pres-sub="{{ item.sub }}" data-sl-pres-state="{{ item.state }}" data-sl-pres-gate-a="{{ item.gatea }}" data-sl-pres-gate-b="{{ item.gateb }}" data-sl-pres-mod-b="{{ item.modb }}" data-sl-pres-seq="{{ item.seq }}"></div>
+        {% endfor %}
+      </div>
+      <div class="sl-pres-flow sl-pres-scene" data-sl-mode="{{ mode }}">
+        <div class="sl-pres-flow-top"><span class="sl-pres-mono">{{ route }}</span><span class="sl-pres-flow-count">{{ stored }}</span><span class="sl-pres-pill"{% if is_on %} data-sl-tone="success"{% else %} data-sl-tone="warning"{% endif %}>{{ decision }}</span></div>
+        <svg class="sl-pres-paths" viewBox="0 0 700 460" preserveAspectRatio="none" aria-hidden="true">
+          <path class="sl-pres-path-ring" d="M350,82 A280,156 0 0,1 350,394 A280,156 0 0,1 350,82Z"></path>
+          <path class="sl-pres-path-live" d="M350,82 A280,156 0 0,1 350,394 A280,156 0 0,1 350,82"></path>
+          <circle class="sl-pres-path-packet" r="5"><animateMotion dur="7s" repeatCount="indefinite" path="M350,82 A280,156 0 0,1 350,394 A280,156 0 0,1 350,82Z"></animateMotion></circle>
+        </svg>
+        <div class="sl-pres-flow-core">
+          <div>
+            <img src="{{ root }}templates/{{ theme }}/images/logos/slaed-logo-wordmark-gradient-blue.svg" alt="SLAED" width="96" height="32">
+            <b>{{ cache }}</b>
+            <small>{{ cache_note }}</small>
+            <span class="sl-pres-pill"{% if is_on %} data-sl-tone="success"{% else %} data-sl-tone="warning"{% endif %}>{{ cache_state }}</span>
+          </div>
+        </div>
+        {% for item in nodes %}
+        <div class="sl-pres-node"><i class="bi bi-{{ item.icon }}" aria-hidden="true"></i><span>{{ item.num }}</span><b>{{ item.title }}</b><small><span>{{ item.a }}</span><span>{{ item.b }}</span></small>{% if item.is_gate %}<em class="sl-pres-flow-pop" aria-hidden="true"></em>{% endif %}</div>
+        {% endfor %}
+      </div>
+      <div class="sl-pres-arch-side">
+        <div class="sl-pane sl-pres-tree">
+          {% include 'fragments/pane-cap.html' with tree_cap %}
+          <div class="sl-pane-body">
+            {% for item in cases %}
+            <div class="sl-pres-case{% if item.is_on %} sl-is-on{% endif %}" data-sl-tone="{{ item.tone }}"><strong>{{ item.name }}</strong><span>{{ item.text }}</span></div>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="sl-pres-states">
+          {% for item in states %}
+          {% include 'fragments/presentation-stat.html' with item %}
+          {% endfor %}
+        </div>
+        <p class="sl-pres-note"><i class="bi bi-info-circle" aria-hidden="true"></i>{{ note }}</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+{% if is_level_one %}
+{% if content or subtitle %}
+<div class="sl-basecont">
+  <div class="sl-bpad">
+    <div class="sl-headmodule">
+      <div class="sl-rcolomn">
+        <h1>{{ title }}</h1>
+        {{{ subtitle }}}
+      </div>
+      <div class="sl-clr"></div>
+    </div>
+    <br>
+    {{{ content }}}
+  </div>
+</div>
+{% else %}
+<h1 class="sl-title">{% if title_html %}{{{ title_html }}}{% else %}{{ title }}{% endif %}</h1>
+{% endif %}
+{% elseif is_level_two %}
+<h2>{% if title_html %}{{{ title_html }}}{% else %}{{ title }}{% endif %}</h2>
+{% else %}
+<div class="sl-title">{% if title_html %}{{{ title_html }}}{% else %}{{ title }}{% endif %}</div>
+{% endif %}

@@ -1,0 +1,17 @@
+parameters:
+    level: 0
+    bootstrapFiles:
+        - phpstan-bootstrap.php
+    scanFiles:
+        - admin/index.php
+    paths:
+        - core
+        - modules
+    excludePaths:
+        - modules/*/admin/info/*
+        - plugins/*
+        - vendor/*
+    ignoreErrors:
+        - '#Undefined variable: \$uname#'
+    reportUnmatchedIgnoredErrors: true
+    treatPhpDocTypesAsCertain: false

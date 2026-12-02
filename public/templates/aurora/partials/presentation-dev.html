@@ -1,0 +1,54 @@
+<section class="sl-pres-section" id="development">
+  {% include 'fragments/presentation-head.html' with head %}
+  <div class="sl-pres-body">
+    <div class="sl-pres-dev" data-sl-pres="dev" data-sl-pres-recent="{{ focus_recent }}">
+      <div class="sl-pres-dev-board sl-pres-scene">
+        {% include 'fragments/pane-cap.html' with board_cap %}
+        {% if has_commits %}
+        <div class="sl-pres-commits">
+          {% for item in commits %}
+          <a class="sl-pres-commit{% if item.is_on %} sl-is-on{% endif %}" href="{{ item.href }}"{% if item.is_ext %} target="_blank" rel="noopener"{% endif %} data-sl-pres-text="{{ item.text }}">
+            <span class="sl-pres-sha">{{ item.short }}</span>
+            <div><b>{{ item.title }}</b>{% if item.has_tags %}<span class="sl-pres-tags">{% for tag in item.tags %}<span>{{ tag }}</span>{% endfor %}</span>{% endif %}</div>
+            <div class="sl-pres-when"><time datetime="{{ item.iso }}">{{ item.date }}</time><small>{{ item.note }}</small></div>
+          </a>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="sl-pres-note">{{ none }}</p>
+        {% endif %}
+      </div>
+      <div class="sl-pres-dev-side">
+        <div class="sl-pane sl-pres-focus">
+          {% include 'fragments/pane-cap.html' with focus_cap %}
+          <div class="sl-pane-body">
+            {% if has_commits %}
+            <span class="sl-pres-mono">{{ first.short }} · {{ first.date }}</span>
+            <h3>{{ first.title }}</h3>
+            <p{% if not first.text %} hidden{% endif %}>{{ first.text }}</p>
+            <div class="sl-pres-tags">{% for tag in first.tags %}<span>{{ tag }}</span>{% endfor %}<span>{{ first.note }}</span></div>
+            {% else %}
+            <h3>{{ none }}</h3>
+            {% endif %}
+          </div>
+        </div>
+        <div class="sl-pane">
+          {% include 'fragments/pane-cap.html' with pipe_cap %}
+          <div class="sl-pane-body">
+            <div class="sl-pres-pipe">
+              <i class="sl-pres-pipe-packet" aria-hidden="true"></i>
+              {% for item in steps %}
+              <div><i class="bi bi-{{ item.icon }}" aria-hidden="true"></i><span>{{ item.label }}</span></div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        <div class="sl-pres-dev-foot">
+          {% for item in foot %}
+          {% include 'fragments/presentation-stat.html' with item %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

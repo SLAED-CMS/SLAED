@@ -1,0 +1,34 @@
+{
+    "title": "_FAQ",
+    "note": "_LAYOUT_FAQ_INFO",
+    "icon": "patch-question",
+    "group": "contact",
+    "order": 1,
+    "frame": true,
+    "fields": [
+        {"key": "title", "label": "_TITLE", "type": "text"},
+        {"key": "lead", "label": "_LAYOUT_LEAD", "type": "text"},
+        {"key": "icon", "label": "_ICON", "type": "icon", "tab": "look"},
+        {"key": "open", "label": "_LAYOUT_FIRSTOPEN", "type": "bool", "show": "switch", "tab": "look"}
+    ],
+    "items": {
+        "label": "_LAYOUT_QUESTS",
+        "max": 12,
+        "name": "q",
+        "fields": [
+            {"key": "q", "label": "_LAYOUT_QUEST", "type": "text"},
+            {"key": "a", "label": "_PRREP", "type": "markdown"}
+        ],
+        "make": {"q": "_LAYOUT_QUEST", "a": "_PRREP"}
+    },
+    "make": {
+        "title": "_FAQ",
+        "lead": "",
+        "icon": "patch-question",
+        "open": true,
+        "items": [
+            {"q": "_LAYOUT_QUEST", "a": "_PRREP"},
+            {"q": "_LAYOUT_QUEST", "a": "_PRREP"}
+        ]
+    }
+}

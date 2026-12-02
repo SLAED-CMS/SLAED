@@ -1,0 +1,534 @@
+/* The stand rig: the panel of the stand, the wall of the gallery and the parts of the site shell a face stands in.
+   Nothing here ships */
+
+/* The theme sets no global img sizing, and every showcase image carries its intrinsic width and height in the
+   markup. Without this the height attribute wins and aspect-ratio never applies, so it is declared once here. */
+.d-page img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --- The rig chrome -------------------------------------------------------- */
+
+.demo-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9999;
+  width: 268px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(17, 24, 39, 0.92);
+  color: #e5e7eb;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  font: 12px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.demo-panel[data-collapsed="1"] {
+  width: auto;
+}
+
+.demo-panel[data-collapsed="1"] > *:not(.demo-panel-head) {
+  display: none;
+}
+
+.demo-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.demo-panel-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.demo-panel-toggle {
+  border: 0;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e5e7eb;
+  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.demo-panel-row {
+  margin-bottom: 10px;
+}
+
+.demo-panel-row > span {
+  display: block;
+  margin-bottom: 4px;
+  color: #9aa4b2;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  font-size: 10px;
+}
+
+.demo-seg {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.demo-seg button {
+  flex: 1 1 auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e5e7eb;
+  border-radius: 6px;
+  padding: 5px 8px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.demo-seg button[aria-pressed="true"] {
+  background: #38a9de;
+  border-color: #38a9de;
+  color: #0b1220;
+  font-weight: 600;
+}
+
+.demo-panel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.demo-panel-nav a {
+  color: #7cc4ee;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.demo-panel-nav a:hover {
+  text-decoration: underline;
+}
+
+.demo-note {
+  border: 1px solid var(--sl-border);
+  border-left: var(--sl-alert-border) solid var(--sl-primary);
+  border-radius: var(--sl-radius-2);
+  background: var(--sl-surface);
+  padding: var(--sl-space-6);
+  margin: 0;
+}
+
+.demo-note h2 {
+  margin: 0 0 var(--sl-space-3);
+  font-size: var(--sl-font-h3);
+}
+
+.demo-note p {
+  margin: 0;
+  color: var(--sl-text-muted);
+  line-height: var(--sl-line-loose);
+}
+
+/* The card of a variant filled from its manifest by data-demo-about */
+.demo-about-title {
+  margin: 0 0 var(--sl-space-3);
+  font-size: var(--sl-font-h3);
+}
+
+.demo-about-note {
+  margin: 0 0 var(--sl-space-4);
+  color: var(--sl-text-muted);
+  line-height: var(--sl-line-loose);
+}
+
+.demo-about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sl-space-2);
+  margin: 0;
+}
+
+/* Motion kill switch of the rig, and the platform one it mirrors */
+[data-demo-motion="off"] *,
+[data-demo-motion="off"] *::before,
+[data-demo-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* --- The gallery ----------------------------------------------------------- */
+
+.demo-hero {
+  padding: var(--sl-space-10) 0 var(--sl-space-8);
+}
+
+.demo-hero h1 {
+  margin: 0 0 var(--sl-space-5);
+  font-size: var(--sl-font-hero);
+  line-height: var(--sl-line-tight);
+}
+
+.demo-hero p {
+  margin: 0 0 var(--sl-space-5);
+  max-width: 82ch;
+  line-height: var(--sl-line-loose);
+  color: var(--sl-text-muted);
+}
+
+.demo-hero-tools {
+  display: flex;
+  gap: var(--sl-space-3);
+  flex-wrap: wrap;
+  margin-top: var(--sl-space-6);
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: var(--sl-space-8);
+  padding: var(--sl-space-8) 0 var(--sl-space-11);
+}
+
+.demo-card {
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-3);
+  background: var(--sl-surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-card-frame {
+  position: relative;
+  height: 300px;
+  border-bottom: 1px solid var(--sl-border);
+  overflow: hidden;
+  background: var(--sl-bg-subtle);
+}
+
+.demo-card-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 250%;
+  height: 750px;
+  border: 0;
+  transform: scale(0.4);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.demo-card-body {
+  padding: var(--sl-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sl-space-3);
+  flex: 1;
+}
+
+.demo-card-body h2 {
+  margin: 0;
+  font-size: var(--sl-font-h3);
+}
+
+.demo-card-body h2 a {
+  text-decoration: none;
+}
+
+.demo-card-body p {
+  margin: 0;
+  color: var(--sl-text-muted);
+  line-height: var(--sl-line-normal);
+}
+
+.demo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sl-space-2);
+  margin-top: auto;
+  padding-top: var(--sl-space-3);
+}
+
+.demo-tag {
+  font-size: var(--sl-font-micro);
+  text-transform: uppercase;
+  letter-spacing: var(--sl-track-wide);
+  padding: 3px 8px;
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-bg-muted);
+  color: var(--sl-text-muted);
+}
+
+/* The gallery heading of a series: the subject and the address it stands for, plus how many variants it holds */
+.demo-series {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sl-space-4);
+  margin: var(--sl-space-11) 0 var(--sl-space-6);
+  padding-bottom: var(--sl-space-4);
+  border-bottom: 1px solid var(--sl-border);
+  font-size: var(--sl-font-h2);
+  color: var(--sl-text-strong);
+}
+
+.demo-series code {
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-small);
+}
+
+.demo-series small {
+  margin-left: auto;
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The contents of the gallery: a row per series, the name at the left, every variant of it as a link at the right */
+.demo-toc {
+  display: grid;
+  gap: var(--sl-space-5);
+  padding: var(--sl-space-6);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-3);
+  background: var(--sl-surface);
+}
+
+.demo-toc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 16em) minmax(0, 1fr);
+  gap: var(--sl-space-3) var(--sl-space-6);
+  align-items: baseline;
+}
+
+.demo-toc-row + .demo-toc-row {
+  padding-top: var(--sl-space-5);
+  border-top: 1px solid var(--sl-border);
+}
+
+.demo-toc-name {
+  color: var(--sl-text-strong);
+  font-weight: var(--sl-weight-semibold);
+  text-decoration: none;
+}
+
+.demo-toc-name small {
+  color: var(--sl-text-muted);
+  font-weight: var(--sl-weight-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-toc-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sl-space-2) var(--sl-space-3);
+}
+
+.demo-toc-list a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sl-space-3);
+  padding: var(--sl-space-2) var(--sl-space-4);
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-bg-muted);
+  color: var(--sl-text);
+  font-size: var(--sl-font-small);
+  text-decoration: none;
+  transition:
+    background-color var(--sl-time-fast) var(--sl-ease-out),
+    color var(--sl-time-fast) var(--sl-ease-out);
+}
+
+.demo-toc-list a:hover {
+  background: var(--sl-primary);
+  color: var(--sl-on-solid);
+}
+
+.demo-toc-list b {
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-toc-list a:hover b {
+  color: inherit;
+}
+
+@media (max-width: 768px) {
+  .demo-toc-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The knob: the plate of a rail travels to the chosen cell by the place the script measured; a rail that is not
+   measured yet keeps whatever its own sheet does, and a rail handed a place from the page before stands still once */
+[data-sl-knob][data-sl-knob-ready] > [data-sl-knob-mark] {
+  left: 0;
+  width: var(--sl-d-knob-w);
+  transform: translateX(var(--sl-d-knob-x));
+}
+
+[data-sl-knob][data-sl-knob-still] > [data-sl-knob-mark] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-sl-knob][data-sl-knob-ready]:not([data-sl-knob-still]) > [data-sl-knob-mark] {
+    transition:
+      transform var(--sl-time-slow) var(--sl-ease-in-out),
+      width var(--sl-time-slow) var(--sl-ease-in-out);
+  }
+}
+
+/* Segmented switch: one component for every row of cells with one chosen — the colour mode, the view of a list, the
+   pager. A sunken track, cells over it and a raised plate under the chosen one; the plate is always empty and the
+   chosen cell recolours its own content over it. A modifier only sets the tokens of its place */
+.sl-seg {
+  --sl-seg-height: var(--sl-size-control);
+  --sl-seg-pad-x: 0px;
+  --sl-seg-pad-y: 0px;
+  --sl-seg-bg: var(--sl-bg-muted);
+  --sl-seg-text: var(--sl-text-muted);
+  --sl-seg-knob-bg: var(--sl-bg);
+  --sl-seg-knob-text: var(--sl-text-strong);
+  --sl-seg-knob-shadow: var(--sl-shadow-raised);
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--sl-seg-pad-y) var(--sl-seg-pad-x);
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-seg-bg);
+  box-shadow: var(--sl-shadow-inset);
+}
+
+.sl-seg-cell {
+  position: relative;
+  z-index: var(--sl-z-raised);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--sl-seg-height);
+  height: var(--sl-seg-height);
+  margin: 0;
+  padding: 0 var(--sl-space-2);
+  border: 0;
+  border-radius: var(--sl-radius-pill);
+  background: transparent;
+  color: var(--sl-seg-text);
+  font: inherit;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--sl-time-fast) var(--sl-ease-out);
+}
+
+a.sl-seg-cell:hover,
+button.sl-seg-cell:hover {
+  color: var(--sl-text-strong);
+}
+
+.sl-seg-cell.sl-is-active {
+  color: var(--sl-seg-knob-text);
+  cursor: default;
+}
+
+.sl-seg-cell.sl-is-muted {
+  cursor: default;
+}
+
+.sl-seg-cell:focus-visible {
+  outline: var(--sl-ring-width) solid var(--sl-ring-bg);
+  outline-offset: calc(var(--sl-ring-gap) * -1);
+}
+
+.sl-seg-knob {
+  position: absolute;
+  top: var(--sl-seg-pad-y);
+  left: var(--sl-seg-pad-x);
+  height: var(--sl-seg-height);
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-seg-knob-bg);
+  box-shadow: var(--sl-seg-knob-shadow);
+  pointer-events: none;
+}
+
+/* Without the script the plate has no place: it stays away and the chosen cell wears the plate itself */
+.sl-seg:not([data-sl-knob-ready]) > .sl-seg-knob {
+  display: none;
+}
+
+.sl-seg:not([data-sl-knob-ready]) .sl-seg-cell.sl-is-active {
+  background: var(--sl-seg-knob-bg);
+  box-shadow: var(--sl-seg-knob-shadow);
+}
+
+/* A run of cells the script redraws, such as the numbers of a pager, lays its cells straight into the track */
+.sl-seg-run {
+  display: contents;
+}
+
+/* The colour mode in the header: the band's gradient track, light icons, the chosen one dark on a light plate */
+.sl-seg-mode {
+  --sl-seg-bg: var(--sl-mode-bg);
+  --sl-seg-text: var(--sl-band-text);
+  font-size: var(--sl-size-icon-sm);
+}
+
+.sl-seg-mode .sl-seg-cell:not(.sl-is-active) {
+  opacity: var(--sl-fade-muted);
+}
+
+.sl-seg-mode .sl-seg-cell:hover {
+  color: var(--sl-band-text);
+  opacity: 1;
+}
+
+.sl-seg-mode .sl-seg-cell.sl-is-active {
+  font-size: var(--sl-size-icon-xs);
+}
+
+/* The view of a list: a quiet track, muted icons, the chosen one on a light plate — a setting, not a place */
+.sl-seg-view {
+  font-size: var(--sl-size-icon-sm);
+}
+
+/* The pager: mini cells, a plate set inside the track, numbers small and bold, the current page in the brand colour — a place */
+.sl-seg-pager {
+  --sl-seg-height: var(--sl-size-chip);
+  --sl-seg-pad-x: var(--sl-space-1);
+  --sl-seg-pad-y: var(--sl-space-1);
+  --sl-seg-knob-bg: var(--sl-primary-strong);
+  --sl-seg-knob-text: var(--sl-on-solid);
+  font-size: var(--sl-font-small);
+  font-weight: var(--sl-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The rank of a group: a row of one icon, the lit marks in the colour of the rank, the rest in the quiet line tone */
+.sl-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sl-space-1);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* The admin theme sets every .bi to a fixed --sl-size-icon-xs; the marks of a rank take the size of the place instead */
+.sl-rank .bi {
+  color: var(--sl-border-strong);
+  font-size: 1em;
+}
+
+.sl-rank .bi.sl-is-active {
+  color: var(--sl-rank-color);
+}

@@ -1,0 +1,48 @@
+<div{% if id %} id="{{ id }}"{% endif %}{% if is_closed %} title="{{ closed_title }}" class="sl-dimmed"{% endif %}>
+  <div class="sl-forum-post">
+    <div class="sl-forum-post-in">
+      <div class="sl-fp-right">
+        <div class="sl-fp-meta">
+          {% if rating or post_count or btn_edit or btn_user or share_url %}
+          <div class="sl-pull-right sl-meta-actions">
+            <div class="sl-min-rate">
+              <div class="sl-rate-like-box">
+                {{{ rating }}}
+              </div>
+            </div>
+            {% if share_url %}{% include 'fragments/share.html' %}{% endif %}
+            {{{ btn_user }}}
+            {{{ btn_edit }}}
+            {{{ post_count }}}
+          </div>
+          {% endif %}
+          <span class="sl-grey">{{{ date }}} {{{ ip }}}</span>
+        </div>
+        <div class="sl-entry-content">
+          {{{ text }}}
+          <div class="sl-sig">
+            {{{ sig }}}
+          </div>
+        </div>
+        {% if btn_warn or btn_thank %}
+        <div class="sl-fp-moder">{{{ btn_warn }}}{{{ btn_thank }}}</div>
+        {% endif %}
+      </div>
+      <div class="sl-fp-left">
+        <div class="sl-fp-nickname">{% if report %}{{{ report }}}{% endif %}<b>{{{ username_html }}}</b></div>
+        <div class="sl-com-ava"{% if ring %} style="--sl-d-ring:{{ ring }}"{% endif %}>{% if avatar_html %}{{{ avatar_html }}}{% else %}<img src="{{ avatar }}" alt="{{ username }}" title="{{ username }}" class="sl-avatar">{% endif %}</div>
+        <div class="sl-min-rate">
+          <div class="sl-rate-like-box">
+            {{{ user_rate }}}
+          </div>
+        </div>
+        <ul class="sl-fp-user-info">
+          <li>{{ rank }}</li>
+          <li>
+            {{{ rank_html }}}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

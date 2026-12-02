@@ -1,0 +1,31 @@
+<?php
+# Author: Eduard Laas
+# 2005 - 2026 SLAED
+# License: MIT
+# Website: slaed.net
+
+define('_CHLOG_CHANGES','Изменения');
+define('_CHLOG_COMMIT','Коммит');
+define('_CHLOG_FILES','Файл(ы)');
+define('_CHLOG_GENERATED','Сгенерировано');
+define('_CHLOG_CACHE_TTL','Cache TTL (секунды)');
+define('_CHLOG_EXPORT','Экспорт');
+define('_CHLOG_EXPORT_TXT','Экспорт TXT');
+define('_CHLOG_EXPORT_MD','Экспорт Markdown');
+define('_CHLOG_SOURCE_TITLE','Источник changelog');
+define('_CHLOG_GH_OWNER','GitHub owner');
+define('_CHLOG_GH_REPO','GitHub repository');
+define('_CHLOG_GH_TOKEN','GitHub token');
+define('_CHLOG_LIMIT','Количество коммитов');
+define('_CHLOG_GROUP_DATE','Группировать по дате');
+define('_CHLOG_SHOW_FILES','Показывать файлы');
+define('_CHLOG_STATS_TITLE','Параметры отображения');
+define('_CHLOG_THIS_WEEK','Эта неделя');
+define('_CHLOG_ERR_GH_CONF','Владелец/репозиторий GitHub не настроен.');
+define('_CHLOG_ERR_GH_CONNECT','GitHub API: ошибка соединения.');
+define('_CHLOG_ERR_GH_API','Ошибка GitHub API: HTTP %1$s');
+define('_CHLOG_ERR_GH_API_JSON','GitHub API: недопустимый JSON.');
+define('_CHLOG_ERR_GIT_MISSING','Git-репозиторий не найден: %1$s');
+define('_CHLOG_ERR_GIT_CHDIR','Не удалось перейти в каталог: %1$s');
+define('_CHLOG_ERR_GIT_CMD','Команда Git завершилась с ошибкой (код: %1$s)');
+define('_CHANGELOG','Журнал изменений');

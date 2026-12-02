@@ -1,0 +1,8 @@
+{% if text_html %}
+<div class="sl-entry-content sl-sec-md">
+  {{{ text_html }}}
+</div>
+{% if more_href %}
+<p class="sl-sec-acts"><a class="sl-but" href="{{ more_href }}"><i class="bi bi-arrow-right" aria-hidden="true"></i> {{ more }}</a></p>
+{% endif %}
+{% endif %}

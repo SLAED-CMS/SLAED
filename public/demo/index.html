@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Стенд оформления SLAED CMS</title>
+  <link rel="stylesheet" href="../templates/aurora/assets/vendor/bootstrap-icons/css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../templates/aurora/assets/css/base.css">
+  <link rel="stylesheet" href="../templates/aurora/assets/css/theme.css">
+  <!-- The stand is served without Cache-Control, so a browser keeps demo.css and demo.js by heuristic for days and the
+       gallery would go on drawing a manifest that no longer exists. Both are stamped, so the wall is always complete. -->
+  <script>document.write('<link rel="stylesheet" href="assets/demo.css?v=' + Date.now() + '">');</script>
+</head>
+<body class="sl-summer" data-demo-gallery>
+  <div class="sl-wrp">
+    <div class="demo-hero">
+      <h1 class="sl-font">SLAED CMS 8 — стенд оформления</h1>
+      <p>Здесь два стенда одного окна системы. <strong>Окно панели</strong> стоит на теме администратора.
+      <strong>Окно сайта</strong> стоит на теме сайта, на странице темы форума с блоками боковой колонки.</p>
+      <p>У каждого стенда есть пульт. Его кнопки меняют рамку, радиус, поверхность, шапку, размеры и поля на месте.
+      Строка под пультом называет набор словами, её и передают как задание.</p>
+      <p>Галерея показывает живые страницы. Цветовую схему можно переключить для всей коллекции.
+      Сезон меняется только у окна сайта, оно стоит в обвязке темы aurora.</p>
+      <p>Третий стенд — <strong>Карта сайта</strong>: страница модуля в четырёх видах, вид выбирают на его пульте.</p>
+      <p>Рядом лежат две целые оболочки: <a href="admin/" title="Панель администратора">панель администратора</a>
+      и <a href="site/" title="Сайт">сайт</a>.</p>
+      <div class="demo-hero-tools">
+        <button type="button" class="sl-but" data-demo-set="mode" data-demo-value="light">Светлая</button>
+        <button type="button" class="sl-but" data-demo-set="mode" data-demo-value="auto">По умолчанию</button>
+        <button type="button" class="sl-but" data-demo-set="mode" data-demo-value="dark">Тёмная</button>
+        <button type="button" class="sl-but" data-demo-set="season" data-demo-value="sl-winter">Зима</button>
+        <button type="button" class="sl-but" data-demo-set="season" data-demo-value="sl-spring">Весна</button>
+        <button type="button" class="sl-but" data-demo-set="season" data-demo-value="sl-summer">Лето</button>
+        <button type="button" class="sl-but" data-demo-set="season" data-demo-value="sl-autumn">Осень</button>
+        <button type="button" class="sl-but" data-demo-set="season" data-demo-value="sl-newyear">Новый год</button>
+      </div>
+    </div>
+    <nav id="demo-toc" class="demo-toc" aria-label="Все варианты"></nav>
+    <div id="demo-gallery"></div>
+  </div>
+  <script>document.write('<script src="assets/demo.js?v=' + Date.now() + '"><\/script>');</script>
+  <script>
+    /* The contents: every variant of every series as a plain link, so any of them is one click away without waiting
+       for half a hundred frames; it is drawn from the same manifests as the wall and cannot list less than the wall.
+       The gallery: one section per series, one card per manifest entry, each showing the variant itself in a frame
+       rather than a picture of it. The frame carries the current mode and season in its query, so the whole wall
+       repaints at once. Numbering restarts in every series, because a series is its own subject. */
+    (function () {
+      const wrap = document.getElementById('demo-gallery');
+      const toc = document.getElementById('demo-toc');
+      const state = {
+        mode: localStorage.getItem('demo.mode') || 'auto',
+        season: localStorage.getItem('demo.season') || 'sl-summer',
+      };
+
+      function getHref(v) {
+        return v.file + '?mode=' + (state.mode === 'auto' ? (v.mode || 'auto') : state.mode) + '&season=' + state.season;
+      }
+
+      function getNo(v, i) {
+        return v.file.match(/^(\d{2})-/)?.[1] || String(i + 1).padStart(2, '0');
+      }
+
+      function drawToc(s) {
+        return '<div class="demo-toc-row"><a class="demo-toc-name" href="#demo-' + s.key + '" title="' + s.title + '">'
+          + s.title + ' <small>' + s.items.length + '</small></a><div class="demo-toc-list">'
+          + s.items.map((v, i) => '<a href="' + getHref(v) + '" title="' + v.title + '"><b>' + getNo(v, i) + '</b>' + v.title + '</a>').join('')
+          + '</div></div>';
+      }
+
+      function drawCard(v, i) {
+        const href = getHref(v);
+        const src = href.replace('?', '?bare=1&');
+        const no = getNo(v, i);
+        return '<article class="demo-card">'
+          + '<div class="demo-card-frame"><iframe src="' + src + '" loading="lazy" title="' + v.title + '"></iframe></div>'
+          + '<div class="demo-card-body">'
+          + '<h2><a href="' + href + '" title="' + v.title + '">' + no + ' &middot; ' + v.title + '</a></h2>'
+          + '<p>' + v.note + '</p>'
+          + '<div class="demo-tags">' + v.tags.map((t) => '<span class="demo-tag">' + t + '</span>').join('') + '</div>'
+          + '</div></article>';
+      }
+
+      function draw() {
+        document.documentElement.dataset.theme = state.mode;
+        document.body.className = state.season;
+        localStorage.setItem('demo.mode', state.mode);
+        localStorage.setItem('demo.season', state.season);
+        toc.innerHTML = DEMO_SERIES.map(drawToc).join('');
+        wrap.innerHTML = DEMO_SERIES.map((s) =>
+          '<h2 class="demo-series" id="demo-' + s.key + '">' + s.title + ' <code>' + s.addr + '</code> <small>'
+          + s.items.length + '</small></h2>'
+          + '<div class="demo-grid">' + s.items.map(drawCard).join('') + '</div>').join('');
+        document.querySelectorAll('[data-demo-set]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(state[b.dataset.demoSet] === b.dataset.demoValue));
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-demo-set]');
+        if (!btn) return;
+        state[btn.dataset.demoSet] = btn.dataset.demoValue;
+        draw();
+      });
+
+      draw();
+    })();
+  </script>
+</body>
+</html>

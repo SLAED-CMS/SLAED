@@ -1,0 +1,145 @@
+/* Phoenix screensaver: linked by the etalon, laid into a frame by a player; every rule waits for :root[data-phx] */
+
+/* The stand of the etalon steps aside: always under a player of its frame (data-phx="on"), otherwise while the scene is on the screen */
+:root[data-phx="on"] #demo-panel,
+:root[data-phx="on"] .demo-marks,
+:root[data-phx].phx-busy #demo-panel,
+:root[data-phx].phx-busy .demo-marks {
+  display: none !important;
+}
+
+:root[data-phx] .sl-brand {
+  position: relative;
+}
+
+:root[data-phx] .sl-brand img {
+  transition: opacity 0.6s, filter 0.8s, transform 0.6s;
+}
+
+/* Until its ash has gathered into it the logo waits as a dark shadow of itself */
+:root[data-phx]:not(.phx-lit) .sl-brand img {
+  opacity: 0.45;
+  filter: grayscale(1) brightness(0.4);
+}
+
+/* The canvases of the ground fill it; the top one lies over the whole window for the glints of the logo */
+.phx-layer {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.phx-layer.phx-top {
+  position: fixed;
+  z-index: 10041;
+}
+
+/* The name of the version on the corner of the logo */
+.phx-badge {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: var(--sl-radius-pill);
+  background: linear-gradient(90deg, var(--sl-warning-strong), var(--sl-danger));
+  color: var(--sl-bg);
+  font-size: var(--sl-font-micro);
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  box-shadow: var(--sl-shadow-xs);
+  opacity: 0;
+  transform: scale(0.3);
+  transition: opacity 0.4s, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s, filter 0.5s;
+  pointer-events: none;
+}
+
+/* The version comes last and loud: it springs out with a warm flash */
+:root.phx-crown .phx-badge {
+  opacity: 1;
+  transform: none;
+  animation: phx-badge-in 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes phx-badge-in {
+  0% { opacity: 0; transform: scale(0.3); }
+  55% { opacity: 1; transform: scale(1.25); box-shadow: 0 0 22px var(--sl-warning); }
+  100% { transform: none; }
+}
+
+/* Every glint of the logo crosses the version too: it swells, glows and a light runs over it */
+.phx-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, #fff 50%, transparent 70%) 150% 0 / 250% 100% no-repeat;
+  opacity: 0;
+}
+
+:root.phx-glint .phx-badge {
+  transform: scale(1.12);
+  box-shadow: 0 0 18px var(--sl-warning);
+  filter: brightness(1.12);
+}
+
+:root.phx-glint .phx-badge::after {
+  animation: phx-badge-shine 0.9s ease-in-out;
+}
+
+/* A reader who asked for stillness gets the version standing, without a spring, a swell or a running light */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-phx] .phx-badge,
+  :root[data-phx] .phx-badge::after,
+  :root[data-phx] .sl-brand img {
+    animation: none;
+    transition: none;
+  }
+}
+
+@keyframes phx-badge-shine {
+  0% { opacity: 0.85; background-position: 150% 0; }
+  100% { opacity: 0.85; background-position: -50% 0; }
+}
+
+/* The ground of the page: it plays the event over the page, then settles under the content, between blocks and at the edges */
+.phx-ground-host {
+  isolation: isolate;
+}
+
+/* The main column and the content repeat the white of the page; without it the ground shows between the blocks */
+:root[data-phx] .sl-admin-main,
+:root[data-phx] .sl-admin-content {
+  background: transparent;
+}
+
+.phx-ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.phx-ground.phx-over {
+  z-index: 10040;
+}
+
+.phx-ground.phx-fade {
+  opacity: 0;
+}
+
+/* The page dims while the event plays over it, and comes back when the logo is home; the scene sets the measure from its clock.
+   It lies next to the ground and just under it, so every effect plays over it and the ground can stay under the page while the ash of the last round burns out */
+.phx-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 10039;
+  pointer-events: none;
+  background: var(--sl-bg);
+  opacity: 0;
+}
