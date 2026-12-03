@@ -218,7 +218,7 @@ Confirmed current behavior:
 ```text
 SLAED/                      # Project root, uploaded to the server as a whole
 ├── admin/                  # Administration panel
-│   ├── info/               # Help for every page of the panel, in Russian
+│   ├── info/               # Help for the core pages of the panel, in Russian
 │   ├── lang/               # Texts of the panel in six languages
 │   ├── modules/            # The 22 core pages of the panel
 │   ├── index.php           # Panel runtime, entered from public/admin.php
@@ -230,14 +230,14 @@ SLAED/                      # Project root, uploaded to the server as a whole
 │   │   ├── api/            # The connector /api/ with its router, input, limits and services
 │   │   ├── node/           # Typed content of Node with its queries, views and extensions
 │   │   ├── access.php      # Folders of attached files and the check of who may open them
-│   │   ├── backup.php      # Database backups with a check of each dump
+│   │   ├── backup.php      # Verified database dumps and their restore
 │   │   ├── cache.php       # File cache
 │   │   ├── captcha.php     # Captcha providers
 │   │   ├── comment.php     # Comments and their moderation
 │   │   ├── editor.php      # Pluggable editor system
 │   │   ├── feed.php        # Import of RSS and Atom feeds into Markdown
 │   │   ├── field.php       # Extra fields of every area
-│   │   ├── filemanager.php # File manager for uploads, the editor and the themes
+│   │   ├── filemanager.php # File manager for uploads, the editor, system files and the themes
 │   │   ├── geoip.php       # Country and network of an IP address
 │   │   ├── layout.php      # Layout of the site from config/layout.php
 │   │   ├── logger.php      # Logs of PHP, SQL, files and the site
