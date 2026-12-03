@@ -115,7 +115,7 @@ define('_ADM_TYPES','Typy treści');
 define('_ADM_TYPESPANEL','Typy treści witryny utworzone w module „Treści”');
 define('_ADMINEMAIL','E-Mail admin');
 define('_ADMINFOEDIT','Aktywacja redaktor działu informacji?');
-define('_ADMININFO','Notatki admin');
+define('_ADMININFO','Notatki administratora');
 define('_ADMININFODES','Widzą je wszyscy administratorzy u góry panelu.');
 define('_ADMINLOGIN','Logowanie administracyjne');
 define('_ADMINLOGIN_NEW','Instalacja systemu administracji');

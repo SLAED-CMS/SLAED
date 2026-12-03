@@ -115,7 +115,7 @@ define('_ADM_TYPES','Content types');
 define('_ADM_TYPESPANEL','Site content types created in the Content module');
 define('_ADMINEMAIL','Administrator Email');
 define('_ADMINFOEDIT','Activate the editor of the Department of information?');
-define('_ADMININFO','Note of the manager');
+define('_ADMININFO','Administrator notes');
 define('_ADMININFODES','All administrators see it at the top of the panel.');
 define('_ADMINLOGIN','Administration System Login');
 define('_ADMINLOGIN_NEW','To create the manager of a site');
