@@ -220,7 +220,8 @@ final class MailCampaignTest extends TestCase
         $this->assertFalse($this->getCall($mailer, 'checkMailDomain', ['user@gone.test']), 'A domain without MX and A records was accepted');
         $this->assertTrue($this->getCall($mailer, 'checkMailDomain', ['user@plain.test']), 'A domain with an A record and no MX was refused');
         $this->assertTrue($this->getCall($mailer, 'checkMailDomain', ['user@mx.test']), 'A domain with an MX record was refused');
-        $this->assertSame(['down.test:'.DNS_MX, 'gone.test:'.DNS_MX, 'gone.test:'.DNS_A, 'plain.test:'.DNS_MX, 'plain.test:'.DNS_A, 'mx.test:'.DNS_MX], $mailer->asked, 'The A record was asked although the MX lookup failed or answered');
+        $asked = ['down.test:'.DNS_MX, 'gone.test:'.DNS_MX, 'gone.test:'.DNS_A, 'plain.test:'.DNS_MX, 'plain.test:'.DNS_A, 'mx.test:'.DNS_MX];
+        $this->assertSame($asked, $mailer->asked, 'The A record was asked although the MX lookup failed or answered');
     }
 
     # Only a permanent verdict about a recipient is counted, and it is counted as a running total rather than as a flag
