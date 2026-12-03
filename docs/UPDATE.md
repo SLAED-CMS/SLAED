@@ -93,8 +93,8 @@ this list, so a release that carries a database step is a later one.
 6. Publish    php tools/release.php publish v8.0.1
                 refused: no green rehearsal of these hashes, test factory keys in the archive,
                          or origin is not the repository of Update::PAGE (github.com/SLAED-CMS/SLAED)
-                git push of the tag -> gh release create --repo (both archives, the notes) -> SFTP into inbox/
-                through .part and rename
+                git push of the tag -> gh release create --repo (both archives, the notes, a topic in Announcements)
+                -> SFTP into inbox/ through .part and rename
                 -> downloads back from both places and compares the hashes
 7. Desk       Master -> Releases: Accept -> To beta -> (a few days later) To stable
 ```
@@ -125,7 +125,9 @@ this list, so a release that carries a database step is a later one.
   which archive installs and which updates, with their SHA-256, and a link to `docs/VERSIONS.md` of the tag. GitHub adds
   "Source code" archives of the tag by itself: they honour `export-ignore` but lack `storage/update/files.json` and the
   cut of `config/modules.php`, so the notes call them sources for developers, not a release. Manifests and signatures
-  never go to GitHub: only the master serves them.
+  never go to GitHub: only the master serves them. A topic in the category Announcements of Discussions opens with the
+  release, and the release page links to it; `publish` names the category, so a rename on GitHub needs the same change
+  in `tools/release.php`.
 - **Signing never runs in CI or on a server.** Build and publish never touch a key; signing is its own command with
   its own password.
 

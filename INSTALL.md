@@ -36,3 +36,5 @@ Run the installer right after the upload. Until it has finished, whoever opens `
 the end the installer deletes itself. The site has no link to the panel, so keep its address.
 
 More on https://slaed.net and in the repository https://github.com/SLAED-CMS/SLAED.
+
+Ask your questions in GitHub Discussions: https://github.com/SLAED-CMS/SLAED/discussions.

@@ -387,7 +387,7 @@ function setPublish(string $tag): void {
     $view = getCommandRun([$gh, 'release', 'view', $tag, '--repo', $repo]);
     $res = ($view['code'] === 0) ? getCommandRun(array_merge([$gh, 'release', 'upload', $tag, '--clobber', '--repo', $repo], $zips))
         : getCommandRun(array_merge([$gh, 'release', 'create', $tag, '--verify-tag', '--repo', $repo, '--title', 'SLAED CMS '.$ver,
-            '--notes', getReleaseNotes($repo, $tag, $packs)], $zips));
+            '--notes', getReleaseNotes($repo, $tag, $packs), '--discussion-category', 'Announcements'], $zips));
     if ($res['code'] !== 0) setFailExit('gh release: '.$res['err']);
     $back = sys_get_temp_dir().'/slaed-gh-'.bin2hex(random_bytes(4));
     foreach (array_keys($packs) as $name) {
