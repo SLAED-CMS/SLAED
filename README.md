@@ -215,35 +215,77 @@ Confirmed current behavior:
 ## Project Structure
 
 ```text
-slaed-cms/
-├── admin/                 # Admin panel entry logic and admin modules
-├── blocks/                # Block rendering
-├── config/                # Runtime configuration files
+SLAED/
+├── .github/               # Forms of GitHub issues and discussions
+├── admin/                 # The panel
+│   ├── index.php          # Panel runtime, entered from public/admin.php
+│   ├── update.php         # Light mode while the database steps of a new version are pending
+│   ├── info/              # Help of every panel page, in Russian
+│   ├── lang/              # Panel texts in six languages
+│   └── modules/           # The 22 core pages of the panel
+├── blocks/                # Blocks of the site: menu, login, search, forum, voting and others
+├── config/                # Settings, one file per area; the installer writes db.php
 ├── core/                  # Core runtime
+│   ├── access.php         # IP allowlist and basic auth for third-party admin tools
+│   ├── admin.php          # Shared helpers of the panel
+│   ├── apply.php          # Executor of an update installation
+│   ├── gate.php           # The gate every entry passes before the core
+│   ├── helpers.php        # Builders of forms, lists, pagers, windows and editors
+│   ├── monitor.php        # Server monitor: CPU, memory, network, disk, logs
+│   ├── rescue.php         # Rollback of a failed update installation
+│   ├── security.php       # Path cut, database, session, user and admin context, input, tokens
+│   ├── stream.php         # Upload root and the light path of the public upload folders
 │   ├── system.php         # Main bootstrap/runtime layer
-│   ├── security.php       # Security helpers
+│   ├── user.php           # Comments, forum, private messages, favorites, profiles
+│   ├── version.php        # Version and code name
 │   └── classes/
+│       ├── api/           # The connector /api/: router, input, limits, errors, services
+│       ├── node/          # Node: typed content, its queries, views and extensions
 │       ├── editor.php     # Pluggable editor system
 │       ├── parser.php     # Markdown parser with the SLAED tags
 │       ├── pdo.php        # Database class
-│       └── template.php   # Template runtime
-├── docs/                  # Architectural documentation and guidelines
-├── lang/                  # Main language files
-├── modules/               # Frontend modules
+│       ├── template.php   # Template runtime
+│       ├── update.php     # Signed updates: manifests, keys, database steps
+│       └── ...            # access, backup, cache, captcha, comment, feed, field, filemanager, geoip,
+│                          # layout, logger, mail, oauth, point, privat, quick, rating, route, signature, upload
+├── docs/                  # Architecture and subsystem documentation
+├── lang/                  # Site texts in six languages: de, en, fr, pl, ru, uk
+├── modules/               # Site modules; most carry a panel page (admin/) and texts (lang/)
+│   ├── node/              # Typed content: 16 bundled type profiles and layout sections
+│   └── ...                # account, changelog, contact, forum, master, presentation, recommend, rss,
+│                          # search, sitemap, users, voting
 ├── public/                # The document root: the only part a browser reaches
-│   ├── plugins/           # Bundled JS/editor/plugin assets
-│   ├── templates/         # Themes and template trees
+│   ├── demo/              # Design stand of the themes
+│   ├── phoenix/           # Standalone presentation package
+│   ├── plugins/           # Editors and JS plugins
+│   ├── templates/         # Themes admin and aurora
 │   ├── .htaccess          # Rewrite rules of the document root
-│   ├── admin.php          # Admin entry point, runs admin/index.php
+│   ├── admin.php          # Admin entry point, runs admin/index.php; the installer and the security section rename it
+│   ├── error.html         # Server page for 502 and 504
+│   ├── favicon.ico
 │   ├── index.php          # Frontend entry point, the light path of uploads included
-│   └── setup.php          # Installation entry point
-├── storage/               # Runtime-generated cache, logs, counters, GeoIP, sitemap, backups
-├── tests/                 # PHPUnit and validation tests
-├── tools/                 # Audit, gate and capture scripts run from the project root
-├── uploads/               # Uploaded files, outside the document root; public folders through the light path
+│   ├── robots.txt
+│   ├── setup.php          # Installation entry point, deletes itself at the end
+│   └── update.php         # Owner's tool: migrates the data of a 6.x site into 8.0
+├── storage/               # Data of the site outside the document root
+│   ├── geoip/             # GeoIP databases of countries and networks (ASN)
+│   ├── sitemap/           # Style sheet of the sitemap and the generated sitemap data
+│   ├── update/sql/        # Tables and starting content the installer creates
+│   └── ...                # Created at runtime: cache, logs, counter, backup, captcha, layout, update/client
+├── tests/                 # PHPUnit: unit tests, fixtures, support and validation tests
+├── tools/                 # Release build and signing, audits, gates, screenshot rig, git hook
+├── uploads/               # Uploaded files, outside the document root; only presentation/ ships
 ├── .htaccess              # Rewrites every request into public/ when the document root is the project
-└── nginx.conf.example     # Server block for nginx, kept in step with public/.htaccess by a test
+├── nginx.conf.example     # Server block for nginx, kept in step with public/.htaccess by a test
+├── INSTALL.md             # Installation guide
+├── INSTALL.ru.md          # Installation guide in Russian
+├── LICENSE                # MIT
+└── composer.json, ...     # Development: Composer, npm, PHPUnit, PHPStan, PHP-CS-Fixer
 ```
+
+A release archive carries only what a site runs. It leaves out `.github/`, `docs/`, `tests/`, `tools/`, `public/demo/`,
+`public/phoenix/`, `public/update.php` and the modules `master` and `changelog`; of the files of the root it keeps
+`.htaccess`, `nginx.conf.example`, `INSTALL.md`, `INSTALL.ru.md` and `LICENSE`.
 
 ---
 
@@ -314,7 +356,11 @@ release ships.
 | [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | Performance architecture and optimization priorities |
 | [docs/EDITORS.md](docs/EDITORS.md) | Pluggable Editor and Plugin system architecture |
 | [docs/PARSER.md](docs/PARSER.md) | Content parsing: Markdown and the SLAED tags |
+| [docs/NODE.md](docs/NODE.md) | Node: the one content module and its content types |
+| [docs/POINTS.md](docs/POINTS.md) | Points: the reward balance of an account and its journal |
+| [docs/RATINGS.md](docs/RATINGS.md) | Ratings: votes, their history and the aggregate of a target |
 | [docs/UPDATE.md](docs/UPDATE.md) | Updates from the panel: releasing, signing, the master, installation, privacy |
+| [docs/VERSIONS.md](docs/VERSIONS.md) | What each release changed |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution and coding rules |
 | [SECURITY.md](SECURITY.md) | Security policy |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Community standards |
