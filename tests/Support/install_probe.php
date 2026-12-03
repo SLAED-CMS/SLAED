@@ -273,6 +273,18 @@ function getInstallWalk(array $ans): array {
     return $page;
 }
 
+# The site name the site stop proposes to a new browser of the given language, before any answer of its own; the main browser has answered it by then
+function getInstallNamed(array $ans, string $lang): string {
+    $jar = ['jar' => 'named-'.$lang];
+    $page = getInstallReply($jar, 'GET', 'setup.php');
+    $token = preg_match('#name="token"\s+value="([a-f0-9]{64})"#', $page['body'], $hit) ? $hit[1] : '';
+    foreach ([['lang' => $lang], [], $ans[2]] as $stop => $post) {
+        $page = getInstallReply($jar, 'POST', 'setup.php', ['token' => $token, 'stop' => (string)$stop, 'go' => 'next'] + $post);
+    }
+    $tag = preg_match('#<input\b[^>]*\bname="sname"[^>]*>#', $page['body'], $hit) ? $hit[0] : '';
+    return preg_match('#\bvalue="([^"]*)"#', $tag, $hit) ? html_entity_decode($hit[1], ENT_QUOTES, 'UTF-8') : '';
+}
+
 # Post at most $max parts of the run as the driver of admin-ui.js does, stopping at the one that answers that no part follows, and read after each what the copy holds
 # The row of a part: the per cent, whether another part follows, whether config/update.php carries the mark node, and the Node types of the prefix (-1 before the table)
 function getInstallParts(PDO $pdo, string $pref, int $max = 60): array {
@@ -376,6 +388,7 @@ function getInstallSetup(PDO $pdo, string $base): array {
         mkdir($isite.'/uploads/node/jokes', 0777, true);
         file_put_contents($isite.'/uploads/node/jokes/stray.txt', 'a file of a user');
     }
+    $out['named'] = getInstallNamed($ans, $ilang);
     $walk = getInstallWalk($ans);
     $run = getInstallStep(4, 'next', $ans[4]);
     $out['parts'] = getInstallParts($pdo, IPREF, 1);

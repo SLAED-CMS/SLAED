@@ -46,13 +46,12 @@ function setSetupState(array $data): void {
     else $_SESSION[$conf['user_c'].'-setup'] = $data;
 }
 
-# Begin the answers of a new installation on its first form: the token, the prefix of the tables and the panel file are random and the address comes from the request
+# Begin the answers of a new installation: token, table prefix and panel file are random, the address comes from the request, the site name is left to the site stop
 function getSetupFresh(): array {
-    global $conf;
     $data = getSetupState();
     $data['token'] = bin2hex(random_bytes(32));
     $data['base'] = ['host' => 'localhost', 'uname' => '', 'pass' => '', 'name' => '', 'prefix' => getSetupRandom(10)];
-    $data['site'] = ['name' => (string)($conf['sitename'] ?? ''), 'url' => getSetupUrl(), 'panel' => strtolower(getSetupRandom(10))];
+    $data['site'] = ['name' => '', 'url' => getSetupUrl(), 'panel' => strtolower(getSetupRandom(10))];
     $data['admin'] = ['name' => '', 'mail' => '', 'hash' => '', 'user' => '1'];
     return $data;
 }
@@ -627,7 +626,7 @@ function getSetupAlert(string $text, string $type): string {
     return $tpl->getHtmlFrag('alert', ['type' => $type, 'text' => htmlspecialchars($text, ENT_QUOTES, 'UTF-8')]);
 }
 
-# The form rows of the database, site and administrator stops, filled from the answers of the session; no password is ever printed back
+# The form rows of the database, site and administrator stops from the session answers; no password is printed back, an unanswered site name is proposed in the chosen language
 function getSetupRows(int $stop, array $state): array {
     global $tpl;
     $base = $state['base'];
@@ -642,7 +641,7 @@ function getSetupRows(int $stop, array $state): array {
             ['xprefix', _SETUP_PREFIX, $base['prefix'] ?? '', ['is_required' => true, 'maxlength_num' => 32], _SETUP_PREFIX_TIP],
         ],
         3 => [
-            ['sname', _SITENAME, $site['name'] ?? '', ['is_required' => true, 'maxlength_num' => 255]],
+            ['sname', _SITENAME, (($site['name'] ?? '') !== '') ? $site['name'] : _SITENAME, ['is_required' => true, 'maxlength_num' => 255]],
             ['surl', _ADDRESS, $site['url'] ?? '', ['itype' => 'url', 'is_required' => true]],
             ['spanel', _SETUP_PANEL, $site['panel'] ?? '', ['is_required' => true, 'autocomplete_attr' => 'off'], sprintf(_SETUP_PANEL_TIP, $site['panel'] ?? '')],
         ],

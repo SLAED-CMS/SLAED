@@ -188,7 +188,7 @@ final class NodeProfileTest extends TestCase
 
     # The clean installation through the seven stops of setup.php: the release carries no config/db.php, the first page opens and writes the one-time token
     # The run goes part by part, and the marks of config/update.php appear only after the last statement of insert.sql, before the administrator part creates any type
-    # The closing stop names the panel, deletes setup.php and the token, and the panel opens in the language of the first stop
+    # The site stop proposes the Russian site name, the closing stop names the panel, deletes setup.php and the token, and the panel opens in the language of the first stop
     # The first part drops the types the shipped configuration and an earlier installation left in the tree, with their four areas
     # The administrator part creates the administrator with a site account of the same password and turns every profile into an active type through the one import path
     # The last part, a request of its own, builds the sitemap over those types with the Sitemap line of robots.txt, and the site starts with the variable analyzer off
@@ -202,6 +202,7 @@ final class NodeProfileTest extends TestCase
         $home = $run['guard'];
         $this->assertSame([true, 200, 0, true], $run['first'], 'The release carries no config/db.php: the first stop opens without it and hands out the token');
         $this->assertSame([4, 5, 200, 6, $home, 'ru', 'probe'], $run['setup']);
+        $this->assertSame('Название сайта', $run['named'], 'The site stop of a Russian installation proposes another site name than before');
         $parts = $run['parts'];
         $num = count($parts);
         $this->assertGreaterThan(3, $num);
@@ -276,7 +277,7 @@ final class NodeProfileTest extends TestCase
     # An English installation holds no Russian word and no {_NAME} in the menus, the theme, the mail, the note of the panel, the contact page and the fields
     # The blocks, the rubrics, the forum, the starter news and every path are English too, and every link of the menus, the tabs and the version plate opens for a guest
     # The menu items, the tabs and the version plate follow the rubrics to their English paths, and the home page shows no Russian word
-    # Its browser still holds the language cookie of an earlier Russian site, which must not reach the part with the core
+    # Its browser still holds the language cookie of an earlier Russian site, which must not reach the part with the core or the proposed site name
     #[Test]
     #[Group('release')]
     public function anEnglishInstallationSpeaksEnglish(): void
@@ -285,6 +286,7 @@ final class NodeProfileTest extends TestCase
         $seed = $run['seed'];
         $home = $run['guard'];
         $this->assertSame([4, 5, 200, 6, $home, 'en', 'probe'], $run['setup']);
+        $this->assertSame('Site Name', $run['named'], 'The site stop of an English installation proposes a site name in another language');
         $this->assertSame([true, false, true], $run['done'], 'The closing stop did not name the panel, delete the installer, or set the language');
         $this->assertSame([200, []], $seed['home'], 'The home page of an English installation shows Russian words');
         $text = (string)json_encode([$seed['now'], $seed['rows'], $run['starter'], $run['routes']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
