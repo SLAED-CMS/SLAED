@@ -39,7 +39,7 @@ http://localhost/setup.php
 
 > [!WARNING]
 > Run the installer right after the upload: until it has finished, whoever opens `setup.php` first installs the site.
-> At the end it deletes itself; a site that is already installed is refused.
+> At the end it deletes itself. A site that is already installed is refused.
 
 ---
 
@@ -47,8 +47,8 @@ http://localhost/setup.php
 
 - **PHP:** 8.4+
 - **Database:** PDO MySQL-compatible server (MySQL 8.0.16+ or MariaDB 10.5.2+), InnoDB; MySQL 8.4 or MariaDB 10.11 and newer recommended, since MySQL 8.0, MariaDB 10.5 and 10.6 are out of upstream support
-- **Web Server:** Apache or LiteSpeed with `mod_rewrite`, or nginx with the `server` block of `nginx.conf.example`; another PHP-capable server (IIS, Caddy) needs a rule of its own that sends every path that is no file or folder to `index.php`. Readable addresses are the only form of a page address and cannot be turned off
-- **Extensions:** `composer.json` requires PDO, JSON, mbstring, GD and cURL. Sodium, Fileinfo, Zip and Zlib are declared under `suggest`. Without Sodium the core verifies the signature of an update in pure PHP, about a tenth of a second per check; without the other three the upload service falls back to its own structural validators. SMTP over TLS uses OpenSSL and the Sendmail transport uses `proc_open`. The installer does not go on while PDO MySQL, JSON, mbstring, GD or cURL is missing; a missing Zip or Zlib only gets a warning row, and the archives of that kind stay off
+- **Web Server:** Apache or LiteSpeed with `mod_rewrite`, or nginx with the `server` block of `nginx.conf.example`. Another PHP-capable server (IIS, Caddy) needs a rule of its own that sends every path that is no file or folder to `index.php`. Readable addresses are the only form of a page address and cannot be turned off
+- **Extensions:** `composer.json` requires PDO, JSON, mbstring, GD and cURL. Sodium, Fileinfo, Zip and Zlib are declared under `suggest`. Without Sodium the core verifies the signature of an update in pure PHP, about a tenth of a second per check. Without the other three the upload service falls back to its own structural validators. SMTP over TLS uses OpenSSL and the Sendmail transport uses `proc_open`. The installer does not go on while PDO MySQL, JSON, mbstring, GD or cURL is missing. A missing Zip or Zlib only gets a warning row, and the archives of that kind stay off
 - **Encoding:** UTF-8 / utf8mb4, collation `utf8mb4_unicode_520_ci`, the newest one both MySQL and MariaDB know
 
 > [!NOTE]
@@ -79,8 +79,8 @@ The browser may reach the folder `public/` and nothing else. It holds the entrie
 `setup.php`), `.htaccess`, `robots.txt`, `error.html`, the sitemap files, `templates/` and
 `plugins/`. Everything else stays outside: the code in `core/`, `modules/`, `admin/`, the installer in `setup/`, the settings in `config/`, the
 logs and database backups in `storage/`, and every uploaded file in `uploads/`. The files of the public folders of
-`uploads/` (avatars, `all/`, `layout/` and `presentation/`) are still served at `/uploads/...` by `index.php`; the files of a
-content type, the forum, the private messages, the profiles and the poll comments only through the checked route of
+`uploads/` (avatars, `all/`, `layout/` and `presentation/`) are still served at `/uploads/...` by `index.php`. The files of a
+content type, the forum, the private messages, the profiles and the poll comments are served only through the checked route of
 the text that names them. The system job `selfcheck` proves every hour that nothing outside `public/` is reachable.
 
 The installer records the mode it found as `webroot` in `config/global.php`: `public` when the document root is
@@ -89,7 +89,7 @@ The installer records the mode it found as `webroot` in `config/global.php`: `pu
 **Root on `public/` (recommended, any server).** Point the document root of the domain at `<project>/public`.
 
 - Apache and LiteSpeed need nothing more than `AllowOverride All` and `mod_rewrite`: `public/.htaccess` carries the rules.
-- nginx does not read `.htaccess`. The project ships `nginx.conf.example`: copy its `server` block and adjust
+- The nginx server does not read `.htaccess`. The project ships `nginx.conf.example`: copy its `server` block and adjust
   `server_name`, `root` and `fastcgi_pass`. It sets the root on `public/`, sends `/uploads/` and every missing path to
   `index.php`, refuses the PHP and the markup of the themes and routes the error pages; `tests/Unit/NginxConfigTest.php`
   keeps it in step with `public/.htaccess`.
@@ -124,7 +124,7 @@ red row, either make that account the owner or open writing to its group:
 
 ```bash
 chown -R <php-account> config/ storage/ uploads/
-# or, with the account in the group of the folder
+# Or, with the account in the group of the folder
 chmod -R 775 config/ storage/ uploads/
 ```
 
@@ -156,7 +156,7 @@ composer quality
 - **Backend:** PHP 8.4+
 - **Database:** `Database` class in `core/classes/pdo.php` with prepared statements and `getSql*` methods
 - **Template Runtime:** `core/classes/template.php`
-- **Editors / JS Plugins:** `Editor` class in `core/classes/editor.php`, pluggable editor system under `public/plugins/editors/` (bundled drivers: ckeditor, codemirror, plain, tinymce, toastui); additional plugins: altcha, highlightjs, htmx, presentation, tablesort, system
+- **Editors / JS Plugins:** `Editor` class in `core/classes/editor.php`, pluggable editor system under `public/plugins/editors/` (bundled drivers: ckeditor, codemirror, plain, tinymce, toastui). Additional plugins: altcha, highlightjs, htmx, presentation, tablesort, system
 - **Content Parsing:** `Parser` class in `core/classes/parser.php`
 - **Security Helpers:** `getVar()`, `getSiteToken()`, `checkSiteToken()`, `getPassHash()`, `checkPassHash()`
 - **Languages:** 6 bundled locale files in `lang/`
@@ -196,7 +196,7 @@ Bundled themes currently present in the repository:
 
 Every page has one readable address without an id — `/files`, `/files/adaptivnyi-shablon-pure`, `/forum/modul-poiska`, `/users/eduard` — kept in the registry `_routes`; `index.php` resolves the path into the `go`, `name`, `op`, and optional `file` parameters it routes by, and every other form of a page answers one 301 to its address. Standard module requests resolve to `modules/<name>/<file>.php`, while special direct flows include RSS, OpenSearch, XSL, generated CSS, generated JavaScript, and numeric helper endpoints.
 
-The path is cut before the database connects, at the top of `core/security.php`: a path of `index.php` of up to five words of `[A-Za-z0-9_-]` goes on to the resolution of `index.php`, any other one, a `*.html` address included, gets the 404 page; a path after another script (`/admin.php/x`) answers 301 to that script with the same query. `docs/ARCHITECTURE.md`, "Address Boundary", describes the registry, the parsing, the building and the redirect. A request under `uploads/` that the light path does not serve answers 410.
+The path is cut before the database connects, at the top of `core/security.php`: a path of `index.php` of up to five words of `[A-Za-z0-9_-]` goes on to the resolution of `index.php`, any other one, a `*.html` address included, gets the 404 page. A path after another script (`/admin.php/x`) answers 301 to that script with the same query. `docs/ARCHITECTURE.md`, "Address Boundary", describes the registry, the parsing, the building and the redirect. A request under `uploads/` that the light path does not serve answers 410.
 
 Admin requests enter through `admin.php`, which loads `admin/index.php` and then resolves admin handlers from `admin/modules/*.php` and `modules/*/admin/`.
 
@@ -206,7 +206,7 @@ Frontend SEO data is assembled centrally in `core/system.php` through `setHead()
 
 Confirmed current behavior:
 
-- canonical URLs are built centrally from normalized route parameters
+- Canonical URLs are built centrally from normalized route parameters
 - `setHead(['canon' => '...'])` overrides the automatic canonical URL
 - `setHead(['robots' => 'noindex, follow'])` overrides the default robots meta value
 - Open Graph and schema URL fields are built from the same central URL logic
@@ -216,69 +216,109 @@ Confirmed current behavior:
 ## Project Structure
 
 ```text
-SLAED/                     # Project root, uploaded to the server as a whole
-├── admin/                 # The panel
-│   ├── index.php          # Panel runtime, entered from public/admin.php
-│   ├── update.php         # Light mode while the database steps of a new version are pending
-│   ├── info/              # Help for every panel page, in Russian
-│   ├── lang/              # Panel texts in six languages
-│   └── modules/           # The 22 core pages of the panel
-├── blocks/                # Blocks of the site: menu, login, search, forum, voting and others
-├── config/                # Settings, one file per area; the installer writes db.php
-├── core/                  # Core runtime
-│   ├── access.php         # IP allowlist and basic auth for third-party admin tools
-│   ├── admin.php          # Shared helpers of the panel
-│   ├── apply.php          # Executor of an update installation
-│   ├── gate.php           # The gate every entry passes before the core
-│   ├── helpers.php        # Builders of forms, lists, pagers, windows and editors
-│   ├── monitor.php        # Server monitor: CPU, memory, network, disk, logs
-│   ├── rescue.php         # Rollback of a failed update installation
-│   ├── security.php       # Path cut, database, session, user and admin context, input, tokens
-│   ├── stream.php         # Upload root and the light path of the public upload folders
-│   ├── system.php         # Main bootstrap/runtime layer
-│   ├── user.php           # Comments, forum, private messages, favorites, profiles
-│   ├── version.php        # Version and code name
-│   └── classes/           # Core classes
-│       ├── api/           # The connector /api/: router, input, limits, errors, services
-│       ├── node/          # Node: typed content, its queries, views and extensions
-│       ├── editor.php     # Pluggable editor system
-│       ├── parser.php     # Markdown parser with the SLAED tags
-│       ├── pdo.php        # Database class
-│       ├── template.php   # Template runtime
-│       ├── update.php     # Signed updates: manifests, keys, database steps
-│       └── ...            # access, backup, cache, captcha, comment, feed, field, filemanager,
-│                          # geoip, layout, logger, mail, oauth, point, privat, quick, rating,
-│                          # route, signature, upload
-├── lang/                  # Site texts in six languages: de, en, fr, pl, ru, uk
-├── modules/               # Site modules; most carry a panel page (admin/) and texts (lang/)
-│   ├── node/              # Typed content: 16 bundled type profiles and layout sections
-│   └── ...                # account, contact, forum, presentation, recommend, rss, search,
-│                          # sitemap, users, voting
-├── public/                # The document root: the only part a browser reaches
-│   ├── plugins/           # Editors and JS plugins
-│   ├── templates/         # The themes admin and aurora
-│   ├── .htaccess          # Rewrite rules of the document root
-│   ├── admin.php          # Admin entry point; the installer and the security section rename it
-│   ├── error.html         # Server error page for 502 and 504
-│   ├── favicon.ico        # Fallback site icon; the themes link their own favicon.svg
-│   ├── index.php          # Frontend entry point, the light path of uploads included
-│   ├── robots.txt         # Rules for search engines; the sitemap job writes the Sitemap line
-│   └── setup.php          # Installation entry point, runs setup/index.php
-├── setup/                 # The installer with its texts, tables and starting content; deleted after installation
-├── storage/               # Data of the site outside the document root
-│   ├── geoip/             # GeoIP databases of countries and networks (ASN)
-│   ├── sitemap/           # Stylesheet of the sitemap and the generated sitemap data
-│   └── ...                # Runtime: cache, logs, counter, backup, captcha, layout, update/client
-├── uploads/               # Uploaded files, outside the document root
-├── .htaccess              # Sends every request into public/ when the document root is the project
-├── nginx.conf.example     # Server block for nginx, kept in step with public/.htaccess by a test
-├── INSTALL.md             # Installation guide
-├── INSTALL.ru.md          # Installation guide in Russian
-└── LICENSE                # MIT
+SLAED/                      # Project root, uploaded to the server as a whole
+├── admin/                  # Administration panel
+│   ├── info/               # Help for every page of the panel, in Russian
+│   ├── lang/               # Texts of the panel in six languages
+│   ├── modules/            # The 22 core pages of the panel
+│   ├── index.php           # Panel runtime, entered from public/admin.php
+│   └── update.php          # Light mode while the database steps of a new version are pending
+├── blocks/                 # Blocks of the site, such as the menu, login, search and polls
+├── config/                 # Settings in one file per area, including db.php from the installer
+├── core/                   # Core runtime
+│   ├── classes/            # Core classes
+│   │   ├── api/            # The connector /api/ with its router, input, limits and services
+│   │   ├── node/           # Typed content of Node with its queries, views and extensions
+│   │   ├── access.php      # Folders of attached files and the check of who may open them
+│   │   ├── backup.php      # Database backups with a check of each dump
+│   │   ├── cache.php       # File cache
+│   │   ├── captcha.php     # Captcha providers
+│   │   ├── comment.php     # Comments and their moderation
+│   │   ├── editor.php      # Pluggable editor system
+│   │   ├── feed.php        # Import of RSS and Atom feeds into Markdown
+│   │   ├── field.php       # Extra fields of every area
+│   │   ├── filemanager.php # File manager for uploads, the editor and the themes
+│   │   ├── geoip.php       # Country and network of an IP address
+│   │   ├── layout.php      # Layout of the site from config/layout.php
+│   │   ├── logger.php      # Logs of PHP, SQL, files and the site
+│   │   ├── mail.php        # Outgoing mail with its queue and delivery
+│   │   ├── oauth.php       # Sign-in through OAuth2 and OpenID Connect providers
+│   │   ├── parser.php      # Markdown parser with the SLAED tags
+│   │   ├── pdo.php         # Database layer on PDO with prepared statements
+│   │   ├── point.php       # Points of an account and their journal
+│   │   ├── privat.php      # Private messages and their mailboxes
+│   │   ├── quick.php       # Quick edit of a stored text
+│   │   ├── rating.php      # Votes, their history and the total of a target
+│   │   ├── route.php       # Registry of public addresses (_routes)
+│   │   ├── signature.php   # Ed25519 signature check in pure PHP, used without Sodium
+│   │   ├── template.php    # Template runtime
+│   │   ├── update.php      # Signed updates with their manifests, keys and database steps
+│   │   └── upload.php      # Checks and stores uploaded files
+│   ├── access.php          # IP allowlist and basic auth for third-party admin tools
+│   ├── admin.php           # Shared helpers of the panel
+│   ├── apply.php           # Executor of an update installation
+│   ├── gate.php            # The gate every entry passes before the core
+│   ├── helpers.php         # Builders of forms, lists, pagers, windows and editors
+│   ├── monitor.php         # Server monitor of CPU, memory, network, disk and logs
+│   ├── rescue.php          # Rollback of a failed update installation
+│   ├── security.php        # Path cut, database, session, user and admin context, input and tokens
+│   ├── stream.php          # Upload root and the light path of the public upload folders
+│   ├── system.php          # Main bootstrap and runtime of the site
+│   ├── user.php            # Comments, forum, private messages, favorites and profiles
+│   └── version.php         # Version and code name
+├── lang/                   # Texts of the site in six languages
+├── modules/                # Site modules, most with a panel page in admin/ and texts in lang/
+│   ├── account/            # Registration, sign-in, profile and cabinet of a user
+│   ├── contact/            # Feedback form
+│   ├── forum/              # Forum
+│   ├── node/               # Typed content with 16 bundled content types and layout sections
+│   ├── presentation/       # Presentation page of SLAED CMS
+│   ├── recommend/          # Form to recommend the site to a friend
+│   ├── rss/                # List of the RSS channels of the site
+│   ├── search/             # Search across the sections of the site
+│   ├── sitemap/            # Sitemap page of the site
+│   ├── users/              # Top users by the steps of the points ladder
+│   └── voting/             # Polls
+├── public/                 # Document root, the only folder a browser reaches
+│   ├── plugins/            # JavaScript plugins and editors
+│   │   ├── altcha/         # ALTCHA captcha, a proof of work instead of pictures
+│   │   ├── editors/        # Editors CKEditor, CodeMirror, TinyMCE, Toast UI and a plain field
+│   │   ├── highlightjs/    # Code highlighting by highlight.js
+│   │   ├── htmx/           # Partial page updates by htmx
+│   │   ├── presentation/   # Script of the presentation page
+│   │   ├── system/         # Scripts of SLAED, such as the site builder, emoji and file manager
+│   │   └── tablesort/      # Table sorting by a click on a column head
+│   ├── templates/          # Themes
+│   │   ├── admin/          # Theme of the panel
+│   │   ├── aurora/         # Theme of the site
+│   │   └── .htaccess       # Refuses direct requests to the PHP files of the themes
+│   ├── .htaccess           # Rewrite rules of the document root
+│   ├── admin.php           # Panel entry point, renamed by the installer and on the Security page
+│   ├── error.html          # Server error page for 502 and 504
+│   ├── favicon.ico         # Fallback icon for browsers that ask for /favicon.ico
+│   ├── index.php           # Site entry point, the light path of uploads included
+│   ├── robots.txt          # Rules for search engines
+│   └── setup.php           # Installer entry point, runs setup/ and is deleted with it
+├── setup/                  # Installer outside the document root, deleted after installation
+│   ├── lang/               # Texts of the installer in six languages
+│   ├── sql/                # Tables and starting content the installer creates
+│   ├── index.php           # Steps, checks and forms of the installer
+│   └── seed.php            # Starting content in the language of the installation
+├── storage/                # Cache, logs, backups and other data of the site
+│   ├── geoip/              # GeoIP databases of countries and networks (ASN)
+│   ├── sitemap/            # Stylesheet of the sitemap and the data the sitemap job writes
+│   └── update/             # List of the files of the release and the state of updates
+├── uploads/                # Uploaded files, outside the document root
+│   └── presentation/       # Pictures of the presentation page
+├── .htaccess               # Sends every request into public/ when the document root is the project
+├── INSTALL.md              # Installation guide
+├── INSTALL.ru.md           # Installation guide in Russian
+├── LICENSE                 # MIT License
+└── nginx.conf.example      # Server block for nginx, kept in step with public/.htaccess by a test
 ```
 
-The tree shows what a release archive carries. The repository also holds development files, which a release leaves
-out.
+The tree shows what a release archive carries. The site adds its cache, logs and backups to `storage/` as it runs.
+The repository also holds development files, which a release leaves out.
 
 ---
 
@@ -325,14 +365,14 @@ SLAED primary key, whatever server or page the archive came from. How releases a
 [docs/UPDATE.md](docs/UPDATE.md).
 
 The factory keys of the core (`Update::PRIMARY` and `Update::RECOVERY` in `core/classes/update.php`) have these
-fingerprints, the SHA-256 of the public key; compare them before you trust an archive you received by hand:
+fingerprints, the SHA-256 of the public key. Compare them before you trust an archive you received by hand:
 
 | Key | Signs | Fingerprint |
 |-----|-------|-------------|
-| Primary | releases and notes | `f842 cafa 9f62 d439 0079 5d48 1413 9fb2 127a dc1c de74 13e3 6b60 e137 ebee a574` |
-| Recovery | key statements only | `95e7 dc3c de9e 10a8 5583 7afd 67b3 1e30 6ac8 149e 64d2 64fa c57f 2b37 2655 b7d5` |
+| Primary | Releases and notes | `f842 cafa 9f62 d439 0079 5d48 1413 9fb2 127a dc1c de74 13e3 6b60 e137 ebee a574` |
+| Recovery | Key statements only | `95e7 dc3c de9e 10a8 5583 7afd 67b3 1e30 6ac8 149e 64d2 64fa c57f 2b37 2655 b7d5` |
 
-A key change reaches sites as a statement signed by the recovery key; this table always names the factory keys a
+A key change reaches sites as a statement signed by the recovery key. This table always names the factory keys a
 release ships.
 
 ---
