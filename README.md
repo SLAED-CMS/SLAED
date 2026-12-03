@@ -216,7 +216,6 @@ Confirmed current behavior:
 
 ```text
 SLAED/
-├── .github/               # Forms of GitHub issues and discussions
 ├── admin/                 # The panel
 │   ├── index.php          # Panel runtime, entered from public/admin.php
 │   ├── update.php         # Light mode while the database steps of a new version are pending
@@ -246,46 +245,39 @@ SLAED/
 │       ├── pdo.php        # Database class
 │       ├── template.php   # Template runtime
 │       ├── update.php     # Signed updates: manifests, keys, database steps
-│       └── ...            # access, backup, cache, captcha, comment, feed, field, filemanager, geoip,
-│                          # layout, logger, mail, oauth, point, privat, quick, rating, route, signature, upload
-├── docs/                  # Architecture and subsystem documentation
+│       └── ...            # access, backup, cache, captcha, comment, feed, field, filemanager,
+│                          # geoip, layout, logger, mail, oauth, point, privat, quick, rating,
+│                          # route, signature, upload
 ├── lang/                  # Site texts in six languages: de, en, fr, pl, ru, uk
 ├── modules/               # Site modules; most carry a panel page (admin/) and texts (lang/)
 │   ├── node/              # Typed content: 16 bundled type profiles and layout sections
-│   └── ...                # account, changelog, contact, forum, master, presentation, recommend, rss,
-│                          # search, sitemap, users, voting
+│   └── ...                # account, contact, forum, presentation, recommend, rss, search,
+│                          # sitemap, users, voting
 ├── public/                # The document root: the only part a browser reaches
-│   ├── demo/              # Design stand of the themes
-│   ├── phoenix/           # Standalone presentation package
 │   ├── plugins/           # Editors and JS plugins
 │   ├── templates/         # Themes admin and aurora
 │   ├── .htaccess          # Rewrite rules of the document root
-│   ├── admin.php          # Admin entry point, runs admin/index.php; the installer and the security section rename it
+│   ├── admin.php          # Admin entry point; the installer and the security section rename it
 │   ├── error.html         # Server page for 502 and 504
 │   ├── favicon.ico
 │   ├── index.php          # Frontend entry point, the light path of uploads included
 │   ├── robots.txt
-│   ├── setup.php          # Installation entry point, deletes itself at the end
-│   └── update.php         # Owner's tool: migrates the data of a 6.x site into 8.0
+│   └── setup.php          # Installation entry point, deletes itself at the end
 ├── storage/               # Data of the site outside the document root
 │   ├── geoip/             # GeoIP databases of countries and networks (ASN)
 │   ├── sitemap/           # Style sheet of the sitemap and the generated sitemap data
 │   ├── update/sql/        # Tables and starting content the installer creates
-│   └── ...                # Created at runtime: cache, logs, counter, backup, captcha, layout, update/client
-├── tests/                 # PHPUnit: unit tests, fixtures, support and validation tests
-├── tools/                 # Release build and signing, audits, gates, screenshot rig, git hook
-├── uploads/               # Uploaded files, outside the document root; only presentation/ ships
-├── .htaccess              # Rewrites every request into public/ when the document root is the project
+│   └── ...                # Runtime: cache, logs, counter, backup, captcha, layout, update/client
+├── uploads/               # Uploaded files, outside the document root
+├── .htaccess              # Sends every request into public/ when the document root is the project
 ├── nginx.conf.example     # Server block for nginx, kept in step with public/.htaccess by a test
 ├── INSTALL.md             # Installation guide
 ├── INSTALL.ru.md          # Installation guide in Russian
-├── LICENSE                # MIT
-└── composer.json, ...     # Development: Composer, npm, PHPUnit, PHPStan, PHP-CS-Fixer
+└── LICENSE                # MIT
 ```
 
-A release archive carries only what a site runs. It leaves out `.github/`, `docs/`, `tests/`, `tools/`, `public/demo/`,
-`public/phoenix/`, `public/update.php` and the modules `master` and `changelog`; of the files of the root it keeps
-`.htaccess`, `nginx.conf.example`, `INSTALL.md`, `INSTALL.ru.md` and `LICENSE`.
+The tree shows what a release archive carries. The repository also holds the files of development, which a release
+leaves out.
 
 ---
 
