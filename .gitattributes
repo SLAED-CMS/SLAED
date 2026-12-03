@@ -40,7 +40,7 @@
 
 # Kept in the repository and on the stand, never in a release archive (docs/UPDATE.md)
 /public/update.php export-ignore
-/storage/update/sql/table_update6_3.sql export-ignore
+/storage/update/sql export-ignore
 # The master of updates runs only on slaed.net and reaches it by SFTP; a site never receives it
 /modules/master export-ignore
 # The changelog of the project is a module of slaed.net too, with the templates only it renders; tools/release.php build drops the rows of both from config/modules.php
