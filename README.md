@@ -4,25 +4,28 @@
 [![MariaDB](https://img.shields.io/badge/MariaDB-10.5.2%2B-1F305F.svg)](https://mariadb.org/)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0.16%2B-00758F.svg)](https://www.mysql.com/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Active_Development-orange.svg)](#)
+![Status](https://img.shields.io/badge/Status-Alpha-orange.svg)
 
-**Modular PHP Content Management System**
+**A free system for building websites. Developed since 2005.**
 
-SLAED CMS is a modular content management system with a current PHP runtime, a PDO-backed database layer, multi-language support, and an actively evolving template stack.
+With SLAED CMS you build a website and manage it in the browser, without programming.
+It suits a news site, a community with a forum or a company site.
+See it live: [slaed.net](https://slaed.net) runs on SLAED CMS 8.0.
 
-The repository entrypoints and active runtime files currently include:
+> [!IMPORTANT]
+> Version 8.0 «Phoenix» is in open alpha testing. Try it on a test site, not on a live one.
 
-- `index.php` for frontend routing
-- `admin.php` for the admin entry runtime
-- `setup.php` for installation
-- `core/system.php` as the main frontend bootstrap
-- `core/admin.php` as the shared admin runtime helper layer
-- `core/classes/pdo.php` as the database wrapper
-- `core/classes/template.php` as the active template runtime
+## Try It
+
+1. [Download the alpha](https://slaed.net/slaed-8.0.0.zip), a ZIP of about 68 MB
+2. Check that your hosting has PHP 8.4 or newer and MySQL 8.0.16+ or MariaDB 10.5.2+
+3. Install it as the guide says: [in English](INSTALL.md), [по-русски](INSTALL.ru.md)
+
+Questions go to the [forum](https://slaed.net/forum) (RU) and to [GitHub Discussions](https://github.com/SLAED-CMS/SLAED/discussions) (EN).
 
 ---
 
-## Quick Start
+## Quick Start from Source
 
 ```bash
 # 1. Clone or download the repository
@@ -245,6 +248,20 @@ slaed-cms/
 ---
 
 ## Development Notes
+
+SLAED CMS is a modular content management system with a current PHP runtime, a PDO-backed database layer, multi-language support, and an actively evolving template stack.
+
+The repository entrypoints and active runtime files currently include:
+
+- `index.php` for frontend routing
+- `admin.php` for the admin entry runtime
+- `setup.php` for installation
+- `core/system.php` as the main frontend bootstrap
+- `core/admin.php` as the shared admin runtime helper layer
+- `core/classes/pdo.php` as the database wrapper
+- `core/classes/template.php` as the active template runtime
+
+Notes for new work:
 
 - New template work targets `core/classes/template.php`, the shared `$tpl` runtime object, and HTML files under `public/templates/*`.
 - Current theme directories are `admin` and `aurora`.
