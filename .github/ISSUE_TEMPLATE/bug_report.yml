@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in SLAED CMS does not work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Not sure it is a bug? Ask in [Q&A](https://github.com/SLAED-CMS/SLAED/discussions/categories/q-a) first.
+        Never report a security problem here. [Report it privately](https://github.com/SLAED-CMS/SLAED/security/advisories/new) instead.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to repeat it
+      description: Write each step on its own line.
+      placeholder: |
+        1. Open the admin panel
+        2. Go to ...
+        3. Click ...
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Versions of SLAED CMS, PHP, the database and the web server. In the admin panel, open Monitoring and copy them from the Software window.
+      placeholder: SLAED CMS 8.0.0, PHP 8.4, MariaDB 11.4, nginx 1.26
+    validations:
+      required: true
+  - type: textarea
+    id: errors
+    attributes:
+      label: Error messages
+      description: Copy the error text from the screen or from Logs in the admin panel. You can also add screenshots.

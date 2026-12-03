@@ -307,9 +307,7 @@ release ships.
 ## Support
 
 - **Discussions EN:** [GitHub Discussions](https://github.com/SLAED-CMS/SLAED/discussions)
-- **Documentation EN:** [slaed.info](https://slaed.info)
-- **Documentation DE:** [slaed.de](https://slaed.de)
-- **Forum:** [slaed.net/forum](https://slaed.net/index.php?name=forum)
+- **Forum RU:** [slaed.net/forum](https://slaed.net/forum)
 
 ---
 

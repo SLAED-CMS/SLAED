@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Question or help
-    url: https://github.com/SLAED-CMS/SLAED/discussions/categories/q-a
-    about: Ask about installing, setting up and using SLAED CMS in Discussions
-  - name: Feature idea
-    url: https://github.com/SLAED-CMS/SLAED/discussions/categories/ideas
-    about: Suggest new features and improvements in Discussions
+  - name: Ask a question
+    url: https://github.com/SLAED-CMS/SLAED/discussions/new?category=q-a
+    about: Get help with installing, setting up and using SLAED CMS
+  - name: Suggest an idea
+    url: https://github.com/SLAED-CMS/SLAED/discussions/new?category=ideas
+    about: Share ideas for new features and improvements

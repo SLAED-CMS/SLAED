@@ -2,30 +2,24 @@ body:
   - type: markdown
     attributes:
       value: |
-        Your question may already have an answer. Search the [discussions](https://github.com/SLAED-CMS/SLAED/discussions) and the [documentation](https://slaed.info) first.
-        A bug with steps to reproduce goes to [Issues](https://github.com/SLAED-CMS/SLAED/issues).
+        Please search the [discussions](https://github.com/SLAED-CMS/SLAED/discussions) first. Maybe your question already has an answer.
   - type: textarea
     id: question
     attributes:
-      label: Question
-      description: What do you want to do, and what happens instead?
+      label: Your question
+      description: What are you trying to do? What happens instead?
     validations:
       required: true
   - type: input
-    id: version
+    id: versions
     attributes:
-      label: SLAED CMS version
-      placeholder: "8.0.0"
+      label: Versions
+      description: Versions of SLAED CMS, PHP, the database and the web server. In the admin panel, open Monitoring and copy them from the Software window.
+      placeholder: SLAED CMS 8.0.0, PHP 8.4, MariaDB 11.4, nginx 1.26
     validations:
       required: true
-  - type: input
-    id: server
-    attributes:
-      label: Server
-      description: Versions of PHP and the database, and the web server.
-      placeholder: PHP 8.4, MariaDB 11.4, nginx
   - type: textarea
     id: errors
     attributes:
-      label: Errors
-      description: Error messages, lines from storage/logs or screenshots.
+      label: Error messages
+      description: Copy the error text from the screen or from Logs in the admin panel. You can also add screenshots.

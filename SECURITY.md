@@ -18,6 +18,7 @@ Only version 8.0.x is currently supported for security fixes.
 
 Please report vulnerabilities privately:
 
+- **GitHub:** [Report a vulnerability](https://github.com/SLAED-CMS/SLAED/security/advisories/new)
 - **Email:** info@slaed.net
 - **Suggested subject:** `[SECURITY] Brief description`
 

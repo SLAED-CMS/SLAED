@@ -2,7 +2,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        A similar idea may already be here. Search the [Ideas](https://github.com/SLAED-CMS/SLAED/discussions/categories/ideas) category first and upvote it instead of posting a new one.
+        Please search the [ideas](https://github.com/SLAED-CMS/SLAED/discussions/categories/ideas) first. If someone has already suggested the same, vote for it instead of posting it again.
   - type: textarea
     id: problem
     attributes:
@@ -11,14 +11,14 @@ body:
     validations:
       required: true
   - type: textarea
-    id: solution
+    id: idea
     attributes:
-      label: Solution
-      description: How should SLAED CMS solve it?
+      label: Your idea
+      description: What should SLAED CMS do to solve it?
     validations:
       required: true
   - type: textarea
-    id: alternatives
+    id: other
     attributes:
-      label: Alternatives
-      description: Other ways you considered, or how other CMS solve it.
+      label: Other ways
+      description: Have you seen it in another CMS? Is there another way to solve it?
