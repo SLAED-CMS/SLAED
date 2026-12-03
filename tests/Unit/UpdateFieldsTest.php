@@ -205,7 +205,7 @@ final class UpdateFieldsTest extends TestCase
     public function theSchemaAndTheBranchCarryTheUnit(): void
     {
         $root = dirname(__DIR__, 2);
-        $fresh = (string)file_get_contents($root.'/storage/update/sql/table.sql');
+        $fresh = (string)file_get_contents($root.'/setup/sql/table.sql');
         foreach (['users' => 'field', 'forum' => 'field'] as $tab => $col) {
             $this->assertSame(
                 1,

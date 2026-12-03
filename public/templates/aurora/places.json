@@ -51,7 +51,7 @@
             ]
         },
         "contacts": {
-            "title": "_LAYOUT_CONTACTS",
+            "title": "_CONTACTS",
             "icon": "person-lines-fill",
             "where": "_LAYOUT_AT_FOOT",
             "fields": [
@@ -108,7 +108,7 @@
     },
     "menus": {
         "main": {"title": "_LAYOUT_MAINMENU", "where": "_LAYOUT_AT_MENU", "depth": 2, "icons": true},
-        "foot": {"title": "_LAYOUT_FOOTMENU", "where": "_LAYOUT_AT_FOOT", "depth": 1, "icons": true}
+        "foot": {"title": "_FOOTMENU", "where": "_LAYOUT_AT_FOOT", "depth": 1, "icons": true}
     },
     "zones": {
         "l": {"title": "_LEFT", "icon": "layout-sidebar"},

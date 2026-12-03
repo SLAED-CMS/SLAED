@@ -48,6 +48,7 @@
 *.bak
 *.backup
 *.sql
+!setup/sql/*.sql
 !storage/update/sql/*.sql
 !storage/update/step/*.sql
 !modules/*/sql/*.sql

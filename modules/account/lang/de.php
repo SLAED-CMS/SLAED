@@ -71,7 +71,7 @@ define('_AVATARSETUP','Avatar Einstellungen');
 define('_BLANKFORAUTO','Bitte leerlassen, wenn das Passwort automatisch generiert werden soll');
 define('_ERROROLD','Ihr altes Passwort ist Falsch!');
 define('_ERROR_RULES','Sie sollten einverstanden sind mit den Allgemeinen Geschäftsbedingungen für die Nutzung!');
-define('_FINISHUSERCONF','Sie werden in wenigen Minuten eine eMail mit einem Link zur Aktivierung Ihres Benutzerkontos erhalten. Aus Sicherheitsgrьnden mьssen Sie Ihr Benutzerkonto in den nдchsten 24 Stunden aktivieren.');
+define('_FINISHUSERCONF','Sie werden in wenigen Minuten eine E-Mail mit einem Link zur Aktivierung Ihres Benutzerkontos erhalten. Aus Sicherheitsgründen müssen Sie Ihr Benutzerkonto in den nächsten 24 Stunden aktivieren.');
 define('_FSMAIL','Über neue Einträge in meinen Themen in Forum benachrichtigen?');
 define('_IFYOUDIDNOTASK','Falls Sie diese eMail nicht angefordert haben, dann ignorieren Sie diese einfach.');
 define('_MAIL_BLOCK','Gegeben E-Mail Adresse ist zur Nutzung untersagt!');

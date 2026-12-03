@@ -155,7 +155,7 @@ core/classes/node/ext/      extensions and their closed factory
 modules/node/               public and admin HTTP adapters, language files, profiles, builder sections
 blocks/node.php             the one file block of Node
 config/node.php             Node settings and type settings
-storage/update/sql/table.sql  the DDL of the Node tables
+setup/sql/table.sql         the DDL of the Node tables
 ```
 
 ### Core files
@@ -259,8 +259,8 @@ modules/node/
 - `modules/node/admin/index.php` routes the admin ops for materials (`show`, `add`, `edit`, `status`,
   `delete`, `report`, `support`, `sync`), types (`types`, `type`, `typestatus`, `typedelete`, `clone`,
   `export`, `import`, `remains`), `config` and `info`.
-- `addNodeProfiles()` in `core/admin.php` creates a type of every profile file for the first main administrator of a clean
-  installation, called by `setup.php` and by the recovery form of `admin/index.php`; the new-type form loads a profile by `op=type&profile=<name>`.
+- `addNodeProfiles()` in `setup/seed.php` creates a type of every profile file for the first main administrator of a clean
+  installation, called by the installer and, while `setup/` is still there, by the recovery form of `admin/index.php`; the new-type form loads a profile by `op=type&profile=<name>`.
 - The module holds no `controllers`, `repositories`, `managers`, `factories`, `src` or `sql` directory.
   Controllers hold no SQL or business rules; the core holds no HTML, language strings or type names.
 - `blocks/node.php` is the only block of Node; its instance settings are the canonical JSON
@@ -299,7 +299,7 @@ configuration inside the locked Closure mode of `setConfigFile()` and never writ
 | `_node_sync` | source and schedule of a `sync` material |
 
 All Node tables are InnoDB; `ascii_bin` below stands for `CHARACTER SET ascii COLLATE ascii_bin`.
-`storage/update/sql/table.sql` is the DDL of an installation. It orders the Node tables by dependency, not
+`setup/sql/table.sql` is the DDL of an installation. It orders the Node tables by dependency, not
 alphabetically: `_node_types`, `_nodes`, then the other `_node_*` tables; `FOREIGN_KEY_CHECKS` stays on.
 There is no `modules/node/sql/`. The rating tables are described in [RATINGS.md](RATINGS.md), the points
 journal `_points` in [POINTS.md](POINTS.md).
@@ -2127,9 +2127,9 @@ and calls `updateNodeType()` with the version the form carries.
 `modules/node/profiles/<name>.json` holds sixteen type exports. A profile is copied into a new disabled type through
 `addNodeTypeImport()`; nothing reads it at runtime. Every profile carries full `settings` and `fields` and empty
 `uploads` and `rating`, so a type made from it takes the site's `uploads.all` and the default rating rule. A clean
-installation (`addNodeProfiles()` in `core/admin.php`, opened by the mark `node => new` of `config/update.php`)
+installation (`addNodeProfiles()` in `setup/seed.php`, opened by the mark `node => new` of `config/update.php`)
 imports and activates all sixteen, seeds the rubrics of `node.sql` and adds four starter
-materials to `news`.
+materials to `news`, both in the language of the installation.
 
 All sixteen profiles share `workflow` = `access user`, no groups, both notices on, except `help` (both notices off)
 and `reviews` (`access all`: a guest may post). `workflow.lifetime` is 30 days in `board` and `jobs` and 0 in the
@@ -3050,7 +3050,7 @@ stores it.
 ### Lifecycle
 
 - No extension version, no `_node_extensions` table, no per-extension installer: extension tables live in
-  `storage/update/sql/table.sql` and change with the regular schema update; the settings shape is versioned by
+  `setup/sql/table.sql` and change with the regular schema update; the settings shape is versioned by
   `config/node.php` and re-checked before activation.
 - `_node_types.ext` changes only on a disabled type without rows in `_nodes` (`updateNodeType()` answers
   `INVALID ext` otherwise). Extension rows go with their material (`ON DELETE CASCADE` and `deleteNodeData()`).
@@ -3431,7 +3431,7 @@ apart from the read and state-change budgets.
 `tests/Support` as a child process and assert on its JSON; the one base test class is `NodeRouteCase`, which runs a
 mode of `route_probe.php` for the three classes cut from `NodeRouteTest` so that ParaTest runs the modes side by side.
 There is no `tests/Fixtures/node`, no SQL dump and no copy of the schema - probes execute the shipped
-`storage/update/sql/table.sql` and update SQL. Most files also have a static half that reads the sources. The classes
+`setup/sql/table.sql` and update SQL. Most files also have a static half that reads the sources. The classes
 marked `release` below belong to the group `composer test:fast` leaves out and `composer test:release` runs.
 
 | Test | Tests | Driver | Covers |

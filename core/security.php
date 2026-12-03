@@ -67,7 +67,7 @@ setLang();
 
 # No config/db.php: the visitor goes to the installer, at an address without the public/ a project-level .htaccess rewrote in; a db.php without a database name gets 503
 if (($conf['db']['name'] ?? '') === '') {
-    if (defined('API_FILE') || is_file(CONFIG_DIR.'/db.php') || !is_file(PUBLIC_DIR.'/setup.php')) setGateClose(defined('API_FILE'));
+    if (defined('API_FILE') || is_file(CONFIG_DIR.'/db.php') || !is_file(PUBLIC_DIR.'/setup.php') || !is_file(BASE_DIR.'/setup/index.php')) setGateClose(defined('API_FILE'));
     $sdir = rtrim(str_replace('\\', '/', dirname((string)($_SERVER['SCRIPT_NAME'] ?? '/'))), '/');
     $sown = realpath((string)($_SERVER['DOCUMENT_ROOT'] ?? '')) === realpath(PUBLIC_DIR);
     header('Location: '.((!$sown && str_ends_with($sdir, '/public')) ? substr($sdir, 0, -7) : $sdir).'/setup.php', true, 302);
@@ -694,11 +694,11 @@ function getReferer(): string {
     return ($home !== '' && $host !== $home && !str_ends_with($host, '.'.$home)) ? $referer : '';
 }
 
-# Pick the locale from the cookie and load its language file; it runs before the bootstrap is up, so it never takes a switch, which is setLangChoice()
+# Pick the locale from the cookie, the site language for the API and the installer, and load its file; it runs before the bootstrap is up, so a switch is setLangChoice()
 function setLang(): void {
     global $locale, $conf;
     $mlang = $conf['language'] ?? 'en';
-    $mult = ((int)($conf['multilingual'] ?? 0) === 1) && !defined('API_FILE');
+    $mult = ((int)($conf['multilingual'] ?? 0) === 1) && !defined('API_FILE') && !defined('SETUP_FILE');
     if ($mult) {
         $clang = getCookies('language');
         $locale = ($clang && is_readable(BASE_DIR.'/lang/'.$clang.'.php')) ? $clang : $mlang;

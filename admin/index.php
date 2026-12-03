@@ -259,7 +259,12 @@ function addAdminAccount(): void {
                 if ($open && !$made) $db->setSqlRollback();
                 if (!$made && $fail === '') $fail = _ERROR;
             }
-            $fail = implode(' ', array_filter([$fail, ($aid > 0) ? addNodeProfiles($aid) : '']));
+            $sdir = BASE_DIR.'/setup/';
+            if ($aid > 0 && is_file($sdir.'seed.php') && is_file($sdir.'lang/'.getLang().'.php')) {
+                require_once $sdir.'seed.php';
+                require_once $sdir.'lang/'.getLang().'.php';
+                $fail = implode(' ', array_filter([$fail, addNodeProfiles($aid)]));
+            }
             setRedirect($afile.'.php', false, 302, $fail, $fail !== '');
         } else {
             getAdminLoginForm();

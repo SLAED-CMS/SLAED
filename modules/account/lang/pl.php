@@ -105,7 +105,7 @@ define('_PSMAIL','Otrzymywać powiadomienia o nowych prywatnych wiadomościach?'
 define('_REGNEWUSER','Rejestracja nowego użytkownika');
 define('_RETURNACCOUNT','Powrót na stronę konta');
 define('_RULES_OK','Akceptuję zasady użytkowania');
-define('_THANKSUSER','Dziękuję za komentarz!');
+define('_THANKSUSER','Dziękujemy za rejestrację!');
 define('_THISISYOURPAGE','Twoja strona osobista');
 define('_TOFINISHUSERN','Aby zakończyć rejestrację na naszej stronie internetowej, trzeba aktywować konto, klikając na przycisk «Aktywacja konta».');
 define('_UNICKNAME','Login');

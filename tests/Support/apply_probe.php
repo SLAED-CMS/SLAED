@@ -87,7 +87,7 @@ function setProbeBase(string $name, bool $huge): PDO {
     getProbePdo()->exec('CREATE DATABASE `'.$name.'` DEFAULT CHARACTER SET utf8mb4 COLLATE '.$dbc['collate']);
     $pdo = getProbePdo($name);
     addProbeSplitter();
-    $sql = getSqlbatch((string)file_get_contents(BASE_DIR.'/storage/update/sql/table.sql'));
+    $sql = getSqlbatch((string)file_get_contents(BASE_DIR.'/setup/sql/table.sql'));
     foreach ($sql['statements'] as $one) $pdo->exec(str_replace(['{prefix}', '{engine}', '{charset}', '{collate}'], [APREF, 'InnoDB', 'utf8mb4', $dbc['collate']], $one));
     $pdo->exec('INSERT INTO '.APREF.'_admins (id, name, email, password, super, smail, modules, ip) VALUES (1, \'root\', \'root@probe.test\', '
         .$pdo->quote(password_hash(APASS, PASSWORD_BCRYPT)).', 1, 0, \'\', \'127.0.0.1\')');

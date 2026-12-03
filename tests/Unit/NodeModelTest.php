@@ -41,10 +41,10 @@ final class NodeModelTest extends TestCase
         return dirname(__DIR__, 2).'/core/classes/node';
     }
 
-    # One shipped SQL file
+    # One shipped SQL file: the schema and the seeds of the installer in setup/sql, the update of 6.x in storage/update/sql
     private static function getSql(string $name): string
     {
-        return (string)file_get_contents(dirname(__DIR__, 2).'/storage/update/sql/'.$name);
+        return (string)file_get_contents(dirname(__DIR__, 2).(str_starts_with($name, 'table_update') ? '/storage/update/sql/' : '/setup/sql/').$name);
     }
 
     # A function or method as its parameters, each written as type, name and default, its own class as self, which PHP 8.5 reflection names

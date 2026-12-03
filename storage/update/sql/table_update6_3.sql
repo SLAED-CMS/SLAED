@@ -886,7 +886,7 @@ CREATE TABLE IF NOT EXISTS `{prefix}_points` (
 # a second time. rencol() keeps the BOOLEAN the old column was declared as, so modcol() forces viewed onto
 # the definition the fresh schema gives it and leaves the table alone when it already carries it
 # The composites are added last and time keeps its place in front of them, which is the order
-# storage/update/sql/table.sql declares, so an upgraded table and a fresh one are the same table
+# setup/sql/table.sql declares, so an upgraded table and a fresh one are the same table
 # No index on status is created here any more: this file used to add one and now drops it, on a column
 # that does not survive the batch
 # out_new and flood answer the two reads out_box cannot: the outgoing unread counter of the sidebar block,
@@ -1274,7 +1274,7 @@ CALL rencol('{prefix}_media',    'totalcom',      'comments');
 CALL rencol('{prefix}_media',    'ip_sender',     'ip');
 
 # =============================================================================
-# Final type alignment to storage/update/sql/table.sql
+# Final type alignment to setup/sql/table.sql
 # =============================================================================
 
 # _admins.editor names the editor plugin an administrator writes with and has done since the editor

@@ -126,10 +126,10 @@ function getFuncUsage(): array {
     return $defs;
 }
 
-# The language constants with their uses: a quoted name in PHP, a {{ _NAME }} of a template, a name in theme, profile or section JSON, and the run-time _POINTS_<ACTION>
+# Language constants and their uses: a quoted name in PHP, {{ _NAME }} of a template, {_NAME} of the installer seed, a name in theme, profile or section JSON, run-time _POINTS_*
 function getConstUsage(): array {
     $defs = [];
-    $lang = '#^(lang|admin/lang|modules/[^/]+/lang|modules/[^/]+/admin/lang)/[^/]+\.php$#';
+    $lang = '#^(lang|admin/lang|setup/lang|modules/[^/]+/lang|modules/[^/]+/admin/lang)/[^/]+\.php$#';
     $files = getRepoFiles('php', ['vendor', 'tests', '.git', '.reports']);
     foreach ($files as $rel => $path) {
         if (!preg_match($lang, $rel)) continue;
@@ -154,6 +154,7 @@ function getConstUsage(): array {
     foreach (getRepoFiles('html', ['vendor', 'tests', '.git', '.reports']) as $rel => $path) {
         if (str_starts_with($rel, 'public/templates/')) $texts[] = [$path, '/\{\{\{?\s*(_[A-Z0-9_]+)\s*\}\}\}?/'];
     }
+    foreach (getRepoFiles('sql', []) as $rel => $path) if (str_starts_with($rel, 'setup/sql/')) $texts[] = [$path, '/\{(_[A-Z][A-Z0-9_]*)\}/'];
     $json = '#^(modules/[^/]+/(profiles|sections)|public/templates/[^/]+(/sections)?)/[^/]+\.json$#';
     foreach (getRepoFiles('json', []) as $rel => $path) if (preg_match($json, $rel)) $texts[] = [$path, '/"(_[A-Z][A-Z0-9_]*)"/'];
     foreach ($texts as [$path, $rule]) {

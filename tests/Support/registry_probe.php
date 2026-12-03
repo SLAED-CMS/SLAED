@@ -46,7 +46,7 @@ function setProbeBase(): void {
 # Create the disposable schema with the shipped _routes alone
 function addProbeSchema(): void {
     global $conf;
-    $text = (string)file_get_contents(BASE_DIR.'/storage/update/sql/table.sql');
+    $text = (string)file_get_contents(BASE_DIR.'/setup/sql/table.sql');
     if (!preg_match('/CREATE TABLE `\{prefix\}_routes`.*?\n\)\s*ENGINE=[^;]*;/s', $text, $hit)) throw new RuntimeException('table.sql carries no routes table');
     $root = getProbeRoot();
     $root->exec('CREATE DATABASE `'.$GLOBALS['pname'].'` DEFAULT CHARACTER SET utf8mb4 COLLATE '.$conf['db']['collate']);

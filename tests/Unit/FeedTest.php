@@ -435,7 +435,7 @@ class FeedTest extends TestCase
     {
         $root = dirname(__DIR__, 2);
         $left = [];
-        foreach (['public/index.php', 'public/setup.php', 'public/update.php', 'admin', 'core', 'modules', 'blocks', 'public/plugins', 'public/templates'] as $part) {
+        foreach (['public/index.php', 'public/setup.php', 'setup', 'public/update.php', 'admin', 'core', 'modules', 'blocks', 'public/plugins', 'public/templates'] as $part) {
             $list = is_file($root.'/'.$part) ? [$root.'/'.$part] : [];
             if (is_dir($root.'/'.$part)) {
                 foreach (getTreeFiles($root.'/'.$part) as $file) {

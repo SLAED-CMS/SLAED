@@ -139,7 +139,7 @@ final class NodeEventTest extends TestCase
         $code = (string)file_get_contents($root.'/core/classes/node/ext/event.php');
         $this->assertStringContainsString('final class NodeEvent implements NodeExtension', $code);
         $this->assertSame(11, preg_match_all('/^    public function /m', $code), 'The class has other public methods than its constructor and the ten of the contract');
-        $table = (string)file_get_contents($root.'/storage/update/sql/table.sql');
+        $table = (string)file_get_contents($root.'/setup/sql/table.sql');
         $this->assertMatchesRegularExpression('/CREATE TABLE `\{prefix\}_node_event` \(\n  `nid` INT UNSIGNED NOT NULL,\n  `starts` DATETIME NOT NULL,\n'
             .'  `ends` DATETIME DEFAULT NULL,\n  `place` VARCHAR\(255\) NOT NULL DEFAULT \'\',\n  PRIMARY KEY \(`nid`\),\n  KEY `starts` \(`starts`, `nid`\),/', $table);
         $this->assertFileExists($root.'/public/templates/aurora/partials/node/event/view.html', 'The aurora theme misses the view of the display mode event');

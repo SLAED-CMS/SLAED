@@ -155,7 +155,7 @@ CREATE TABLE `{prefix}_points` (
   `adjust`; only a compensation row may carry 0).
 - Append-only: no `updated`, `status`, IP or JSON column, no garbage collection. Constraint names carry
   `{prefix}_` so two prefixes can share one database.
-- Created by `storage/update/sql/table.sql` on install.
+- Created by `setup/sql/table.sql` on install.
 
 ## Configuration
 
@@ -447,7 +447,7 @@ Tab `_NULLPOINTS` (op `pointreset`), submitted to `resave()` with `points = 1`, 
 ## Tests
 
 - `tests/Unit/PointTest.php` runs `tests/Support/point_probe.php` in a separate PHP process. The probe boots the
-  real core, creates a disposable schema from the `_users` and `_points` DDL of `storage/update/sql/table.sql`, reseeds it
+  real core, creates a disposable schema from the `_users` and `_points` DDL of `setup/sql/table.sql`, reseeds it
   for every scenario, reads persistent results through a second connection, and drops the schema; a `Database`
   subclass can make a commit answer unknown. It covers configuration, validation, limits, overflow, compensation,
   savepoints, lock order, unproven outcomes, stale snapshots, concurrent writers (real processes) and the resumable

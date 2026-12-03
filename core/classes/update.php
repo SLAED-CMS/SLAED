@@ -47,7 +47,7 @@ final class Update {
     public const RECOVERY = '7VQdwjJluNE5VwkbidK4gfZPLyTqS4iIGia6Nqk5+CA=';
 
     # The folders a package may hold at its top, those a release ships, so docs, tests and tools never travel; a file of the top level passes by its name alone
-    public const DIRS = ['admin', 'blocks', 'config', 'core', 'lang', 'modules', 'public', 'storage', 'uploads'];
+    public const DIRS = ['admin', 'blocks', 'config', 'core', 'lang', 'modules', 'public', 'setup', 'storage', 'uploads'];
 
     # The settings files setConfigFile() writes together in its Closure form only: the four Node shares and the layout, whose merge needs no type of Node
     private const SHARED = ['node', 'fields', 'uploads', 'ratings', 'layout'];
@@ -796,6 +796,7 @@ final class Update {
         $list = self::getFileList(UPDATE_DIR.'/files.json');
         $files = (array)($list['files'] ?? []);
         if (!is_file($root.'/public/setup.php')) unset($files['public/setup.php']);
+        if (!is_file($root.'/setup/index.php')) $files = array_filter($files, static fn(string $path): bool => !str_starts_with($path, 'setup/'), ARRAY_FILTER_USE_KEY);
         if ($afile !== 'admin' && preg_match('#^[A-Za-z0-9_-]{1,50}$#D', $afile) === 1 && isset($files['public/admin.php'])) {
             $files['public/'.$afile.'.php'] = $files['public/admin.php'];
             unset($files['public/admin.php']);
@@ -827,13 +828,14 @@ final class Update {
         $map = static fn(string $path): string => ($path === 'public/admin.php') ? $entry : $path;
         $tail = [];
         $dirs = [];
+        $kept = is_file($root.'/setup/index.php');
         $walk = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($stage, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::LEAVES_ONLY);
         foreach ($news === null ? [] : $walk as $item) {
             $path = str_replace('\\', '/', substr($item->getPathname(), strlen($stage) + 1));
             $dest = $map($path);
             $full = $root.'/'.$dest;
             $has = is_file($full);
-            if ((self::isSiteFile($path) && $has) || ($path === 'public/setup.php' && !$has)) continue;
+            if ((self::isSiteFile($path) && $has) || ($path === 'public/setup.php' && !$has) || (str_starts_with($path, 'setup/') && !$kept)) continue;
             $sum = $has ? (string)hash_file('sha256', $full) : '';
             if ($has && $sum === hash_file('sha256', $item->getPathname())) continue;
             if ($has && !self::isSwapFile($path) && isset($olds['files'][$path]) && $olds['files'][$path]['sha256'] !== $sum) $out['changed'][] = $dest;

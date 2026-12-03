@@ -178,9 +178,9 @@ function addProbeSplitter(): void {
     }
 }
 
-# The statements of one shipped SQL file with the placeholders filled the way the installer fills them
+# The statements of one shipped SQL file, of setup/sql or for the update of 6.x of storage/update/sql, with the placeholders filled the way the installer fills them
 function getProbeStatements(string $file, string $pref = PROBEPREF): array {
-    $sql = getSqlbatch((string)file_get_contents(BASE_DIR.'/storage/update/sql/'.$file));
+    $sql = getSqlbatch((string)file_get_contents(BASE_DIR.(str_starts_with($file, 'table_update') ? '/storage/update/sql/' : '/setup/sql/').$file));
     if ($sql['error'] !== '') throw new RuntimeException($file.' does not split: '.$sql['error']);
     $coll = $GLOBALS['conf']['db']['collate'];
     $fill = static fn(string $one): string => str_replace(['{prefix}', '{engine}', '{charset}', '{collate}'], [$pref, 'InnoDB', 'utf8mb4', $coll], $one);

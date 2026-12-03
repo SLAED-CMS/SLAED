@@ -302,7 +302,7 @@ final class UpdateSignTest extends TestCase
         $this->assertArrayNotHasKey('version', require BASE_DIR.'/config/global.php', 'config/global.php still keeps the version');
         $this->assertStringNotContainsString("'version' =>", (string)file_get_contents(BASE_DIR.'/admin/modules/config.php'), 'Saving the general settings writes a version');
         $this->assertStringContainsString("\$conf['version'] = SL_VERSION.' '.SL_CODENAME;", (string)file_get_contents(BASE_DIR.'/core/system.php'));
-        $this->assertStringContainsString("\$conf['version'] = SL_VERSION.' '.SL_CODENAME;", (string)file_get_contents(BASE_DIR.'/public/setup.php'));
+        $this->assertStringContainsString("\$conf['version'] = SL_VERSION.' '.SL_CODENAME;", (string)file_get_contents(BASE_DIR.'/setup/index.php'));
         foreach (['8.0.1', '10.20.30'] as $good) $this->assertTrue(Update::isVersion($good));
         foreach (['8.0', '8.0.1-beta', ' 8.0.1', '../8.0.1', 8] as $bad) $this->assertFalse(Update::isVersion($bad));
         $this->assertTrue(Update::isVersionIn('8.0.1', '>=8.0.0 <8.0.2'));

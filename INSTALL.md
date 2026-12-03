@@ -33,7 +33,8 @@ On nginx the whole project as document root opens the private folders to everyon
 ## Important
 
 Run the installer right after the upload. Until it has finished, whoever opens `setup.php` first installs the site. At
-the end the installer deletes itself. The site has no link to the panel, so keep its address.
+the end the installer deletes the file `setup.php` and its folder `setup/`. The site has no link to the panel, so keep
+its address.
 
 More on https://slaed.net and in the repository https://github.com/SLAED-CMS/SLAED.
 

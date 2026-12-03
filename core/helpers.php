@@ -735,7 +735,7 @@ function getFieldsInRows(array $data = []): array {
     return $rows;
 }
 
-# Map a declared storage to its room by column type, which a test compares with storage/update/sql/table.sql; an unknown store gets TEXT, the narrowest
+# Map a declared storage to its room by column type, which a test compares with setup/sql/table.sql; an unknown store gets TEXT, the narrowest
 function getEditorRoomData(string $store): array {
     $room = [
         'comment.body' => 'mediumtext', 'forum.body' => 'mediumtext', 'newsletter.body' => 'mediumtext',

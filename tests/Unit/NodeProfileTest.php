@@ -257,6 +257,50 @@ final class NodeProfileTest extends TestCase
         $this->assertSame([2, false], $run['notice']);
     }
 
+    # A Russian installation keeps the texts the release ships: the menus with their links, the words and links of the theme, the note of the panel and the fields
+    # The mail and the contact page sign with the name, the address and the mail of the site, and every link of the menus, the tabs and the version plate opens for a guest
+    #[Test]
+    #[Group('release')]
+    public function aRussianInstallationKeepsTheShippedTexts(): void
+    {
+        $run = $this->getRuns()['setup'];
+        $seed = $run['seed'];
+        foreach (['menu', 'theme', 'admininfo', 'fields'] as $key) $this->assertSame($seed['ship'][$key], $seed['now'][$key], 'The Russian installation changed the shipped '.$key);
+        $sign = "\n\nProbe site\n".$run['guard']."\nprobe@probe.test";
+        $this->assertSame(str_replace("\n\nSLAED CMS - Support\nhttps://slaed.net\nsupport@slaed.net", $sign, $seed['ship']['mtemp']), $seed['now']['mtemp']);
+        $this->assertSame('**Наши координаты**'.$sign, $seed['now']['contact']);
+        $this->assertSame(array_fill_keys(array_keys($seed['codes']), 200), $seed['codes'], 'A link of the menus, the tabs or the version plate does not open');
+        $this->assertSame(200, $seed['home'][0], 'The home page does not open');
+    }
+
+    # An English installation holds no Russian word and no {_NAME} in the menus, the theme, the mail, the note of the panel, the contact page and the fields
+    # The blocks, the rubrics, the forum, the starter news and every path are English too, and every link of the menus, the tabs and the version plate opens for a guest
+    # The menu items, the tabs and the version plate follow the rubrics to their English paths, and the home page shows no Russian word
+    # Its browser still holds the language cookie of an earlier Russian site, which must not reach the part with the core
+    #[Test]
+    #[Group('release')]
+    public function anEnglishInstallationSpeaksEnglish(): void
+    {
+        $run = $this->getProbe('en')['setup'];
+        $seed = $run['seed'];
+        $home = $run['guard'];
+        $this->assertSame([4, 5, 200, 6, $home, 'en', 'probe'], $run['setup']);
+        $this->assertSame([true, false, true], $run['done'], 'The closing stop did not name the panel, delete the installer, or set the language');
+        $this->assertSame([200, []], $seed['home'], 'The home page of an English installation shows Russian words');
+        $text = (string)json_encode([$seed['now'], $seed['rows'], $run['starter'], $run['routes']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        preg_match_all('/[^"]*\p{Cyrillic}[^"]*/u', $text, $hit);
+        $this->assertSame([], $hit[0], 'An English installation carries Russian text');
+        $this->assertStringNotContainsString('{_', $text, 'A placeholder of the seed was left unfilled');
+        $this->assertSame(array_fill_keys(array_keys($seed['codes']), 200), $seed['codes'], 'A link of the menus, the tabs or the version plate does not open');
+        $this->assertSame(['Our news', '/news/our-news', '0'], $seed['now']['menu'][69]);
+        $this->assertSame(['Ideas and suggestions', '/forum/ideas-and-suggestions-for-development'], $seed['now']['theme']['tabs'][0]);
+        $this->assertSame('/files/slaed-cms', $seed['now']['theme']['panehref']);
+        $sign = "\n\nProbe site\n".$home."\nprobe@probe.test";
+        $this->assertSame("Hello!\n\n[text]\n\nBest regards,".$sign, $seed['now']['mtemp']);
+        $this->assertSame('**Our contacts**'.$sign, $seed['now']['contact']);
+        $this->assertSame('Welcome to SLAED CMS', end($run['starter'])['title']);
+    }
+
     # The installed site keeps setup.php shut: a copy put back answers a visit and a part of the run with the refusal, shows no form and no token and stays in place
     # A config/db.php whose database does not answer counts as installed too; nothing is written, and only that refused connection is logged
     #[Test]

@@ -64,7 +64,7 @@ function addProfileBase(): PDO {
     getProfilePdo()->exec('CREATE DATABASE `'.$pname.'` DEFAULT CHARACTER SET utf8mb4 COLLATE '.$pcred['collate']);
     $pdo = getProfilePdo($pname);
     $text = str_replace(['{prefix}', '{engine}', '{charset}', '{collate}'], [PPREF, 'InnoDB', 'utf8mb4', $pcred['collate']],
-        (string)file_get_contents(BASE_DIR.'/storage/update/sql/table.sql'));
+        (string)file_get_contents(BASE_DIR.'/setup/sql/table.sql'));
     foreach (preg_split('/;\s*\n/', $text) ?: [] as $sql) if (trim($sql) !== '' && !str_starts_with(trim($sql), '--')) $pdo->exec($sql);
     return $pdo;
 }
@@ -85,7 +85,7 @@ function setProfileFile(string $file, array $data): void {
     file_put_contents($file, "<?php\nreturn ".var_export($data, true).";\n");
 }
 
-# The committed config less its types, as deleteSetupTypes() of setup.php drops them; the home is the guard server, which refuses a type directory
+# The committed config less its types, as deleteSetupTypes() of setup/index.php drops them; the home is the guard server, which refuses a type directory
 function setProfileConfig(string $dir, int $port): void {
     global $pcred, $pname;
     mkdir($dir, 0777, true);

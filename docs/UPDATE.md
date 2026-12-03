@@ -375,7 +375,7 @@ scheduler of slaed.net; the shipped `config/scheduler.php` holds neither.
 - **"Сверить файлы"** compares the hashes of the shipped files with `files.json` and lists PHP files in
   `admin`, `core`, `lang` and `public` that the list does not name (`Update::AUDIT`) — a detector of a break-in. The
   panel entry renamed by the installer (`$conf['security']['afile']`) is compared with the entry `public/admin.php`
-  of the list, and a `public/setup.php` deleted by the installer is no missing file.
+  of the list, and a `public/setup.php` or a folder `setup/` the installer deleted is no missing file.
 
 ## Settings, Languages and Themes
 
@@ -424,7 +424,7 @@ An installation keeps what the site saved and brings what is new; at runtime not
 A step of a version is a file in `storage/update/step/` (`8.0.1.sql`, when needed `8.0.1.php` for data). `Update`
 runs the steps in the order of versions; the mark of a done step is `update.steps` in `config/update.php`. Every version
 gets its mark, one without a step file too, otherwise "Применить шаги базы" would hang forever. `setup.php` marks every
-step of its own version done, so a step that changes the schema changes `storage/update/sql/table.sql` in the same
+step of its own version done, so a step that changes the schema changes `setup/sql/table.sql` in the same
 release — the rehearsal compares both schemas. Database and PHP steps run before the merge of `config/`: a PHP step
 that renames an option must run before the merge adds it under the new name with the delivered value.
 
@@ -450,7 +450,7 @@ part and does not ship.
 
 ```
 storage/update/
-├ sql/              shipped: the schema table.sql for setup.php
+├ sql/              not shipped: table_update6_3.sql of update.php
 ├ step/             shipped: the database steps 8.x
 ├ files.json        shipped in the archive: the list of files with hashes
 ├ client/           on every site; gitignored; written by the core only
@@ -503,7 +503,8 @@ An installation never starts by itself.
    `stage/`; deleted files into the backup; the entries `public/*.php`, then `core/gate.php` and `core/apply.php` last,
    `core/rescue.php` untouched; then `opcache_reset()` and, with `validate_timestamps` = 1, a pause of
    `revalidate_freq` seconds. The `public/admin.php` of the package lands on the panel entry `public/<afile>.php` of the
-   site, a `public/setup.php` the installer deleted does not return, an identical file is not touched.
+   site, a `public/setup.php` the installer deleted does not return, nor do the files of `setup/` once
+   `setup/index.php` is gone, and an identical file is not touched.
 6. **The new core in the light mode:** `config/` without `local.php` is copied into the backup; the database and PHP
    steps in order, then the merge of `config/`.
 7. **Cleanup:** `config/local.php` and the caches; `stage/` stays until step 8.

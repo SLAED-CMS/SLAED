@@ -31,8 +31,8 @@
           </div>
           {{{ foot_html }}}
           {% if parts.madein %}
-          <div class="sl-thd sl-madein sl-madein-brand"{% if is_build %} data-sl-pick="part:marks"{% endif %} title="Официальный патент на бренд SLAED в Германии">
-            <img src="{{ root }}templates/{{ theme }}/images/flags/de.svg" alt="Официальная регистрация бренда SLAED в Германии" width="60" height="40">
+          <div class="sl-thd sl-madein sl-madein-brand"{% if is_build %} data-sl-pick="part:marks"{% endif %} title="{{ _MADEIN_TIP }}">
+            <img src="{{ root }}templates/{{ theme }}/images/flags/de.svg" alt="{{ _MADEIN_ALT }}" width="60" height="40">
             <span class="sl-madein-label sl-font">Made<br>in<br>Germany</span>
           </div>
           {% endif %}
@@ -68,8 +68,8 @@
         </section>
         {% endif %}
         {% if parts.address or parts.phone or parts.email or parts.web %}
-        <section class="sl-grid" aria-label="Контакты"{% if is_build %} data-sl-pick="part:contacts"{% endif %}>
-          <div class="sl-font sl-f-title">Контакты</div>
+        <section class="sl-grid" aria-label="{{ _CONTACTS }}"{% if is_build %} data-sl-pick="part:contacts"{% endif %}>
+          <div class="sl-font sl-f-title">{{ _CONTACTS }}</div>
           <address>
             <ul class="sl-block-contact">
               {% if parts.address %}
@@ -91,7 +91,7 @@
       </div>
       {% if menus.foot %}
       <div class="sl-wrp">
-        <nav class="sl-fmenu" aria-label="Нижнее меню">
+        <nav class="sl-fmenu" aria-label="{{ _FOOTMENU }}">
           <ul>
             {% for item in menus.foot %}
             <li><a{% if is_build %} data-sl-pick="menu:foot:{{ item.id }}" data-sl-text="title"{% endif %} href="{% if item.href %}{{ item.href }}{% else %}#{% endif %}" title="{{ item.title }}"{% if item.blank %} target="_blank" rel="noopener"{% endif %}>{% if item.icon %}<i class="bi bi-{{ item.icon }}" aria-hidden="true"></i>{% endif %}{{ item.title }}</a></li>

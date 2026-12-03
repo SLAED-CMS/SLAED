@@ -94,7 +94,7 @@ define('_OAUTHOFF','Le compte externe a été délié de votre profil!');
 define('_OAUTHTAB','Services externes');
 define('_OAUTHTITLE','Finalisation de la connexion');
 define('_PASSESEND','Pour l\'utilisateur %1$s a enregistré sur le site «%2$s» a été effectué le changement de mot de passe.<br><br>Votre identifiant de connexion est: %3$s<br>le Lien de session: %4$s');
-define('_PASSFSEND','Vous ou quelqu\'un d\'autre en utilisant l\'E-Mail à %1$s a enregistré un compte sur le site «%2$s».<br><br>Pour terminer votre inscription sur notre site web, Vous devez activer votre compte нижеуказанной le lien. Dans le cas de besoin de copier le lien dans la barre d\'adresse de votre navigateur à la main. Cela est nécessaire dans un délai de 24 heures après le dépôt de la demande dans le cas contraire, Vous devrez répéter la procédure de l\'enregistrement.<br><br>Lien vers une revitalisation de la: %3$s<br><br>Votre identifiant de connexion est: %4$s<br>Votre mot de passe est: %5$s');
+define('_PASSFSEND','Quelqu\'un, peut-être vous, a créé un compte sur le site « %2$s » avec l\'adresse e-mail %1$s.<br><br>Pour terminer l\'inscription, activez le compte avec le lien ci-dessous. Si besoin, copiez le lien dans la barre d\'adresse du navigateur. Faites-le dans les 24 heures qui suivent la demande, sinon il faudra recommencer l\'inscription.<br><br>Lien d\'activation : %3$s<br><br>Votre identifiant : %4$s<br>Votre mot de passe : %5$s');
 define('_PASSNEW','Saisissez le nouveau mot de passe');
 define('_PASSNEW2','Répétez le nouveau mot de passe');
 define('_PASSOLD','Entrez votre mot de passe actuel');
@@ -111,4 +111,4 @@ define('_TOFINISHUSERN','Pour terminer l\'enregistrement sur notre site web, Vou
 define('_UNICKNAME','Connexion');
 define('_USERLOGIN','Entrer dans le panneau de configuration');
 define('_USERREGLOGIN','Se connecter au panneau de contrôle');
-define('_YOUAREREGISTERED','L\'enregistrement est réussi. Sur le E-Mail pour envoyer votre message.');
+define('_YOUAREREGISTERED','L\'inscription a réussi. Un message a été envoyé à l\'adresse e-mail indiquée.');

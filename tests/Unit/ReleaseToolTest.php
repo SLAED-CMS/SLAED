@@ -132,7 +132,7 @@ final class ReleaseToolTest extends TestCase
         self::setFile('core/classes/update.php', preg_replace("#const RECOVERY = '[^']*'#", "const RECOVERY = '".$test['recovery']."'", $code));
         $files = ['public/sitemap.xml' => "<urlset/>\n", 'composer.json' => '{"require":{"php":">=8.4"}}', 'README.md' => "# Test\n", 'config/global.php' => "<?php\nreturn [];\n",
             'config/header.php' => "<?php\n", 'public/robots.txt' => "User-agent: *\n", 'public/index.php' => "<?php\n", 'public/update.php' => "<?php\n# one\n",
-            'storage/update/sql/table.sql' => "-- table\n", 'storage/update/sql/table_update6_3.sql' => "-- update\n", 'core/system.php' => "<?php\n# one\n",
+            'setup/sql/table.sql' => "-- table\n", 'storage/update/sql/table_update6_3.sql' => "-- update\n", 'core/system.php' => "<?php\n# one\n",
             'modules/news/index.php' => "<?php\n# news\n", 'docs/a.md' => "# a\n", 'modules/master/api.php' => "<?php\n# master\n",
             'modules/changelog/index.php' => "<?php\n# changelog\n", 'public/templates/aurora/partials/changelog.html' => "<div></div>\n",
             'config/modules.php' => "<?php\nreturn [\n    'modules' => [\n        'admins' => [\n            'lang' => '_ADMINS',\n            'active' => '1',\n        ],\n"
@@ -265,7 +265,7 @@ final class ReleaseToolTest extends TestCase
         $this->assertSame(['admins', 'news'], array_keys((include $tmp)['modules']), 'config/modules.php of the archive lists a module it lacks, or lost a panel module');
         $hash = $run['firstzip']['list']['files']['config/modules.php']['sha256'] ?? '';
         $this->assertSame(hash('sha256', $mods), $hash, 'files.json holds the hash of the uncut config/modules.php');
-        $this->assertContains('storage/update/sql/table.sql', $names);
+        $this->assertContains('setup/sql/table.sql', $names);
         $list = $run['firstzip']['list'];
         $this->assertSame('8.0.0', $list['version']);
         $this->assertTrue($list['files']['config/global.php']['site'] ?? false, 'config/global.php is not marked as a file of the site');

@@ -12,6 +12,7 @@
 # The report answers what each exchange returned and what the database, the configuration and the files of the copy hold afterwards; the site is never touched
 # The second argument keep leaves the copy served on the first port after the checks until the file stop appears in the scratch root, for a browser to walk it
 # The argument fail leaves a user file in uploads/node/jokes of the copy before the first administrator is created and checks only that installation
+# The argument en installs in English and checks only that installation with its seed; without an argument the installation is Russian
 # The arguments update <dump> <revision> <prefix> [<snapshot>] upgrade a real 6.2 site instead, with its dump and its configuration as the revision tracked it
 # That upgrade adds the field definitions and corrected sources from the snapshot directory of its own field update, and runs the checks of the 8.0 update
 # The directory tests/Fixtures/update62 is such a site: the schema of a real 6.2 site with a small seed as the dump and its 6.2 configuration directory as the revision
@@ -26,6 +27,7 @@ $iwork = str_replace('\\', '/', (string)($argv[1] ?? sys_get_temp_dir().'/slaed_
 $ikeep = ($argv[2] ?? '') === 'keep';
 $ifail = ($argv[2] ?? '') === 'fail';
 $iupdate = ($argv[2] ?? '') === 'update';
+$ilang = (($argv[2] ?? '') === 'en') ? 'en' : 'ru';
 $isite = $iwork.'/site';
 
 # The table prefix of the disposable database: the one of the dump an update loads, probe for a clean installation; and the password of the accounts the checks act as
@@ -237,10 +239,10 @@ function getInstallProfile(string $name): array {
 
 # The answers of the probe browser for the stops of the installer: the language, the disposable database, the site on the second server and the first administrator
 function getInstallAnswers(string $base): array {
-    global $iguard;
+    global $iguard, $ilang;
     $dbc = getInstallCred();
     return [
-        0 => ['lang' => 'ru'],
+        0 => ['lang' => $ilang],
         1 => [],
         2 => ['xhost' => $dbc['host'], 'xuname' => $dbc['uname'], 'xpass' => $dbc['pass'], 'xname' => $base, 'xprefix' => IPREF],
         3 => ['sname' => 'Probe site', 'surl' => 'http://127.0.0.1:'.$iguard, 'spanel' => 'admin'],
@@ -300,13 +302,61 @@ function getInstallMuted(callable $run): array {
     return $out;
 }
 
+# The texts of the release the configuration of the copy holds: the menu items as id => [title, link, who], the words and links of the theme, the mail signature
+# Beside them the note of the panel, the contact page and the account and forum fields as title, default and option titles
+function getInstallTexts(): array {
+    $lay = getInstallConf('layout')['layout'] ?? [];
+    $glob = getInstallConf('global');
+    $menu = [];
+    $walk = function (array $list) use (&$walk, &$menu): void {
+        foreach ($list as $one) {
+            $menu[(int)$one['id']] = [$one['title'], $one['href'], (string)$one['who']];
+            $walk($one['kids'] ?? []);
+        }
+    };
+    foreach ($lay['menus'] ?? [] as $list) $walk($list);
+    $theme = $lay['theme'] ?? [];
+    $words = array_intersect_key($theme, array_flip(['tagline', 'panecap', 'panebtn', 'panehref', 'markstitle']));
+    $words += ['social' => array_column($theme['social'] ?? [], 'title'), 'tabs' => array_map(fn(array $v): array => [$v['title'], $v['href']], $theme['tabs'] ?? [])];
+    $fields = [];
+    foreach (['account', 'forum'] as $part) {
+        foreach (getInstallConf('fields')['fields'][$part] ?? [] as $key => $one) {
+            $fields[$part.'.'.$key] = [$one['title'], $one['default'], array_column($one['options']['items'] ?? [], 'title')];
+        }
+    }
+    return ['menu' => $menu, 'theme' => $words, 'mtemp' => $glob['mtemp'] ?? '', 'admininfo' => $glob['admininfo'] ?? '',
+        'contact' => getInstallConf('contact')['contact']['info'] ?? '', 'fields' => $fields];
+}
+
+# The seed the installation left beside the texts the release shipped, with the status a guest gets on every link of the menu items shown to a guest
+# The tabs and the version plate are visited too, the blocks, rubrics and forum posts of insert.sql and node.sql are read, and so is every Cyrillic word of the home page
+function getInstallSeed(PDO $pdo, array $ship): array {
+    $now = getInstallTexts();
+    $open = array_filter($now['menu'], fn(array $v): bool => $v[2] === '0');
+    $links = array_merge(array_column($open, 1), array_column($now['theme']['tabs'], 1), [$now['theme']['panehref'] ?? '']);
+    $codes = [];
+    foreach (array_unique(array_filter($links)) as $href) $codes[$href] = getInstallReply(['jar' => 'seed'], 'GET', ltrim($href, '/'))['code'];
+    $rows = [];
+    foreach (['blocks' => 'id, title, content', 'categories' => 'id, modul, title, intro', 'forum' => 'id, title, body'] as $table => $cols) {
+        $rows[$table] = $pdo->query('SELECT '.$cols.' FROM '.IPREF.'_'.$table.' ORDER BY id')->fetchAll(PDO::FETCH_NUM);
+    }
+    $page = getInstallReply(['jar' => 'seed'], 'GET', '');
+    preg_match_all('/[^<>"]*\p{Cyrillic}[^<>"]*/u', $page['body'], $hit);
+    $home = [$page['code'], array_values(array_unique(array_map('trim', $hit[0])))];
+    return ['ship' => $ship, 'now' => $now, 'codes' => $codes, 'rows' => $rows, 'home' => $home];
+}
+
 # The clean installation through the seven stops of setup.php in one browser session: the first page hands out the token, the stops take the answers, Install starts the run
 # The parts of the run are posted one by one, and the closing stop names the panel and deletes the installer; fail leaves a user file in uploads/node/jokes before the run
 # Its first part drops the types the shipped configuration and an earlier installation left in the tree, with their four areas
 # Then the shipped types, their four shared areas, their directories and the starter material are read, and a request of the recovery form of the panel creates nothing
+# The browser of an English installation still holds the language cookie of an earlier Russian site on this host, as curl stores the one the core sets
 function getInstallSetup(PDO $pdo, string $base): array {
-    global $iguard, $isite, $ifail, $itoken, $iwork;
+    global $iguard, $isite, $ifail, $itoken, $iwork, $ilang;
     $none = !is_file($isite.'/config/db.php');
+    $ship = getInstallTexts();
+    $jpath = $iwork.'/jar-'.md5((string)json_encode(['jar' => 'setup'])).'.txt';
+    if ($ilang === 'en') file_put_contents($jpath, "#HttpOnly_127.0.0.1\tFALSE\t/\tFALSE\t".(time() + 86400)."\t".getInstallConf('global')['user_c']."-language\tru\n");
     $page = getInstallReply(['jar' => 'setup'], 'GET', 'setup.php');
     $itoken = preg_match('#name="token"\s+value="([a-f0-9]{64})"#', $page['body'], $hit) ? $hit[1] : '';
     $out = ['first' => [$none, $page['code'], getInstallStop($page), $itoken !== '']];
@@ -339,9 +389,9 @@ function getInstallSetup(PDO $pdo, string $base): array {
     $out['guard'] = 'http://127.0.0.1:'.$iguard;
     $out['setup'] = [getInstallStop($walk),getInstallStop($run), $done['code'], getInstallStop($done), $glob['homeurl'] ?? '', $glob['language'] ?? '',
         getInstallConf('db')['db']['prefix'] ?? ''];
-    $jar = (string)file_get_contents($iwork.'/jar-'.md5((string)json_encode(['jar' => 'setup'])).'.txt');
-    $out['done'] = [checkInstallSaid($done, 'http://127.0.0.1:'.$iguard.'/admin.php'), is_file($isite.'/public/setup.php'),
-        str_contains($jar, $glob['user_c'].'-language'."\t".'ru')];
+    $jar = (string)file_get_contents($jpath);
+    $out['done'] = [checkInstallSaid($done, 'http://127.0.0.1:'.$iguard.'/admin.php'), is_file($isite.'/public/setup.php') || is_dir($isite.'/setup'),
+        str_contains($jar, $glob['user_c'].'-language'."\t".$ilang)];
     $out['notice'] = [substr_count($done['body'], 'class="sl-alert sl-alert-'), str_contains($done['body'], 'jokes')];
     $smap = is_file($isite.'/public/sitemap.xml') ? (string)file_get_contents($isite.'/public/sitemap.xml') : '';
     $robot = is_file($isite.'/public/robots.txt') ? (string)file_get_contents($isite.'/public/robots.txt') : '';
@@ -373,6 +423,7 @@ function getInstallSetup(PDO $pdo, string $base): array {
     $out['starter'] = $pdo->query('SELECT t.name, n.cid, n.uid, n.aname, n.title, n.status, n.home, n.comon FROM '.IPREF.'_nodes AS n'
         .' INNER JOIN '.IPREF.'_node_types AS t ON t.id = n.tid')->fetchAll(PDO::FETCH_ASSOC);
     $out['routes'] = $pdo->query('SELECT kind, path, state FROM '.IPREF.'_routes ORDER BY id')->fetchAll(PDO::FETCH_NUM);
+    $out['seed'] = getInstallSeed($pdo, $ship);
     $adm =$pdo->query('SELECT a.name, a.email, a.lang, a.url, u.name AS uname, a.password = u.password AS same FROM '.IPREF.'_admins AS a'
         .' LEFT JOIN '.IPREF.'_users AS u ON u.name = a.name')->fetchAll(PDO::FETCH_ASSOC);
     $out['account'] = array_map(fn(array $v): array => [$v['name'], $v['email'], $v['lang'], $v['url'], $v['uname'], (int)$v['same']], $adm);
@@ -442,7 +493,7 @@ function getInstallRefuse(PDO $pdo, array $ans): array {
     $out['same'] = getInstallFiles() === $was;
     $saved = [];
     foreach (glob($isite.'/config/*.php') ?: [] as $file) $saved[$file] = (string)file_get_contents($file);
-    $sql = $isite.'/storage/update/sql/insert.sql';
+    $sql = $isite.'/setup/sql/insert.sql';
     $text = (string)file_get_contents($sql);
     file_put_contents($sql, $text."\nINSERT INTO `{prefix}_missing` (`id`) VALUES (1);\n");
     unlink($isite.'/config/update.php');
@@ -465,13 +516,18 @@ function getInstallRefuse(PDO $pdo, array $ans): array {
     return $out;
 }
 
-# The installed site keeps the installer shut: a copy of setup.php put back answers a visit and a part of the run with the refusal, without a form or a token
+# The installed site keeps the installer shut: a copy of setup.php and setup/ put back answers a visit and a part of the run with the refusal, without a form or a token
 # It writes nothing and deletes nothing, itself neither; a database of config/db.php that does not answer counts as installed too, so a site whose server is down stays shut
 function getInstallLock(): array {
     global $isite, $itoken;
     $was = getInstallFiles();
     $keep = (string)file_get_contents($isite.'/config/db.php');
     $out = [];
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(BASE_DIR.'/setup', FilesystemIterator::SKIP_DOTS)) as $one) {
+        $dest = $isite.'/setup/'.substr(str_replace('\\', '/', $one->getPathname()), strlen(BASE_DIR.'/setup/'));
+        if (!is_dir(dirname($dest))) mkdir(dirname($dest), 0777, true);
+        copy($one->getPathname(), $dest);
+    }
     foreach (['visit', 'part', 'down'] as $kind) {
         if ($kind === 'down') {
             $data = getInstallConf('db');
@@ -483,9 +539,10 @@ function getInstallLock(): array {
         $page = ($kind === 'part') ? getInstallReply(['jar' => 'late'], 'POST', 'setup.php', $post) : getInstallReply(['jar' => 'late'], 'GET', 'setup.php');
         file_put_contents($isite.'/config/db.php', $keep);
         $out[$kind] = [checkInstallSaid($page, 'The site is already installed'), getInstallStop($page), preg_match('#value="[a-f0-9]{64}"#', $page['body']) === 1,
-            is_file($isite.'/public/setup.php')];
+            is_file($isite.'/public/setup.php') && is_file($isite.'/setup/index.php')];
     }
     unlink($isite.'/public/setup.php');
+    deleteInstallTree($isite.'/setup');
     $out['same'] = getInstallFiles() === $was;
     return $out;
 }
@@ -716,16 +773,16 @@ function addInstallDump(string $base, string $dump): array {
     return [proc_close($proc), $err];
 }
 
-# The table names the installer creates, without the prefix, in the order of storage/update/sql/table.sql
+# The table names the installer creates, without the prefix, in the order of setup/sql/table.sql
 function getInstallTables(): array {
-    preg_match_all('/CREATE TABLE `\{prefix\}_([a-z0-9_]+)`/', (string)file_get_contents(BASE_DIR.'/storage/update/sql/table.sql'), $hit);
+    preg_match_all('/CREATE TABLE `\{prefix\}_([a-z0-9_]+)`/', (string)file_get_contents(BASE_DIR.'/setup/sql/table.sql'), $hit);
     return $hit[1];
 }
 
 # Run the shipped schema into an empty database under a prefix, statement by statement; the answer is the number of tables it holds afterwards
 function addInstallFresh(PDO $pdo, string $pref): int {
     $text = str_replace(['{prefix}', '{engine}', '{charset}', '{collate}'], [$pref, 'InnoDB', 'utf8mb4', getInstallCred()['collate']],
-        (string)file_get_contents(BASE_DIR.'/storage/update/sql/table.sql'));
+        (string)file_get_contents(BASE_DIR.'/setup/sql/table.sql'));
     foreach (preg_split('/;\s*\n/', $text) ?: [] as $sql) if (trim($sql) !== '' && !str_starts_with(trim($sql), '--')) $pdo->exec($sql);
     return count($pdo->query('SHOW TABLES')->fetchAll());
 }
@@ -1125,7 +1182,7 @@ try {
     $ipdo = getInstallPdo($ibase);
     if ($iupdate) $ireport['runs']['update'] = getInstallUpgrade($ipdo, $ibase, (string)($argv[3] ?? ''), (string)($argv[4] ?? ''), (string)($argv[6] ?? ''));
     else $ireport['runs']['setup'] = getInstallSetup($ipdo, $ibase);
-    if (!$ifail && !$iupdate) {
+    if (!$ifail && !$iupdate && $ilang === 'ru') {
         $iwho = getInstallWho($ipdo);
         $ireport['runs']['exports'] = getInstallExports($iwho);
         $ireport['runs']['types'] = getInstallTypes($ipdo, $iwho);

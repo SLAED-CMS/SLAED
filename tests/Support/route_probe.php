@@ -111,7 +111,7 @@ function addRouteBase(): array {
     getRoutePdo()->exec('CREATE DATABASE `'.$name.'` DEFAULT CHARACTER SET utf8mb4 COLLATE '.$dbc['collate']);
     $pdo = getRoutePdo($name);
     addRouteSplitter();
-    $sql = getSqlbatch((string)file_get_contents(BASE_DIR.'/storage/update/sql/table.sql'));
+    $sql = getSqlbatch((string)file_get_contents(BASE_DIR.'/setup/sql/table.sql'));
     if ($sql['error'] !== '') throw new RuntimeException('table.sql does not split');
     foreach ($sql['statements'] as $one) $pdo->exec(str_replace(['{prefix}', '{engine}', '{charset}', '{collate}'], [RPREF, 'InnoDB', 'utf8mb4', $dbc['collate']], $one));
     return [$pdo, $name];

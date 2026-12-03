@@ -189,32 +189,40 @@ two controls of one name send two values, and PHP would take the last by the ord
 ### Installation
 
 Files:
-- `setup.php`: the installer, one file in the root
-- `storage/update/sql/table.sql`, `storage/update/sql/insert.sql`: the schema and
-  the seed it runs; `storage/update/sql/node.sql`: the rubrics of the Node types,
-  run by `addNodeProfiles()` once the types exist, as a type is not created over
-  rubrics of its name
+- `public/setup.php`: the entry in the document root. It passes the gate and runs `setup/index.php`, or answers
+  404 when the folder is gone
+- `setup/`: the installer itself, beside `core/` and out of the document root
+  - `index.php`: the stops and the run
+  - `seed.php`: `getSeedSql()` and `addNodeProfiles()`
+  - `lang/<code>.php`: the `_SETUP_*` texts of the six languages
+  - `sql/table.sql`, `sql/insert.sql`: the schema and the seed it runs; `sql/node.sql`: the rubrics of the Node types,
+    run by `addNodeProfiles()` once the types exist, as a type is not created over rubrics of its name. A text of the
+    seed is `{_NAME}` outside quotes, a language constant of `setup/lang/` (`_SETUP_*`), `lang/` or `admin/lang/`, so
+    the seed takes the language of the installation
 - `templates/admin/pages/setup.html`: the page of every stop
 
 Role:
 - `setup.php` installs a new site and nothing else. It updates no existing site.
-- When the run is over, the closing stop deletes `setup.php`. This is the only
-  place it deletes itself. A file the server would not let go, or one that stays on
-  an installed site, leaves the `_DELSETUP` warning on the closing stop and turns the
-  lamp of the cockpit on the home of the panel yellow (signal `setup`).
+- When the run is over, the closing stop deletes `public/setup.php` and then the folder `setup/`. This is the only
+  place the installer deletes itself. An entry the server would not let go, or one that stays on an installed site,
+  leaves the `_SETUP_KEPT` warning on the closing stop and turns the lamp of the cockpit on the home of the panel
+  yellow (signal `setup`). A folder that stays gets the note `_SETUP_DIRLEFT`: it lies out of the document root, and
+  without the entry nothing runs it.
 
 Boot:
-- the installer is `public/setup.php`; every request defines `SETUP_FILE`, `BASE_DIR` and `PUBLIC_DIR`, passes the
-  gate of `core/gate.php` (`getSiteGate()`), defines `CONFIG_DIR`, `BACKUP_DIR`, `CACHE_DIR`, `LOGS_DIR`,
-  `UPDATE_DIR` and `HOME_PATH`, reads `config/global.php` and `config/security.php`, loads `core/version.php`
-  and `core/admin.php` (`getSqlbatch()`, `getSqlinfo()`, `addNodeProfiles()`), starts
-  the session, then defines `FUNC_FILE` and loads `filemanager`, `logger`, `pdo`,
-  `template`, `lang/<code>.php` and `admin/lang/<code>.php`
+- every request opens the entry `public/setup.php`: it defines `SETUP_FILE`, `BASE_DIR` and `PUBLIC_DIR`, passes the
+  gate of `core/gate.php` (`getSiteGate()`) and runs `setup/index.php`, which defines `CONFIG_DIR`, `BACKUP_DIR`,
+  `CACHE_DIR`, `LOGS_DIR` and `UPDATE_DIR`, loads `setup/seed.php`, defines `HOME_PATH`, reads `config/global.php`
+  and `config/security.php`, loads `core/version.php` and `core/admin.php` (`getSqlbatch()`, `getSqlinfo()`,
+  `setCardPage()`), starts the session, then defines `FUNC_FILE` and loads `filemanager`, `logger`, `pdo`,
+  `template`, `lang/<code>.php`, `admin/lang/<code>.php` and `setup/lang/<code>.php`
 - `core/system.php` is not loaded: a site without `config/db.php` cannot boot it.
-  Only the administrator part of the run boots the core (`MODULE_FILE`, then
-  `getLang('admin')`) on the configuration the earlier parts wrote
+  Only the administrator and the sitemap parts of the run boot the core (`MODULE_FILE`, then
+  `getLang('admin')` and `setup/lang/`) on the configuration the earlier parts wrote. Under `SETUP_FILE`
+  `setLang()` takes the language of `global.php` and not the cookie, so a cookie an
+  earlier site on this host left in the browser cannot turn the seed into its language
 - because that part loads the core into the same process, no function of
-  `setup.php` carries a name the core declares; all of them are `*Setup*`
+  `setup/` carries a name the core declares; those of `index.php` are all `*Setup*`
 - `Database` throws a `RuntimeException` under `SETUP_FILE` instead of calling
   `setExit()`, and the installer shows the reason
 - the request is read only through `getSetupVar()`; the core `getVar()` is not
@@ -227,7 +235,7 @@ Installed site:
   session holds a run under way passes.
 - `setSetupShut()` answers an installed site with `_SETUP_INSTALLED`, without a
   form, a write or a delete, and drops the session of the installation; `setup.php`
-  stays, so a development copy of an installed site keeps its installer
+  and `setup/` stay, so a development copy of an installed site keeps its installer
 
 State and CSRF:
 - the answers of the stops live in the PHP session under
@@ -268,19 +276,26 @@ Stops, each its own request, seven on the road of the card:
 
 Run, in parts (`getSetupParts()`), each its own POST:
 - configuration: the probe again, `global.php` (`language`, `homeurl`,
-  `sitename`, and `adminmail`, an empty `slogan`, the signature of `mtemp` and `schema`
+  `sitename`, and `adminmail`, an empty `slogan`, `mtemp` signed with the name, address and
+  mail of the site, `admininfo` in the language of the installation and `schema`
   without the accounts of slaed.net, so no new site mails or names the vendor as itself), the rename of `admin.php` to the panel name, `security.php`
   (`afile`), `db.php`, and `deleteSetupTypes()` removing the Node types of the
-  shipped `config/node.php` with their package, and the contacts of the shipped
-  `config/layout.php` give way to the address of the site and the mail of the
-  administrator, its version plate switched off, the season line titled with the name of the
-  site and the links of the technology tiles removed; the database password leaves the session afterwards
+  shipped `config/node.php` with their package. `setSetupTexts()` then writes the texts of
+  the release in the language of the installation: the menus, the tagline, the tabs and the
+  social links of `config/layout.php`, whose contacts give way to the address of the site and
+  the mail of the administrator, its version plate switched off, the season line titled with
+  the name of the site and the links of the technology tiles removed; the contacts of the site
+  in `config/contact.php`; the titles of the account and forum fields of `config/fields.php`.
+  The database password leaves the session afterwards
 - `table.sql` in groups of seven statements, then every statement of
-  `insert.sql` alone; the last one writes the marks `points`, `ratings`, `fields`
+  `insert.sql` alone, each `{_NAME}` given by `getSeedSql()` as the quoted value of the
+  constant; the last one writes the marks `points`, `ratings`, `fields`
   and `node` of `config/update.php`, so a failed statement leaves no mark
 - administrator: the core boots, the `_admins` row and the optional `_users` row
   take the hash, then `addNodeProfiles()` creates the shipped types, seeds
-  `node.sql`, adds four starter news and removes the mark `node`
+  `node.sql` through `getSeedSql()`, adds four starter news and removes the mark `node`;
+  `addRouteBacklog()` gives every rubric its path from its title, and `setSetupLinks()`
+  leads the menu items, the tabs and the button of the version plate to those paths
 - a part is marked busy in the session before it runs, and a request that meets a
   busy part fails the run instead of running it twice. A failed part sends the
   browser back to the administrator stop with the reason; once a table part has
@@ -292,13 +307,15 @@ Page:
   theme; the stop is data, PHP prints no markup and no class, and the styles are
   the `sl-setup-*` rules of `templates/admin/assets/css/theme.css` with the
   tokens `--sl-setup-*` declared in `tools/ui-contract.php`
-- the texts are the `_SETUP_*` constants of `admin/lang/*.php` beside globals of
-  `lang/*.php` and `admin/lang/*.php`, so a future update module can reuse them
+- the texts are the `_SETUP_*` constants of `setup/lang/*.php` beside globals of
+  `lang/*.php` and `admin/lang/*.php`; the step line of the card is `_STEPOF` of `admin/lang/`, because the light
+  mode of the panel draws the same card (`setCardPage()` of `core/admin.php`)
 
 Recovery:
 - `addAdminAccount()` and the empty-table form of `admin/index.php`
   (`op=add_admin`, token scope `add_admin`) stay as the way back into the panel
-  when the admins table has lost its last row
+  when the admins table has lost its last row. While `setup/` is still there, the form also loads `setup/seed.php`
+  and `setup/lang/`, so `addNodeProfiles()` finishes a run that stopped before its administrator part
 
 Tests: `tests/Unit/NodeProfileTest.php` walks the installer over real HTTP
 through `tests/Support/install_probe.php`; `tests/Unit/UpdateSetupTest.php`
@@ -407,7 +424,7 @@ site.
 
 ### The registry
 
-`_routes` (`storage/update/sql/table.sql`): `path` (ASCII, binary, unique, without the leading slash), `kind`
+`_routes` (`setup/sql/table.sql`): `path` (ASCII, binary, unique, without the leading slash), `kind`
 (`type`, `node`, `cat`, `topic`, `user`, `poll`, `page`), `oid` (for `page` the permanent number of the page in
 `config/layout.php`, whose owner is the layout and not a row of a table), `state` (`1` current, `0` former, `2` gone) and `cur`, a stored
 column generated from `state` — `1` on the current row, `NULL` on every other — so the unique key `(kind, oid, cur)`
@@ -786,7 +803,7 @@ Current behavior:
 New and refactored SQL should use prepared statements and named placeholders
 where practical.
 
-The schema is `storage/update/sql/table.sql`; its column domains, the time
+The schema is `setup/sql/table.sql`; its column domains, the time
 rule, the collation and the keys are in `docs/NODE.md`, "Schema conventions",
 held by `tests/SchemaConventionTest.php`.
 
@@ -1409,8 +1426,8 @@ Runtime-generated files are stored under:
 - `storage/backup/`
 - `storage/layout/`, the draft, the history and the own sections of the site builder (`LAYOUT_DIR`, see "Layout Boundary")
 
-`storage/update/sql/` is source, not runtime data: the schema `table.sql`, the
-seed `insert.sql`. `storage/` lies outside
+`storage/update/sql/` is source, not runtime data: `table_update6_3.sql` of `update.php`, which no release ships.
+The schema and the seeds of a new site lie in `setup/sql/` and leave with the installer. `storage/` lies outside
 the document root `public/`, so the web never reaches it.
 
 Uploads are stored under:

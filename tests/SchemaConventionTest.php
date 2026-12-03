@@ -1,7 +1,7 @@
 <?php
 use PHPUnit\Framework\TestCase;
 
-# Holds the column domains of storage/update/sql/table.sql, so a later table or column cannot leave the conventions of the release unnoticed
+# Holds the column domains of setup/sql/table.sql, so a later table or column cannot leave the conventions of the release unnoticed
 class SchemaConventionTest extends TestCase
 {
     private const IP = "VARCHAR(45) CHARACTER SET ASCII COLLATE ASCII_BIN NOT NULL DEFAULT ''";
@@ -36,7 +36,7 @@ class SchemaConventionTest extends TestCase
     # Read every column of the fresh schema as table => column => definition in one case with collapsed whitespace, and every key as table => name => kind and parts
     public static function setUpBeforeClass(): void
     {
-        $text = (string)file_get_contents(dirname(__DIR__).'/storage/update/sql/table.sql');
+        $text = (string)file_get_contents(dirname(__DIR__).'/setup/sql/table.sql');
         preg_match_all('/CREATE\s+TABLE\s+`\{prefix\}_([a-z0-9_]+)`\s*\((.*?)\n\)\s*ENGINE/is', $text, $blocks, PREG_SET_ORDER);
         foreach ($blocks as $block) {
             foreach (explode("\n", $block[2]) as $line) {

@@ -2,7 +2,7 @@
 
 use PHPUnit\Framework\TestCase;
 
-# Checks that setup.php is removed in production
+# Checks that setup.php and the folder setup/ are removed in production
 class SetupFileWarningTest extends TestCase
 {
     public function testSetupFileNotPresentInProduction(): void
@@ -15,5 +15,6 @@ class SetupFileWarningTest extends TestCase
 
         $setupFile = dirname(__DIR__).'/public/setup.php';
         $this->assertFileDoesNotExist($setupFile, 'setup.php must be removed in production');
+        $this->assertDirectoryDoesNotExist(dirname(__DIR__).'/setup', 'setup/ must be removed in production');
     }
 }

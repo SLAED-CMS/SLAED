@@ -50,7 +50,7 @@ final class CommentThreadTest extends TestCase
     #[Test]
     public function theSchemaCarriesTheTreeColumns(): void
     {
-        $code = $this->getFile('storage/update/sql/table.sql');
+        $code = $this->getFile('setup/sql/table.sql');
         $beg = strpos($code, 'CREATE TABLE `{prefix}_comment`');
         $this->assertNotFalse($beg);
         $table = substr($code, $beg, strpos($code, ';', $beg) - $beg);
@@ -77,7 +77,7 @@ final class CommentThreadTest extends TestCase
     #[Test]
     public function theFirstPublicationIsDeclaredInBothChannels(): void
     {
-        $code = $this->getFile('storage/update/sql/table.sql');
+        $code = $this->getFile('setup/sql/table.sql');
         $this->assertStringContainsString("`status` BOOLEAN NOT NULL DEFAULT 0,\n  `shown` DATETIME DEFAULT NULL,", $code, 'The fresh schema does not keep shown behind status');
         $code = $this->getFile('storage/update/sql/table_update6_3.sql');
         $this->assertStringContainsString("CALL poscol('{prefix}_comment', 'shown', 'DATETIME DEFAULT NULL', 'status');", $code, 'The upgrade does not place shown behind status');

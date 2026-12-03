@@ -16,7 +16,7 @@ class SchemaUpdateValidationTest extends TestCase
 
     private static function loadSchemaTables(): void
     {
-        $schemaFile = self::$basePath.'/storage/update/sql/table.sql';
+        $schemaFile = self::$basePath.'/setup/sql/table.sql';
         if (!file_exists($schemaFile)) {
             return;
         }

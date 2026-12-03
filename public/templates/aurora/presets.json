@@ -28,7 +28,7 @@
         "sections": [{"type": "hero", "make": {"pic": false}}, {"type": "gallery"}, {"type": "voices"}, {"type": "cta"}]
     },
     "contacts": {
-        "title": "_LAYOUT_CONTACTS",
+        "title": "_CONTACTS",
         "note": "_LAYOUT_RS_CONT_I",
         "icon": "envelope",
         "band": false,

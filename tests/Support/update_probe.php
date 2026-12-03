@@ -77,12 +77,12 @@ function getProbeSide(bool $root = false): PDO {
 
 # One shipped CREATE TABLE out of the fresh schema, filled for the disposable database
 function getProbeTable(string $name, string $engine = 'InnoDB'): string {
-    $text = (string)file_get_contents(PROBEROOT.'/storage/update/sql/table.sql');
+    $text = (string)file_get_contents(PROBEROOT.'/setup/sql/table.sql');
     if (!preg_match('/CREATE TABLE `\{prefix\}_'.$name.'`.*?\n\)\s*ENGINE=[^;]*;/s', $text, $hit)) throw new RuntimeException('table.sql carries no '.$name.' table');
     return str_replace(['{prefix}', '{engine}', '{charset}', '{collate}'], [PROBEPREF, $engine, 'utf8mb4', $GLOBALS['pcred']['collate']], $hit[0]);
 }
 
-# Lift one function out of public/update.php, or out of public/setup.php for the preflight of a clean installation, into this process; $swap replaces text of its source first
+# Lift one function out of public/update.php, or out of setup/index.php for the preflight of a clean installation, into this process; $swap replaces text of its source first
 function addProbeCode(string $name, string $file = 'public/update.php', array $swap = []): void {
     $code = (string)file_get_contents(PROBEROOT.'/'.$file);
     $from = strpos($code, 'function '.$name.'(');
@@ -788,7 +788,7 @@ function getFreshFlight(): array {
 
 # The shipped users and maildead tables in the collation setup.php writes: two emoji names and two addresses apart only in case, each stored and found once
 function getTextFlight(): array {
-    preg_match("#'collate' => '(utf8mb4_[a-z0-9_]+)'#", (string)file_get_contents(PROBEROOT.'/public/setup.php'), $hit);
+    preg_match("#'collate' => '(utf8mb4_[a-z0-9_]+)'#", (string)file_get_contents(PROBEROOT.'/setup/index.php'), $hit);
     $pdo = getProbeSide();
     foreach (['users', 'maildead'] as $name) $pdo->exec(str_replace([PROBEPREF.'_', 'COLLATE='.$GLOBALS['pcred']['collate']], ['txt_', 'COLLATE='.$hit[1]], getProbeTable($name)));
     $add = function (string $sql) use ($pdo): bool {
@@ -1155,7 +1155,8 @@ try {
     if (($argv[2] ?? '') === 'setup') {
         require_once PROBEROOT.'/lang/en.php';
         require_once PROBEROOT.'/admin/lang/en.php';
-        addProbeCode('getSetupProbe', 'public/setup.php', ['new Database(' => 'getProbeBase(']);
+        require_once PROBEROOT.'/setup/lang/en.php';
+        addProbeCode('getSetupProbe', 'setup/index.php', ['new Database(' => 'getProbeBase(']);
     }
     addProbeSchema();
     $report['runs'] = match ($argv[2] ?? 'points') {

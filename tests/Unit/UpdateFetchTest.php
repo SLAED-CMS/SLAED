@@ -356,7 +356,9 @@ final class UpdateFetchTest extends TestCase
         $this->assertSame('nolist', Update::addAudit($this->root)['error'], 'A site without files.json passed the check');
         $files = [];
         foreach (['core/a.php', 'admin/b.php', 'lang/en.php', 'config/global.php', 'public/robots.txt'] as $path) $files[$path] = (string)file_get_contents($this->root.'/'.$path);
-        file_put_contents(UPDATE_DIR.'/files.json', self::getList(SL_VERSION, $files + ['public/setup.php' => "<?php\n# the installer, deleted at its end\n"]));
+        $gone = ['public/setup.php' => "<?php\n# the installer entry, deleted at its end\n", 'setup/index.php' => "<?php\n# the installer, deleted at its end\n",
+            'setup/sql/table.sql' => "-- the schema, deleted with the installer\n"];
+        file_put_contents(UPDATE_DIR.'/files.json', self::getList(SL_VERSION, $files + $gone));
         $res = Update::addAudit($this->root);
         $this->assertSame(['', [], [], []], [$res['error'], $res['changed'], $res['missing'], $res['extra']], 'A clean site has findings');
         $this->setTree(['core/a.php' => "<?php\n# edited\n", 'config/global.php' => "<?php\nreturn ['site' => 1];\n", 'public/robots.txt' => "Sitemap: https://x/s.xml\n",

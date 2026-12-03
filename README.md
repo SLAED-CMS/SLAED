@@ -67,16 +67,17 @@ http://localhost/setup.php
 4. Open `http://yoursite.com/setup.php` and walk its stops: language, server checks, database, site, administrator.
    The server checks show the mode of the document root the installer found.
 5. Press **Install**. The installer writes the configuration, creates the tables, the first administrator and the
-   content types, names the address of the panel and deletes itself.
+   content types, names the address of the panel and deletes itself together with its folder `setup/`.
 
-The installer creates the tables from `storage/update/sql/table.sql` and `storage/update/sql/insert.sql`. Both carry
-the placeholders `{prefix}`, `{engine}`, `{charset}` and `{collate}`, so neither can be imported by hand.
+The installer creates the tables from `setup/sql/table.sql` and `setup/sql/insert.sql`. Both carry
+the placeholders `{prefix}`, `{engine}`, `{charset}` and `{collate}`, and the starter texts are `{_NAME}`, which the
+installer fills in the language you choose, so neither file can be imported by hand.
 
 ### Document Root and Web Server
 
 The browser may reach the folder `public/` and nothing else. It holds the entries (`index.php`, `admin.php`,
 `setup.php`), `.htaccess`, `robots.txt`, `error.html`, the sitemap files, `templates/` and
-`plugins/`. Everything else stays outside: the code in `core/`, `modules/`, `admin/`, the settings in `config/`, the
+`plugins/`. Everything else stays outside: the code in `core/`, `modules/`, `admin/`, the installer in `setup/`, the settings in `config/`, the
 logs and database backups in `storage/`, and every uploaded file in `uploads/`. The files of the public folders of
 `uploads/` (avatars, `all/`, `layout/` and `presentation/`) are still served at `/uploads/...` by `index.php`; the files of a
 content type, the forum, the private messages, the profiles and the poll comments only through the checked route of
@@ -262,11 +263,11 @@ SLAED/                     # Project root, uploaded to the server as a whole
 │   ├── favicon.ico        # Fallback site icon; the themes link their own favicon.svg
 │   ├── index.php          # Frontend entry point, the light path of uploads included
 │   ├── robots.txt         # Rules for search engines; the sitemap job writes the Sitemap line
-│   └── setup.php          # Installation entry point, deletes itself at the end
+│   └── setup.php          # Installation entry point, runs setup/index.php
+├── setup/                 # The installer with its texts, tables and starting content; deleted after installation
 ├── storage/               # Data of the site outside the document root
 │   ├── geoip/             # GeoIP databases of countries and networks (ASN)
 │   ├── sitemap/           # Stylesheet of the sitemap and the generated sitemap data
-│   ├── update/sql/        # Tables and starting content the installer creates
 │   └── ...                # Runtime: cache, logs, counter, backup, captcha, layout, update/client
 ├── uploads/               # Uploaded files, outside the document root
 ├── .htaccess              # Sends every request into public/ when the document root is the project

@@ -701,7 +701,7 @@ final class LayoutTest extends TestCase
         $this->assertSame(['social', 'marks', 'tabs'], array_values(array_filter(array_keys($parts), static fn(string $k): bool => is_array($parts[$k]))));
     }
 
-    # The chrome of aurora prints the menus and parts of the layout and carries no value of slaed.net of its own
+    # The chrome of aurora prints the menus and parts of the layout and carries neither a value of slaed.net nor a Russian word of its own
     #[Test]
     public function theChromeOfAuroraComesFromTheLayout(): void
     {
@@ -711,6 +711,7 @@ final class LayoutTest extends TestCase
             foreach (['slaed.de', 'slaed.info', 'Ostercappeln', 'support@slaed.net', 'images/tmp/', 'Все великое', 'Aктуальная'] as $word) {
                 $this->assertStringNotContainsString($word, $code, $one.' still carries '.$word);
             }
+            $this->assertDoesNotMatchRegularExpression('/\p{Cyrillic}/u', $code, $one.' carries a Russian word instead of a language constant');
         }
         $lang = file_get_contents(BASE_DIR.'/admin/lang/ru.php').file_get_contents(BASE_DIR.'/lang/ru.php');
         preg_match_all("/^define\('(_[A-Z0-9_]+)'/m", $lang, $hit);

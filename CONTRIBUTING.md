@@ -50,7 +50,7 @@ git remote add upstream https://github.com/SLAED-CMS/SLAED.git
 ### 1. Database
 
 Create an empty database on MariaDB 10.5.2+ or MySQL 8.0.16+. Do not import the schema by hand: the files in
-`storage/update/sql/` carry the placeholders `{prefix}`, `{engine}`, `{charset}` and `{collate}`, which only the
+`setup/sql/` carry the placeholders `{prefix}`, `{engine}`, `{charset}` and `{collate}`, which only the
 installer fills in.
 
 ### 2. Writable Directories
@@ -70,11 +70,11 @@ Where PHP runs under your own account, nothing has to change.
 
 Open `setup.php` in the browser and walk its seven stops. The run writes `config/db.php`, `config/global.php`,
 `config/security.php`, `config/layout.php`, `config/update.php` and `config/scheduler.php`, renames `admin.php` to the panel name you give, creates the first
-administrator with the Node types and deletes `setup.php` at the end. In a working copy, keep `admin` as the panel
-name and commit nothing the run changed: the deleted `setup.php` and the configuration files it rewrites
-(`global.php`, `security.php`, `layout.php`, `scheduler.php` and the Node package `node.php`, `fields.php`,
-`uploads.php`, `ratings.php`), which `git status` lists. A second installation needs
-`git checkout -- public/setup.php config/` and the removal of
+administrator with the Node types and deletes `setup.php` and the folder `setup/` at the end. In a working copy, keep
+`admin` as the panel name and commit nothing the run changed: the deleted `setup.php` and `setup/` and the
+configuration files it rewrites (`global.php`, `security.php`, `layout.php`, `scheduler.php` and the Node package
+`node.php`, `fields.php`, `uploads.php`, `ratings.php`), which `git status` lists. A second installation needs
+`git checkout -- public/setup.php setup/ config/` and the removal of
 `config/db.php` and `config/update.php`, which git ignores.
 
 ### 4. Configuration

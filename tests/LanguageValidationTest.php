@@ -17,21 +17,24 @@ class LanguageValidationTest extends TestCase
         self::parseConstants();
     }
 
-    # Collects the language files of lang/, admin/lang/ and every module lang/ directory for each supported language
+    # Collects the language files of lang/, admin/lang/, setup/lang/ and every module lang/ and admin/lang/ directory for each supported language
     private static function scanLanguageFiles(): void
     {
         $directories = [
             self::$basePath.'/lang',
             self::$basePath.'/admin/lang',
+            self::$basePath.'/setup/lang',
         ];
 
         $modulesDir = self::$basePath.'/modules';
         if (is_dir($modulesDir)) {
             foreach (scandir($modulesDir) as $module) {
                 if ($module === '.' || $module === '..') continue;
-                $langDir = $modulesDir.'/'.$module.'/lang';
-                if (is_dir($langDir)) {
-                    $directories[] = $langDir;
+                foreach (['/lang', '/admin/lang'] as $sub) {
+                    $langDir = $modulesDir.'/'.$module.$sub;
+                    if (is_dir($langDir)) {
+                        $directories[] = $langDir;
+                    }
                 }
             }
         }
@@ -258,5 +261,20 @@ class LanguageValidationTest extends TestCase
         foreach ($want as $lang => $word) {
             $this->assertStringContainsString("define('_BACK','".$word."');", (string)file_get_contents(dirname(__DIR__).'/lang/'.$lang.'.php'), $lang);
         }
+    }
+
+    # A de, en, fr or pl value holds no Cyrillic and no trace of UTF-8 read as a single-byte encoding, which a site in that language would print
+    public function testNoCyrillicOutsideRuUk(): void
+    {
+        $errors = [];
+        foreach (self::$constants as $fileKey => $constants) {
+            if (!in_array(substr($fileKey, strrpos($fileKey, '/') + 1), ['de', 'en', 'fr', 'pl'], true)) continue;
+            foreach ($constants as $name => $info) {
+                if (preg_match('/\p{Cyrillic}|\x{C3}|\x{D0}|\x{E2}\x{20AC}/u', $info['value'])) {
+                    $errors[] = str_replace(self::$basePath.DIRECTORY_SEPARATOR, '', $info['file']).':'.$info['line'].' '.$name;
+                }
+            }
+        }
+        $this->assertSame([], $errors, "A value is Russian or broken text instead of the language of its file:\n".implode("\n", $errors));
     }
 }

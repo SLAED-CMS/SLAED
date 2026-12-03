@@ -227,7 +227,7 @@ $report = ['error' => '', 'clean' => false, 'fresh' => '', 'runs' => []];
 
 try {
     $pdo = addProbeSchema();
-    $make = getProbeSteps(BASE_DIR.'/storage/update/sql/table.sql')[0] ?? '';
+    $make = getProbeSteps(BASE_DIR.'/setup/sql/table.sql')[0] ?? '';
     if ($make === '') throw new RuntimeException('table.sql carries no privat table');
     $pdo->exec($make);
     $fresh = getProbeDef($pdo);

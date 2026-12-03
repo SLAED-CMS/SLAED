@@ -126,7 +126,7 @@ final class UpdateSetupTest extends TestCase
             $this->assertSame($mode, $link['mode'], 'The session does not run in the SQL mode of the connection contract');
         }
         $root = dirname(__DIR__, 2);
-        $setup = (string)file_get_contents($root.'/public/setup.php');
+        $setup = (string)file_get_contents($root.'/setup/index.php');
         $zone = strpos($setup, "\ndate_default_timezone_set(\$conf['gtime']);\n");
         $this->assertNotFalse($zone, 'setup.php does not set the zone of the site');
         $this->assertLessThan(strpos($setup, "\nif (checkSetupDone(\$setup))"), $zone, 'setup.php connects before it sets the zone');
@@ -156,7 +156,7 @@ final class UpdateSetupTest extends TestCase
     public function theInstallerChecksBeforeItWrites(): void
     {
         $root = dirname(__DIR__, 2);
-        $code = (string)file_get_contents($root.'/public/setup.php');
+        $code = (string)file_get_contents($root.'/setup/index.php');
         $this->assertStringNotContainsString('chmod(', $code, 'The installer changes permissions');
         $this->assertStringContainsString('sprintf(_SETUP_OPENDIR, $user)', $code, 'A refused folder no longer names the account PHP runs under');
         $this->assertStringNotContainsString('chmod -R 755', (string)file_get_contents($root.'/README.md'), 'The README tells to close the folders PHP has to create files in');
@@ -174,7 +174,7 @@ final class UpdateSetupTest extends TestCase
         $this->assertSame(1, substr_count($code, "setSetupFile('update.php', "), 'The marks are written in more than one place');
         $mark = strpos($code, "setSetupFile('update.php', ");
         $this->assertLessThan($mark, strpos($code, 'if ($db->getSqlQuery($sql) === false) return'), 'The marks are written before the statements of their part ran');
-        preg_match_all('/^function ([a-zA-Z]+)\(/m', $code, $own);
+        preg_match_all('/^function ([a-zA-Z]+)\(/m', $code.file_get_contents($root.'/setup/seed.php'), $own);
         $core = [];
         foreach (getTreeFiles($root.'/core') as $file) {
             if (str_ends_with($file->getFilename(), '.php') && preg_match_all('/^function ([a-zA-Z_]+)\(/m', (string)file_get_contents($file->getPathname()), $hit)) {
@@ -182,14 +182,14 @@ final class UpdateSetupTest extends TestCase
             }
         }
         $this->assertNotEmpty($own[1]);
-        $this->assertSame([], array_values(array_intersect($own[1], $core)), 'setup.php declares a function the core declares');
+        $this->assertSame([], array_values(array_intersect($own[1], $core)), 'setup/ declares a function the core declares');
     }
 
     # The templates compile into storage/, so while PHP cannot write it the installer answers its failed server rows as text before the first page renders
     #[Test]
     public function theInstallerSpeaksWithoutTemplates(): void
     {
-        $code = (string)file_get_contents(dirname(__DIR__, 2).'/public/setup.php');
+        $code = (string)file_get_contents(dirname(__DIR__, 2).'/setup/index.php');
         $from = strpos($code, 'function setSetupText(): never {');
         $this->assertNotFalse($from, 'The installer lost its answer without templates');
         $body = substr($code, $from, strpos($code, "\n}\n", $from) - $from);
@@ -201,6 +201,40 @@ final class UpdateSetupTest extends TestCase
         $sorted = $at;
         sort($sorted);
         $this->assertSame($sorted, $at, 'The installer renders a page before it asks whether storage/ is writable');
+    }
+
+    # The seed and the texts the installer writes take the language of the installation: every {_NAME} of insert.sql and node.sql and every constant of the writers
+    # Each is defined in lang/, admin/lang/ or setup/lang/ of all six languages, and no English, German, French or Polish value holds a Cyrillic letter
+    #[Test]
+    public function theSeedSpeaksTheLanguageOfTheInstallation(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $names = [];
+        foreach (['insert.sql', 'node.sql'] as $file) {
+            preg_match_all('/\{(_[A-Z][A-Z0-9_]*)\}/', (string)file_get_contents($root.'/setup/sql/'.$file), $hit);
+            $this->assertNotEmpty($hit[1], $file.' carries no text in the language of the installation');
+            $names = array_merge($names, $hit[1]);
+        }
+        $code = (string)file_get_contents($root.'/setup/index.php');
+        foreach (['setSetupConfig', 'setSetupTexts', 'getSetupLayout', 'getSetupMenu', 'getSetupFields'] as $func) {
+            $from = strpos($code, 'function '.$func.'(');
+            $this->assertNotFalse($from, 'The installer lost '.$func.'()');
+            preg_match_all('/\b_[A-Z][A-Z0-9_]+\b/', substr($code, $from, strpos($code, "\n}\n", $from) - $from), $hit);
+            $names = array_merge($names, $hit[0]);
+        }
+        $names = array_values(array_unique($names));
+        foreach (['de', 'en', 'fr', 'pl', 'ru', 'uk'] as $lang) {
+            $defs = [];
+            foreach (['lang', 'admin/lang', 'setup/lang'] as $dir) {
+                preg_match_all('/^define\(\'(_[A-Z0-9_]+)\',\'((?:[^\'\\\\]|\\\\.)*)\'\);/m', (string)file_get_contents($root.'/'.$dir.'/'.$lang.'.php'), $all, PREG_SET_ORDER);
+                foreach ($all as $one) $defs[$one[1]] = $one[2];
+            }
+            foreach ($names as $name) {
+                $this->assertArrayHasKey($name, $defs, $lang.': the installer writes '.$name.', which no dictionary of lang/, admin/lang/ or setup/lang/ defines');
+                if (in_array($lang, ['ru', 'uk'], true)) continue;
+                $this->assertDoesNotMatchRegularExpression('/\p{Cyrillic}/u', $defs[$name], $lang.': '.$name.' puts Cyrillic into a site in another language');
+            }
+        }
     }
 
     # A repeat after the mark modules reads the _modules table of 6.2 no more: forum, which the owner switched on between the runs, stays on, the rights stay names
