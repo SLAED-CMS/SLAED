@@ -215,11 +215,11 @@ Confirmed current behavior:
 ## Project Structure
 
 ```text
-SLAED/
+SLAED/                     # Project root, uploaded to the server as a whole
 ├── admin/                 # The panel
 │   ├── index.php          # Panel runtime, entered from public/admin.php
 │   ├── update.php         # Light mode while the database steps of a new version are pending
-│   ├── info/              # Help of every panel page, in Russian
+│   ├── info/              # Help for every panel page, in Russian
 │   ├── lang/              # Panel texts in six languages
 │   └── modules/           # The 22 core pages of the panel
 ├── blocks/                # Blocks of the site: menu, login, search, forum, voting and others
@@ -237,7 +237,7 @@ SLAED/
 │   ├── system.php         # Main bootstrap/runtime layer
 │   ├── user.php           # Comments, forum, private messages, favorites, profiles
 │   ├── version.php        # Version and code name
-│   └── classes/
+│   └── classes/           # Core classes
 │       ├── api/           # The connector /api/: router, input, limits, errors, services
 │       ├── node/          # Node: typed content, its queries, views and extensions
 │       ├── editor.php     # Pluggable editor system
@@ -255,17 +255,17 @@ SLAED/
 │                          # sitemap, users, voting
 ├── public/                # The document root: the only part a browser reaches
 │   ├── plugins/           # Editors and JS plugins
-│   ├── templates/         # Themes admin and aurora
+│   ├── templates/         # The themes admin and aurora
 │   ├── .htaccess          # Rewrite rules of the document root
 │   ├── admin.php          # Admin entry point; the installer and the security section rename it
-│   ├── error.html         # Server page for 502 and 504
-│   ├── favicon.ico
+│   ├── error.html         # Server error page for 502 and 504
+│   ├── favicon.ico        # Fallback site icon; the themes link their own favicon.svg
 │   ├── index.php          # Frontend entry point, the light path of uploads included
-│   ├── robots.txt
+│   ├── robots.txt         # Rules for search engines; the sitemap job writes the Sitemap line
 │   └── setup.php          # Installation entry point, deletes itself at the end
 ├── storage/               # Data of the site outside the document root
 │   ├── geoip/             # GeoIP databases of countries and networks (ASN)
-│   ├── sitemap/           # Style sheet of the sitemap and the generated sitemap data
+│   ├── sitemap/           # Stylesheet of the sitemap and the generated sitemap data
 │   ├── update/sql/        # Tables and starting content the installer creates
 │   └── ...                # Runtime: cache, logs, counter, backup, captcha, layout, update/client
 ├── uploads/               # Uploaded files, outside the document root
@@ -276,8 +276,8 @@ SLAED/
 └── LICENSE                # MIT
 ```
 
-The tree shows what a release archive carries. The repository also holds the files of development, which a release
-leaves out.
+The tree shows what a release archive carries. The repository also holds development files, which a release leaves
+out.
 
 ---
 
@@ -285,7 +285,7 @@ leaves out.
 
 SLAED CMS is a modular content management system with a current PHP runtime, a PDO-backed database layer, multi-language support, and an actively evolving template stack.
 
-The repository entrypoints and active runtime files currently include:
+The repository entry points and active runtime files currently include:
 
 - `index.php` for frontend routing
 - `admin.php` for the admin entry runtime
