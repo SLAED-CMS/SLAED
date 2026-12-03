@@ -419,6 +419,7 @@ When updating public documentation:
 
 ## Questions
 
+- **Discussions EN:** [GitHub Discussions](https://github.com/SLAED-CMS/SLAED/discussions)
 - **Forum:** [slaed.net/forum](https://slaed.net/index.php?name=forum)
 - **Documentation EN:** [slaed.info](https://slaed.info)
 - **Documentation DE:** [slaed.de](https://slaed.de)
