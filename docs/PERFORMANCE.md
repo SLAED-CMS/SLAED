@@ -262,8 +262,10 @@ A mailing guards the reputation of the domain by measurement, not by guessing fr
 audience of at least `canarymin` recipients first gets a sample of `canary` addresses, one per recipient domain before
 any second, so the first results measure the list and not one provider. Once the last `breakwin` results of a mailing
 exist, it stops when the refusals of recipients among them reach `abort` percent. An address leaves bulk audiences at
-once on a refusal that names the mailbox itself, otherwise after `bouncemax` refusals, counted in `{prefix}_maildead`;
-transactional mail to it is still tried.
+once on a refusal that names the mailbox gone, otherwise after `bouncemax` refusals, counted in `{prefix}_maildead`;
+transactional mail to it is still tried. `Mail::getDeadKind()` reads the words of the server before the code, because
+mail.ru answers a missing mailbox with 5.0.0 and Yandex with 5.7.1. Words about the sender, its IP, spam, the rate or a
+policy only count, whatever the code, so a throttle such as S3150 of Microsoft never removes an address at once.
 
 With `verify` on, the domain of an address is asked once for an MX or an A record and the verdict is cached for
 `dnsttl` seconds, a week by default, so the cost follows the number of domains and not of addresses. Only an answer of the

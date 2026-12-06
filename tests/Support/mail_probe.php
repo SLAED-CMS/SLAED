@@ -238,19 +238,23 @@ function getProbeBounce(): array {
     $mid = preg_match('/^Message-ID: <([^>]+)>/m', $head, $mtch) ? $mtch[1] : '';
     $out['envelope'] = $data['envs'] ?? [];
     $out['signed'] = (bool)preg_match('/^[0-9a-f]{32}\.[0-9a-f]{16}@[a-z0-9.\-]+$/', $mid);
-    $dsn = static function (string $rcpt, string $code, string $mid): string {
+    $dsn = static function (string $rcpt, string $code, string $mid, string $said = '550 5.1.1 user unknown'): string {
         return "From: MAILER-DAEMON@mail.example\nTo: bounces@slaed.net\nSubject: Undelivered Mail Returned to Sender\n"
             ."Message-ID: <0123456789abcdef0123456789abcdef.0123456789abcdef@mail.example>\n"
             ."Content-Type: multipart/report; report-type=delivery-status; boundary=\"b1\"\n\n--b1\nContent-Type: text/plain\n\nThe mail could not be delivered.\n\n"
             ."--b1\nContent-Type: message/delivery-status\n\nReporting-MTA: dns; mail.example\n\nFinal-Recipient: rfc822; ".$rcpt
             ."\nOriginal-Recipient: rfc822;".$rcpt."\nAction: ".(str_starts_with($code, '5.') ? 'failed' : 'delayed')."\nStatus: ".$code
-            ."\nDiagnostic-Code: smtp; 550 5.1.1 user unknown\n\n--b1\nContent-Type: text/rfc822-headers\n\nFrom: site@slaed.net\nTo: ".$rcpt
+            ."\nDiagnostic-Code: smtp; ".$said."\n\n--b1\nContent-Type: text/rfc822-headers\n\nFrom: site@slaed.net\nTo: ".$rcpt
             ."\nMessage-ID: <".$mid.">\nSubject: bounce\n\n--b1--\n";
     };
+    $out['said'] = '550 5.7.1 Unfortunately, messages from [192.0.2.1] weren\'t sent. Please contact your Internet service provider since part of their network is on our'
+        .' block list (S3150).';
     $fake = substr($mid, 0, 33).strrev(substr($mid, 33, 16)).substr($mid, 49);
+    $late = str_replace('Action: delayed', 'Action: failed', $dsn('gone@slaed.net', '4.7.650', $mid, '451 4.7.650 The mail server [192.0.2.1] has been temporarily rate limited'));
     $out['forged'] = [
         'other' => $mailer->addBounce($dsn('victim@slaed.net', '5.1.1', $mid)),
         'temp' => $mailer->addBounce($dsn('gone@slaed.net', '4.4.1', $mid)),
+        'expired' => $mailer->addBounce($late),
         'badsig' => $mailer->addBounce($dsn('gone@slaed.net', '5.1.1', $fake)),
         'noid' => $mailer->addBounce(str_replace('Message-ID: <'.$mid.">\n", '', $dsn('gone@slaed.net', '5.1.1', $mid))),
         'plain' => $mailer->addBounce("From: someone@mail.example\nSubject: Out of office\n\nI am away until Monday.\n"),
@@ -260,9 +264,9 @@ function getProbeBounce(): array {
     $bid = intval($db->getSqlLastId());
     $mailer->addQueue(['kind' => 'newsletter', 'email' => 'gone@slaed.net', 'sender' => 'info@slaed.net', 'title' => 'sent', 'ref' => $bid]);
     $db->getSqlQuery('UPDATE '.PREFIX_DB.'_mail SET status = 1 WHERE kind = \'newsletter\' AND ref = :ref', ['ref' => $bid]);
-    $out['first'] = $mailer->addBounce(str_replace("\n", "\r\n", $dsn('gone@slaed.net', '5.7.1', $mid)));
+    $out['first'] = $mailer->addBounce(str_replace("\n", "\r\n", $dsn('gone@slaed.net', '5.7.1', $mid, $out['said'])));
     $out['stillsends'] = $mailer->checkAddress('gone@slaed.net');
-    $out['second'] = $mailer->addBounce($dsn('gone@slaed.net', '5.7.1', $mid));
+    $out['second'] = $mailer->addBounce($dsn('gone@slaed.net', '5.7.1', $mid, $out['said']));
     $camp = $db->getSqlRow($db->getSqlQuery('SELECT send, fails FROM '.PREFIX_DB.'_newsletter WHERE id = :id', ['id' => $bid]));
     $sent = $db->getSqlRow($db->getSqlQuery('SELECT status, phase, code FROM '.PREFIX_DB.'_mail WHERE kind = \'newsletter\' AND ref = :ref', ['ref' => $bid]));
     $out['camp'] = [intval($camp['send'] ?? -1), intval($camp['fails'] ?? -1), intval($sent['status'] ?? -1), (string)($sent['phase'] ?? ''), (string)($sent['code'] ?? '')];
@@ -273,7 +277,12 @@ function getProbeBounce(): array {
     $out['note'] = (string)($one['note'] ?? '');
     $out['revived'] = $mailer->deleteDeadMail([intval($one['id'] ?? 0)]);
     $out['sendsagain'] = $mailer->checkAddress('gone@slaed.net');
-    $out['final'] = [$mailer->addBounce($dsn('gone@slaed.net', '5.2.1', $mid))['dead'], $mailer->checkAddress('gone@slaed.net')];
+    $out['final'] = [$mailer->addBounce($dsn('gone@slaed.net', '5.2.1', $mid, '550 5.2.1 Requested action not taken'))['dead'], $mailer->checkAddress('gone@slaed.net')];
+    $mailer->deleteDeadMail([intval($mailer->getDeadList(['page' => 1])['rows'][0]['id'] ?? 0)]);
+    $out['words'] = [$mailer->addBounce($dsn('gone@slaed.net', '5.7.1', $mid, '550 5.7.1 No such user! 1764051000-AbCdEf12'))['dead'], $mailer->checkAddress('gone@slaed.net')];
+    $mailer->deleteDeadMail([intval($mailer->getDeadList(['page' => 1])['rows'][0]['id'] ?? 0)]);
+    $flood = '550-5.2.1 The user you are trying to contact is receiving mail at a rate that prevents additional messages from being delivered.';
+    $out['flood'] = [$mailer->addBounce($dsn('gone@slaed.net', '5.2.1', $mid, $flood))['dead'], $mailer->checkAddress('gone@slaed.net')];
     $mailer->deleteDeadMail([intval($mailer->getDeadList(['page' => 1])['rows'][0]['id'] ?? 0)]);
     $real = str_replace("\n", "\r\n", $dsn('gone@slaed.net', '5.1.1', $mid));
     $away = "From: someone@mail.example\nSubject: Out of office\n\n.I am away until Monday.\n";
@@ -285,6 +294,9 @@ function getProbeBounce(): array {
     ];
     $list = $mailer->getDeadList(['page' => 1]);
     $out['pop']['row'] = [$list['total'], (string)($list['rows'][0]['email'] ?? ''), intval($list['rows'][0]['fails'] ?? 0)];
+    $db->getSqlQuery('RENAME TABLE '.PREFIX_DB.'_maildead TO '.PREFIX_DB.'_maildeadoff');
+    $out['pop']['refused'] = getProbePop([$real], '', 'secret');
+    $db->getSqlQuery('RENAME TABLE '.PREFIX_DB.'_maildeadoff TO '.PREFIX_DB.'_maildead');
     $db->getSqlQuery('DELETE FROM '.PREFIX_DB.'_maildead WHERE email LIKE :mail', ['mail' => '%@slaed.net']);
     $out['clean'] = deleteProbeRows($ntime);
     return $out;

@@ -3,6 +3,7 @@
 namespace Tests\Unit;
 
 use PDOStatement;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
@@ -17,11 +18,12 @@ final class MailCampStatement extends PDOStatement
     }
 }
 
-# A recording database that captures every statement with its parameters and hands out the rows the test supplies, so the SQL that would run is asserted
+# A recording database that captures every statement with its parameters and hands out the rows the test supplies; a statement holding $refuse fails as the engine refusing it
 final class MailCampDatabase extends \Database
 {
     public array $sql = [];
     public array $rows = [];
+    public string $refuse = '';
 
     public function __construct()
     {
@@ -30,6 +32,7 @@ final class MailCampDatabase extends \Database
     public function getSqlQuery(string $query = '', array $params = []): PDOStatement|false
     {
         $this->sql[] = ['query' => $query, 'pars' => $params];
+        if ($this->refuse !== '' && str_contains($query, $this->refuse)) return false;
         return new MailCampStatement();
     }
 
@@ -184,6 +187,83 @@ final class MailCampaignTest extends TestCase
         $this->assertFalse($mailer->checkAddress('user@slaed.net'), 'A disabled mailbox waited for a second refusal');
         $db->rows = [['fails' => 1, 'code' => '5.7.1']];
         $this->assertTrue($mailer->checkAddress('user@slaed.net'), 'One refusal by policy already excluded the address');
+    }
+
+    # Refusal texts as the reports of mailing 70 carried them, addresses and ids replaced, each with what it says of the mailbox; the IP and capital cases are made up
+    public static function getRefusalWords(): array
+    {
+        $s3150 = '550 5.7.1 Unfortunately, messages from [192.0.2.1] weren\'t sent. Please contact your Internet service provider since part of     their network is on'
+            .' our block list (S3150).';
+        return [
+            'mail.ru terminated' => ['5.0.0', '550 Message was not accepted -- invalid mailbox. Local mailbox gone@mail.ru is unavailable: user is terminated', 'off'],
+            'mail.ru disabled' => ['5.0.0', '550 Message was not accepted -- invalid mailbox. Local mailbox gone@bk.ru is unavailable: account is disabled', 'off'],
+            'mail.ru not found' => ['5.0.0', '550 Message was not accepted -- invalid mailbox. Local mailbox gone@inbox.ru is unavailable: user not found', 'user'],
+            'yandex' => ['5.7.1', '550 5.7.1 No such user! 1764051000-AbCdEf12', 'user'],
+            'rambler' => ['5.7.1', '540 5.7.1 <gone@rambler.ru>: recipient address rejected: Inactive', 'off'],
+            'no such user' => ['5.0.0', '550 Error: no such user <gone@example.org>', 'user'],
+            'i.ua' => ['5.0.0', '550 User not found. See http://mail.i.ua/err/2/', 'user'],
+            'beget' => ['5.0.0', '550 LTD BeGet: user not found.', 'user'],
+            'mailbox not found' => ['5.0.0', '552 1 Requested mail action aborted, mailbox not found', 'user'],
+            'frozen' => ['5.0.0', '550 Mailbox is frozen. See http://mail.bigmir.net/err/3/', 'off'],
+            'russian' => ['5.0.0', '550 По этому адресу такого получателя нет.', 'user'],
+            'russian capital' => ['5.0.0', '550 Такого пользователя нет', 'user'],
+            'null mx' => ['5.1.0', 'Domain example.org does not accept mail (nullMX)', 'host'],
+            'smtp dialogue' => ['550', 'the relay refused at rcpt: 550 5.1.1 <gone@example.org>: Recipient address rejected: User unknown in virtual mailbox table', 'user'],
+            'microsoft s3150' => ['5.7.1', $s3150, 'deny'],
+            'gmail flood' => ['5.2.1', '550-5.2.1 The user you are trying to contact is receiving mail at a rate that 550-5.2.1 prevents additional messages', 'deny'],
+            'gmail inactive' => ['5.2.1', '550-5.2.1 The email account that you tried to reach is inactive. For more 550-5.2.1 information, go to', 'off'],
+            'ukr.net screening' => ['5.1.1', '554 5.1.1 slaed.net suffers screening issues. Please contact abuse@ukr.net', 'deny'],
+            'meta.ua banned' => ['5.0.0', '550 Administrative prohibition - gone@meta.ua banned', 'deny'],
+            'relay denied' => ['5.7.1', '554 5.7.1 <gone@example.org>: Relay access denied', 'deny'],
+            'ip of the sender' => ['5.1.1', '550 5.1.1 Your IP 192.0.2.1 is not allowed here', 'deny'],
+            'policy word in the address' => ['5.7.1', '550 5.7.1 <spam@example.org>: Recipient address rejected: User unknown', 'user'],
+            'policy word in a link' => ['5.0.0', '550 User not found. See https://postmaster.example/policy/', 'user'],
+            'domain by code' => ['5.1.2', '550 5.1.2 This domain is not in use and does not accept mail', 'host'],
+            'full by code' => ['5.2.2', '552 5.2.2 The email account that you tried to reach is over quota', 'full'],
+            'policy by code' => ['5.7.1', 'Message rejected. For more information, go to https://support.google.com/mail/answer/69585', 'deny'],
+            'no words' => ['5.0.0', '', 'else'],
+        ];
+    }
+
+    # The words of the server name the mailbox before its code, as mail.ru and Yandex answer a missing one with 5.0.0 and 5.7.1, and a word of policy outranks both
+    #[Test]
+    #[DataProvider('getRefusalWords')]
+    public function theWordsOfTheServerDecideBeforeTheCode(string $code, string $text, string $kind): void
+    {
+        $this->assertSame($kind, \Mail::getDeadKind($code, $text));
+    }
+
+    # A refusal whose words name the mailbox gone stops the address at once, while a throttle of the sending IP or a flood under the code of a closed mailbox waits for the count
+    #[Test]
+    public function theWordsOfARefusalStopTheAddressAtOnce(): void
+    {
+        $db = new MailCampDatabase();
+        $mailer = $this->getMail($db, ['verify' => '0'], ['bouncemax' => '2']);
+        $db->rows = [['fails' => 1, 'code' => '5.7.1', 'note' => '550 5.7.1 No such user! 1764051000-AbCdEf12']];
+        $this->assertFalse($mailer->checkAddress('user@slaed.net'), 'A missing mailbox named by words waited for a second refusal');
+        $db->rows = [['fails' => 1, 'code' => '5.7.1', 'note' => self::getRefusalWords()['microsoft s3150'][1]]];
+        $this->assertTrue($mailer->checkAddress('user@slaed.net'), 'A throttle of the sending IP excluded the address at once');
+        $db->rows = [['fails' => 1, 'code' => '5.2.1', 'note' => self::getRefusalWords()['gmail flood'][1]]];
+        $this->assertTrue($mailer->checkAddress('user@slaed.net'), 'A flood excluded the address as a closed mailbox');
+        $this->assertStringContainsString('SELECT fails, code, note FROM', $db->getMatch('_maildead')[0]['query']);
+    }
+
+    # A verdict the registry refused moves neither the letter nor the counter of its campaign and names the registry, while a verdict it took moves both once
+    #[Test]
+    public function aRefusedVerdictMovesNoCounter(): void
+    {
+        $db = new MailCampDatabase();
+        $db->refuse = 'INSERT INTO test_maildead';
+        $db->rows = [['id' => 9, 'ref' => 4]];
+        $mailer = $this->getMail($db);
+        $this->assertFalse($this->getCall($mailer, 'setBounceDead', ['gone@slaed.net', '5.7.1', '550 5.7.1 No such user!']));
+        $this->assertSame([], $db->getMatch('test_mail '), 'A refused verdict touched the letter of the address');
+        $this->assertSame([], $db->getMatch('test_newsletter'), 'A refused verdict moved the counter of the campaign');
+        $this->assertStringContainsString('registry', $mailer->getError());
+        $db->refuse = '';
+        $this->assertTrue($this->getCall($mailer, 'setBounceDead', ['gone@slaed.net', '5.7.1', '550 5.7.1 No such user!']));
+        $this->assertCount(1, $db->getMatch('UPDATE test_mail SET status = 2'));
+        $this->assertCount(1, $db->getMatch('UPDATE test_newsletter SET send = GREATEST(send, 1) - 1, fails = fails + 1'));
     }
 
     # Every step of the ladder degrades to sending: a check that cannot run states nothing, and a check that states nothing must never stop a mailing

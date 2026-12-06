@@ -209,14 +209,14 @@ final class MailQueueTest extends TestCase
 
     # Nothing outside the class may deliver: the queue is the only way out, so every transport and the composition around it stays private
     # The campaign methods are state, not delivery: they mark rows claimable or held and never reach a transport, which is why they may be public
-    # So are the registry methods and the count of waiting rows the cockpit reads: they only read and write lists, never a transport
+    # So are the registry methods, the reading of a refusal and the count of waiting rows the cockpit reads: they only read and write lists, never a transport
     #[Test]
     public function noPublicMethodDelivers(): void
     {
         $want = ['__construct', '__destruct', 'addQueue', 'getError', 'getBatch', 'setResult', 'updateQueue', 'deleteQueue'];
         $want = array_merge($want, ['checkAddress', 'getCampLeft', 'setCampAbort', 'setCampFree', 'setCampReady']);
         $want = array_merge($want, ['getList', 'getQueueScope', 'getStats', 'getPending', 'setQueueRetry', 'deleteQueueRows']);
-        $want = array_merge($want, ['addBounce', 'updateBounce', 'getDeadList', 'getDeadScope', 'getDeadForm', 'deleteDeadMail']);
+        $want = array_merge($want, ['addBounce', 'updateBounce', 'getDeadList', 'getDeadScope', 'getDeadForm', 'getDeadKind', 'deleteDeadMail']);
         $have = [];
         foreach ((new \ReflectionClass(\Mail::class))->getMethods(\ReflectionMethod::IS_PUBLIC) as $meth) {
             $have[] = $meth->getName();

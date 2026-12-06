@@ -564,14 +564,14 @@ function getDeadSearch(array $flt): string {
     ]);
 }
 
-# Name the reason of a refusal by its enhanced status code; a reply code of the SMTP dialogue and every other class stay a permanent failure
-function getDeadReason(string $code): string {
-    return match (true) {
-        $code === '5.1.1' => _MAIL_WHYUSER,
-        in_array($code, ['5.1.2', '5.1.10'], true) => _MAIL_WHYHOST,
-        $code === '5.2.1' => _MAIL_WHYOFF,
-        $code === '5.2.2' => _MAIL_WHYFULL,
-        str_starts_with($code, '5.7.') => _MAIL_WHYDENY,
+# Name the reason of a refusal as Mail::getDeadKind() reads it for the audience, so the reason shown is the one that excludes an address at once or lets it wait
+function getDeadReason(string $code, string $note): string {
+    return match (Mail::getDeadKind($code, $note)) {
+        'user' => _MAIL_WHYUSER,
+        'host' => _MAIL_WHYHOST,
+        'off' => _MAIL_WHYOFF,
+        'full' => _MAIL_WHYFULL,
+        'deny' => _MAIL_WHYDENY,
         default => _MAIL_WHYELSE,
     };
 }
@@ -584,7 +584,7 @@ function dead(): void {
     $rows = [];
     foreach ($data['rows'] as $row) {
         $note = trim((string)$row['phase'].' '.$row['code']);
-        $why = getDeadReason((string)$row['code']);
+        $why = getDeadReason((string)$row['code'], (string)$row['note']);
         $drop = getTplPostAction(['op' => 'revive', 'id[]' => $row['id']] + $keep, 'arrow-counterclockwise', _MAIL_REVIVE);
         $mail = filterTextHighlight(htmlspecialchars((string)$row['email'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), $flt['chng']);
         $tips = [['label' => _REASON, 'value' => $why], ['label' => _ERROR, 'value' => $note], ['label' => _DATE, 'value' => format_time((string)$row['time'], _TIMESTRING)],

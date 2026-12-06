@@ -95,7 +95,7 @@ final class MailDrainTest extends TestCase
         $this->assertTrue($data['clean'], 'The bounce scenario left rows behind');
     }
 
-    # A report naming another address, a temporary failure, a wrong signature, a report without the Message-ID or an auto-reply never marks anyone
+    # A report naming another address, a temporary failure or the expiry of a deferred letter, a wrong signature, a report without the Message-ID or an auto-reply marks nobody
     #[Test]
     public function aForgedOrSoftReportMarksNobody(): void
     {
@@ -123,7 +123,18 @@ final class MailDrainTest extends TestCase
     {
         $data = $this->getProbe('mailbounce');
         $this->assertSame([['gone@slaed.net'], false], $data['final']);
-        $this->assertSame('550 5.1.1 user unknown', $data['note']);
+        $this->assertSame($data['said'], $data['note']);
+    }
+
+    # The words of a report decide before its code: a missing mailbox named in words under 5.7.1 leaves at once, a flood under 5.2.1 only counts, as a throttle of the IP does
+    #[Test]
+    public function theWordsOfAReportDecideBeforeItsCode(): void
+    {
+        $data = $this->getProbe('mailbounce');
+        $this->assertSame([['gone@slaed.net'], false], $data['words'], 'A missing mailbox named in words waited for a second report');
+        $this->assertSame([['gone@slaed.net'], true], $data['flood'], 'A flood excluded the address as a closed mailbox');
+        $this->assertStringContainsString('(S3150)', $data['note']);
+        $this->assertTrue($data['stillsends'], 'A throttle of the sending IP excluded the address at once');
     }
 
     # A believed report turns the accepted letter of a mailing into a refusal and moves it from the sent to the failed of its campaign, once, however many reports follow
@@ -144,6 +155,14 @@ final class MailDrainTest extends TestCase
         $this->assertSame(0, $pop['afterbroken'], 'A broken session wrote a verdict');
         $this->assertSame(['run' => [3, 1, false], 'deleted' => [1, 2, 3], 'links' => 1], $pop['normal']);
         $this->assertSame([1, 'gone@slaed.net', 1], $pop['row']);
+    }
+
+    # A verdict the registry refuses is not counted and ends the run with an error, because its report is already deleted from the mailbox
+    #[Test]
+    public function aVerdictTheRegistryRefusesIsAnErrorOfTheRun(): void
+    {
+        $pop = $this->getProbe('mailbounce')['pop'];
+        $this->assertSame(['run' => [1, 0, true], 'deleted' => [1], 'links' => 1], $pop['refused'], 'A refused verdict was counted or passed without an error');
     }
 
     # A group audience keeps to the accounts that receive the mailing: a member who unsubscribed is never selected, so it is neither queued nor counted as skipped

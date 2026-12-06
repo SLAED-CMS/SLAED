@@ -23,7 +23,16 @@ class Mail {
     private const BOUNCELEN = 1048576;
     private const BOUNCENUM = 50;
     private const RATEKEY = 'mailrate';
-    private const DEADCODE = ['5.1.1', '5.1.2', '5.1.10', '5.2.1'];
+    private const DEADCODE = ['5.1.1' => 'user', '5.1.2' => 'host', '5.1.10' => 'host', '5.2.1' => 'off'];
+    private const DEADTEXT = [
+        'off' => '/\binactiv(?:e|ity)\b|\bdisabled\b|\bterminated\b|\bfrozen\b/i',
+        'user' => '/no\s+such\s+(?:user|recipient|mailbox|account|address)|(?:user|recipient|mailbox|account)\s+(?:is\s+)?(?:not\s+found|unknown)'
+            .'|unknown\s+(?:user|recipient|mailbox)|does\s+not\s+exist|invalid\s+(?:mailbox|recipient)|\bno\s+mailbox\b'
+            .'|такого\s+(?:получателя|пользователя)\s+нет/i',
+        'host' => '/\bnull\s*mx\b/i',
+    ];
+    private const DENYTEXT = '/S31\d\d|block\s*list|black\s*list|\bspam\b|\bblocked\b|\bbanned\b|prohibit|\bpolic(?:y|ies)\b|screening|reputation|\bip\b|\bsender\b'
+        .'|\brate\b|rate\s*limit|too\s+many|relay(?:ing)?\s+(?:access\s+)?(?:denied|not\s+permitted|prohibited|disabled)|not\s+relay|\bdmarc\b|\bdkim\b|\bspf\b/i';
 
     private ?Database $db;
     private array $conf;
@@ -371,25 +380,42 @@ class Mail {
         return (strlen($mail) > self::MAILLEN) ? '' : $mail;
     }
 
-    # Report whether an address left bulk audiences: at once on a code that names the mailbox itself, else at the configured count; transactional mail never asks
+    # Report whether an address left bulk audiences: at once on a refusal that names its mailbox gone, else at the configured count; transactional mail never asks
     private function checkDeadMail(string $mail): bool {
         $mail = $this->filterDeadMail($mail);
         if ($mail === '' || !$this->db instanceof Database) return false;
         $cap = max(1, intval($this->rule['bouncemax'] ?? 0) ?: 2);
-        $row = $this->db->getSqlRow($this->db->getSqlQuery('SELECT fails, code FROM '.PREFIX_DB.'_maildead WHERE email = :mail', ['mail' => $mail]));
-        return $row && (intval($row['fails'] ?? 0) >= $cap || in_array((string)($row['code'] ?? ''), self::DEADCODE, true));
+        $row = $this->db->getSqlRow($this->db->getSqlQuery('SELECT fails, code, note FROM '.PREFIX_DB.'_maildead WHERE email = :mail', ['mail' => $mail]));
+        if (!$row) return false;
+        return intval($row['fails'] ?? 0) >= $cap || in_array(self::getDeadKind($row['code'] ?? '', $row['note'] ?? ''), ['user', 'host', 'off'], true);
     }
 
-    # Count one permanent recipient verdict against its address; every placeholder is named once, because native prepares refuse a repeated name and the write fails
-    private function addDeadMail(string $mail, string $note = ''): void {
+    # Read a refusal by its words before its code: mail.ru and Yandex name a missing mailbox with 5.0.0 or 5.7.1; lower case, no addresses, so a domain spam.lv is no policy
+    public static function getDeadKind(string $code, string $text): string {
+        $text = mb_strtolower(preg_replace('#<[^>]*>|\S+@\S+|https?://\S+#', ' ', $text) ?? '', self::CHARSET);
+        if (preg_match(self::DENYTEXT, $text)) return 'deny';
+        foreach (self::DEADTEXT as $kind => $rule) {
+            if (preg_match($rule, $text)) return $kind;
+        }
+        return self::DEADCODE[$code] ?? match (true) {
+            $code === '5.2.2' => 'full',
+            str_starts_with($code, '5.7.') => 'deny',
+            default => 'else',
+        };
+    }
+
+    # Count one permanent recipient verdict against its address, false when the registry refused it; every placeholder is named once, as native prepares refuse a repeated name
+    private function addDeadMail(string $mail, string $note = ''): bool {
         $mail = $this->filterDeadMail($mail);
-        if ($mail === '' || !$this->db instanceof Database) return;
+        if ($mail === '' || !$this->db instanceof Database) return false;
         $phase = mb_substr($this->phase, 0, 10);
         $code = mb_substr($this->code, 0, 20);
         $note = mb_substr($this->filterHeader($note), 0, self::ERRLEN);
         $sql = 'INSERT INTO '.PREFIX_DB.'_maildead (email, fails, phase, code, note, time) VALUES (:mail, 1, :phase, :code, :note, NOW())'
             .' ON DUPLICATE KEY UPDATE fails = LEAST('.self::DEADCAP.', fails + 1), phase = :uphase, code = :ucode, note = :unote, time = NOW()';
-        $this->db->getSqlQuery($sql, ['mail' => $mail, 'phase' => $phase, 'code' => $code, 'note' => $note, 'uphase' => $phase, 'ucode' => $code, 'unote' => $note]);
+        $pars = ['mail' => $mail, 'phase' => $phase, 'code' => $code, 'note' => $note, 'uphase' => $phase, 'ucode' => $code, 'unote' => $note];
+        if ($this->db->getSqlQuery($sql, $pars)) return true;
+        return $this->setError('the bounce registry refused a verdict', ['mail' => $this->getMaskedMail($mail), 'phase' => $phase, 'code' => $code]);
     }
 
     # Ask whether the domain of an address accepts mail, caching only a verdict the resolver gave; a failed lookup accepts and stores nothing
@@ -614,12 +640,11 @@ class Mail {
         return intval($this->db->getSqlAffected());
     }
 
-    # Count every permanent failure one delivery report names; only a report quoting a Message-ID signed for that recipient counts, so a forged mail removes nobody
+    # Count every permanent failure one delivery report names, listing what the registry took; only a report quoting a Message-ID signed for that recipient counts
     public function addBounce(string $raw): array {
         $out = ['dead' => [], 'skip' => 0];
         foreach ($this->getBounceDead($raw, $out['skip']) as [$mail, $code, $text]) {
-            $this->setBounceDead($mail, $code, $text);
-            $out['dead'][] = $mail;
+            if ($this->setBounceDead($mail, $code, $text)) $out['dead'][] = $mail;
         }
         return $out;
     }
@@ -643,23 +668,23 @@ class Mail {
         return $out;
     }
 
-    # Write one believed failure into the registry, and turn the last accepted mailing letter of that address into a refusal that moves from the sent to the failed of its campaign
-    private function setBounceDead(string $mail, string $code, string $text = ''): void {
+    # Write one believed failure into the registry, and only once it holds there turn the last accepted mailing letter of that address into a refusal of its campaign
+    private function setBounceDead(string $mail, string $code, string $text = ''): bool {
         $this->phase = 'dsn';
         $this->code = $code;
-        $this->addDeadMail($mail, $text);
-        if (!$this->db instanceof Database) return;
+        if (!$this->addDeadMail($mail, $text)) return false;
         $sql = 'SELECT id, ref FROM '.PREFIX_DB.'_mail WHERE kind = \'newsletter\' AND status = 1 AND email = :mail ORDER BY id DESC LIMIT 1';
         $row = $this->db->getSqlRow($this->db->getSqlQuery($sql, ['mail' => $mail]));
-        if (!$row) return;
+        if (!$row) return true;
         $sql = 'UPDATE '.PREFIX_DB.'_mail SET status = 2, phase = \'dsn\', code = :code, error = :err WHERE id = :id AND status = 1';
         $text = mb_substr(($text !== '') ? $text : 'returned by a delivery report', 0, self::ERRLEN);
         $this->db->getSqlQuery($sql, ['code' => mb_substr($code, 0, 20), 'err' => $text, 'id' => intval($row['id'])]);
-        if (intval($this->db->getSqlAffected()) < 1 || intval($row['ref']) < 1) return;
+        if (intval($this->db->getSqlAffected()) < 1 || intval($row['ref']) < 1) return true;
         $this->db->getSqlQuery('UPDATE '.PREFIX_DB.'_newsletter SET send = GREATEST(send, 1) - 1, fails = fails + 1 WHERE id = :id', ['id' => intval($row['ref'])]);
+        return true;
     }
 
-    # Read the bounce mailbox over POP3 and delete what was read; verdicts are written only after QUIT commits the deletions, so a broken session counts nothing
+    # Read and delete the bounce mailbox over POP3; verdicts are written after QUIT commits the deletions, so a broken session counts nothing, and a refused write is an error
     public function updateBounce(): array {
         $out = ['read' => 0, 'dead' => 0, 'error' => ''];
         if ($this->filterHeader($this->conf['pophost'] ?? '') === '') return $out;
@@ -683,10 +708,12 @@ class Mail {
             $out['error'] = $this->error;
             return $out;
         }
+        $lost = 0;
         foreach ($list as [$mail, $code, $text]) {
-            $this->setBounceDead($mail, $code, $text);
-            $out['dead']++;
+            if ($this->setBounceDead($mail, $code, $text)) $out['dead']++;
+            else $lost++;
         }
+        if ($lost > 0) $out['error'] = 'the registry refused '.$lost.' of '.count($list).' verdicts, their reports are already deleted from the mailbox';
         return $out;
     }
 
