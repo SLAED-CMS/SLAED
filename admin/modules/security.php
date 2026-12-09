@@ -215,14 +215,14 @@ function bansave(): void {
     $isban = false;
     $text = $warn ? _TOKENMISS : _ERROR;
     if (!$warn) {
-        $cidr = getVar('post', 'cidr', 'text');
+        $nets = array_map('getIpCidr', preg_split('#[\s,]+#', getVar('post', 'cidr', 'raw', ''), -1, PREG_SPLIT_NO_EMPTY) ?: []);
+        $nets = in_array(false, $nets, true) ? [] : array_values(array_unique($nets));
         $name = getVar('post', 'uname', 'name');
         $mail = getVar('post', 'mail', 'bool');
         $info = trim(getVar('post', 'info', 'text'));
         $info = ($info) ? $info : _BANN_INFO;
         $hash = getVar('post', 'hash', 'text', '0');
         $time = getVar('post', 'time', 'num');
-        $cidr = $cidr ? getIpCidr($cidr) : '';
         $cont = $conf['security'];
         if ($kind === 'ip' && $keys) {
             $bip = explode('||', $cont['blocker_ip']);
@@ -237,11 +237,11 @@ function bansave(): void {
             }
             $done = $new !== $cont['blocker_ip'];
             $cont['blocker_ip'] = $new;
-        } elseif ($kind === 'ip' && $cidr && getIpMatch(getIp(), $cidr)) {
+        } elseif ($kind === 'ip' && $nets && array_filter($nets, fn($v) => getIpMatch(getIp(), $v))) {
             $text = sprintf(_SEC_BANSELF, getIp());
-        } elseif ($kind === 'ip' && $cidr) {
+        } elseif ($kind === 'ip' && $nets) {
             $time = time() + (($time > 0) ? $time : 30) * 86400;
-            $cont['blocker_ip'] = getBanList($cidr.'|'.$hash.'|'.$time.'|'.$info);
+            $cont['blocker_ip'] = getBanList(...array_map(fn($v) => $v.'|'.$hash.'|'.$time.'|'.$info, $nets));
             $done = true;
         } elseif ($kind === 'user' && $keys) {
             $left = '';
@@ -344,24 +344,18 @@ function passsave(): void {
     $warn = !checkAdminPost('security');
     $text = $warn ? _TOKENMISS : _SUCCSAVE;
     if (!$warn) {
-        $protect = ["\r" => '', "\n" => '', ' ' => ''];
-        $admin_ip = getVar('post', 'admin_ip', 'text');
         $login = getVar('post', 'login', 'text');
         $password = getVar('post', 'password', 'text');
-        $xadmin_ip = strtr($admin_ip, $protect);
         $xlogin = empty($login) ? $conf['security']['login'] : password_hash($login, PASSWORD_DEFAULT);
         $xpassword = empty($password) ? $conf['security']['password'] : password_hash($password, PASSWORD_DEFAULT);
-        $ips = [];
-        foreach (explode(',', $xadmin_ip) as $val) {
-            $val = trim($val);
-            if ($val === '') continue;
-            $cidr = getIpCidr($val);
-            if ($cidr !== false) $ips[] = $cidr;
-        }
-        $hops = array_map('getIpCidr', preg_split('#[\s,]+#', getVar('post', 'proxy', 'text', ''), -1, PREG_SPLIT_NO_EMPTY) ?: []);
-        $cont = ['proxy' => implode(',', array_filter($hops)), 'admin_ip' => implode(',', $ips), 'login' => $xlogin, 'password' => $xpassword];
-        $warn = !setConfigFile('security.php', $cont, $conf['security']);
-        if ($warn) $text = getConfigJournal() ? _CONFIG_PENDING : _ERROR_UP;
+        $ips = array_map('getIpCidr', preg_split('#[\s,]+#', getVar('post', 'admin_ip', 'raw', ''), -1, PREG_SPLIT_NO_EMPTY) ?: []);
+        $hops = array_map('getIpCidr', preg_split('#[\s,]+#', getVar('post', 'proxy', 'raw', ''), -1, PREG_SPLIT_NO_EMPTY) ?: []);
+        $bad = in_array(false, [...$ips, ...$hops], true);
+        $addr = getIp(implode(',', array_filter($hops)));
+        $self = !$bad && $ips && !array_filter($ips, fn($v) => getIpMatch($addr, $v));
+        $cont = ['proxy' => implode(',', $hops), 'admin_ip' => implode(',', $ips), 'login' => $xlogin, 'password' => $xpassword];
+        $warn = $bad || $self || !setConfigFile('security.php', $cont, $conf['security']);
+        if ($warn) $text = match (true) {$bad => _ERROR, $self => sprintf(_SEC_IPSELF, $addr), default => getConfigJournal() ? _CONFIG_PENDING : _ERROR_UP};
     }
     setRedirect($afile.'.php?name=security&op=passwd', false, 302, $text, $warn);
 }

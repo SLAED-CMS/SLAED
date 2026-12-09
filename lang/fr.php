@@ -110,7 +110,7 @@ define('_CERROR5','Minimum de la période de temps entre la publication de messa
 define('_CERROR6','Pas de nom de destinataire! Vous devez entrer le nom complet de l\'utilisateur, ou de le choisir à partir de la liste.');
 define('_CERROR7','Le destinataire avec le nom spécifié est introuvable! Vérifiez le nom d\'utilisateur et réessayez.');
 define('_CERROR8','Interdit l\'envoi de message vous-même!');
-define('_CERROR9','Le placement de liens dans les commentaires sont non-fumeurs!');
+define('_CERROR9','Les liens sont interdits dans les commentaires !');
 define('_CHANGE','Paramètres');
 define('_CHANGED','Modifié');
 define('_CHANGEFREQ','Fréquence de mise à jour');

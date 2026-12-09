@@ -110,7 +110,7 @@ define('_CERROR5','Minimalny czas między publikacje wiadomości wynosi %1$s sek
 define('_CERROR6','Nie określono nazwy odbiorcy! Należy wpisać pełną nazwę użytkownika lub wybierz go z listy.');
 define('_CERROR7','Odbiorca o podanej nazwie nie znaleziono! Sprawdź wprowadzoną nazwę użytkownika i spróbuj ponownie.');
 define('_CERROR8','Zabronione wysyłanie wiadomości do siebie!');
-define('_CERROR9','Umieszczanie linków w komentarzach zakaz palenia!');
+define('_CERROR9','Umieszczanie linków w komentarzach jest zabronione!');
 define('_CHANGE','Ustawienia');
 define('_CHANGED','Zmieniono');
 define('_CHANGEFREQ','Częstotliwość aktualizacji');

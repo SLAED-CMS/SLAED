@@ -136,6 +136,7 @@ function getProbeRecover(): array {
 
 # Two scheduled runs that both saw the job as due must not both execute it: the second one asks again while holding the lock and finds the slot already covered
 function getProbeSlot(): array {
+    if (is_file(LOGS_DIR.'/scheduler/heartbeat.json')) unlink(LOGS_DIR.'/scheduler/heartbeat.json');
     setProbeState(PROBEJOB, ['running' => 0, 'started_at' => 0, 'last_status' => 'idle', 'last_run' => 1700000000, 'next_run' => 0, 'next_schedule' => '', 'next_last_run' => 0]);
     $out = ['duebefore' => checkSchedulerDue(PROBEJOB)];
     $first = addSchedulerRun(PROBEJOB, 'cron');
@@ -150,6 +151,7 @@ function getProbeSlot(): array {
     setProbeState(PROBEJOB, ['running' => 0, 'started_at' => 0, 'last_status' => 'idle', 'last_run' => 1700000000, 'next_run' => 0, 'next_schedule' => '', 'next_last_run' => 0]);
     $out['manual'] = addSchedulerRun(PROBEJOB, 'manual')['status'];
     $out['manualagain'] = addSchedulerRun(PROBEJOB, 'manual')['status'];
+    $out['alive'] = checkSchedulerCronAlive();
     return $out;
 }
 
@@ -282,6 +284,12 @@ function getProbeHttp(string $url, string $verb, string $body = '', string $cook
     return ['body' => $text, 'cookie' => implode('; ', $jar)];
 }
 
+# A file scan whose journal is switched off answers the grey state of a job whose function is off, not a failed run
+function getProbeScan(): array {
+    $GLOBALS['conf']['security']['log_d'] = '0';
+    return addFilescanTask();
+}
+
 # The pseudo trigger must carry its credential in a body rather than in an address
 # A site whose cron is alive must simply get no trigger, and asking for one must not be an error on a page render
 function getProbeTrigger(): array {
@@ -317,6 +325,7 @@ try {
         'unwritable' => getProbeUnwritable(),
         'unlock' => getProbeUnlock(),
         'trigger' => getProbeTrigger(),
+        'scan' => getProbeScan(),
         'route' => getProbeRoute(),
         default => ['error' => 'unknown scenario '.$mode],
     };

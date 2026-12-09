@@ -161,7 +161,7 @@ function save(): void {
     if ($note !== '') [$warn, $text] = [true, $note];
     if (!$warn) {
         $cont = [
-            'favorites' => getVar('post', 'favorites', 'num'),
+            'favorites' => getVar('post', 'favorites', 'num', 500),
             'favact' => getVar('post', 'favact', 'num')
         ];
         $warn = !setConfigFile('favorites.php', $cont);

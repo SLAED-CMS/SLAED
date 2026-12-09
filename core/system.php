@@ -466,8 +466,9 @@ function setSchedulerDone(string $name, string $stat, string $mess = '', array $
     return setSchedulerState($name, $state);
 }
 
-# Writes a scheduler heartbeat marker for cron, pseudo-cron, or manual triggers
+# Write the heartbeat of a run started by cron; manual and pseudo runs leave it, as it keeps the pseudo-cron of the pages silent while cron works
 function addSchedulerHeartbeat(string $type): void {
+    if ($type !== 'cron') return;
     $json = json_encode(['trigger' => $type, 'time' => time()], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     if (is_string($json)) Cache::setBody(LOGS_DIR.'/scheduler/heartbeat.json', $json);
 }
@@ -1082,6 +1083,17 @@ function updateCounterField(string $field, string $key, int $max = 10): string {
     return implode(',', $out);
 }
 
+# Move one count of a day field to another key, as a growing session passes into the next depth or duration bucket; a key the field does not hold only adds
+function updateCounterMove(string $field, string $from, string $to): string {
+    if ($from === $to) return $field;
+    $vals = getCounterField($field);
+    if (($vals[$from] ?? 0) > 0) {
+        $vals[$from]--;
+        $field = implode(',', array_map(static fn(int|string $name, int $val): string => $name.':'.$val, array_keys($vals), $vals));
+    }
+    return updateCounterField($field, $to);
+}
+
 # Update the 24 hour field, adding $by to one hour: a hit by default, or the figures of the page for the load fields
 function updateHoursField(string $field, int $hour, int $by = 1): string {
     $hrs = ($field === '') ? [] : explode(',', $field);
@@ -1219,6 +1231,7 @@ function updateStatsCookie(int $guest): array {
             }
         }
     }
+    $known = $sid !== '';
     if ($sid === '') {
         try {
             $sid = bin2hex(random_bytes(8));
@@ -1227,6 +1240,7 @@ function updateStatsCookie(int $guest): array {
         }
     }
     $isnew = ($lst < $now - 1800);
+    $was = (!$isnew && date('d.m.Y', $lst) === date('d.m.Y', $now)) ? [$hits, max(0, $lst - $fst)] : null;
     if ($isnew) {
         $fst = $now;
         $hits = 1;
@@ -1234,7 +1248,7 @@ function updateStatsCookie(int $guest): array {
         $hits++;
     }
     $lst = $now;
-    $state['sess'] = ['is_new' => $isnew, 'depth' => $hits, 'duration' => max(0, $lst - $fst)];
+    $state['sess'] = ['is_new' => $isnew, 'is_back' => $known, 'depth' => $hits, 'duration' => max(0, $lst - $fst), 'was' => $was];
     if ($cc === '' || $cts < $now - 86400) {
         $cc = class_exists('Geoip') ? Geoip::getCountry($ip) : '';
         $cts = $now;
@@ -1400,9 +1414,12 @@ function updateStatsTrack(string $request, int $guest, array $state): void {
         $ext[12] = ($sess !== null && $sess['is_new']) ? updateCounterField($prev[12] ?? '', getRefCategory($sreferer)) : ($prev[12] ?? '');
         $hour = (int)date('G');
         $ext[13] = updateHoursField($prev[13] ?? '', $hour);
-        $ext[14] = ($sess !== null) ? updateCounterField($prev[14] ?? '', $sess['is_new'] ? 'new' : 'returning') : ($prev[14] ?? '');
-        $ext[15] = ($sess !== null) ? updateCounterField($prev[15] ?? '', getSessionDepthBucket($sess['depth'])) : ($prev[15] ?? '');
-        $ext[16] = ($sess !== null) ? updateCounterField($prev[16] ?? '', getSessionDurationBucket($sess['duration'])) : ($prev[16] ?? '');
+        $was = $sess['was'] ?? null;
+        $ext[14] = ($sess !== null && $sess['is_new']) ? updateCounterField($prev[14] ?? '', empty($sess['is_back']) ? 'new' : 'returning') : ($prev[14] ?? '');
+        $ext[15] = ($sess !== null)
+            ? updateCounterMove($prev[15] ?? '', $was ? getSessionDepthBucket($was[0]) : '', getSessionDepthBucket($sess['depth'])) : ($prev[15] ?? '');
+        $ext[16] = ($sess !== null)
+            ? updateCounterMove($prev[16] ?? '', $was ? getSessionDurationBucket($was[1]) : '', getSessionDurationBucket($sess['duration'])) : ($prev[16] ?? '');
         $ext[17] = updateHoursField($prev[17] ?? '', $hour, (int)round($load['gen'] * 1000));
         $ext[18] = updateHoursField($prev[18] ?? '', $hour, $load['qnum']);
         $ext[19] = updateHoursField($prev[19] ?? '', $hour, intdiv($load['mem'], 1024));
@@ -5248,7 +5265,7 @@ function getRankView(string $rank, string $title): string {
     return $tpl->getHtmlFrag('rank', ['title' => $title, 'color' => $data['color'], 'marks' => $marks]);
 }
 
-# List the feeds of the RSS settings as the options of a select
+# List the feeds of the RSS settings as the options of a select; an address without its own http or https scheme is a path of the site, the posted one is read through one filter
 function rss_select(): array {
     global $conf;
     $fieldc = explode('||', $conf['rss']['rss']);
@@ -5258,11 +5275,11 @@ function rss_select(): array {
         if ($val != '') {
             preg_match("#(.*)\|(.*)\|(.*)#i", $val, $out);
             if ($out[1] != '0' && $out[2] != '0') {
-                $link = (!preg_match("#http\:\/\/#i", $out[2])) ? $conf['homeurl'].'/'.$out[2] : $out[2];
+                $link = preg_match('#^https?://#i', $out[2]) ? $out[2] : $conf['homeurl'].'/'.$out[2];
                 $cont[] = [
                     'value_attr' => $link,
                     'label_text' => $out[1],
-                    'is_selected' => $url == $out[2],
+                    'is_selected' => $url !== '' && $url === filterText(filterWebUrl($link)),
                 ];
             }
         }
@@ -5505,7 +5522,7 @@ function getUserCardData(string $name): array {
     $name = filterText(mb_substr($name, 0, 25));
     if ($name === '' || !is_user() || empty($conf['privat']['act'])) return [];
     $sql = 'SELECT u.id, u.name, u.avatar, u.lastvis, g.name AS gname FROM '.PREFIX_DB.'_users AS u'
-        .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points >= g.points))'
+        .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points > 0 AND u.points >= g.points))'
         .' WHERE u.name = :name ORDER BY g.extra DESC, g.points DESC LIMIT 1';
     $mate = $db->getSqlRow($db->getSqlQuery($sql, ['name' => $name]));
     if (!$mate) return [];
@@ -5612,7 +5629,7 @@ function diff_dump(array $dump, array $old, array $skip = []): array|false {
 # Run the file scan as a scheduler job; storage and node_modules are excluded, the one runtime data the site rewrites, the other a dependency a site never ships
 function addFilescanTask(): array {
  global $conf, $tpl, $mailer;
-    if (empty($conf['security']['log_d'])) return ['status' => 'failed', 'message' => 'File scan is disabled'];
+    if (empty($conf['security']['log_d'])) return ['status' => 'disabled', 'message' => 'File scan is disabled in the form of this job'];
     $sess_f = LOGS_DIR.'/filescan.json';
     $state = [];
     if (file_exists($sess_f) && filesize($sess_f) != 0) {
@@ -5748,7 +5765,7 @@ function is_acess(string $ids): bool {
                     $pm[$ph] = $gid;
                 }
                 $sql = 'SELECT COUNT(u.id) FROM '.PREFIX_DB.'_users AS u'
-                    .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points >= g.points))'
+                    .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points > 0 AND u.points >= g.points))'
                     .' WHERE u.id = :uid AND g.id IN ('.implode(', ', $pp).')';
                 [$uid] = $db->getSqlRow($db->getSqlQuery($sql, $pm));
             } else {
@@ -5911,7 +5928,7 @@ function getNodeContext(): NodeContext {
     $groups = [];
     if ($uid > 0) {
         $sql = 'SELECT DISTINCT g.id FROM '.PREFIX_DB.'_users AS u INNER JOIN '.PREFIX_DB.'_groups AS g'
-            .' ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points >= g.points)) WHERE u.id = :uid ORDER BY g.id';
+            .' ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points > 0 AND u.points >= g.points)) WHERE u.id = :uid ORDER BY g.id';
         $res = $db->getSqlQuery($sql, ['uid' => $uid]);
         if ($res === false) throw new NodeException('The groups of the user could not be read', NodeException::STORAGE, $db->laste);
         foreach ($res->fetchAll(PDO::FETCH_COLUMN) as $gid) $groups[] = intval($gid);

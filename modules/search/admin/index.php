@@ -407,7 +407,7 @@ function delete(): void {
         'submit_label' => _DELETE,
         'icon_name' => 'trash',
         'is_danger' => true,
-        'button_attr' => 'data-sl-confirm="'.htmlspecialchars(_SEARCHCLEAR.'?', ENT_QUOTES, 'UTF-8').'"',
+        'button_attr' => 'data-sl-confirm="'.htmlspecialchars(_SEARCH_CLEARASK, ENT_QUOTES, 'UTF-8').'"',
     ])]);
     echo $cont;
     setFoot();

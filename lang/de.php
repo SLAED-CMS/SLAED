@@ -110,7 +110,7 @@ define('_CERROR5','Zwischen zwei Beiträgen müssen mindestens %1$s Sekunden ver
 define('_CERROR6','Nicht angegeben der name des Empfängers! Müssen Sie den vollen Namen des Benutzers, oder wählen Sie ihn aus der Liste.');
 define('_CERROR7','Empfänger mit dem angegebenen Namen wurde nicht gefunden! Überprüfen Sie die eingegebene Benutzername und versuchen Sie es erneut.');
 define('_CERROR8','Verboten senden von Nachrichten an sich selbst!');
-define('_CERROR9','Platzierung von Links in den Kommentaren Bereiche sind Nichtraucherzonen)!');
+define('_CERROR9','Links sind in Kommentaren nicht erlaubt!');
 define('_CHANGE','Einstellungen');
 define('_CHANGED','Geändert');
 define('_CHANGEFREQ','Aktualisierungsrate');

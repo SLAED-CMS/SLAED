@@ -21,6 +21,8 @@ class FeedTest extends TestCase
     private const CONF = ['bytes' => '2097152', 'timeout' => '10', 'redirects' => '3', 'max' => '50'];
     private const PUBLIC = '93.184.216.34';
 
+    private static array $outs = [];
+
     private array $gets = [];
     private array $asks = [];
 
@@ -292,13 +294,20 @@ class FeedTest extends TestCase
         $this->assertCount(1, $this->gets);
     }
 
+    # Run the page scenario of tests/Support/contract_probe.php once for the class, its raw answer kept before any assertion
+    private function getViewProbe(): array
+    {
+        $script = dirname(__DIR__).'/Support/contract_probe.php';
+        $raw = self::$outs['rssview'] ??= (string)shell_exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg($script).' rssview 2>&1');
+        $data = json_decode($raw, true);
+        $this->assertIsArray($data, 'Probe rssview did not return JSON: '.$raw);
+        return $data;
+    }
+
     #[Test]
     public function theFeedPageKeepsTheOutcomeOfAnAddressForFifteenMinutes(): void
     {
-        $script = dirname(__DIR__).'/Support/contract_probe.php';
-        $raw = (string)shell_exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg($script).' rssview 2>&1');
-        $data = json_decode($raw, true);
-        $this->assertIsArray($data, 'Probe rssview did not return JSON: '.$raw);
+        $data = $this->getViewProbe();
         $this->assertTrue($data['stored'], 'A stored outcome of the address is shown without a fetch');
         $this->assertFalse($data['aged'], 'An outcome older than 900 seconds is fetched again');
         $this->assertTrue($data['refusal']);
@@ -307,6 +316,13 @@ class FeedTest extends TestCase
         $this->assertTrue($data['badpage']);
         $this->assertSame(0, $data['badfiles'], 'An address outside the form of Feed is neither fetched nor stored');
         $this->assertTrue($data['empty'], 'An empty address is answered with nothing instead of the refusal of a feed');
+    }
+
+    # The site picked on the feed page stays the one marked option of its select, a path of the site and an address with & included
+    #[Test]
+    public function theFeedPageMarksThePickedSite(): void
+    {
+        $this->assertSame([[true, false, false], [false, true, false], [false, false, true]], $this->getViewProbe()['select']);
     }
 
     #[Test]

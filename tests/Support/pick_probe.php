@@ -29,6 +29,7 @@ define('LOGS_DIR', $pwork.'/logs');
 define('CONFIG_DIR', $pwork.'/config');
 foreach (['_TOKENMISS', '_SUCCDELETE', '_SUCCSTATUS', '_SUCCSAVE', '_ERROR', '_CERROR','_NLBUSY', '_BANN_INFO', '_REPLACE_BAR', '_HACK'] as $name) define($name, strtolower($name));
 define('_SEC_BANSELF', '_sec_banself %s');
+define('_SEC_IPSELF', '_sec_ipself %s');
 set_time_limit(20);
 $pdone = ['error' => '', 'data' => ['write' => [], 'call' => [], 'cfg' => []]];
 

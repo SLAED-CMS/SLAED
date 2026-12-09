@@ -102,12 +102,14 @@ function contact(): void {
                 'body_label' => _MESSAGE,
                 'body_html' => $message,
             ]);
-            $mailer->addQueue(['kind' => 'contact', 'email' => $to, 'title' => $subject, 'body' => $msg, 'sender' => $semail, 'prio' => 1, 'client' => true]);
-            if (is_user()) $pnt->addEvent('message', 'contact', 'req:'.bin2hex(random_bytes(16)), intval($user[0]));
-            $sent = true;
-        } else {
-            $note = $tpl->getHtmlFrag('alert', ['is_warn' => true, 'messages' => (array)$stop]);
+            if ($mailer->addQueue(['kind' => 'contact', 'email' => $to, 'title' => $subject, 'body' => $msg, 'sender' => $semail, 'prio' => 1, 'client' => true])) {
+                if (is_user()) $pnt->addEvent('message', 'contact', 'req:'.bin2hex(random_bytes(16)), intval($user[0]));
+                $sent = true;
+            } else {
+                $stop[] = _ERROR;
+            }
         }
+        if ($stop) $note = $tpl->getHtmlFrag('alert', ['is_warn' => true, 'messages' => (array)$stop]);
     }
     if ($sent) {
         $meta = $tpl->getHtmlFrag('meta-refresh', ['url' => HOME_PATH, 'secs' => 5]);

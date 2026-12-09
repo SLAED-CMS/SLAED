@@ -14,7 +14,8 @@ function getUsersLadder(): array {
     global $db;
     $out = [[], [], -1];
     $res = $db->getSqlQuery('SELECT g.id, g.name, g.intro, g.points, g.`rank`, g.color, g.extra, CASE WHEN g.extra = 1'
-        .' THEN (SELECT COUNT(*) FROM '.PREFIX_DB.'_users AS u WHERE u.grp = g.id) ELSE (SELECT COUNT(*) FROM '.PREFIX_DB.'_users AS u WHERE u.points >= g.points) END AS num,'
+        .' THEN (SELECT COUNT(*) FROM '.PREFIX_DB.'_users AS u WHERE u.grp = g.id)'
+        .' ELSE (SELECT COUNT(*) FROM '.PREFIX_DB.'_users AS u WHERE u.points > 0 AND u.points >= g.points) END AS num,'
         .' (SELECT COUNT(*) FROM '.PREFIX_DB.'_users) AS total FROM '.PREFIX_DB.'_groups AS g ORDER BY g.points ASC, g.id ASC');
     while ($row = $db->getSqlRow($res)) {
         [$id, $name, $intro, $from, $rank, $color, $extra, $num, $total] = $row;
@@ -30,7 +31,7 @@ function getUsersWhere(string $find, array $pick): array {
     $part = [];
     $bind = [];
     if ($find !== '') [$part[], $bind['find']] = ['u.name LIKE :find ESCAPE \'!\'', '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $find).'%'];
-    if ($pick) [$part[], $bind['lo']] = ['u.points >= :lo', $pick['from']];
+    if ($pick) [$part[], $bind['lo']] = ['u.points >= :lo', max(1, $pick['from'])];
     if (isset($pick['till'])) [$part[], $bind['hi']] = ['u.points < :hi', $pick['till']];
     return [$part ? ' WHERE '.implode(' AND ', $part) : '', $bind];
 }

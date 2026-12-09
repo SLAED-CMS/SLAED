@@ -13,7 +13,7 @@ function groups(): void {
     $cont = getTplAdminTabs(['ops' => ['name=groups', 'name=groups&op=add', 'name=groups&op=points', 'name=groups&op=journal', 'name=groups&op=info'],
         'tabs' => [_HOME, _ADD, _POINTS, _POINTS_JOURNAL, _MANUAL]]);
     $result = $db->getSqlQuery('SELECT g.id, g.name, g.intro, g.points, g.extra, g.`rank`, g.color, COUNT(u.id) FROM '.PREFIX_DB.'_groups AS g'
-        .' LEFT JOIN '.PREFIX_DB.'_users AS u ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points >= g.points))'
+        .' LEFT JOIN '.PREFIX_DB.'_users AS u ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points > 0 AND u.points >= g.points))'
         .' GROUP BY g.id, g.name, g.intro, g.points, g.extra, g.`rank`, g.color ORDER BY g.points, g.id');
     $list = [];
     while ([$grid, $grname, $intro, $points, $extra, $rank, $color, $users] = $db->getSqlRow($result)) {
@@ -33,7 +33,7 @@ function groups(): void {
             'points_text' => number_format($row['points'], 0, '', ' '),
             'users' => $row['users'],
             'users_text' => _USERSCOUNT.': '.number_format($row['users'], 0, '', ' '),
-            'users_url' => $afile.'.php?name=account&'.($row['extra'] ? 'grp='.$row['id'] : 'search=7&chng='.$row['points']),
+            'users_url' => $afile.'.php?name=account&'.($row['extra'] ? 'grp='.$row['id'] : 'search=7&chng='.max(1, $row['points'])),
             'users_title' => _GROUPS_SHOWUSERS,
             'empty_text' => _GROUPS_EMPTY,
             'mark_text' => _SPEC,

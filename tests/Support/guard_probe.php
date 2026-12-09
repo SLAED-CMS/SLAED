@@ -7,7 +7,7 @@
 # CLI probe for guards of the panel: the escaping of the debug panel, the rename of the admin file, the parent of a category and the repair of the forum last message
 # It lifts the shipped function out of its source and runs it over stubs and an in-memory table, so no scenario boots the core or touches a database
 # BASE_DIR is the scratch root the caller passed, so every rename the scenarios ask for happens inside it and nothing below the site moves
-# Modes: debug prints the panel over a hostile cookie; afile <name> renames; catparent <id:parent>; forumlast repairs a cycle; rows [value]; menu <keys> orders the menu
+# Modes: debug prints the panel over a hostile cookie; afile <name> renames; catparent|catnode <id:parent>; forumlast repairs a cycle; rows [value]; menu <keys> orders the menu
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
@@ -19,7 +19,7 @@ $pmode = (string)($argv[1] ?? '');
 $pwork = str_replace('\\', '/', (string)($argv[2] ?? ''));
 $pname = (string)($argv[3] ?? '');
 $psite = str_replace('\\', '/', dirname(__DIR__, 2));
-if ($pwork === '' || !in_array($pmode, ['debug', 'afile', 'catparent', 'forumlast', 'rows', 'menu'], true)) {
+if ($pwork === '' || !in_array($pmode, ['debug', 'afile', 'catparent', 'catnode', 'forumlast', 'rows', 'menu'], true)) {
     echo json_encode(['error' => 'usage']);
     exit;
 }
@@ -100,12 +100,17 @@ function getCategoryRights(): array {
     return ['pview' => '0|0'];
 }
 
-# Answer the Node registry that no forum is a Node type, so the save takes the plain branch
+# Answer the Node registry that the forum is a Node type only in the mode catnode, so the save takes the plain branch everywhere else
 function getNodeWriter(): object {
     return new class {
-        # Answer that none of the modules is a registered Node type
+        # Answer whether the modules are a registered Node type in this mode
         public function checkTypeRegistry(array $mods): bool {
-            return false;
+            return $GLOBALS['pmode'] === 'catnode';
+        }
+
+        # Record the parent of a category the save hands to the Node service instead of writing it
+        public function updateNodeCategory(int $id, array $row, string $path = ''): void {
+            $GLOBALS['pdone']['data']['node'][] = $row['parent'];
         }
     };
 }
@@ -233,7 +238,7 @@ try {
         $_SESSION = ['session' => '<svg onload=session>'];
         $_SERVER = ['HTTP_USER_AGENT' => '<iframe>server</iframe>'];
         $pdone['data']['html'] = getVariables();
-    } elseif ($pmode === 'catparent') {
+    } elseif ($pmode === 'catparent' || $pmode === 'catnode') {
         setProbeLift($psite.'/core/security.php', 'filterCutText', $pwork.'/lift_cut.php');
         setProbeLift($psite.'/admin/modules/categories.php', 'save', $pwork.'/lift_cat.php');
         [$pid, $ppar] = array_map('intval', explode(':', $pname));

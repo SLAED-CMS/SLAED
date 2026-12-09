@@ -46,11 +46,12 @@ function chlogNormalizeFilters(array $filters): array {
     ];
 }
 
+# The filters of a request: the text fields keep the letters, digits, spaces and marks of filterWord(), as a slug filter would drop a phrase whole
 function chlogReadFilters(string $scope = 'get'): array {
     return chlogNormalizeFilters([
-        'author' => strip_tags(getVar($scope, 'author', 'var', '')),
-        'file' => strip_tags(getVar($scope, 'file', 'var', '')),
-        'search' => strip_tags(getVar($scope, 'word', 'var', '')),
+        'author' => getVar($scope, 'author', 'word', ''),
+        'file' => getVar($scope, 'file', 'word', ''),
+        'search' => getVar($scope, 'word', 'word', ''),
         'since' => getVar($scope, 'datefrom', 'var', ''),
         'until' => getVar($scope, 'dateto', 'var', '')
     ]);
@@ -373,11 +374,12 @@ function chlogPlainFilters(array $filters): bool {
     return empty($filters['author']) && empty($filters['since']) && empty($filters['until']) && (string)($filters['search'] ?? '') === '';
 }
 
+# Map the full hash of every cached commit to its place in the window, where a refresh finds the start of the history it already knows
 function chlogHashSet(array $commits): array {
     $set = [];
-    foreach ($commits as $c) {
+    foreach (array_values($commits) as $idx => $c) {
         $hash = (string)($c['fullhash'] ?? '');
-        if ($hash !== '') $set[$hash] = true;
+        if ($hash !== '' && !isset($set[$hash])) $set[$hash] = $idx;
     }
     return $set;
 }
@@ -418,6 +420,7 @@ function chlogGhRebuild(string $owner, string $repo, array $filters, int $wanted
     return $allcom;
 }
 
+# Put the new commits on top of the part of the cached window the history still holds; after an error the old window stays and nothing is cached
 function chlogGhRefresh(string $owner, string $repo, array $filters, int $wanted, string $token, string $cachekey, array $raw, string &$error): array {
     $base = "https://api.github.com/repos/$owner/$repo/commits";
     $etag = (string)($raw['meta']['etag'] ?? '');
@@ -432,13 +435,14 @@ function chlogGhRefresh(string $owner, string $repo, array $filters, int $wanted
     $first = chlogGhResult($resp, $filters, $error);
     if ($error !== '' || $first === []) return $raw['data'];
 
-    $known = chlogHashSet($raw['data']);
-    $fresh = chlogGhCollectNew($owner, $repo, $filters, $wanted, $token, $first, $known, $error);
-    $merged = array_slice(array_merge($fresh, $raw['data']), 0, $wanted);
+    [$fresh, $hit] = chlogGhCollectNew($owner, $repo, $filters, $wanted, $token, $first, chlogHashSet($raw['data']), $error);
+    if ($error !== '') return $raw['data'];
+    $merged = array_slice(array_merge($fresh, ($hit >= 0) ? array_slice(array_values($raw['data']), $hit) : []), 0, $wanted);
     chlogSetCache($cachekey, $merged, $base, (string)$resp['etag']);
     return $merged;
 }
 
+# The new commits down to the first one the cache knows and its place in the cached window, -1 when none was met: cached commits above it left the history in a force-push
 function chlogGhCollectNew(string $owner, string $repo, array $filters, int $wanted, string $token, array $first, array $known, string &$error): array {
     $fresh = [];
     $maxpages = (int)ceil($wanted / 100);
@@ -447,9 +451,10 @@ function chlogGhCollectNew(string $owner, string $repo, array $filters, int $wan
 
     while ($cur !== []) {
         foreach ($cur as $c) {
-            if (isset($known[(string)($c['fullhash'] ?? '')])) return $fresh;
+            $hash = (string)($c['fullhash'] ?? '');
+            if (isset($known[$hash])) return [$fresh, $known[$hash]];
             $fresh[] = $c;
-            if (count($fresh) >= $wanted) return $fresh;
+            if (count($fresh) >= $wanted) return [$fresh, -1];
         }
         $page++;
         if ($page > $maxpages) break;
@@ -457,7 +462,7 @@ function chlogGhCollectNew(string $owner, string $repo, array $filters, int $wan
         if ($error !== '') break;
     }
 
-    return $fresh;
+    return [$fresh, -1];
 }
 
 function chlogGhUrl(string $owner, string $repo, array $filters, int $perpage, int $page): string {
@@ -571,6 +576,7 @@ function chlogGhParse(array $data, array $filters): array {
     return $commits;
 }
 
+# Read the local history with git log; fixed strings without letter case make the author and text filters match as stripos() does for the GitHub source
 function chlogGitFetch(string $gitdir, array $filters, int $limit, string &$error): array {
     $cachekey = "gitfetch_$gitdir/$limit/".md5(json_encode($filters));
     $cached = chlogGetCache($cachekey);
@@ -594,7 +600,7 @@ function chlogGitFetch(string $gitdir, array $filters, int $limit, string &$erro
         return [];
     }
 
-    $gitfilt = '';
+    $gitfilt = (!empty($filters['author']) || !empty($filters['search'])) ? ' --fixed-strings --regexp-ignore-case' : '';
     if (!empty($filters['author'])) $gitfilt .= ' --author='.escapeshellarg($filters['author']);
     if (!empty($filters['search'])) $gitfilt .= ' --grep='.escapeshellarg($filters['search']);
     if (!empty($filters['since']) && chlogValdate($filters['since'])) $gitfilt .= ' --since='.escapeshellarg($filters['since']);

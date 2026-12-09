@@ -109,7 +109,7 @@ final class StatsContractTest extends TestCase
         return (date('d') !== '01' ? '01.' : '02.').date('m.Y');
     }
 
-    # The sources count the entry of a session once: a click inside the site and a hit without a session of the counter add nothing, though every hit still counts
+    # The sources and the sessions count a session once: a click inside the site and a hit without a session of the counter add nothing, though every hit still counts
     #[Test]
     public function sourcesCountOnlyTheEntryOfASession(): void
     {
@@ -124,6 +124,9 @@ final class StatsContractTest extends TestCase
         $this->assertSame('/:1', $part[21], 'the page of an entry from another site');
         $this->assertSame('OpenAI GPTBot:2,FreshScoutBot:1', $part[22], 'every hit of a robot counts by its name, and a person adds none');
         $this->assertSame('ai:2,other:1', $part[23], 'every hit of a robot counts by its type, one outside the lists as other');
+        $this->assertSame('new:1,returning:1', $part[14], 'a session is new or returning once, at its first hit');
+        $this->assertSame('2-3:1,1:1', $part[15], 'a session that grows moves to its next depth instead of counting again');
+        $this->assertSame('<30s:2', $part[16], 'a session that stays in its duration bucket counts in it once');
     }
 
     # Run the rules of the counter once in a fresh PHP process: who is a robot, the source and host of a referer, the key of a page, the limit of a field
@@ -356,6 +359,7 @@ final class StatsContractTest extends TestCase
         $this->assertSame(['sess', 'country'], $data['v2_keys']);
         $this->assertSame(5, $data['v2_depth']);
         $this->assertFalse($data['v2_isnew']);
+        $this->assertTrue($data['v2_back'], 'A browser with a valid cookie is not told as one that came back');
         $this->assertSame('DE', $data['v2_country']);
     }
 
@@ -366,5 +370,6 @@ final class StatsContractTest extends TestCase
         $data = $this->getCookieProbe();
         $this->assertTrue($data['v1_isnew']);
         $this->assertSame(1, $data['v1_depth']);
+        $this->assertFalse($data['v1_back'], 'A discarded cookie made its browser one that came back');
     }
 }

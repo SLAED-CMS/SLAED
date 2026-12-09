@@ -166,6 +166,20 @@ final class AdminGuardTest extends TestCase
         $this->assertSame(['badparent', true], [$data['text'], $data['warn']]);
     }
 
+    # A category of a Node type meets the same check before the service, so its own subtree answers _CATPARENT and a parent outside it reaches the service
+    #[Test]
+    public function aNodeCategoryRefusesItsOwnSubtreeAsParent(): void
+    {
+        foreach (['1:1', '1:2', '1:3', '1:99'] as $pair) {
+            $data = $this->getProbe('catnode', $pair);
+            $this->assertArrayNotHasKey('node', $data, $pair.' reached the Node service');
+            $this->assertSame(['badparent', true], [$data['text'], $data['warn']], $pair);
+        }
+        $data = $this->getProbe('catnode', '3:4');
+        $this->assertSame([4], $data['node'] ?? null, 'A parent outside the subtree did not reach the Node service');
+        $this->assertSame(['saved', false], [$data['text'], $data['warn']]);
+    }
+
     # A parent outside the subtree and the top level are written as posted, and the stored category map of the module is dropped once
     #[Test]
     public function aCategoryTakesAParentOutsideItsSubtree(): void
@@ -531,7 +545,8 @@ final class AdminGuardTest extends TestCase
     public function peopleAndSafetyFollowOneStandard(): void
     {
         $save = $this->getBody('admin/modules/security.php', 'bansave');
-        $this->assertStringContainsString("\$cont['blocker_ip'] = getBanList(\$cidr.'|'.\$hash.'|'.\$time.'|'.\$info);", $save, 'A ban of the panel skips the drop and the cap');
+        $this->assertStringContainsString("\$cont['blocker_ip'] = getBanList(...array_map(fn(\$v) => \$v.'|'.\$hash.'|'.\$time.'|'.\$info, \$nets));", $save,
+            'A ban of the panel skips the drop and the cap');
         $this->assertStringNotContainsString("getVar('post', 'id', 'num')", $save, 'A ban is told by a hidden number');
         $list = $this->getBody('admin/modules/security.php', 'banlist');
         foreach (['ip', 'user'] as $kind) {

@@ -626,6 +626,13 @@ function save(): void {
     $was = (string)$db->getSqlQuery('SELECT modul FROM '.PREFIX_DB.'_categories WHERE id = :id', ['id' => $id])->fetchColumn();
     $text = $warn ? _TOKENMISS : _SUCCSAVE;
     if (!$warn && $title === '') [$warn, $text] = [true, _CERROR];
+    if (!$warn) {
+        $rows = $db->getSqlQuery('SELECT id, parent FROM '.PREFIX_DB.'_categories WHERE modul = :modul', ['modul' => $modul])->fetchAll(PDO::FETCH_ASSOC);
+        $map = array_map('intval', array_column($rows, 'parent', 'id'));
+        $loop = $parent === $id || ($parent && !isset($map[$parent]));
+        for ($cur = $parent, $i = 0; !$loop && $cur && isset($map[$cur]); $cur = $map[$cur], $i++) $loop = $cur === $id || $i > count($map);
+        if ($loop) [$warn, $text] = [true, _CATPARENT];
+    }
     $node = true;
     if (!$warn) {
         $label = htmlspecialchars($modul, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -643,13 +650,6 @@ function save(): void {
                 default => sprintf(_NODE_BAD, $label),
             };
         }
-    }
-    if (!$node) {
-        $rows = $db->getSqlQuery('SELECT id, parent FROM '.PREFIX_DB.'_categories WHERE modul = :modul', ['modul' => $modul])->fetchAll(PDO::FETCH_ASSOC);
-        $map = array_map('intval', array_column($rows, 'parent', 'id'));
-        $loop = $parent === $id || ($parent && !isset($map[$parent]));
-        for ($cur = $parent, $i = 0; !$loop && $cur && isset($map[$cur]); $cur = $map[$cur], $i++) $loop = $cur === $id || $i > count($map);
-        if ($loop) [$warn, $text] = [true, _CATPARENT];
     }
     if (!$node && !$warn) {
         $set = implode(', ', array_map(fn(string $v): string => $v.' = :'.$v, array_keys($row)));

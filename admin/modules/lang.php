@@ -123,6 +123,7 @@ function fileedit(): void {
     $offset = ($page - 1) * $per_page;
     $groups = [];
     $ci = min($per_page, $total - $offset);
+    if ($page === $total_pages) $ci += intval($conf['lang']['count'] ?? 0);
     for ($i = 0; $i < $ci; $i++) {
         $idx = $offset + $i;
         $n = $idx + 1;
@@ -150,11 +151,12 @@ function fileedit(): void {
                 $class = 'to_'.$i.'-'.$j;
                 $floc = substr($conf['lang']['lang'], 0, 2);
                 $tloc = substr($lng_cn[$j], 0, 2);
+                $args = array_map(fn($v) => json_encode($v, JSON_UNESCAPED_UNICODE), ['from_'.$i, 'to_'.$i.'-'.$j, $floc.'-'.$tloc, _ERRORTR, $conf['lang']['key']]);
                 $btn = $tpl->getHtmlFrag('button', [
                     'label' => _OK,
                     'icon_name' => 'translate',
                     'button_attr' => ' title="'.htmlspecialchars(_EAUTOTR, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
-                        .'" onclick="TranslateLang(\'from_'.$i.'\', \'to_'.$i.'-'.$j.'\', \''.$floc.'-'.$tloc.'\', \''._ERRORTR.'\', \''.$conf['lang']['key'].'\');"',
+                        .'" onclick="'.htmlspecialchars('TranslateLang('.implode(', ', $args).');', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'"',
                 ]);
             }
             $rows[] = [
@@ -298,7 +300,7 @@ function configsave(): void {
         $cont = [
             'key' => getVar('post', 'key', 'text', ''),
             'lang' => getVar('post', 'lang', 'var', $conf['lang']['lang']),
-            'count' => getVar('post', 'count', 'num', 0),
+            'count' => getVar('post', 'count', 'num', 5),
             'per_page' => getVar('post', 'per_page', 'num', 100)
         ];
         $warn = !setConfigFile('lang.php', $cont, $conf['lang']);

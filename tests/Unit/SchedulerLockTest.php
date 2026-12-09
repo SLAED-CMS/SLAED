@@ -167,6 +167,20 @@ final class SchedulerLockTest extends TestCase
         $this->assertSame('success', $data['manualagain'], 'A manual run was refused because the slot was already covered');
     }
 
+    # A file scan with its journal switched off is reported as disabled, as the backup and the update check are, never as a failed run
+    #[Test]
+    public function aFileScanWithItsJournalOffIsDisabled(): void
+    {
+        $this->assertSame('disabled', $this->getProbe('scan')['status'] ?? null);
+    }
+
+    # Only a run started by cron writes the cron mark, so a manual run after it leaves the pseudo-cron of the pages silent
+    #[Test]
+    public function aManualRunKeepsTheCronMark(): void
+    {
+        $this->assertTrue($this->getProbe('slot')['alive'], 'A manual run took the cron mark, so the pages would start the pseudo-cron while cron works');
+    }
+
     # Unlock follows the same protocol: it refuses while a process owns the job and never touches its state
     #[Test]
     public function unlockRefusesWhileTheJobIsLive(): void

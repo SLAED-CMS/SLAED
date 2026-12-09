@@ -480,12 +480,12 @@ function getCookies(string $name): string {
     return $cookie;
 }
 
-# The address of the visitor is REMOTE_ADDR, as a client writes any header; behind a proxy of security.proxy it is the rightmost address of X-Forwarded-For no listed proxy added
-function getIp(): string {
+# The visitor address is REMOTE_ADDR, as a client writes any header; behind a proxy of security.proxy or of the list given, the last X-Forwarded-For hop no proxy added
+function getIp(?string $proxy = null): string {
     global $conf;
     $addr = trim((string)($_SERVER['REMOTE_ADDR'] ?? ''));
     if (!filter_var($addr, FILTER_VALIDATE_IP)) return '0.0.0.0';
-    $list = array_filter(explode(',', (string)($conf['security']['proxy'] ?? '')));
+    $list = array_filter(explode(',', $proxy ?? (string)($conf['security']['proxy'] ?? '')));
     $isproxy = static fn(string $ip): bool => array_filter($list, static fn(string $cidr): bool => getIpMatch($ip, $cidr)) !== [];
     if (!$list || !$isproxy($addr)) return $addr;
     $hops = isset($_SERVER['HTTP_X_FORWARDED_FOR']) ? explode(',', (string)$_SERVER['HTTP_X_FORWARDED_FOR']) : [(string)($_SERVER['HTTP_X_REAL_IP'] ?? '')];
@@ -978,8 +978,8 @@ function getReportSkip(): int {
     return $open ? $num : -1;
 }
 
-# The address ban list with one ban added: expired rows go, and past the cap the oldest automatic ones, as any guest can provoke a report and a manual ban must outlive that
-function getBanList(string $row): string {
+# The address ban list with the given bans added: expired rows go, and past the cap the oldest automatic ones, as any guest can provoke a report and a manual ban must outlive that
+function getBanList(string ...$rows): string {
     global $conf;
     [$hand, $auto] = [[], []];
     foreach (explode('||', (string)$conf['security']['blocker_ip']) as $val) {
@@ -988,8 +988,10 @@ function getBanList(string $row): string {
         if ($part[3] === _HACK) $auto[] = $val;
         else $hand[] = $val;
     }
-    if ((explode('|', $row, 4)[3] ?? '') === _HACK) $auto[] = $row;
-    else $hand[] = $row;
+    foreach ($rows as $row) {
+        if ((explode('|', $row, 4)[3] ?? '') === _HACK) $auto[] = $row;
+        else $hand[] = $row;
+    }
     return implode('||', array_merge($hand, array_slice($auto, -1000))).'||';
 }
 

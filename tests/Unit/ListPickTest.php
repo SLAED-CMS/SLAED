@@ -204,6 +204,66 @@ final class ListPickTest extends TestCase
         $this->assertMatchesRegularExpression('#^[0-9a-f.:]+/\d+\|0\|\d+\|_bann_info\|\|$#', $data['cfg']['security.php']['blocker_ip'], 'The stored ban has another shape');
     }
 
+    # The address field of a ban takes a list split by commas, spaces or lines, as its hint says: every entry is one ban, and one entry that is no address refuses the post whole
+    #[Test]
+    public function aBanListStoresEveryEntry(): void
+    {
+        $case = ['file' => 'admin/modules/security.php', 'func' => 'bansave', 'token' => true, 'server' => ['REMOTE_ADDR' => '203.0.113.7'],
+            'conf' => ['security' => ['blocker_ip' => '', 'blocker_user' => '', 'proxy' => '']]];
+        $data = $this->getProbe($case + ['post' => ['kind' => 'ip', 'time' => 1, 'cidr' => "198.51.100.0/24, 192.0.2.5\r\n2001:DB9:0:0::/32 2001:db9::/32"]]);
+        $this->assertFalse($data['warn'], 'The list was refused: '.$data['text']);
+        $rows = array_map(static fn(string $one): string => explode('|', $one)[0], array_values(array_filter(explode('||', $data['cfg']['security.php']['blocker_ip']))));
+        $this->assertSame(['198.51.100.0/24', '192.0.2.5/32', '2001:db9::/32'], $rows, 'The list is not one ban an entry');
+        $data = $this->getProbe($case + ['post' => ['kind' => 'ip', 'time' => 1, 'cidr' => '198.51.100.0/24, 192.0.2.300']]);
+        $this->assertTrue($data['warn'], 'A list with an entry that is no address was stored');
+        $this->assertSame([], $data['cfg'], 'A refused list wrote the configuration');
+    }
+
+    # The address fields of the access form take a list split by commas, spaces or lines, and one entry that is no address refuses the whole form, so a typo never lifts a limit
+    #[Test]
+    public function anAccessListRefusesAWrongEntry(): void
+    {
+        $case = ['file' => 'admin/modules/security.php', 'func' => 'passsave', 'token' => true, 'server' => ['REMOTE_ADDR' => '203.0.113.7'],
+            'conf' => ['security' => ['login' => '', 'password' => '', 'admin_ip' => '203.0.113.0/24', 'proxy' => '']]];
+        $data = $this->getProbe($case + ['post' => ['admin_ip' => "198.51.100.7, 203.0.113.0/24\r\n2001:DB8::/32", 'proxy' => '192.0.2.1']]);
+        $this->assertFalse($data['warn'], 'The lists were refused: '.$data['text']);
+        $this->assertSame(['198.51.100.7/32,203.0.113.0/24,2001:db8::/32', '192.0.2.1/32'],
+            [$data['cfg']['security.php']['admin_ip'], $data['cfg']['security.php']['proxy']], 'The lists are not stored an entry each');
+        foreach ([['admin_ip', '198.51.100.7, 203.0.113.300'], ['admin_ip', 'localhost'], ['proxy', 'proxy.example']] as [$field, $list]) {
+            $data = $this->getProbe($case + ['post' => [$field => $list]]);
+            $this->assertSame(['_error', true, []], [$data['text'], $data['warn'], $data['cfg']], 'The wrong list "'.$list.'" of '.$field.' was stored or cut');
+        }
+    }
+
+    # The address the access form is posted from, the posted list and proxy, and the address a refusal names, empty for a list that is stored
+    public static function getOwnLists(): array
+    {
+        $near = ['REMOTE_ADDR' => '203.0.113.7'];
+        $far = ['REMOTE_ADDR' => '198.51.100.1', 'HTTP_X_FORWARDED_FOR' => '203.0.113.7'];
+        return [
+            'own range' => [$near, '203.0.113.0/24', '', ''],
+            'empty list' => [$near, '', '', ''],
+            'own v6 address spelled long' => [['REMOTE_ADDR' => '2001:db8::7'], '2001:db8:0:0:0:0:0:7', '', ''],
+            'foreign range' => [$near, '198.51.100.0/24', '', '203.0.113.7'],
+            'own address behind the new proxy' => [$far, '203.0.113.0/24', '198.51.100.1', ''],
+            'the new proxy itself' => [$far, '198.51.100.1', '198.51.100.1', '203.0.113.7'],
+        ];
+    }
+
+    # A list of administrator addresses that would close the panel to the one who saves it is refused whole and names the address the panel would see after the save
+    #[Test]
+    #[DataProvider('getOwnLists')]
+    public function anAccessListWithoutTheOwnAddressIsRefused(array $server, string $list, string $proxy, string $addr): void
+    {
+        $data = $this->getProbe(['file' => 'admin/modules/security.php', 'func' => 'passsave', 'token' => true, 'server' => $server,
+            'conf' => ['security' => ['login' => '', 'password' => '', 'admin_ip' => '', 'proxy' => '']], 'post' => ['admin_ip' => $list, 'proxy' => $proxy]]);
+        if ($addr === '') {
+            $this->assertSame(['_succsave', false], [$data['text'], $data['warn']], 'The list "'.$list.'" was refused');
+            return;
+        }
+        $this->assertSame(['_sec_ipself '.$addr, true, []], [$data['text'], $data['warn'], $data['cfg']], 'The list "'.$list.'" was stored or named another address');
+    }
+
     # Every handler a row drop of a list posts to reads the rows of id[] after its token, the ones of Node, the users and the polls included
     #[Test]
     public function everyDropHandlerReadsIds(): void

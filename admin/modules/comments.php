@@ -374,8 +374,8 @@ function save(): void {
         $cont = [
             ...getPagerPost(),
             'reps' => getVar('post', 'reps', 'num', 5),
-            'letter' => getVar('post', 'letter', 'num', 50),
-            'edit' => getVar('post', 'edit', 'num', 600) * 60,
+            'letter' => getVar('post', 'letter', 'num', 100),
+            'edit' => getVar('post', 'edit', 'num', 10) * 60,
             'send' => getVar('post', 'send', 'num', 30),
             'sort' => getVar('post', 'sort', 'num'),
             'anonpost' => getVar('post', 'anonpost', 'num'),

@@ -431,13 +431,13 @@ class Comment {
         global $user;
         $mode = $this->getTargetMode($mod, $id);
         $ip = getIp();
+        $body = filterSourceText($body);
         $stop = $this->checkRules($mod, $body, $name, $ip, true);
         $last = $stop ? (string)end($stop) : '';
         if ($last !== '' || $mode === CommentMode::Disabled) return ['id' => 0, 'name' => $name, 'new' => false, 'error' => $last ?: _ERROR];
         if ($this->getReplyDepth($mod, $id, $pid) === null) return ['id' => 0, 'name' => $name, 'new' => false, 'error' => _COMMENTS_PARENT];
         $key = $this->getRequestKey($key);
         if ($key === false) return ['id' => 0, 'name' => $name, 'new' => false, 'error' => _COMMENTS_REPLAY];
-        $body = filterSourceText($body);
         $room = checkEditorTextRoom($body, 'comment.body') ?: $this->checkAttachNames($mod, $id, $body, '');
         if ($room !== '') return ['id' => 0, 'name' => $name, 'new' => false, 'error' => $room];
         if (is_user()) {
@@ -516,7 +516,7 @@ class Comment {
         if (!$head) return $out;
         if (!$head['allow']) return ['code' => 'denied'] + $out;
         $text = filterSourceText($body);
-        $stop = $this->checkRules($head['mod'], $body, '', '', false)
+        $stop = $this->checkRules($head['mod'], $text, '', '', false)
             ?: array_filter([checkEditorTextRoom($text, 'comment.body'), $this->checkAttachNames($head['mod'], $head['cid'], $text, $head['body'])]);
         if ($stop) return ['code' => 'rules', 'error' => array_values($stop)] + $out;
         $own = $this->setWriteBegin();
@@ -676,7 +676,7 @@ class Comment {
         return $done && $this->setWriteDone($own) ? '' : (string)_ERROR;
     }
 
-    # Apply the write rules of one comment and answer every refusal in submit order; a word limit of zero bounds no word, as otherwise every body would be refused
+    # Answer every refusal of the write rules for a text as stored, in submit order; the link ban finds a web address in it or a rendered link to another host, never mail
     public function checkRules(string $mod, string $body, string $name, string $addr, bool $isnew): array {
         $words = array_map(static fn(string $one): int => mb_strlen($one, 'UTF-8'), explode(' ', str_replace(["\n", "\r", "\t"], ' ', $body)));
         $long = $words ? max($words) : 0;
@@ -688,7 +688,10 @@ class Comment {
         if ($limit > 0 && $long > $limit) $stop[] = _CERROR2;
         if ($isnew && !is_user() && ($name === '' || $this->conf['anonpost'] == 0)) $stop[] = _CERROR3;
         if ($isnew && $wait > time()) $stop[] = sprintf(_CERROR5, $this->conf['send']);
-        if (!is_moder($mod) && (($this->conf['link'] == 1 && !is_user()) || $this->conf['link'] == 2) && stripos($body, 'http://') !== false) $stop[] = _CERROR9;
+        $ban = !is_moder($mod) && (($this->conf['link'] == 1 && !is_user()) || $this->conf['link'] == 2);
+        $html = $ban ? $this->prs->filterDoc($body, true, getCommentPlace($mod), 2, 'breaks') : '';
+        $link = $ban && (preg_match('#(?<![a-z])(?:https?|ftp)://|(?<![^\s*_~(])www\.#i', $body) || preg_match('#<a\b[^>]*?\shref\s*=\s*["\']?\s*(?://|https?:)#i', $html));
+        if ($link) $stop[] = _CERROR9;
         if ($isnew && checkCaptcha('comment')) $stop[] = _SECCODEINCOR;
         return $stop;
     }
@@ -946,7 +949,7 @@ class Comment {
         $sql = 'SELECT u.id, u.name, u.rank, u.email, u.website, u.avatar, u.regdate, u.origin, u.sig, u.viewmail, u.points, u.warnings, u.gender, u.votes, u.tvotes,'
             .' g.name AS gnam, g.rank AS grnk, g.color AS gclr, r.path FROM '.PREFIX_DB.'_users AS u'
             .' LEFT JOIN '.PREFIX_DB.'_routes AS r ON r.kind = \'user\' AND r.oid = u.id AND r.cur = 1'
-            .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points >= g.points))'
+            .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points > 0 AND u.points >= g.points))'
             .' WHERE u.id IN ('.implode(', ', $keys).') ORDER BY g.extra ASC, g.points ASC';
         $out = [];
         foreach ($this->db->getSqlRows($this->db->getSqlQuery($sql, $pars)) ?: [] as $row) {

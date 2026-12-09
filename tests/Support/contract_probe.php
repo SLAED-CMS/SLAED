@@ -123,7 +123,7 @@ function getProbeCommentRead(): array {
     $out['author'] = [];
     if ($uid) {
         $sql = 'SELECT u.id, u.name, u.rank, u.points, g.name AS gnam, g.rank AS grnk, g.color AS gclr FROM '.PREFIX_DB.'_users AS u'
-            .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points >= g.points))'
+            .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points > 0 AND u.points >= g.points))'
             .' WHERE u.id IN (:uid) ORDER BY g.extra ASC, g.points ASC';
         $was = [];
         foreach ($db->getSqlRows($db->getSqlQuery($sql, ['uid' => $uid])) ?: [] as $one) {
@@ -184,6 +184,21 @@ function getProbeCommentRead(): array {
     return $out;
 }
 
+# Build the comment class of the stand with its link ban set to the value given, 2 covering every author who moderates nothing
+function getProbeBanComment(string $on): Comment {
+    global $db, $prs, $pnt, $conf;
+    return new Comment($db, $prs, $pnt, ['comments' => ['link' => $on] + $conf['comments']] + $conf);
+}
+
+# Report which texts of a visitor the link ban refuses while it covers everyone, and that a switched-off ban refuses none
+function getProbeLinkBan(): array {
+    $cases =['plain' => 'probe text without an address', 'mail' => 'write to probe@example.com', 'local' => '[page](/index.php?name=voting)',
+        'scheme' => 'see https://spam.example', 'www' => 'see www.spam.example', 'code' => '`https://spam.example`', 'relative' => '[x](//spam.example)',
+        'reference' => "[x]: //spam.example\n\n[x]", 'entity' => '[x](h&#116;tps://spam.example)', 'bare' => '[x](https:spam.example)'];
+    $ban = fn(string $on, string $text): bool => in_array(_CERROR9, getProbeBanComment($on)->checkRules('voting', $text, 'Probe', '', false), true);
+    return array_map(fn(string $text): bool => $ban('2', $text), $cases) + ['off' => $ban('0', $cases['scheme'])];
+}
+
 # Report what the write path of the Comment class stores, counts and awards for every comment target, inside a transaction that is always rolled back
 # The registered run needs an account whose stored hash is_user() accepts, because the moderation state, the counter and the points event of a published add all depend on it
 function getProbeCommentWrite(bool $guest): array {
@@ -200,6 +215,7 @@ function getProbeCommentWrite(bool $guest): array {
         $user = [(string)$one['id'], (string)$one['name'], getUserToken((string)$one['password'])];
     }
     $out['uid'] = [$uid, is_user() ? $uid : 0];
+    $out['links'] = $guest ? getProbeLinkBan() : [];
     $ip = getIp();
     $stamp = $db->getSqlRow($db->getSqlQuery('SELECT NOW() AS now'));
     $out['skew'] = strtotime((string)$stamp['now']) - time();
@@ -263,6 +279,8 @@ function getProbeCommentWrite(bool $guest): array {
             'missing' => [$com->addComment('voting', 999999999, 'probe body', 'Probe')['error'], _ERROR],
             'off' => [$off ? $com->addComment('voting', intval($off['id']), 'probe body', 'Probe')['error'] : _ERROR, _ERROR],
             'noname' => [$guest ? $com->addComment('voting', $open, 'probe body', '')['error'] : _CERROR3, _CERROR3],
+            'tags' => [$com->addComment('voting', $open, '[usehtml][/usehtml]', 'Probe')['error'], _CERROR1],
+            'link' => [getProbeBanComment('2')->addComment('voting', $open, 'see https[usehtml]://spam.example', 'Probe')['error'], _CERROR9],
         ];
         $mark = $com->addComment('voting', $open, 'probe body for the flood window', 'Probe');
         $db->getSqlQuery('UPDATE '.PREFIX_DB.'_comment SET time = :now WHERE id = :id', ['now' => date('Y-m-d H:i:s'), 'id' => intval($mark['id'])]);
@@ -906,6 +924,12 @@ function getProbeRssView(): array {
     $out['badpage'] = str_contains(getRssView('ftp://feed.example.com/rss'), _RSS_PROBLEM);
     $out['badfiles'] = count(glob($dir.'/*') ?: []) - $count;
     $out['empty'] = str_contains(getRssView(''), _RSS_PROBLEM);
+    $conf['rss']['rss'] = 'Local|index.php?name=rss&op=feed|1||Plain|https://feed.example.com/rss.xml|1||Query|https://feed.example.com/rss?a=1&b=2|1||';
+    foreach (rss_select() as $one) {
+        $_POST['url'] = $one['value_attr'];
+        $out['select'][] = array_map(static fn(array $opt): bool => $opt['is_selected'], rss_select());
+    }
+    $_POST = [];
     return $out;
 }
 
@@ -1149,11 +1173,13 @@ if ($mode === 'statscookie') {
     $out['v2_keys'] = array_keys($state);
     $out['v2_depth'] = $state['sess']['depth'] ?? 0;
     $out['v2_isnew'] = $state['sess']['is_new'] ?? true;
+    $out['v2_back'] = $state['sess']['is_back'] ?? false;
     $out['v2_country'] = $state['country'];
     $_COOKIE[$conf['user_c'].'-stats'] = getProbeCookie(['v1', $sid, $now - 100, $now - 50, 4, 'DE', $now - 10, date('d.m.Y'), $iph]);
     $vone = updateStatsCookie(0);
     $out['v1_isnew'] = $vone['sess']['is_new'] ?? false;
     $out['v1_depth'] = $vone['sess']['depth'] ?? 0;
+    $out['v1_back'] = $vone['sess']['is_back'] ?? true;
 } elseif ($mode === 'stathit') {
     $_SERVER['REMOTE_ADDR'] = $argv[3] ?? '127.0.0.1';
     $rep = max(1, (int)($argv[4] ?? 1));
@@ -1175,10 +1201,10 @@ if ($mode === 'statscookie') {
     $_SERVER['HTTP_ACCEPT_LANGUAGE'] = 'ru';
     putenv('HTTP_USER_AGENT=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36');
     putenv('HTTP_REFERER=https://www.google.com/search?q=slaed');
-    updateStatsTrack('/', 0, ['sess' => ['is_new' => true, 'depth' => 1, 'duration' => 0], 'country' => 'DE']);
+    updateStatsTrack('/', 0, ['sess' => ['is_new' => true, 'is_back' => false, 'depth' => 1, 'duration' => 0, 'was' => null], 'country' => 'DE']);
     putenv('HTTP_REFERER');
-    updateStatsTrack('/index.php?name=voting', 0, ['sess' => ['is_new' => false, 'depth' => 2, 'duration' => 5], 'country' => 'DE']);
-    updateStatsTrack('/index.php?name=voting', 0, ['sess' => ['is_new' => true, 'depth' => 1, 'duration' => 0], 'country' => 'DE']);
+    updateStatsTrack('/index.php?name=voting', 0, ['sess' => ['is_new' => false, 'is_back' => true, 'depth' => 2, 'duration' => 5, 'was' => [1, 0]], 'country' => 'DE']);
+    updateStatsTrack('/index.php?name=voting', 0, ['sess' => ['is_new' => true, 'is_back' => true, 'depth' => 1, 'duration' => 0, 'was' => null], 'country' => 'DE']);
     updateStatsTrack('/index.php?name=voting', 3, ['sess' => null, 'country' => 'DE']);
     putenv('HTTP_USER_AGENT=Mozilla/5.0 AppleWebKit/537.36 (compatible; GPTBot/1.2; +https://openai.com/gptbot)');
     updateStatsTrack('/index.php?name=voting', 1, ['sess' => null, 'country' => 'DE']);

@@ -1085,10 +1085,11 @@
         var from = parts[0].substring(0, 2);
         var to = parts[1].substring(0, 2);
         var url = 'https://api.mymemory.translated.net/get';
+        var pair = '&langpair=' + encodeURIComponent(from + '|' + to) + (key ? '&key=' + encodeURIComponent(key) : '');
         var hasHTML = /<[^>]+>/.test(txt);
 
         if (!hasHTML) {
-            getJsonData(url + '?q=' + encodeURIComponent(txt) + '&langpair=' + encodeURIComponent(from + '|' + to))
+            getJsonData(url + '?q=' + encodeURIComponent(txt) + pair)
                 .then(function (res) {
                     var translated = ((res && res.responseData && res.responseData.translatedText) || txt)
                         .replace(/&nbsp;/g, ' ')
@@ -1123,7 +1124,7 @@
                 return;
             }
             var original = nodes[index].nodeValue.trim();
-            getJsonData(url + '?q=' + encodeURIComponent(original) + '&langpair=' + encodeURIComponent(from + '|' + to))
+            getJsonData(url + '?q=' + encodeURIComponent(original) + pair)
                 .then(function (res) {
                     if (res && res.responseData && res.responseData.translatedText) {
                         nodes[index].nodeValue = res.responseData.translatedText;

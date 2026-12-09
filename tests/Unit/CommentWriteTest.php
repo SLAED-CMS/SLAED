@@ -102,6 +102,15 @@ final class CommentWriteTest extends TestCase
         }
     }
 
+    # The link ban refuses a web address anywhere in the text and a rendered link to another host however it is written, and lets a mail address and a page of the site pass
+    #[Test]
+    public function theLinkBanFindsEveryLinkToAnotherHost(): void
+    {
+        $want = ['plain' => false, 'mail' => false, 'local' => false, 'scheme' => true, 'www' => true, 'code' => true, 'relative' => true, 'reference' => true,
+            'entity' => true, 'bare' => true, 'off' => false];
+        $this->assertSame($want, $this->getProbe('commentguest')['links']);
+    }
+
     # A second submit from one address inside the send window is refused, the marker written from the clock the rule measures with, so a drifting database clock still holds
     #[Test]
     public function secondSubmitInsideTheWindowIsRefused(): void

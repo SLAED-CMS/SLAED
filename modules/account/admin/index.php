@@ -188,7 +188,7 @@ function add(bool $fresh = false): void {
             $gender,
             $field
         ] = $db->getSqlRow($result) ?: setRedirect($afile.'.php?name=account', false, 302, _NONE_FOUND, true);
-        $warn = ($warn) ? explode('|', $warn) : [];
+        $warn = ($warn) ? array_map(fn($v) => htmlspecialchars_decode($v, ENT_QUOTES), explode('|', $warn)) : [];
     } else {
         $uid = getVar('post', 'uid', 'num', 0);
         $uname = getVar('post', 'uname', 'name', '');
@@ -490,7 +490,7 @@ function add(bool $fresh = false): void {
                 'itype' => 'text',
                 'input_id' => 'f-warn-'.$i,
                 'name_attr' => 'warn[]',
-                'value_attr' => empty($warn[$i]) ? '' : filterText((string)$warn[$i]),
+                'value_attr' => (!empty($warn[$i]) && is_string($warn[$i])) ? $warn[$i] : '',
                 'placeholder_text' => _UWARN.' - '.$a,
             ]),
         ];
@@ -584,8 +584,7 @@ function addsave(): void {
     $pdiff = trim(getVar('post', 'pdiff', 'raw', ''));
     $pnote = trim(getVar('post', 'pnote', 'raw', ''));
     $pkey = getVar('post', 'pkey', 'raw', '');
-    $warnvals = getVar('post', 'warn[]', 'num');
-    $warnings = is_array($warnvals) ? filterText(implode('|', str_replace('|', '', $warnvals))) : 0;
+    $warnings = implode('|', array_filter(array_map(fn($v) => is_string($v) ? str_replace('|', '', filterText($v)) : '', getVar('post', 'warn[]', 'raw')), 'strlen'));
     $access = getVar('post', 'access', 'num');
     $group = getVar('post', 'group');
     $birth = getVar('req', 'birth', 'date', null);
