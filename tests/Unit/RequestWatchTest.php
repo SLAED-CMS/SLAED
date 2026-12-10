@@ -189,6 +189,16 @@ final class RequestWatchTest extends TestCase
         $this->assertSame(['ran' => true, 'file' => true], $info['super_token']);
     }
 
+    # A note in a language without help lands beside the help of its section, so a section of the core never makes a folder in modules/
+    #[Test]
+    public function infoNoteStaysInFolderOfItsSection(): void
+    {
+        $where = $this->getProbe()['where'];
+        $this->assertSame(['admin/info/monitor/en.html'], $where['monitor']);
+        $this->assertSame(['admin/info/update/en.html'], $where['update']);
+        $this->assertSame(['modules/forum/admin/info/en.html'], $where['forum']);
+    }
+
     # A write of the site takes the token of a POST body alone, in the scope of its module: a token in the address or of a GET opens nothing
     #[Test]
     public function siteWriteTakesOnlyBodyToken(): void

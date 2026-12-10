@@ -20,7 +20,7 @@ if ($pwork === '') {
     exit;
 }
 if (!is_dir($pwork)) mkdir($pwork, 0777, true);
-define('BASE_DIR', $psite);
+define('BASE_DIR', $pwork.'/tree');
 define('PUBLIC_DIR', $psite.'/public');
 define('CACHE_DIR', $pwork.'/cache');
 define('CAPTCHA_DIR', $pwork.'/captcha');
@@ -181,6 +181,21 @@ try {
     };
     $pdone['data']['info'] = ['super_no_token' => $page(true, false), 'admin_token' => $page(false, true), 'admin_no_token' => $page(false, false)];
     $pdone['data']['info']['super_token'] = $page(true, true);
+    foreach (['admin/info/monitor', 'modules/forum/admin/info'] as $one) mkdir(BASE_DIR.'/'.$one, 0777, true);
+    file_put_contents(BASE_DIR.'/admin/info/monitor/ru.md', 'help');
+    file_put_contents(BASE_DIR.'/modules/forum/admin/info/ru.md', 'help');
+    $locale = 'en';
+    $saved = function(string $name): array {
+        $GLOBALS['psuper'] = $GLOBALS['ptoken'] = true;
+        $_GET = ['name' => $name];
+        $_POST = ['save_info' => '1', 'text' => 'note'];
+        ob_start();
+        setTplAdminInfoPage();
+        ob_get_clean();
+        return array_values(array_filter(['admin/info/'.$name.'/en.html', 'modules/'.$name.'/admin/info/en.html'], fn(string $v): bool => is_file(BASE_DIR.'/'.$v)));
+    };
+    $pdone['data']['where'] = ['monitor' => $saved('monitor'), 'update' => $saved('update'), 'forum' => $saved('forum')];
+    $locale = 'ru';
     setProbeLift($psite.'/core/security.php', 'checkSitePost', $pwork.'/lift_site.php');
     $site = function(string $method, array $post) {
         $GLOBALS['ptoken'] = true;

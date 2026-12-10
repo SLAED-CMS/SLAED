@@ -552,7 +552,7 @@ function setTplAdminInfoPage(array $data = []): void {
         } elseif ($fdoc($abase.'/'.$locale) !== '') {
             $base = $abase;
         } else {
-            $base = $mbase;
+            $base = is_dir(BASE_DIR.'/modules/'.$name) ? $mbase : $abase;
         }
     } else {
         $base = '';
