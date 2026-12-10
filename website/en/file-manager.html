@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"File Manager","description":"Manage the files of a SLAED CMS site: uploads and their rules, system files such as robots.txt and .htaccess, theme files, attachment templates and formats.","url":"https://slaed.info/file-manager.html","inLanguage":"en","dateModified":"2026-12-10T16:27:53+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"File Manager","description":"Manage the files of a SLAED CMS site: uploads and their rules, system files such as robots.txt and .htaccess, theme files, attachment templates and formats.","url":"https://slaed.info/file-manager.html","inLanguage":"en","dateModified":"2026-12-10T17:07:09+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"File Manager"}]}</script>
 </head>
 <body>
@@ -267,7 +267,7 @@
   <li>The proportions stay and nothing is cut: 6000 × 3000 within 4096 × 4096 becomes 4096 × 2048.</li>
   <li>The format stays. JPEG and WebP save at quality 85, AVIF at 60, PNG without loss.</li>
   <li>The rotation of a phone photo is applied to the picture itself.</li>
-  <li>The metadata goes, with the place of the shot and the camera. Only the colour profile of a JPEG stays.</li>
+  <li>The metadata goes, with the place of the shot and the camera. Only the color profile of a JPEG stays.</li>
   <li>An image within the limits is kept byte for byte.</li>
 </ul>
 <p>An animation larger than the limits is refused, because only one frame would be left. A very large photo may need more memory than PHP has: a 24-megapixel photo needs about 153 MB.</p>
@@ -420,7 +420,7 @@ error_page 502 504 /error.html;</code></pre></div>
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=93562b3c">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9030fa54">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

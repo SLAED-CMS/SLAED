@@ -1438,7 +1438,7 @@ define('_YEARLY','Yearly');
 define('_ADMIN_FILE','Name of the file to enter the administration department');
 define('_ADMIN_FILE_INFO','For safety, replace the standard name admin. Enter a new name without the ending «.php», for example %1$s. On saving, the site renames the file itself.');
 define('_ADMIN_FILE_ERR','The file was not renamed. Use only a-z, 0-9, _ and a hyphen, and a name that no other file of the root carries.');
-define('_ASEARCH','Enable the search query analyser?');
+define('_ASEARCH','Enable the search query analyzer?');
 define('_LTITLE','Use long titles?');
 define('_ADESC','Automatic description generation?');
 define('_DLETTER','Maximum number of characters in description');

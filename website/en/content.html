@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Content and content types","description":"Publish news, pages, files, FAQ, docs and your own sections in SLAED CMS: content types, states of a material, scheduling, quick edits and support desks.","url":"https://slaed.info/content.html","inLanguage":"en","dateModified":"2026-12-10T12:25:05+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Content and content types","description":"Publish news, pages, files, FAQ, docs and your own sections in SLAED CMS: content types, states of a material, scheduling, quick edits and support desks.","url":"https://slaed.info/content.html","inLanguage":"en","dateModified":"2026-12-10T17:07:09+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Content","item":"https://slaed.info/content.html"},{"@type":"ListItem","position":3,"name":"Content"}]}</script>
 </head>
 <body>
@@ -223,7 +223,7 @@
     <tr><td>Type</td><td>A section of the site and its rules. It has its own address, categories, fields and upload rules. A type is turned on and off as a whole.</td></tr>
     <tr><td>Material</td><td>One entry of a type: a news story, a page, a file, a question, a support request.</td></tr>
     <tr><td>Resource</td><td>A file or a link attached to a material in a role: a cover, a gallery, a download, a player source.</td></tr>
-    <tr><td>Extension</td><td>Extra behaviour of a type: a support desk, outside sources or events.</td></tr>
+    <tr><td>Extension</td><td>Extra behavior of a type: a support desk, outside sources or events.</td></tr>
     <tr><td>Profile</td><td>A ready definition of a type to start a new one from.</td></tr>
   </tbody>
 </table></div>
@@ -266,7 +266,7 @@
 </table></div>
 <p>The menu of a material in the list changes its state: <span class="sl-ui"><span>To drafts</span></span>, <span class="sl-ui"><span>Send to review</span></span>, <span class="sl-ui"><span>Publish</span></span>, <span class="sl-ui"><span>Disable</span></span>, <span class="sl-ui"><span>To the trash</span></span>. A material comes back from the trash disabled, so nothing goes public again by itself.</p>
 <p>To send a material to review or publish it, fill its required fields and attach the required resources. A draft may stay incomplete.</p>
-<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">Delete is final</p><p>Delete removes the material with its comments, favourites and files, and takes back the points for it. If you may need it again, put it in the trash.</p></div></div>
+<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">Delete is final</p><p>Delete removes the material with its comments, favorites and files, and takes back the points for it. If you may need it again, put it in the trash.</p></div></div>
 
 <h2 id="write-a-material"><span>Write a material</span><a class="sl-anchor" href="#write-a-material" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
 <p>Open <span class="sl-ui"><span>Add</span></span>. The form opens for the first type you moderate, and <span class="sl-ui"><span>Type</span></span> in the head switches to another. Save it as <span class="sl-ui"><span>Draft</span></span>, <span class="sl-ui"><span>Waiting for review</span></span> or <span class="sl-ui"><span>Published</span></span>. Draft is the default.</p>
@@ -317,7 +317,7 @@
   <tbody>
     <tr><td><span class="sl-ui"><span>General</span></span></td><td>The name, the title, the description and the <span class="sl-ui"><span>Extension</span></span></td></tr>
     <tr><td><span class="sl-ui"><span>List</span></span></td><td>Sorting, materials per page, the letter index, the <span class="sl-ui"><span>Allowed views</span></span> (<span class="sl-ui"><span>Cards</span></span>, <span class="sl-ui"><span>Compact</span></span>, <span class="sl-ui"><span>List</span></span>, <span class="sl-ui"><span>Accordion</span></span>, <span class="sl-ui"><span>Tiles</span></span>, <span class="sl-ui"><span>Rail</span></span>), the <span class="sl-ui"><span>Display mode</span></span> and the columns of blocks</td></tr>
-    <tr><td><span class="sl-ui"><span>Features</span></span></td><td>Categories, comments, ratings, favourites, surveys, home page, pinning, public submission, review, scheduling, related materials, tree</td></tr>
+    <tr><td><span class="sl-ui"><span>Features</span></span></td><td>Categories, comments, ratings, favorites, surveys, home page, pinning, public submission, review, scheduling, related materials, tree</td></tr>
     <tr><td><span class="sl-ui"><span>Submission</span></span></td><td><span class="sl-ui"><span>Who may submit</span></span>, <span class="sl-ui"><span>Publish without review</span></span>, notices and how many days a material of an author is shown</td></tr>
     <tr><td><span class="sl-ui"><span>Resources</span></span></td><td>The roles of files and links</td></tr>
     <tr><td><span class="sl-ui"><span>Integrations</span></span></td><td>Search, RSS, the sitemap and blocks</td></tr>
@@ -440,7 +440,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=93562b3c">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9030fa54">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

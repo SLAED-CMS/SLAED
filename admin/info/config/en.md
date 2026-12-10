@@ -22,7 +22,7 @@ The settings are split into 5 tabs by meaning, and the common button "Save" at t
 ---
 
 ## 1. General
-The basic system information and the behaviour of the site. The tab consists of six windows. The button "Save" under them writes all tabs of the form at once.
+The basic system information and the behavior of the site. The tab consists of six windows. The button "Save" under them writes all tabs of the form at once.
 
 **The window "Site"**:
 * **Site Name** — the main title of the project: required, up to 255 characters, without control characters. It is saved as written and checked the same way as in the site builder.
@@ -39,7 +39,7 @@ The basic system information and the behaviour of the site. The tab consists of 
 * **Site logo file** — a list of the files `.gif`, `.png`, `.jpg`, `.jpeg` and `.svg` from the folder `public/templates/YOUR_THEME/images/logos/`. The row **Site Logo** under it shows the chosen file. The form does not take a file that is not in the folder and names the field in a warning.
 * **Admin panel logo installation** — the same list from the folder `public/templates/admin/images/logos/`, and the row **Admin panel logo** shows the chosen file. If the file is not in the folder, the standard logo `slaed-logo-wordmark-gradient-blue.svg` is saved in place of a refusal.
 * **User editor** — the content editor for visitors and users (`config/global.php` → `editor.user`). This is the only place where it is chosen. The editor of an administrator is not set here, it is chosen in the profile of each administrator in the section "Administration". All editors, storage formats and the work with raw HTML are described below, in the part "Content editors".
-* **Syntax highlighting of code** — how the site shows code blocks in texts. "A standard method for PHP" colours the code with the means of PHP. "The standard method of PHP with the numbering" does the same and numbers the lines. "Library Syntax Highlighter" connects a highlighting script to the block and passes it the language of the block.
+* **Syntax highlighting of code** — how the site shows code blocks in texts. "A standard method for PHP" colors the code with the means of PHP. "The standard method of PHP with the numbering" does the same and numbers the lines. "Library Syntax Highlighter" connects a highlighting script to the block and passes it the language of the block.
 
 **The window "Sessions and cookies"**:
 * **Name Cookies for users** / **Name sessions for managers** — internal names for authorization. Equal names are not saved. If they match, the prefixes `user-` and `admin-` are added to them.

@@ -3,7 +3,7 @@
 The section **Ratings** sets where and how visitors rate from 1 to 5, and shows the log of votes. The settings are on the tab **Home**, the log is on the tab **Ratings**. Only an administrator with full access opens this section.
 
 > [!NOTE]
-> Content shows its rating as five stars. Profiles and forum topics show two buttons. "Bad" gives the rating 1, and the other button gives the rating 5. Ratings earn no points. What earns points is set in the section **Users Groups**, on the tab "Points".
+> Content shows its rating as five stars. Profiles and forum topics show two buttons. "Bad" gives the rating 1, and "Excellent" gives the rating 5. Ratings earn no points. What earns points is set in the section **Users Groups**, on the tab "Points".
 
 ---
 

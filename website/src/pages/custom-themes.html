@@ -4,7 +4,7 @@ nav: Custom themes
 head: Make a SLAED CMS theme: files, tokens and the site builder
 description: Make your own SLAED CMS theme: copy aurora, change the design tokens, keep the files the core needs, add a theme hook and sections for the site builder.
 summary: Copy aurora, change the tokens, keep the required files and add sections for the site builder.
-lead: A theme is a folder in public/templates/. The quickest way to a theme of your own is a copy of aurora with new colours, fonts and sizes.
+lead: A theme is a folder in public/templates/. The quickest way to a theme of your own is a copy of aurora with new colors, fonts and sizes.
 icon: palette
 keys: custom theme, theme development, css variables, design tokens, dark mode, light-dark, theme.json, site builder sections, theme hook
 -->
@@ -26,11 +26,11 @@ keys: custom theme, theme development, css variables, design tokens, dark mode, 
   </li>
   <li>
     <h3>Change the design</h3>
-    <p>Edit the block <code>:root</code> at the top of <code>assets/css/base.css</code>, down to the line <code>/* --- end tokens --- */</code>. See <a href="#colours-fonts-and-sizes">Colours, fonts and sizes</a>.</p>
+    <p>Edit the block <code>:root</code> at the top of <code>assets/css/base.css</code>, down to the line <code>/* --- end tokens --- */</code>. See <a href="#colors-fonts-and-sizes">Colors, fonts and sizes</a>.</p>
   </li>
   <li>
     <h3>Turn it on</h3>
-    <p>Choose the theme in <ui>Configuration</ui>, field <ui>Theme</ui>. Members can pick it in their profile when the section <a href="/users.html">Users</a> allows it.</p>
+    <p>Choose the theme in <ui>Preferences › General</ui>, field <ui>Theme</ui>. Members can pick it in their profile when the section <a href="/users.html">Users</a> allows it.</p>
   </li>
 </ol>
 
@@ -69,8 +69,8 @@ keys: custom theme, theme development, css variables, design tokens, dark mode, 
   presets.json     optional: ready pages of the site builder</sample>
 <p>A theme stands alone. It never includes a template or loads a file of another theme. The syntax of the templates is on <a href="/templates.html">Templates</a>.</p>
 
-<h2>Colours, fonts and sizes</h2>
-<p><code>base.css</code> starts with the fonts in <code>@font-face</code> and the block <code>:root</code>. The block holds the tokens: custom properties such as <code>--sl-bg</code>, <code>--sl-layout-container</code> and the colours of buttons and texts. Everything below the line <code>/* --- end tokens --- */</code> is the reset and the styles of elements.</p>
+<h2>Colors, fonts and sizes</h2>
+<p><code>base.css</code> starts with the fonts in <code>@font-face</code> and the block <code>:root</code>. The block holds the tokens: custom properties such as <code>--sl-bg</code>, <code>--sl-layout-container</code> and the colors of buttons and texts. Everything below the line <code>/* --- end tokens --- */</code> is the reset and the styles of elements.</p>
 <sample lang="css">:root {
   color-scheme: light dark;
   --sl-layout-container: 1320px;
@@ -78,8 +78,8 @@ keys: custom theme, theme development, css variables, design tokens, dark mode, 
   --sl-surface: light-dark(#f8f9fb, #151d2b);
 }</sample>
 <ul>
-  <li>A colour is written as <code>light-dark(light, dark)</code>. The switch of the colour scheme of the site picks one of the two.</li>
-  <li><code>theme.css</code> holds the components and reads only tokens, so a new colour or size is a change of one token.</li>
+  <li>A color is written as <code>light-dark(light, dark)</code>. The switch of the color scheme of the site picks one of the two.</li>
+  <li><code>theme.css</code> holds the components and reads only tokens, so a new color or size is a change of one token.</li>
   <li>Every <code>.css</code> file in <code>assets/css/</code> and every <code>.js</code> file in <code>assets/js/</code> is added to every page, after the files of <ui>Styles and scripts</ui> in <a href="/configuration.html">Configuration</a>.</li>
 </ul>
 <note kind="tip" title="See a change at once">The address of every style and script carries the version of its content. After you upload a changed file, save any setting in the panel, and the address changes. While you work on a theme, turn on <ui>Developer Mode?</ui> in Configuration.</note>
