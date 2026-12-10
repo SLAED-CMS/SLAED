@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Admin API","description":"Build the section of a SLAED CMS module in the panel: tabs, lists with actions and undo, form rows, messages and the help page, with examples.","url":"https://slaed.info/admin-api.html","inLanguage":"en","dateModified":"2026-12-10T13:17:56+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Admin API","description":"Build the section of a SLAED CMS module in the panel: tabs, lists with actions and undo, form rows, messages and the help page, with examples.","url":"https://slaed.info/admin-api.html","inLanguage":"en","dateModified":"2026-12-10T14:58:38+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Developers","item":"https://slaed.info/architecture.html"},{"@type":"ListItem","position":3,"name":"Admin API"}]}</script>
 </head>
 <body>
@@ -344,11 +344,11 @@
 </ul>
 
 <h2 id="the-help-page"><span>The help page</span><a class="sl-anchor" href="#the-help-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
-<p><code>setTplAdminInfoPage()</code> shows the help of the section on its last tab. It reads <code>modules/&lt;name&gt;/admin/info/&lt;code&gt;.md</code> in the language of the panel, such as <code>en.md</code>. There is no fallback to another language: without the file of the language of the panel the tab shows <span class="sl-ui"><span>No info</span></span>.</p>
+<p><code>setTplAdminInfoPage()</code> shows the help of the section on its last tab. It reads <code>modules/&lt;name&gt;/admin/info/&lt;code&gt;.md</code> in the language of the panel, such as <code>de.md</code>. Without that file it shows <code>en.md</code> of the same folder. Without both the tab shows <span class="sl-ui"><span>No info</span></span>.</p>
 <ul>
-  <li>Write the help in all six languages. A language without its file shows <span class="sl-ui"><span>No info</span></span>.</li>
+  <li>Write the help in English at least. A language without its own file shows the English help.</li>
   <li>The help describes the section as it is. The style is on <a href="/writing.html">Writing</a>.</li>
-  <li>With <span class="sl-ui"><span>Activate the editor of the Department of information?</span></span> on in <a href="/configuration.html#panel">Configuration</a>, an administrator with full access edits the help right on its tab.</li>
+  <li>With <span class="sl-ui"><span>Activate the editor of the Department of information?</span></span> on in <a href="/configuration.html#panel">Configuration</a>, an administrator with full access edits the help right on its tab. An edit of the English help shown for another language is saved as the file of that language, and <code>en.md</code> stays as it was.</li>
 </ul>
       </div>
       <footer class="sl-doc-foot">
@@ -410,7 +410,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=2285caf8">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=79438579">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

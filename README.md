@@ -218,7 +218,7 @@ Confirmed current behavior:
 ```text
 SLAED/                      # Project root, uploaded to the server as a whole
 ├── admin/                  # Administration panel
-│   ├── info/               # Help for the core pages of the panel, in Russian
+│   ├── info/               # Help for the core pages of the panel, in English and Russian
 │   ├── lang/               # Texts of the panel in six languages
 │   ├── modules/            # The 22 core pages of the panel
 │   ├── index.php           # Panel runtime, entered from public/admin.php

@@ -199,6 +199,18 @@ final class RequestWatchTest extends TestCase
         $this->assertSame(['modules/forum/admin/info/en.html'], $where['forum']);
     }
 
+    # The help shows in the language of the panel, else in English, else says there is none; a note of another language never overwrites the English file
+    #[Test]
+    public function infoFallsBackToEnglish(): void
+    {
+        $lang = $this->getProbe()['lang'];
+        $this->assertTrue($lang['own']);
+        $this->assertTrue($lang['english']);
+        $this->assertTrue($lang['none']);
+        $this->assertSame([true, 'english help'], $lang['saved']);
+        $this->assertTrue($lang['after']);
+    }
+
     # A write of the site takes the token of a POST body alone, in the scope of its module: a token in the address or of a GET opens nothing
     #[Test]
     public function siteWriteTakesOnlyBodyToken(): void

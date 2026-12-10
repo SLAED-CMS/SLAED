@@ -169,7 +169,7 @@ switch ($op) {
   <li><code>getTplAdminTabs()</code> draws the tabs on top of the section.</li>
   <li>The form carries a token of the scope <code>notes</code>. <code>checkAdminPost('notes')</code> accepts only a POST with that token and writes the action to the log of the panel.</li>
   <li><code>setRedirect()</code> returns to the section and shows the message.</li>
-  <li><code>setTplAdminInfoPage()</code> shows <code>admin/info/&lt;code&gt;.md</code> in the language of the panel.</li>
+  <li><code>setTplAdminInfoPage()</code> shows <code>admin/info/&lt;code&gt;.md</code> in the language of the panel, and <code>admin/info/en.md</code> when that language has no file.</li>
 </ul>
 <p>More helpers of the panel are on <a href="/admin-api.html">Admin API</a>.</p>
 

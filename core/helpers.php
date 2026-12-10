@@ -558,8 +558,9 @@ function setTplAdminInfoPage(array $data = []): void {
         $base = '';
     }
     $path = $fdoc($base.'/'.$locale);
+    $from = ($path !== '') ? $path : $fdoc($base.'/en');
     if ($path === '') $path = $base.'/'.$locale.'.html';
-    $text = file_exists($path) ? (string)file_get_contents($path) : _NO_INFO;
+    $text = ($from !== '') ? (string)file_get_contents($from) : _NO_INFO;
     $doc = $text;
     $alert = '';
     if ($edit && getVar('post', $save, 'num', 0)) {

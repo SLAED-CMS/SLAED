@@ -195,6 +195,25 @@ try {
         return array_values(array_filter(['admin/info/'.$name.'/en.html', 'modules/'.$name.'/admin/info/en.html'], fn(string $v): bool => is_file(BASE_DIR.'/'.$v)));
     };
     $pdone['data']['where'] = ['monitor' => $saved('monitor'), 'update' => $saved('update'), 'forum' => $saved('forum')];
+    mkdir(BASE_DIR.'/admin/info/logs', 0777, true);
+    file_put_contents(BASE_DIR.'/admin/info/logs/ru.md', 'russian help');
+    file_put_contents(BASE_DIR.'/admin/info/logs/en.md', 'english help');
+    $shown = function(string $lang, string $name, bool $save = false): string {
+        $GLOBALS['locale'] = $lang;
+        $_GET = ['name' => $name];
+        $_POST = $save ? ['save_info' => '1', 'text' => 'german note'] : [];
+        ob_start();
+        setTplAdminInfoPage();
+        return (string)ob_get_clean();
+    };
+    $pdone['data']['lang'] = [
+        'own' => str_contains($shown('ru', 'logs'), 'russian help'),
+        'english' => str_contains($shown('de', 'logs'), 'english help'),
+        'none' => str_contains($shown('de', 'groups'), _NO_INFO),
+    ];
+    $shown('de', 'logs', true);
+    $pdone['data']['lang']['saved'] = [is_file(BASE_DIR.'/admin/info/logs/de.html'), (string)file_get_contents(BASE_DIR.'/admin/info/logs/en.md')];
+    $pdone['data']['lang']['after'] = str_contains($shown('de', 'logs'), 'german note');
     $locale = 'ru';
     setProbeLift($psite.'/core/security.php', 'checkSitePost', $pwork.'/lift_site.php');
     $site = function(string $method, array $post) {

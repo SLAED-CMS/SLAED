@@ -155,9 +155,9 @@ keys: admin panel api, admin section, admin list, data table, bulk actions, undo
 </ul>
 
 <h2>The help page</h2>
-<p><code>setTplAdminInfoPage()</code> shows the help of the section on its last tab. It reads <code>modules/&lt;name&gt;/admin/info/&lt;code&gt;.md</code> in the language of the panel, such as <code>en.md</code>. There is no fallback to another language: without the file of the language of the panel the tab shows <ui>No info</ui>.</p>
+<p><code>setTplAdminInfoPage()</code> shows the help of the section on its last tab. It reads <code>modules/&lt;name&gt;/admin/info/&lt;code&gt;.md</code> in the language of the panel, such as <code>de.md</code>. Without that file it shows <code>en.md</code> of the same folder. Without both the tab shows <ui>No info</ui>.</p>
 <ul>
-  <li>Write the help in all six languages. A language without its file shows <ui>No info</ui>.</li>
+  <li>Write the help in English at least. A language without its own file shows the English help.</li>
   <li>The help describes the section as it is. The style is on <a href="/writing.html">Writing</a>.</li>
-  <li>With <ui>Activate the editor of the Department of information?</ui> on in <a href="/configuration.html#panel">Configuration</a>, an administrator with full access edits the help right on its tab.</li>
+  <li>With <ui>Activate the editor of the Department of information?</ui> on in <a href="/configuration.html#panel">Configuration</a>, an administrator with full access edits the help right on its tab. An edit of the English help shown for another language is saved as the file of that language, and <code>en.md</code> stays as it was.</li>
 </ul>
