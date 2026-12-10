@@ -6,7 +6,7 @@ Every group has a color and a rank. The color paints the name of the group and t
 
 A member belongs to every step of the ladder whose threshold they have reached. The highest of them gives them its rank and color. While a member has 0 points, they stand on no step. A step with the threshold 0 comes with the first point. If a member is assigned to a special group, the site shows the rank and the color of that group.
 
-A group can limit the entry to a module. For that a module in the section "Modules" has the field "Users Group". Groups are also marked in the rights of categories on the inner tab "Access", and in the submission of Node content in the fields "Who may submit" and "Publish without review". One rule works everywhere. Membership lets a user into a special group, and the reached threshold lets a user into a point group. A member with 0 points passes into no point group, even one with the threshold 0.
+A group can limit the entry to a module. For that a module in the section "Modules" has the field "Users of the group". Groups are also marked in the rights of categories on the inner tab "Access", and in the submission of Node content in the fields "Who may submit" and "Publish without review". One rule works everywhere. Membership lets a user into a special group, and the reached threshold lets a user into a point group. A member with 0 points passes into no point group, even one with the threshold 0.
 
 Only an administrator with full access opens this section.
 
@@ -25,10 +25,10 @@ An empty list is not shown. While there is no group at all, the tab shows an emp
 
 * **Threshold** — the number of points from which a member enters the group. A special group shows the mark "Special" in this place, and its list line is dashed: such groups have no sequence. On a narrow screen only the icon of the mark stays.
 * **Rank and name** — the rank of the group and its name in the color of the group, with the description under them. The name leads to the form of the group. The panel adjusts the brightness of the color of the name so that it reads in both the light and the dark theme, and the saved color does not change.
-* **Members** — the link "Participants: N" leads to the list of users. For a special group these are its members, for a point group everyone with at least the threshold of points and more than zero. The bar under the link shows the number of members against the largest group. A group without members shows "Empty — no members".
+* **Members** — the link "Members: N" leads to the list of users. For a special group these are its members, for a point group everyone with at least the threshold of points and more than zero. The bar under the link shows the number of members against the largest group. A group without members shows "Empty — no members".
 * **Options** — "Full editing" and deleting the group. Before deleting, the panel asks for a confirmation.
 
-A deleted group cannot be brought back. The members of a special group stay on the site without it. If the group limited the entry to a module, the field "Users Group" of that module is reset to "No". After deleting, the panel answers "The object was deleted successfully."
+A deleted group cannot be brought back. The members of a special group stay on the site without it. If the group limited the entry to a module, the field "Users of the group" of that module is reset to "No". After deleting, the panel answers "The object was deleted successfully."
 
 ---
 
@@ -93,7 +93,7 @@ Below is the table of the actions that earn points. Each action has three number
 * **Period** — the length of a sliding window in seconds, from 60 to 31536000. A day is written as 86400.
 * **Limit** — how many times this action counts for one user in a period, from 1 to 10000. When the limit is used up, the action works as usual but brings no points.
 
-The period and the number of awards go as a pair. Either both are zero (no limit), or both are positive. A save with a value that is not allowed is refused whole, and the screen shows the saved rules again. The panel then answers "The value of the Points isn't numeric. Go back and fix it." If it answers "An error occurred while writing the file!", the file `config/points.php` is closed for writing.
+The period and the number of awards go as a pair. Either both are zero (no limit), or both are positive. A save with a value that is not allowed is refused whole, and the screen shows the saved rules again. The panel then answers "The points value is not a number!" If it answers "An error occurred while writing the file!", the file `config/points.php` is closed for writing.
 
 The table holds thirteen actions. These are "Publication of a material or a topic", "Comment or reply", "Counted view", "Counted download", "Counted visit of an external link", "Vote in a poll" and "Adding to favorites". Besides them, the table has "Message or request", "Recommendation of the site", "Registration", "Counted login", "Confirmed useful report" and "Completed moderator action". A manual correction of the administrator is not set in the table. The administrator sets its sum in the form of the user.
 

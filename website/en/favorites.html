@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Favorites","description":"Users of a SLAED CMS site bookmark materials and forum topics with a star. See what they save, delete bookmarks and set the limit per user.","url":"https://slaed.info/favorites.html","inLanguage":"en","dateModified":"2026-12-10T12:14:11+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Favorites","description":"Users of a SLAED CMS site bookmark materials and forum topics with a star. See what they save, delete bookmarks and set the limit per user.","url":"https://slaed.info/favorites.html","inLanguage":"en","dateModified":"2026-12-10T17:52:21+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Favorites"}]}</script>
 </head>
 <body>
@@ -108,7 +108,7 @@
         <li><a href="/content.html">Content</a></li>
         <li><a href="/writing.html">Writing</a></li>
         <li><a href="/forum.html">Forum</a></li>
-        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/surveys.html">Polls</a></li>
         <li><a href="/site-search.html">Site search</a></li>
         <li><a href="/rss.html">RSS</a></li>
         <li><a href="/sitemap.html">Sitemap</a></li>
@@ -204,8 +204,8 @@
 
 <h2 id="preferences"><span>Preferences</span><a class="sl-anchor" href="#preferences" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
 <ul>
-  <li><span class="sl-ui"><span>Activate favorites?</span></span> is the main switch. With <span class="sl-ui"><span>No</span></span> the star and the page <span class="sl-ui"><span>Favorites</span></span> disappear from the whole site. Saved bookmarks stay.</li>
-  <li><span class="sl-ui"><span>The maximum</span></span> is the limit of bookmarks of one user, 500 by default. A full user gets a hint on the star instead of a new bookmark.</li>
+  <li><span class="sl-ui"><span>Enable favorites?</span></span> is the main switch. With <span class="sl-ui"><span>No</span></span> the star and the page <span class="sl-ui"><span>Favorites</span></span> disappear from the whole site. Saved bookmarks stay.</li>
+  <li><span class="sl-ui"><span>Maximum number</span></span> is the limit of bookmarks of one user, 500 by default. A full user gets a hint on the star instead of a new bookmark.</li>
 </ul>
 
 <h2 id="what-the-user-sees"><span>What the user sees</span><a class="sl-anchor" href="#what-the-user-sees" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
@@ -275,7 +275,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9030fa54">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=1f0616db">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

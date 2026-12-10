@@ -5,5 +5,5 @@
 # Website: slaed.net
 
 define('_CONTACT','Contact info');
-define('_FBMAILSENT','Thank you, mail has been sent!');
+define('_FBMAILSENT','Thank you, your message has been sent!');
 define('_TO','To');

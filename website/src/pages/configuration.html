@@ -9,7 +9,7 @@ icon: gear
 keys: configuration, settings, site name, site url, time zone, maintenance mode, https redirect, www redirect, open graph, schema.org, multilingual, geoip, cache, editor
 -->
 <h2>How the section works</h2>
-<p>The settings are spread over tabs: <ui>General</ui>, <ui>SEO</ui>, <ui>Localization</ui>, <ui>Censure</ui> and <ui>Optimization</ui>. One <ui>Save</ui> button at the bottom saves all of them. <ui>Replacements</ui> is a separate page with its own form.</p>
+<p>The settings are spread over tabs: <ui>General</ui>, <ui>SEO</ui>, <ui>Localization</ui>, <ui>Censorship</ui> and <ui>Optimization</ui>. One <ui>Save</ui> button at the bottom saves all of them. <ui>Replacements</ui> is a separate page with its own form.</p>
 <ul>
   <li><b>Find a setting.</b> The field <ui>Find a setting</ui> in the header searches the names of all fields. A hit opens its tab and puts the cursor into the field. The <kbd>/</kbd> key jumps into it.</li>
   <li><b>Checks.</b> A wrong value stops the save. A summary at the top links to each wrong field, also on other tabs. A dot marks a tab with changes.</li>
@@ -22,13 +22,13 @@ keys: configuration, settings, site name, site url, time zone, maintenance mode,
 <table>
   <thead><tr><th>Field</th><th>What it sets</th></tr></thead>
   <tbody>
-    <tr><td><ui>Site Name</ui></td><td>The name of the site. Required, up to 255 characters.</td></tr>
+    <tr><td><ui>Site name</ui></td><td>The name of the site. Required, up to 255 characters.</td></tr>
     <tr><td><ui>Site URL</ui></td><td>The full address with the scheme, such as <code>https://example.com</code>.</td></tr>
     <tr><td><ui>Description</ui></td><td>A short line about the site. Required. The title of the home page shows it when it is not longer than 60 characters. The RSS feed shows it too.</td></tr>
-    <tr><td><ui>Administrator Email</ui></td><td>The sender of the mail of the site. Security notices arrive at it.</td></tr>
-    <tr><td><ui>The module loaded on the main page</ui></td><td>What the home page shows. With several marked, it shows a random one.</td></tr>
-    <tr><td><ui>The global system time</ui></td><td>The time zone. The site and the panel show dates in it.</td></tr>
-    <tr><td><ui>Close the site on prevention?</ui></td><td>Maintenance mode. Visitors see a message and the code 503. A signed-in administrator sees the site as usual.</td></tr>
+    <tr><td><ui>Administrator E-Mail</ui></td><td>The sender of the mail of the site. Security notices arrive at it.</td></tr>
+    <tr><td><ui>Home page module</ui></td><td>What the home page shows. With several marked, it shows a random one.</td></tr>
+    <tr><td><ui>Global system time</ui></td><td>The time zone. The site and the panel show dates in it.</td></tr>
+    <tr><td><ui>Close the site for maintenance?</ui></td><td>Maintenance mode. Visitors see a message and the code 503. A signed-in administrator sees the site as usual.</td></tr>
   </tbody>
 </table>
 <h3>Appearance</h3>
@@ -52,7 +52,7 @@ keys: configuration, settings, site name, site url, time zone, maintenance mode,
 <table>
   <thead><tr><th>Interval</th><th>Default</th><th>What refreshes</th></tr></thead>
   <tbody>
-    <tr><td>Live blocks of the site</td><td>10 s</td><td>The blocks of users and surveys. 0 turns it off.</td></tr>
+    <tr><td>Live blocks of the site</td><td>10 s</td><td>The blocks of users and polls. 0 turns it off.</td></tr>
     <tr><td>Live blocks of the panel</td><td>10 s</td><td>The <ui>System state</ui> of the home page, Monitoring and Statistics.</td></tr>
     <tr><td>Notifications</td><td>60 s</td><td>The bell, the queues and the counter of private messages.</td></tr>
   </tbody>
@@ -62,7 +62,7 @@ keys: configuration, settings, site name, site url, time zone, maintenance mode,
   <li><ui>Administrator notes</ui> is a notepad that all administrators see on the home page of the panel.</li>
   <li>A link to a service that checks IP addresses. Every IP in the lists becomes a link to it.</li>
   <li>The number of columns of the module cards on the home page of the panel.</li>
-  <li>With <ui>Activate the editor of the Department of information?</ui> on, an administrator with full access edits the help of a section on its <ui>Help</ui> tab.</li>
+  <li>With <ui>Enable the help page editor?</ui> on, an administrator with full access edits the help of a section on its <ui>Help</ui> tab.</li>
 </ul>
 <h3>Debugging</h3>
 <ul>
@@ -74,7 +74,7 @@ keys: configuration, settings, site name, site url, time zone, maintenance mode,
 <h2>SEO</h2>
 <h3>Titles and description</h3>
 <ul>
-  <li><ui>Symbol separating titles and headings</ui>, such as <code>-</code> or <code>|</code>.</li>
+  <li><ui>Title separator</ui>, such as <code>-</code> or <code>|</code>.</li>
   <li>The longest description of a page in characters.</li>
   <li><ui>Use long titles?</ui> With it on, the title of a page holds the material, the category, the module and the name of the site. With it off, only the name of the page.</li>
   <li><ui>Automatic description generation?</ui></li>
@@ -99,9 +99,9 @@ keys: configuration, settings, site name, site url, time zone, maintenance mode,
 <h2>Localization</h2>
 <h3>Language</h3>
 <ul>
-  <li><ui>Select the Language for your Site</ui> is the main language.</li>
-  <li><ui>Activate Multilingual features?</ui> lets visitors switch the language. A material with a language set shows only in that language.</li>
-  <li><ui>Display flags instead of a dropdown box?</ui></li>
+  <li><ui>Default language</ui> is the main language.</li>
+  <li><ui>Enable multilingual features?</ui> lets visitors switch the language. A material with a language set shows only in that language.</li>
+  <li><ui>Show flags instead of a drop-down list?</ui></li>
   <li>The automatic language sends a first-time visitor to the language of their country. It needs the country detection below. Search bots are never redirected.</li>
 </ul>
 <h3>GeoIP</h3>
@@ -112,12 +112,12 @@ keys: configuration, settings, site name, site url, time zone, maintenance mode,
   <li>A test IP shows what the databases know about an address.</li>
 </ul>
 
-<h2>Censure</h2>
+<h2>Censorship</h2>
 <p>Replaces forbidden words in the texts of visitors and users. The texts of administrators stay as they are.</p>
 <ul>
-  <li><ui>Censor Mode</ui> turns the filter on or off.</li>
+  <li><ui>Censorship mode</ui> turns the filter on or off.</li>
   <li>The replacement, such as <code>***</code>, up to 10 characters.</li>
-  <li><ui>The forbidden words</ui>, separated by commas without spaces.</li>
+  <li><ui>Forbidden words</ui>, separated by commas without spaces.</li>
 </ul>
 <p>A word is replaced inside other words too. Latin letters match in any case. Cyrillic letters match only in the same case, so add both forms.</p>
 

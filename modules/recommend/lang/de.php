@@ -11,5 +11,5 @@ define('_INTSENT','interessant und wollte sie Ihnen empfehlen.');
 define('_INTSITE','Interessante Webseite');
 define('_OURSITE','fand diese Webseite');
 define('_RECOMMTITLE','Diese Webseite weiterempfehlen');
-define('_THANKSREC','Vielen Dank f&#252;r Ihre Weiterempfehlung!');
+define('_THANKSREC','Vielen Dank für Ihre Weiterempfehlung!');
 define('_YOURFRIEND','Ihr Freund');

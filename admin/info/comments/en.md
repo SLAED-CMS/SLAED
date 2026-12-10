@@ -55,8 +55,8 @@ The rows brought by a filter, a tab or a page of the pager come in one after ano
 ## 2. Moderation
 
 Comments sent to premoderation. This happens when:
-* The content has "With control of moderator" chosen in its field "Comments".
-* A guest left the comment, and the field "Allow Anonymous to Post?" has "With control of moderator" chosen.
+* The content has "With moderator review" chosen in its field "Comments".
+* A guest left the comment, and the field "Allow guests to post?" has "With moderator review" chosen.
 * The author has "Yes" in the field "Have a moderator check the user's messages?" of their user form in the panel.
 
 A comment of an administrator with full access or of an administrator of this module is published at once.
@@ -79,20 +79,20 @@ All fields lie in one window, "General". The button "Save" writes them at once a
 * **Sorting** — the order of comments on the site and in the lists of this section. "Ascending" puts the old ones on top, "Descending" the new ones.
 
 **Limits and spam protection:**
-* **Maximum number of characters in a word** — the **longest** word of the post is checked, and characters are counted, not bytes. The site refuses a post with a longer word with the words "You have entered too long word!" The value `0` removes the limit.
-* **The period you are editing a message the user, in minutes** — how much time the author has for quick editing of their comment on the site, counted from the moment of sending. With `0` the author cannot edit their comment.
-* **The minimum period of time between publications, in seconds** — flood control. The site takes the time of the last comment from the same IP address and does not take a new one from this address until the period ends. The value `0` removes the limit.
-* **Allow Anonymous to Post?** — "Deactivate" forbids guests to write, "With control of moderator" sends their comments to the tab "Moderation", and "Without control by moderator" publishes them at once.
+* **Maximum number of characters in a word** — the **longest** word of the post is checked, and characters are counted, not bytes. The site refuses a post with a longer word with the words "You have entered a word that is too long!" The value `0` removes the limit.
+* **Time a user may edit a message, in minutes** — how much time the author has for quick editing of their comment on the site, counted from the moment of sending. With `0` the author cannot edit their comment.
+* **Minimum interval between posts, in seconds** — flood control. The site takes the time of the last comment from the same IP address and does not take a new one from this address until the period ends. The value `0` removes the limit.
+* **Allow guests to post?** — "Deactivate" forbids guests to write, "With moderator review" sends their comments to the tab "Moderation", and "Without moderator review" publishes them at once.
 
 **Links:**
 
 > [!CAUTION]
 > The bans do not apply to an administrator with full access and to the administrators of the module concerned.
 
-* **Prohibition of publication of the references** — "No" allows links. "Only anonymous users" refuses a post of a guest with a link. "All users" refuses such a post from both a guest and a user. The author sees the refusal "Placement of the links in the comments is prohibited!" The ban finds the address of a site anywhere in the text, even in a code block. That is an address with `http://`, `https://` or `ftp://` and an address that starts with `www.`. The ban finds a Markdown link to another site however it is written. A link to a page of this site written from the root, such as `[News](/index.php?name=news)`, passes. The ban does not touch an e-mail address.
+* **Ban on posting links** — "No" allows links. "Guests only" refuses a post of a guest with a link. "All users" refuses such a post from both a guest and a user. The author sees the refusal "Links in comments are not allowed!" The ban finds the address of a site anywhere in the text, even in a code block. That is an address with `http://`, `https://` or `ftp://` and an address that starts with `www.`. The ban finds a Markdown link to another site however it is written. A link to a page of this site written from the root, such as `[News](/index.php?name=news)`, passes. The ban does not touch an e-mail address.
 
 **Notices and interface:**
-* **Notify administrator of new additions?** — the letter goes to the administrators who subscribed to notices and have access to the module concerned. The letter **is queued**, not sent during the request, so the visitor does not wait for the mail server. The scheduler job `maildrain` delivers it.
+* **Notify administrators of new submissions?** — the letter goes to the administrators who subscribed to notices and have access to the module concerned. The letter **is queued**, not sent during the request, so the visitor does not wait for the mail server. The scheduler job `maildrain` delivers it.
 * **Show the private message button?** — an item in the menu of the author of a comment. It shows only for a registered author and only while private messages are on.
 * **Show the user profile button?** — the item shows only for a registered author.
 * **Show the button to the user's website?** — the item shows if the author gave a site in the profile.
@@ -186,5 +186,5 @@ A number field of the settings takes only a number within its limits. The form d
 | Page numbers in the pager of the site | 0 | 20 |
 | Replies shown under one comment | 1 | 100 |
 | Maximum number of characters in a word | 0 | 1000 |
-| The period you are editing a message the user, in minutes | 0 | 525600 |
-| The minimum period of time between publications, in seconds | 0 | 86400 |
+| Time a user may edit a message, in minutes | 0 | 525600 |
+| Minimum interval between posts, in seconds | 0 | 86400 |

@@ -4,14 +4,14 @@
 # License: MIT
 # Website: slaed.net
 
-define('_FO_1','Ilo&#347;&#263; temat&#243;w na stron&#281;');
-define('_FO_10','Powiadom autor&#243;w tym forum o nowych wiadomo&#347;ciach?');
-define('_FO_2','Minimalna ilo&#347;&#263; wiadomo&#347;ci w popularnym w&#261;tku');
-define('_FO_5','Forum, u&#380;ywane jako kosz');
-define('_FO_6','Dzia&#322;a w przypadku instalowania odpowiednich praw w kategoriach.');
-define('_FO_7','Zezwalaj na publikowanie, edytowanie i usuwanie post&#243;w i temat&#243;w na forum?');
-define('_FO_8','Aktywacja formularza szybkiego reagowania?');
-define('_FO_9','Wy&#347;wietla dat&#281; ostatniej edycji do wiadomo&#347;ci?');
+define('_FO_1','Liczba tematów na stronie');
+define('_FO_10','Powiadamiać autorów tematów o nowych wiadomościach?');
+define('_FO_2','Minimalna liczba wiadomości w popularnym temacie');
+define('_FO_5','Forum używane jako kosz');
+define('_FO_6','Działa, gdy w kategoriach ustawiono odpowiednie prawa.');
+define('_FO_7','Zezwalać na publikowanie, edytowanie i usuwanie wiadomości i tematów na forum?');
+define('_FO_8','Aktywować formularz szybkiej odpowiedzi?');
+define('_FO_9','Wyświetlać datę ostatniej edycji wiadomości?');
 define('_FORUM_BUTTONS','Przyciski użytkownika');
 define('_FORUM_LISTS','Tematy i listy');
 define('_FORUM_POST','Publikowanie');

@@ -24,7 +24,7 @@ The button "Save" writes all tabs at once and keeps the same tab open. On succes
 
 ## Setting up a field
 
-Each field is a folded block across the full width. Its header shows the title of the field, the type, the key and the position, and at the right the marks "Is obligatory to filling", "Allow several values" and "Active". A click on the header or on the sign "+" at its right opens the rows of the block, with the label at the left and the value at the right, and the browser remembers the choice. The last block, marked "Add", is empty and serves a new field. It creates nothing while its key and title are both empty. One save adds one field on a tab. After a save with an error the blocks are shown open. The fields of a block:
+Each field is a folded block across the full width. Its header shows the title of the field, the type, the key and the position, and at the right the marks "Required", "Allow several values" and "Active". A click on the header or on the sign "+" at its right opens the rows of the block, with the label at the left and the value at the right, and the browser remembers the choice. The last block, marked "Add", is empty and serves a new field. It creates nothing while its key and title are both empty. One save adds one field on a tab. After a save with an error the blocks are shown open. The fields of a block:
 
 | Field | What it sets |
 |---|---|
@@ -36,9 +36,9 @@ Each field is a folded block across the full width. Its header shows the title o
 | **Lower limit** and **Upper limit** | The meaning depends on the type, see the table below. Both limits belong to the allowed range. The lower limit cannot be greater than the upper one. An empty field means there is no limit. |
 | **Digits after the point** | Only for a decimal number. It is required, from 1 to 18. Leave the field empty for other types. |
 | **Options** | Only for a list. An option has a key, a title, a position and the checkbox "Active". A list needs at least one option, and up to 256 in all. Fill all three fields of a new option. The key follows the rules of the key of a field, and the position is a whole number. Each time the form shows three empty rows for new ones. The key of a saved option does not change. Such an option cannot be deleted, only switched off. Leave the rows of options empty for other types. |
-| **Is obligatory to filling** | The form does not take an empty value. A field that is off cannot be required. |
+| **Required** | The form does not take an empty value. A field that is off cannot be required. |
 | **Allow several values** | Only for a list. |
-| **Activate?** | A field that is off is hidden, but its values are kept. A new field has the checkbox set. |
+| **Enable?** | A field that is off is hidden, but its values are kept. A new field has the checkbox set. |
 | **Position** | The order of the fields in the form, a whole number. Fields with an equal position go in the alphabetical order of their keys. |
 | **Delete** | Only in a saved field. The field leaves the form, and its values are lost at the next save of the owner of those values. |
 
@@ -47,8 +47,8 @@ Each field is a folded block across the full width. Its header shows the title o
 | Type | What the limits mean |
 |---|---|
 | **One line** | The number of characters, no more than 4096 |
-| **Textarea** | The number of characters, no more than 262144 |
-| **The list with the choice of** | The number of chosen options, no more than 64, and only with several values |
+| **Text area** | The number of characters, no more than 262144 |
+| **Drop-down list** | The number of chosen options, no more than 64, and only with several values |
 | **Switch: yes or no** | No limits |
 | **Whole number** | The value itself |
 | **Decimal number** | The value itself |
@@ -72,7 +72,7 @@ A refusal looks like "The definitions were refused, first error: account: field1
 | `.intro` | The description. |
 | `.sort` | The position of the field or of an option. It needs a whole number. |
 | `.default` | The default value fails the checks of the field. |
-| `.req` | "Is obligatory to filling" is set on a field that is off. |
+| `.req` | "Required" is set on a field that is off. |
 | `.multi` | "Allow several values" is set on a field that is not a list. |
 | `.options.min`, `.options.max` | The lower or the upper limit. |
 | `.options.scale` | Digits after the point. |

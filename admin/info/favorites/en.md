@@ -32,11 +32,11 @@ The same item may stand in the list several times when different users added it.
 ## 2. Preferences
 
 * The page of favorites in the account is not split into pages: all bookmarks lie on shelves, one shelf for each module. The page size and the number of page links of the favorites list in the panel are shared by all lists of the panel. They are set in "Preferences", in the window "Lists and live blocks".
-* **The maximum** — the limit of bookmarks of one user. When it is reached, the star sets no new bookmark, and its hint says "The maximum of N favorites are already on board".
+* **Maximum number** — the limit of bookmarks of one user. When it is reached, the star sets no new bookmark, and its hint says "The maximum of N favorites has been reached".
 * Only signed-in users set bookmarks. The content type must have the feature "Favorites" on in its settings in the section "Content".
 
 > [!IMPORTANT]
-> **Activate favorites?** — the main switch. With "No", the star "Add to Favorites" is hidden and off on the whole site, in content types and on the forum. The page "Favorites" and its item in the account are hidden too. Saved bookmarks stay in the database and in the list of this section.
+> **Enable favorites?** — the main switch. With "No", the star "Add to Favorites" is hidden and off on the whole site, in content types and on the forum. The page "Favorites" and its item in the account are hidden too. Saved bookmarks stay in the database and in the list of this section.
 
 ---
 
@@ -52,8 +52,8 @@ The page of bookmarks in the account is `Account → Favorites`. Knowing how it 
 
 ## Limits of number fields
 
-A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field "The maximum" gets the value of a new installation, 500 bookmarks.
+A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field "Maximum number" gets the value of a new installation, 500 bookmarks.
 
 | Field | From | To |
 | --- | --- | --- |
-| The maximum | 1 | 100000 |
+| Maximum number | 1 | 100000 |

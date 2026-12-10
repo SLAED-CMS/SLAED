@@ -10,7 +10,7 @@ The home tab holds the list of all registered members.
 
 ### Table of members
 * **Columns** — "No.", "Nickname", "IP address", "E-Mail", "Registration" and "Options".
-* **Hints** — the sign `(i)` before a nickname opens a hint. It holds the "Hash a browser", "Last visit", "Special group", "Site", "Gender" and "Points" of the member.
+* **Hints** — the sign `(i)` before a nickname opens a hint. It holds the "Browser hash", "Last visit", "Special group", "Site", "Gender" and "Points" of the member.
 * **Quick search** — the search goes by one field, and "Nickname" is chosen first. The list "Search" also holds "No.", "E-Mail", "IP address", "Link" and "Points". Choose a field and enter a value. "Link" searches by the site address from the profile. "Points" shows those who have no fewer points than the number entered. The other fields find an entry by a part of the value.
 * **Options** — the column "Options" opens the actions of a row. "Full editing" opens the form of the member, and the key E on the row under the cursor opens it too. "OAuth links" shows the external services linked to the member. "Ban IP address" is present when the address of the member is known. "Deleting an object" deletes the account.
 * **Special group** — the nickname of a member of a special group carries a purple chip with its name. The nickname shows whole, and a long group name is cut with an ellipsis. The full name is in the hint of the chip. In the view "Full" and in the cards the chip moves under the nickname whole. The list **Special group** in the filter shows only its members. The choice applies at once and combines with the search.
@@ -28,35 +28,35 @@ The home tab holds the list of all registered members.
 ### Editing a profile
 In the form "Full editing" the administrator changes any data of the member. The profile address is built from the nickname, for example `/users/john`, so a new nickname moves the address too. The former address answers with a 301 redirect to the new one forever and does not go to the next owner of this nickname.
 > [!IMPORTANT]
-> The tick **Send a notification to the user's E-Mail?** opens the field "The text from the message" with a ready letter. The letter goes only together with a new password. When editing without a new password the letter does not go, because there is nothing to put into `[pass]`. In the text `[login]` is replaced with the nickname, and `[pass]` with the new password. After sending, the panel answers "The written message on E-Mail the user is sent!".
+> The tick **Send a notification to the user's E-Mail?** opens the field "Message text" with a ready letter. The letter goes only together with a new password. When editing without a new password the letter does not go, because there is nothing to put into `[pass]`. In the text `[login]` is replaced with the nickname, and `[pass]` with the new password. After sending, the panel answers "The message has been sent to the user's E-Mail!".
 
 ---
 
 ## 2. Adding a new user
 
-On the tab **Add** the administrator registers a member personally. The form consists of five windows: **User**, **Account**, **Settings**, **Points and warnings** and **Notice**. When editing, the header of the window "User" shows the nickname. "Nickname", "E-Mail", "Password" and "Re-type Password" are required. The password is checked the same way as at the registration on the site. Both fields must be filled in, match and be no shorter than the number from the setting "Minimum users password length" of this section. When editing, empty password fields keep the former password.
+On the tab **Add** the administrator registers a member personally. The form consists of five windows: **User**, **Account**, **Settings**, **Points and warnings** and **Notice**. When editing, the header of the window "User" shows the nickname. "Nickname", "E-Mail", "Password" and "Repeat password" are required. The password is checked the same way as at the registration on the site. Both fields must be filled in, match and be no shorter than the number from the setting "Minimum password length" of this section. When editing, empty password fields keep the former password.
 
 The windows hold these fields.
 
-* **User** — "Nickname" up to 25 characters, "E-Mail", "Password" and "Re-type Password" up to 25 characters, "Rank", "Special group" and the date "Registration". A special group is created first in the section "Users Groups".
+* **User** — "Nickname" up to 25 characters, "E-Mail", "Password" and "Repeat password" up to 25 characters, "Rank", "Special group" and the date "Registration". A special group is created first in the section "Users Groups".
 * **Account** — "Site URL", "Occupation", "Location", "Interests", "Date of birth", "Gender", the additional profile fields and "Signature". The field "Avatar" with the file name of the avatar is present only for a member with an avatar. Erase the name and save the form to remove the avatar.
-* **Settings** — "Allow other users to view my email address?", "Receive Newsletter by E-Mail?", "Theme", "Language" and the own menu. The field "Language" is present only on a multilingual site.
+* **Settings** — "Allow other users to see my E-Mail?", "Receive the newsletter by E-Mail?", "Theme", "Language" and the own menu. The field "Language" is present only on a multilingual site.
 * **Points and warnings** — the balance "Points", five fields "Warning" and the switch "Have a moderator check the user's messages?". A warning is a short text for the member, for example "Flood in the weather topic". The site shows the warnings as a list in the profile of the member and in the hint at their name. An empty field is not saved. The sign `|` and HTML tags are removed from the text.
 * **Notice** — the tick "Send a notification to the user's E-Mail?" and the text of the letter.
 
 More about four of them.
 
-* **Own menu** — the switch "Activate Personal Menu?" turns on the personal menu of the member. Its links are written in the field "Own menu" in Markdown. The menu shows to the member in a side block on all pages of the site. The switch starts to work after the next login of the member to the site.
+* **Own menu** — the switch "Enable the personal menu?" turns on the personal menu of the member. Its links are written in the field "Own menu" in Markdown. The menu shows to the member in a side block on all pages of the site. The switch starts to work after the next login of the member to the site.
 * **The points system (Points)** — the balance is shown read-only. You can change it with the field "Change of the balance, with a sign" together with a required reason. The field takes a whole number from -1000000 to 1000000 other than zero, for example `50` or `-20`. The correction is written to the points journal with the name of the administrator. Both fields are present only when editing a member. No plus is put before a number. The reason is written as plain text of up to 255 characters, without markup. You cannot take off more than the balance holds. The rules of awarding and the journal are described in the help of the section "Users Groups".
 * **Message moderation** — the switch "Have a moderator check the user's messages?". With "Yes", each publication of the member, for example a comment or a forum topic, appears on the site only after a moderator checks it.
 * **Themes** — the field "Theme" is present when "Allow changing the theme?" is on in "Preferences" and the site has accepted more than one theme. In it the personal theme of the member is chosen.
 
 **Refusals of the form.** The form returns with the data entered and a message. The password fields are empty then, and the password is entered again.
 
-* "Please fill in the necessary fields!" — the nickname or the E-Mail is not filled in.
-* "The user already exists!" and "E-Mail address already registered!" — the nickname or the address is taken by a member or by a request from the tab "New".
-* "Invalid Nickname!" — the nickname holds a forbidden character.
-* "You have not specified and have not repeated the password!", "Entered by you new passwords do not coincide!" and "Minimum number of characters in the password" with a number — the password did not pass the check.
+* "Please fill in all required fields!" — the nickname or the E-Mail is not filled in.
+* "The user already exists!" and "This E-Mail address is already registered!" — the nickname or the address is taken by a member or by a request from the tab "New".
+* "The nickname contains characters that are not allowed!" — the nickname holds a forbidden character.
+* "You have not entered or repeated the password!", "The passwords you entered do not match!" and "Minimum number of characters in the password" with a number — the password did not pass the check.
 * "The change of the balance must be a whole number from -1000000 to 1000000 other than zero, and it needs a reason." — a wrong number or an empty reason.
 * "This balance correction was already saved. Check the balance; sending the form again books a new correction." — the same form was sent a second time.
 * "The balance was not changed: the points subsystem refused the correction." — the other fields of the form are saved, but the balance did not change.
@@ -91,14 +91,14 @@ The tab sets the rules for avatars, registration, login and profiles. It has two
 **The former avatar is deleted from the disk.** This happens when a member uploads a new avatar, chooses a ready one from the gallery, or when the account is deleted. Ready avatars of a theme are never deleted. A file another member uses also stays, and so does an image with an old name that the site did not give.
 
 ### The block "Registration, sign-in and profile"
-* **Minimum users password length** — from 3 to 10 characters. A shorter password at the registration and at a change is refused with this number. A password the system gives itself is no shorter than 12 characters.
+* **Minimum password length** — from 3 to 10 characters. A shorter password at the registration and at a change is refused with this number. A password the system gives itself is no shorter than 12 characters.
 * **Identify the user by the last IP address?** — with "Yes" the login works only from the address the member logged in from. From another address the site does not recognize them until they log in again. Members with a changing address (a mobile network) will have to log in often.
 * **Allow changing the theme?** — with "Yes" the profile settings get a choice of theme from those the system has accepted.
-* **Activate viewing profile only for registered users?** — with "Yes" a guest does not open profiles and does not see links to them. Profiles are open to members and to moderators of the section.
-* **Type of a greeting of anonymous visitors** — "The direct form of an input" puts the fields of nickname and password into the header of the site. "The link to an input and registration" leaves one link "Register" there.
-* **Enable registration of new users?** — with "No" the registration page answers "Registration of new users is disconnected!". A new account through Google or Microsoft is not created either, but linking an external service to an existing account works. The administrator adds members on the tab "Add" even with "No".
-* **Registration without confirmation on E-Mail?** — with "Yes" the site shows the nickname, the password and the button "New User Account Activation" right after the registration form. With "No" the visitor gets a letter with an activation link, which is valid for 24 hours. If the visitor did not enter a password, the site gives one itself.
-* **Require users to accept the rules on registration?** — with "Yes" the registration form shows the text from the field "Rules at registration of users" and the tick "I agree to the terms set out in this license". Without the tick the site answers "You should be agree with rules and conditions of use!".
+* **Show profiles to registered users only?** — with "Yes" a guest does not open profiles and does not see links to them. Profiles are open to members and to moderators of the section.
+* **Greeting for guests** — "Sign-in form" puts the fields of nickname and password into the header of the site. "Link to sign-in and registration" leaves one link "Sign in or register" there.
+* **Enable registration of new users?** — with "No" the registration page answers "Registration of new users is disabled!". A new account through Google or Microsoft is not created either, but linking an external service to an existing account works. The administrator adds members on the tab "Add" even with "No".
+* **Register without E-Mail confirmation?** — with "Yes" the site shows the nickname, the password and the button "Account activation" right after the registration form. With "No" the visitor gets a letter with an activation link, which is valid for 24 hours. If the visitor did not enter a password, the site gives one itself.
+* **Require users to accept the rules on registration?** — with "Yes" the registration form shows the text from the field "Registration rules" and the tick "I accept the terms of use". Without the tick the site answers "You must accept the rules and terms of use!".
 * **Forbidden names and Forbidden E-Mail addresses** — the values are written separated by commas. On saving, spaces are removed and letters become lower case. A registration with such a nickname or address is refused with "This name may not be used!" or "This E-Mail address may not be used!". The nickname and the address are compared whole, so a whole mail domain cannot be forbidden this way.
 
 If after "Save" the panel answers "An error occurred while writing the file!", the file `config/users.php` is closed for writing.

@@ -129,7 +129,7 @@ The settings of the module are physically kept in the file `config/search.php`.
 
 ## The search handler of a module
 
-The search module knows no module by name. For a module to take part in the search, it carries a handler itself. It is the file `modules/<name>/search.php`. The forum and the surveys have handlers. The Node reader searches the content types, and they need no file.
+The search module knows no module by name. For a module to take part in the search, it carries a handler itself. It is the file `modules/<name>/search.php`. The forum and the polls have handlers. The Node reader searches the content types, and they need no file.
 
 ### 1. What the handler does
 The file returns one function. The search passes it the state of the query and gets the rows of the module.

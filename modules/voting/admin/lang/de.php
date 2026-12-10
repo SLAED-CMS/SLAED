@@ -4,6 +4,6 @@
 # License: MIT
 # Website: slaed.net
 
-define('_POLLEACH','Die Variante der Antwort');
+define('_POLLEACH','Antwortmöglichkeit');
 define('_POLLTITLE','Frage');
 define('_VOTING_POLL','Umfrage');

@@ -4,7 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-define('_ACCOUNTCREATED','Créé le compte d\'un nouvel utilisateur');
+define('_ACCOUNTCREATED','Nouveau compte utilisateur créé');
 define('_ACCOUNT_BLOCKNOTE','Un menu désactivé n\'est pas affiché, mais le texte ci-dessous est conservé.');
 define('_ACCOUNT_CLEAN','Aucun avertissement');
 define('_ACCOUNT_EXITNOTE','Terminer la session');
@@ -60,20 +60,20 @@ define('_ACCOUNT_PASSDONE','Le mot de passe est modifié. Vous pouvez vous conne
 define('_ACCOUNT_PASSLINK','Un changement de mot de passe a été demandé pour l\'identifiant %1$s sur «%2$s». Pour définir un nouveau mot de passe, ouvrez le lien ci-dessous dans l\'heure.');
 define('_ACTERROR1','Données de l\'utilisateur ne sont pas valides.<br>S\'il vous Plaît, vérifiez les données saisies, ou si Vous n\'êtes pas encore membre, alors cliquez inscription <a href="%s">ici</a>.');
 define('_ACTERROR2','Utilisateur à ces données dans notre base de données n\'est pas trouvé.<br>Vous pouvez Vous enregistrer de <a href="%s">ici</a>.');
-define('_ACTIVATIONERROR','Erreur lors de la revitalisation nouvel utilisateur');
+define('_ACTIVATIONERROR','Erreur lors de l\'activation d\'un nouvel utilisateur');
 define('_ACTIVATIONSUB','Activation de compte');
 define('_ACTIVATIONYES','Le nouvel utilisateur est activé');
-define('_ACTMSG','Votre compte est activé avec succès, s\'il vous plaît entrer sur le site sous votre nom, puis appuyez sur <a href="%s">ici</a> et entrez votre login et mot de passe.');
+define('_ACTMSG','Votre compte a été activé. Pour vous connecter, cliquez <a href="%s">ici</a> et saisissez votre identifiant et votre mot de passe.');
 define('_AVATARINFO','L\'avatar est une petite image affichée à côté de votre nom dans les messages et dans le profil. Vous pouvez téléverser une seule image de %3$s au maximum. Une image de plus de %1$s × %2$s pixels sera réduite à ces dimensions en gardant ses proportions.');
 define('_AVATARSAVE','Choisir un avatar');
-define('_AVATARSELECT','Choisissez votre avatar favori de la galerie, il suffit d\'appuyer sur le bouton gauche de la souris sur l\'image souhaitée.');
-define('_AVATARSETUP','Paramètres avatar');
-define('_BLANKFORAUTO','Le mot de passe peut ne pas indiquer, dans ce cas, le système génère automatiquement');
-define('_ERROROLD','Vous avez entré votre mot de passe actuel n\'est pas identique avec le mot de passe de la base!');
-define('_ERROR_RULES','Vous devez être d\'accord avec les conditions d\'utilisation!');
-define('_FINISHUSERCONF','Votre demande d\'inscription est traitée. Après un certain temps que Vous spécifiez E-Mail viendra un message de données pour activer Votre compte. Activer le compte, vous devez dans un délai de 24 heures.');
+define('_AVATARSELECT','Choisissez un avatar qui vous plaît dans la galerie. Il suffit de cliquer sur l\'image souhaitée.');
+define('_AVATARSETUP','Paramètres de l\'avatar');
+define('_BLANKFORAUTO','Laissez le mot de passe vide pour que le système en génère un');
+define('_ERROROLD','Le mot de passe actuel saisi est incorrect!');
+define('_ERROR_RULES','Vous devez accepter les règles et les conditions d\'utilisation!');
+define('_FINISHUSERCONF','Votre demande d\'inscription a été traitée. Un message contenant les données d\'activation de votre compte arrivera bientôt à l\'adresse E-Mail indiquée. Activez le compte dans les 24 heures.');
 define('_FSMAIL','Recevoir les notifications de nouveaux messages dans mes sujets du forum?');
-define('_IFYOUDIDNOTASK','Si Vous n\'avez pas fait cette demande, ne vous inquiétez pas. Il suffit de supprimer ce message.');
+define('_IFYOUDIDNOTASK','Si vous n\'avez pas fait cette demande, ne vous inquiétez pas. Il suffit de supprimer ce message.');
 define('_MAIL_BLOCK','Cette adresse E-Mail est interdite!');
 define('_NAME_BLOCK','Ce nom est interdit!');
 define('_NEWUSER','Nouvel utilisateur');
@@ -93,7 +93,7 @@ define('_OAUTHNOPW','Aucun mot de passe défini. Créez-en un via la récupérat
 define('_OAUTHOFF','Le compte externe a été délié de votre profil!');
 define('_OAUTHTAB','Services externes');
 define('_OAUTHTITLE','Finalisation de la connexion');
-define('_PASSESEND','Pour l\'utilisateur %1$s a enregistré sur le site «%2$s» a été effectué le changement de mot de passe.<br><br>Votre identifiant de connexion est: %3$s<br>le Lien de session: %4$s');
+define('_PASSESEND','Le mot de passe de l\'utilisateur %1$s, inscrit sur le site « %2$s », a été modifié.<br><br>Votre identifiant: %3$s<br>Lien de connexion: %4$s');
 define('_PASSFSEND','Quelqu\'un, peut-être vous, a créé un compte sur le site « %2$s » avec l\'adresse e-mail %1$s.<br><br>Pour terminer l\'inscription, activez le compte avec le lien ci-dessous. Si besoin, copiez le lien dans la barre d\'adresse du navigateur. Faites-le dans les 24 heures qui suivent la demande, sinon il faudra recommencer l\'inscription.<br><br>Lien d\'activation : %3$s<br><br>Votre identifiant : %4$s<br>Votre mot de passe : %5$s');
 define('_PASSNEW','Saisissez le nouveau mot de passe');
 define('_PASSNEW2','Répétez le nouveau mot de passe');
@@ -107,8 +107,8 @@ define('_RETURNACCOUNT','Retour à la page de compte');
 define('_RULES_OK','J\'accepte les règles d\'utilisation');
 define('_THANKSUSER','Merci!');
 define('_THISISYOURPAGE','Votre salle de page');
-define('_TOFINISHUSERN','Pour terminer l\'enregistrement sur notre site web, Vous devez activer votre compte, cliquez sur le bouton «Activation de votre compte».');
+define('_TOFINISHUSERN','Pour terminer l\'inscription, activez votre compte. Pour cela, cliquez sur le bouton «Activation de compte».');
 define('_UNICKNAME','Connexion');
-define('_USERLOGIN','Entrer dans le panneau de configuration');
+define('_USERLOGIN','Accéder au panneau de contrôle');
 define('_USERREGLOGIN','Se connecter au panneau de contrôle');
 define('_YOUAREREGISTERED','L\'inscription a réussi. Un message a été envoyé à l\'adresse e-mail indiquée.');

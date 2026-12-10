@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Security","description":"Protect a SLAED CMS site: ban addresses and users, lock the panel to your IP, add a second password, set up Google and Microsoft sign-in, tune the captcha.","url":"https://slaed.info/security.html","inLanguage":"en","dateModified":"2026-12-10T16:27:53+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Security","description":"Protect a SLAED CMS site: ban addresses and users, lock the panel to your IP, add a second password, set up Google and Microsoft sign-in, tune the captcha.","url":"https://slaed.info/security.html","inLanguage":"en","dateModified":"2026-12-10T17:52:21+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Security"}]}</script>
 </head>
 <body>
@@ -108,7 +108,7 @@
         <li><a href="/content.html">Content</a></li>
         <li><a href="/writing.html">Writing</a></li>
         <li><a href="/forum.html">Forum</a></li>
-        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/surveys.html">Polls</a></li>
         <li><a href="/site-search.html">Site search</a></li>
         <li><a href="/rss.html">RSS</a></li>
         <li><a href="/sitemap.html">Sitemap</a></li>
@@ -226,10 +226,10 @@
 <ul>
   <li>One address, such as <code>203.0.113.7</code>, or a whole range in CIDR, such as <code>203.0.113.0/24</code>.</li>
   <li>Several addresses at once, separated by commas, spaces or new lines.</li>
-  <li><span class="sl-ui"><span>Hash a browser</span></span> narrows the ban to one browser on that address. The attack log records the hash.</li>
-  <li><span class="sl-ui"><span>The reason of blocking</span></span> is optional.</li>
+  <li><span class="sl-ui"><span>Browser hash</span></span> narrows the ban to one browser on that address. The attack log records the hash.</li>
+  <li><span class="sl-ui"><span>Reason for the ban</span></span> is optional.</li>
 </ul>
-<p>An address or a range that covers your own address is never saved, so you cannot lock yourself out. A ban with the reason <span class="sl-ui"><span>Attempt of breaking</span></span> was added by the automatic ban.</p>
+<p>An address or a range that covers your own address is never saved, so you cannot lock yourself out. A ban with the reason <span class="sl-ui"><span>Hacking attempt</span></span> was added by the automatic ban.</p>
 <h3 id="ban-users"><span>Ban users</span><a class="sl-anchor" href="#ban-users" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
 <p>Enter the <span class="sl-ui"><span>Nickname</span></span> and a reason. The ban works while the visitor is signed in with that name. A letter can tell the user: <code>[time]</code> becomes the time left and <code>[info]</code> the reason.</p>
 <h3 id="how-long-a-ban-lasts"><span>How long a ban lasts</span><a class="sl-anchor" href="#how-long-a-ban-lasts" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
@@ -240,7 +240,7 @@
 <ul>
   <li><span class="sl-ui"><span>Allowed administrator IP ranges (CIDR)</span></span>: the panel opens only from these addresses, such as <code>198.51.100.7</code> or <code>203.0.113.0/24</code>.</li>
   <li><span class="sl-ui"><span>Trusted proxy addresses (CIDR)</span></span>: only for a site behind a reverse proxy or a CDN. Without them, all visitors look like one address, and the login limit and bans hit everyone at once.</li>
-  <li><span class="sl-ui"><span>Additional login of manager</span></span> and <span class="sl-ui"><span>Additional password of manager</span></span>: a second lock. The browser asks for them in its own window before the form of the panel.</li>
+  <li><span class="sl-ui"><span>Additional administrator login</span></span> and <span class="sl-ui"><span>Additional administrator password</span></span>: a second lock. The browser asks for them in its own window before the form of the panel.</li>
 </ul>
 <p>The site keeps the second login and password in a form that cannot be read back. Once set, the fields disappear from the form.</p>
 <h3 id="if-you-are-locked-out"><span>If you are locked out</span><a class="sl-anchor" href="#if-you-are-locked-out" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
@@ -269,7 +269,7 @@
   </li>
   <li>
     <h3 id="turn-it-on"><span>Turn it on</span><a class="sl-anchor" href="#turn-it-on" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
-    <p>Set <span class="sl-ui"><span>Activate OAuth authorization via external services?</span></span> and <span class="sl-ui"><span>Activate sign-in via Google?</span></span> or Microsoft to <span class="sl-ui"><span>Yes</span></span>. Paste both keys and press <span class="sl-ui"><span>Save</span></span>.</p>
+    <p>Set <span class="sl-ui"><span>Enable OAuth authorization via external services?</span></span> and <span class="sl-ui"><span>Enable sign-in via Google?</span></span> or Microsoft to <span class="sl-ui"><span>Yes</span></span>. Paste both keys and press <span class="sl-ui"><span>Save</span></span>.</p>
   </li>
   <li>
     <h3 id="check-it"><span>Check it</span><a class="sl-anchor" href="#check-it" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
@@ -282,7 +282,7 @@
 <h3 id="system"><span>System</span><a class="sl-anchor" href="#system" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
 <ul>
   <li><span class="sl-ui"><span>PHP error messages</span></span>: keep <span class="sl-ui"><span>No</span></span> on a live site. An error text reveals paths and the build of the site.</li>
-  <li><span class="sl-ui"><span>Name of the file to enter the administration department</span></span>: a new name for <code>admin.php</code> without <code>.php</code>. The site renames the file itself. Bots that scan for panels no longer find it.</li>
+  <li><span class="sl-ui"><span>Name of the administration panel file</span></span>: a new name for <code>admin.php</code> without <code>.php</code>. The site renames the file itself. Bots that scan for panels no longer find it.</li>
   <li><span class="sl-ui"><span>Administrator session idle limit, in minutes</span></span>: 60 by default. Two minutes before the end the panel offers <span class="sl-ui"><span>Extend the session</span></span>.</li>
   <li><span class="sl-ui"><span>Regenerate site secret key</span></span>: a new master secret. All open forms stop working, so reload them.</li>
 </ul>
@@ -291,7 +291,7 @@
   <li><b>Links in GET and POST</b>: a link in a request leaves a line in the attack log. The request passes.</li>
   <li><span class="sl-ui"><span>Block attackers?</span></span>: bans the address for a day after a stopped request.</li>
   <li><span class="sl-ui"><span>Report attacks by E-Mail?</span></span> and <span class="sl-ui"><span>Report forbidden actions by E-Mail?</span></span>: at most one letter an hour to the administrator e-mail.</li>
-  <li><span class="sl-ui"><span>Cookies for the blocked visitors</span></span>: the name of the cookie of a ban.</li>
+  <li><span class="sl-ui"><span>Cookie name for blocked visitors</span></span>: the name of the cookie of a ban.</li>
 </ul>
 <h3 id="captcha"><span>Captcha</span><a class="sl-anchor" href="#captcha" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
 <p>The captcha is ALTCHA. It runs on your own site with a small proof of work, without Google or any outside service. After the installation it is on, and both sign-ins ask for it after failed attempts.</p>
@@ -368,7 +368,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9030fa54">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=1f0616db">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

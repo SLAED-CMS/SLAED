@@ -4,7 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-define('_TU_RULES','R&#232;gles');
+define('_TU_RULES','Règles');
 define('_TU_USERSCOUNT','Membres');
 define('_USERS_ALLGRP','Tous les groupes');
 define('_USERS_COUNT','%s membre|%s membres');

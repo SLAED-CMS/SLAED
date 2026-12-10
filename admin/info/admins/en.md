@@ -36,13 +36,13 @@ The form for adding or changing a profile is split into blocks and holds both re
 | **Rank** | A role, specialty or position (such as Chief editor, Comment moderator, SEO specialist). Up to 50 characters. |
 | **E-Mail** | A personal e-mail, a required field. Two administrators with one address are not saved. Notices and the letter with the access data come to this address. The panel has no password recovery by mail: an administrator with full access sets a new password in this form. |
 | **Link** | The personal site, blog or work resource of the administrator. |
-| **Password** and **Re-type Password** | Set on creation. Both fields must match and be no shorter than the setting "Minimum users password length" of the section "Users" says. *When editing a profile, the field may stay empty if the password need not change, and the old password is kept.* |
+| **Password** and **Repeat password** | Set on creation. Both fields must match and be no shorter than the setting "Minimum password length" of the section "Users" says. *When editing a profile, the field may stay empty if the password need not change, and the old password is kept.* |
 
 ### Technical and system settings
 
 | Field | Description |
 |---|---|
-| **Reports and receive alerts?** | With "Yes" the administrator gets letters about new content and comments. An administrator with full access gets them for all modules, the others only for the modules of their permissions. The contact module offers such administrators to a visitor as recipients of a letter, if this is on in its settings. |
+| **Receive mail and notifications?** | With "Yes" the administrator gets letters about new content and comments. An administrator with full access gets them for all modules, the others only for the modules of their permissions. The contact module offers such administrators to a visitor as recipients of a letter, if this is on in its settings. |
 | **Editor** | The personal content editor of this administrator (Plain Plus / Markdown / visual HTML) that opens for them when they publish news, articles and other content. The main configuration (section "Preferences") has no choice of the editor of administrators, it sets only the editor of users. If no editor is chosen, one is set automatically (`plain` by default). The administrator also changes it on the fly, in the window "Options" of the panel, row "Editor". |
 | **Language** | The field shows only while the site is multilingual. It sets the language version of the site by which the administrator gets notices and in whose contact form they are shown. The language of the panel is not set here. Each administrator chooses it in the window "Options" of the panel, row "Language". |
 | **Full access** and **Permissions** | The rights of the administrator, described in part 3. |
@@ -82,9 +82,9 @@ The full table with all forms of writing, parameters and limits is in the help o
 ### Notice by e-mail
 The panel can itself send a new administrator a letter with the nick and the password.
 
-- **The text from the message** — a ready greeting with the substitutions `[login]` and `[pass]`. On sending, the nick and the password from the form take their place. The text is edited right in the form, in a plain text field, and the markup of the letter is Markdown.
+- **Message text** — a ready greeting with the substitutions `[login]` and `[pass]`. On sending, the nick and the password from the form take their place. The text is edited right in the form, in a plain text field, and the markup of the letter is Markdown.
 - **When to use it** — when you add a new editor or moderator. Create the profile, type the password and tick the checkbox, and the panel sends a letter with the data for signing in.
-- **How to turn it on** — the checkbox "Send a notification to the user's E-Mail?" opens the field "The text from the message". After saving, the panel answers "The written message on E-Mail the user is sent!"
+- **How to turn it on** — the checkbox "Send a notification to the user's E-Mail?" opens the field "Message text". After saving, the panel answers "The message has been sent to the user's E-Mail!"
 - **The login address** — the ready text holds only the nick and the password. Add the address of the panel to the text yourself.
 
 > [!WARNING]
@@ -95,13 +95,13 @@ The button "Save" writes the profile, and the panel answers "Changes were saved 
 
 | Message | Cause |
 |---|---|
-| "Please fill in the necessary fields!" | The nick is not filled in. |
-| "Invalid Nickname!" | The nick holds a sign that is not allowed. |
+| "Please fill in all required fields!" | The nick is not filled in. |
+| "The nickname contains characters that are not allowed!" | The nick holds a sign that is not allowed. |
 | "The user already exists!" | Another administrator has this nick. |
-| "E-Mail address already registered!" | Another administrator has this address. |
-| "Error, E-Mail address invalid!" | The address is not written as `email@domain.com`. |
-| "You have not specified and have not repeated the password!" | Only one of the two password fields is filled, and when adding, none. |
-| "Entered by you new passwords do not coincide!" | The password and its repeat differ. |
+| "This E-Mail address is already registered!" | Another administrator has this address. |
+| "The E-Mail address is invalid!" | The address is not written as `email@domain.com`. |
+| "You have not entered or repeated the password!" | Only one of the two password fields is filled, and when adding, none. |
+| "The passwords you entered do not match!" | The password and its repeat differ. |
 | "Minimum number of characters in the password" | The password is shorter than the number the message names. |
 | "You cannot remove full access from your current administrator account" | You removed the tick "Full access" in your own profile. |
 | "You cannot delete or demote the last administrator with full access" | The tick "Full access" is removed from the only administrator with full access. |
@@ -127,9 +127,9 @@ While this checkbox is ticked, the checkboxes of single modules do not work. The
 
 ## 4. Signing in and the session
 
-The administrator opens the address of the panel, types the "Nickname" and the "Password" and presses "Login".
+The administrator opens the address of the panel, types the "Nickname" and the "Password" and presses "Sign in".
 
-- **Wrong data** — the form answers "Login Incorrect! Please Try Again...".
+- **Wrong data** — the form answers "Incorrect login! Please try again...".
 - **Limit of attempts** — after 5 failed attempts under one nick, the sign-in under it from this address closes. After 30 failed attempts under any nicks, the whole sign-in from this address closes. The form answers "Too many failed attempts. Please try again in 15 minutes." The time runs from the first failed attempt. A successful sign-in resets the count of its nick.
 - **Captcha** — it shows in the login form by the setting "Captcha at administrator login" of the section "Security". If the check fails, the form answers "The check for a real user has not been passed." and asks to send it once more.
 - **One address** — the session is tied to the address the sign-in came from. A sign-in under the same account from another address ends the session already open.
@@ -145,7 +145,7 @@ The administrator opens the address of the panel, types the "Nickname" and the "
 > **Separate accounts.** Administrators and users of the site are kept apart. The form of this section does not create a user of the site, and a registration on the site gives no rights in the panel.
 
 > [!CAUTION]
-> **Basic protection.** In the section **Security** you can set the "Additional login of manager" and the "Additional password of manager". Then the panel asks for them through HTTP authorization before its own login form. Give them to each new administrator, or they will not reach the login form.
+> **Basic protection.** In the section **Security** you can set the "Additional administrator login" and the "Additional administrator password". Then the panel asks for them through HTTP authorization before its own login form. Give them to each new administrator, or they will not reach the login form.
 
 > [!CAUTION]
 > **A change of the URL.** If the login file of the panel is renamed in the section "Security" (such as `admin.php` into `my_office.php`), the panel does not open at the former address. The letter with the access data holds no login address. Be sure to give the new address to each administrator in person.

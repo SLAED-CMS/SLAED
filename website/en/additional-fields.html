@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Additional fields","description":"Add your own fields to user profiles, forum topics and content types in SLAED CMS without code: text, numbers, dates, lists, switches, e-mail and links.","url":"https://slaed.info/additional-fields.html","inLanguage":"en","dateModified":"2026-12-10T12:15:02+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Additional fields","description":"Add your own fields to user profiles, forum topics and content types in SLAED CMS without code: text, numbers, dates, lists, switches, e-mail and links.","url":"https://slaed.info/additional-fields.html","inLanguage":"en","dateModified":"2026-12-10T17:53:04+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Additional fields"}]}</script>
 </head>
 <body>
@@ -108,7 +108,7 @@
         <li><a href="/content.html">Content</a></li>
         <li><a href="/writing.html">Writing</a></li>
         <li><a href="/forum.html">Forum</a></li>
-        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/surveys.html">Polls</a></li>
         <li><a href="/site-search.html">Site search</a></li>
         <li><a href="/rss.html">RSS</a></li>
         <li><a href="/sitemap.html">Sitemap</a></li>
@@ -210,9 +210,9 @@
     <tr><td><span class="sl-ui"><span>Lower limit</span></span>, <span class="sl-ui"><span>Upper limit</span></span></td><td>The range allowed. Both ends are included, and an empty limit means none.</td></tr>
     <tr><td><span class="sl-ui"><span>Digits after the point</span></span></td><td>For a decimal number only, from 1 to 18.</td></tr>
     <tr><td><span class="sl-ui"><span>Options</span></span></td><td>For a list only: a key, a title and a position for each option, up to 256.</td></tr>
-    <tr><td><span class="sl-ui"><span>Is obligatory to filling</span></span></td><td>The form refuses an empty value.</td></tr>
+    <tr><td><span class="sl-ui"><span>Required</span></span></td><td>The form refuses an empty value.</td></tr>
     <tr><td><span class="sl-ui"><span>Allow several values</span></span></td><td>For a list only.</td></tr>
-    <tr><td><span class="sl-ui"><span>Activate?</span></span></td><td>An inactive field is hidden, its values are kept.</td></tr>
+    <tr><td><span class="sl-ui"><span>Enable?</span></span></td><td>An inactive field is hidden, its values are kept.</td></tr>
     <tr><td><span class="sl-ui"><span>Position</span></span></td><td>The order in the form. Equal positions go by key.</td></tr>
   </tbody>
 </table></div>
@@ -223,8 +223,8 @@
   <thead><tr><th>Type</th><th>The limits mean</th></tr></thead>
   <tbody>
     <tr><td><span class="sl-ui"><span>One line</span></span></td><td>The number of characters, at most 4096</td></tr>
-    <tr><td><span class="sl-ui"><span>Textarea</span></span></td><td>The number of characters, at most 262144</td></tr>
-    <tr><td><span class="sl-ui"><span>The list with the choice of</span></span></td><td>The number of chosen options, at most 64, with several values only</td></tr>
+    <tr><td><span class="sl-ui"><span>Text area</span></span></td><td>The number of characters, at most 262144</td></tr>
+    <tr><td><span class="sl-ui"><span>Drop-down list</span></span></td><td>The number of chosen options, at most 64, with several values only</td></tr>
     <tr><td><span class="sl-ui"><span>Switch: yes or no</span></span></td><td>No limits</td></tr>
     <tr><td><span class="sl-ui"><span>Whole number</span></span></td><td>The value itself</td></tr>
     <tr><td><span class="sl-ui"><span>Decimal number</span></span></td><td>The value itself, with a point</td></tr>
@@ -312,7 +312,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9030fa54">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=1f0616db">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

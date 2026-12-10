@@ -20,7 +20,7 @@ keys: smtp settings, email delivery, newsletter, mailing list, mail queue, bounc
   <li><ui>Sender name</ui>: empty takes the name of the site.</li>
   <li><ui>Sender address</ui>: empty takes the administrator e-mail from <ui>Preferences</ui>.</li>
   <li><ui>Reply-To address</ui>: empty takes the sender of each letter.</li>
-  <li><ui>The basic post pattern</ui>: the frame of every letter. The tag <code>[text]</code> marks where the text of a letter goes. Never remove it.</li>
+  <li><ui>Main mail template</ui>: the frame of every letter. The tag <code>[text]</code> marks where the text of a letter goes. Never remove it.</li>
 </ul>
 <h3>Transport</h3>
 <table>
@@ -53,12 +53,12 @@ keys: smtp settings, email delivery, newsletter, mailing list, mail queue, bounc
   </li>
   <li>
     <h3>Choose the readers</h3>
-    <p><ui>Dispatch will receive</ui> shows how many users fit each rule right now:</p>
+    <p><ui>Recipients</ui> shows how many users fit each rule right now:</p>
     <ul>
-      <li><ui>A Newsletter to subscribed users only</ui>: users who asked for news in their profile. This is the default.</li>
+      <li><ui>Subscribed users only</ui>: users who asked for news in their profile. This is the default.</li>
       <li><ui>Users seen within the last days</ui>: subscribed users who visited within the <ui>Activity window, days</ui>, 365 by default.</li>
       <li>A group or a special group: its subscribed members.</li>
-      <li><ui>Massive newsletter to all users</ui>: every account, <b>also those who unsubscribed</b>. Only for letters every user must get.</li>
+      <li><ui>All users</ui>: every account, <b>also those who unsubscribed</b>. Only for letters every user must get.</li>
     </ul>
   </li>
   <li>

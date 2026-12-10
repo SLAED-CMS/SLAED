@@ -21,9 +21,9 @@ The list **Type** in the top bar chooses what to show. **All** shows every modul
 
 ### Columns of the list
 * **No.** — the number of the row in order.
-* **Name** — the localized title of the module (from a language constant) with an icon of its type. The icon "person with a gear" marks a section of the panel, the icon "people" a content module of the site. The icon `(i)` before the name stands at a module hidden from the block of modules. Its hint says "Invisible in the block of modules".
+* **Name** — the localized title of the module (from a language constant) with an icon of its type. The icon "person with a gear" marks a section of the panel, the icon "people" a content module of the site. The icon `(i)` before the name stands at a module hidden from the block of modules. Its hint says "Hidden in the modules block".
 * **Module** — the system name of the module (the name of its folder).
-* **Access** — who sees the module: "All Visitors", "Registered Users Only" or "Only administrators".
+* **Access** — who sees the module: "All visitors", "Registered users only" or "Administrators only".
 * **Group** — the group the module is open to, or "No".
 * **Status** — whether the module is on or off.
 * **Options** — the button with three dots opens the actions (see below).
@@ -38,9 +38,9 @@ The same switch stands in the menu "…" of each section in the side menu of the
 
 Two levels must be told apart. The **registry of modules** itself (which modules are installed and their settings) lives in the configuration file `config/modules.php` and uses no SQL. But many content modules (such as "News", "Order form" or "Forum") keep their content in **tables of their own** in the database. To manage the tables of such modules, the menu "Options" adds actions:
 
-* **Installation of tables of a database** — runs the SQL script from the folder of the module (`sql/table.sql`) to create the structure of its tables from scratch (it shows only while the module has no tables yet).
-* **Removal of tables of a database** — deletes the tables of the module from the database for good, with all data kept in them. The action stands in place of the installation once the tables exist.
-* **Updating of tables of a database** — updates the structure of the tables (`sql/update.sql`) when the module moves to a new version. The action shows at a module whose folder holds this file.
+* **Install database tables** — runs the SQL script from the folder of the module (`sql/table.sql`) to create the structure of its tables from scratch (it shows only while the module has no tables yet).
+* **Delete database tables** — deletes the tables of the module from the database for good, with all data kept in them. The action stands in place of the installation once the tables exist.
+* **Update database tables** — updates the structure of the tables (`sql/update.sql`) when the module moves to a new version. The action shows at a module whose folder holds this file.
 
 Each of the three actions asks for a confirmation first. After it runs, a report stands above the list. It names the action and the module and gives each table a line "Table: name - OK" or "Table: name - Error".
 
@@ -55,13 +55,13 @@ The menu **Options** → **Full editing** opens the form of the settings of the 
 1. **Language** — a language constant (such as `_NEWS`) that serves as the localized title of this module across the site (in menus and navigation).
 2. **Icon** — the icon of the module from the set Bootstrap Icons, shown in the system blocks and menus of the administration. The button **Choose icon** picks the icon (a window with a search through the whole set), and the icon is kept as a class name (such as `newspaper` or `puzzle`), not as an uploaded file. If the name is not recognized, the default icon `puzzle` applies.
 3. **Status** — the main switch `Yes / No`. The address of a module that is off answers visitors with the error 404. An administrator with full access and an administrator with the right to this module open it even when it is off.
-4. **Who can View This?** — the access rights of the module:
-   * *All Visitors* — the section is fully open.
-   * *Registered Users Only* — the section is closed to guests (it requires signing in). A guest sees an invitation to register in its place.
-   * *Only administrators* — the section is fully hidden on the site and serves internal needs. An administrator with full access and an administrator with the right to this module open it. The others see the message "We are Sorry but this section of our site is for Administrators Only."
-5. **Users Group** — if "Registered Users Only" is chosen above, the module can be opened to one group only. A user must belong to a special group. A point group lets in everyone who has at least its points. The site answers the others "Additionaly this module belongs to the Users Group" and names the group. "No" opens the module to all users. With another value of the field "Who can View This?" the group is not saved.
+4. **Who can see this?** — the access rights of the module:
+   * *All visitors* — the section is fully open.
+   * *Registered users only* — the section is closed to guests (it requires signing in). A guest sees an invitation to register in its place.
+   * *Administrators only* — the section is fully hidden on the site and serves internal needs. An administrator with full access and an administrator with the right to this module open it. The others see the message "Sorry, this section of the site is for administrators only."
+5. **Users of the group** — if "Registered users only" is chosen above, the module can be opened to one group only. A user must belong to a special group. A point group lets in everyone who has at least its points. The site answers the others "This module is available only to the user group" and names the group. "No" opens the module to all users. With another value of the field "Who can see this?" the group is not saved.
 6. **Side blocks** and **Centre blocks** — two separate lists that control the blocks on all pages of this module. The list of side blocks offers "Left and right", "Left only", "Right only" or "Off". The list of centre blocks offers "Top and bottom", "Top only", "Bottom only" or "Off". This way the working area can grow. For example, for the module **Forum** it helps to turn off the side blocks, so that they do not narrow it. These two lists also work on the page of the module in the site builder, because that page has no columns of its own.
-7. **Visible in Modules Block?** — the switch `Yes / No` that tells the system block `blocks/modules.php` whether to show a direct link to this section in the list of modules of the site. The block never shows visitors a module that is off or a module for "Only administrators", whatever the value. To an administrator with the right to the module the block shows them under the main list, in the groups "Inactive Modules" and "Administration". The modules with the value "No" stand there too, in the group "Invisible Modules".
+7. **Show in the modules block?** — the switch `Yes / No` that tells the system block `blocks/modules.php` whether to show a direct link to this section in the list of modules of the site. The block never shows visitors a module that is off or a module for "Administrators only", whatever the value. To an administrator with the right to the module the block shows them under the main list, in the groups "Inactive modules" and "Administration". The modules with the value "No" stand there too, in the group "Invisible modules".
 
 The button **Save** writes the form and returns to the list with the same filter "Type". The panel answers:
 

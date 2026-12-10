@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Sitemap","description":"Build the sitemap.xml of a SLAED CMS site for Google and Bing: what goes in, how often it rebuilds, priority, dates, the XSL view and the map page.","url":"https://slaed.info/sitemap.html","inLanguage":"en","dateModified":"2026-12-10T16:27:53+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Sitemap","description":"Build the sitemap.xml of a SLAED CMS site for Google and Bing: what goes in, how often it rebuilds, priority, dates, the XSL view and the map page.","url":"https://slaed.info/sitemap.html","inLanguage":"en","dateModified":"2026-12-10T17:39:00+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Content","item":"https://slaed.info/content.html"},{"@type":"ListItem","position":3,"name":"Sitemap"}]}</script>
 </head>
 <body>
@@ -108,7 +108,7 @@
         <li><a href="/content.html">Content</a></li>
         <li><a href="/writing.html">Writing</a></li>
         <li><a href="/forum.html">Forum</a></li>
-        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/surveys.html">Polls</a></li>
         <li><a href="/site-search.html">Site search</a></li>
         <li><a href="/rss.html">RSS</a></li>
         <li><a href="/sitemap.html" aria-current="page">Sitemap</a></li>
@@ -219,7 +219,7 @@
 <h2 id="what-goes-into-the-map"><span>What goes into the map</span><a class="sl-anchor" href="#what-goes-into-the-map" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
 <p>The window <span class="sl-ui"><span>Contents</span></span> of <span class="sl-ui"><span>Preferences</span></span> chooses the modules and the content types. A content type goes in when <b>Sitemap</b> is ticked on its tab <a href="/content.html#the-tabs-of-a-type">Integrations</a>.</p>
 <ul>
-  <li>The forum gives the topics open to guests, surveys their pages, the module <code>account</code> the profiles of users.</li>
+  <li>The forum gives the topics open to guests, the polls their pages, the module <code>account</code> the profiles of users.</li>
   <li>Four switches choose the kinds of links: the home page, modules, categories and publications.</li>
   <li>Only modules open to all visitors go in. Categories closed to guests stay out.</li>
 </ul>
@@ -239,9 +239,9 @@
 <div class="sl-table"><table>
   <thead><tr><th>Setting</th><th>After the installation</th></tr></thead>
   <tbody>
-    <tr><td><span class="sl-ui"><span>Automatic generation and updating of the map file?</span></span></td><td>Yes. With No, only <span class="sl-ui"><span>Update</span></span> builds the map.</td></tr>
-    <tr><td><span class="sl-ui"><span>The time interval between updates of the map file in hours</span></span></td><td>24</td></tr>
-    <tr><td><span class="sl-ui"><span>Use the design template for the XSL map file?</span></span></td><td>Yes</td></tr>
+    <tr><td><span class="sl-ui"><span>Generate and update the map file automatically?</span></span></td><td>Yes. With No, only <span class="sl-ui"><span>Update</span></span> builds the map.</td></tr>
+    <tr><td><span class="sl-ui"><span>Interval between updates of the map file, in hours</span></span></td><td>24</td></tr>
+    <tr><td><span class="sl-ui"><span>Use the XSL design template for the map file?</span></span></td><td>Yes</td></tr>
     <tr><td><span class="sl-ui"><span>Create a plain site map to view on the site?</span></span></td><td>Yes</td></tr>
     <tr><td><span class="sl-ui"><span>Pages of a category in the map on the website</span></span></td><td>5</td></tr>
   </tbody>
@@ -315,7 +315,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9030fa54">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=1f0616db">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

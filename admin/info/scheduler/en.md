@@ -108,7 +108,7 @@ The tab **Add** creates a custom job. The item **Edit** in the menu opens the sa
   * for `newsletter` run from the command line, it is the time limit of one run.
 
   For a new job the field is filled with the value `lock_timeout` from `config/scheduler.php`.
-* **Activate?** — turn the job off without deleting it.
+* **Enable?** — turn the job off without deleting it.
 * **Allow manual start** — whether to show the item **Run** in the menu.
 
 Other settings inside a job are not shown in the form. For example, which tables to copy and how many backups to keep is set only in the file (part 6).
@@ -139,7 +139,7 @@ A manual run from the panel and a call with the parameter `job` run only the one
 
 ### Real Cron
 
-The receiving point is `index.php?go=3&op=scheduler`. It takes **only POST**, and the key goes in the body of the request: a key in the address would get into the browser history, the server logs and the header `Referer`.
+The receiving point is `index.php?go=3&op=scheduler`. It takes **only POST**, and the key goes in the body of the request: a key in the address would get into the browser history, the server logs and the header `Referrer`.
 
 Set the parameter `token` in `config/scheduler.php` (any long random string) and call it like this:
 

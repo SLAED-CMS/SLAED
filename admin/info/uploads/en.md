@@ -50,7 +50,7 @@ Mark several files with checkboxes, and a panel with the number of marked files 
 
 A directory cannot be marked. The marks are shared by rows and tiles and are dropped when the directory changes. At the end of the message about an action on the marked objects stands a count with a slash. The first number shows the processed objects, the second all marked ones. If a part of the objects did not pass, the message names the cause of the first refusal.
 
-A new name of a file, a directory or an archive is a plain name of up to 100 characters: without `/ \ : * ? " < > |`, without a dot or a space at the end. Another name gets the refusal "Not a valid name", and a path outside the area gets "Access Denied".
+A new name of a file, a directory or an archive is a plain name of up to 100 characters: without `/ \ : * ? " < > |`, without a dot or a space at the end. Another name gets the refusal "Not a valid name", and a path outside the area gets "Access denied".
 
 A file in the upload directories does not leave the rule of its folder. A new name at renaming, copying and moving keeps the extension of the file or takes an extension from the list **Allowed file formats** of the folder the file goes to. The file `photo.png` can be named `logo.png` or `logo.webp`, but the name `logo.php` gets the refusal "Invalid file format!", and the file keeps its former name. In a folder without its own upload rule the extension cannot be changed. This rule does not concern directories, and it does not work on the tab "System".
 
@@ -73,7 +73,7 @@ A directory opens in pages. A page holds as many rows as any list of the panel. 
 
 The filter by name, the filter "Unused" and the sorting read the whole directory, not the open page. A click on the heading "Name", "Type", "Size" or "Date" sorts the whole directory, and a second click reverses the order. Size and date go from larger to smaller first. Folders always stand first. Tiles show the same objects in the same order. The line "Total" at the bottom counts all objects found and their total size.
 
-Next to the line "Total" stands the chip **Unused** with the number of such files in the open directory. A press leaves only them in the list, and a second press returns the whole list. A file counts as unused when no text, comment, resource or avatar links to it. A file uploaded within the last day does not count, because its text may not be saved yet. The chip is present in the directories of content types, the forum, private messages, surveys, the profile and avatars. In the other directories links are not collected, and there is no chip there.
+Next to the line "Total" stands the chip **Unused** with the number of such files in the open directory. A press leaves only them in the list, and a second press returns the whole list. A file counts as unused when no text, comment, resource or avatar links to it. A file uploaded within the last day does not count, because its text may not be saved yet. The chip is present in the directories of content types, the forum, private messages, polls, the profile and avatars. In the other directories links are not collected, and there is no chip there.
 
 An empty directory shows "The catalogue is still empty". If no object matched the filter, the screen writes "No file of this directory matches the filter." and offers to go back to the full list. If the server did not answer, "The list did not arrive" with the button "Try again" stands in place of the list.
 
@@ -105,8 +105,8 @@ What the server answers to a refused upload:
 
 | Message | Cause |
 |---|---|
-| "Loaded file too big!" | The file is heavier than "Size of one file" or the upload limit in the PHP settings |
-| "There was a mistake at loading an initial file!" | The file did not reach the server, or the link was refused or did not answer |
+| "The uploaded file is too large!" | The file is heavier than "Size of one file" or the upload limit in the PHP settings |
+| "An error occurred while loading the source file!" | The file did not reach the server, or the link was refused or did not answer |
 | "An error occurred while writing the file!" | The directory is closed for writing or has no upload rule of its own |
 | "A file with this name already exists on the server!" | No free name was found. Repeat the upload |
 
@@ -409,7 +409,7 @@ The system knows 21 formats, and only they can be saved in the lists of extensio
 * **Documents** — `pdf`
 * **Archives** — `7z`, `gz`, `rar`, `tar`, `zip`
 
-In the shipment all formats are open to content. The blocks "Forum", "Private Messages", "Surveys" and "Account" are open to images and the archives `rar` and `zip`. The rest is turned on by hand. A format that is not in the list cannot be saved in the settings, and a file in an unsupported format is shown as a plain link.
+In the shipment all formats are open to content. The blocks "Forum", "Private messages", "Polls" and "Account" are open to images and the archives `rar` and `zip`. The rest is turned on by hand. A format that is not in the list cannot be saved in the settings, and a file in an unsupported format is shown as a plain link.
 
 Allowing a format in the settings is only half of the condition. The second half is the content of the file itself, and the next part is about it.
 
@@ -527,7 +527,7 @@ One embedded image cannot exceed **64 KB**, the constant `Parser::EMBEDMAX`. An 
 |---|---|
 | Node content types | Text |
 | Forum | Message |
-| Comments, Private Messages | Text |
+| Comments, Private messages | Text |
 | Mail | Text |
 
 **Fields it does not fit into** are the short descriptions ("Introduction" in all modules), the signature in the profile and the content of a block.

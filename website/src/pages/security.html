@@ -24,10 +24,10 @@ keys: security settings, ban ip, block user, cidr, admin ip whitelist, http auth
 <ul>
   <li>One address, such as <code>203.0.113.7</code>, or a whole range in CIDR, such as <code>203.0.113.0/24</code>.</li>
   <li>Several addresses at once, separated by commas, spaces or new lines.</li>
-  <li><ui>Hash a browser</ui> narrows the ban to one browser on that address. The attack log records the hash.</li>
-  <li><ui>The reason of blocking</ui> is optional.</li>
+  <li><ui>Browser hash</ui> narrows the ban to one browser on that address. The attack log records the hash.</li>
+  <li><ui>Reason for the ban</ui> is optional.</li>
 </ul>
-<p>An address or a range that covers your own address is never saved, so you cannot lock yourself out. A ban with the reason <ui>Attempt of breaking</ui> was added by the automatic ban.</p>
+<p>An address or a range that covers your own address is never saved, so you cannot lock yourself out. A ban with the reason <ui>Hacking attempt</ui> was added by the automatic ban.</p>
 <h3>Ban users</h3>
 <p>Enter the <ui>Nickname</ui> and a reason. The ban works while the visitor is signed in with that name. A letter can tell the user: <code>[time]</code> becomes the time left and <code>[info]</code> the reason.</p>
 <h3>How long a ban lasts</h3>
@@ -38,7 +38,7 @@ keys: security settings, ban ip, block user, cidr, admin ip whitelist, http auth
 <ul>
   <li><ui>Allowed administrator IP ranges (CIDR)</ui>: the panel opens only from these addresses, such as <code>198.51.100.7</code> or <code>203.0.113.0/24</code>.</li>
   <li><ui>Trusted proxy addresses (CIDR)</ui>: only for a site behind a reverse proxy or a CDN. Without them, all visitors look like one address, and the login limit and bans hit everyone at once.</li>
-  <li><ui>Additional login of manager</ui> and <ui>Additional password of manager</ui>: a second lock. The browser asks for them in its own window before the form of the panel.</li>
+  <li><ui>Additional administrator login</ui> and <ui>Additional administrator password</ui>: a second lock. The browser asks for them in its own window before the form of the panel.</li>
 </ul>
 <p>The site keeps the second login and password in a form that cannot be read back. Once set, the fields disappear from the form.</p>
 <h3>If you are locked out</h3>
@@ -67,7 +67,7 @@ keys: security settings, ban ip, block user, cidr, admin ip whitelist, http auth
   </li>
   <li>
     <h3>Turn it on</h3>
-    <p>Set <ui>Activate OAuth authorization via external services?</ui> and <ui>Activate sign-in via Google?</ui> or Microsoft to <ui>Yes</ui>. Paste both keys and press <ui>Save</ui>.</p>
+    <p>Set <ui>Enable OAuth authorization via external services?</ui> and <ui>Enable sign-in via Google?</ui> or Microsoft to <ui>Yes</ui>. Paste both keys and press <ui>Save</ui>.</p>
   </li>
   <li>
     <h3>Check it</h3>
@@ -80,7 +80,7 @@ keys: security settings, ban ip, block user, cidr, admin ip whitelist, http auth
 <h3>System</h3>
 <ul>
   <li><ui>PHP error messages</ui>: keep <ui>No</ui> on a live site. An error text reveals paths and the build of the site.</li>
-  <li><ui>Name of the file to enter the administration department</ui>: a new name for <code>admin.php</code> without <code>.php</code>. The site renames the file itself. Bots that scan for panels no longer find it.</li>
+  <li><ui>Name of the administration panel file</ui>: a new name for <code>admin.php</code> without <code>.php</code>. The site renames the file itself. Bots that scan for panels no longer find it.</li>
   <li><ui>Administrator session idle limit, in minutes</ui>: 60 by default. Two minutes before the end the panel offers <ui>Extend the session</ui>.</li>
   <li><ui>Regenerate site secret key</ui>: a new master secret. All open forms stop working, so reload them.</li>
 </ul>
@@ -89,7 +89,7 @@ keys: security settings, ban ip, block user, cidr, admin ip whitelist, http auth
   <li><b>Links in GET and POST</b>: a link in a request leaves a line in the attack log. The request passes.</li>
   <li><ui>Block attackers?</ui>: bans the address for a day after a stopped request.</li>
   <li><ui>Report attacks by E-Mail?</ui> and <ui>Report forbidden actions by E-Mail?</ui>: at most one letter an hour to the administrator e-mail.</li>
-  <li><ui>Cookies for the blocked visitors</ui>: the name of the cookie of a ban.</li>
+  <li><ui>Cookie name for blocked visitors</ui>: the name of the cookie of a ban.</li>
 </ul>
 <h3>Captcha</h3>
 <p>The captcha is ALTCHA. It runs on your own site with a small proof of work, without Google or any outside service. After the installation it is on, and both sign-ins ask for it after failed attempts.</p>

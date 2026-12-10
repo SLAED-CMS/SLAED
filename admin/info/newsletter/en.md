@@ -16,7 +16,7 @@ Sending is fully asynchronous. The site **does not send letters during a request
 The history of created mailings:
 
 * **No.** — the number of the mailing.
-* **Title** — the subject of the letter. The icon "i" before it opens a hint of three lines. **Date** — when the mailing was last saved or started. **Has borrowed time** — the time from the start to the end. **Why it stopped** is filled in for a stopped mailing.
+* **Title** — the subject of the letter. The icon "i" before it opens a hint of three lines. **Date** — when the mailing was last saved or started. **Time taken** — the time from the start to the end. **Why it stopped** is filled in for a stopped mailing.
 * **Recipients** — the criterion by which the recipients are chosen (see below). The criterion itself is kept, not a list of addresses, so the reach is counted at the moment of sending. The words "Address list of the previous version" stand at a mailing without a criterion. It cannot be started, and the panel answers "Error". Open such a mailing, choose the audience and save.
 * **Prepared** — two numbers with a slash. The first shows how many letters are already created, the second how many recipients the start counted. An address that did not pass the check does not become a letter, so the first number may be smaller than the second.
 * **Sent / Failures** — how many letters the transport took and how many were refused. In the column "Failures" the brackets hold the share of failures among the handled letters. A letter that the server of the recipient returned with a delivery report after taking it moves from "Sent" to "Failures", and on the tab "Queue" it becomes failed with the code of the report.
@@ -55,9 +55,9 @@ The history of created mailings:
 
 * **Title** — the subject of the letter, up to 50 characters.
 * **Text** — the body of the letter in the visual editor. The field starts empty. On sending, the text takes the place of the tag `[text]` in the basic mail template of the tab "Transport", as the text of any other letter of the site does, so the greeting and the signature need not be written in. Above the form a saved mailing shows as the recipient will get it, together with the greeting and the signature of the template.
-* **Dispatch will receive** — the criterion of the audience. Each row of the list holds, after the name, the number of users who fit the criterion now. A new mailing has the subscribers chosen. An account without an address does not enter the audience. The criteria:
-  * `Massive newsletter to all users` — forced sending to all accounts, **unsubscribed ones included**. Choose it only for letters that every user must get.
-  * `A Newsletter to subscribed users only` — those who ticked receiving news in their profile.
+* **Recipients** — the criterion of the audience. Each row of the list holds, after the name, the number of users who fit the criterion now. A new mailing has the subscribers chosen. An account without an address does not enter the audience. The criteria:
+  * `All users` — forced sending to all accounts, **unsubscribed ones included**. Choose it only for letters that every user must get.
+  * `Subscribed users only` — those who ticked receiving news in their profile.
   * `Users seen within the last days` — only subscribers get into the audience. The field **Activity window, days**, which shows under the list with this choice, sets the number of days. A new mailing has 365 in it, and the smallest value is 1. This criterion is on purpose **not** chosen by default, because only the owner of the site knows whether sleeping accounts are dead weight or their customers.
   * `Group` and `Special group` with the name of the group — also only subscribers. A special group holds its members. An ordinary one holds everyone with at least the points it requires.
 
@@ -70,7 +70,7 @@ The form does not save a mailing and shows the cause above the fields when the t
 The form does not edit a mailing at work. Nor does it edit a done or stopped one while its letters stand in the queue. The form warns: "A started mailing is not edited. Saving creates a new mailing with this text." Saving then creates a new draft.
 
 > [!NOTE]
-> The site itself adds the link **Unsubscribe from the newsletter** to each letter of a mailing, personal for the address of the recipient. It also adds the one-click unsubscribe headers (`List-Unsubscribe`), by which Gmail, Mail.ru and Yandex show their own unsubscribe button. The link opens a page of the site with a question and the button "Unsubscribe from the newsletter", and pressing this button unsubscribes. Unsubscribing removes the tick "Receive Newsletter by E-Mail?" in the profile of all accounts with this address. The user can bring it back in the settings of the profile. The setting **Add the unsubscribe link** on the tab "Preferences" turns the link and the headers off.
+> The site itself adds the link **Unsubscribe from the newsletter** to each letter of a mailing, personal for the address of the recipient. It also adds the one-click unsubscribe headers (`List-Unsubscribe`), by which Gmail, Mail.ru and Yandex show their own unsubscribe button. The link opens a page of the site with a question and the button "Unsubscribe from the newsletter", and pressing this button unsubscribes. Unsubscribing removes the tick "Receive the newsletter by E-Mail?" in the profile of all accounts with this address. The user can bring it back in the settings of the profile. The setting **Add the unsubscribe link** on the tab "Preferences" turns the link and the headers off.
 
 ---
 
@@ -141,9 +141,9 @@ The form consists of five windows.
 
 **The window "Message":**
 * **Sender name** — empty means the site name is taken.
-* **Sender address** — empty means the Administrator Email from the section "Preferences" is taken.
+* **Sender address** — empty means the Administrator E-Mail from the section "Preferences" is taken.
 * **Reply-To address** — empty means the sender of each letter is taken.
-* **The basic post pattern** — the design of the letter.
+* **Main mail template** — the design of the letter.
   * The parts of the template separated by an empty line become paragraphs of the letter, and a line break inside a part stays a line break.
   * The tag `[text]` is reserved: the text of a given module (an activation link, a password change link, a notice) and the text of a mailing take its place. It must not be deleted.
 

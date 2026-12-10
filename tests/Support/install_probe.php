@@ -467,12 +467,12 @@ function getInstallRefuse(PDO $pdo, array $ans): array {
     $own = preg_match('#name="token"\s+value="([a-f0-9]{64})"#', $none['body'], $hit) ? $hit[1] : '';
     $reach = getInstallReply(['jar' => 'stranger'], 'POST', 'setup.php', ['token' => $own, 'stop' => '4', 'go' => 'next'] + $ans[4]);
     $other = getInstallStep(2, 'next', $ans[2], 'stranger');
-    $out = ['token' => [checkInstallSaid($deny, 'Access Denied') && getInstallStop($deny) === 0, checkInstallSaid($none, 'Access Denied') && getInstallStop($none) === 0,
-        getInstallStep(5, 'part', [], 'foreign')['body'], getInstallStop($reach), $own !== $itoken && checkInstallSaid($other, 'Access Denied') && getInstallStop($other) === 0]];
+    $out = ['token' => [checkInstallSaid($deny, 'Access denied') && getInstallStop($deny) === 0, checkInstallSaid($none, 'Access denied') && getInstallStop($none) === 0,
+        getInstallStep(5, 'part', [], 'foreign')['body'], getInstallStop($reach), $own !== $itoken && checkInstallSaid($other, 'Access denied') && getInstallStop($other) === 0]];
     getInstallStep(0, 'next', $ans[0]);
     $out['server'] = getInstallStop(getInstallStep(1, 'next'));
     $page = getInstallStep(2, 'probe', ['xpass' => 'wrong-probe-17'] + $ans[2]);
-    $out['wrong'] = [getInstallStop($page), checkInstallSaid($page, 'Problem establishing a connection to the database'), str_contains($page['body'], 'wrong-probe-17'),
+    $out['wrong'] = [getInstallStop($page), checkInstallSaid($page, 'Could not connect to the database'), str_contains($page['body'], 'wrong-probe-17'),
         str_contains($page['body'], 'Fatal error')];
     $pdo->exec('CREATE TABLE `taken_probe` (`id` INT NOT NULL PRIMARY KEY)');
     $page = getInstallStep(2, 'next', ['xprefix' => 'taken'] + $ans[2]);

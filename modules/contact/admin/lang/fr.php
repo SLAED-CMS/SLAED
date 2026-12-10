@@ -4,5 +4,5 @@
 # License: MIT
 # Website: slaed.net
 
-define('_CONTACTALL','Contact avec toutes les administrateurs?');
-define('_CONTACTINFO','L\'information de contact');
+define('_CONTACTALL','Contacter tous les administrateurs?');
+define('_CONTACTINFO','Informations de contact');

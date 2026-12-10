@@ -56,7 +56,7 @@ keys: file manager, upload files, allowed file types, upload limit, image resize
     <tr><td><ui>Files in the editor window: moderator</ui>, user, guest</td><td>How many files the editor window lists, 0 for all</td></tr>
   </tbody>
 </table>
-<p>After the installation a content type takes files up to 25 MB, 10 at once and 1 GB in its folder. The forum, private messages, surveys and the profile take 5 MB, 5 at once and 512 MB.</p>
+<p>After the installation a content type takes files up to 25 MB, 10 at once and 1 GB in its folder. The forum, private messages, polls and the profile take 5 MB, 5 at once and 512 MB.</p>
 <p>The quota limits what visitors gather. It does not limit uploads in the panel.</p>
 <note kind="danger" title="Uploads by guests">If guests may upload, allow only safe formats and keep the sizes strict.</note>
 <h3>Large images</h3>
@@ -82,7 +82,7 @@ keys: file manager, upload files, allowed file types, upload limit, image resize
     <tr><td>Archives</td><td>7z, gz, rar, tar, zip</td></tr>
   </tbody>
 </table>
-<p>After the installation the content types allow all of them. The forum, private messages, surveys and the profile allow images and the archives rar and zip.</p>
+<p>After the installation the content types allow all of them. The forum, private messages, polls and the profile allow images and the archives rar and zip.</p>
 <h3>The type comes from the content</h3>
 <p>The name of a file and the type the browser sends decide nothing. The site reads the content, with the PHP extension <code>fileinfo</code> or with its own reader of each format. A file that is not what its extension says is refused.</p>
 <table>
@@ -91,7 +91,7 @@ keys: file manager, upload files, allowed file types, upload limit, image resize
     <tr><td><ui>Invalid file format!</ui></td><td>The file: its content differs from its name, or the format is not allowed in this folder.</td></tr>
     <tr><td><ui>This file type cannot be processed on the server at the moment!</ui></td><td>The server lacks a part. Another file will not help.</td></tr>
     <tr><td><ui>The uploaded image exceeds the allowed size!</ui></td><td>A large animation, too little memory, or a format the server reads but cannot write.</td></tr>
-    <tr><td><ui>Loaded file too big!</ui></td><td>The file is over <ui>Size of one file</ui> or the upload limit of PHP.</td></tr>
+    <tr><td><ui>The uploaded file is too large!</ui></td><td>The file is over <ui>Size of one file</ui> or the upload limit of PHP.</td></tr>
   </tbody>
 </table>
 <p>GD is required for images and cURL for uploads by link. <code>fileinfo</code>, <code>zip</code> and <code>zlib</code> are recommended. A missing part is written to <code>storage/logs/error_file.log</code>.</p>

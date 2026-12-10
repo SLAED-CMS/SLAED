@@ -65,7 +65,7 @@ After a reload of the screen in the same browser tab, the chosen part, the tab o
 * the row of the page itself, with its title and "Address: /…";
 * **Header** — the parts of the theme and the menus that the theme draws in the header. They are shared by the whole site;
 * **Page content** — the sections in order. The button **Add section** opens the library;
-* **Blocks** — they are shared by the whole site. Under them stand the zones with their icons: **Left**, **Right**, **Center Up**, **Center Down**, then **Free blocks**. The number at the right of a block is its order in the zone. A zone that the page turned off is marked "Off". The button **Add Block** starts a new block in the draft;
+* **Blocks** — they are shared by the whole site. Under them stand the zones with their icons: **Left**, **Right**, **Center top**, **Center bottom**, then **Free blocks**. The number at the right of a block is its order in the zone. A zone that the page turned off is marked "Off". The button **Add block** starts a new block in the draft;
 * **Footer** — the parts of the theme and the menus of the footer.
 
 **The tab "Menus"** — the items of the menus of the theme: a menu switch above the list, then the items. Under an item stands the name of the page or the module it leads to, and an own address as it is. The full address pops up on hover. **Add item** puts a new item at the end.
@@ -113,7 +113,7 @@ The field **Leads to** chooses an address from a list. It holds the home page an
 
 | Field of "Display" | What it does |
 |---|---|
-| Who sees it | "All Visitors", "Registered Users Only", "Only administrators" or "Anonymous Users Only" |
+| Who sees it | "All visitors", "Registered users only", "Administrators only" or "Guests only" |
 | Language | Only in this language. The field shows on a multilingual site |
 | Show from, Show until | Dates outside which the section is hidden |
 | Anchor | The address of the section on the page. A link `#anchor` leads to it. An anchor starts with a Latin letter and goes on with Latin letters, digits, `-` and `_`, up to 64 characters in all |
@@ -141,7 +141,7 @@ Three sections show what the site keeps itself, and their content is not edited 
 | Section | What it shows |
 |---|---|
 | Latest materials | The latest entries of the chosen types, the same the block `node.php` shows. The field **Types** without ticks takes all types whose settings give them to blocks. The field **Which** chooses new ones or those marked for the home page, and the field **How many** from 2 to 8. The tab **Look** chooses cards or rows, the date and the link "All" to the section of the type |
-| Material | One entry by number: an article, a page or a document. The field **Material** searches published entries by title or number and shows up to 20 found, new ones first. **Show** chooses the whole text or the intro with the link "Read More". With an empty title the section takes the title of the entry |
+| Material | One entry by number: an article, a page or a document. The field **Material** searches published entries by title or number and shows up to 20 found, new ones first. **Show** chooses the whole text or the intro with the link "Read more". With an empty title the section takes the title of the entry |
 | Site block | A block from *Blocks* by number, as the tag `[block=N]`. Free blocks stand first in the list, because they show only this way. An ordinary block can be placed too, but it also stays in its zone |
 
 The text of an entry, its search, comments and translations stay with the entry and are edited in its section of the panel. The layout keeps only the number. An entry the visitor cannot read (unpublished, deleted or closed to them) does not show on the site, as with a block that is off: the section then disappears together with its frame.
@@ -180,7 +180,7 @@ The theme of the site describes the ready pages. A section the theme does not ha
 | Address | The address of the page on the site, in Latin letters. The field replaces Cyrillic letters with Latin ones and makes an empty address from the title |
 | Description for search engines, Picture for social networks | The description and the picture in the head of the page. The description holds 500 characters |
 | In search engines | **Show** or **Hide** the page from search engines |
-| Who sees it | "All Visitors" or "Registered Users Only". A closed page answers a guest with a refusal with the code 403 and a link to sign in |
+| Who sees it | "All visitors" or "Registered users only". A closed page answers a guest with a refusal with the code 403 and a link to sign in |
 | Title band | A band with the title above the content |
 | Side blocks, Centre blocks | The same two fields as those of a module in *Modules*. Only the home page, the page 404 and pages without a module have them. A new page has both fields set to "Off" |
 
@@ -209,9 +209,9 @@ The theme itself describes its parts. In the theme aurora these are the logo and
 
 ## 6. Blocks
 
-A block in the builder is a row of *Blocks* with the fields of its screen: the title, the kind (file, HTML or RSS) and its field, the position, "Display the block in modules", the switch, the running time and the action after it, the language and "Who can View This?". Changes, new and deleted blocks wait for the publication together with the draft. A system block (administration, user block) does not change its kind and cannot be deleted, only switched off. The settings of the feed `node.php` and everything else that is not here are edited in *Blocks*, with the link at the bottom of the settings of the block.
+A block in the builder is a row of *Blocks* with the fields of its screen: the title, the kind (file, HTML or RSS) and its field, the position, "Display the block in modules", the switch, the running time and the action after it, the language and "Who can see this?". Changes, new and deleted blocks wait for the publication together with the draft. A system block (administration, user block) does not change its kind and cannot be deleted, only switched off. The settings of the feed `node.php` and everything else that is not here are edited in *Blocks*, with the link at the bottom of the settings of the block.
 
-**Add Block** starts the block "New block" of the kind HTML. It lands last in the zone "Right", switched off and marked "In all modules". Fill in **Content** and switch the block on. The title of a block holds 60 characters. **Time of work in the day** takes a number from 0 to 3650, and 0 means no limit. The menu "…" of the row of a block switches it on, off and deletes it. A new block has no link **Open in "Blocks and banners"** until the publication.
+**Add block** starts the block "New block" of the kind HTML. It lands last in the zone "Right", switched off and marked "In all modules". Fill in **Content** and switch the block on. The title of a block holds 60 characters. **Duration, in days** takes a number from 0 to 3650, and 0 means no limit. The menu "…" of the row of a block switches it on, off and deletes it. A new block has no link **Open in "Blocks and banners"** until the publication.
 
 ---
 
@@ -286,7 +286,7 @@ The keys work when the cursor is on the page in the middle too. While a window i
 
 The steps are kept in the draft: the last 50, one per change. Deleting and hiding offer **Undo** right in the notice. A wrong value of a field is not taken: a notice names the field, and the field returns its former value.
 
-The palette **All commands** searches commands, section types, the sections of the page, the parts of the theme and the menus, and the pages of the site. The first group of the palette, "Actions", gathers the commands of the screen. These are **Undo step**, **Redo step**, **Publish**, **Check before publishing**, **Publication history**, **View as a guest**, **A link to preview the draft**, the preview and **Help**. **Add section**, **New page**, **Add Block**, the tabs of the structure, the width of the page, **Settings** and **Open the site** stand there too. The row "Add: Cover" places a section, as a card of the library does. The group "Whole site" opens a part of the theme or a menu on its tab.
+The palette **All commands** searches commands, section types, the sections of the page, the parts of the theme and the menus, and the pages of the site. The first group of the palette, "Actions", gathers the commands of the screen. These are **Undo step**, **Redo step**, **Publish**, **Check before publishing**, **Publication history**, **View as a guest**, **A link to preview the draft**, the preview and **Help**. **Add section**, **New page**, **Add block**, the tabs of the structure, the width of the page, **Settings** and **Open the site** stand there too. The row "Add: Cover" places a section, as a card of the library does. The group "Whole site" opens a part of the theme or a menu on its tab.
 
 ---
 

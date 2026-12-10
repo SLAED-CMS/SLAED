@@ -81,8 +81,8 @@ The set of form fields depends on the features of the type (part 4):
 * **Parent material** — the number of the material under which this one stands in the document tree.
 * **Resources** — a row of its own for each role of the type: the file manager button and the title of the resource. The download role is labeled "Files". If a role takes several resources, a green sign "+" stands before the label and adds one more row. The file manager shows the allowed formats and sizes.
 * **A file leaves together with its row.** The site deletes a file from the disk when another file is saved in the resource row, when the row is cleared and when the material is deleted for good. If the saving is refused, the file sent with this submission is deleted too, and you need to choose it again. A file stays while another resource, a text or a comment of this type shows it. A file with a name the site did not give always stays. It is removed in the section "File Manager".
-* **Comments** — "Deactivate", "With control of moderator" or "Without control by moderator".
-* **Surveys** — the number of a poll that is on, or empty.
+* **Comments** — "Deactivate", "With moderator review" or "Without moderator review".
+* **Polls** — the number of a poll that is on, or empty.
 * **Home page** and **pinning** — the marks for showing the material.
 * **The publication date** and **the end date**. An empty publication date means "at the moment of publication". Only a type with the feature "Scheduled publication and expiry" takes a publication date in the future, and only its form has the end date. The end date must be later than the publication date.
 * **Address** — it appears when the material already has an address on the site, and it sets the part after the type name: `/files/responsive-template-pure`. Before the first publication the address follows the title, and after it the address changes only with this field. The former address answers with a 301 redirect to the new one forever. The hint under the field shows the full path. Materials of a type with a help desk have no address: they open by number and are not indexed.
@@ -184,7 +184,7 @@ A new type can start from a shipped profile: the selector **Profile** in the hea
 |---|---|
 | `default`, `article` | a usual list of articles |
 | `docs` | a table of contents: the title, the category and one line of the introduction. The page has no author and no views |
-| `faq` | folding questions with an answer and a link "Read More" |
+| `faq` | folding questions with an answer and a link "Read more" |
 | `files` | cards with a download button, the size and the number of downloads. On the page the files stand above the text |
 | `media` | tiles with a cover. On the page come the player and the gallery, then the fields and the text |
 | `support` | only for the extension `support`: the state and priority of a request, the form of closing and reopening |
@@ -202,7 +202,7 @@ The cover of a card is the first image of the role `poster`, and if there is non
 | Comments | a discussion under the material |
 | Rating | ratings of materials |
 | Favorites | the button "Add to Favorites" |
-| Surveys | tying a poll to the material |
+| Polls | tying a poll to the material |
 | Home page | the mark for showing on the home page |
 | Pinning | pinned materials stand at the start of the list |
 | Public submission | visitors send materials through a form on the site |
@@ -249,7 +249,7 @@ The cover of a card is the first image of the role `poster`, and if there is non
 
 A type has one role in the mode `link`. It has "External links" on, "Maximum" equal to 1, and "File extensions" and "Size limit, bytes" empty. One and the same address cannot be given to two materials of the type.
 
-**Integrations** — the switches "Search", "RSS Channels", "Sitemap" and "Blocks". They set whether the materials take part in the search, RSS, the sitemap and the content block. **Page kind for search engines** is `website`, `article` or `news`. It sets how the page of a material is described for search engines and social networks.
+**Integrations** — the switches "Search", "RSS channels", "Sitemap" and "Blocks". They set whether the materials take part in the search, RSS, the sitemap and the content block. **Page kind for search engines** is `website`, `article` or `news`. It sets how the page of a material is described for search engines and social networks.
 
 ---
 

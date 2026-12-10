@@ -8,16 +8,16 @@ The section **Database** shows the tables of the database of the site, checks an
 ## Tabs of the module
 
 ### 1. Home
-The tab shows all tables of the database of the site in one list without pages. Tiles with totals stand above it: "Tables", "Lines", "Total size" and "Space Saved".
+The tab shows all tables of the database of the site in one list without pages. Tiles with totals stand above it: "Tables", "Rows", "Total size" and "Overhead".
 **Columns:**
 * **No.** — the number of the row in order.
 * **Table** — the system name (such as `port_users`).
 * **Type** — the engine of the table, usually `InnoDB`.
-* **Comparison** — the rule for comparing and sorting strings (collation), such as `utf8mb4_unicode_520_ci`.
-* **Lines** — the exact number of records. The panel counts every table anew when the tab opens.
+* **Collation** — the rule for comparing and sorting strings (collation), such as `utf8mb4_unicode_520_ci`.
+* **Rows** — the exact number of records. The panel counts every table anew when the tab opens.
 * **Date** — the time of creation.
 * **Size** — the space that the data and the indexes of the table take.
-* **Space Saved** — the free space (Data Free). For engines such as MyISAM the remains of deleted rows can gather here, and a value above zero is marked red. `InnoDB` keeps such space for new rows: the value shows in the normal color, and zero is dimmed.
+* **Overhead** — the free space (Data Free). For engines such as MyISAM the remains of deleted rows can gather here, and a value above zero is marked red. `InnoDB` keeps such space for new rows: the value shows in the normal color, and zero is dimmed.
 * **Options** — the button **Editor**. Hovering over it opens a menu with two destructive options:
   * **Clear (TRUNCATE)** — removes all data inside the table and resets the ID counters (an empty structure stays).
   * **Deleting an object (DROP)** — removes the chosen table from the database for good.
@@ -61,7 +61,7 @@ The text of a query may hold placeholders in place of real names. The panel repl
 
 **How the panel splits the text.** A block is one command up to a semicolon. The panel understands quoted strings, the comments `--`, `#` and `/* */` and the command `DELIMITER`. A block of comments alone is skipped. An unclosed quote or an unclosed comment `/*` stops the parsing. The panel answers `Unclosed quoted string in SQL input` or `Unclosed block comment in SQL input` and runs nothing.
 
-**Result.** A summary shows above the form. It holds "Inquiry in a database" with the name of the database, "Mode" ("Parse" or "Execution"), "Blocks", "OK", "Errors" and "Status". Under it stands the table of blocks with the columns "No.", "Type", "Table", "Query" and "Status". A block with an error has the code and the text of the server error in its status. The tab does not show the rows a `SELECT` returned. Only the status of the block shows. The text of the query stays in the field.
+**Result.** A summary shows above the form. It holds "Database query" with the name of the database, "Mode" ("Parse" or "Execution"), "Blocks", "OK", "Errors" and "Status". Under it stands the table of blocks with the columns "No.", "Type", "Table", "Query" and "Status". A block with an error has the code and the text of the server error in its status. The tab does not show the rows a `SELECT` returned. Only the status of the block shows. The text of the query stays in the field.
 
 > [!CAUTION]
 > The run stops at the first block with an error, and the summary names its number in the line "Stop block". The blocks before it have run and are not undone, and the blocks after it did not start.

@@ -133,7 +133,7 @@ define('_SETUP_FIRST_TITLE','Where to start after the installation');
 define('_SETUP_FIRST_BODY','The site is installed, its sections and rubrics are created. Here is an order in which it is easy to get to know the system:\n\n1. Sign in to the administration panel at the address the installer showed on its last step.\n2. In "Preferences", set the name of the site, its language and time zone.\n3. In the "Site builder", replace the logo, the menus and the contacts in the footer.\n4. Add the first news: "Content types" → "News" → "Add".\n\nThe topics and posts of this forum are sample content, and they can be changed or deleted.');
 define('_SETUP_FIRST_REPLY','One more tip: every section of the panel has a "Help" tab. It describes all the settings of the section, so it is a good place to start with an unfamiliar screen.');
 define('_SETUP_LOOK_TITLE','How to change the logo, the menus and the footer');
-define('_SETUP_LOOK_BODY','The look of the site is set up without editing files, in the "Site builder" section of the panel.\n\n- **Header**: the logo, the motto and the badge on the right.\n- **Menus**: the items of the main and the bottom menu, their order and icons.\n- **Footer**: the address, the phone, the email and the links to social networks.\n- **Pages**: which sections and blocks the home page and the other pages show.\n\nChanges are first saved as a draft and appear on the site after publishing.');
+define('_SETUP_LOOK_BODY','The look of the site is set up without editing files, in the "Site builder" section of the panel.\n\n- **Header**: the logo, the motto and the badge on the right.\n- **Menus**: the items of the main and the bottom menu, their order and icons.\n- **Footer**: the address, the phone, the E-Mail and the links to social networks.\n- **Pages**: which sections and blocks the home page and the other pages show.\n\nChanges are first saved as a draft and appear on the site after publishing.');
 define('_SETUP_LOOK_REPLY','The light and the dark scheme are switched with the icons in the top right corner of the site — visitors choose it themselves, and the choice is remembered.');
 define('_SETUP_IDEA_TITLE','Suggest ideas for the growth of the site');
 define('_SETUP_IDEA_BODY','In this forum visitors leave their ideas and suggestions. The link to it is on the "Ideas and suggestions" tab at the left edge of the page.\n\nRegistered users can create topics and reply. The rights of every forum are set in the administration panel, in the "Categories" section.');
@@ -143,7 +143,7 @@ define('_SETUP_ADMNOTE','Information for all administrators. It appears at the t
 define('_SETUP_REACHUS','Our contacts');
 define('_SETUP_SYSVER','System version');
 define('_SETUP_NAMEDEF','Andrew');
-define('_SETUP_YOURMAIL','Your email');
+define('_SETUP_YOURMAIL','Your E-Mail');
 define('_SETUP_PHPVER','PHP version');
 define('_SETUP_WEBHOST','Server on the internet');
 define('_SETUP_LOCALHOST','Local server');

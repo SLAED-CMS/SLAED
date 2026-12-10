@@ -18,7 +18,7 @@ keys: sidebar, widget, banner, advertising, rss block, free block, block tag, an
     <tr><td>System</td><td>A block of the core, such as <ui>Administration</ui> or the user block. It cannot be deleted.</td></tr>
   </tbody>
 </table>
-<p>Blocks stand in four positions of the theme: <ui>Left</ui>, <ui>Right</ui>, <ui>Center Up</ui> and <ui>Center Down</ui>. A <b>free block</b> has no position. It shows only where you put its tag.</p>
+<p>Blocks stand in four positions of the theme: <ui>Left</ui>, <ui>Right</ui>, <ui>Center top</ui> and <ui>Center bottom</ui>. A <b>free block</b> has no position. It shows only where you put its tag.</p>
 
 <h2>The list of blocks</h2>
 <p>The home tab lists the blocks by position. Click the name of a group to fold it.</p>
@@ -35,24 +35,24 @@ keys: sidebar, widget, banner, advertising, rss block, free block, block tag, an
   <thead><tr><th>Field</th><th>What it sets</th></tr></thead>
   <tbody>
     <tr><td><ui>Title</ui></td><td>Required, up to 60 characters.</td></tr>
-    <tr><td><ui>URL of RSS file</ui>, <ui>RSS channel</ui></td><td>The feed of an RSS block. Leave them empty for an HTML block.</td></tr>
+    <tr><td><ui>RSS channel link</ui>, <ui>RSS channel</ui></td><td>The feed of an RSS block. Leave them empty for an HTML block.</td></tr>
     <tr><td><ui>Filename</ui></td><td>A file from <code>blocks/</code> for a file block.</td></tr>
     <tr><td><ui>Content</ui></td><td>The text of an HTML block in Markdown, up to 64 KB.</td></tr>
     <tr><td><ui>Position</ui></td><td>Left, right, center up or center down.</td></tr>
     <tr><td><ui>Display the block in modules</ui></td><td>The pages that show the block. See below.</td></tr>
-    <tr><td><ui>Activate?</ui></td><td>On or off.</td></tr>
-    <tr><td><ui>Time of work in the day</ui></td><td>How many days the block works, up to 3650. 0 means without a limit.</td></tr>
-    <tr><td><ui>After Expiration</ui></td><td>Deactivate or delete the block when its time is over.</td></tr>
-    <tr><td><ui>Who can View This?</ui></td><td><ui>All Visitors</ui>, <ui>Registered Users Only</ui>, <ui>Only administrators</ui> or <ui>Anonymous Users Only</ui>.</td></tr>
+    <tr><td><ui>Enable?</ui></td><td>On or off.</td></tr>
+    <tr><td><ui>Duration, in days</ui></td><td>How many days the block works, up to 3650. 0 means without a limit.</td></tr>
+    <tr><td><ui>After expiration</ui></td><td>Deactivate or delete the block when its time is over.</td></tr>
+    <tr><td><ui>Who can see this?</ui></td><td><ui>All visitors</ui>, <ui>Registered users only</ui>, <ui>Administrators only</ui> or <ui>Guests only</ui>.</td></tr>
   </tbody>
 </table>
 <p>A block without content, file and feed is not saved. On a multilingual site the field <b>Language</b> shows a block in one language only.</p>
 <h3>Where a block shows</h3>
 <p>The list <ui>Display the block in modules</ui> holds the modules, each content type and the pages of the Site builder. Tick the pages for the block. Four switches change the meaning:</p>
 <ul>
-  <li><ui>In Home</ui> shows the block only on the home page.</li>
+  <li><ui>Home page only</ui> shows the block only on the home page.</li>
   <li><ui>In all modules</ui> shows it on every page.</li>
-  <li><ui>Denying of noted modules</ui> shows it everywhere except the ticked pages.</li>
+  <li><ui>All except the checked modules</ui> shows it everywhere except the ticked pages.</li>
   <li><ui>Free block</ui> takes it out of its position. It shows only through a tag.</li>
 </ul>
 <note kind="tip" title="Banners and counters">An administrator with full access puts the code of a banner, an ad network or an analytics counter into <ui>Content</ui> inside <code>[usehtml]…[/usehtml]</code>. No file is needed.</note>
@@ -61,9 +61,9 @@ keys: sidebar, widget, banner, advertising, rss block, free block, block tag, an
 <p>A notice for visitors is an ordinary block:</p>
 <ol class="sl-steps">
   <li><p>Write the <ui>Title</ui> and the <ui>Content</ui>.</p></li>
-  <li><p>Set <ui>Position</ui> to <ui>Center Up</ui> and tick <ui>In Home</ui>.</p></li>
-  <li><p>Set the days in <ui>Time of work in the day</ui> and what happens after them.</p></li>
-  <li><p>For a call to register, set <ui>Who can View This?</ui> to <ui>Anonymous Users Only</ui>.</p></li>
+  <li><p>Set <ui>Position</ui> to <ui>Center top</ui> and tick <ui>Home page only</ui>.</p></li>
+  <li><p>Set the days in <ui>Duration, in days</ui> and what happens after them.</p></li>
+  <li><p>For a call to register, set <ui>Who can see this?</ui> to <ui>Guests only</ui>.</p></li>
 </ol>
 <note kind="warn" title="Turn on the center blocks of the home page">After the installation the home page shows no center blocks. Open the <ui>Site builder</ui>, choose the home page and set <ui>Centre blocks</ui> to <ui>Top only</ui>.</note>
 
@@ -73,7 +73,7 @@ keys: sidebar, widget, banner, advertising, rss block, free block, block tag, an
   <li><b>In a text</b>: <code>[block=42]</code> in a material, a page or a forum post. Only an administrator with full access may write this tag.</li>
   <li><b>In a theme</b>: <code>{% freeblock 42 %}</code> in an HTML file of the theme, for example in <code>layouts/app.html</code>.</li>
 </ul>
-<p>The status, the expiry, the language and <ui>Who can View This?</ui> still apply. A <ui>Free fixed block</ui> also keeps its list of pages.</p>
+<p>The status, the expiry, the language and <ui>Who can see this?</ui> still apply. A <ui>Free fixed block</ui> also keeps its list of pages.</p>
 
 <h2>File blocks</h2>
 <p>The tab <ui>Create</ui> creates a file in <code>blocks/</code> from the panel. Give it a name in Latin letters and choose <code>PHP</code> or <code>HTML</code>. Then write its body in the code editor. The tab <ui>Code</ui> edits an existing file.</p>

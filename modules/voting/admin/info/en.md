@@ -1,6 +1,6 @@
-# Surveys (Voting)
+# Polls (Voting)
 
-The section **Surveys** creates votes for the visitors of the site. A poll lives on its own page or is tied to the materials of the Node type that has the feature "Surveys" on.
+The section **Polls** creates votes for the visitors of the site. A poll lives on its own page or is tied to the materials of the Node type that has the feature "Polls" on.
 
 ---
 
@@ -15,7 +15,7 @@ The main tab shows the list of all polls, the new ones on top. The columns are "
 
 **Filter.** Above the table stands the filter bar:
 * **Module** — "None" shows the polls without a module, and then come the modules the polls are tied to. A content type is named by the module and the type, "Content - News".
-* **Status** — the position of the poll by its publication and end dates: "Voting in progress", "Voting has not started yet" or "Voting has ended". The setting "After Expiration" does not affect it.
+* **Status** — the position of the poll by its publication and end dates: "Voting in progress", "Voting has not started yet" or "Voting has ended". The setting "After expiration" does not affect it.
 * **Language** — on a multilingual site. It shows the polls of the chosen language together with the polls for all languages.
 * **Title** — a search by the title of the poll.
 
@@ -31,16 +31,16 @@ What is found is highlighted, and the key "/" puts the cursor into the search fi
 
 The form holds detailed settings:
 
-* **Module** — a Node content type that has the feature "Surveys" on. The poll is attached to a material of this type in the material form and shows on its page. The value "No" leaves the poll without a module, with its own page in the section "Surveys" of the site.
-* **Title / Poll** — the text of the question, up to 255 characters. Without it the form is not saved and answers "The title/name field is left empty!".
-* **Answer options** — each option stands in its own window "Variant of the answer" under the window "Poll". Press "+" at the right in the header of the last option to add the next one. Their number is set by the tab "Preferences". The starting number of votes is the field "Votes" in the window of the option. An option with empty text is not saved.
+* **Module** — a Node content type that has the feature "Polls" on. The poll is attached to a material of this type in the material form and shows on its page. The value "No" leaves the poll without a module, with its own page in the section "Polls" of the site.
+* **Title / Question** — the text of the question, up to 255 characters. Without it the form is not saved and answers "The title/name field is left empty!".
+* **Answer options** — each option stands in its own window "Answer option" under the window "Poll". Press "+" at the right in the header of the last option to add the next one. Their number is set by the tab "Preferences". The starting number of votes is the field "Votes" in the window of the option. An option with empty text is not saved.
 * **Publication date** and **End date** — the voting goes on between them. Before the publication date the poll is not on the site.
-* **After Expiration** — what happens to the poll after the end date:
-  * "Deactivate the survey" — the poll disappears from the site.
-  * "Turn off vote" — the poll stays visible but stops taking new votes.
-* **Type** — "Open poll" shows the results to everyone who voted, and after the end it shows them to all. "Closed poll" shows no results on the site. A visitor who voted reads "Thank you for participating in the voting! The survey is closed, the results are only available to the administration of the project." The results of a closed poll are seen in the panel above its edit form. A closed poll is always saved with the behavior "Deactivate the survey".
+* **After expiration** — what happens to the poll after the end date:
+  * "Deactivate the poll" — the poll disappears from the site.
+  * "Disable voting" — the poll stays visible but stops taking new votes.
+* **Type** — "Open poll" shows the results to everyone who voted, and after the end it shows them to all. "Closed poll" shows no results on the site. A visitor who voted reads "Thank you for voting! This poll is closed, and only the site administration can see the results." The results of a closed poll are seen in the panel above its edit form. A closed poll is always saved with the behavior "Deactivate the poll".
 * **Language** — the language version of the site in which the poll shows. The field is on a multilingual site.
-* **Comments** — "Deactivate" closes the discussion of the poll, and "With control of moderator" and "Without control by moderator" open it. A poll tied to a module always has comments off.
+* **Comments** — "Deactivate" closes the discussion of the poll, and "With moderator review" and "Without moderator review" open it. A poll tied to a module always has comments off.
 * **Allow choosing several options?** — with "Yes" a visitor ticks several answers with checkboxes, not one with a radio button.
 * **Address** — the part of the path after `/voting/` for a poll without a module. An empty field takes the address from the title. The former address answers with a 301 redirect to the new one forever. A poll tied to a module has no page and no address of its own.
 
@@ -52,7 +52,7 @@ A visitor ticks an option and presses "Vote". After that they see the results of
 * **"You have not specified your answer!"** No option is ticked.
 * **"Your vote was not accepted! You have already voted in this poll."** The vote of this visitor is already counted.
 
-The page "Surveys" on the site lists the polls without a module whose publication date has come. A finished poll stays in the list only with the behavior "Turn off vote".
+The page "Polls" on the site lists the polls without a module whose publication date has come. A finished poll stays in the list only with the behavior "Disable voting".
 
 ---
 
@@ -68,7 +68,7 @@ The page "Surveys" on the site lists the polls without a module whose publicatio
   * "Random active" — a random one of those whose voting goes on.
   * "Random completed" — a random one of the finished ones.
 
-  A finished poll gets into the block only with the behavior "Turn off vote". When there is no fitting poll, the block shows no poll.
+  A finished poll gets into the block only with the behavior "Disable voting". When there is no fitting poll, the block shows no poll.
 
 The button "Save" writes the settings and answers "Changes were saved successfully." Refusals on saving:
 * **"The field "…" takes a number from … to …."** The number is outside the limits, see the table below.

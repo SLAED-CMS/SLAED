@@ -5,5 +5,5 @@
 # Website: slaed.net
 
 define('_SEARCHALL','In all sections');
-define('_SEARCHINFO','Use of the search module allows to carry out text-through search on a site, much facilitating a finding of the necessary information and improving navigation as a whole. You can prospect as in each of the offered modules separately, and in all modules simultaneously.');
-define('_WINDOWNEW','To open in a new window');
+define('_SEARCHINFO','The search module searches the full text of the site. It helps to find information quickly and makes navigation easier. You can search in each module separately or in all modules at once.');
+define('_WINDOWNEW','Open in a new window');

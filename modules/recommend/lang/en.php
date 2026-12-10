@@ -4,12 +4,12 @@
 # License: MIT
 # Website: slaed.net
 
-define('_FFRIENDEMAIL','Your Friend\'s E-Mail');
-define('_FFRIENDNAME','Your Friend\'s Name');
-define('_FREFERENCE','The reference to our site has been sent to');
-define('_INTSENT','interesting and wanted to send it to you.');
-define('_INTSITE','Interesting Site');
-define('_OURSITE','considered our site');
-define('_RECOMMTITLE','Recommend this Site');
+define('_FFRIENDEMAIL','Your friend\'s E-Mail');
+define('_FFRIENDNAME','Your friend\'s name');
+define('_FREFERENCE','Information about the site has been sent to your friend');
+define('_INTSENT','interesting and wanted to tell you about it.');
+define('_INTSITE','Interesting site');
+define('_OURSITE','found our site');
+define('_RECOMMTITLE','Recommend this site');
 define('_THANKSREC','Thanks for recommending us!');
-define('_YOURFRIEND','Your Friend');
+define('_YOURFRIEND','Your friend');

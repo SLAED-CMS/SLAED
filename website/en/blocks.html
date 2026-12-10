@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Blocks","description":"Add side blocks, banners, RSS feeds and free blocks to a SLAED CMS site: positions, pages, who sees a block, its expiry and the code of file blocks.","url":"https://slaed.info/blocks.html","inLanguage":"en","dateModified":"2026-12-10T12:06:24+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Blocks","description":"Add side blocks, banners, RSS feeds and free blocks to a SLAED CMS site: positions, pages, who sees a block, its expiry and the code of file blocks.","url":"https://slaed.info/blocks.html","inLanguage":"en","dateModified":"2026-12-10T17:53:04+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Blocks"}]}</script>
 </head>
 <body>
@@ -108,7 +108,7 @@
         <li><a href="/content.html">Content</a></li>
         <li><a href="/writing.html">Writing</a></li>
         <li><a href="/forum.html">Forum</a></li>
-        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/surveys.html">Polls</a></li>
         <li><a href="/site-search.html">Site search</a></li>
         <li><a href="/rss.html">RSS</a></li>
         <li><a href="/sitemap.html">Sitemap</a></li>
@@ -205,7 +205,7 @@
     <tr><td>System</td><td>A block of the core, such as <span class="sl-ui"><span>Administration</span></span> or the user block. It cannot be deleted.</td></tr>
   </tbody>
 </table></div>
-<p>Blocks stand in four positions of the theme: <span class="sl-ui"><span>Left</span></span>, <span class="sl-ui"><span>Right</span></span>, <span class="sl-ui"><span>Center Up</span></span> and <span class="sl-ui"><span>Center Down</span></span>. A <b>free block</b> has no position. It shows only where you put its tag.</p>
+<p>Blocks stand in four positions of the theme: <span class="sl-ui"><span>Left</span></span>, <span class="sl-ui"><span>Right</span></span>, <span class="sl-ui"><span>Center top</span></span> and <span class="sl-ui"><span>Center bottom</span></span>. A <b>free block</b> has no position. It shows only where you put its tag.</p>
 
 <h2 id="the-list-of-blocks"><span>The list of blocks</span><a class="sl-anchor" href="#the-list-of-blocks" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
 <p>The home tab lists the blocks by position. Click the name of a group to fold it.</p>
@@ -222,24 +222,24 @@
   <thead><tr><th>Field</th><th>What it sets</th></tr></thead>
   <tbody>
     <tr><td><span class="sl-ui"><span>Title</span></span></td><td>Required, up to 60 characters.</td></tr>
-    <tr><td><span class="sl-ui"><span>URL of RSS file</span></span>, <span class="sl-ui"><span>RSS channel</span></span></td><td>The feed of an RSS block. Leave them empty for an HTML block.</td></tr>
+    <tr><td><span class="sl-ui"><span>RSS channel link</span></span>, <span class="sl-ui"><span>RSS channel</span></span></td><td>The feed of an RSS block. Leave them empty for an HTML block.</td></tr>
     <tr><td><span class="sl-ui"><span>Filename</span></span></td><td>A file from <code>blocks/</code> for a file block.</td></tr>
     <tr><td><span class="sl-ui"><span>Content</span></span></td><td>The text of an HTML block in Markdown, up to 64 KB.</td></tr>
     <tr><td><span class="sl-ui"><span>Position</span></span></td><td>Left, right, center up or center down.</td></tr>
     <tr><td><span class="sl-ui"><span>Display the block in modules</span></span></td><td>The pages that show the block. See below.</td></tr>
-    <tr><td><span class="sl-ui"><span>Activate?</span></span></td><td>On or off.</td></tr>
-    <tr><td><span class="sl-ui"><span>Time of work in the day</span></span></td><td>How many days the block works, up to 3650. 0 means without a limit.</td></tr>
-    <tr><td><span class="sl-ui"><span>After Expiration</span></span></td><td>Deactivate or delete the block when its time is over.</td></tr>
-    <tr><td><span class="sl-ui"><span>Who can View This?</span></span></td><td><span class="sl-ui"><span>All Visitors</span></span>, <span class="sl-ui"><span>Registered Users Only</span></span>, <span class="sl-ui"><span>Only administrators</span></span> or <span class="sl-ui"><span>Anonymous Users Only</span></span>.</td></tr>
+    <tr><td><span class="sl-ui"><span>Enable?</span></span></td><td>On or off.</td></tr>
+    <tr><td><span class="sl-ui"><span>Duration, in days</span></span></td><td>How many days the block works, up to 3650. 0 means without a limit.</td></tr>
+    <tr><td><span class="sl-ui"><span>After expiration</span></span></td><td>Deactivate or delete the block when its time is over.</td></tr>
+    <tr><td><span class="sl-ui"><span>Who can see this?</span></span></td><td><span class="sl-ui"><span>All visitors</span></span>, <span class="sl-ui"><span>Registered users only</span></span>, <span class="sl-ui"><span>Administrators only</span></span> or <span class="sl-ui"><span>Guests only</span></span>.</td></tr>
   </tbody>
 </table></div>
 <p>A block without content, file and feed is not saved. On a multilingual site the field <b>Language</b> shows a block in one language only.</p>
 <h3 id="where-a-block-shows"><span>Where a block shows</span><a class="sl-anchor" href="#where-a-block-shows" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
 <p>The list <span class="sl-ui"><span>Display the block in modules</span></span> holds the modules, each content type and the pages of the Site builder. Tick the pages for the block. Four switches change the meaning:</p>
 <ul>
-  <li><span class="sl-ui"><span>In Home</span></span> shows the block only on the home page.</li>
+  <li><span class="sl-ui"><span>Home page only</span></span> shows the block only on the home page.</li>
   <li><span class="sl-ui"><span>In all modules</span></span> shows it on every page.</li>
-  <li><span class="sl-ui"><span>Denying of noted modules</span></span> shows it everywhere except the ticked pages.</li>
+  <li><span class="sl-ui"><span>All except the checked modules</span></span> shows it everywhere except the ticked pages.</li>
   <li><span class="sl-ui"><span>Free block</span></span> takes it out of its position. It shows only through a tag.</li>
 </ul>
 <div class="sl-note" data-kind="tip"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-lightbulb"></use></svg><div class="sl-note-body"><p class="sl-note-title">Banners and counters</p><p>An administrator with full access puts the code of a banner, an ad network or an analytics counter into <span class="sl-ui"><span>Content</span></span> inside <code>[usehtml]…[/usehtml]</code>. No file is needed.</p></div></div>
@@ -248,9 +248,9 @@
 <p>A notice for visitors is an ordinary block:</p>
 <ol class="sl-steps">
   <li><p>Write the <span class="sl-ui"><span>Title</span></span> and the <span class="sl-ui"><span>Content</span></span>.</p></li>
-  <li><p>Set <span class="sl-ui"><span>Position</span></span> to <span class="sl-ui"><span>Center Up</span></span> and tick <span class="sl-ui"><span>In Home</span></span>.</p></li>
-  <li><p>Set the days in <span class="sl-ui"><span>Time of work in the day</span></span> and what happens after them.</p></li>
-  <li><p>For a call to register, set <span class="sl-ui"><span>Who can View This?</span></span> to <span class="sl-ui"><span>Anonymous Users Only</span></span>.</p></li>
+  <li><p>Set <span class="sl-ui"><span>Position</span></span> to <span class="sl-ui"><span>Center top</span></span> and tick <span class="sl-ui"><span>Home page only</span></span>.</p></li>
+  <li><p>Set the days in <span class="sl-ui"><span>Duration, in days</span></span> and what happens after them.</p></li>
+  <li><p>For a call to register, set <span class="sl-ui"><span>Who can see this?</span></span> to <span class="sl-ui"><span>Guests only</span></span>.</p></li>
 </ol>
 <div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Turn on the center blocks of the home page</p><p>After the installation the home page shows no center blocks. Open the <span class="sl-ui"><span>Site builder</span></span>, choose the home page and set <span class="sl-ui"><span>Centre blocks</span></span> to <span class="sl-ui"><span>Top only</span></span>.</p></div></div>
 
@@ -260,7 +260,7 @@
   <li><b>In a text</b>: <code>[block=42]</code> in a material, a page or a forum post. Only an administrator with full access may write this tag.</li>
   <li><b>In a theme</b>: <code>{% freeblock 42 %}</code> in an HTML file of the theme, for example in <code>layouts/app.html</code>.</li>
 </ul>
-<p>The status, the expiry, the language and <span class="sl-ui"><span>Who can View This?</span></span> still apply. A <span class="sl-ui"><span>Free fixed block</span></span> also keeps its list of pages.</p>
+<p>The status, the expiry, the language and <span class="sl-ui"><span>Who can see this?</span></span> still apply. A <span class="sl-ui"><span>Free fixed block</span></span> also keeps its list of pages.</p>
 
 <h2 id="file-blocks"><span>File blocks</span><a class="sl-anchor" href="#file-blocks" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
 <p>The tab <span class="sl-ui"><span>Create</span></span> creates a file in <code>blocks/</code> from the panel. Give it a name in Latin letters and choose <code>PHP</code> or <code>HTML</code>. Then write its body in the code editor. The tab <span class="sl-ui"><span>Code</span></span> edits an existing file.</p>
@@ -328,7 +328,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9030fa54">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=1f0616db">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

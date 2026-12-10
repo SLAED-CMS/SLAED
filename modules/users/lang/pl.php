@@ -5,7 +5,7 @@
 # Website: slaed.net
 
 define('_TU_RULES','Zasady');
-define('_TU_USERSCOUNT','Cz&#322;onkowie');
+define('_TU_USERSCOUNT','Członkowie');
 define('_USERS_ALLGRP','Wszystkie grupy');
 define('_USERS_COUNT','%s uczestnik|%s uczestnicy|%s uczestników');
 define('_USERS_FIND','Znajdź uczestnika');

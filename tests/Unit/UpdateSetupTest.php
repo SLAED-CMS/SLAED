@@ -109,7 +109,7 @@ final class UpdateSetupTest extends TestCase
         $this->assertSame('The database server 10.5.1-MariaDB is older than 10.5.2.', $run['server']['10.5.1-MariaDB']);
         $this->assertSame('The database server 8.0.15 is older than 8.0.16.', $run['server']['8.0.15']);
         $this->assertSame(['', ''], [$run['server']['10.5.2-MariaDB'], $run['server']['8.0.16']]);
-        $this->assertSame('Problem establishing a connection to the database!', $run['none']);
+        $this->assertSame('Could not connect to the database!', $run['none']);
     }
 
     # Every connection runs in the zone of PHP, the configured collation and one SQL mode: a setup.php session at +13 and at +14, which MariaDB refuses, writes NOW() as date()

@@ -143,7 +143,7 @@ define('_SETUP_ADMNOTE','Информация, которая будет дос�
 define('_SETUP_REACHUS','Наши координаты');
 define('_SETUP_SYSVER','Версия системы');
 define('_SETUP_NAMEDEF','Андрей');
-define('_SETUP_YOURMAIL','Ваше мыло');
+define('_SETUP_YOURMAIL','Ваш E-Mail');
 define('_SETUP_PHPVER','Версия PHP');
 define('_SETUP_WEBHOST','Сервер в интернете');
 define('_SETUP_LOCALHOST','Локальный сервер');

@@ -33,7 +33,7 @@ While there are no categories, the words "No info" and the button "Add" stand in
 The button **Sorting** in the hint above the table numbers the positions of the categories anew by their current order. It works on the chosen module, and with "All modules" on each module. Press it when the numbers in the column "Position" are out of step.
 
 > [!CAUTION]
-> The information board of the page warns: **A category cannot be deleted while it holds content (posts, files, news) or subcategories of its own.** To delete a root category, empty it first or move its content to another branch.
+> The information board of the page warns: **A category cannot be deleted while it holds materials of the module or has subcategories.** To delete a root category, empty it first or move its content to another branch.
 
 > [!NOTE]
 > A subcategory moves under another parent not by dragging but through the field "Category" of the full editing (see the tab "Edit").
@@ -42,7 +42,7 @@ The button **Sorting** in the hint above the table numbers the positions of the 
 The form of a new root category. The settings are split into three inner tabs:
 
 **Inner tab "Category"**
-* **Activate?** — publish at once (Yes/No). A new form has "No" chosen, so the category is created switched off until you choose "Yes".
+* **Enable?** — publish at once (Yes/No). A new form has "No" chosen, so the category is created switched off until you choose "Yes".
 * **Title** — the name of the category, a required field (language constants such as `_FORUM` may be used).
 * **Address** — the part of the path after the name of the module or type, such as `/files/moduli` or `/forum/obshchie-voprosy`. In a new category an empty field gives an address made from the title. While editing, an empty field keeps the current address. If the address is taken, a number is added to it, such as `-2` or `-3`. A new address replaces the old one, and the old one answers with a 301 redirect to the new one forever. The address of a deleted category answers 410, and no new category gets it. While editing, the hint under the field shows the full path.
 * **Description** — a text that describes the branch (it shows in the header of the category on the site).

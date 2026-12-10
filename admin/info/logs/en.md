@@ -34,9 +34,9 @@ The logs lie in `storage/logs/`, and the file name tells what is inside: `error_
 | OAuth log | `oauth.log` | events of signing in through Google and Microsoft: the start, errors of the service, linking and unlinking, a new account |
 | Database changes log | `database.log` | the runs of the section "Database": the start and the result of each block |
 | Modified files log | `filescan.log` | changes of the files of the site found by the scheduler job `filescan` |
-| Structure of files | `filescan_tree.log` | a snapshot of the files of the site that the next check compares against |
+| File structure | `filescan_tree.log` | a snapshot of the files of the site that the next check compares against |
 
-Each entry goes into one file only. A full log moves into an archive beside itself, `<name>_<date>.log.zip` (or `.gz`, `.bz2`, and `.log.bak` without an archiver). "Structure of files" is rewritten whole at each check.
+Each entry goes into one file only. A full log moves into an archive beside itself, `<name>_<date>.log.zip` (or `.gz`, `.bz2`, and `.log.bak` without an archiver). "File structure" is rewritten whole at each check.
 
 > [!NOTE]
 > The logs of errors, attacks, forbidden actions and file operations keep the context of the request: the address and the GET and POST fields. The values of the fields whose name contains `pass`, `pwd`, `secret`, `token`, `key` or `code` are replaced with the mark `[masked]`. The query string in the address and in the referrer is treated the same way. The names of the fields stay, so an incident can be studied from the log, and a password or a one-time code never gets into it. The incoming requests log (`request.log`) is written the same way. Only the names remain of cookies and the session in it. The logs of actions, sign-ins, OAuth, the database and modified files keep only the IP address, the method, the URL, the referrer and the browser of the request, without form fields. So neither the text of a block or a letter nor a database dump gets into them. A password typed at sign-in is never written.
@@ -49,7 +49,7 @@ Each entry goes into one file only. A full log moves into an archive beside itse
 * **IP address** — the entries of one address. The filter does not apply a mistyped address.
 * **Date from** and **Date to** — the days of the period, both included.
 
-If no entry fits the filter, the table answers "Nothing found". A line in another format does not get into the table. Log archives are not read. "Structure of files" opens as text. So does a `.log` file that is not in the table above. It stands in the list under its own name.
+If no entry fits the filter, the table answers "Nothing found". A line in another format does not get into the table. Log archives are not read. "File structure" opens as text. So does a `.log` file that is not in the table above. It stands in the list under its own name.
 
 The action log shows the time, the level, the administrator, the module, the action, the object, the IP and the result. The administrator is named by name and account number. The action is one of the words "Add", "Save", "Delete", "Status", "Order", and a sign-in is "Login". The other actions stand under the service name of the operation. The result stands last as an icon, and a hint shows the word. A green tick means done. A clock means unfinished. A red cross means refused. A grey crossed circle means the entry has no result. The action log adds filters of its own to the common ones:
 
@@ -89,7 +89,7 @@ An attempt with a name that does not exist is written without an account and sho
 
 The settings are kept in `config/security.php`.
 
-* **The maximal size of files of statistics, in bytes** — the limit after which a log moves into an archive, and the full bar in the table on the tab "Home".
+* **Maximum size of statistics files, in bytes** — the limit after which a log moves into an archive, and the full bar in the table on the tab "Home".
 * **Enable error log?** — PHP errors in `error_php.log`, errors of database queries in `error_sql.log` and error answers of the site in `error_site.log`. Failures of separate subsystems, such as the sitemap or content types, go to `error_site.log` even while the switch is off.
 * **Keep statistics of attacks?** — the attack log `hack.log`.
 * **Keep statistics of forbidden actions?** — the log `warn.log`.
@@ -111,4 +111,4 @@ A number field of the settings takes only a number within its limits. The form d
 
 | Field | From | To |
 | --- | --- | --- |
-| The maximal size of files of statistics, in bytes | 1024 | 1073741824 |
+| Maximum size of statistics files, in bytes | 1024 | 1073741824 |

@@ -25,28 +25,28 @@ The settings are split into 5 tabs by meaning, and the common button "Save" at t
 The basic system information and the behavior of the site. The tab consists of six windows. The button "Save" under them writes all tabs of the form at once.
 
 **The window "Site"**:
-* **Site Name** — the main title of the project: required, up to 255 characters, without control characters. It is saved as written and checked the same way as in the site builder.
+* **Site name** — the main title of the project: required, up to 255 characters, without control characters. It is saved as written and checked the same way as in the site builder.
 * **Site URL** — the full URL of the project with the scheme (such as `https://slaed.loc`). A trailing slash is removed on saving.
 * **Description** — a short description of the site, a required field. It stands in the title of the home page after the site name, if it is no longer than 60 characters, and in the description of the RSS feed.
 * **Site start date** — the launch date of the project.
-* **Administrator Email** — the sender address (`From`) in the letters of the site. The notices of the security system come to it too.
-* **The module loaded on the main page** — the modules shown on the home page of the site. With several ticked, a random one shows.
-* **The global system time** — the time zone of the site. The site and the panel show the date and time by it.
-* **Close the site on prevention?** — with "Yes" a visitor sees the message "The site is temporarily unavailable, preventive operations are carried on." in place of any page of the site, and the server answers with the code 503. A signed-in administrator sees the site as usual, and the panel works.
+* **Administrator E-Mail** — the sender address (`From`) in the letters of the site. The notices of the security system come to it too.
+* **Home page module** — the modules shown on the home page of the site. With several ticked, a random one shows.
+* **Global system time** — the time zone of the site. The site and the panel show the date and time by it.
+* **Close the site for maintenance?** — with "Yes" a visitor sees the message "The site is temporarily unavailable for maintenance." in place of any page of the site, and the server answers with the code 503. A signed-in administrator sees the site as usual, and the panel works.
 
 **The window "Appearance"**:
 * **Theme** — the choice of the current template from the folder `public/templates/`.
-* **Site logo file** — a list of the files `.gif`, `.png`, `.jpg`, `.jpeg` and `.svg` from the folder `public/templates/YOUR_THEME/images/logos/`. The row **Site Logo** under it shows the chosen file. The form does not take a file that is not in the folder and names the field in a warning.
+* **Site logo file** — a list of the files `.gif`, `.png`, `.jpg`, `.jpeg` and `.svg` from the folder `public/templates/YOUR_THEME/images/logos/`. The row **Site logo** under it shows the chosen file. The form does not take a file that is not in the folder and names the field in a warning.
 * **Admin panel logo installation** — the same list from the folder `public/templates/admin/images/logos/`, and the row **Admin panel logo** shows the chosen file. If the file is not in the folder, the standard logo `slaed-logo-wordmark-gradient-blue.svg` is saved in place of a refusal.
 * **User editor** — the content editor for visitors and users (`config/global.php` → `editor.user`). This is the only place where it is chosen. The editor of an administrator is not set here, it is chosen in the profile of each administrator in the section "Administration". All editors, storage formats and the work with raw HTML are described below, in the part "Content editors".
-* **Syntax highlighting of code** — how the site shows code blocks in texts. "A standard method for PHP" colors the code with the means of PHP. "The standard method of PHP with the numbering" does the same and numbers the lines. "Library Syntax Highlighter" connects a highlighting script to the block and passes it the language of the block.
+* **Syntax highlighting of code** — how the site shows code blocks in texts. "Standard PHP method" colors the code with the means of PHP. "Standard PHP method with line numbers" does the same and numbers the lines. "Syntax Highlighter library" connects a highlighting script to the block and passes it the language of the block.
 
 **The window "Sessions and cookies"**:
-* **Name Cookies for users** / **Name sessions for managers** — internal names for authorization. Equal names are not saved. If they match, the prefixes `user-` and `admin-` are added to them.
-* **Time of preservation Cookies of the user, in days** — the lifetime of the authorization cookie and of the cookie of the chosen language.
-* **Operating time of sessions, in minutes** — how many minutes a visitor without new requests stays in the list "Online now". Entries older than this term are deleted. The field works while the sessions of visitors are on.
-* **Enable visitor sessions?** — turns on the count of online visitors and the section "Online now" in the block "User information" (counters, "Read More" with the list of visitors, "Update").
-* **Show search bots in the users block?** (`botsact`) — with "Yes" bots go as a separate row of the counter of the section "Online now" and get into the list "Read More". With "No" the row of bots is hidden, and the bots themselves count among the guests. Which visitor counts as a bot is set in the settings of the section "Statistics".
+* **Cookie name for users** / **Session name for administrators** — internal names for authorization. Equal names are not saved. If they match, the prefixes `user-` and `admin-` are added to them.
+* **User cookie lifetime, in days** — the lifetime of the authorization cookie and of the cookie of the chosen language.
+* **Session lifetime, in minutes** — how many minutes a visitor without new requests stays in the list "Online now". Entries older than this term are deleted. The field works while the sessions of visitors are on.
+* **Enable visitor sessions?** — turns on the count of online visitors and the section "Online now" in the block "User information" (counters, "Read more" with the list of visitors, "Update").
+* **Show search bots in the users block?** (`botsact`) — with "Yes" bots go as a separate row of the counter of the section "Online now" and get into the list "Read more". With "No" the row of bots is hidden, and the bots themselves count among the guests. Which visitor counts as a bot is set in the settings of the section "Statistics".
 
 **The window "Lists and live blocks"**:
 * **Pages** (`config/global.php` → `pager`) — four numbers for the whole system:
@@ -55,19 +55,19 @@ The basic system information and the behavior of the site. The tab consists of s
   * **Rows per page of the panel by default, until an own number is chosen on the list** (`arows`, 50 by default) — the page size of all lists of the panel. The number works until an own one is chosen in the row choice at the pager. Modules have no number of their own for the panel.
   * **Page numbers in the pager of the panel** (`aspan`, 10 by default) — one number for all lists of the panel.
 * **Live blocks** (`live`) — three intervals of background update, the only source for everything that updates by itself. The form does not save a value outside the limits and names the field with its limits.
-  * **Live blocks of the site, seconds (5–300, 0 = off)** (`site`, 10 by default) — the blocks "User information" and "Poll". With `0` they do not update by themselves and have no live chip. "User information" keeps the button "Update". The background update redraws the block "User information", so an open list "Read More" folds at the next update.
+  * **Live blocks of the site, seconds (5–300, 0 = off)** (`site`, 10 by default) — the blocks "User information" and "Poll". With `0` they do not update by themselves and have no live chip. "User information" keeps the button "Update". The background update redraws the block "User information", so an open list "Read more" folds at the next update.
   * **Live blocks of the panel, seconds (10–300)** (`panel`, 10 by default) — the cockpit of the home page, "Monitoring", the current month of "Statistics" and the window "Observation". The snapshot of the server is taken with the same interval, that is no more often than the panel polls and no more often than once in 10 seconds.
   * **Notifications, seconds (30–600)** (`note`, 60 by default) — the bell and the block "Awaiting attention" in the panel, the queue of the floating menu and the counter of private messages on the site.
 
 **The window "Panel"**:
 * **Administrator notes** — a notepad for administrators. All administrators see the text at the top of the home page of the panel, and with an empty field there are no notes there.
 * **Link to an IP address lookup site** — the address of a checking service, such as `https://whatismyipaddress.com/ip/`. An IP address in the lists becomes a link that opens in a new tab. The link consists of this address and the IP itself, so the IP must fit at the end of the address.
-* **The number of columns in the output modules the admin panel** — sets the grid of the main menu of the panel.
-* **Activate the editor of the Department of information?** — with "Yes" an administrator with full access edits the text of the help right on the tab "Help" of a section.
+* **Number of columns for the modules in the administration panel** — sets the grid of the main menu of the panel.
+* **Enable the help page editor?** — with "Yes" an administrator with full access edits the text of the help right on the tab "Help" of a section.
 
 **The window "Debugging"**:
 * **Enabling debug extensions** — the checkboxes choose which blocks the debug panel shows. "Deactivate" turns it off as a whole, whatever checkboxes stand next to it. "System performance" adds the block with this name, and for an administrator also the block "Errors and warnings". `POST`, `GET`, `COOKIE`, `FILES`, `SESSION` and `SERVER` show these data of the request, and an empty set does not show. `MySQL` shows the queries to the database.
-* **Visibility debugging functions** — who sees the debug information ("All Visitors" or "Only administrators").
+* **Visibility of debug functions** — who sees the debug information ("All visitors" or "Administrators only").
 * **Show the page generation speed?** — a line with the generation time and the number of queries in the footer of the page.
 * **Developer Mode?** — with "Yes" the address of each style and script gets a version by the content of the file anew on every request, so an edit of the file shows at once. In place of a template that was not found or did not build, the page shows a warning with its path. Keep "No" on a working site.
 
@@ -77,7 +77,7 @@ The basic system information and the behavior of the site. The tab consists of s
 The settings of search engine optimization in three windows: "Titles and description", "Redirects" and "Markup".
 
 **The window "Titles and description"**:
-* **Symbol separating titles and headings** — the sign between the parts of the page title, such as `-` or `|`. One sign is saved, the first one typed.
+* **Title separator** — the sign between the parts of the page title, such as `-` or `|`. One sign is saved, the first one typed.
 * **Maximum number of characters in description** — the length of the meta tag Description.
 * **Use long titles?** — with "Yes" the page title consists of the name of the content, the category, the module and the site name with the chosen symbol between them. With "No" the title holds only the name of the page. The title of the home page does not depend on the switch.
 * **Automatic description generation?**
@@ -104,9 +104,9 @@ Substitutions work in both templates. Their list with explanations stands under 
 The languages of the project and the detection of the country of a visitor.
 
 **The window "Language"**:
-* **Select the Language for your Site** — the main language of the site by default (the files are taken from the folder `lang/`).
-* **Activate Multilingual features?** — allows several languages. Content with a set language shows only in it.
-* **Display flags instead of a dropdown box?** — the language switch as flags in place of a dropdown list.
+* **Default language** — the main language of the site by default (the files are taken from the folder `lang/`).
+* **Enable multilingual features?** — allows several languages. Content with a set language shows only in it.
+* **Show flags instead of a drop-down list?** — the language switch as flags in place of a dropdown list.
 * **Automatically switch the language of the site to the country of the visitor?** (`alang`) — at the first visit (while there is no cookie of the chosen language) the country is found by the IP through GeoIP, and the visitor is redirected to the matching language (such as DE → German, US/GB → English). Search bots are not switched. It needs the detection of the country on (below).
 
 **The window "GeoIP"**:
@@ -119,12 +119,12 @@ The languages of the project and the detection of the country of a visitor.
 
 ---
 
-## 4. Censure
-Automatic replacement of forbidden words in the texts of visitors. Three fields stand in the window "Censure".
+## 4. Censorship
+Automatic replacement of forbidden words in the texts of visitors. Three fields stand in the window "Censorship".
 
-* **Censor Mode** — "No" turns the censorship off, "Match anywhere in the text" turns it on.
-* **Replace Censored Words with** — the signs that take the place of a word, such as `***`. A required field, up to 10 characters.
-* **The forbidden words** — a required list separated by commas without spaces. Spaces are removed on saving, so two words with a space between them merge into one.
+* **Censorship mode** — "No" turns the censorship off, "Match anywhere in the text" turns it on.
+* **Replace forbidden words with** — the signs that take the place of a word, such as `***`. A required field, up to 10 characters.
+* **Forbidden words** — a required list separated by commas without spaces. Spaces are removed on saving, so two words with a space between them merge into one.
 
 **How it works.** A word is replaced when a visitor or a user sends a text. The censorship does not touch the texts of administrators. A word is replaced inside another word too. Latin letters are compared without regard to case, Cyrillic with regard to it, so "Слово" and "слово" both go into the list.
 
@@ -133,7 +133,7 @@ Automatic replacement of forbidden words in the texts of visitors. Three fields 
 ## 5. Replacements
 Rules by which a word in a text is replaced on output with another text or with HTML, such as a link. Only an administrator with full access opens this page, because the rules insert HTML without a check.
 
-**Where it works.** Each content type has its own rules: the type is chosen in the second strip of tabs, and the button "Save" writes only that type. The rules apply to the texts of the content of this type, to the comments under it and to its additional fields of the type "Textarea". Up to 50 rules can be written per type. After saving, the new rules show at once, and the cache need not be cleared.
+**Where it works.** Each content type has its own rules: the type is chosen in the second strip of tabs, and the button "Save" writes only that type. The rules apply to the texts of the content of this type, to the comments under it and to its additional fields of the type "Text area". Up to 50 rules can be written per type. After saving, the new rules show at once, and the cache need not be cleared.
 
 **The fields of a rule:**
 * **Word** — what to look for. Letters, digits, spaces inside and the signs `% & / . : ; _ - =` are kept. A plus becomes a space on saving, other characters are dropped, as are spaces at the edges. A dot in the word means any character.
@@ -141,7 +141,7 @@ Rules by which a word in a text is replaced on output with another text or with 
 
 The sign `|` must not be written in either of the two fields, because it separates the parts of a rule. A form with such a rule saves nothing and answers "The sign | separates the rules and is not accepted in a replacement" with the numbers of such blocks.
 
-**How to add and remove.** The icon "+" at the right in the header of the block "Replacing N" opens the next block, and a second press hides it. To remove a rule, clear both fields or type `0` into them and save: the block disappears, and the next ones move up into its place. If only "Word" is cleared, the rule stays in the list but does not work.
+**How to add and remove.** The icon "+" at the right in the header of the block "Replacement N" opens the next block, and a second press hides it. To remove a rule, clear both fields or type `0` into them and save: the block disappears, and the next ones move up into its place. If only "Word" is cleared, the rule stays in the list but does not work.
 
 > [!WARNING]
 > **Case and parts of words.** For Latin letters case does not matter: the rule `slaed` works on both "SLAED" and "Slaed". For Cyrillic case matters: "Новость" and "новость" are two different rules. A rule works inside other words too: "free" is replaced in the word "freedom" as well. Spaces at the edges are cut off on saving, so a separate word cannot be singled out this way.
@@ -167,14 +167,14 @@ The sign `|` must not be written in either of the two fields, because it separat
 * **Clearing old files** — the scheduled job `cachegc` deletes the cache files that were not rewritten for more than a day. The manual button "Clear" deletes everything at once.
 
 **The window "Styles and scripts"**:
-* **Directory of styles** — files and folders with styles separated by commas. The value `[theme]` is replaced with the current theme. Each file is connected with a separate link, and the files of the theme are added by themselves.
+* **Style folders** — files and folders with styles separated by commas. The value `[theme]` is replaced with the current theme. Each file is connected with a separate link, and the files of the theme are added by themselves.
 * **Script files** — files and folders of scripts separated by commas. Each file is connected with a separate tag with `defer`: the browser loads them in parallel and runs them in the given order after the page is parsed. `[theme]` is replaced with the current theme here too.
 
 > [!TIP]
 > The **Scheduler** clears the cache automatically: the system job "Cache cleanup", **on** by default, runs at 03:45. It deletes only old files, unlike the button "Clear" of the window "Cache", which removes everything. If the job is turned off, the cache grows without limit, and the window "Cache" reports it with the row "Scheduler cachegc" with the value "Disabled".
 
 > [!CAUTION]
-> In the fields "Directory of styles" and "Script files" a comma separates the entries. A line break in place of a comma glues two entries into one. An entry that matches no file or folder is skipped without a warning, and the page stays without that style or script. The field "Script files" is required, because the main scripts of the site and the panel are connected from it.
+> In the fields "Style folders" and "Script files" a comma separates the entries. A line break in place of a comma glues two entries into one. An entry that matches no file or folder is skipped without a warning, and the page stays without that style or script. The field "Script files" is required, because the main scripts of the site and the panel are connected from it.
 
 ---
 
@@ -311,8 +311,8 @@ A number field of the settings takes only a number within its limits. The form d
 
 | Field | From | To |
 | --- | --- | --- |
-| Time of preservation Cookies of the user, in days | 1 | 3650 |
-| Operating time of sessions, in minutes | 1 | 1440 |
+| User cookie lifetime, in days | 1 | 3650 |
+| Session lifetime, in minutes | 1 | 1440 |
 | Entries per page of the site | 1 | 100 |
 | Page numbers in the pager of the site | 1 | 20 |
 | Rows per page of the panel by default, until an own number is chosen on the list | 5 | 1000 |
@@ -320,6 +320,6 @@ A number field of the settings takes only a number within its limits. The form d
 | Live blocks of the site, seconds (5–300, 0 = off) | 0 or 5 | 300 |
 | Live blocks of the panel, seconds (10–300) | 10 | 300 |
 | Notifications, seconds (30–600) | 30 | 600 |
-| The number of columns in the output modules the admin panel | 1 | 24 |
+| Number of columns for the modules in the administration panel | 1 | 24 |
 | Maximum number of characters in description | 1 | 10000 |
 | GeoIP cache TTL, seconds | 0 | 31536000 |

@@ -82,7 +82,7 @@ The extensions are shown by their weight for SLAED. Each required and recommende
 ---
 
 ### The tab "Help"
-This tab shows this text. When the option "Activate the editor of the Department of information?" is on in "Preferences", an editor with Markdown markup opens under the text. It is the editor chosen in the profile of the administrator. The button "Save" replaces the whole text of the help, and an empty text is not saved. So the tab serves as an internal message board and notepad for the team of administrators.
+This tab shows this text. When the option "Enable the help page editor?" is on in "Preferences", an editor with Markdown markup opens under the text. It is the editor chosen in the profile of the administrator. The button "Save" replaces the whole text of the help, and an empty text is not saved. So the tab serves as an internal message board and notepad for the team of administrators.
 
 Its purpose is keeping important technical information. You can put here:
 - Instructions, maintenance rules and cheat sheets (such as the paths to important log files of the hosting).

@@ -40,8 +40,8 @@ keys: comment moderation, premoderation, spam protection, threaded comments, rep
 <h2>Moderation</h2>
 <p>The tab <ui>Moderation</ui> holds the comments that wait for a check. A comment goes there when:</p>
 <ul>
-  <li>the material has its comments set to <ui>With control of moderator</ui>;</li>
-  <li>a guest wrote it and guests post <ui>With control of moderator</ui>;</li>
+  <li>the material has its comments set to <ui>With moderator review</ui>;</li>
+  <li>a guest wrote it and guests post <ui>With moderator review</ui>;</li>
   <li>its author has the check by a moderator turned on in their account.</li>
 </ul>
 <p>Comments of administrators of the module are published at once. A moderator sees waiting comments on the site pale. Other visitors do not see them at all.</p>
@@ -69,12 +69,12 @@ keys: comment moderation, premoderation, spam protection, threaded comments, rep
   <tbody>
     <tr><td><ui>Entries per page of the site</ui></td><td>Top comments on one page. Empty takes the number of the site.</td></tr>
     <tr><td><ui>Sorting</ui></td><td><ui>Ascending</ui> puts old comments first, <ui>Descending</ui> new ones.</td></tr>
-    <tr><td><ui>Allow Anonymous to Post?</ui></td><td>Off, <ui>With control of moderator</ui> or <ui>Without control by moderator</ui>.</td></tr>
+    <tr><td><ui>Allow guests to post?</ui></td><td>Off, <ui>With moderator review</ui> or <ui>Without moderator review</ui>.</td></tr>
     <tr><td><ui>Maximum number of characters in a word</ui></td><td>The longest word allowed, 100 by default. 0 removes the limit.</td></tr>
-    <tr><td><ui>The period you are editing a message the user, in minutes</ui></td><td>How long an author may edit, 10 by default. 0 forbids it.</td></tr>
-    <tr><td><ui>The minimum period of time between publications, in seconds</ui></td><td>Flood control by IP address, 30 by default.</td></tr>
-    <tr><td><ui>Prohibition of publication of the references</ui></td><td>No, <ui>Only anonymous users</ui> or <ui>All users</ui>.</td></tr>
-    <tr><td><ui>Notify administrator of new additions?</ui></td><td>A letter to the administrators of the module. The scheduler sends it.</td></tr>
+    <tr><td><ui>Time a user may edit a message, in minutes</ui></td><td>How long an author may edit, 10 by default. 0 forbids it.</td></tr>
+    <tr><td><ui>Minimum interval between posts, in seconds</ui></td><td>Flood control by IP address, 30 by default.</td></tr>
+    <tr><td><ui>Ban on posting links</ui></td><td>No, <ui>Guests only</ui> or <ui>All users</ui>.</td></tr>
+    <tr><td><ui>Notify administrators of new submissions?</ui></td><td>A letter to the administrators of the module. The scheduler sends it.</td></tr>
   </tbody>
 </table>
 <p>Three more switches add the links to the private message, the profile and the site of an author to the menu of a comment. The limits of words and links never apply to administrators of the module.</p>

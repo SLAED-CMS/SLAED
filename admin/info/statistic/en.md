@@ -8,7 +8,7 @@ The section **Statistics** is built-in web analytics without outside scripts. It
 
 The page shows one month. The current month opens first, and another one is chosen in three ways:
 
-* the list **Show Statistics** above the tabs;
+* the list **Show statistics for** above the tabs;
 * the arrows **‹ ›** in the header of the cockpit, which step through the months that have data;
 * a click on a column in the window **Statistics archive**.
 
@@ -65,7 +65,7 @@ Under the windows stands the table of the days of the month, an ordinary list of
 * **Unique** — different IP addresses of the day, robots included.
 * **Hits** — all loaded pages.
 * **Home** — visits of the home page.
-* **Referers** — visitors who came by a link from other sites.
+* **Referrers** — visitors who came by a link from other sites.
 * **Crawlers** — robots of all types, not only search ones. Each address of a robot counts once a day.
 * **Audience** — the visitors who came on their own: unique visitors without referers and crawlers.
 * **Signed in** — registered users who opened the site under their name. They are counted only while "Enable visitor sessions?" is on in the section "Preferences", window "Sessions and cookies".
@@ -80,9 +80,9 @@ Under the windows stands the table of the days of the month, an ordinary list of
 
 All settings stand in one window, "General", and the button "Save" saves them. The panel answers "Changes were saved successfully." If the file of settings could not be written, it answers "An error occurred while writing the file!"
 
-* **Statistics activate?** (`Yes/No`) — the main switch of collecting statistics. If you use outside analytics, it can be turned off: the counter files stop growing, and what is collected stays on this page.
+* **Enable statistics?** (`Yes/No`) — the main switch of collecting statistics. If you use outside analytics, it can be turned off: the counter files stop growing, and what is collected stays on this page.
 * **AI bots, Search, SEO, Social media, Others** (`bots`) — five fields, one for each type. One entry per line in the form `string from the user agent=Name`, such as `GPTBot=OpenAI GPTBot`. The name may be left out, and then the string itself shows. Case does not matter. A comma separates entries the same way as a new line, so a name must not hold one. The fields are checked in order from top to bottom, and a bot gets the type and the name of the first entry that matches. An entry is needed for the type and a clear name. A bot with the word `bot`, `crawl`, `spider` and the like in its user agent is found without an entry, and so is a script such as `curl` or `python`. Without an entry they count in the type "Others". Short strings are risky, because they match ordinary browsers. The same lists find bots in the section "Online now" of the block "User information" and in the automatic choice of the language.
-* **List of the sites of search engines** (`search`), **List of social networks** (`social`) and **List of AI services** (`ai`) — one entry per line, and they put a visit into "Sources". An entry without a dot matches a whole part of a domain: `google` is both `google.fr` and `google.com.hk`. An entry with a dot matches the end of a domain: `ya.ru`. AI services are checked first, so `gemini.google.com` does not count as search. Search is checked next, then social media. Everything else counts as a referral from other sites. The prefixes `www.` and `m.` of the referring address are dropped, so entries are written without them. Entries are saved in small letters, repeats are removed, and a comma separates entries the same way as a new line.
+* **Search engine sites** (`search`), **List of social networks** (`social`) and **List of AI services** (`ai`) — one entry per line, and they put a visit into "Sources". An entry without a dot matches a whole part of a domain: `google` is both `google.fr` and `google.com.hk`. An entry with a dot matches the end of a domain: `ya.ru`. AI services are checked first, so `gemini.google.com` does not count as search. Search is checked next, then social media. Everything else counts as a referral from other sites. The prefixes `www.` and `m.` of the referring address are dropped, so entries are written without them. Entries are saved in small letters, repeats are removed, and a comma separates entries the same way as a new line.
 
 On a system update the bot lists get the new entries of the release, so a bot that was deleted or moved to another type comes back to its former place. An update does not change the lists of sites.
 

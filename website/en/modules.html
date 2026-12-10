@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Modules","description":"Manage the modules of a SLAED CMS site: turn them on and off, decide who sees them, set their blocks and icons, install a module from a folder.","url":"https://slaed.info/modules.html","inLanguage":"en","dateModified":"2026-12-10T12:07:45+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Modules","description":"Manage the modules of a SLAED CMS site: turn them on and off, decide who sees them, set their blocks and icons, install a module from a folder.","url":"https://slaed.info/modules.html","inLanguage":"en","dateModified":"2026-12-10T17:39:00+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Modules"}]}</script>
 </head>
 <body>
@@ -108,7 +108,7 @@
         <li><a href="/content.html">Content</a></li>
         <li><a href="/writing.html">Writing</a></li>
         <li><a href="/forum.html">Forum</a></li>
-        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/surveys.html">Polls</a></li>
         <li><a href="/site-search.html">Site search</a></li>
         <li><a href="/rss.html">RSS</a></li>
         <li><a href="/sitemap.html">Sitemap</a></li>
@@ -198,7 +198,7 @@
   <tbody>
     <tr><td>Name</td><td>The title of the module with an icon of its kind.</td></tr>
     <tr><td>Module</td><td>The system name, the name of its folder.</td></tr>
-    <tr><td>Access</td><td>Who sees the module: <span class="sl-ui"><span>All Visitors</span></span>, <span class="sl-ui"><span>Registered Users Only</span></span> or <span class="sl-ui"><span>Only administrators</span></span>.</td></tr>
+    <tr><td>Access</td><td>Who sees the module: <span class="sl-ui"><span>All visitors</span></span>, <span class="sl-ui"><span>Registered users only</span></span> or <span class="sl-ui"><span>Administrators only</span></span>.</td></tr>
     <tr><td>Group</td><td>The group of users the module is open to, if any.</td></tr>
     <tr><td><span class="sl-ui"><span>Status</span></span></td><td>On or off.</td></tr>
   </tbody>
@@ -216,9 +216,9 @@
 <h3 id="tables-of-a-module"><span>Tables of a module</span><a class="sl-anchor" href="#tables-of-a-module" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
 <p>Many modules keep their data in tables of their own. Three actions in the menu <b>…</b> manage them:</p>
 <ul>
-  <li><span class="sl-ui"><span>Installation of tables of a database</span></span> creates the tables. It shows while the module has none.</li>
-  <li><span class="sl-ui"><span>Removal of tables of a database</span></span> deletes the tables with all their data. This cannot be undone.</li>
-  <li><span class="sl-ui"><span>Updating of tables of a database</span></span> updates their structure when the module brings <code>sql/update.sql</code>.</li>
+  <li><span class="sl-ui"><span>Install database tables</span></span> creates the tables. It shows while the module has none.</li>
+  <li><span class="sl-ui"><span>Delete database tables</span></span> deletes the tables with all their data. This cannot be undone.</li>
+  <li><span class="sl-ui"><span>Update database tables</span></span> updates their structure when the module brings <code>sql/update.sql</code>.</li>
 </ul>
 <p>Each action asks first, then reports every table with <code>OK</code> or an error. Until its tables exist, the section of a module does not open.</p>
 
@@ -230,10 +230,10 @@
     <tr><td>Language</td><td>The language constant of the title, such as <code>_NEWS</code>. The menu and the navigation show its text.</td></tr>
     <tr><td><span class="sl-ui"><span>Icon</span></span></td><td>An icon from Bootstrap Icons. <span class="sl-ui"><span>Choose icon</span></span> opens a window with a search.</td></tr>
     <tr><td><span class="sl-ui"><span>Status</span></span></td><td>On or off. The address of a module that is off answers visitors with 404. Administrators with rights on it still open it.</td></tr>
-    <tr><td><span class="sl-ui"><span>Who can View This?</span></span></td><td>All visitors, only users or only administrators. A guest sees an invitation to register in place of a module for users.</td></tr>
-    <tr><td><span class="sl-ui"><span>Users Group</span></span></td><td>For a module for users, open it to one group only.</td></tr>
+    <tr><td><span class="sl-ui"><span>Who can see this?</span></span></td><td>All visitors, only users or only administrators. A guest sees an invitation to register in place of a module for users.</td></tr>
+    <tr><td><span class="sl-ui"><span>Users of the group</span></span></td><td>For a module for users, open it to one group only.</td></tr>
     <tr><td><span class="sl-ui"><span>Side blocks</span></span>, <span class="sl-ui"><span>Centre blocks</span></span></td><td>Which blocks the pages of the module show, for example <span class="sl-ui"><span>Left and right</span></span> or none.</td></tr>
-    <tr><td><span class="sl-ui"><span>Visible in Modules Block?</span></span></td><td>Whether the block of modules on the site links to it.</td></tr>
+    <tr><td><span class="sl-ui"><span>Show in the modules block?</span></span></td><td>Whether the block of modules on the site links to it.</td></tr>
   </tbody>
 </table></div>
 <p>Press <span class="sl-ui"><span>Save</span></span>. The list opens again with the same filter.</p>
@@ -247,11 +247,11 @@
     <tr><td><a href="/forum.html">Forum</a></td><td>A forum with topics, posts and access rights.</td></tr>
     <tr><td><a href="/users.html">Users</a></td><td>Registration, sign-in, profiles and the account of a user with its <a href="/private-messages.html">private messages</a>.</td></tr>
     <tr><td><a href="/site-search.html">Search</a></td><td>The search of the site.</td></tr>
-    <tr><td><a href="/surveys.html">Surveys</a></td><td>Polls on their own page or with materials.</td></tr>
+    <tr><td><a href="/surveys.html">Polls</a></td><td>Polls on their own page or with materials.</td></tr>
     <tr><td><a href="/feedback.html">Feedback</a></td><td>A contact form that sends mail to the administration.</td></tr>
-    <tr><td><a href="/rss.html">RSS Channels</a></td><td>The RSS feeds of the site.</td></tr>
+    <tr><td><a href="/rss.html">RSS channels</a></td><td>The RSS feeds of the site.</td></tr>
     <tr><td><a href="/sitemap.html">Sitemap</a></td><td>The file <code>sitemap.xml</code> and the sitemap page.</td></tr>
-    <tr><td>Top Users</td><td>The list of the most active users.</td></tr>
+    <tr><td>Top users</td><td>The list of the most active users.</td></tr>
     <tr><td>Recommend</td><td>A form to recommend the site to a friend.</td></tr>
     <tr><td>Presentation</td><td>A page that presents SLAED CMS with live figures of your site: visits, speed and modules.</td></tr>
   </tbody>
@@ -317,7 +317,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9030fa54">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=1f0616db">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

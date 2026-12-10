@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Admin panel basics","description":"How the admin panel of SLAED CMS works: the menu and Quick jump, the home page with the system state, lists with undo, the floating menu and the keyboard.","url":"https://slaed.info/admin-guide.html","inLanguage":"en","dateModified":"2026-12-10T14:58:38+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Admin panel basics","description":"How the admin panel of SLAED CMS works: the menu and Quick jump, the home page with the system state, lists with undo, the floating menu and the keyboard.","url":"https://slaed.info/admin-guide.html","inLanguage":"en","dateModified":"2026-12-10T17:36:09+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Panel basics"}]}</script>
 </head>
 <body>
@@ -108,7 +108,7 @@
         <li><a href="/content.html">Content</a></li>
         <li><a href="/writing.html">Writing</a></li>
         <li><a href="/forum.html">Forum</a></li>
-        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/surveys.html">Polls</a></li>
         <li><a href="/site-search.html">Site search</a></li>
         <li><a href="/rss.html">RSS</a></li>
         <li><a href="/sitemap.html">Sitemap</a></li>
@@ -208,7 +208,7 @@
       </nav>
       <div class="sl-prose">
 <h2 id="the-header-and-the-menu"><span>The header and the menu</span><a class="sl-anchor" href="#the-header-and-the-menu" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
-<p>The logo in the header leads to the home page of the panel. An administrator with full access also sees the links <span class="sl-ui"><span>Home</span></span>, <span class="sl-ui"><span>Blocks</span></span>, <span class="sl-ui"><span>Modules</span></span>, <span class="sl-ui"><span>Categories</span></span>, <span class="sl-ui"><span>Site</span></span>, <span class="sl-ui"><span>Account</span></span> and <span class="sl-ui"><span>Logout</span></span>.</p>
+<p>The logo in the header leads to the home page of the panel. An administrator with full access also sees the links <span class="sl-ui"><span>Home</span></span>, <span class="sl-ui"><span>Blocks</span></span>, <span class="sl-ui"><span>Modules</span></span>, <span class="sl-ui"><span>Categories</span></span>, <span class="sl-ui"><span>Site</span></span>, <span class="sl-ui"><span>Account</span></span> and <span class="sl-ui"><span>Sign out</span></span>.</p>
 <p>The menu on the left lists every section you may open. It has three groups:</p>
 <ul>
   <li><span class="sl-ui"><span>Administrator</span></span> holds the system sections.</li>
@@ -265,7 +265,7 @@
   </tbody>
 </table></div>
 <p>Click the lamp to see the list of problems with links to the sections. The page <a href="/monitoring.html">Monitoring</a> explains every ring and check.</p>
-<p>Below are the cards of the modules and the content types. A card shows who sees the module on the site: <span class="sl-ui"><span>All Visitors</span></span>, <span class="sl-ui"><span>Registered Users Only</span></span> or <span class="sl-ui"><span>Only administrators</span></span>. The lamp on its icon shows whether the module is on.</p>
+<p>Below are the cards of the modules and the content types. A card shows who sees the module on the site: <span class="sl-ui"><span>All visitors</span></span>, <span class="sl-ui"><span>Registered users only</span></span> or <span class="sl-ui"><span>Administrators only</span></span>. The lamp on its icon shows whether the module is on.</p>
 
 <h2 id="the-bell-and-the-queues"><span>The bell and the queues</span><a class="sl-anchor" href="#the-bell-and-the-queues" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
 <p>The bell in the header counts everything that waits for a decision: new users, comments and materials to review, and support requests. Hover over it to see the queues. The block <span class="sl-ui"><span>Awaiting attention</span></span> on the home page shows the same queues.</p>
@@ -381,7 +381,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9030fa54">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=1f0616db">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

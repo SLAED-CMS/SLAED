@@ -30,15 +30,15 @@ keys: admin accounts, editors, moderators, permissions, roles, full access, pane
     <tr><td><ui>Rank</ui></td><td>A role, such as Editor or Comment moderator, up to 50 characters.</td></tr>
     <tr><td>E-mail</td><td>Required and unique. Notices and the letter with the sign-in details arrive here.</td></tr>
     <tr><td><ui>Link</ui></td><td>A personal site or blog.</td></tr>
-    <tr><td><ui>Password</ui>, <ui>Re-type Password</ui></td><td>At least as long as the minimum set in <ui>Users</ui>. Leave both empty when editing to keep the password.</td></tr>
-    <tr><td><ui>Reports and receive alerts?</ui></td><td>Letters about new materials and comments. With full access about all modules, otherwise about the allowed ones.</td></tr>
+    <tr><td><ui>Password</ui>, <ui>Repeat password</ui></td><td>At least as long as the minimum set in <ui>Users</ui>. Leave both empty when editing to keep the password.</td></tr>
+    <tr><td><ui>Receive mail and notifications?</ui></td><td>Letters about new materials and comments. With full access about all modules, otherwise about the allowed ones.</td></tr>
     <tr><td><ui>Editor</ui></td><td>The editor this administrator writes in. <a href="/configuration.html#editors">Editors</a></td></tr>
     <tr><td><ui>Language</ui></td><td>On a multilingual site, the language of the notices. Each administrator chooses the language of the panel in <ui>Options</ui>.</td></tr>
   </tbody>
 </table>
 <note kind="info" title="No password recovery in the panel">The panel cannot send a new password by mail. An administrator with full access sets a new one in this form.</note>
 <h3>Send the sign-in details</h3>
-<p>Tick <ui>Send a notification to the user's E-Mail?</ui>. The field <ui>The text from the message</ui> opens with a ready letter. <code>[login]</code> becomes the nickname and <code>[pass]</code> the password.</p>
+<p>Tick <ui>Send a notification to the user's E-Mail?</ui>. The field <ui>Message text</ui> opens with a ready letter. <code>[login]</code> becomes the nickname and <code>[pass]</code> the password.</p>
 <p>The letter has no address of the panel. Add it to the text yourself. When you edit an existing administrator, the letter goes only with a new password.</p>
 
 <h2>Permissions</h2>
@@ -51,7 +51,7 @@ keys: admin accounts, editors, moderators, permissions, roles, full access, pane
 <note kind="tip" title="Suspend an administrator for a while">Remove all ticks and <ui>Full access</ui>. The person can still sign in but sees no section. To close the sign-in too, set a new password or delete the account.</note>
 
 <h2>Signing in</h2>
-<p>An administrator opens the address of the panel, enters the <ui>Nickname</ui> and the <ui>Password</ui> and presses <ui>Login</ui>.</p>
+<p>An administrator opens the address of the panel, enters the <ui>Nickname</ui> and the <ui>Password</ui> and presses <ui>Sign in</ui>.</p>
 <ul>
   <li><b>Attempts.</b> 5 wrong attempts with one nickname close the sign-in with it from that address. 30 wrong attempts with any nicknames close the whole sign-in from that address. The form answers <ui>Too many failed attempts. Please try again in 15 minutes.</ui></li>
   <li><b>Captcha.</b> It shows on the form by the setting <ui>Captcha at administrator login</ui> in <ui>Security</ui>.</li>

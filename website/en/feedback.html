@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Feedback form","description":"Set up the contact page of SLAED CMS: the text above the form, the administrator who gets the letter, the checks of the form and how the mail arrives.","url":"https://slaed.info/feedback.html","inLanguage":"en","dateModified":"2026-12-10T12:29:17+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Feedback form","description":"Set up the contact page of SLAED CMS: the text above the form, the administrator who gets the letter, the checks of the form and how the mail arrives.","url":"https://slaed.info/feedback.html","inLanguage":"en","dateModified":"2026-12-10T17:36:09+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Content","item":"https://slaed.info/content.html"},{"@type":"ListItem","position":3,"name":"Feedback"}]}</script>
 </head>
 <body>
@@ -108,7 +108,7 @@
         <li><a href="/content.html">Content</a></li>
         <li><a href="/writing.html">Writing</a></li>
         <li><a href="/forum.html">Forum</a></li>
-        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/surveys.html">Polls</a></li>
         <li><a href="/site-search.html">Site search</a></li>
         <li><a href="/rss.html">RSS</a></li>
         <li><a href="/sitemap.html">Sitemap</a></li>
@@ -189,18 +189,18 @@
 <h2 id="set-up-the-page"><span>Set up the page</span><a class="sl-anchor" href="#set-up-the-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
 <p>The tab <span class="sl-ui"><span>Preferences</span></span> has two settings:</p>
 <ul>
-  <li><span class="sl-ui"><span>Contact to all managers?</span></span>: Yes adds the choice <span class="sl-ui"><span>To</span></span> to the form, so a visitor picks the administrator. It is on after the installation.</li>
-  <li><span class="sl-ui"><span>The contact information</span></span>: the text above the form, such as opening hours, a phone and an address. It is written in Markdown. <a href="/writing.html">Writing</a></li>
+  <li><span class="sl-ui"><span>Contact all administrators?</span></span>: Yes adds the choice <span class="sl-ui"><span>To</span></span> to the form, so a visitor picks the administrator. It is on after the installation.</li>
+  <li><span class="sl-ui"><span>Contact information</span></span>: the text above the form, such as opening hours, a phone and an address. It is written in Markdown. <a href="/writing.html">Writing</a></li>
 </ul>
-<p>The choice <span class="sl-ui"><span>To</span></span> lists the administrators who turned on <span class="sl-ui"><span>Reports and receive alerts?</span></span> in their profile. On a site with several languages, a visitor sees the administrators of their language and those without one.</p>
-<div class="sl-note" data-kind="tip"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-lightbulb"></use></svg><div class="sl-note-body"><p class="sl-note-title">Split the questions</p><p>Give technical questions to one administrator and billing to another. Turn on <span class="sl-ui"><span>Contact to all managers?</span></span> and check that each has a working e-mail in their profile.</p></div></div>
+<p>The choice <span class="sl-ui"><span>To</span></span> lists the administrators who turned on <span class="sl-ui"><span>Receive mail and notifications?</span></span> in their profile. On a site with several languages, a visitor sees the administrators of their language and those without one.</p>
+<div class="sl-note" data-kind="tip"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-lightbulb"></use></svg><div class="sl-note-body"><p class="sl-note-title">Split the questions</p><p>Give technical questions to one administrator and billing to another. Turn on <span class="sl-ui"><span>Contact all administrators?</span></span> and check that each has a working e-mail in their profile.</p></div></div>
 
 <h2 id="the-form"><span>The form</span><a class="sl-anchor" href="#the-form" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
 <div class="sl-table"><table>
   <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
   <tbody>
     <tr><td><span class="sl-ui"><span>To</span></span></td><td>The administrator who gets the letter. Shown only when the choice is on and someone is in it.</td></tr>
-    <tr><td><span class="sl-ui"><span>Your Name</span></span></td><td>Up to 25 characters</td></tr>
+    <tr><td><span class="sl-ui"><span>Your name</span></span></td><td>Up to 25 characters</td></tr>
     <tr><td><span class="sl-ui"><span>Your E-Mail</span></span></td><td>The address for the answer</td></tr>
     <tr><td><span class="sl-ui"><span>Message</span></span></td><td>The text, up to 65,535 bytes</td></tr>
   </tbody>
@@ -209,9 +209,9 @@
 <p>The site checks the whole form at once. If anything fails, it lists all problems and keeps what was typed.</p>
 
 <h2 id="the-letter"><span>The letter</span><a class="sl-anchor" href="#the-letter" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
-<p>When the letter is queued, the page answers <span class="sl-ui"><span>Thank you, mail has been sent!</span></span> and returns to the home page after 5 seconds.</p>
+<p>When the letter is queued, the page answers <span class="sl-ui"><span>Thank you, your message has been sent!</span></span> and returns to the home page after 5 seconds.</p>
 <ul>
-  <li>It goes to the chosen administrator, or else to <span class="sl-ui"><span>Administrator Email</span></span> of the general settings.</li>
+  <li>It goes to the chosen administrator, or else to <span class="sl-ui"><span>Administrator E-Mail</span></span> of the general settings.</li>
   <li>The subject is the name of the site and the word Feedback.</li>
   <li>The text holds the name, the e-mail and the message, then the IP address and the browser of the visitor.</li>
   <li>The letter comes from the address of the site. The address of the visitor is set for replies, so the Reply button of your mail program writes straight to them.</li>
@@ -277,7 +277,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9030fa54">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=1f0616db">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

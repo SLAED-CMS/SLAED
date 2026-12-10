@@ -1,6 +1,6 @@
-# RSS Channels
+# RSS channels
 
-The section **RSS Channels** manages the RSS feeds of the site and adds the channels of other sites to the system for users to read.
+The section **RSS channels** manages the RSS feeds of the site and adds the channels of other sites to the system for users to read.
 
 ---
 
@@ -16,7 +16,7 @@ The site serves its channels at the address:
 https://your_site/index.php?go=rss
 ```
 
-Every content type that is on and has "RSS Channels" marked on the tab "Integrations" of its settings has a channel of its own. The address without parameters serves the channel of the module of the home page. If that module has no channel, the address serves the channel of the first type with a channel. If no type has a channel, the address answers with the error 404.
+Every content type that is on and has "RSS channels" marked on the tab "Integrations" of its settings has a channel of its own. The address without parameters serves the channel of the module of the home page. If that module has no channel, the address serves the channel of the first type with a channel. If no type has a channel, the address answers with the error 404.
 
 | Address parameter | What it is |
 |---|---|
@@ -24,7 +24,7 @@ Every content type that is on and has "RSS Channels" marked on the tab "Integrat
 | `cat` | The number of a category. The channel serves only its content. A category that is not available answers with the error 404 |
 | `num` | The number of entries in the channel |
 
-The page "RSS Channels" on the site builds the address with parameters. The visitor chooses "Department", "Categories" and "Amount" and presses "Get the link". The ready address shows in the field "Code".
+The page "RSS channels" on the site builds the address with parameters. The visitor chooses "Section", "Categories" and "Number" and presses "Get the link". The ready address shows in the field "Code".
 
 ---
 
@@ -35,9 +35,9 @@ There are two kinds of channels, and one form lists them. The field "Use" choose
 | Type | Description |
 |---|---|
 | **Standard channel** | The channel of your site. It is added to the `<head>` of pages so that search engines and readers find it. For that the output of channels on the pages of the site must be on in "Preferences" |
-| **Foreign channel** | The channel of another site. It does not get into the `<head>` of pages |
+| **Third-party channel** | The channel of another site. It does not get into the `<head>` of pages |
 
-Channels of both kinds stand in the list "Read the information" on the page "RSS Channels" of the site and in the account of a user.
+Channels of both kinds stand in the list "Read the information" on the page "RSS channels" of the site and in the account of a user.
 
 Each channel has its own window "RSS channel" with a number. The window holds three fields: "Name", "Address" and "Use". The field "Address" holds the full address of the channel with `http://` or `https://`. Before an address without them the site adds its own address and reads it as a page of its own site. The form holds 50 channels. The sign `|` and line breaks are removed from the name and the address on saving.
 
@@ -55,17 +55,17 @@ Managing the rows of the form:
 
 Four settings stand in the window "General". The button **Save** stands under the window.
 
-* **Minimum quantity by default** — how many entries the channel of the site serves when the address has no parameter `num`. The same number is chosen in the field "Amount" on the page "RSS Channels".
-* **Maximum quantity by default** — the largest number of entries in the channel of the site. A larger number in the address shrinks to it. The field "Amount" has as many items, and the site reads as many entries from a foreign channel. The channel of the site serves no more entries than the list limit of the content type allows.
+* **Default minimum number** — how many entries the channel of the site serves when the address has no parameter `num`. The same number is chosen in the field "Number" on the page "RSS channels".
+* **Default maximum number** — the largest number of entries in the channel of the site. A larger number in the address shrinks to it. The field "Number" has as many items, and the site reads as many entries from a foreign channel. The channel of the site serves no more entries than the list limit of the content type allows.
 * The minimum cannot be greater than the maximum, and the form does not save such a pair.
 * **Show channels on the site pages?** — "Yes" adds to the `<head>` of every page a link to the channel of the site and links to all standard channels. Browsers and reader programs read them. The channel of the site comes from the open section, and if the section has no channel, from the module of the home page.
-* **Activate Headlines Reader?** — "Yes" shows the choice "Read the information" and the field "Headlines RSS/XML" on the page "RSS Channels" and in the account of a user. With "No" the page keeps only the form that builds the address of the channel of the site.
+* **Enable viewing of RSS channels?** — "Yes" shows the choice "Read the information" and the field "RSS/XML link" on the page "RSS channels" and in the account of a user. With "No" the page keeps only the form that builds the address of the channel of the site.
 
 ---
 
 ## 4. Reading channels on the site
 
-The visitor chooses a channel in the list "Read the information" or types an address into the field "Headlines RSS/XML" and presses "OK". The page shows the line "Information from the site" with the address of the source and the entries of the channel. An entry has a title, a date, a link and a text without formatting.
+The visitor chooses a channel in the list "Read the information" or types an address into the field "RSS/XML link" and presses "OK". The page shows the line "Information from the site" with the address of the source and the entries of the channel. An entry has a title, a date, a link and a text without formatting.
 
 The site itself reads the channel, so the address passes checks:
 
@@ -85,5 +85,5 @@ A number field of the settings takes only a number within its limits. The form d
 
 | Field | From | To |
 | --- | --- | --- |
-| Minimum quantity by default | 1 | 1000 |
-| Maximum quantity by default | 1 | 1000 |
+| Default minimum number | 1 | 1000 |
+| Default maximum number | 1 | 1000 |

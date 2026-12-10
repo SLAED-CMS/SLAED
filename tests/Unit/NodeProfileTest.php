@@ -286,7 +286,7 @@ final class NodeProfileTest extends TestCase
         $seed = $run['seed'];
         $home = $run['guard'];
         $this->assertSame([4, 5, 200, 6, $home, 'en', 'probe'], $run['setup']);
-        $this->assertSame('Site Name', $run['named'], 'The site stop of an English installation proposes a site name in another language');
+        $this->assertSame('Site name', $run['named'], 'The site stop of an English installation proposes a site name in another language');
         $this->assertSame([true, false, true], $run['done'], 'The closing stop did not name the panel, delete the installer, or set the language');
         $this->assertSame([200, []], $seed['home'], 'The home page of an English installation shows Russian words');
         $text = (string)json_encode([$seed['now'], $seed['rows'], $run['starter'], $run['routes']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

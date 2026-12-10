@@ -12,16 +12,16 @@ keys: mysql, mariadb, sql query, optimize table, repair table, check table, trun
 <p>The section is open only to an administrator with full access.</p>
 
 <h2>The tables</h2>
-<p>The tab <ui>Home</ui> lists every table of the site on one page. Tiles on top show the number of <ui>Tables</ui>, the <ui>Lines</ui>, the <ui>Total size</ui> and the free space.</p>
+<p>The tab <ui>Home</ui> lists every table of the site on one page. Tiles on top show the number of <ui>Tables</ui>, the <ui>Rows</ui>, the <ui>Total size</ui> and the free space.</p>
 <table>
   <thead><tr><th>Column</th><th>What it shows</th></tr></thead>
   <tbody>
     <tr><td>Table</td><td>The name with the prefix of the site, such as <code>slaed_users</code>.</td></tr>
     <tr><td><ui>Type</ui></td><td>The engine, usually InnoDB.</td></tr>
-    <tr><td><ui>Comparison</ui></td><td>The collation, such as <code>utf8mb4_unicode_520_ci</code>.</td></tr>
-    <tr><td><ui>Lines</ui></td><td>The exact number of rows, counted when the tab opens.</td></tr>
+    <tr><td><ui>Collation</ui></td><td>The collation, such as <code>utf8mb4_unicode_520_ci</code>.</td></tr>
+    <tr><td><ui>Rows</ui></td><td>The exact number of rows, counted when the tab opens.</td></tr>
     <tr><td><ui>Size</ui></td><td>The space of data and indexes.</td></tr>
-    <tr><td><ui>Space Saved</ui></td><td>The free space inside the table. Red for MyISAM, where it is left over from deleted rows. InnoDB keeps it for new rows.</td></tr>
+    <tr><td><ui>Overhead</ui></td><td>The free space inside the table. Red for MyISAM, where it is left over from deleted rows. InnoDB keeps it for new rows.</td></tr>
   </tbody>
 </table>
 <p>The menu of a table has two actions. Each asks first with the name of the table:</p>

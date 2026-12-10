@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Private messages","description":"Private messages let users of a SLAED CMS site write to each other. Set the folder limits and the rules of sending, and see every message in the panel.","url":"https://slaed.info/private-messages.html","inLanguage":"en","dateModified":"2026-12-10T16:27:53+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Private messages","description":"Private messages let users of a SLAED CMS site write to each other. Set the folder limits and the rules of sending, and see every message in the panel.","url":"https://slaed.info/private-messages.html","inLanguage":"en","dateModified":"2026-12-10T17:52:21+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Private messages"}]}</script>
 </head>
 <body>
@@ -108,7 +108,7 @@
         <li><a href="/content.html">Content</a></li>
         <li><a href="/writing.html">Writing</a></li>
         <li><a href="/forum.html">Forum</a></li>
-        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/surveys.html">Polls</a></li>
         <li><a href="/site-search.html">Site search</a></li>
         <li><a href="/rss.html">RSS</a></li>
         <li><a href="/sitemap.html">Sitemap</a></li>
@@ -187,24 +187,24 @@
       </nav>
       <div class="sl-prose">
 <h2 id="what-users-see"><span>What users see</span><a class="sl-anchor" href="#what-users-see" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
-<p>The page <span class="sl-ui"><span>Private Messages</span></span> in the account of a user has four tiles on top: <span class="sl-ui"><span>Inbox</span></span>, <span class="sl-ui"><span>Outgoing</span></span>, <span class="sl-ui"><span>Saved</span></span> and <span class="sl-ui"><span>Write</span></span>. A ring on each folder shows how full it is, such as "240 of 250". A folder without a limit shows <span class="sl-ui"><span>No limit</span></span>.</p>
+<p>The page <span class="sl-ui"><span>Private messages</span></span> in the account of a user has four tiles on top: <span class="sl-ui"><span>Inbox</span></span>, <span class="sl-ui"><span>Outgoing</span></span>, <span class="sl-ui"><span>Saved</span></span> and <span class="sl-ui"><span>Write</span></span>. A ring on each folder shows how full it is, such as "240 of 250". A folder without a limit shows <span class="sl-ui"><span>No limit</span></span>.</p>
 <ul>
   <li><b>Two columns.</b> The list on the left, the open message on the right. On a phone the columns take turns, with <span class="sl-ui"><span>Back to the list</span></span>.</li>
   <li><b>Search and filters.</b> Search by subject, text and author, and chips for unread, read, the last week and older than a month.</li>
   <li><b>Focus.</b> While there are unread messages, <span class="sl-ui"><span>Focus</span></span> above the inbox holds the last six of them with their actions.</li>
   <li><b>Many at once.</b> Tick messages and mark them read or unread, save or delete them.</li>
 </ul>
-<p>The recipient field suggests names as you type. The card of the recipient says whether their inbox has room, is almost full or is full. A reply starts its subject with <code>Answer: </code>, a forward with <code>Forwarded: </code>.</p>
+<p>The recipient field suggests names as you type. The card of the recipient says whether their inbox has room, is almost full or is full. A reply starts its subject with <code>Reply: </code>, a forward with <code>Forwarded: </code>.</p>
 <p>A link like <code>/account/privat/123</code> opens one message. The notice by mail carries this link. Nobody else can open the message by it.</p>
 
 <h2 id="the-list-in-the-panel"><span>The list in the panel</span><a class="sl-anchor" href="#the-list-in-the-panel" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
-<p>The section <span class="sl-ui"><span>Private Messages</span></span> lists every message of the site, newest first. The icon <b>(i)</b> before a subject shows the whole text, its status and the IP address of the sender.</p>
+<p>The section <span class="sl-ui"><span>Private messages</span></span> lists every message of the site, newest first. The icon <b>(i)</b> before a subject shows the whole text, its status and the IP address of the sender.</p>
 <div class="sl-table"><table>
   <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
   <tbody>
     <tr><td><span class="sl-ui"><span>Unread message</span></span></td><td>Delivered, not opened yet</td></tr>
     <tr><td><span class="sl-ui"><span>Read message</span></span></td><td>The recipient opened it</td></tr>
-    <tr><td><span class="sl-ui"><span>The saved message</span></span></td><td>The recipient moved it to <span class="sl-ui"><span>Saved</span></span></td></tr>
+    <tr><td><span class="sl-ui"><span>Saved message</span></span></td><td>The recipient moved it to <span class="sl-ui"><span>Saved</span></span></td></tr>
     <tr><td><span class="sl-ui"><span>Deleted by recipient</span></span>, <span class="sl-ui"><span>Deleted by sender</span></span></td><td>One side removed it, the other side still has it</td></tr>
   </tbody>
 </table></div>
@@ -215,13 +215,13 @@
 <div class="sl-table"><table>
   <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td><span class="sl-ui"><span>Activate personal messages?</span></span></td><td>The main switch. With <span class="sl-ui"><span>No</span></span> the mail of the site disappears everywhere, with its buttons in profiles, comments and the forum.</td></tr>
-    <tr><td><span class="sl-ui"><span>The maximum number of incoming messages</span></span></td><td>250 by default. A full inbox takes no new messages. The sender gets a refusal, the owner a hint to clean up.</td></tr>
-    <tr><td><span class="sl-ui"><span>The maximum number of saved messages</span></span></td><td>250 by default.</td></tr>
+    <tr><td><span class="sl-ui"><span>Enable private messages?</span></span></td><td>The main switch. With <span class="sl-ui"><span>No</span></span> the mail of the site disappears everywhere, with its buttons in profiles, comments and the forum.</td></tr>
+    <tr><td><span class="sl-ui"><span>Maximum number of incoming messages</span></span></td><td>250 by default. A full inbox takes no new messages. The sender gets a refusal, the owner a hint to clean up.</td></tr>
+    <tr><td><span class="sl-ui"><span>Maximum number of saved messages</span></span></td><td>250 by default.</td></tr>
     <tr><td>The longest word</td><td>100 characters by default. A message with a longer word is refused.</td></tr>
     <tr><td>The pause between messages</td><td>60 seconds by default, for one sender.</td></tr>
     <tr><td><span class="sl-ui"><span>Forbid sending messages to yourself?</span></span></td><td>Refuses messages to your own account.</td></tr>
-    <tr><td><span class="sl-ui"><span>Notify the user about new messages?</span></span></td><td>A letter about each new message. Only users who turned on <span class="sl-ui"><span>Receive notification of new private messages?</span></span> in their profile get it.</td></tr>
+    <tr><td><span class="sl-ui"><span>Notify users about new messages?</span></span></td><td>A letter about each new message. Only users who turned on <span class="sl-ui"><span>Receive notifications of new private messages?</span></span> in their profile get it.</td></tr>
   </tbody>
 </table></div>
 <p>A 0 in a limit means no limit at all. The pager of the mail shows 5 page numbers by default, because the column is narrow.</p>
@@ -285,7 +285,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9030fa54">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=1f0616db">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

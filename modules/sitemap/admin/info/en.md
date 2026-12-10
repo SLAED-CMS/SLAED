@@ -33,7 +33,7 @@ What the build does:
 
 The XSL template gives `sitemap.xml` a good-looking view for people who open the file directly in the browser. The template means nothing to search robots. You can change it or turn it off completely in the settings.
 
-Only an administrator with full access sees and saves the tab. The browser runs the template at the address of the site, so editing it equals a right to the whole site. An administrator with only the right to the sitemap does not see the tab, and the direct address leads to the home tab with the message "Access Denied".
+Only an administrator with full access sees and saves the tab. The browser runs the template at the address of the site, so editing it equals a right to the whole site. An administrator with only the right to the sitemap does not see the tab, and the direct address leads to the home tab with the message "Access denied".
 
 The file `storage/sitemap/sitemap.xsl` is written with a version. If it was changed while the editor was open, the saving is refused, and your text stays in the form. The panel answers "The file changed after it was opened, so nothing was written. Saving again overwrites the change of the other writer." An empty template is not saved. The panel answers "The text field is left empty!", and the file stays as it was.
 
@@ -47,15 +47,15 @@ The form consists of five windows: **Contents** (the modules, the content types 
 
 | Parameter | Description |
 |---|---|
-| **Modules** | Tick the modules whose pages should go into the map. The forum gives the topics open to guests. The surveys give the polls their page shows, and the module `account` the profiles of users. The other modules give only the address of their page |
+| **Modules** | Tick the modules whose pages should go into the map. The forum gives the topics open to guests. The section Polls gives the polls that its page shows, and the module `account` the profiles of users. The other modules give only the address of their page |
 | **Content** | Tick the content types that should go into the map. The tick is kept in the settings of the type itself. A type that is off does not get into the map |
 | **Generate a link to the home page?**, **Generate links to modules?**, **Generate links to categories?**, **Generate links to publications?** | Which addresses to write into the map file. Together with the modules, the separate pages of the site that are not forbidden from indexing go into the file |
 | **Update frequency** | A hint for search engines about how often the page is updated (an optional attribute). It is set separately for the home page, modules, categories and publications. With "No" the attribute is not written to the file |
 | **Priority** | The importance of pages in indexing. The recommended scale: Home → `1.0`, Sections → `0.9`, Categories → `0.8`, Publications → `0.7`. With `0` the attribute is not written to the file |
-| **The time interval between updates of the map file in hours** | How often the system regenerates the file automatically |
-| **Automatic generation and updating of the map file?** | "Yes" lets the scheduler job rebuild the map on schedule. With "No" only the button "Update" builds the map |
+| **Interval between updates of the map file, in hours** | How often the system regenerates the file automatically |
+| **Generate and update the map file automatically?** | "Yes" lets the scheduler job rebuild the map on schedule. With "No" only the button "Update" builds the map |
 | **To specify the last modified date** of the home page, modules, categories or publications | Whether to add the attribute `lastmod` to a URL (optional). For the home page, modules and categories it is the day the map was built, and for publications the date of the publication itself |
-| **Use the design template for the XSL map file?** | Whether to attach the visual template from the tab "Template" |
+| **Use the XSL design template for the map file?** | Whether to attach the visual template from the tab "Template" |
 | **Create a plain site map to view on the site?** | Build the data of the page "Sitemap". It holds the sections, their categories and the fresh pages of each category. The module `sitemap` shows the page, so turn it on in the section "Modules". With "No" the page data are not updated, and it shows what was gathered at the last build with "Yes" |
 | **Pages of a category in the map on the website** | How many fresh pages to show in each category. The link "More" adds the rest right on the map page, 50 rows per press. 5 by default |
 
@@ -99,5 +99,5 @@ A number field of the settings takes only a number within its limits. The form d
 
 | Field | From | To |
 | --- | --- | --- |
-| The time interval between updates of the map file in hours | 1 | 8760 |
+| Interval between updates of the map file, in hours | 1 | 8760 |
 | Pages of a category in the map on the website | 1 | 1000 |

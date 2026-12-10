@@ -11,7 +11,7 @@ The tab "Home" holds a table of all modules and system parts of the site that ca
 * **No.** — the number in order. (Number 1 is always the core `System`.)
 * **Name** — the public name of the module in the language of the panel.
 * **Module** — the technical name of the folder with the files (such as `news`, `forum`). The row "System" has "All" here.
-* **Access** — who may open the module on the site (All Visitors / Registered Users Only / Only administrators).
+* **Access** — who may open the module on the site (All visitors / Registered users only / Administrators only).
 * **Status** — an icon: a green tick "Activated" or a grey crossed circle "Deactivated". A hint shows the word, and the column sorts by the state. The status is only shown here, and the section "Modules" changes it.
 * **Options** — the button with three dots opens the actions:
   * `Full editing: Administrator` — editing the language files of the admin panel of this module. For the row "System" these are the texts of the whole panel.
@@ -26,7 +26,7 @@ A click on editing a module opens the dictionary of its constants. The constants
 
 1. **Language constant** — the technical name (such as `_ACCESS`) used in the PHP code. If you change the name in this field, the editor writes the constant under the new name, and the constant with the old name stays in the files. A constant cannot be deleted from a file here.
 2. Then come the fields of the translation of this constant, one for each language file in the folder of this set of texts (German, English, French, Russian and so on).
-3. **Auto translation (the button OK)** — the button `OK` stands at the right of the field of each language except the source one. The tab "Preferences" sets the source language. The button takes the text from the field of the source language, asks for a translation and writes it into the field of its language in place of what stood there. Your browser asks the outside service MyMemory for the translation, so the text of the constant goes to that service. If the tab "Preferences" holds an API key, the browser sends it to the service as well. If the field of the source language is empty, the button answers "Not found the text for translation!" A translation reaches the files only after the button "Save".
+3. **Auto translation (the button OK)** — the button `OK` stands at the right of the field of each language except the source one. The tab "Preferences" sets the source language. The button takes the text from the field of the source language, asks for a translation and writes it into the field of its language in place of what stood there. Your browser asks the outside service MyMemory for the translation, so the text of the constant goes to that service. If the tab "Preferences" holds an API key, the browser sends it to the service as well. If the field of the source language is empty, the button answers "No text found to translate!" A translation reaches the files only after the button "Save".
 4. **Save** writes the page into all language files of the module and opens the same page again. On success the panel answers "Changes were saved successfully." An empty field does not erase a translation. The text stays in the file, and the form names such constants in a warning. A line break is removed from a value, because the value of a constant is kept on one line. Each file is replaced whole or not changed at all. If the file of some language could not be written, a warning names that language, and the other languages are written. A warning about permissions stands above the form when PHP cannot write the file.
 
 Press "Save" before moving to another page of constants, because a jump by page number does not write unsaved fields.
@@ -39,9 +39,9 @@ Press "Save" before moving to another page of constants, because a jump by page 
 
 The settings for automatic translation and for ease of work:
 
-* **API-Key** — the key of the service MyMemory, which the service gives out for your account. The button `OK` sends the key together with the text, and then MyMemory looks for a translation in your private translation memories too. The button works without a key as well. MyMemory decides how much text a day it translates for free.
-* **Language, which will be used translation** — the base language (Russian by default) that the system translates from into other languages (English, French and so on).
-* **The number of new fields of linguistic constants** — how many empty windows for new constants stand on the last page of constants. With 0 there are none.
+* **API key** — the key of the service MyMemory, which the service gives out for your account. The button `OK` sends the key together with the text, and then MyMemory looks for a translation in your private translation memories too. The button works without a key as well. MyMemory decides how much text a day it translates for free.
+* **Language to translate from** — the base language (Russian by default) that the system translates from into other languages (English, French and so on).
+* **Number of new fields for language constants** — how many empty windows for new constants stand on the last page of constants. With 0 there are none.
 * **Constants per page** — the number of constants on one page. The recommended value is 100, so as not to overload the browser and the limits of a POST request of the server.
 
 The button **Save** writes the settings, and the panel answers "Changes were saved successfully." If a number is out of its limits, the form names the field and the limits and writes nothing (see the table at the end of this help).
@@ -69,5 +69,5 @@ A number field of the settings takes only a number within its limits. The form d
 
 | Field | From | To |
 | --- | --- | --- |
-| The number of new fields of linguistic constants | 0 | 1000 |
+| Number of new fields for language constants | 0 | 1000 |
 | Constants per page | 1 | 1000 |

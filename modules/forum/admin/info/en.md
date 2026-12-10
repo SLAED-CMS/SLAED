@@ -25,7 +25,7 @@ Under the list of topics the forum tells the visitor which of these they may do.
 
 ## 2. Home tab
 
-The list of all forums with the number of topics, replies and the state of each, as a table like the other lists of the panel. The columns are "No.", "Forum", "Subjects", "Messages" and "Status". The sign "i" at the name of a forum opens its description, and the lamp in the column "Status" shows whether the forum is on. A click on a heading sorts the table by any column, and the view switch above it changes the view of the rows ("Standard", "Full", "Compact", "Cards"). The forums themselves are created and edited in the section "Categories".
+The list of all forums with the number of topics, replies and the state of each, as a table like the other lists of the panel. The columns are "No.", "Forum", "Topics", "Messages" and "Status". The sign "i" at the name of a forum opens its description, and the lamp in the column "Status" shows whether the forum is on. A click on a heading sorts the table by any column, and the view switch above it changes the view of the rows ("Standard", "Full", "Compact", "Cards"). The forums themselves are created and edited in the section "Categories".
 
 ### Synchronization
 
@@ -53,10 +53,10 @@ The window "Topics and lists":
 
 | Parameter | Description |
 |---|---|
-| **The symbol that separates category** | The sign between the word "Forum" and the name of the section in the title of the list of subforums |
+| **Category separator** | The sign between the word "Forum" and the name of the section in the title of the list of subforums |
 | **Number of topics per page** | The page size of the list of topics of the forum, 50 in the shipment. It is a number of the forum's own, and the common number of the site does not apply to it |
-| **The minimum number of messages in a popular topic** | If a topic gains this number, it gets the sign "A popular topic" |
-| **Maximum number of characters in a word** | An anti-spam filter. Messages with words longer than the limit are refused with the answer "You have entered too long word!", quick editing included. Zero removes the limit |
+| **Minimum number of messages in a popular topic** | If a topic gains this number, it gets the sign "Popular topic" |
+| **Maximum number of characters in a word** | An anti-spam filter. Messages with words longer than the limit are refused with the answer "You have entered a word that is too long!", quick editing included. Zero removes the limit |
 | **Entries per page of the site** | How many messages a topic page shows. An empty field takes the number from "Preferences" (the window "Lists and live blocks"), and it shows in the field in gray |
 | **Page numbers in the pager of the site** | How many page numbers the pagers of topics and messages show. An empty field also takes the common number |
 | **Forum used as the trash** | Deleted topics are not deleted forever but moved to the forum named. The value "No" leaves the forum without a basket, and a deletion is final |
@@ -66,18 +66,18 @@ The window "Posting":
 
 | Parameter | Description |
 |---|---|
-| **Apply in the case of installation of the relevant rights in the categories.** | This is how the choice for messages of guests is labeled. "With control of moderator" hides a message of a guest until it is checked, "Without control by moderator" publishes it at once. The choice works in forums where guests have the right "May create" or "May reply" |
-| **Allow the publication, editing and deleting of messages and topics on the forum?** | The setting turned off closes publishing, editing and deleting, and with them the actions of a moderator on topics. Quick editing is then closed for everyone, moderators included. The form of a new topic or a reply answers "The publication on the forum is disabled!" |
-| **Activate the quick reply form?** | Show or hide the reply field right under the list of messages of a topic |
+| **Works when the matching rights are set in the categories.** | This is how the choice for messages of guests is labeled. "With moderator review" hides a message of a guest until it is checked, "Without moderator review" publishes it at once. The choice works in forums where guests have the right "May create" or "May reply" |
+| **Allow the publication, editing and deleting of messages and topics on the forum?** | The setting turned off closes publishing, editing and deleting, and with them the actions of a moderator on topics. Quick editing is then closed for everyone, moderators included. The form of a new topic or a reply answers "Posting on the forum is disabled!" |
+| **Enable the quick reply form?** | Show or hide the reply field right under the list of messages of a topic |
 | **Show the date of the last edit for messages?** | Show everyone the mark of the time of the last edit of a message. Moderators always see it |
-| **Notify the authors of the topics of the forum about new messages?** | The author of a topic gets an e-mail about each reply of someone else in it, if "Notify New entries for topics in my forum?" is on in their profile |
+| **Notify topic authors about new messages?** | The author of a topic gets an e-mail about each reply of someone else in it, if "Receive notifications of new messages in my forum topics?" is on in their profile |
 
 The window "User buttons" sets the menu items at the author of a message:
 
 | Parameter | Description |
 |---|---|
 | **Show the private message button?** | The item "Send a private message". It is visible when private messages are on on the site and the author is registered |
-| **Show the user profile button?** | The item "Personal Information" with a link to the profile of a registered author |
+| **Show the user profile button?** | The item "Personal information" with a link to the profile of a registered author |
 | **Show the button to the user's website?** | The item "Visit this site". It is visible when the author gave a site in the profile |
 
 The button "Save" writes the settings and answers "Changes were saved successfully." Refusals on saving:
@@ -96,10 +96,10 @@ All moderation is done in the **public interface** of the forum (not in the admi
 Under the list of topics a moderator has a row of actions with the counter "Marked", the list "Action" and the button "OK". The moderator marks one or more topics, chooses an action and presses "OK". The same row stands under an open topic and acts on it alone. The actions of the list:
 * **Close for review** — the topic is hidden from users and visible only to moderators.
 * **Fully close** — it shows in the list but is closed for reading and replies.
-* **Open for reading only** — users can read but not reply.
-* **Open for reading and publishing** — the usual state of a topic.
-* **Set the status of an important** — it shows above usual topics (but below announcements).
-* **Set the status of announcements** — it is pinned on top of all topics of the forum.
+* **Open read-only** — users can read but not reply.
+* **Open for reading and posting** — the usual state of a topic.
+* **Mark as important** — it shows above usual topics (but below announcements).
+* **Mark as announcement** — it is pinned on top of all topics of the forum.
 * **Delete** — as deleting a message, see below.
 * **Move to category** — moves a topic with all replies to another section of the forum. The section is chosen in the same list.
 
@@ -108,11 +108,11 @@ An action runs only on the topics of the forum in which the list is open. With t
 The list of topics goes by state. Announcements and important ones stand on top, and those closed for review at the end, on the last pages. The sign before the name of a topic shows its state, and the labels of the signs stand under the list.
 
 ### Review and delayed publication
-A message of a guest with the choice "With control of moderator" is seen only by moderators, with the mark "Message is closed, requires a review". The form of a new topic or a reply shows the guest the warning "Your message will be published only after the administrator checks and approves it." To publish the message, open its "Full editing" and change the value in the field "The actions of a moderator":
+A message of a guest with the choice "With moderator review" is seen only by moderators, with the mark "The message is closed and awaits review". The form of a new topic or a reply shows the guest the warning "Your message will be published only after the administrator checks and approves it." To publish the message, open its "Full editing" and change the value in the field "Moderator actions":
 * for a reply, "Open" in place of "Close"
 * for a topic, one of the open states from the list above
 
-In the same form the moderator sees the field "Publication date". A topic with a date in the future is hidden from users until this time, and the moderator sees it in the list with the sign "Programmed topic".
+In the same form the moderator sees the field "Publication date". A topic with a date in the future is hidden from users until this time, and the moderator sees it in the list with the sign "Scheduled topic".
 
 ### Moderating messages
 Next to each message a moderator sees an icon menu with these functions:
@@ -153,22 +153,22 @@ Forum moderators are appointed in three steps:
 
 ## The topic page
 
-* **The menu of the author of a message.** The item "Reply with quote this message" opens the reply form with a quote. The item "Answer personally" puts the name of the author into the quick reply form and is visible when that form is on. The other items are set by the window "User buttons".
-* **The quick reply form.** It stands under the messages for those who may reply in the topic. A guest gives "Your Name" in it.
+* **The menu of the author of a message.** The item "Reply quoting this message" opens the reply form with a quote. The item "Reply privately" puts the name of the author into the quick reply form and is visible when that form is on. The other items are set by the window "User buttons".
+* **The quick reply form.** It stands under the messages for those who may reply in the topic. A guest gives "Your name" in it.
 * **Rating.** A topic is rated at its first message.
 * **The IP of the author.** Only a moderator sees it at a message.
-* **Refusals of the form.** "The title/name field is left empty!", "The text field is left empty!", "You have entered too long word!" and "You have not specified the Name!". The form stays open with the typed text.
+* **Refusals of the form.** "The title/name field is left empty!", "The text field is left empty!", "You have entered a word that is too long!" and "You have not entered your name!". The form stays open with the typed text.
 
 ---
 
 ## Limits of number fields
 
-A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field gets the default value. In the fields "Number of topics per page" and "The minimum number of messages in a popular topic" it is 10. In the field "Maximum number of characters in a word" it is 0. An empty field of the forum's own pager or a zero in it takes the common number from "Preferences".
+A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field gets the default value. In the fields "Number of topics per page" and "Minimum number of messages in a popular topic" it is 10. In the field "Maximum number of characters in a word" it is 0. An empty field of the forum's own pager or a zero in it takes the common number from "Preferences".
 
 | Field | From | To |
 | --- | --- | --- |
 | Number of topics per page | 1 | 1000 |
-| The minimum number of messages in a popular topic | 1 | 100000 |
+| Minimum number of messages in a popular topic | 1 | 100000 |
 | Maximum number of characters in a word | 0 | 1000 |
 | Entries per page of the site | 0 | 100 |
 | Page numbers in the pager of the site | 0 | 20 |
