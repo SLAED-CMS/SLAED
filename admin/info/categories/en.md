@@ -88,11 +88,11 @@ If the module has no categories yet, the same message "Not found any category fo
 
 **Answers of the panel on saving:**
 * "Changes were saved successfully." — the category is written.
-* "Left blank field with the title/name!" — fill the field "Title".
+* "The title/name field is left empty!" — fill the field "Title".
 * "The category cannot be placed under itself or one of its subcategories, nothing was written." — choose another parent in the field "Category".
 * "The Node type … refused the change, nothing was written." — the content type did not take the data of the form. It gives the same answer to moving a category that has content or subcategories into another module.
 * "The Node type … was changed by another save meanwhile, nothing was written. Reload the page and repeat the change." — someone saved the type at the same time as you.
-* "There was a mistake at record of a file!" or "Error" — the server could not write the change, and the category stays as it was.
+* "An error occurred while writing the file!" or "Error" — the server could not write the change, and the category stays as it was.
 * "Security token mismatch!" — the form is out of date. Reload the page and repeat.
 
 ### 5. Help

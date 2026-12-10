@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Users","description":"Manage user accounts in SLAED CMS: search and filter, add users, points and warnings, registration rules, avatars and sign-in with Google or Microsoft.","url":"https://slaed.info/users.html","inLanguage":"en","dateModified":"2026-12-10T12:10:01+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Users","description":"Manage user accounts in SLAED CMS: search and filter, add users, points and warnings, registration rules, avatars and sign-in with Google or Microsoft.","url":"https://slaed.info/users.html","inLanguage":"en","dateModified":"2026-12-10T16:27:53+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Users"}]}</script>
 </head>
 <body>
@@ -243,7 +243,7 @@
   <li><b>Profile address.</b> It is built from the nickname, such as <code>/users/anna</code>. A new nickname moves it. The old address answers a redirect 301 for good.</li>
   <li><b>Points.</b> Change the balance with <span class="sl-ui"><span>Change of the balance, with a sign</span></span>, such as <code>50</code> or <code>-20</code>, and give a reason. The log of points records the change with your name.</li>
   <li><b>Warnings.</b> A warning is a short text for the user, such as "Flood in the weather topic". The profile shows the warnings.</li>
-  <li><b>Moderation.</b> With <span class="sl-ui"><span>Messages from the moderator can check?</span></span> on, every post of the user waits for a moderator.</li>
+  <li><b>Moderation.</b> With <span class="sl-ui"><span>Have a moderator check the user's messages?</span></span> on, every post of the user waits for a moderator.</li>
   <li><b>Personal menu.</b> <span class="sl-ui"><span>Activate Personal Menu?</span></span> shows the user's own links, written in Markdown, in a side block.</li>
   <li><b>Notice.</b> The letter goes only with a new password. <code>[login]</code> becomes the nickname, <code>[pass]</code> the password.</li>
 </ul>
@@ -262,20 +262,20 @@
 <div class="sl-table"><table>
   <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td><span class="sl-ui"><span>To activate registration of new users?</span></span></td><td>With <span class="sl-ui"><span>No</span></span> the site takes no new registrations. An administrator can still add users.</td></tr>
+    <tr><td><span class="sl-ui"><span>Enable registration of new users?</span></span></td><td>With <span class="sl-ui"><span>No</span></span> the site takes no new registrations. An administrator can still add users.</td></tr>
     <tr><td><span class="sl-ui"><span>Registration without confirmation on E-Mail?</span></span></td><td>With <span class="sl-ui"><span>Yes</span></span> the account works right after the form. With <span class="sl-ui"><span>No</span></span> the visitor gets a letter with a link for 24 hours.</td></tr>
-    <tr><td><span class="sl-ui"><span>To demand acknowledgement of rules at registration of users?</span></span></td><td>Shows your rules on the registration form with a tick to accept them.</td></tr>
+    <tr><td><span class="sl-ui"><span>Require users to accept the rules on registration?</span></span></td><td>Shows your rules on the registration form with a tick to accept them.</td></tr>
     <tr><td><span class="sl-ui"><span>Minimum users password length</span></span></td><td>From 3 to 10 characters. A password the system makes is at least 12 characters.</td></tr>
-    <tr><td><span class="sl-ui"><span>To define the user on the last IP to the Address?</span></span></td><td>The sign-in works only from the address it was made from. Users on mobile networks would sign in often.</td></tr>
-    <tr><td><span class="sl-ui"><span>To resolve change of a subject of registration?</span></span></td><td>Lets users choose a theme in their profile.</td></tr>
+    <tr><td><span class="sl-ui"><span>Identify the user by the last IP address?</span></span></td><td>The sign-in works only from the address it was made from. Users on mobile networks would sign in often.</td></tr>
+    <tr><td><span class="sl-ui"><span>Allow changing the theme?</span></span></td><td>Lets users choose a theme in their profile.</td></tr>
     <tr><td><span class="sl-ui"><span>Activate viewing profile only for registered users?</span></span></td><td>Guests cannot open profiles.</td></tr>
     <tr><td><span class="sl-ui"><span>Type of a greeting of anonymous visitors</span></span></td><td>Nickname and password fields in the header, or one link to sign in and register.</td></tr>
-    <tr><td><span class="sl-ui"><span>The forbidden names</span></span>, <span class="sl-ui"><span>Forbidden E-Mail addresses</span></span></td><td>Lists separated by commas. A whole name or address is compared, so a mail domain cannot be blocked this way.</td></tr>
+    <tr><td><span class="sl-ui"><span>Forbidden names</span></span>, <span class="sl-ui"><span>Forbidden E-Mail addresses</span></span></td><td>Lists separated by commas. A whole name or address is compared, so a mail domain cannot be blocked this way.</td></tr>
   </tbody>
 </table></div>
 <h3 id="avatar"><span>Avatar</span><a class="sl-anchor" href="#avatar" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
 <ul>
-  <li><span class="sl-ui"><span>To resolve loading avatars on a server?</span></span> With <span class="sl-ui"><span>No</span></span> users choose from the gallery of ready avatars.</li>
+  <li><span class="sl-ui"><span>Allow uploading avatars to the server?</span></span> With <span class="sl-ui"><span>No</span></span> users choose from the gallery of ready avatars.</li>
   <li>The folder of avatars inside <code>uploads/</code>, <code>avatars</code> by default.</li>
   <li>The allowed formats, such as <code>jpg,jpeg,gif,png</code>.</li>
   <li>The largest file in MB, 5 by default. A larger picture is reduced to the largest width and height, 256 pixels by default.</li>
@@ -356,7 +356,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=79438579">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=93562b3c">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

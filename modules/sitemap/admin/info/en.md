@@ -6,7 +6,7 @@ The section **Sitemap** manages the settings of the automatic generation of the 
 
 ## 1. Viewing and updating (the tab "Home")
 
-On top stand the tiles "The total number of files", "General size of files" and "Links". Under them the row "Address" shows the address of the map for search engines. Then comes a row for each map file with the date, the size and the number of links. Below stands a preview of the code of the file `sitemap.xml`.
+On top stand the tiles "Total number of files", "Total size of files" and "Links". Under them the row "Address" shows the address of the map for search engines. Then comes a row for each map file with the date, the size and the number of links. Below stands a preview of the code of the file `sitemap.xml`.
 
 The button **Update** builds the map at once, without waiting for the schedule. On success the panel answers "Changes were saved successfully." The build is run by the scheduler job `sitemap`, so in some cases the map is not rebuilt. Then a message of the job in English stands above the page.
 
@@ -35,7 +35,7 @@ The XSL template gives `sitemap.xml` a good-looking view for people who open the
 
 Only an administrator with full access sees and saves the tab. The browser runs the template at the address of the site, so editing it equals a right to the whole site. An administrator with only the right to the sitemap does not see the tab, and the direct address leads to the home tab with the message "Access Denied".
 
-The file `storage/sitemap/sitemap.xsl` is written with a version. If it was changed while the editor was open, the saving is refused, and your text stays in the form. The panel answers "The file changed after it was opened, so nothing was written. Saving again overwrites the change of the other writer." An empty template is not saved. The panel answers "The field with the text Is left empty!", and the file stays as it was.
+The file `storage/sitemap/sitemap.xsl` is written with a version. If it was changed while the editor was open, the saving is refused, and your text stays in the form. The panel answers "The file changed after it was opened, so nothing was written. Saving again overwrites the change of the other writer." An empty template is not saved. The panel answers "The text field is left empty!", and the file stays as it was.
 
 The template is attached to the map when it is built. For this the XSL setting must be on, and the template file must exist. After editing the setting press "Update" on the home tab.
 
@@ -49,14 +49,14 @@ The form consists of five windows: **Contents** (the modules, the content types 
 |---|---|
 | **Modules** | Tick the modules whose pages should go into the map. The forum gives the topics open to guests. The surveys give the polls their page shows, and the module `account` the profiles of users. The other modules give only the address of their page |
 | **Content** | Tick the content types that should go into the map. The tick is kept in the settings of the type itself. A type that is off does not get into the map |
-| **Generate a link to the home?**, **Generate the links for the modules?**, **Generate links to the category?**, **Generate links to publications?** | Which addresses to write into the map file. Together with the modules, the separate pages of the site that are not forbidden from indexing go into the file |
+| **Generate a link to the home page?**, **Generate links to modules?**, **Generate links to categories?**, **Generate links to publications?** | Which addresses to write into the map file. Together with the modules, the separate pages of the site that are not forbidden from indexing go into the file |
 | **Update frequency** | A hint for search engines about how often the page is updated (an optional attribute). It is set separately for the home page, modules, categories and publications. With "No" the attribute is not written to the file |
 | **Priority** | The importance of pages in indexing. The recommended scale: Home → `1.0`, Sections → `0.9`, Categories → `0.8`, Publications → `0.7`. With `0` the attribute is not written to the file |
 | **The time interval between updates of the map file in hours** | How often the system regenerates the file automatically |
 | **Automatic generation and updating of the map file?** | "Yes" lets the scheduler job rebuild the map on schedule. With "No" only the button "Update" builds the map |
 | **To specify the last modified date** of the home page, modules, categories or publications | Whether to add the attribute `lastmod` to a URL (optional). For the home page, modules and categories it is the day the map was built, and for publications the date of the publication itself |
 | **Use the design template for the XSL map file?** | Whether to attach the visual template from the tab "Template" |
-| **Create a regular structure card to view on the website?** | Build the data of the page "Sitemap". It holds the sections, their categories and the fresh pages of each category. The module `sitemap` shows the page, so turn it on in the section "Modules". With "No" the page data are not updated, and it shows what was gathered at the last build with "Yes" |
+| **Create a plain site map to view on the site?** | Build the data of the page "Sitemap". It holds the sections, their categories and the fresh pages of each category. The module `sitemap` shows the page, so turn it on in the section "Modules". With "No" the page data are not updated, and it shows what was gathered at the last build with "Yes" |
 | **Pages of a category in the map on the website** | How many fresh pages to show in each category. The link "More" adds the rest right on the map page, 50 rows per press. 5 by default |
 
 The tick of a content type is written into the settings of the type itself. If this type was changed in another window during the edit, its tick is not written, and the panel names the type. The other settings are already saved by then. Reload the page and set the tick of the type again.

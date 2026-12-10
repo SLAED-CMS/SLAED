@@ -85,7 +85,7 @@ keys: cron, cron job, crontab, pseudo cron, background jobs, scheduled tasks, da
 </table>
 
 <h2>Database backups</h2>
-<p>Turn backups on in the form of the job <b>Database backup</b> with <ui>To activate automatic copying a database?</ui>. <ui>Backup age limit, in days</ui> sets when an old backup turns the signal <ui>Backup</ui> yellow, 7 days by default.</p>
+<p>Turn backups on in the form of the job <b>Database backup</b> with <ui>Back up the database automatically?</ui>. <ui>Backup age limit, in days</ui> sets when an old backup turns the signal <ui>Backup</ui> yellow, 7 days by default.</p>
 <p>Each run copies the chosen tables into one file in <code>storage/backup</code>, outside <code>public/</code>. It reads them in one transaction, so the copy shows one moment. It then unpacks the archive and compares it with the original before keeping it.</p>
 <note kind="warn" title="Backups are kept forever by default">Set <code>keep</code> in <code>config/scheduler.php</code>, for example to <code>7</code>, to keep only the last seven copies. Then delete <code>config/local.php</code>, so the site reads the file again.</note>
 <h3>Settings in the file</h3>

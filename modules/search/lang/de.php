@@ -4,6 +4,6 @@
 # License: MIT
 # Website: slaed.net
 
-define('_SEARCHALL','In allen Abteilungen');
+define('_SEARCHALL','In allen Bereichen');
 define('_SEARCHINFO','Erlaubt die Nutzung des Suchbausteines, die Volltext-Suche nach dem Standort, der bedeutend erleichternd das Auffinden der notwendigen Information und die Navigation insgesamt verbessert, zu verwirklichen. Sie k&#246;nnen die Suche wie in jedem der angebotenen Bausteine im Einzelnen, als auch in allen Bausteinen gleichzeitig erstellen.');
 define('_WINDOWNEW','In neuem Fenster &#246;ffnen');

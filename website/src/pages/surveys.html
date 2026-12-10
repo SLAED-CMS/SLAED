@@ -33,8 +33,8 @@ keys: poll, survey, voting, vote, poll widget, multiple choice, poll results, pr
   <tbody>
     <tr><td><ui>Module</ui></td><td>A content type with surveys turned on. You then attach the survey in the form of a material. <b>None</b> gives the survey its own page.</td></tr>
     <tr><td><ui>After Expiration</ui></td><td><ui>Deactivate the survey</ui> removes it from the site. <ui>Turn off vote</ui> keeps it visible but takes no more votes.</td></tr>
-    <tr><td><ui>Type</ui></td><td><ui>Open survey</ui> shows the results to everyone who voted, and to all after the end. A private survey shows them only to administrators.</td></tr>
-    <tr><td><ui>To enable the selection of multiple options?</ui></td><td>Yes lets a visitor tick several answers.</td></tr>
+    <tr><td><ui>Type</ui></td><td><ui>Open poll</ui> shows the results to everyone who voted, and to all after the end. A private survey shows them only to administrators.</td></tr>
+    <tr><td><ui>Allow choosing several options?</ui></td><td>Yes lets a visitor tick several answers.</td></tr>
     <tr><td><ui>Comments</ui></td><td>Turns the discussion of the survey on or off.</td></tr>
   </tbody>
 </table>
@@ -48,15 +48,15 @@ keys: poll, survey, voting, vote, poll widget, multiple choice, poll results, pr
 <p>Deleting a survey removes it with its votes and comments. Its address then answers 410.</p>
 
 <h2>The block of surveys</h2>
-<p>The block <code>blocks/voting.php</code> shows one survey without a module. Add it in <a href="/blocks.html">Blocks</a> and choose which survey in <ui>Display in a block of polls</ui>:</p>
+<p>The block <code>blocks/voting.php</code> shows one survey without a module. Add it in <a href="/blocks.html">Blocks</a> and choose which survey in <ui>Show in the polls block</ui>:</p>
 <ul>
   <li><ui>Last active</ui> or <ui>Random active</ui>: a survey where voting runs.</li>
-  <li><ui>The last is completed</ui> or <ui>Random is completed</ui>: a finished survey that kept <ui>Turn off vote</ui>.</li>
+  <li><ui>Last completed</ui> or <ui>Random completed</ui>: a finished survey that kept <ui>Turn off vote</ui>.</li>
 </ul>
 
 <h2>Preferences</h2>
 <ul>
-  <li><ui>Interval between votings of the user, in days</ui>: how long the site remembers a vote, 30 after the installation.</li>
-  <li><ui>The number of variants of the answer</ui>: how many answers a survey may have, 25 after the installation.</li>
+  <li><ui>Interval between votes, in days</ui>: how long the site remembers a vote, 30 after the installation.</li>
+  <li><ui>Number of answer options</ui>: how many answers a survey may have, 25 after the installation.</li>
   <li><ui>Entries per page of the site</ui>: surveys on a page of the list. Empty takes the number of the site.</li>
 </ul>

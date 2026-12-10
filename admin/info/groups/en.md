@@ -73,7 +73,7 @@ If you leave a changed form by a tab, by the button "Cancel" or by closing the p
 
 **Refusals of the form.** The form comes back with the typed data and a message.
 
-* "Left blank field with the title/name!" — the name is not filled.
+* "The title/name field is left empty!" — the name is not filled.
 * "The group color is invalid: it takes the form #rrggbb." — the color of the group came in another form. Choose a sample or "Own color" again.
 * "The rank is invalid: the icon takes letters, digits and hyphens, the color the form #rrggbb." — the name of an icon typed by hand is empty or holds a sign that is not allowed. Only small Latin letters, digits and the hyphen are allowed.
 * ""…" already has this threshold (… points): choose another one." — another step has this threshold.
@@ -85,7 +85,7 @@ If you leave a changed form by a tab, by the button "Cancel" or by closing the p
 
 ## 3. Points (the scoring system)
 
-The tab "Points" manages the common scoring of the site. At the top, in the window **Points**, stands the switch **To activate calculation of points of users?**. With "No", ordinary awards stop, and the balance, the page of rules and the column of points in the list of users leave the site. The rank and the color of the steps of the ladder are not shown on the site either, and special groups show as usual. Cancelling awards already given and manual corrections of the administrator keep working.
+The tab "Points" manages the common scoring of the site. At the top, in the window **Points**, stands the switch **Enable counting of user points?**. With "No", ordinary awards stop, and the balance, the page of rules and the column of points in the list of users leave the site. The rank and the color of the steps of the ladder are not shown on the site either, and special groups show as usual. Cancelling awards already given and manual corrections of the administrator keep working.
 
 Below is the table of the actions that earn points. Each action has three numbers:
 
@@ -93,7 +93,7 @@ Below is the table of the actions that earn points. Each action has three number
 * **Period** — the length of a sliding window in seconds, from 60 to 31536000. A day is written as 86400.
 * **Limit** — how many times this action counts for one user in a period, from 1 to 10000. When the limit is used up, the action works as usual but brings no points.
 
-The period and the number of awards go as a pair. Either both are zero (no limit), or both are positive. A save with a value that is not allowed is refused whole, and the screen shows the saved rules again. The panel then answers "The value of the Points isn't numeric. Go back and fix it." If it answers "There was a mistake at record of a file!", the file `config/points.php` is closed for writing.
+The period and the number of awards go as a pair. Either both are zero (no limit), or both are positive. A save with a value that is not allowed is refused whole, and the screen shows the saved rules again. The panel then answers "The value of the Points isn't numeric. Go back and fix it." If it answers "An error occurred while writing the file!", the file `config/points.php` is closed for writing.
 
 The table holds thirteen actions. These are "Publication of a material or a topic", "Comment or reply", "Counted view", "Counted download", "Counted visit of an external link", "Vote in a poll" and "Adding to favorites". Besides them, the table has "Message or request", "Recommendation of the site", "Registration", "Counted login", "Confirmed useful report" and "Completed moderator action". A manual correction of the administrator is not set in the table. The administrator sets its sum in the form of the user.
 

@@ -306,7 +306,7 @@ The builder has no settings of its own, and the tab **Links** leads to where the
 
 | Section | What is there |
 |---|---|
-| *Uploads* | Pictures and files of sections: the row `layout`, the folder `uploads/layout/`. Only administrators upload |
+| *File Manager* | Pictures and files of sections, the row `layout` and the folder `uploads/layout/`. Only administrators upload |
 | *Editor* | The row opens the section *Administration*. The field *Editor* of the profile sets the editor of Markdown texts. The window *Options* changes the same |
 | *Preferences* | The site name and the logo |
 | *Blocks* | The content of blocks |

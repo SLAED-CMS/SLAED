@@ -54,11 +54,11 @@ keys: error log, php errors, audit log, admin actions, login history, failed log
   <thead><tr><th>Switch</th><th>Log</th></tr></thead>
   <tbody>
     <tr><td><ui>Enable error log?</ui></td><td><code>error_php.log</code>, <code>error_sql.log</code>, <code>error_site.log</code></td></tr>
-    <tr><td><ui>To conduct statistics of attacks?</ui></td><td><code>hack.log</code></td></tr>
-    <tr><td><ui>To conduct statistics of the forbidden actions?</ui></td><td><code>warn.log</code></td></tr>
-    <tr><td><ui>To conduct statistics of all acting information?</ui></td><td><code>request.log</code>. It grows fast: turn it on only while you look into a problem.</td></tr>
+    <tr><td><ui>Keep statistics of attacks?</ui></td><td><code>hack.log</code></td></tr>
+    <tr><td><ui>Keep statistics of forbidden actions?</ui></td><td><code>warn.log</code></td></tr>
+    <tr><td><ui>Keep statistics of all incoming information?</ui></td><td><code>request.log</code>. It grows fast: turn it on only while you look into a problem.</td></tr>
     <tr><td><ui>Keep the log of administrator actions and logins?</ui></td><td><code>admin.log</code></td></tr>
-    <tr><td><ui>To conduct statistics of inputs of users?</ui></td><td><code>user.log</code></td></tr>
+    <tr><td><ui>Keep statistics of user logins?</ui></td><td><code>user.log</code></td></tr>
   </tbody>
 </table>
 <p>The logs of files, OAuth and database changes are always kept. <ui>The maximal size of files of statistics, in bytes</ui> sets the size at which a log moves into an archive, 10 MB after the installation.</p>

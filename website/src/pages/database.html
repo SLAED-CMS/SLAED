@@ -31,7 +31,7 @@ keys: mysql, mariadb, sql query, optimize table, repair table, check table, trun
 </ul>
 
 <h2>Maintenance</h2>
-<p>The tab <ui>Maintenance</ui> runs two actions for all tables at once. Turn on one or both and press <ui>To execute action</ui>. The list then shows a result for every table.</p>
+<p>The tab <ui>Maintenance</ui> runs two actions for all tables at once. Turn on one or both and press <ui>Perform action</ui>. The list then shows a result for every table.</p>
 <ul>
   <li><ui>Check</ui> reads every table. It repairs a damaged MyISAM or Aria table at once. A damaged InnoDB table is only marked, because only a backup restores it.</li>
   <li><ui>Optimization</ui> rebuilds the tables and refreshes their statistics. The result shows the space it freed.</li>
@@ -65,7 +65,7 @@ keys: mysql, mariadb, sql query, optimize table, repair table, check table, trun
 ) ENGINE={engine} DEFAULT CHARSET={charset} COLLATE={collate};</sample>
 <ul>
   <li><ui>Parse check</ui> shows how the text splits into commands and runs nothing.</li>
-  <li><ui>To execute action</ui> runs the commands in order.</li>
+  <li><ui>Perform action</ui> runs the commands in order.</li>
 </ul>
 <p>A command ends with a semicolon. The tab understands quoted strings, comments and <code>DELIMITER</code>. The rows a <code>SELECT</code> returns are not shown.</p>
 <note kind="warn" title="The run stops at the first error">The summary names the <ui>Stop block</ui>. The commands before it are done and stay done. The commands after it did not run.</note>

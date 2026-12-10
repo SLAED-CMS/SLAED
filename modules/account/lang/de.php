@@ -74,8 +74,8 @@ define('_ERROR_RULES','Sie sollten einverstanden sind mit den Allgemeinen Gesch�
 define('_FINISHUSERCONF','Sie werden in wenigen Minuten eine E-Mail mit einem Link zur Aktivierung Ihres Benutzerkontos erhalten. Aus Sicherheitsgründen müssen Sie Ihr Benutzerkonto in den nächsten 24 Stunden aktivieren.');
 define('_FSMAIL','Über neue Einträge in meinen Themen in Forum benachrichtigen?');
 define('_IFYOUDIDNOTASK','Falls Sie diese eMail nicht angefordert haben, dann ignorieren Sie diese einfach.');
-define('_MAIL_BLOCK','Gegeben E-Mail Adresse ist zur Nutzung untersagt!');
-define('_NAME_BLOCK','Der gegebene Name wird zur Nutzung verboten!');
+define('_MAIL_BLOCK','Diese E-Mail-Adresse darf nicht verwendet werden!');
+define('_NAME_BLOCK','Dieser Name darf nicht verwendet werden!');
 define('_NEWUSER','Neuer Benutzer');
 define('_NEWUSERERROR','Fehler bei der Registrierung des neuen Benutzers');
 define('_NICKTAKEN','Solchen Login bereits verwendet!');

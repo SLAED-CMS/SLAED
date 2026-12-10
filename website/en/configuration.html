@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Preferences","description":"Preferences of SLAED CMS: the name and address of the site, SEO and redirects, languages and GeoIP, censorship, replacements, cache and editors.","url":"https://slaed.info/configuration.html","inLanguage":"en","dateModified":"2026-12-10T12:04:40+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Preferences","description":"Preferences of SLAED CMS: the name and address of the site, SEO and redirects, languages and GeoIP, censorship, replacements, cache and editors.","url":"https://slaed.info/configuration.html","inLanguage":"en","dateModified":"2026-12-10T16:27:53+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Preferences"}]}</script>
 </head>
 <body>
@@ -230,7 +230,7 @@
   <thead><tr><th>Field</th><th>What it sets</th></tr></thead>
   <tbody>
     <tr><td><span class="sl-ui"><span>Site Name</span></span></td><td>The name of the site. Required, up to 255 characters.</td></tr>
-    <tr><td><span class="sl-ui"><span>URL a site</span></span></td><td>The full address with the scheme, such as <code>https://example.com</code>.</td></tr>
+    <tr><td><span class="sl-ui"><span>Site URL</span></span></td><td>The full address with the scheme, such as <code>https://example.com</code>.</td></tr>
     <tr><td><span class="sl-ui"><span>Description</span></span></td><td>A short line about the site. Required. The title of the home page shows it when it is not longer than 60 characters. The RSS feed shows it too.</td></tr>
     <tr><td><span class="sl-ui"><span>Administrator Email</span></span></td><td>The sender of the mail of the site. Security notices arrive at it.</td></tr>
     <tr><td><span class="sl-ui"><span>The module loaded on the main page</span></span></td><td>What the home page shows. With several marked, it shows a random one.</td></tr>
@@ -246,7 +246,7 @@
   <li><span class="sl-ui"><span>Syntax highlighting of code</span></span> sets how code blocks in texts are coloured.</li>
 </ul>
 <h3 id="sessions-and-cookies"><span>Sessions and cookies</span><a class="sl-anchor" href="#sessions-and-cookies" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
-<p>The names of the cookies of users and of the sessions of administrators, the life of the login cookie in days and how long a visitor counts as online. With <span class="sl-ui"><span>To activate sessions of visitors?</span></span> turned on, the block of users counts the visitors online.</p>
+<p>The names of the cookies of users and of the sessions of administrators, the life of the login cookie in days and how long a visitor counts as online. With <span class="sl-ui"><span>Enable visitor sessions?</span></span> turned on, the block of users counts the visitors online.</p>
 <h3 id="lists-and-live-blocks"><span>Lists and live blocks</span><a class="sl-anchor" href="#lists-and-live-blocks" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
 <p>Four numbers set the pages of all lists:</p>
 <ul>
@@ -274,7 +274,7 @@
 <h3 id="debugging"><span>Debugging</span><a class="sl-anchor" href="#debugging" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
 <ul>
   <li>The debug panel shows the performance, the data of the request and the database queries. Choose who sees it: all visitors or only administrators.</li>
-  <li><span class="sl-ui"><span>To display speed of generation of page?</span></span> adds the time of the page and the number of queries to the footer.</li>
+  <li><span class="sl-ui"><span>Show the page generation speed?</span></span> adds the time of the page and the number of queries to the footer.</li>
   <li><span class="sl-ui"><span>Developer Mode?</span></span> makes every edit of a style or script visible at once. Keep it off on a live site.</li>
 </ul>
 
@@ -290,7 +290,7 @@
 <h3 id="redirects"><span>Redirects</span><a class="sl-anchor" href="#redirects" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
 <ul>
   <li><span class="sl-ui"><span>Always use HTTPS (redirect from http)?</span></span> sends every <code>http</code> request to <code>https</code>. It understands the header <code>X-Forwarded-Proto</code> of a proxy.</li>
-  <li><span class="sl-ui"><span>Single site domain (redirect www to main)?</span></span> sends every other host to the host of <span class="sl-ui"><span>URL a site</span></span>, for example <code>www.example.com</code> to <code>example.com</code>.</li>
+  <li><span class="sl-ui"><span>Single site domain (redirect www to main)?</span></span> sends every other host to the host of <span class="sl-ui"><span>Site URL</span></span>, for example <code>www.example.com</code> to <code>example.com</code>.</li>
 </ul>
 <p>The site makes both redirects itself. They need no rules in <code>.htaccess</code> or nginx. Both are off after the installation.</p>
 <div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">Turn on HTTPS only when it works</p><p>Without a working certificate the site and the panel stop opening. Every request goes to <code>https</code>.</p></div></div>
@@ -424,7 +424,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=79438579">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=93562b3c">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

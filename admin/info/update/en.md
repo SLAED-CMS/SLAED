@@ -258,7 +258,7 @@ These pages are in English. The title shows what is going on and what to do.
 
 ## 7. Settings and privacy
 
-The settings stand on the tab **Preferences**, in the window **General**. Each has two positions, and the button **Save** writes the changes. If the writing failed, the page answers "There was a mistake at record of a file!". Then give PHP write permission to the file `config/update.php`. The answer "A configuration operation was interrupted. New configuration saves are refused until it is restored." means that the former writing of the settings broke off. First run the recovery in the section "Preferences", tab "Recovery".
+The settings stand on the tab **Preferences**, in the window **General**. Each has two positions, and the button **Save** writes the changes. If the writing failed, the page answers "An error occurred while writing the file!". Then give PHP write permission to the file `config/update.php`. The answer "A configuration operation was interrupted. New configuration saves are refused until it is restored." means that the former writing of the settings broke off. First run the recovery in the section "Preferences", tab "Recovery".
 
 * **Channel** — Stable or Beta (part 1).
 * **Check for a new version daily** — the scheduler job `updatecheck`, once a day at a time of its own for the site. Off, the site asks the master only with the button **Find updates**, and the tab **Home** reminds about it with a warning.

@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Site search","description":"Set up the site search of SLAED CMS: choose the sources, read what visitors search for, clean the statistics and make your own module searchable.","url":"https://slaed.info/site-search.html","inLanguage":"en","dateModified":"2026-12-10T12:39:40+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Site search","description":"Set up the site search of SLAED CMS: choose the sources, read what visitors search for, clean the statistics and make your own module searchable.","url":"https://slaed.info/site-search.html","inLanguage":"en","dateModified":"2026-12-10T16:27:53+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Content","item":"https://slaed.info/content.html"},{"@type":"ListItem","position":3,"name":"Site search"}]}</script>
 </head>
 <body>
@@ -196,7 +196,7 @@
 <h2 id="search-on-the-site"><span>Search on the site</span><a class="sl-anchor" href="#search-on-the-site" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
 <p>The search page lives at <code>/search</code>. Its form has one line: the choice of a section, the field and the button.</p>
 <ul>
-  <li><span class="sl-ui"><span>In all departments</span></span> searches every source that is on. Another item searches one source.</li>
+  <li><span class="sl-ui"><span>In all sections</span></span> searches every source that is on. Another item searches one source.</li>
   <li>The query looks for the whole phrase in the titles and texts, up to 100 characters.</li>
   <li>A result shows the section, the category, the title, a piece of text with the query marked, and the date.</li>
   <li>A moderator of a section sees a menu to edit the record right in the results.</li>
@@ -218,7 +218,7 @@
 <div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Search on a large site</p><p>Search compares the query with the title and text of every record and uses no full-text index. On a site with tens of thousands of records, turn on fewer sources and keep the minimum at 3 or more.</p></div></div>
 
 <h2 id="what-visitors-search-for"><span>What visitors search for</span><a class="sl-anchor" href="#what-visitors-search-for" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
-<p>Turn on <span class="sl-ui"><span>Activate the search engine analyser?</span></span> in <span class="sl-ui"><span>Preferences</span></span> to collect the queries. It is off after the installation. Queries of search robots are never counted.</p>
+<p>Turn on <span class="sl-ui"><span>Enable the search query analyser?</span></span> in <span class="sl-ui"><span>Preferences</span></span> to collect the queries. It is off after the installation. Queries of search robots are never counted.</p>
 <ul>
   <li><span class="sl-ui"><span>Home</span></span> lists the queries, newest first, with their section and how many times they were typed. Tiles on top show <span class="sl-ui"><span>Total queries</span></span>, <span class="sl-ui"><span>Unique</span></span>, <span class="sl-ui"><span>Last query</span></span>, <span class="sl-ui"><span>Top queries</span></span> and <span class="sl-ui"><span>Top module</span></span>.</li>
   <li><span class="sl-ui"><span>Top queries</span></span> adds up the same query from all sections, the most frequent first.</li>
@@ -231,8 +231,8 @@
 <div class="sl-table"><table>
   <thead><tr><th>Setting</th><th>After the installation</th></tr></thead>
   <tbody>
-    <tr><td><span class="sl-ui"><span>Activate the search engine analyser?</span></span></td><td>No</td></tr>
-    <tr><td><span class="sl-ui"><span>Minimally admissible quantity of symbols in search inquiry</span></span></td><td>3</td></tr>
+    <tr><td><span class="sl-ui"><span>Enable the search query analyser?</span></span></td><td>No</td></tr>
+    <tr><td><span class="sl-ui"><span>Minimum number of characters in a search query</span></span></td><td>3</td></tr>
     <tr><td><span class="sl-ui"><span>Maximum results from one section</span></span></td><td>500. All content types together count as one section.</td></tr>
     <tr><td><span class="sl-ui"><span>Entries per page of the site</span></span></td><td>Empty: the number of the site</td></tr>
   </tbody>
@@ -339,7 +339,7 @@ return static function (array $state): array {
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=79438579">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=93562b3c">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

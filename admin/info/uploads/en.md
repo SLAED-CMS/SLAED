@@ -34,7 +34,7 @@ The actions live in the fan under the object, the round button "⋯" in a row or
 
 * "Preview" opens an image in a gallery with arrows;
 * "Download" gives the file;
-* "Rename", "Copy" and "Move" open a row with a field, and the button "To execute action" starts the action;
+* "Rename", "Copy" and "Move" open a row with a field, and the button "Perform action" starts the action;
 * "Compress to ZIP" puts an archive next to the file, with the name of the file and `.zip` added;
 * "Delete" asks for a confirmation.
 
@@ -52,7 +52,7 @@ A directory cannot be marked. The marks are shared by rows and tiles and are dro
 
 A new name of a file, a directory or an archive is a plain name of up to 100 characters: without `/ \ : * ? " < > |`, without a dot or a space at the end. Another name gets the refusal "Not a valid name", and a path outside the area gets "Access Denied".
 
-A file in the upload directories does not leave the rule of its folder. A new name at renaming, copying and moving keeps the extension of the file or takes an extension from the list **Resolved to loading on a server types of files** of the folder the file goes to. The file `photo.png` can be named `logo.png` or `logo.webp`, but the name `logo.php` gets the refusal "Inadmissible format of a file!", and the file keeps its former name. In a folder without its own upload rule the extension cannot be changed. This rule does not concern directories, and it does not work on the tab "System".
+A file in the upload directories does not leave the rule of its folder. A new name at renaming, copying and moving keeps the extension of the file or takes an extension from the list **Allowed file formats** of the folder the file goes to. The file `photo.png` can be named `logo.png` or `logo.webp`, but the name `logo.php` gets the refusal "Invalid file format!", and the file keeps its former name. In a folder without its own upload rule the extension cannot be changed. This rule does not concern directories, and it does not work on the tab "System".
 
 The other refusals of file actions:
 
@@ -61,7 +61,7 @@ The other refusals of file actions:
 | "An object of this name already exists in this directory." | The name is taken, and the existing object is not overwritten |
 | "Only an empty directory is deleted: this one still holds objects." | Files or folders remain in the directory |
 | "The destination lies inside the object itself." | A directory is moved into itself |
-| "There was a mistake at record of a file!" | The server did not do the action, for example there is no write permission, the object is already gone, or PHP has no extension `zip` for an archive |
+| "An error occurred while writing the file!" | The server did not do the action, for example there is no write permission, the object is already gone, or PHP has no extension `zip` for an archive |
 | "Security token mismatch!" | The security token of the form did not match. Reload the page and repeat the action |
 
 > [!IMPORTANT]
@@ -89,7 +89,7 @@ In a large directory the filter finds the file you need faster.
 
 There are two ways to upload: choose files on your computer (dropping them on the browser included) or give a direct link, and the system downloads the file itself.
 
-* **Files and a link together** — you can choose files and type an address into the field "Load a file under the link" at the same time. The queue sends the files first, then the link, each object in its own row.
+* **Files and a link together** — you can choose files and type an address into the field "Upload a file from a link" at the same time. The queue sends the files first, then the link, each object in its own row.
 * **Rules for a link** — only the schemes `http` and `https` and only publicly routable addresses are allowed. Local, private and reserved addresses are refused, also after a redirect. An address with a login and a password, with a non-standard port or with a part after `#` is refused too. No more than three redirects are allowed. A connection gets 5 seconds, the whole download 30. The volume is limited by the setting of the file size.
 * **The list of allowed IPv6 addresses** — the system turns only to addresses whose prefix IANA has given to one of the regional registries. The unallocated space is reserved for future use, and a request to it is refused. The list comes with the shipment and is updated together with the system.
 * **If a link is refused without a visible cause** — open `storage/logs/file.log`. A refusal by this rule is written as the line `Remote address refused by the address policy` together with the host name and the address. A local or private address in the line means that everything works as intended.
@@ -107,8 +107,8 @@ What the server answers to a refused upload:
 |---|---|
 | "Loaded file too big!" | The file is heavier than "Size of one file" or the upload limit in the PHP settings |
 | "There was a mistake at loading an initial file!" | The file did not reach the server, or the link was refused or did not answer |
-| "There was a mistake at record of a file!" | The directory is closed for writing or has no upload rule of its own |
-| "File with such name already exists on a server!" | No free name was found. Repeat the upload |
+| "An error occurred while writing the file!" | The directory is closed for writing or has no upload rule of its own |
+| "A file with this name already exists on the server!" | No free name was found. Repeat the upload |
 
 The messages about the format, the abilities of the server and the size of an image are explained in part 7.
 
@@ -223,7 +223,7 @@ Hiding a path from the list is not the same as closing it. These paths **refuse 
 
 ### Critical files
 
-The `.htaccess` of the project, the `.htaccess` and all PHP files right in the document root, and everything inside `config/` and `core/` are fully available, with no ban. The document root is `public/`, and on a hosting it may have another name. PHP files in it are the entry points, the renamed panel included. The properties of such a file show the warning "The file takes part in the work of the site: an error in it stops the site." Saving an edit and deleting through the fan ask for a confirmation and warn that the site may stop. Renaming and moving ask no separate question, so check the name before pressing "To execute action". Each operation goes into the log.
+The `.htaccess` of the project, the `.htaccess` and all PHP files right in the document root, and everything inside `config/` and `core/` are fully available, with no ban. The document root is `public/`, and on a hosting it may have another name. PHP files in it are the entry points, the renamed panel included. The properties of such a file show the warning "The file takes part in the work of the site: an error in it stops the site." Saving an edit and deleting through the fan ask for a confirmation and warn that the site may stop. Renaming and moving ask no separate question, so check the name before pressing "Perform action". Each operation goes into the log.
 
 ### Downloading
 
@@ -356,9 +356,9 @@ Saving answers "Changes were saved successfully." If the list of module blocks c
 ### Module settings
 
 * **Upload by users** and **Upload by guests** — the right to upload from the editor.
-* **Resolved to loading on a server types of files** — what may be uploaded to the directory of the module.
+* **Allowed file formats** — what may be uploaded to the directory of the module.
 * **Size of one file** — the limit of one file, in megabytes. A fractional value is written with a dot: `0.5`. The limit is compared with the file sent, before an image is scaled down.
-* **As much as possible admissible width of the image** and **as much as possible admissible height of the image** — the bounds an image is fitted into at the upload: a larger picture is not refused but scaled down to them. What happens to the file then is described below, in the part "An image larger than the bounds".
+* **Maximum image width** and **Maximum image height** — the bounds an image is fitted into at the upload: a larger picture is not refused but scaled down to them. What happens to the file then is described below, in the part "An image larger than the bounds".
 * **Files per upload** — how many files are taken at a time.
 * **Directory quota** — the limit of the sum of files in the directory of the module, in megabytes.
 * **Thumbnail width** — the width of the thumbnail created.
@@ -376,7 +376,7 @@ An image wider or higher than the bounds of the rule is scaled down to them at t
 * **The weight is compared before scaling down.** "Size of one file" is the limit of the transfer: a photo of 5 MB with a limit of 1 MB is refused, however light it would become after scaling down. The directory quota counts the file already scaled down.
 * **A scaled-down file can weigh more than the one sent.** This happens with a strongly compressed JPEG and with a PNG of few colors. Such a file is saved even if it is heavier than "Size of one file".
 
-Three cases are refused with the message "Size of a loaded graphic element exceeds admissible!":
+Three cases are refused with the message "The uploaded image exceeds the allowed size!":
 
 * **An animation larger than the bounds** — GIF, WebP, APNG and an AVIF sequence: only one frame of it would remain. An animation within the bounds is saved as it is.
 * **An image PHP has too little memory for.** The picture is decoded whole, and the memory depends on its size in pixels, not on the weight of the file.
@@ -466,9 +466,9 @@ None of the optional components widens the list of formats: without them the sam
 
 | Message | What it is about |
 |---|---|
-| **"Inadmissible format of a file!"** | the file is the matter: the content is not what the file calls itself, or the format is not allowed in the settings of the directory |
+| **"Invalid file format!"** | the file is the matter: the content is not what the file calls itself, or the format is not allowed in the settings of the directory |
 | **"This file type cannot be processed on the server at the moment!"** | the server is the matter: the needed component is missing. Another file of the same type does not help, and installing the component solves it |
-| **"Size of a loaded graphic element exceeds admissible!"** | the size of the picture is the matter: it is an animation larger than the bounds of the rule, the image has too little PHP memory, or it must be scaled down and the server does not write this format. The cases are explained in part 5, "An image larger than the bounds" |
+| **"The uploaded image exceeds the allowed size!"** | the size of the picture is the matter: it is an animation larger than the bounds of the rule, the image has too little PHP memory, or it must be scaled down and the server does not write this format. The cases are explained in part 5, "An image larger than the bounds" |
 
 A missing ability is written to `storage/logs/error_file.log` as the line `Upload capability missing on this build` with the field `reason`:
 
@@ -570,8 +570,8 @@ A number field of the settings takes only a number within its limits. The form d
 | Default attachment width, substituted into [width] | 1 | 10000 | 640 |
 | Default attachment height, substituted into [height] | 1 | 10000 | 360 |
 | Size of one file, MB | 0.01 | 1000000 | 5 |
-| As much as possible admissible width of the image, in pixels | 1 | 100000 | 4096 |
-| as much as possible admissible height of the image, in pixels | 1 | 100000 | 4096 |
+| Maximum image width, in pixels | 1 | 100000 | 4096 |
+| Maximum image height, in pixels | 1 | 100000 | 4096 |
 | Files per upload | 1 | 1000 | 10 |
 | Directory quota, MB | 0.01 | 1000000 | 512 |
 | Thumbnail width, in pixels | 1 | 10000 | 320 |

@@ -21,7 +21,7 @@ The public search is at the address: `/search`.
 
 The search form takes one line. It holds the choice of section, the field "Search" and the button "Search".
 
-- The choice of section opens on the item "In all departments". Then the search goes over all sources that are on. The other items narrow the search to one source.
+- The choice of section opens on the item "In all sections". Then the search goes over all sources that are on. The other items narrow the search to one source.
 - The field "Search" takes up to 100 characters. The query is searched as a whole, as one string, in the title and in the text of the entries.
 - While no query is entered, an explanation about the search stands under the form.
 - A result row holds the section and the category of the entry, the title, an excerpt of the text and the date. The number of comments, the number of views and the author are shown when the source passes them.
@@ -30,7 +30,7 @@ The search form takes one line. It holds the choice of section, the field "Searc
 - The number of results per page and the number of page numbers are set in the "Preferences" of the module.
 
 > [!IMPORTANT]
-> A query shorter than the smallest length is not searched and does not get into the statistics. The page answers "Minimally admissible quantity of symbols in search inquiry" and names the number from the settings. With the analyzer on, each query run is written to the statistics. Queries of search robots do not get into it.
+> A query shorter than the smallest length is not searched and does not get into the statistics. The page answers "Minimum number of characters in a search query" and names the number from the settings. With the analyzer on, each query run is written to the statistics. Queries of search robots do not get into it.
 
 ---
 
@@ -41,13 +41,13 @@ In the panel the module has five tabs.
 ### 1. Home (the log of queries)
 Above the list stand the tiles "Total queries", "Unique", "Last query", "Top queries" and "Top module". The tiles count the same records the filter shows.
 
-The list shows the records of the statistics, the new ones on top. One record is one query in one section. A row holds the columns "Query", "Module", "Entrances", "Date" and "Options". "Entrances" counts how many times the query was entered. "Date" shows the last entry. For a query over all sections the column "Module" holds "All".
+The list shows the records of the statistics, the new ones on top. One record is one query in one section. A row holds the columns "Query", "Module", "Hits", "Date" and "Options". "Hits" counts how many times the query was entered. "Date" shows the last entry. For a query over all sections the column "Module" holds "All".
 
-The filter above the list consists of four fields. "To sort" chooses a column, and "Order" ascending or descending. "Module" leaves the records of one section. The field "Query" searches by the text of the query.
+The filter above the list consists of four fields. "Sort" chooses a column, and "Order" ascending or descending. "Module" leaves the records of one section. The field "Query" searches by the text of the query.
 
 The actions of a row are "Full editing" and "Deleting an object".
 
-**The record form.** "Full editing" opens the fields "Query", "Module", "Date" and "Entrances". An empty query is not saved, and the panel answers "Left blank field with the title/name!". A query longer than 255 characters is cut. The module is chosen from the same list as in the filter. The module the record already has stays in the choice, even if it is not in this list. Entrances below one are saved as 1. If the record is already gone, the panel returns to the list with the answer "Nothing found".
+**The record form.** "Full editing" opens the fields "Query", "Module", "Date" and "Hits". An empty query is not saved, and the panel answers "The title/name field is left empty!". A query longer than 255 characters is cut. The module is chosen from the same list as in the filter. The module the record already has stays in the choice, even if it is not in this list. Hits below one are saved as 1. If the record is already gone, the panel returns to the list with the answer "Nothing found".
 
 **Marked rows.** The checkbox at the end of a row or the key X on the row under the cursor (J and K move the cursor) marks the row, and the checkbox in the header marks the whole page. At the bottom of the table stand "Selected: N", the choice of an action and "OK". The action goes to the server after 10 seconds, and until then the button "Undo" in the notice cancels it. The top of queries works the same way. There is one action, **Delete**. In the top it deletes the phrase whole, that is all its records within the filter.
 
@@ -56,8 +56,8 @@ The actions of a row are "Full editing" and "Deleting an object".
 ### 2. Top queries
 The list folds equal queries from all sections into one row. It shows what visitors search for most often.
 
-- "Entrances" is the sum of the entrances over all records of the query. "Module" and "Date" come from the newest record.
-- The list opens in the order of falling entrances. The filter and the tiles are the same as on the home tab.
+- "Hits" is the sum of the hits over all records of the query. "Module" and "Date" come from the newest record.
+- The list opens sorted by hits, the largest first. The filter and the tiles are the same as on the home tab.
 - A press on a query opens the home tab with the records that hold this text.
 - "Full editing" opens the newest record of the query.
 - "Deleting an object" removes the query whole, all its records within the filter.
@@ -65,7 +65,7 @@ The list folds equal queries from all sections into one row. It shows what visit
 ### 3. Preferences
 The page consists of the window "General" and the table of sources under it. The button "Save" writes both the settings and the ticks of the table.
 
-**General.** The window has five fields. They are "Activate the search engine analyser?", "Minimally admissible quantity of symbols in search inquiry" and "Maximum results from one section". "Entries per page of the site" and "Page numbers in the pager of the site" stand here too. What each means is said in the part "Configuration options".
+**General.** The window has five fields. They are "Enable the search query analyser?", "Minimum number of characters in a search query" and "Maximum results from one section". "Entries per page of the site" and "Page numbers in the pager of the site" stand here too. What each means is said in the part "Configuration options".
 
 **Sources.** The table shows all places where the search can look. They are the content types and the active modules of the site open to all visitors. A row holds the name, the identifier, the module and the state. The tick at the end of a row turns the source on in the search. The tick in the header of the column sets or removes all ticks at once. Rows without a handler stand at the end of the table.
 
@@ -116,14 +116,14 @@ The settings of the module are physically kept in the file `config/search.php`.
 | Parameter | Description |
 |---|---|
 | **Sources** | The modules over which the search is allowed. They are ticked in the table of sources, and the list is kept in the key `mods`. The tick of a content type is kept in the settings of the type itself. |
-| **Minimally admissible quantity of symbols in search inquiry** | The minimum length of the search string. |
+| **Minimum number of characters in a search query** | The minimum length of the search string. |
 | **Maximum results from one section** | The search takes no more results than this number from one section. All content types together count as one section. This number does not limit the length of the query. |
 | **Entries per page of the site** | How many results the page of search results on the site shows. An empty field takes the number from "Preferences" (the window "Lists and live blocks"), and it shows in the field in gray. |
 | **Page numbers in the pager of the site** | How many page numbers the pager of the results shows. An empty field also takes the common number. |
-| **Activate the search engine analyser?** | "Yes" turns on writing the queries of visitors to the statistics. With "No" the log and the top do not grow. |
+| **Enable the search query analyser?** | "Yes" turns on writing the queries of visitors to the statistics. With "No" the log and the top do not grow. |
 
 > [!WARNING]
-> The value of the parameter **Minimally admissible quantity of symbols in search inquiry** is critical for security and performance. Words that are too short (for example, 1-2 letters) put a heavy load on the SQL server when searching large tables with `LIKE %text%` and give a lot of irrelevant "noise". The recommended minimum is 3 characters. The same number sets from which length the suggestions appear in the user search in the panel and the suggestions of the content search.
+> The value of the parameter **Minimum number of characters in a search query** is critical for security and performance. Words that are too short (for example, 1-2 letters) put a heavy load on the SQL server when searching large tables with `LIKE %text%` and give a lot of irrelevant "noise". The recommended minimum is 3 characters. The same number sets from which length the suggestions appear in the user search in the panel and the suggestions of the content search.
 
 ---
 
@@ -174,7 +174,7 @@ A number field of the settings takes only a number within its limits. The form d
 
 | Field | From | To |
 | --- | --- | --- |
-| Minimally admissible quantity of symbols in search inquiry | 1 | 50 |
+| Minimum number of characters in a search query | 1 | 50 |
 | Maximum results from one section | 1 | 100000 |
 | Entries per page of the site | 0 | 100 |
 | Page numbers in the pager of the site | 0 | 20 |

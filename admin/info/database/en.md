@@ -27,7 +27,7 @@ The tab shows all tables of the database of the site in one list without pages. 
 Right after a run on the tab **Maintenance** the list opens once with a summary above the tiles and with two columns in place of **Options**: **Status** (an icon) and **Result** (text). The summary names the actions done and the number of tables. After an optimization it adds how much space was freed and the total size before and after, then how many tables got each result. It is green, and red if even one table is damaged or ended with an error. The column **Result** sorts by the space freed.
 
 ### 2. Maintenance
-The tab shows an explanation and a form with two switches, **Check** and **Optimization**, both set to "No" by default. The button **To execute action** runs the choice at once for all tables of the database and returns to **Home** with the answer "Changes were saved successfully." and the summary. If both switches stand at "No", the panel stays on the tab and answers "Choose an action: check or optimization."
+The tab shows an explanation and a form with two switches, **Check** and **Optimization**, both set to "No" by default. The button **Perform action** runs the choice at once for all tables of the database and returns to **Home** with the answer "Changes were saved successfully." and the summary. If both switches stand at "No", the panel stays on the tab and answers "Choose an action: check or optimization."
 
 * **Check** goes first: `CHECK TABLE` of every table. It repairs a damaged `MyISAM` or `Aria` table at once with the command `REPAIR TABLE`. The command `REPAIR TABLE` does not repair an `InnoDB` table (the server answers "OK" and does nothing), so a damaged `InnoDB` table is only marked, and it is restored from a backup.
 * **Optimization** (`ANALYZE TABLE` and `OPTIMIZE TABLE`) rebuilds the tables and updates their internal statistics. `InnoDB` is recreated whole, and the column **Date** gets the time of the optimization. The space of a table (data, indexes and free space) is measured before and after. The optimization does not touch a damaged table or a table that could not be repaired.
@@ -57,7 +57,7 @@ The text of a query may hold placeholders in place of real names. The panel repl
 
 **Action buttons:**
 * **Parse check** — shows the blocks the panel splits the text into, and runs nothing. This check does not look for SQL errors, so each block gets the status "OK".
-* **To execute action** — runs the blocks in order.
+* **Perform action** — runs the blocks in order.
 
 **How the panel splits the text.** A block is one command up to a semicolon. The panel understands quoted strings, the comments `--`, `#` and `/* */` and the command `DELIMITER`. A block of comments alone is skipped. An unclosed quote or an unclosed comment `/*` stops the parsing. The panel answers `Unclosed quoted string in SQL input` or `Unclosed block comment in SQL input` and runs nothing.
 
@@ -66,7 +66,7 @@ The text of a query may hold placeholders in place of real names. The panel repl
 > [!CAUTION]
 > The run stops at the first block with an error, and the summary names its number in the line "Stop block". The blocks before it have run and are not undone, and the blocks after it did not start.
 
-Neither button runs an empty query, and the panel answers "The field with the text Is left empty!" If another run of queries is going on at that time, the panel answers "Another run of queries is already active: wait until it ends and run the queries again." Every run and each of its blocks go to the log `database.log`.
+Neither button runs an empty query, and the panel answers "The text field is left empty!" If another run of queries is going on at that time, the panel answers "Another run of queries is already active: wait until it ends and run the queries again." Every run and each of its blocks go to the log `database.log`.
 
 ---
 

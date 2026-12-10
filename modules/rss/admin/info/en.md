@@ -24,7 +24,7 @@ Every content type that is on and has "RSS Channels" marked on the tab "Integrat
 | `cat` | The number of a category. The channel serves only its content. A category that is not available answers with the error 404 |
 | `num` | The number of entries in the channel |
 
-The page "RSS Channels" on the site builds the address with parameters. The visitor chooses "Department", "Categories" and "Amount" and presses "To receive the link". The ready address shows in the field "Code".
+The page "RSS Channels" on the site builds the address with parameters. The visitor chooses "Department", "Categories" and "Amount" and presses "Get the link". The ready address shows in the field "Code".
 
 ---
 
@@ -58,14 +58,14 @@ Four settings stand in the window "General". The button **Save** stands under th
 * **Minimum quantity by default** — how many entries the channel of the site serves when the address has no parameter `num`. The same number is chosen in the field "Amount" on the page "RSS Channels".
 * **Maximum quantity by default** — the largest number of entries in the channel of the site. A larger number in the address shrinks to it. The field "Amount" has as many items, and the site reads as many entries from a foreign channel. The channel of the site serves no more entries than the list limit of the content type allows.
 * The minimum cannot be greater than the maximum, and the form does not save such a pair.
-* **To activate a conclusion of channels to pages of a site** — "Yes" adds to the `<head>` of every page a link to the channel of the site and links to all standard channels. Browsers and reader programs read them. The channel of the site comes from the open section, and if the section has no channel, from the module of the home page.
+* **Show channels on the site pages?** — "Yes" adds to the `<head>` of every page a link to the channel of the site and links to all standard channels. Browsers and reader programs read them. The channel of the site comes from the open section, and if the section has no channel, from the module of the home page.
 * **Activate Headlines Reader?** — "Yes" shows the choice "Read the information" and the field "Headlines RSS/XML" on the page "RSS Channels" and in the account of a user. With "No" the page keeps only the form that builds the address of the channel of the site.
 
 ---
 
 ## 4. Reading channels on the site
 
-The visitor chooses a channel in the list "Read the information" or types an address into the field "Headlines RSS/XML" and presses "OK". The page shows the line "The information from a site" with the address of the source and the entries of the channel. An entry has a title, a date, a link and a text without formatting.
+The visitor chooses a channel in the list "Read the information" or types an address into the field "Headlines RSS/XML" and presses "OK". The page shows the line "Information from the site" with the address of the source and the entries of the channel. An entry has a title, a date, a link and a text without formatting.
 
 The site itself reads the channel, so the address passes checks:
 

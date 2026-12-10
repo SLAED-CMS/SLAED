@@ -19,7 +19,7 @@ Two settings stand in the window "General". The button **Save** stands under the
 
 **The contact information.** The text is written in Markdown, and HTML goes inside `[usehtml]`. The tags `[usehtml]`, `[usephp]` and `[block=id]` are kept only for an administrator with full access, and the form removes them for other administrators. The text holds 65 535 bytes, about 65 thousand Latin or 32 thousand Cyrillic letters. The form does not save a longer text and names the limit. While the field is filled, the page on the site is called "Contact info". With an empty field it is called "Feedback".
 
-On success the panel answers "Changes were saved successfully." If the file of settings could not be written, it answers "There was a mistake at record of a file!"
+On success the panel answers "Changes were saved successfully." If the file of settings could not be written, it answers "An error occurred while writing the file!"
 
 ---
 
@@ -46,7 +46,7 @@ The site checks the form as a whole. If even one check fails, the letter does no
 |---|---|
 | "Error" | The security code of the form did not match. Reload the page and send the form again. The same answer comes when the mail queue did not take the letter, such as when the recipient has no address. The cause is then written to the log `error_site.log` of the section "Logs", and the text of the visitor stays in the form |
 | "You have not specified the Name!" | The field "Your Name" is empty |
-| "The field with the text Is left empty!" | The field "Message" is empty |
+| "The text field is left empty!" | The field "Message" is empty |
 | "The text is longer than this field can hold" with the limit | The message is longer than 65 535 bytes, about 65 thousand Latin or 32 thousand Cyrillic letters |
 | "Error, E-Mail address invalid!" with an explanation | The address does not look like a mail address, starts with `www.` or holds a space |
 | "The check for a real user has not been passed. Send the form once more, and if the refusal repeats, contact the project administration." | The captcha was not passed |

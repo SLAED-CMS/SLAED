@@ -16,7 +16,7 @@ The settings are split into 5 tabs by meaning, and the common button "Save" at t
 * "Check the value of the field "…"" — the site name or the site logo was not accepted.
 * "The field "…" takes a number from … to …." — a number outside the limits. The limits are gathered in the table at the end of the help.
 * "Invalid SEO template" with an explanation — an error in the Open Graph or Schema.org template. The rules of the templates are described in part 2.
-* "There was a mistake at record of a file!" — the server could not write `config/global.php`. Check the write permissions. If the file has the wrong permissions, the section shows a warning at the top with the needed CHMOD value.
+* "An error occurred while writing the file!" — the server could not write `config/global.php`. Check the write permissions. If the file has the wrong permissions, the section shows a warning at the top with the needed CHMOD value.
 * "A configuration operation was interrupted. New configuration saves are refused until it is restored." — run the restore first. It is described below in the part "Restoring the configuration".
 
 ---
@@ -26,7 +26,7 @@ The basic system information and the behaviour of the site. The tab consists of 
 
 **The window "Site"**:
 * **Site Name** — the main title of the project: required, up to 255 characters, without control characters. It is saved as written and checked the same way as in the site builder.
-* **URL a site** — the full URL of the project with the scheme (such as `https://slaed.loc`). A trailing slash is removed on saving.
+* **Site URL** — the full URL of the project with the scheme (such as `https://slaed.loc`). A trailing slash is removed on saving.
 * **Description** — a short description of the site, a required field. It stands in the title of the home page after the site name, if it is no longer than 60 characters, and in the description of the RSS feed.
 * **Site start date** — the launch date of the project.
 * **Administrator Email** — the sender address (`From`) in the letters of the site. The notices of the security system come to it too.
@@ -36,17 +36,17 @@ The basic system information and the behaviour of the site. The tab consists of 
 
 **The window "Appearance"**:
 * **Theme** — the choice of the current template from the folder `public/templates/`.
-* **Installation of a trade mark of a site** — a list of the files `.gif`, `.png`, `.jpg`, `.jpeg` and `.svg` from the folder `public/templates/YOUR_THEME/images/logos/`. The row **Site Logo** under it shows the chosen file. The form does not take a file that is not in the folder and names the field in a warning.
+* **Site logo file** — a list of the files `.gif`, `.png`, `.jpg`, `.jpeg` and `.svg` from the folder `public/templates/YOUR_THEME/images/logos/`. The row **Site Logo** under it shows the chosen file. The form does not take a file that is not in the folder and names the field in a warning.
 * **Admin panel logo installation** — the same list from the folder `public/templates/admin/images/logos/`, and the row **Admin panel logo** shows the chosen file. If the file is not in the folder, the standard logo `slaed-logo-wordmark-gradient-blue.svg` is saved in place of a refusal.
-* **User editor** — the choice of the content editor for visitors and users (`config/global.php` → `editor.user`). This is the only place where the editor of users is chosen. The editor **of administrators** is not set in the main configuration: it is chosen for each administrator in the section "Administration". The detailed description of all editors, storage formats and raw HTML is in the separate part "Content editors" below.
+* **User editor** — the content editor for visitors and users (`config/global.php` → `editor.user`). This is the only place where it is chosen. The editor of an administrator is not set here, it is chosen in the profile of each administrator in the section "Administration". All editors, storage formats and the work with raw HTML are described below, in the part "Content editors".
 * **Syntax highlighting of code** — how the site shows code blocks in texts. "A standard method for PHP" colours the code with the means of PHP. "The standard method of PHP with the numbering" does the same and numbers the lines. "Library Syntax Highlighter" connects a highlighting script to the block and passes it the language of the block.
 
 **The window "Sessions and cookies"**:
 * **Name Cookies for users** / **Name sessions for managers** — internal names for authorization. Equal names are not saved. If they match, the prefixes `user-` and `admin-` are added to them.
 * **Time of preservation Cookies of the user, in days** — the lifetime of the authorization cookie and of the cookie of the chosen language.
 * **Operating time of sessions, in minutes** — how many minutes a visitor without new requests stays in the list "Online now". Entries older than this term are deleted. The field works while the sessions of visitors are on.
-* **To activate sessions of visitors?** — turns on the count of online visitors and the section "Online now" in the block "User information" (counters, "Read More" with the list of visitors, "Update").
-* **To show search boats in the block of users?** (`botsact`) — with "Yes" bots go as a separate row of the counter of the section "Online now" and get into the list "Read More". With "No" the row of bots is hidden, and the bots themselves count among the guests. Which visitor counts as a bot is set in the settings of the section "Statistics".
+* **Enable visitor sessions?** — turns on the count of online visitors and the section "Online now" in the block "User information" (counters, "Read More" with the list of visitors, "Update").
+* **Show search bots in the users block?** (`botsact`) — with "Yes" bots go as a separate row of the counter of the section "Online now" and get into the list "Read More". With "No" the row of bots is hidden, and the bots themselves count among the guests. Which visitor counts as a bot is set in the settings of the section "Statistics".
 
 **The window "Lists and live blocks"**:
 * **Pages** (`config/global.php` → `pager`) — four numbers for the whole system:
@@ -61,14 +61,14 @@ The basic system information and the behaviour of the site. The tab consists of 
 
 **The window "Panel"**:
 * **Administrator notes** — a notepad for administrators. All administrators see the text at the top of the home page of the panel, and with an empty field there are no notes there.
-* **The link to a site of check IP of the address** — the address of a checking service, such as `https://whatismyipaddress.com/ip/`. An IP address in the lists becomes a link that opens in a new tab. The link consists of this address and the IP itself, so the IP must fit at the end of the address.
+* **Link to an IP address lookup site** — the address of a checking service, such as `https://whatismyipaddress.com/ip/`. An IP address in the lists becomes a link that opens in a new tab. The link consists of this address and the IP itself, so the IP must fit at the end of the address.
 * **The number of columns in the output modules the admin panel** — sets the grid of the main menu of the panel.
 * **Activate the editor of the Department of information?** — with "Yes" an administrator with full access edits the text of the help right on the tab "Help" of a section.
 
 **The window "Debugging"**:
 * **Enabling debug extensions** — the checkboxes choose which blocks the debug panel shows. "Deactivate" turns it off as a whole, whatever checkboxes stand next to it. "System performance" adds the block with this name, and for an administrator also the block "Errors and warnings". `POST`, `GET`, `COOKIE`, `FILES`, `SESSION` and `SERVER` show these data of the request, and an empty set does not show. `MySQL` shows the queries to the database.
 * **Visibility debugging functions** — who sees the debug information ("All Visitors" or "Only administrators").
-* **To display speed of generation of page?** — a line with the generation time and the number of queries in the footer of the page.
+* **Show the page generation speed?** — a line with the generation time and the number of queries in the footer of the page.
 * **Developer Mode?** — with "Yes" the address of each style and script gets a version by the content of the file anew on every request, so an edit of the file shows at once. In place of a template that was not found or did not build, the page shows a warning with its path. Keep "No" on a working site.
 
 ---
@@ -85,7 +85,7 @@ The settings of search engine optimization in three windows: "Titles and descrip
 
 **The window "Redirects"**:
 * **Always use HTTPS (redirect from http)?** (`forcessl`) — a 301 redirect of any `http` request to `https`. It honours the header `X-Forwarded-Proto`, so behind a proxy or a load balancer (SSL ends outside) it does not loop. **Turn it on only if HTTPS is set up on the server.** Without HTTPS the site and the panel stop opening, because every request goes to `https`. A proxy that does not pass the header `X-Forwarded-Proto` gets an endless redirect.
-* **Single site domain (redirect www to main)?** (`forcehost`) — a 301 redirect of any host other than the one in the field **URL a site** (`homeurl`) to the canonical one: such as `www.site.com` → `site.com` (or the other way round, wherever `homeurl` points). It removes the duplicates of www and of mirrors. The path and the parameters of the request are kept.
+* **Single site domain (redirect www to main)?** (`forcehost`) — a 301 redirect of any host other than the one in the field **Site URL** (`homeurl`) to the canonical one: such as `www.site.com` → `site.com` (or the other way round, wherever `homeurl` points). It removes the duplicates of www and of mirrors. The path and the parameters of the request are kept.
 
 > [!NOTE]
 > The engine itself runs both redirects and the merging of page addresses. Rules in `.htaccess` or in the settings of nginx are not needed for them, so they work on any server and apply to the whole site together with the panel. One jump fixes a wrong protocol or host together with an old page address. In the release both switches are **off**.
@@ -110,7 +110,7 @@ The languages of the project and the detection of the country of a visitor.
 * **Automatically switch the language of the site to the country of the visitor?** (`alang`) — at the first visit (while there is no cookie of the chosen language) the country is found by the IP through GeoIP, and the visitor is redirected to the matching language (such as DE → German, US/GB → English). Search bots are not switched. It needs the detection of the country on (below).
 
 **The window "GeoIP"**:
-* **Detect visitor country by IP?** (`geoip_enabled`) — the main switch. The country flags in the lists of visitors ("Online now", the monitoring of the panel), the automatic language (`alang`) and the geo data in the statistics depend on it.
+* **Detect visitor country by IP?** (`geoip_enabled`) — the main switch. The country flags in the lists of visitors ("Online now", the section "Monitoring"), the switch of the language by country (`alang`) and the countries in the statistics depend on it.
 * **GeoIP cache TTL, seconds** (`geoip_cache`) — the result of the detection by IP is cached, so that the database is not read on every hit (86400 = one day by default).
 * **Anonymize IP before storage?** (`geoip_anon`) — when geo data are saved, the address is replaced with a one-way hash (sha1). This is recommended for GDPR compliance.
 * **Store full IP address?** (`geoip_store`) — keeps the original address whole. The full IP is written only with "Store full IP address?" set to "Yes" and "Anonymize IP before storage?" set to "No". In all other cases a hash is saved.
@@ -153,7 +153,7 @@ The sign `|` must not be written in either of the two fields, because it separat
 
 ## 6. Optimization
 > [!TIP]
-> The window "Cache" shows a report on the cache. The tiles "The total number of files" and "General size of files" show the number of files and the space they take. The rows under them show the number of files in `storage/cache` itself and in each of its subfolders, named by the full path (`storage/cache/templates/<theme>`, `storage/cache/data`). The list is built automatically, and any new cache folder shows in it by itself.
+> The window "Cache" shows a report on the cache. The tiles "Total number of files" and "Total size of files" show the number of files and the space they take. The rows under them show the number of files in `storage/cache` itself and in each of its subfolders, named by the full path (`storage/cache/templates/<theme>`, `storage/cache/data`). The list is built automatically, and any new cache folder shows in it by itself.
 
 **The structure of the cache**:
 * `storage/cache/templates/<theme>` — compiled templates (the template engine manages them, and they are rebuilt automatically).
@@ -207,8 +207,8 @@ If there is no interrupted operation, the page answers "No interrupted configura
 
 The content editor is set **separately for two roles**, and in different places:
 
-* **for users** — on the tab "General" with the field **User editor** (`config/global.php` → `editor.user`). This is the only place where the editor of visitors is chosen, and they have no personal override.
-* **for administrators** — it is **not set** in the main configuration. The editor is chosen **for each** administrator in the section "Administration" (the profile of the administrator) and with a quick switch in the panel. If a new administrator has no editor chosen, one is set automatically (`plain` by default).
+* **For users** — on the tab "General" with the field **User editor** (`config/global.php` → `editor.user`). This is the only place where the editor of visitors is chosen. They cannot change it themselves.
+* **For administrators** — it is **not set** in the main configuration. The editor is chosen in the profile of each administrator in the section "Administration" or with a quick switch in the panel. If a new administrator has no editor chosen, the panel takes `plain`.
 
 The chosen editor applies to all content fields in all modules, not to one section. **Quick editing** of comments, forum posts and content on the pages of the site opens the editor of users, for everyone, administrators included, because the edit happens on the site, not in the panel. The scripts of an editor load onto a page once, however many editors open on it. A change of the editor affects only **new** saves: saved content is not converted and keeps showing correctly, because output always passes one parser.
 

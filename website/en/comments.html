@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Comments","description":"Moderate comments in SLAED CMS: the queue, threads of replies, quick editing on the site and the limits against spam, links and guests.","url":"https://slaed.info/comments.html","inLanguage":"en","dateModified":"2026-12-10T12:13:20+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Comments","description":"Moderate comments in SLAED CMS: the queue, threads of replies, quick editing on the site and the limits against spam, links and guests.","url":"https://slaed.info/comments.html","inLanguage":"en","dateModified":"2026-12-10T16:27:53+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Comments"}]}</script>
 </head>
 <body>
@@ -240,7 +240,7 @@
 </ul>
 <p>Comments of administrators of the module are published at once. A moderator sees waiting comments on the site pale. Other visitors do not see them at all.</p>
 <h3 id="moderate-on-the-site"><span>Moderate on the site</span><a class="sl-anchor" href="#moderate-on-the-site" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
-<p>Administrators and moderators of a module act right on the page of the material. The menu of a comment has <span class="sl-ui"><span>Quick editing</span></span>, <span class="sl-ui"><span>Close to the verification of the</span></span> to send it back to the queue, <span class="sl-ui"><span>Activate</span></span> and deleting. Only that comment changes, and the page keeps its place.</p>
+<p>Administrators and moderators of a module act right on the page of the material. The menu of a comment has <span class="sl-ui"><span>Quick editing</span></span>, <span class="sl-ui"><span>Close for review</span></span> to send it back to the queue, <span class="sl-ui"><span>Activate</span></span> and deleting. Only that comment changes, and the page keeps its place.</p>
 <div class="sl-note" data-kind="info"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Deleting keeps the thread</p><p>A deleted comment with replies stays as a stub marked deleted, so the thread below it holds. The stub goes when its replies are deleted too.</p></div></div>
 
 <h2 id="replies-and-threads"><span>Replies and threads</span><a class="sl-anchor" href="#replies-and-threads" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
@@ -264,7 +264,7 @@
     <tr><td><span class="sl-ui"><span>Entries per page of the site</span></span></td><td>Top comments on one page. Empty takes the number of the site.</td></tr>
     <tr><td><span class="sl-ui"><span>Sorting</span></span></td><td><span class="sl-ui"><span>Ascending</span></span> puts old comments first, <span class="sl-ui"><span>Descending</span></span> new ones.</td></tr>
     <tr><td><span class="sl-ui"><span>Allow Anonymous to Post?</span></span></td><td>Off, <span class="sl-ui"><span>With control of moderator</span></span> or <span class="sl-ui"><span>Without control by moderator</span></span>.</td></tr>
-    <tr><td><span class="sl-ui"><span>As much as possible admissible quantity of signs in a word</span></span></td><td>The longest word allowed, 100 by default. 0 removes the limit.</td></tr>
+    <tr><td><span class="sl-ui"><span>Maximum number of characters in a word</span></span></td><td>The longest word allowed, 100 by default. 0 removes the limit.</td></tr>
     <tr><td><span class="sl-ui"><span>The period you are editing a message the user, in minutes</span></span></td><td>How long an author may edit, 10 by default. 0 forbids it.</td></tr>
     <tr><td><span class="sl-ui"><span>The minimum period of time between publications, in seconds</span></span></td><td>Flood control by IP address, 30 by default.</td></tr>
     <tr><td><span class="sl-ui"><span>Prohibition of publication of the references</span></span></td><td>No, <span class="sl-ui"><span>Only anonymous users</span></span> or <span class="sl-ui"><span>All users</span></span>.</td></tr>
@@ -336,7 +336,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=79438579">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=93562b3c">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

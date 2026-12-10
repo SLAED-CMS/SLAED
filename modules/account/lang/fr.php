@@ -74,8 +74,8 @@ define('_ERROR_RULES','Vous devez être d\'accord avec les conditions d\'utilisa
 define('_FINISHUSERCONF','Votre demande d\'inscription est traitée. Après un certain temps que Vous spécifiez E-Mail viendra un message de données pour activer Votre compte. Activer le compte, vous devez dans un délai de 24 heures.');
 define('_FSMAIL','Recevoir les notifications de nouveaux messages dans mes sujets du forum?');
 define('_IFYOUDIDNOTASK','Si Vous n\'avez pas fait cette demande, ne vous inquiétez pas. Il suffit de supprimer ce message.');
-define('_MAIL_BLOCK','Cette adresse E-Mail est interdit à l\'emploi!');
-define('_NAME_BLOCK','Ce nom est non-fumeurs à utiliser!');
+define('_MAIL_BLOCK','Cette adresse E-Mail est interdite!');
+define('_NAME_BLOCK','Ce nom est interdit!');
 define('_NEWUSER','Nouvel utilisateur');
 define('_NEWUSERERROR','Erreur lors de l\'enregistrement d\'un nouvel utilisateur');
 define('_NICKTAKEN','Ce nom est déjà utilisé!');

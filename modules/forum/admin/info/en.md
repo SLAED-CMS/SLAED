@@ -56,10 +56,10 @@ The window "Topics and lists":
 | **The symbol that separates category** | The sign between the word "Forum" and the name of the section in the title of the list of subforums |
 | **Number of topics per page** | The page size of the list of topics of the forum, 50 in the shipment. It is a number of the forum's own, and the common number of the site does not apply to it |
 | **The minimum number of messages in a popular topic** | If a topic gains this number, it gets the sign "A popular topic" |
-| **As much as possible admissible quantity of signs in a word** | An anti-spam filter. Messages with words longer than the limit are refused with the answer "You have entered too long word!", quick editing included. Zero removes the limit |
+| **Maximum number of characters in a word** | An anti-spam filter. Messages with words longer than the limit are refused with the answer "You have entered too long word!", quick editing included. Zero removes the limit |
 | **Entries per page of the site** | How many messages a topic page shows. An empty field takes the number from "Preferences" (the window "Lists and live blocks"), and it shows in the field in gray |
 | **Page numbers in the pager of the site** | How many page numbers the pagers of topics and messages show. An empty field also takes the common number |
-| **The forum is used as a basket** | Deleted topics are not deleted forever but moved to the forum named. The value "No" leaves the forum without a basket, and a deletion is final |
+| **Forum used as the trash** | Deleted topics are not deleted forever but moved to the forum named. The value "No" leaves the forum without a basket, and a deletion is final |
 | **Sorting** | The order of messages in a topic. "Ascending" puts old messages on top, "Descending" new ones |
 
 The window "Posting":
@@ -76,14 +76,14 @@ The window "User buttons" sets the menu items at the author of a message:
 
 | Parameter | Description |
 |---|---|
-| **Private Message button show?** | The item "Send a private message". It is visible when private messages are on on the site and the author is registered |
-| **User profile button show?** | The item "Personal Information" with a link to the profile of a registered author |
-| **Button on the website of the user show?** | The item "Visit this site". It is visible when the author gave a site in the profile |
+| **Show the private message button?** | The item "Send a private message". It is visible when private messages are on on the site and the author is registered |
+| **Show the user profile button?** | The item "Personal Information" with a link to the profile of a registered author |
+| **Show the button to the user's website?** | The item "Visit this site". It is visible when the author gave a site in the profile |
 
 The button "Save" writes the settings and answers "Changes were saved successfully." Refusals on saving:
 * **"The field "…" takes a number from … to …."** A number outside the limits, see the table at the end of the page.
 * **"Security token mismatch!"** The form is outdated. Open the tab "Preferences" again and save once more.
-* **"There was a mistake at record of a file!"** The site could not write the settings file `config/forum.php`. Check the permissions on it.
+* **"An error occurred while writing the file!"** The site could not write the settings file `config/forum.php`. Check the permissions on it.
 * **"A configuration operation was interrupted. New configuration saves are refused until it is restored."** The former saving of the site settings broke off, and the site does not take new ones yet.
 
 ---
@@ -94,31 +94,31 @@ All moderation is done in the **public interface** of the forum (not in the admi
 
 ### Moderating topics
 Under the list of topics a moderator has a row of actions with the counter "Marked", the list "Action" and the button "OK". The moderator marks one or more topics, chooses an action and presses "OK". The same row stands under an open topic and acts on it alone. The actions of the list:
-* **Close to the verification of the** — the topic is hidden from users and visible only to moderators.
+* **Close for review** — the topic is hidden from users and visible only to moderators.
 * **Fully close** — it shows in the list but is closed for reading and replies.
 * **Open for reading only** — users can read but not reply.
 * **Open for reading and publishing** — the usual state of a topic.
 * **Set the status of an important** — it shows above usual topics (but below announcements).
 * **Set the status of announcements** — it is pinned on top of all topics of the forum.
 * **Delete** — as deleting a message, see below.
-* **Move into the category of** — moves a topic with all replies to another section of the forum. The section is chosen in the same list.
+* **Move to category** — moves a topic with all replies to another section of the forum. The section is chosen in the same list.
 
 An action runs only on the topics of the forum in which the list is open. With the setting "Allow the publication, editing and deleting of messages and topics on the forum?" off, the row of actions changes nothing.
 
 The list of topics goes by state. Announcements and important ones stand on top, and those closed for review at the end, on the last pages. The sign before the name of a topic shows its state, and the labels of the signs stand under the list.
 
 ### Review and delayed publication
-A message of a guest with the choice "With control of moderator" is seen only by moderators, with the mark "Message is closed, requires a review". The form of a new topic or a reply shows the guest the warning "Your message will be after the examination and approval of the Administrator publishes." To publish the message, open its "Full editing" and change the value in the field "The actions of a moderator":
+A message of a guest with the choice "With control of moderator" is seen only by moderators, with the mark "Message is closed, requires a review". The form of a new topic or a reply shows the guest the warning "Your message will be published only after the administrator checks and approves it." To publish the message, open its "Full editing" and change the value in the field "The actions of a moderator":
 * for a reply, "Open" in place of "Close"
 * for a topic, one of the open states from the list above
 
-In the same form the moderator sees the field "Choose date". A topic with a date in the future is hidden from users until this time, and the moderator sees it in the list with the sign "Programmed topic".
+In the same form the moderator sees the field "Publication date". A topic with a date in the future is hidden from users until this time, and the moderator sees it in the list with the sign "Programmed topic".
 
 ### Moderating messages
 Next to each message a moderator sees an icon menu with these functions:
 * **Quick editing** — editing the text of a message right on the topic page (see below).
 * **Full editing** — the full editing form.
-* **Deleting an object** — before deleting, the forum asks for a confirmation. If **The forum is used as a basket** is set in the settings, a topic moves there with all replies, and a reply becomes a separate topic there. A deletion inside the basket or without one is final. The address of a deleted topic answers "410 Gone".
+* **Deleting an object** — before deleting, the forum asks for a confirmation. If **Forum used as the trash** is set in the settings, a topic moves there with all replies, and a reply becomes a separate topic there. A deletion inside the basket or without one is final. The address of a deleted topic answers "410 Gone".
 
 An author with an account sees the same menu at their own messages. The editing items come from the right "May edit", while the topic is open. The deleting item comes from the right "May delete", and the state of the topic does not affect it.
 
@@ -131,7 +131,7 @@ Who can edit:
 
 What is checked on saving:
 * The setting **Allow the publication, editing and deleting of messages and topics on the forum?** must be on, and this concerns moderators too.
-* The limit **As much as possible admissible quantity of signs in a word** and the allowed size of the text.
+* The limit **Maximum number of characters in a word** and the allowed size of the text.
 * Attached files. A new file name in the tag `[attach=…]` is taken if the author uploaded the file themselves, if a moderator of the forum writes, or if the file already stands in the messages of this topic.
 * The right and the state of the topic are checked **anew at the moment of writing**: if the topic was closed or the message was moved to a section without the right to edit while the author was editing the text, the saving is refused.
 
@@ -157,18 +157,18 @@ Forum moderators are appointed in three steps:
 * **The quick reply form.** It stands under the messages for those who may reply in the topic. A guest gives "Your Name" in it.
 * **Rating.** A topic is rated at its first message.
 * **The IP of the author.** Only a moderator sees it at a message.
-* **Refusals of the form.** "Left blank field with the title/name!", "The field with the text Is left empty!", "You have entered too long word!" and "You have not specified the Name!". The form stays open with the typed text.
+* **Refusals of the form.** "The title/name field is left empty!", "The text field is left empty!", "You have entered too long word!" and "You have not specified the Name!". The form stays open with the typed text.
 
 ---
 
 ## Limits of number fields
 
-A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field gets the default value. In the fields "Number of topics per page" and "The minimum number of messages in a popular topic" it is 10. In the field "As much as possible admissible quantity of signs in a word" it is 0. An empty field of the forum's own pager or a zero in it takes the common number from "Preferences".
+A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field gets the default value. In the fields "Number of topics per page" and "The minimum number of messages in a popular topic" it is 10. In the field "Maximum number of characters in a word" it is 0. An empty field of the forum's own pager or a zero in it takes the common number from "Preferences".
 
 | Field | From | To |
 | --- | --- | --- |
 | Number of topics per page | 1 | 1000 |
 | The minimum number of messages in a popular topic | 1 | 100000 |
-| As much as possible admissible quantity of signs in a word | 0 | 1000 |
+| Maximum number of characters in a word | 0 | 1000 |
 | Entries per page of the site | 0 | 100 |
 | Page numbers in the pager of the site | 0 | 20 |

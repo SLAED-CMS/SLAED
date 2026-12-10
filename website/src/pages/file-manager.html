@@ -34,7 +34,7 @@ keys: file manager, upload files, allowed file types, upload limit, image resize
 <p>A new name keeps the extension or takes another one allowed in its folder. <code>photo.png</code> can become <code>logo.webp</code>, but never <code>logo.php</code>.</p>
 
 <h2>Upload files</h2>
-<p>Press <ui>Upload a file</ui>. Choose files on your computer, drop them on the browser, or give an address in <ui>Load a file under the link</ui>. Files go one by one with a progress bar, and one refused file does not stop the rest.</p>
+<p>Press <ui>Upload a file</ui>. Choose files on your computer, drop them on the browser, or give an address in <ui>Upload a file from a link</ui>. Files go one by one with a progress bar, and one refused file does not stop the rest.</p>
 <ul>
   <li>A file gets a new name: the module, a dash and ten random characters, such as <code>news-k3d9x0a7bq.jpg</code>.</li>
   <li>A link must be <code>http</code> or <code>https</code> on a public address. Local and private addresses are refused, also after a redirect.</li>
@@ -47,9 +47,9 @@ keys: file manager, upload files, allowed file types, upload limit, image resize
   <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
   <tbody>
     <tr><td><ui>Upload by users</ui>, <ui>Upload by guests</ui></td><td>Who may upload from the editor</td></tr>
-    <tr><td><ui>Resolved to loading on a server types of files</ui></td><td>The allowed formats</td></tr>
+    <tr><td><ui>Allowed file formats</ui></td><td>The allowed formats</td></tr>
     <tr><td><ui>Size of one file</ui></td><td>The limit of one file in MB, such as <code>0.5</code></td></tr>
-    <tr><td><ui>As much as possible admissible width of the image</ui> and height</td><td>The size an image shrinks to, 4096 × 4096 after the installation</td></tr>
+    <tr><td><ui>Maximum image width</ui> and height</td><td>The size an image shrinks to, 4096 × 4096 after the installation</td></tr>
     <tr><td><ui>Files per upload</ui></td><td>How many files at once</td></tr>
     <tr><td><ui>Directory quota</ui></td><td>The total of the folder in MB</td></tr>
     <tr><td><ui>Thumbnail width</ui></td><td>The width of a thumbnail, 320 after the installation</td></tr>
@@ -88,9 +88,9 @@ keys: file manager, upload files, allowed file types, upload limit, image resize
 <table>
   <thead><tr><th>Message</th><th>Cause</th></tr></thead>
   <tbody>
-    <tr><td><ui>Inadmissible format of a file!</ui></td><td>The file: its content differs from its name, or the format is not allowed in this folder.</td></tr>
+    <tr><td><ui>Invalid file format!</ui></td><td>The file: its content differs from its name, or the format is not allowed in this folder.</td></tr>
     <tr><td><ui>This file type cannot be processed on the server at the moment!</ui></td><td>The server lacks a part. Another file will not help.</td></tr>
-    <tr><td><ui>Size of a loaded graphic element exceeds admissible!</ui></td><td>A large animation, too little memory, or a format the server reads but cannot write.</td></tr>
+    <tr><td><ui>The uploaded image exceeds the allowed size!</ui></td><td>A large animation, too little memory, or a format the server reads but cannot write.</td></tr>
     <tr><td><ui>Loaded file too big!</ui></td><td>The file is over <ui>Size of one file</ui> or the upload limit of PHP.</td></tr>
   </tbody>
 </table>

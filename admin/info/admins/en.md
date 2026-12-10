@@ -1,7 +1,7 @@
 # The section "Administration"
 
 > [!NOTE]
-> The section **Administration** manages the accounts that have access to the control panel of SLAED CMS. It shares the rights flexibly: each member of your team gets access to exactly the modules named in their profile.
+> In the section **Administration** you create the accounts of those who sign in to the control panel. An administrator with full access sees the whole panel, the others get only the modules marked in their profile.
 
 ## Description
 The accounts of administrators are kept apart from the users of the site. An administrator signs in to the panel with their nick and password, and they need no profile of a site user for that. Only an administrator with full access opens this section. It has three tabs: "Home", "Add" and "Help".
@@ -84,11 +84,11 @@ The panel can itself send a new administrator a letter with the nick and the pas
 
 - **The text from the message** — a ready greeting with the substitutions `[login]` and `[pass]`. On sending, the nick and the password from the form take their place. The text is edited right in the form, in a plain text field, and the markup of the letter is Markdown.
 - **When to use it** — when you add a new editor or moderator. Create the profile, type the password and tick the checkbox, and the panel sends a letter with the data for signing in.
-- **How to turn it on** — the checkbox "To send the notice on E-Mail the user?" opens the field "The text from the message". After saving, the panel answers "The written message on E-Mail the user is sent!"
+- **How to turn it on** — the checkbox "Send a notification to the user's E-Mail?" opens the field "The text from the message". After saving, the panel answers "The written message on E-Mail the user is sent!"
 - **The login address** — the ready text holds only the nick and the password. Add the address of the panel to the text yourself.
 
 > [!WARNING]
-> If the option "To send the notice on E-Mail the user?" is chosen while **editing** an existing profile, the letter leaves only together with a new password: the database keeps the old password as a one-way hash, and it cannot be put into `[pass]`. Without a new password the save passes without a letter.
+> If the option "Send a notification to the user's E-Mail?" is chosen while **editing** an existing profile, the letter leaves only together with a new password: the database keeps the old password as a one-way hash, and it cannot be put into `[pass]`. Without a new password the save passes without a letter.
 
 ### Saving and refusals
 The button "Save" writes the profile, and the panel answers "Changes were saved successfully." On a refusal the form opens again with a list of causes. When adding, what was typed stays in the fields. When editing, the fields return to the saved values.
@@ -97,7 +97,7 @@ The button "Save" writes the profile, and the panel answers "Changes were saved 
 |---|---|
 | "Please fill in the necessary fields!" | The nick is not filled in. |
 | "Invalid Nickname!" | The nick holds a sign that is not allowed. |
-| "the User already exists!" | Another administrator has this nick. |
+| "The user already exists!" | Another administrator has this nick. |
 | "E-Mail address already registered!" | Another administrator has this address. |
 | "Error, E-Mail address invalid!" | The address is not written as `email@domain.com`. |
 | "You have not specified and have not repeated the password!" | Only one of the two password fields is filled, and when adding, none. |
@@ -135,7 +135,7 @@ The administrator opens the address of the panel, types the "Nickname" and the "
 - **One address** — the session is tied to the address the sign-in came from. A sign-in under the same account from another address ends the session already open.
 - **A change of the nick or the password** — after it the administrator signs in anew. This concerns your session too, if you change your own profile.
 - **Idle time** — the panel ends a session without actions by the setting "Administrator session idle limit, in minutes" of the section "Security".
-- **The first administrator** — while the system has no administrator at all, the address of the panel shows the form "To create the manager of a site". It creates an administrator with full access. The switch "Create a normal user?" with "Yes" creates a user of the site with the same nick and password.
+- **The first administrator** — while the system has no administrator at all, the address of the panel shows the form "Administration setup". It creates an administrator with full access. The switch "Create a normal user?" with "Yes" creates a user of the site with the same nick and password.
 
 ---
 

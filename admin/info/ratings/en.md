@@ -23,7 +23,7 @@ On the tab "Home" each area has its own block of settings. A block is folded: it
 ## 2. Settings of an area
 
 1. **Rating enabled** — with `No` new votes are not taken. The rating already collected stays visible.
-2. **Interval between votings of the user, in days** — how many days a visitor waits before rating the same item again. With `0` there is no wait, and a visitor may vote again at once. The field takes only a whole number from zero up. It cannot be left empty.
+2. **Interval between votes, in days** — how many days a visitor waits before rating the same item again. With `0` there is no wait, and a visitor may vote again at once. The field takes only a whole number from zero up. It cannot be left empty.
 3. **Rating only on the detailed view** — with `Yes` lists only show the rating, and a vote is cast on the page of the item itself. With `No` visitors vote in lists too.
 4. **Rating by guests** — allows rating without signing in.
 

@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"File Manager","description":"Manage the files of a SLAED CMS site: uploads and their rules, system files such as robots.txt and .htaccess, theme files, attachment templates and formats.","url":"https://slaed.info/file-manager.html","inLanguage":"en","dateModified":"2026-12-10T12:23:03+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"File Manager","description":"Manage the files of a SLAED CMS site: uploads and their rules, system files such as robots.txt and .htaccess, theme files, attachment templates and formats.","url":"https://slaed.info/file-manager.html","inLanguage":"en","dateModified":"2026-12-10T16:27:53+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"File Manager"}]}</script>
 </head>
 <body>
@@ -236,7 +236,7 @@
 <p>A new name keeps the extension or takes another one allowed in its folder. <code>photo.png</code> can become <code>logo.webp</code>, but never <code>logo.php</code>.</p>
 
 <h2 id="upload-files"><span>Upload files</span><a class="sl-anchor" href="#upload-files" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
-<p>Press <span class="sl-ui"><span>Upload a file</span></span>. Choose files on your computer, drop them on the browser, or give an address in <span class="sl-ui"><span>Load a file under the link</span></span>. Files go one by one with a progress bar, and one refused file does not stop the rest.</p>
+<p>Press <span class="sl-ui"><span>Upload a file</span></span>. Choose files on your computer, drop them on the browser, or give an address in <span class="sl-ui"><span>Upload a file from a link</span></span>. Files go one by one with a progress bar, and one refused file does not stop the rest.</p>
 <ul>
   <li>A file gets a new name: the module, a dash and ten random characters, such as <code>news-k3d9x0a7bq.jpg</code>.</li>
   <li>A link must be <code>http</code> or <code>https</code> on a public address. Local and private addresses are refused, also after a redirect.</li>
@@ -249,9 +249,9 @@
   <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
   <tbody>
     <tr><td><span class="sl-ui"><span>Upload by users</span></span>, <span class="sl-ui"><span>Upload by guests</span></span></td><td>Who may upload from the editor</td></tr>
-    <tr><td><span class="sl-ui"><span>Resolved to loading on a server types of files</span></span></td><td>The allowed formats</td></tr>
+    <tr><td><span class="sl-ui"><span>Allowed file formats</span></span></td><td>The allowed formats</td></tr>
     <tr><td><span class="sl-ui"><span>Size of one file</span></span></td><td>The limit of one file in MB, such as <code>0.5</code></td></tr>
-    <tr><td><span class="sl-ui"><span>As much as possible admissible width of the image</span></span> and height</td><td>The size an image shrinks to, 4096 × 4096 after the installation</td></tr>
+    <tr><td><span class="sl-ui"><span>Maximum image width</span></span> and height</td><td>The size an image shrinks to, 4096 × 4096 after the installation</td></tr>
     <tr><td><span class="sl-ui"><span>Files per upload</span></span></td><td>How many files at once</td></tr>
     <tr><td><span class="sl-ui"><span>Directory quota</span></span></td><td>The total of the folder in MB</td></tr>
     <tr><td><span class="sl-ui"><span>Thumbnail width</span></span></td><td>The width of a thumbnail, 320 after the installation</td></tr>
@@ -290,9 +290,9 @@
 <div class="sl-table"><table>
   <thead><tr><th>Message</th><th>Cause</th></tr></thead>
   <tbody>
-    <tr><td><span class="sl-ui"><span>Inadmissible format of a file!</span></span></td><td>The file: its content differs from its name, or the format is not allowed in this folder.</td></tr>
+    <tr><td><span class="sl-ui"><span>Invalid file format!</span></span></td><td>The file: its content differs from its name, or the format is not allowed in this folder.</td></tr>
     <tr><td><span class="sl-ui"><span>This file type cannot be processed on the server at the moment!</span></span></td><td>The server lacks a part. Another file will not help.</td></tr>
-    <tr><td><span class="sl-ui"><span>Size of a loaded graphic element exceeds admissible!</span></span></td><td>A large animation, too little memory, or a format the server reads but cannot write.</td></tr>
+    <tr><td><span class="sl-ui"><span>The uploaded image exceeds the allowed size!</span></span></td><td>A large animation, too little memory, or a format the server reads but cannot write.</td></tr>
     <tr><td><span class="sl-ui"><span>Loaded file too big!</span></span></td><td>The file is over <span class="sl-ui"><span>Size of one file</span></span> or the upload limit of PHP.</td></tr>
   </tbody>
 </table></div>
@@ -420,7 +420,7 @@ error_page 502 504 /error.html;</code></pre></div>
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=79438579">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=93562b3c">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

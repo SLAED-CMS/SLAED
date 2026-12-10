@@ -12,7 +12,7 @@ A common table of all messages in the database, new ones on top. The list loads 
 
 * **No.** — the ID of the message in the database.
 * **Title** — the subject of the message. The blue icon **`(i)`** before the subject opens a popup panel with the full text of the message, so there is no need to read the correspondence "from inside" each message. Under the text the panel holds the status of the message and the IP address it was sent from. The panel opens on hover and on keyboard focus (Tab).
-* **Sender** and **Recipient of the** — nicknames as links to the profiles. If the account no longer exists in the database, the cell holds "*Guest*".
+* **Sender** and **Recipient** — nicknames as links to the profiles. If the account no longer exists in the database, the cell holds "*Guest*".
 * **Date** — the date and time of sending.
 * **Status** — an icon of one of the five states of the message, and the header of the column is an icon too. The name of the state shows in the hint on hover and in the row "Status" of the popup panel of the message. The column sorts by state:
   * **Unread message** (a clock) — delivered, and the recipient has not opened it yet.
@@ -28,7 +28,7 @@ The headers of all columns except "Options" are clickable and sort **the rows of
 > [!CAUTION]
 > Deleting from the administration panel erases the message from the database for real, at once for both sides of the correspondence, the sender and the recipient. A user's deletion works differently: it hides the message only for the side that deleted it, so such messages stay in this list with the status "Deleted by recipient" or "Deleted by sender".
 
-**Filter.** A filter strip stands above the table. It holds **Status** (unread, read, saved, deleted by recipient, deleted by sender) and **Search**. Where to search is chosen in the list next to the field. These are "No.", "Title", "Sender", "Recipient of the" or "IP address". "Title" is chosen first. The search finds a part of a word too, and of a long query it takes the first 64 characters. Matches are highlighted, and the key "/" puts the cursor in the search field. The count, the pages and the actions on marked rows follow the same condition. When nothing matches, the list says "Nothing found" and offers the button "Reset filter".
+**Filter.** A filter strip stands above the table. It holds **Status** (unread, read, saved, deleted by recipient, deleted by sender) and **Search**. Where to search is chosen in the list next to the field. These are "No.", "Title", "Sender", "Recipient" or "IP address". "Title" is chosen first. The search finds a part of a word too, and of a long query it takes the first 64 characters. Matches are highlighted, and the key "/" puts the cursor in the search field. The count, the pages and the actions on marked rows follow the same condition. When nothing matches, the list says "Nothing found" and offers the button "Reset filter".
 
 **Marked rows.** The checkbox at the end of a row or the key X on the row under the cursor (J and K move the cursor) marks a row, and the checkbox in the header the whole page. At the bottom of the table stand "Selected: N", the choice of an action and "OK". The action reaches the server after 10 seconds, and until then the button "Undo" in the notice cancels it. There is one action, **Delete**, and the marked messages are erased for both sides of the correspondence.
 
@@ -41,7 +41,7 @@ The headers of all columns except "Options" are clickable and sort **the rows of
 
 ## 2. Preferences
 
-The rules by which the mail works in the account of a user, and the size of its pages. All settings stand in one window "General" and are saved with the button "Save". The panel answers "Changes were saved successfully." If the settings file could not be written, it answers "There was a mistake at record of a file!".
+The rules by which the mail works in the account of a user, and the size of its pages. All settings stand in one window "General" and are saved with the button "Save". The panel answers "Changes were saved successfully." If the settings file could not be written, it answers "An error occurred while writing the file!".
 
 ### Lists
 
@@ -51,9 +51,9 @@ The rules by which the mail works in the account of a user, and the size of its 
 
 ### Sending rules
 
-* **As much as possible admissible quantity of signs in a word** — protection of the layout from unbreakable "sheets" of text. A message whose text has at least one word longer than the limit is not accepted for sending. This check does not read the subject of the message. The length is counted in characters, not in bytes, so Cyrillic and Latin letters are measured the same. *100* by default.
+* **Maximum number of characters in a word** — protection of the layout from unbreakable "sheets" of text. A message whose text has at least one word longer than the limit is not accepted for sending. This check does not read the subject of the message. The length is counted in characters, not in bytes, so Cyrillic and Latin letters are measured the same. *100* by default.
 * **The minimum period of time between publications, in seconds** — a pause between two messages of one sender, protection from mass mailing. *60* by default. The user sees the current value in the hint of the sending form: "Interval 60 sec.".
-* **To disable sending messages of himself?** — with `Yes` a message to one's own account is refused, and the "Inbox" cannot be used as a personal notepad.
+* **Forbid sending messages to yourself?** — with `Yes` a message to one's own account is refused, and the "Inbox" cannot be used as a personal notepad.
 
 ### Folder capacity
 
@@ -66,8 +66,8 @@ The rules by which the mail works in the account of a user, and the size of its 
 ### Notices and look
 
 * **Notify the user about new messages?** — with `Yes` a new message also sends a letter to the E-Mail of the recipient. The notice is sent only if the recipient has turned on "Receive notification of new private messages?" in their profile, and the global setting does not override it.
-* **User profile button show?** — whether to show, when a message is read, the button that leads to the profile of the other person.
-* **Button on the website of the user show?** — whether to show the button that leads to the website the other person gave in their profile. The button appears only if the website in the profile is filled in.
+* **Show the user profile button?** — whether to show, when a message is read, the button that leads to the profile of the other person.
+* **Show the button to the user's website?** — whether to show the button that leads to the website the other person gave in their profile. The button appears only if the website in the profile is filled in.
 * **Activate personal messages?** — the global switch. With `No` the mail is turned off on the whole site: the section in the account, the item in the navigation and the buttons "Send a private message" in profiles, comments and the forum disappear.
 
 ---
@@ -106,8 +106,8 @@ After sending, the user sees "Message to the user … has been successfully sent
 
 * "Not specified the name of the recipient! You must enter the user's full name, or select it from the list." — the recipient field is empty.
 * "The recipient with the specified name is not found! Check the entered user name and try again." — there is no account with this name.
-* "Allow sending messages to yourself!" — the ban on writing to oneself is on.
-* "Left blank field with the title/name!" and "The field with the text Is left empty!" — an empty subject or text.
+* "Sending messages to yourself is forbidden!" — the ban on writing to oneself is on.
+* "The title/name field is left empty!" and "The text field is left empty!" — an empty subject or text.
 * "You have entered too long word!" — a word in the text is longer than the limit from the settings.
 * "The minimum time period between the publication of reports is 60 seconds." — the pause after the last message has not passed yet. The number comes from the settings.
 * "Message to the user … may not be sent because of an overflow of his Inbox." — the mailbox of the recipient is full.
@@ -125,7 +125,7 @@ A number field of the settings takes only a number within its limits. The form d
 | --- | --- | --- |
 | Entries per page of the site | 0 | 100 |
 | Page numbers in the pager of the site | 0 | 20 |
-| As much as possible admissible quantity of signs in a word | 0 | 1000 |
+| Maximum number of characters in a word | 0 | 1000 |
 | The minimum period of time between publications, in seconds | 0 | 86400 |
 | The maximum number of incoming messages | 0 | 100000 |
 | The maximum number of saved messages | 0 | 100000 |

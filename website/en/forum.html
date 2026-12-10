@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Forum","description":"Run the forum of SLAED CMS: create sections in Categories, give rights to groups, moderate topics on the site, use a trash forum and set the forum preferences.","url":"https://slaed.info/forum.html","inLanguage":"en","dateModified":"2026-12-10T12:26:37+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Forum","description":"Run the forum of SLAED CMS: create sections in Categories, give rights to groups, moderate topics on the site, use a trash forum and set the forum preferences.","url":"https://slaed.info/forum.html","inLanguage":"en","dateModified":"2026-12-10T16:27:53+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Content","item":"https://slaed.info/content.html"},{"@type":"ListItem","position":3,"name":"Forum"}]}</script>
 </head>
 <body>
@@ -228,13 +228,13 @@
 <div class="sl-table"><table>
   <thead><tr><th>Action</th><th>Result</th></tr></thead>
   <tbody>
-    <tr><td><span class="sl-ui"><span>Close to the verification of the</span></span></td><td>Hidden from users. Only moderators see it.</td></tr>
+    <tr><td><span class="sl-ui"><span>Close for review</span></span></td><td>Hidden from users. Only moderators see it.</td></tr>
     <tr><td><span class="sl-ui"><span>Fully close</span></span></td><td>Shown in the list, but closed for reading and replies.</td></tr>
     <tr><td><span class="sl-ui"><span>Open for reading only</span></span></td><td>Users read, but cannot reply.</td></tr>
     <tr><td><span class="sl-ui"><span>Open for reading and publishing</span></span></td><td>The usual state.</td></tr>
     <tr><td><span class="sl-ui"><span>Set the status of an important</span></span></td><td>Above the usual topics.</td></tr>
     <tr><td><span class="sl-ui"><span>Set the status of announcements</span></span></td><td>On top of all topics.</td></tr>
-    <tr><td><span class="sl-ui"><span>Move into the category of</span></span></td><td>Moves the topic with all replies to another section.</td></tr>
+    <tr><td><span class="sl-ui"><span>Move to category</span></span></td><td>Moves the topic with all replies to another section.</td></tr>
   </tbody>
 </table></div>
 <p>A topic with a publication date in the future stays hidden until then. The moderator sees it with the mark <span class="sl-ui"><span>Programmed topic</span></span>.</p>
@@ -248,7 +248,7 @@
   <li>If someone else changed the post meanwhile, the save asks before it replaces that text.</li>
 </ul>
 <h3 id="the-trash-forum"><span>The trash forum</span><a class="sl-anchor" href="#the-trash-forum" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
-<p>Choose a section in <span class="sl-ui"><span>The forum is used as a basket</span></span>. A deleted topic then moves there with all its replies, and you can still bring it back. Without a trash forum, deleting is final, and the address of the topic answers 410.</p>
+<p>Choose a section in <span class="sl-ui"><span>Forum used as the trash</span></span>. A deleted topic then moves there with all its replies, and you can still bring it back. Without a trash forum, deleting is final, and the address of the topic answers 410.</p>
 
 <h2 id="preferences"><span>Preferences</span><a class="sl-anchor" href="#preferences" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
 <div class="sl-table"><table>
@@ -256,7 +256,7 @@
   <tbody>
     <tr><td><span class="sl-ui"><span>Number of topics per page</span></span></td><td>The page of the list of topics, 50 after the installation</td></tr>
     <tr><td><span class="sl-ui"><span>The minimum number of messages in a popular topic</span></span></td><td>From this number a topic gets the mark <span class="sl-ui"><span>A popular topic</span></span></td></tr>
-    <tr><td><span class="sl-ui"><span>As much as possible admissible quantity of signs in a word</span></span></td><td>A filter of spam: a post with a longer word is refused. 0 turns it off.</td></tr>
+    <tr><td><span class="sl-ui"><span>Maximum number of characters in a word</span></span></td><td>A filter of spam: a post with a longer word is refused. 0 turns it off.</td></tr>
     <tr><td><span class="sl-ui"><span>Entries per page of the site</span></span></td><td>Posts on a page of a topic. Empty takes the number of the site.</td></tr>
     <tr><td>Sorting</td><td><span class="sl-ui"><span>Ascending</span></span> puts old posts on top, <span class="sl-ui"><span>Descending</span></span> the new ones</td></tr>
     <tr><td><span class="sl-ui"><span>Allow the publication, editing and deleting of messages and topics on the forum?</span></span></td><td>Off closes posting, editing and deleting for everyone, moderators too</td></tr>
@@ -326,7 +326,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=79438579">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=93562b3c">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

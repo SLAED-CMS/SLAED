@@ -84,6 +84,6 @@ Other answers on saving:
 
 * "The Node type … was changed by another save meanwhile, nothing was written. Reload the page and repeat the change." — the content type was changed in another window.
 * "The Node type … refused the change, nothing was written." — the content type did not take its fields.
-* "There was a mistake at record of a file!" — the settings could not be written on the server.
+* "An error occurred while writing the file!" — the settings could not be written on the server.
 * "A configuration operation was interrupted. New configuration saves are refused until it is restored." — an earlier save of the settings broke off.
 * "Security token mismatch!" — the form is out of date. Reload the page and repeat.

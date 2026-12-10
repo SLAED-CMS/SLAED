@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=4409dc11">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Administrators","description":"Add administrators to the SLAED CMS panel, give each one only the sections they need, choose their editor and send them their sign-in details.","url":"https://slaed.info/administrators.html","inLanguage":"en","dateModified":"2026-12-10T13:09:24+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Administrators","description":"Add administrators to the SLAED CMS panel, give each one only the sections they need, choose their editor and send them their sign-in details.","url":"https://slaed.info/administrators.html","inLanguage":"en","dateModified":"2026-12-10T16:27:53+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Administrators"}]}</script>
 </head>
 <body>
@@ -225,7 +225,7 @@
 </table></div>
 <div class="sl-note" data-kind="info"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg><div class="sl-note-body"><p class="sl-note-title">No password recovery in the panel</p><p>The panel cannot send a new password by mail. An administrator with full access sets a new one in this form.</p></div></div>
 <h3 id="send-the-sign-in-details"><span>Send the sign-in details</span><a class="sl-anchor" href="#send-the-sign-in-details" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
-<p>Tick <span class="sl-ui"><span>To send the notice on E-Mail the user?</span></span>. The field <span class="sl-ui"><span>The text from the message</span></span> opens with a ready letter. <code>[login]</code> becomes the nickname and <code>[pass]</code> the password.</p>
+<p>Tick <span class="sl-ui"><span>Send a notification to the user's E-Mail?</span></span>. The field <span class="sl-ui"><span>The text from the message</span></span> opens with a ready letter. <code>[login]</code> becomes the nickname and <code>[pass]</code> the password.</p>
 <p>The letter has no address of the panel. Add it to the text yourself. When you edit an existing administrator, the letter goes only with a new password.</p>
 
 <h2 id="permissions"><span>Permissions</span><a class="sl-anchor" href="#permissions" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
@@ -246,7 +246,7 @@
   <li><b>Idle time.</b> A session without actions ends after <span class="sl-ui"><span>Administrator session idle limit, in minutes</span></span> in <span class="sl-ui"><span>Security</span></span>.</li>
   <li><b>New nickname or password.</b> The administrator signs in again.</li>
 </ul>
-<p>While there are no administrators at all, the address of the panel shows the form <span class="sl-ui"><span>To create the manager of a site</span></span>. It creates the first administrator with full access. <span class="sl-ui"><span>Create a normal user?</span></span> also creates a user of the site with the same nickname and password.</p>
+<p>While there are no administrators at all, the address of the panel shows the form <span class="sl-ui"><span>Administration setup</span></span>. It creates the first administrator with full access. <span class="sl-ui"><span>Create a normal user?</span></span> also creates a user of the site with the same nickname and password.</p>
 
 <h2 id="tell-new-administrators"><span>Tell new administrators</span><a class="sl-anchor" href="#tell-new-administrators" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
 <ul>
@@ -314,7 +314,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=79438579">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=93562b3c">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

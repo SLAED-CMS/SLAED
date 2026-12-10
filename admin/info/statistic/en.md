@@ -30,7 +30,7 @@ The whole history in one strip: a column is a month, and its height is the uniqu
 
 ### Site traffic
 
-The window holds four tiles: **Unique**, **Entrances**, **Home** and **Audience**. The percentage under a number compares the month with the same days of the previous month, and the icon at the right shows the state. A green arrow up means growth, and a red arrow down means a fall. A blue arrow right means no change, and a grey dash means there is nothing to compare with. A change within 1 % counts as no change. When there is nothing to compare with, the words "No info" stand in place of the percentage. Below stand the columns of unique visitors by day. Weekends are marked red on the axis, and the running day with dashes.
+The window holds four tiles: **Unique**, **Hits**, **Home** and **Audience**. The percentage under a number compares the month with the same days of the previous month, and the icon at the right shows the state. A green arrow up means growth, and a red arrow down means a fall. A blue arrow right means no change, and a grey dash means there is nothing to compare with. A change within 1 % counts as no change. When there is nothing to compare with, the words "No info" stand in place of the percentage. Below stand the columns of unique visitors by day. Weekends are marked red on the axis, and the running day with dashes.
 
 ### Sources, countries, browsers, systems, devices
 
@@ -63,22 +63,22 @@ The strip at the top splits the visits of bots into the types **AI**, **Search**
 Under the windows stands the table of the days of the month, an ordinary list of the panel in one view: the columns sort by a click on their header, and the chosen sort is remembered. The date shows without the year, because the header of the cockpit names the month. Today has the word "Today" in green in place of the weekday. The first row is the total of the month, and it stays first when sorted. The largest value of a column is highlighted. A click on a day shows it on the dial, as a column of the chart does. On a narrow screen the table scrolls sideways inside its block.
 
 * **Unique** — different IP addresses of the day, robots included.
-* **Entrances** — all loaded pages.
+* **Hits** — all loaded pages.
 * **Home** — visits of the home page.
 * **Referers** — visitors who came by a link from other sites.
 * **Crawlers** — robots of all types, not only search ones. Each address of a robot counts once a day.
 * **Audience** — the visitors who came on their own: unique visitors without referers and crawlers.
-* **Signed in** — registered users who opened the site under their name. They are counted only while "To activate sessions of visitors?" is on in the section "Preferences", window "Sessions and cookies".
+* **Signed in** — registered users who opened the site under their name. They are counted only while "Enable visitor sessions?" is on in the section "Preferences", window "Sessions and cookies".
 * **Time** (of generation), **Queries** (SQL), **Memory** — the load of an average page of the day. Background polling of the panel does not count. A day without a recorded load shows a dash.
 
 > [!TIP]
-> There are usually several times more entrances than unique visitors, because one visitor opens several pages. If these numbers are close, visitors most often leave from the first page.
+> There are usually several times more hits than unique visitors, because one visitor opens several pages. If these numbers are close, visitors most often leave from the first page.
 
 ---
 
 ## 2. Preferences
 
-All settings stand in one window, "General", and the button "Save" saves them. The panel answers "Changes were saved successfully." If the file of settings could not be written, it answers "There was a mistake at record of a file!"
+All settings stand in one window, "General", and the button "Save" saves them. The panel answers "Changes were saved successfully." If the file of settings could not be written, it answers "An error occurred while writing the file!"
 
 * **Statistics activate?** (`Yes/No`) — the main switch of collecting statistics. If you use outside analytics, it can be turned off: the counter files stop growing, and what is collected stays on this page.
 * **AI bots, Search, SEO, Social media, Others** (`bots`) — five fields, one for each type. One entry per line in the form `string from the user agent=Name`, such as `GPTBot=OpenAI GPTBot`. The name may be left out, and then the string itself shows. Case does not matter. A comma separates entries the same way as a new line, so a name must not hold one. The fields are checked in order from top to bottom, and a bot gets the type and the name of the first entry that matches. An entry is needed for the type and a clear name. A bot with the word `bot`, `crawl`, `spider` and the like in its user agent is found without an entry, and so is a script such as `curl` or `python`. Without an entry they count in the type "Others". Short strings are risky, because they match ordinary browsers. The same lists find bots in the section "Online now" of the block "User information" and in the automatic choice of the language.

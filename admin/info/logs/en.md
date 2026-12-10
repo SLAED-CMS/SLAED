@@ -91,15 +91,15 @@ The settings are kept in `config/security.php`.
 
 * **The maximal size of files of statistics, in bytes** — the limit after which a log moves into an archive, and the full bar in the table on the tab "Home".
 * **Enable error log?** — PHP errors in `error_php.log`, errors of database queries in `error_sql.log` and error answers of the site in `error_site.log`. Failures of separate subsystems, such as the sitemap or content types, go to `error_site.log` even while the switch is off.
-* **To conduct statistics of attacks?** — the attack log `hack.log`.
-* **To conduct statistics of the forbidden actions?** — the log `warn.log`.
-* **To conduct statistics of all acting information?** — the incoming requests log `request.log`. It grows fast, so turn it on for the time of an investigation.
+* **Keep statistics of attacks?** — the attack log `hack.log`.
+* **Keep statistics of forbidden actions?** — the log `warn.log`.
+* **Keep statistics of all incoming information?** — the incoming requests log `request.log`. It grows fast, so turn it on for the time of an investigation.
 * **Keep the log of administrator actions and logins?** — the action log `admin.log`.
-* **To conduct statistics of inputs of users?** — the log `user.log`.
+* **Keep statistics of user logins?** — the log `user.log`.
 
 The logs of file errors, file operations, OAuth and database changes are always kept and have no switch.
 
-The button "Save" writes the settings, and the panel answers "Changes were saved successfully." If the form is out of date, the panel answers "Security token mismatch!" Open the tab again and repeat. If the file of settings could not be written, the panel answers "There was a mistake at record of a file!" Check the permissions of `config/security.php`. A line above the form warns about wrong permissions of this file too. The answer "A configuration operation was interrupted. New configuration saves are refused until it is restored." means that the interrupted write must be restored. The same warning in the section "Preferences" gives the link to restore it.
+The button "Save" writes the settings, and the panel answers "Changes were saved successfully." If the form is out of date, the panel answers "Security token mismatch!" Open the tab again and repeat. If the file of settings could not be written, the panel answers "An error occurred while writing the file!" Check the permissions of `config/security.php`. A line above the form warns about wrong permissions of this file too. The answer "A configuration operation was interrupted. New configuration saves are refused until it is restored." means that the interrupted write must be restored. The same warning in the section "Preferences" gives the link to restore it.
 
 What is not here: letters about attacks are set in the section "Security", and the modified files log in the form of the job `filescan` of the section "Scheduler". The table of the login journal cannot be turned off.
 

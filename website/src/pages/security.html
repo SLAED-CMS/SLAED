@@ -19,7 +19,7 @@ keys: security settings, ban ip, block user, cidr, admin ip whitelist, http auth
 <p>The section has the tabs <ui>Blocking</ui>, <ui>Access</ui>, <b>OAuth</b> and <ui>Preferences</ui>. It is open only to an administrator with full access.</p>
 
 <h2>Blocking</h2>
-<p>A ban closes the whole site to a visitor. They see <ui>Access on a site is forbidden to you!</ui>, the time left and the reason. The tab has two lists, <ui>IP addresses</ui> and <ui>Users</ui>, each with its form below.</p>
+<p>A ban closes the whole site to a visitor. They see <ui>You are not allowed to access the site!</ui>, the time left and the reason. The tab has two lists, <ui>IP addresses</ui> and <ui>Users</ui>, each with its form below.</p>
 <h3>Ban addresses</h3>
 <ul>
   <li>One address, such as <code>203.0.113.7</code>, or a whole range in CIDR, such as <code>203.0.113.0/24</code>.</li>
@@ -87,8 +87,8 @@ keys: security settings, ban ip, block user, cidr, admin ip whitelist, http auth
 <h3>Attack protection</h3>
 <ul>
   <li><b>Links in GET and POST</b>: a link in a request leaves a line in the attack log. The request passes.</li>
-  <li><ui>To block attacking?</ui>: bans the address for a day after a stopped request.</li>
-  <li><ui>To inform on attacks on E-Mail?</ui> and <ui>To inform on the forbidden actions on E-Mail?</ui>: at most one letter an hour to the administrator e-mail.</li>
+  <li><ui>Block attackers?</ui>: bans the address for a day after a stopped request.</li>
+  <li><ui>Report attacks by E-Mail?</ui> and <ui>Report forbidden actions by E-Mail?</ui>: at most one letter an hour to the administrator e-mail.</li>
   <li><ui>Cookies for the blocked visitors</ui>: the name of the cookie of a ban.</li>
 </ul>
 <h3>Captcha</h3>

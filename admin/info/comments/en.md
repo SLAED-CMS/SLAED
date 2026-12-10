@@ -18,7 +18,7 @@ The list of published comments. The table has the columns "No.", "Comment", "Mod
 **The menu "…" of a row:**
 * **Detailed view** — the page of the content, opened on the page of the discussion with this comment.
 * **Reply on the site** — the same page, right in the form of a reply to this comment.
-* **Full editing** — the form for editing the text. Above the field "Comment" it shows the module, the number of the content, the author, the date, the time of the last edit, the IP address and the status. The edit passes neither the time limit nor the checks of the author, that is the word length, the ban on links and the censorship. The form does not save an empty text and answers "The field with the text Is left empty!" It does not save a text above the allowed size either. The tags `[usehtml]`, `[usephp]` and `[block=id]` are removed from the text. After saving, the comment gets the mark "Edited".
+* **Full editing** — the form for editing the text. Above the field "Comment" it shows the module, the number of the content, the author, the date, the time of the last edit, the IP address and the status. The edit passes neither the time limit nor the checks of the author, that is the word length, the ban on links and the censorship. The form does not save an empty text and answers "The text field is left empty!" It does not save a text above the allowed size either. The tags `[usehtml]`, `[usephp]` and `[block=id]` are removed from the text. After saving, the comment gets the mark "Edited".
 * **All comments of the author** and **All comments from this IP** — the list narrows by a search in the field "Posted by" or "IP address". The filter stays in the address. This helps to sort out the spam of one source.
 * **Activate** or **Deactivate** — depending on the tab. The comment moves to the other tab, so the row leaves the list.
 * **Deleting an object** — without a question.
@@ -57,7 +57,7 @@ The rows brought by a filter, a tab or a page of the pager come in one after ano
 Comments sent to premoderation. This happens when:
 * The content has "With control of moderator" chosen in its field "Comments".
 * A guest left the comment, and the field "Allow Anonymous to Post?" has "With control of moderator" chosen.
-* The author has "Yes" in the field "Messages from the moderator can check?" of their user form in the panel.
+* The author has "Yes" in the field "Have a moderator check the user's messages?" of their user form in the panel.
 
 A comment of an administrator with full access or of an administrator of this module is published at once.
 
@@ -79,7 +79,7 @@ All fields lie in one window, "General". The button "Save" writes them at once a
 * **Sorting** — the order of comments on the site and in the lists of this section. "Ascending" puts the old ones on top, "Descending" the new ones.
 
 **Limits and spam protection:**
-* **As much as possible admissible quantity of signs in a word** — the **longest** word of the post is checked, and characters are counted, not bytes. The site refuses a post with a longer word with the words "You have entered too long word!" The value `0` removes the limit.
+* **Maximum number of characters in a word** — the **longest** word of the post is checked, and characters are counted, not bytes. The site refuses a post with a longer word with the words "You have entered too long word!" The value `0` removes the limit.
 * **The period you are editing a message the user, in minutes** — how much time the author has for quick editing of their comment on the site, counted from the moment of sending. With `0` the author cannot edit their comment.
 * **The minimum period of time between publications, in seconds** — flood control. The site takes the time of the last comment from the same IP address and does not take a new one from this address until the period ends. The value `0` removes the limit.
 * **Allow Anonymous to Post?** — "Deactivate" forbids guests to write, "With control of moderator" sends their comments to the tab "Moderation", and "Without control by moderator" publishes them at once.
@@ -93,9 +93,9 @@ All fields lie in one window, "General". The button "Save" writes them at once a
 
 **Notices and interface:**
 * **Notify administrator of new additions?** — the letter goes to the administrators who subscribed to notices and have access to the module concerned. The letter **is queued**, not sent during the request, so the visitor does not wait for the mail server. The scheduler job `maildrain` delivers it.
-* **Private Message button show?** — an item in the menu of the author of a comment. It shows only for a registered author and only while private messages are on.
-* **User profile button show?** — the item shows only for a registered author.
-* **Button on the website of the user show?** — the item shows if the author gave a site in the profile.
+* **Show the private message button?** — an item in the menu of the author of a comment. It shows only for a registered author and only while private messages are on.
+* **Show the user profile button?** — the item shows only for a registered author.
+* **Show the button to the user's website?** — the item shows if the author gave a site in the profile.
 
 ---
 
@@ -124,7 +124,7 @@ A comment may be a reply to another comment.
 The administrator and the moderator of a module manage comments right on the page of the content, without entering the panel. The menu of each comment offers:
 
 * **Quick editing** — the editor opens in place of the text (see the next part).
-* **Close to the verification of the** — the comment goes to premoderation. For you it stays pale, and for the others it disappears.
+* **Close for review** — the comment goes to premoderation. For you it stays pale, and for the others it disappears.
 * **Activate** — brings the publication back.
 * **Deleting an object** — with a confirmation.
 
@@ -185,6 +185,6 @@ A number field of the settings takes only a number within its limits. The form d
 | Entries per page of the site | 0 | 100 |
 | Page numbers in the pager of the site | 0 | 20 |
 | Replies shown under one comment | 1 | 100 |
-| As much as possible admissible quantity of signs in a word | 0 | 1000 |
+| Maximum number of characters in a word | 0 | 1000 |
 | The period you are editing a message the user, in minutes | 0 | 525600 |
 | The minimum period of time between publications, in seconds | 0 | 86400 |

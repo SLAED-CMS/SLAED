@@ -10,7 +10,7 @@ Notices above the list tell what the check found:
 * **"New modules found"** — the listed modules are written into the registry. A module of the site is written switched off, a section of the panel switched on.
 * **"Deleted modules"** — the listed modules are not on the server, and their entries are removed from the registry together with their settings.
 * **"Duplicate modules found"** — a section of the panel and the folder of a module have the same name. Rename one of them.
-* **"There was a mistake at record of a file!"** — the registry `config/modules.php` could not be saved, and the findings will show again at the next visit.
+* **"An error occurred while writing the file!"** — the registry `config/modules.php` could not be saved, and the findings will show again at the next visit.
 
 ---
 
@@ -66,6 +66,6 @@ The menu **Options** → **Full editing** opens the form of the settings of the 
 The button **Save** writes the form and returns to the list with the same filter "Type". The panel answers:
 
 * "Changes were saved successfully." — the settings are written.
-* "There was a mistake at record of a file!" — the file `config/modules.php` could not be saved, and the settings of the module stay as they were.
+* "An error occurred while writing the file!" — the file `config/modules.php` could not be saved, and the settings of the module stay as they were.
 * "A configuration operation was interrupted. New configuration saves are refused until it is restored." — an earlier save of the settings broke off, and nothing is written.
 * "Security token mismatch!" — the form is out of date. Reload the page and repeat.

@@ -1693,7 +1693,7 @@ function getLayoutCommands(): array {
 function getLayoutLinks(): array {
     global $afile;
     $list = [
-        ['uploads', 'cloud-arrow-up', _UPLOADS, _LAYOUT_W_UPL],
+        ['uploads', 'cloud-arrow-up', _EUPLOAD, _LAYOUT_W_UPL],
         ['admins', 'pencil-square', _EDITOR, _LAYOUT_W_EDIT],
         ['config', 'sliders', _PREFERENCES, _LAYOUT_W_CONF],
         ['blocks', 'bricks', _BLOCKS, _LAYOUT_W_BLK],
