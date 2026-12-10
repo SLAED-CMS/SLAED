@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-sprite="/assets/icons.svg?v=f807fe40">
+<html lang="en" data-sprite="/assets/icons.svg?v=69d5dec5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=4409dc11">
+<link rel="stylesheet" href="/assets/site.css?v=9fa66025">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Mail and newsletters","description":"Set up the outgoing mail of SLAED CMS: PHP mail, Sendmail or SMTP, the queue, newsletters with a test batch, bounces and the unsubscribe link.","url":"https://slaed.info/mail.html","inLanguage":"en","dateModified":"2026-12-10T17:36:09+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
@@ -34,23 +34,23 @@
 <header class="sl-top">
   <div class="sl-wrap">
     <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
-      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-list"></use></svg></button>
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-list"></use></svg></button>
     <a class="sl-brand" href="/">
       <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
       <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
     </a>
     <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
-      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
     </button>
     <div class="sl-tools">
       <div class="sl-seg" role="group" aria-label="Color scheme">
-        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
-        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
-        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-moon-stars"></use></svg></button>
       </div>
       <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
-        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
-      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-download"></use></svg>Download</a>
     </div>
   </div>
 </header>
@@ -63,7 +63,7 @@
 <div class="sl-page">
   <nav class="sl-side" id="sl-side" aria-label="Documentation">
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-rocket-takeoff"></use></svg>Get started</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-rocket-takeoff"></use></svg>Get started</p>
       <ul class="sl-nav-list">
         <li><a href="/">Introduction</a></li>
         <li><a href="/requirements.html">Requirements</a></li>
@@ -75,7 +75,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-window-sidebar"></use></svg>Admin panel</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-window-sidebar"></use></svg>Admin panel</p>
       <ul class="sl-nav-list">
         <li><a href="/admin-guide.html">Panel basics</a></li>
         <li><a href="/configuration.html">Preferences</a></li>
@@ -103,7 +103,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-collection"></use></svg>Content</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-collection"></use></svg>Content</p>
       <ul class="sl-nav-list">
         <li><a href="/content.html">Content</a></li>
         <li><a href="/writing.html">Writing</a></li>
@@ -116,7 +116,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-code-slash"></use></svg>Developers</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-code-slash"></use></svg>Developers</p>
       <ul class="sl-nav-list">
         <li><a href="/architecture.html">Architecture</a></li>
         <li><a href="/creating-modules.html">Creating modules</a></li>
@@ -133,7 +133,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg>About</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-info-circle"></use></svg>About</p>
       <ul class="sl-nav-list">
         <li><a href="/support.html">Support</a></li>
         <li><a href="/security-policy.html">Security policy</a></li>
@@ -143,13 +143,13 @@
     </div>
     <div class="sl-side-more">
       <div class="sl-seg" role="group" aria-label="Color scheme">
-        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
-        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
-        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-moon-stars"></use></svg></button>
       </div>
       <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
-        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
-      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-download"></use></svg>Download</a>
     </div>
   </nav>
   <div class="sl-scrim"></div>
@@ -210,21 +210,21 @@
         </details>
       </nav>
       <div class="sl-prose">
-<h2 id="how-the-site-sends-mail"><span>How the site sends mail</span><a class="sl-anchor" href="#how-the-site-sends-mail" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="how-the-site-sends-mail"><span>How the site sends mail</span><a class="sl-anchor" href="#how-the-site-sends-mail" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>The site never sends a letter while a page loads. Every letter goes into a queue, and the scheduler job <code>maildrain</code> delivers it. A slow mail server never makes a visitor wait.</p>
-<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Two jobs must run</p><p>With <code>maildrain</code> off, letters pile up in the queue. With <code>newsletter</code> off, a newsletter stays in <span class="sl-ui"><span>Preparing</span></span>. The section warns about both. <a href="/scheduler.html">Scheduler</a></p></div></div>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Two jobs must run</p><p>With <code>maildrain</code> off, letters pile up in the queue. With <code>newsletter</code> off, a newsletter stays in <span class="sl-ui"><span>Preparing</span></span>. The section warns about both. <a href="/scheduler.html">Scheduler</a></p></div></div>
 <p>The section has the tabs <span class="sl-ui"><span>Home</span></span>, <span class="sl-ui"><span>Add</span></span>, <span class="sl-ui"><span>Queue</span></span>, <span class="sl-ui"><span>Bounces</span></span>, <span class="sl-ui"><span>Transport</span></span> and <span class="sl-ui"><span>Preferences</span></span>. It is open only to an administrator with full access.</p>
 
-<h2 id="transport"><span>Transport</span><a class="sl-anchor" href="#transport" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="transport"><span>Transport</span><a class="sl-anchor" href="#transport" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>Set the transport first, then send a test letter.</p>
-<h3 id="message"><span>Message</span><a class="sl-anchor" href="#message" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h3 id="message"><span>Message</span><a class="sl-anchor" href="#message" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <ul>
   <li><span class="sl-ui"><span>Sender name</span></span>: empty takes the name of the site.</li>
   <li><span class="sl-ui"><span>Sender address</span></span>: empty takes the administrator e-mail from <span class="sl-ui"><span>Preferences</span></span>.</li>
   <li><span class="sl-ui"><span>Reply-To address</span></span>: empty takes the sender of each letter.</li>
   <li><span class="sl-ui"><span>Main mail template</span></span>: the frame of every letter. The tag <code>[text]</code> marks where the text of a letter goes. Never remove it.</li>
 </ul>
-<h3 id="transport-2"><span>Transport</span><a class="sl-anchor" href="#transport-2" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h3 id="transport-2"><span>Transport</span><a class="sl-anchor" href="#transport-2" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <div class="sl-table"><table>
   <thead><tr><th>Transport</th><th>When to choose it</th></tr></thead>
   <tbody>
@@ -234,27 +234,27 @@
   </tbody>
 </table></div>
 <p>A password field left empty keeps the saved password.</p>
-<h3 id="test-it"><span>Test it</span><a class="sl-anchor" href="#test-it" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h3 id="test-it"><span>Test it</span><a class="sl-anchor" href="#test-it" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <p>Save the form first. Then enter an address in <span class="sl-ui"><span>Test message</span></span> and press <span class="sl-ui"><span>Send</span></span>. An empty address sends the test to the administrator. The answer <span class="sl-ui"><span>The transport accepted the test message.</span></span> means it went out.</p>
-<h3 id="queue-limits"><span>Queue limits</span><a class="sl-anchor" href="#queue-limits" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h3 id="queue-limits"><span>Queue limits</span><a class="sl-anchor" href="#queue-limits" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <ul>
   <li><span class="sl-ui"><span>Messages per drain run</span></span>: 25 by default.</li>
   <li><span class="sl-ui"><span>Messages per minute, 0 disables the limit</span></span>: 60 by default.</li>
   <li><span class="sl-ui"><span>Delivery attempts</span></span>: 5 by default, with <span class="sl-ui"><span>Retry delay, seconds</span></span> of 300. The delay doubles after each failure, up to a day.</li>
   <li><span class="sl-ui"><span>Keep delivered mail, days</span></span>: 30, and <span class="sl-ui"><span>Keep delivered mailings, days</span></span>: 3.</li>
 </ul>
-<h3 id="address-check"><span>Address check</span><a class="sl-anchor" href="#address-check" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h3 id="address-check"><span>Address check</span><a class="sl-anchor" href="#address-check" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <p><span class="sl-ui"><span>Check addresses before a mailing</span></span> checks the spelling, the past bounces and whether the domain exists. A check that cannot run is skipped, and the letter goes anyway.</p>
 
-<h2 id="newsletters"><span>Newsletters</span><a class="sl-anchor" href="#newsletters" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="newsletters"><span>Newsletters</span><a class="sl-anchor" href="#newsletters" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>A newsletter describes its audience by a rule, not by a list of addresses. The site counts the readers at the moment of sending.</p>
 <ol class="sl-steps">
   <li>
-    <h3 id="write-it"><span>Write it</span><a class="sl-anchor" href="#write-it" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+    <h3 id="write-it"><span>Write it</span><a class="sl-anchor" href="#write-it" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
     <p>Open <span class="sl-ui"><span>Add</span></span>. Write the subject, up to 50 characters, and the text. The text goes into the frame of all letters, so no greeting or signature is needed.</p>
   </li>
   <li>
-    <h3 id="choose-the-readers"><span>Choose the readers</span><a class="sl-anchor" href="#choose-the-readers" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+    <h3 id="choose-the-readers"><span>Choose the readers</span><a class="sl-anchor" href="#choose-the-readers" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
     <p><span class="sl-ui"><span>Recipients</span></span> shows how many users fit each rule right now:</p>
     <ul>
       <li><span class="sl-ui"><span>Subscribed users only</span></span>: users who asked for news in their profile. This is the default.</li>
@@ -264,23 +264,23 @@
     </ul>
   </li>
   <li>
-    <h3 id="save-or-run"><span>Save or run</span><a class="sl-anchor" href="#save-or-run" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+    <h3 id="save-or-run"><span>Save or run</span><a class="sl-anchor" href="#save-or-run" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
     <p><span class="sl-ui"><span>Save</span></span> keeps a draft. <span class="sl-ui"><span>Run</span></span> saves and starts it after a question with the number of readers.</p>
   </li>
 </ol>
-<h3 id="the-test-batch"><span>The test batch</span><a class="sl-anchor" href="#the-test-batch" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h3 id="the-test-batch"><span>The test batch</span><a class="sl-anchor" href="#the-test-batch" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <p>A large newsletter first sends a small test batch, one address per mail domain and the rest at random. It then waits in <span class="sl-ui"><span>Held</span></span>. Look at the bounces, then choose <span class="sl-ui"><span>Send the rest of the audience</span></span> or <span class="sl-ui"><span>Abort the mailing</span></span>.</p>
 <p>When the share of hard bounces reaches the limit, the newsletter stops on its own.</p>
-<h3 id="states"><span>States</span><a class="sl-anchor" href="#states" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h3 id="states"><span>States</span><a class="sl-anchor" href="#states" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <p><span class="sl-ui"><span>Draft</span></span> › <span class="sl-ui"><span>Preparing</span></span> › <span class="sl-ui"><span>Queued</span></span> › <span class="sl-ui"><span>Canary</span></span> › <span class="sl-ui"><span>Held</span></span> › <span class="sl-ui"><span>Running</span></span> › <span class="sl-ui"><span>Done</span></span>. A stopped newsletter is <span class="sl-ui"><span>Aborted</span></span>.</p>
 <ul>
   <li><span class="sl-ui"><span>Launch again</span></span> sends the same text to the whole audience once more.</li>
   <li><span class="sl-ui"><span>Copy into a new mailing</span></span> starts a new draft from it and keeps the results of the old one.</li>
 </ul>
-<h3 id="unsubscribing"><span>Unsubscribing</span><a class="sl-anchor" href="#unsubscribing" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h3 id="unsubscribing"><span>Unsubscribing</span><a class="sl-anchor" href="#unsubscribing" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <p>Every letter of a newsletter carries a personal link <span class="sl-ui"><span>Unsubscribe from the newsletter</span></span>. It also carries the headers for one-click unsubscribing, so Gmail and other services show their own button.</p>
 
-<h2 id="the-queue"><span>The queue</span><a class="sl-anchor" href="#the-queue" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="the-queue"><span>The queue</span><a class="sl-anchor" href="#the-queue" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>The tab <span class="sl-ui"><span>Queue</span></span> shows every letter of the site, newest first. Four tiles count <span class="sl-ui"><span>Queued</span></span>, <span class="sl-ui"><span>Held</span></span>, <span class="sl-ui"><span>Accepted by the transport</span></span> and <span class="sl-ui"><span>Failed</span></span>.</p>
 <ul>
   <li>After a temporary error a letter waits and tries again.</li>
@@ -288,7 +288,7 @@
   <li><span class="sl-ui"><span>Send again</span></span> in the menu of a failed letter puts it back into the queue.</li>
 </ul>
 
-<h2 id="bounces"><span>Bounces</span><a class="sl-anchor" href="#bounces" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="bounces"><span>Bounces</span><a class="sl-anchor" href="#bounces" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>The tab <span class="sl-ui"><span>Bounces</span></span> lists the addresses that do not take mail, with the reason, the count and the owner.</p>
 <ul>
   <li>An address leaves the newsletters at once when the mailbox does not exist, is disabled or its domain takes no mail.</li>
@@ -297,7 +297,7 @@
   <li><span class="sl-ui"><span>Restore</span></span> takes an address off the list when the user says the mailbox works again.</li>
 </ul>
 <p>To find the accounts behind dead addresses, choose <span class="sl-ui"><span>Undeliverable</span></span> in the list of users. <a href="/users.html">Users</a></p>
-<h3 id="collect-bounce-reports"><span>Collect bounce reports</span><a class="sl-anchor" href="#collect-bounce-reports" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h3 id="collect-bounce-reports"><span>Collect bounce reports</span><a class="sl-anchor" href="#collect-bounce-reports" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <p>With PHP mail or Sendmail, a bounce comes later as a letter. The site can read these letters itself:</p>
 <ol class="sl-steps">
   <li><p>Create a <b>separate</b> mailbox at your hosting, such as <code>bounces@example.com</code>. The site deletes everything it reads there.</p></li>
@@ -306,7 +306,7 @@
 </ol>
 <p>Each run of <code>maildrain</code> then reads up to 50 letters from the mailbox. The site trusts only reports about letters it sent itself, so fakes and holiday replies change nothing.</p>
 
-<h2 id="preferences"><span>Preferences</span><a class="sl-anchor" href="#preferences" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="preferences"><span>Preferences</span><a class="sl-anchor" href="#preferences" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <div class="sl-table"><table>
   <thead><tr><th>Setting</th><th>Default</th></tr></thead>
   <tbody>
@@ -321,16 +321,12 @@
       </div>
       <footer class="sl-doc-foot">
         <nav class="sl-pager" aria-label="Previous and next page">
-          <a class="sl-pager-prev" href="/private-messages.html" rel="prev">
-            <small>Previous</small><b>Private messages</b>
-          </a>
-          <a class="sl-pager-next" href="/scheduler.html" rel="next">
-            <small>Next</small><b>Scheduler</b>
-          </a>
+          <a class="sl-card" href="/private-messages.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-envelope"></use></svg></span><span class="sl-card-title">Private messages</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-arrow-left"></use></svg></span><span class="sl-card-text">Previous page</span></a>
+          <a class="sl-card" href="/scheduler.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-clock-history"></use></svg></span><span class="sl-card-title">Scheduler</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-arrow-right"></use></svg></span><span class="sl-card-text">Next page</span></a>
         </nav>
         <div class="sl-help">
           <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
-          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/mail.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-pencil-square"></use></svg>Suggest an edit</a>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/mail.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-pencil-square"></use></svg>Suggest an edit</a>
         </div>
       </footer>
     </article>
@@ -355,10 +351,10 @@
     <div>
       <h2>Community</h2>
       <ul>
-        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>GitHub</a></li>
-        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-chat-dots"></use></svg>Discussions</a></li>
-        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-youtube"></use></svg>YouTube</a></li>
-        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-twitter-x"></use></svg>X</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-github"></use></svg>GitHub</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-chat-dots"></use></svg>Discussions</a></li>
+        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-youtube"></use></svg>YouTube</a></li>
+        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-twitter-x"></use></svg>X</a></li>
       </ul>
     </div>
     <div>
@@ -378,11 +374,11 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=1f0616db">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=fafbce73">
   <div class="sl-search-bar">
-    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
-    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-x-lg"></use></svg></button></form>
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-x-lg"></use></svg></button></form>
   </div>
   <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
     data-fail="The search could not load. Check your connection and try again."></p>

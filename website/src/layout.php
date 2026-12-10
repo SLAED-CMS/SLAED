@@ -140,18 +140,11 @@
 <?= $page['body'] ?>
       </div>
       <footer class="sl-doc-foot">
-<?php if ($page['prev'] !== [] || $page['next'] !== []): ?>
+<?php if ($page['prev'] !== '' || $page['next'] !== ''): ?>
         <nav class="sl-pager" aria-label="Previous and next page">
-<?php if ($page['prev'] !== []): ?>
-          <a class="sl-pager-prev" href="<?= getSafeText($page['prev']['url']) ?>" rel="prev">
-            <small>Previous</small><b><?= getSafeText($page['prev']['label']) ?></b>
-          </a>
-<?php endif ?>
-<?php if ($page['next'] !== []): ?>
-          <a class="sl-pager-next" href="<?= getSafeText($page['next']['url']) ?>" rel="next">
-            <small>Next</small><b><?= getSafeText($page['next']['label']) ?></b>
-          </a>
-<?php endif ?>
+<?php foreach (array_filter([$page['prev'], $page['next']]) as $card): ?>
+          <?= $card."\n" ?>
+<?php endforeach ?>
         </nav>
 <?php endif ?>
         <div class="sl-help">

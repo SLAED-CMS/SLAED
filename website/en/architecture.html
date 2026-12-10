@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-sprite="/assets/icons.svg?v=f807fe40">
+<html lang="en" data-sprite="/assets/icons.svg?v=69d5dec5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=4409dc11">
+<link rel="stylesheet" href="/assets/site.css?v=9fa66025">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Architecture","description":"How SLAED CMS is built: the folders of a project, the entry files, the path of a request from the address to the page and the shared objects of the core.","url":"https://slaed.info/architecture.html","inLanguage":"en","dateModified":"2026-12-10T12:39:07+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
@@ -34,23 +34,23 @@
 <header class="sl-top">
   <div class="sl-wrap">
     <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
-      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-list"></use></svg></button>
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-list"></use></svg></button>
     <a class="sl-brand" href="/">
       <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
       <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
     </a>
     <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
-      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
     </button>
     <div class="sl-tools">
       <div class="sl-seg" role="group" aria-label="Color scheme">
-        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
-        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
-        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-moon-stars"></use></svg></button>
       </div>
       <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
-        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
-      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-download"></use></svg>Download</a>
     </div>
   </div>
 </header>
@@ -63,7 +63,7 @@
 <div class="sl-page">
   <nav class="sl-side" id="sl-side" aria-label="Documentation">
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-rocket-takeoff"></use></svg>Get started</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-rocket-takeoff"></use></svg>Get started</p>
       <ul class="sl-nav-list">
         <li><a href="/">Introduction</a></li>
         <li><a href="/requirements.html">Requirements</a></li>
@@ -75,7 +75,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-window-sidebar"></use></svg>Admin panel</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-window-sidebar"></use></svg>Admin panel</p>
       <ul class="sl-nav-list">
         <li><a href="/admin-guide.html">Panel basics</a></li>
         <li><a href="/configuration.html">Preferences</a></li>
@@ -103,7 +103,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-collection"></use></svg>Content</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-collection"></use></svg>Content</p>
       <ul class="sl-nav-list">
         <li><a href="/content.html">Content</a></li>
         <li><a href="/writing.html">Writing</a></li>
@@ -116,7 +116,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-code-slash"></use></svg>Developers</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-code-slash"></use></svg>Developers</p>
       <ul class="sl-nav-list">
         <li><a href="/architecture.html" aria-current="page">Architecture</a></li>
         <li><a href="/creating-modules.html">Creating modules</a></li>
@@ -133,7 +133,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg>About</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-info-circle"></use></svg>About</p>
       <ul class="sl-nav-list">
         <li><a href="/support.html">Support</a></li>
         <li><a href="/security-policy.html">Security policy</a></li>
@@ -143,13 +143,13 @@
     </div>
     <div class="sl-side-more">
       <div class="sl-seg" role="group" aria-label="Color scheme">
-        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
-        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
-        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-moon-stars"></use></svg></button>
       </div>
       <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
-        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
-      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-download"></use></svg>Download</a>
     </div>
   </nav>
   <div class="sl-scrim"></div>
@@ -211,7 +211,7 @@
         </details>
       </nav>
       <div class="sl-prose">
-<h2 id="the-shape"><span>The shape</span><a class="sl-anchor" href="#the-shape" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="the-shape"><span>The shape</span><a class="sl-anchor" href="#the-shape" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>The core is procedural PHP with shared state. There is no framework, no container of services and no chain of middleware. A request takes these steps:</p>
 <ol>
   <li>An entry file in <code>public/</code> sets up the request.</li>
@@ -221,7 +221,7 @@
   <li><code>setFoot()</code> puts the page together through the theme.</li>
 </ol>
 
-<h2 id="folders-of-a-project"><span>Folders of a project</span><a class="sl-anchor" href="#folders-of-a-project" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="folders-of-a-project"><span>Folders of a project</span><a class="sl-anchor" href="#folders-of-a-project" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>Only <code>public/</code> is open to the web. Every other folder lies beside it, so a browser never reaches the code, the settings or the uploads.</p>
 <div class="sl-table"><table>
   <thead><tr><th>Folder</th><th>What it holds</th></tr></thead>
@@ -239,7 +239,7 @@
   </tbody>
 </table></div>
 
-<h2 id="entry-files"><span>Entry files</span><a class="sl-anchor" href="#entry-files" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="entry-files"><span>Entry files</span><a class="sl-anchor" href="#entry-files" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <div class="sl-table"><table>
   <thead><tr><th>File</th><th>Role</th></tr></thead>
   <tbody>
@@ -251,35 +251,35 @@
 <p>Each entry defines <code>BASE_DIR</code>, the folder of the project, and <code>PUBLIC_DIR</code>, the folder <code>public/</code>. Read paths from these constants and never spell a folder by hand.</p>
 <p>Each entry passes <code>core/gate.php</code> before the core. While an update is being installed, the gate answers 503, so no request sees half-copied files.</p>
 
-<h2 id="the-path-of-a-request"><span>The path of a request</span><a class="sl-anchor" href="#the-path-of-a-request" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="the-path-of-a-request"><span>The path of a request</span><a class="sl-anchor" href="#the-path-of-a-request" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <ol class="sl-steps">
   <li>
-    <h3 id="light-paths-first"><span>Light paths first</span><a class="sl-anchor" href="#light-paths-first" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+    <h3 id="light-paths-first"><span>Light paths first</span><a class="sl-anchor" href="#light-paths-first" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
     <p><code>public/index.php</code> answers an address under <code>uploads/</code> before the core starts. A path under <code>api/</code> starts a light core without theme, templates, session or users and answers in JSON.</p>
   </li>
   <li>
-    <h3 id="the-core-starts"><span>The core starts</span><a class="sl-anchor" href="#the-core-starts" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+    <h3 id="the-core-starts"><span>The core starts</span><a class="sl-anchor" href="#the-core-starts" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
     <p><code>core/system.php</code> reads the settings, then <code>core/security.php</code> connects the database, checks bans and starts the session of the visitor.</p>
   </li>
   <li>
-    <h3 id="the-address-is-read"><span>The address is read</span><a class="sl-anchor" href="#the-address-is-read" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+    <h3 id="the-address-is-read"><span>The address is read</span><a class="sl-anchor" href="#the-address-is-read" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
     <p>A readable path such as <code>/news/internet</code> is cut into words before the database is asked. The registry of addresses turns them into the keys <code>name</code>, <code>op</code>, <code>id</code> and <code>cat</code>.</p>
   </li>
   <li>
-    <h3 id="the-module-is-chosen"><span>The module is chosen</span><a class="sl-anchor" href="#the-module-is-chosen" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+    <h3 id="the-module-is-chosen"><span>The module is chosen</span><a class="sl-anchor" href="#the-module-is-chosen" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
     <p><code>name</code> names the folder in <code>modules/</code>. Without it the home page runs. It shows the module of the home page of the layout, or the first module of the list in the configuration.</p>
   </li>
   <li>
-    <h3 id="access-is-checked"><span>Access is checked</span><a class="sl-anchor" href="#access-is-checked" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+    <h3 id="access-is-checked"><span>Access is checked</span><a class="sl-anchor" href="#access-is-checked" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
     <p>A module that is turned off answers 404. A module for members or administrators answers 403 to other visitors and says why. Content types of Node run through <code>modules/node/index.php</code>.</p>
   </li>
   <li>
-    <h3 id="the-page-is-printed"><span>The page is printed</span><a class="sl-anchor" href="#the-page-is-printed" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+    <h3 id="the-page-is-printed"><span>The page is printed</span><a class="sl-anchor" href="#the-page-is-printed" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
     <p>The module calls <code>setHead()</code>, prints its content and calls <code>setFoot()</code>. The core adds the blocks, the menus and the parts of the theme around it.</p>
   </li>
 </ol>
 
-<h3 id="the-key-go"><span>The key go</span><a class="sl-anchor" href="#the-key-go" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h3 id="the-key-go"><span>The key go</span><a class="sl-anchor" href="#the-key-go" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <p>The key <code>go</code> switches <code>index.php</code> away from pages. These are the values you will meet:</p>
 <div class="sl-table"><table>
   <thead><tr><th>Value</th><th>What answers</th></tr></thead>
@@ -296,7 +296,7 @@
 </table></div>
 <p>A call with a number of <code>go</code> that changes data needs a token. See <a href="/security-api.html">Security API</a>.</p>
 
-<h2 id="request-keys"><span>Request keys</span><a class="sl-anchor" href="#request-keys" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="request-keys"><span>Request keys</span><a class="sl-anchor" href="#request-keys" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <div class="sl-table"><table>
   <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
   <tbody>
@@ -309,7 +309,7 @@
 </table></div>
 <p>Read every key through <code>getVar()</code>, never from <code>$_GET</code> or <code>$_POST</code>. On a page of the site the keys usually come from the readable path, and <code>getVar()</code> sees them there too.</p>
 
-<h2 id="readable-addresses"><span>Readable addresses</span><a class="sl-anchor" href="#readable-addresses" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="readable-addresses"><span>Readable addresses</span><a class="sl-anchor" href="#readable-addresses" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>Every page of the site has one readable address. Addresses are always on and no setting turns them off.</p>
 <ul>
   <li>All addresses live in one table, <code>_routes</code> after the prefix of the site. It maps a path to a material, a category, a user or a page, never to code.</li>
@@ -318,11 +318,11 @@
   <li>Calls of the browser, feeds, the panel and <code>file=</code> keep addresses with a query.</li>
 </ul>
 <p>Build an address with <code>getSeoUrl()</code> and never glue one by hand. A link to a material, a topic, a user or a poll passes its path from the registry. A list reads it with a <code>LEFT JOIN</code> of <code>_routes</code> in its own query:</p>
-<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$url = getSeoUrl([&#039;name&#039; =&gt; &#039;forum&#039;, &#039;op&#039; =&gt; &#039;view&#039;, &#039;id&#039; =&gt; $tid, &#039;route&#039; =&gt; $path]);</code></pre></div>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$url = getSeoUrl([&#039;name&#039; =&gt; &#039;forum&#039;, &#039;op&#039; =&gt; &#039;view&#039;, &#039;id&#039; =&gt; $tid, &#039;route&#039; =&gt; $path]);</code></pre></div>
 <p>A call with <code>op=view</code> and an <code>id</code> but without <code>route</code> is written to the error log of the site with its caller.</p>
 <p>The readable operations are a list of the core, and it holds the shipped modules only. A module of your own answers at its readable home, such as <code>/notes</code>. Its other pages keep an address with a query, such as <code>/index.php?name=notes&amp;op=view&amp;id=5</code>.</p>
 
-<h2 id="shared-objects"><span>Shared objects</span><a class="sl-anchor" href="#shared-objects" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="shared-objects"><span>Shared objects</span><a class="sl-anchor" href="#shared-objects" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>The core creates a few objects once per request. Modules reach them with <code>global</code>.</p>
 <div class="sl-table"><table>
   <thead><tr><th>Object</th><th>What it is</th></tr></thead>
@@ -338,7 +338,7 @@
 </table></div>
 <p>These globals are part of the contract. Do not add new ones without a strong reason.</p>
 
-<h2 id="settings"><span>Settings</span><a class="sl-anchor" href="#settings" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="settings"><span>Settings</span><a class="sl-anchor" href="#settings" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>Each file of <code>config/</code> returns an array under its own name. <code>config/contact.php</code> fills <code>$conf['contact']</code>, and <code>config/global.php</code> fills the top level of <code>$conf</code>.</p>
 <p>Reading many files on every request would be slow. So the site compiles them into one file, <code>config/local.php</code>, and reads only that file.</p>
 <ul>
@@ -348,14 +348,14 @@
 </ul>
 <p>The installer creates the files of one site, such as <code>config/db.php</code> with the connection to the database. The others come with the release as defaults.</p>
 
-<h2 id="modules-blocks-and-the-layout"><span>Modules, blocks and the layout</span><a class="sl-anchor" href="#modules-blocks-and-the-layout" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="modules-blocks-and-the-layout"><span>Modules, blocks and the layout</span><a class="sl-anchor" href="#modules-blocks-and-the-layout" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <ul>
   <li><b>A module</b> is a folder in <code>modules/</code>. Its page is <code>index.php</code>, its section of the panel is <code>admin/index.php</code>. See <a href="/creating-modules.html">Creating modules</a>.</li>
   <li><b>A block</b> is a row of the table of blocks, sometimes with a file in <code>blocks/</code>. The core prints blocks in four zones: left, right, center and down. A free block is placed with <code>[block=42]</code> in a text or <code>{% freeblock 42 %}</code> in a template.</li>
   <li><b>The layout</b> is the file <code>config/layout.php</code>. It holds the pages of the site builder, their sections, the menus and the parts of the theme. The theme says which sections exist. See <a href="/custom-themes.html">Custom themes</a>.</li>
 </ul>
 
-<h2 id="storage"><span>Storage</span><a class="sl-anchor" href="#storage" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="storage"><span>Storage</span><a class="sl-anchor" href="#storage" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>The site writes these folders itself. They are data, not source, so never put your own code there.</p>
 <div class="sl-table"><table>
   <thead><tr><th>Folder</th><th>What the site keeps there</th></tr></thead>
@@ -371,26 +371,22 @@
 </table></div>
 <p>A file of a public upload folder is served at <code>uploads/&lt;folder&gt;/&lt;name&gt;</code>. Any other folder opens only through the module that owns it, which checks the rights first. Get the address of an upload from <code>getUploadUrl()</code>.</p>
 
-<h2 id="read-next"><span>Read next</span><a class="sl-anchor" href="#read-next" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="read-next"><span>Read next</span><a class="sl-anchor" href="#read-next" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <div class="sl-cards">
-  <a class="sl-card" href="/creating-modules.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-box-seam"></use></svg></span><span class="sl-card-title">Creating modules</span><span class="sl-card-text">Write a module of your own, step by step.</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-arrow-right"></use></svg></span></a>
-  <a class="sl-card" href="/core-functions.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-braces"></use></svg></span><span class="sl-card-title">Core functions</span><span class="sl-card-text">The functions of the core you call most.</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-arrow-right"></use></svg></span></a>
-  <a class="sl-card" href="/templates.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-file-earmark-code"></use></svg></span><span class="sl-card-title">Templates</span><span class="sl-card-text">How a theme turns data into HTML.</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-arrow-right"></use></svg></span></a>
-  <a class="sl-card" href="/performance.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-speedometer2"></use></svg></span><span class="sl-card-title">Performance</span><span class="sl-card-text">How to measure a slow page.</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-arrow-right"></use></svg></span></a>
+  <a class="sl-card" href="/creating-modules.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-box-seam"></use></svg></span><span class="sl-card-title">Creating modules</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-arrow-right"></use></svg></span><span class="sl-card-text">Write a module of your own, step by step.</span></a>
+  <a class="sl-card" href="/core-functions.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-braces"></use></svg></span><span class="sl-card-title">Core functions</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-arrow-right"></use></svg></span><span class="sl-card-text">The functions of the core you call most.</span></a>
+  <a class="sl-card" href="/templates.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-file-earmark-code"></use></svg></span><span class="sl-card-title">Templates</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-arrow-right"></use></svg></span><span class="sl-card-text">How a theme turns data into HTML.</span></a>
+  <a class="sl-card" href="/performance.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-speedometer2"></use></svg></span><span class="sl-card-title">Performance</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-arrow-right"></use></svg></span><span class="sl-card-text">How to measure a slow page.</span></a>
 </div>
       </div>
       <footer class="sl-doc-foot">
         <nav class="sl-pager" aria-label="Previous and next page">
-          <a class="sl-pager-prev" href="/feedback.html" rel="prev">
-            <small>Previous</small><b>Feedback</b>
-          </a>
-          <a class="sl-pager-next" href="/creating-modules.html" rel="next">
-            <small>Next</small><b>Creating modules</b>
-          </a>
+          <a class="sl-card" href="/feedback.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-envelope-at"></use></svg></span><span class="sl-card-title">Feedback</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-arrow-left"></use></svg></span><span class="sl-card-text">Previous page</span></a>
+          <a class="sl-card" href="/creating-modules.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-box-seam"></use></svg></span><span class="sl-card-title">Creating modules</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-arrow-right"></use></svg></span><span class="sl-card-text">Next page</span></a>
         </nav>
         <div class="sl-help">
           <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
-          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/architecture.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-pencil-square"></use></svg>Suggest an edit</a>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/architecture.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-pencil-square"></use></svg>Suggest an edit</a>
         </div>
       </footer>
     </article>
@@ -415,10 +411,10 @@
     <div>
       <h2>Community</h2>
       <ul>
-        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>GitHub</a></li>
-        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-chat-dots"></use></svg>Discussions</a></li>
-        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-youtube"></use></svg>YouTube</a></li>
-        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-twitter-x"></use></svg>X</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-github"></use></svg>GitHub</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-chat-dots"></use></svg>Discussions</a></li>
+        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-youtube"></use></svg>YouTube</a></li>
+        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-twitter-x"></use></svg>X</a></li>
       </ul>
     </div>
     <div>
@@ -438,11 +434,11 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=1f0616db">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=fafbce73">
   <div class="sl-search-bar">
-    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
-    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-x-lg"></use></svg></button></form>
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-x-lg"></use></svg></button></form>
   </div>
   <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
     data-fail="The search could not load. Check your connection and try again."></p>

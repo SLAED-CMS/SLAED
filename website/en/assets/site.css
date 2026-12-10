@@ -1134,11 +1134,13 @@ h3:hover > .sl-anchor,
   gap: var(--sl-space-6);
 }
 
+/* The icon, the title and the arrow share the first row, the text takes the whole second one */
 .sl-card {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sl-space-3);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sl-space-4) var(--sl-space-5);
   padding: var(--sl-space-7);
   border: 1px solid var(--sl-border);
   border-radius: var(--sl-radius-3);
@@ -1173,15 +1175,13 @@ h3:hover > .sl-anchor,
 }
 
 .sl-card-text {
+  grid-column: 1 / -1;
   color: var(--sl-text-muted);
   font-size: var(--sl-font-small);
   line-height: var(--sl-line-normal);
 }
 
 .sl-card-go {
-  position: absolute;
-  top: var(--sl-space-7);
-  right: var(--sl-space-7);
   color: var(--sl-text-muted);
   font-size: 16px;
   transition: transform var(--sl-time-base) var(--sl-ease-out), color var(--sl-time-base) var(--sl-ease-out);
@@ -1190,6 +1190,10 @@ h3:hover > .sl-anchor,
 .sl-card:hover .sl-card-go {
   color: var(--sl-primary-strong);
   transform: translateX(3px);
+}
+
+.sl-card[rel="prev"]:hover .sl-card-go {
+  transform: translateX(-3px);
 }
 
 /* The light that runs round the frame of a card under the hand, as on the presentation of the system */
@@ -1201,7 +1205,6 @@ h3:hover > .sl-anchor,
 
 @media (prefers-reduced-motion: no-preference) {
   .sl-card::before,
-  .sl-pager a::before,
   .sl-fact::before,
   .sl-console::before {
     content: "";
@@ -1217,7 +1220,6 @@ h3:hover > .sl-anchor,
   }
 
   .sl-card:hover::before,
-  .sl-pager a:hover::before,
   .sl-fact:hover::before,
   .sl-console:hover::before {
     animation: sl-aurora var(--sl-aurora-dur) linear infinite;
@@ -1308,7 +1310,7 @@ h3:hover > .sl-anchor,
   font-weight: 700;
 }
 
-/* The foot of a document */
+/* The foot of a document: the previous and the next page as two cards */
 .sl-pager {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1316,37 +1318,8 @@ h3:hover > .sl-anchor,
   margin-top: var(--sl-space-11);
 }
 
-.sl-pager a {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sl-space-2);
-  padding: var(--sl-space-6) var(--sl-space-7);
-  border: 1px solid var(--sl-border);
-  border-radius: var(--sl-radius-3);
-  text-decoration: none;
-}
-
-.sl-pager a:hover {
-  border-color: var(--sl-border-strong);
-}
-
-.sl-pager-next {
+.sl-pager [rel="next"] {
   grid-column: 2;
-  text-align: right;
-}
-
-.sl-pager small {
-  color: var(--sl-text-muted);
-  font-family: var(--sl-face-mono);
-  font-size: var(--sl-font-micro);
-  letter-spacing: var(--sl-track-wide);
-  text-transform: uppercase;
-}
-
-.sl-pager b {
-  color: var(--sl-primary-strong);
-  font-size: var(--sl-font-h4);
 }
 
 .sl-help {
@@ -2075,7 +2048,7 @@ h3:hover > .sl-anchor,
     grid-template-columns: 1fr;
   }
 
-  .sl-pager-next {
+  .sl-pager [rel="next"] {
     grid-column: 1;
   }
 

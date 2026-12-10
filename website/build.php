@@ -93,8 +93,8 @@ function getNoteHtml(string $text, string $kind, string $title): string {
     return '<div class="sl-note" data-kind="'.$kind.'">'.getIconHtml(DOC_MARKS[$kind]).'<div class="sl-note-body">'.$head.$text.'</div></div>';
 }
 
-# Return the markup of a card: an internal page fills the icon, the title and the text the source leaves out
-function getCardHtml(string $url, string $icon, string $title, string $text, array $list): string {
+# Return the markup of a card, its icon, title and arrow in one row: an internal page fills what the source leaves out
+function getCardHtml(string $url, string $icon, string $title, string $text, array $list, string $rel = ''): string {
     $page = [];
     foreach ($list as $item) {
         if ($item['url'] === strtok($url, '#')) $page = $item;
@@ -103,9 +103,11 @@ function getCardHtml(string $url, string $icon, string $title, string $text, arr
     $icon = $icon !== '' ? $icon : ($page['icon'] ?? 'file-earmark-text');
     $title = $title !== '' ? $title : getSafeText($page['nav']);
     $text = trim($text) !== '' ? trim($text) : getSafeText($page['summary'] ?? $page['description']);
+    $go = $rel === 'prev' ? 'arrow-left' : 'arrow-right';
     $html = '<span class="sl-card-icon">'.getIconHtml($icon).'</span><span class="sl-card-title">'.$title.'</span>';
-    $html .= '<span class="sl-card-text">'.$text.'</span><span class="sl-card-go">'.getIconHtml('arrow-right').'</span>';
-    return '<a class="sl-card" href="'.getSafeText($url).'">'.$html.'</a>';
+    $html .= '<span class="sl-card-go">'.getIconHtml($go).'</span><span class="sl-card-text">'.$text.'</span>';
+    $attr = $rel !== '' ? ' rel="'.$rel.'"' : '';
+    return '<a class="sl-card" href="'.getSafeText($url).'"'.$attr.'>'.$html.'</a>';
 }
 
 # Return the markup of a code sample: its language, a copy button and the escaped code
@@ -346,8 +348,8 @@ function setSiteBuild(): int {
         $at = array_search($slug, $flow, true);
         $prev = $at !== false && $at > 0 ? $list[$flow[$at - 1]] : [];
         $next = $at !== false && $at < count($flow) - 1 ? $list[$flow[$at + 1]] : [];
-        $page['prev'] = $page['kind'] === 'doc' && $prev !== [] ? ['url' => $prev['url'], 'label' => $prev['nav']] : [];
-        $page['next'] = $page['kind'] === 'doc' && $next !== [] ? ['url' => $next['url'], 'label' => $next['nav']] : [];
+        $page['prev'] = $page['kind'] === 'doc' && $prev !== [] ? getCardHtml($prev['url'], '', '', 'Previous page', $list, 'prev') : '';
+        $page['next'] = $page['kind'] === 'doc' && $next !== [] ? getCardHtml($next['url'], '', '', 'Next page', $list, 'next') : '';
         $page['crumbs'] = getCrumbList($site, $list, $page);
         $page['nav'] = getNavList($site, $list, $slug);
         $read = max(1, (int)round($page['words'] / DOC_PACE)).' min read';

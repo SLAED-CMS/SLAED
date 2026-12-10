@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-sprite="/assets/icons.svg?v=f807fe40">
+<html lang="en" data-sprite="/assets/icons.svg?v=69d5dec5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=4409dc11">
+<link rel="stylesheet" href="/assets/site.css?v=9fa66025">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Creating modules","description":"Write a module for SLAED CMS step by step: its folder and files, the page of the site, the section of the panel, settings, texts in six languages and tables.","url":"https://slaed.info/creating-modules.html","inLanguage":"en","dateModified":"2026-12-10T17:36:09+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
@@ -34,23 +34,23 @@
 <header class="sl-top">
   <div class="sl-wrap">
     <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
-      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-list"></use></svg></button>
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-list"></use></svg></button>
     <a class="sl-brand" href="/">
       <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
       <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
     </a>
     <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
-      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
     </button>
     <div class="sl-tools">
       <div class="sl-seg" role="group" aria-label="Color scheme">
-        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
-        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
-        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-moon-stars"></use></svg></button>
       </div>
       <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
-        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
-      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-download"></use></svg>Download</a>
     </div>
   </div>
 </header>
@@ -63,7 +63,7 @@
 <div class="sl-page">
   <nav class="sl-side" id="sl-side" aria-label="Documentation">
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-rocket-takeoff"></use></svg>Get started</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-rocket-takeoff"></use></svg>Get started</p>
       <ul class="sl-nav-list">
         <li><a href="/">Introduction</a></li>
         <li><a href="/requirements.html">Requirements</a></li>
@@ -75,7 +75,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-window-sidebar"></use></svg>Admin panel</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-window-sidebar"></use></svg>Admin panel</p>
       <ul class="sl-nav-list">
         <li><a href="/admin-guide.html">Panel basics</a></li>
         <li><a href="/configuration.html">Preferences</a></li>
@@ -103,7 +103,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-collection"></use></svg>Content</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-collection"></use></svg>Content</p>
       <ul class="sl-nav-list">
         <li><a href="/content.html">Content</a></li>
         <li><a href="/writing.html">Writing</a></li>
@@ -116,7 +116,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-code-slash"></use></svg>Developers</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-code-slash"></use></svg>Developers</p>
       <ul class="sl-nav-list">
         <li><a href="/architecture.html">Architecture</a></li>
         <li><a href="/creating-modules.html" aria-current="page">Creating modules</a></li>
@@ -133,7 +133,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg>About</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-info-circle"></use></svg>About</p>
       <ul class="sl-nav-list">
         <li><a href="/support.html">Support</a></li>
         <li><a href="/security-policy.html">Security policy</a></li>
@@ -143,13 +143,13 @@
     </div>
     <div class="sl-side-more">
       <div class="sl-seg" role="group" aria-label="Color scheme">
-        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
-        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
-        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-moon-stars"></use></svg></button>
       </div>
       <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
-        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
-      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-download"></use></svg>Download</a>
     </div>
   </nav>
   <div class="sl-scrim"></div>
@@ -209,7 +209,7 @@
         </details>
       </nav>
       <div class="sl-prose">
-<h2 id="the-files-of-a-module"><span>The files of a module</span><a class="sl-anchor" href="#the-files-of-a-module" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="the-files-of-a-module"><span>The files of a module</span><a class="sl-anchor" href="#the-files-of-a-module" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>The site finds a module by its folder. The folder needs <code>index.php</code> or <code>admin/index.php</code>, every other file is optional.</p>
 <div class="sl-table"><table>
   <thead><tr><th>File</th><th>Role</th></tr></thead>
@@ -228,9 +228,9 @@
 </table></div>
 <p>Name the folder in lower-case Latin letters, such as <code>notes</code>. The name is the key <code>name</code> of every request and the start of the address of the module.</p>
 
-<h2 id="the-page-of-the-site"><span>The page of the site</span><a class="sl-anchor" href="#the-page-of-the-site" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="the-page-of-the-site"><span>The page of the site</span><a class="sl-anchor" href="#the-page-of-the-site" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>The core includes <code>modules/notes/index.php</code> when a request names the module. The file runs in the global scope, so it sees <code>$op</code> and the shared objects.</p>
-<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>&lt;?php
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>&lt;?php
 if (!defined(&#039;MODULE_FILE&#039;)) {
     header(&#039;Location: ../../index.php&#039;);
     exit;
@@ -273,9 +273,9 @@ switch ($op) {
 </ul>
 <p>A text that users write is shown through the parser with <code>safe</code> set to <code>true</code>. The keys of <code>setHead()</code> and the parser are on <a href="/core-functions.html">Core functions</a>.</p>
 
-<h3 id="the-templates-of-the-page"><span>The templates of the page</span><a class="sl-anchor" href="#the-templates-of-the-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h3 id="the-templates-of-the-page"><span>The templates of the page</span><a class="sl-anchor" href="#the-templates-of-the-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <p>PHP passes data and the theme writes the HTML. The two templates of the sample live in the theme of the site: <code>templates/aurora/partials/notes.html</code> and <code>partials/notes-view.html</code>.</p>
-<div class="sl-code"><div class="sl-code-bar"><span>html</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>&lt;h1 class=&quot;sl-title&quot;&gt;{{ title }}&lt;/h1&gt;
+<div class="sl-code"><div class="sl-code-bar"><span>html</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>&lt;h1 class=&quot;sl-title&quot;&gt;{{ title }}&lt;/h1&gt;
 {% if rows %}
 &lt;ul class=&quot;sl-list&quot;&gt;
   {% for row in rows %}
@@ -287,7 +287,7 @@ switch ($op) {
 {% endif %}</code></pre></div>
 <p>An update changes only the files a release ships, so the templates of your module stay. A theme that lacks them shows an empty place and writes the error to the log. Ask <code>$tpl-&gt;checkTemplateFile('partials', 'notes')</code> when the module has to work with any theme. The syntax is on <a href="/templates.html">Templates</a>.</p>
 
-<h2 id="addresses"><span>Addresses of a module</span><a class="sl-anchor" href="#addresses" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="addresses"><span>Addresses of a module</span><a class="sl-anchor" href="#addresses" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>The readable operations, such as <code>/forum/add</code>, are a list of the core, and it holds only the shipped modules. A module of your own works with these addresses:</p>
 <div class="sl-table"><table>
   <thead><tr><th>Page</th><th>Address</th><th>Build it with</th></tr></thead>
@@ -299,9 +299,9 @@ switch ($op) {
 </table></div>
 <p>An operation in the path, such as <code>/notes/edit</code>, answers 404. A form posts to the home of the module and sends <code>op</code> in its body, from the value of its button.</p>
 
-<h2 id="texts-in-six-languages"><span>Texts in six languages</span><a class="sl-anchor" href="#texts-in-six-languages" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="texts-in-six-languages"><span>Texts in six languages</span><a class="sl-anchor" href="#texts-in-six-languages" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>A language file defines constants. The page loads <code>lang/&lt;code&gt;.php</code> of the module, the panel loads <code>admin/lang/&lt;code&gt;.php</code>.</p>
-<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>&lt;?php
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>&lt;?php
 define(&#039;_NOTES&#039;, &#039;Notes&#039;);
 define(&#039;_NOTES_SHOW&#039;, &#039;Show the notes to guests?&#039;);</code></pre></div>
 <ul>
@@ -310,11 +310,11 @@ define(&#039;_NOTES_SHOW&#039;, &#039;Show the notes to guests?&#039;);</code></
   <li>A template prints a constant of up to 12 characters, such as <code>{{ _NOTES }}</code>.</li>
   <li>The menu names a new module by the constant <code>_</code> plus its folder in capitals, <code>_NOTES</code> here. Define it in both <code>lang/</code> and <code>admin/lang/</code>.</li>
 </ul>
-<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Ship all six languages</p><p>The site reads the file of the language of the visitor, then the file of its default language. A constant that is still not defined stops the page with an error. Ship <code>de</code>, <code>en</code>, <code>fr</code>, <code>pl</code>, <code>ru</code> and <code>uk</code>.</p></div></div>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Ship all six languages</p><p>The site reads the file of the language of the visitor, then the file of its default language. A constant that is still not defined stops the page with an error. Ship <code>de</code>, <code>en</code>, <code>fr</code>, <code>pl</code>, <code>ru</code> and <code>uk</code>.</p></div></div>
 
-<h2 id="the-section-of-the-panel"><span>The section of the panel</span><a class="sl-anchor" href="#the-section-of-the-panel" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="the-section-of-the-panel"><span>The section of the panel</span><a class="sl-anchor" href="#the-section-of-the-panel" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>The panel includes <code>modules/notes/admin/index.php</code> for an administrator with full access or with the rights to the module. This section saves one setting and shows the help:</p>
-<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>&lt;?php
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>&lt;?php
 if (!defined(&#039;ADMIN_FILE&#039;) || !is_admin_modul(&#039;notes&#039;)) die(&#039;Illegal file access&#039;);
 
 function notes(): void {
@@ -374,7 +374,7 @@ switch ($op) {
 </ul>
 <p>More helpers of the panel are on <a href="/admin-api.html">Admin API</a>.</p>
 
-<h2 id="settings"><span>Settings</span><a class="sl-anchor" href="#settings" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="settings"><span>Settings</span><a class="sl-anchor" href="#settings" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p><code>setConfigFile('notes.php', $data)</code> writes <code>config/notes.php</code> and rebuilds the cache of the settings. The module reads them as <code>$conf['notes']</code>.</p>
 <ul>
   <li>Every value is stored as a string, so read numbers through <code>intval()</code>.</li>
@@ -382,9 +382,9 @@ switch ($op) {
   <li>Read a setting with a default, such as <code>$conf['notes']['show'] ?? '1'</code>. A site that has not saved the form yet has no file.</li>
 </ul>
 
-<h2 id="tables"><span>Tables</span><a class="sl-anchor" href="#tables" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="tables"><span>Tables</span><a class="sl-anchor" href="#tables" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p>The tables of a module are created by the section <a href="/modules.html#tables-of-a-module">Modules</a> from <code>sql/table.sql</code>. The panel does not open the section of the module until they exist.</p>
-<div class="sl-code"><div class="sl-code-bar"><span>sql</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>CREATE TABLE `{prefix}_notes` (
+<div class="sl-code"><div class="sl-code-bar"><span>sql</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>CREATE TABLE `{prefix}_notes` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `title` VARCHAR(255) NOT NULL DEFAULT &#039;&#039;,
   `body` MEDIUMTEXT NOT NULL,
@@ -394,12 +394,12 @@ switch ($op) {
 ) ENGINE={engine} DEFAULT CHARSET={charset} COLLATE={collate};</code></pre></div>
 <p>The site replaces <code>{prefix}</code>, <code>{engine}</code>, <code>{charset}</code> and <code>{collate}</code> with the values of its database. In PHP the name of the table is <code>PREFIX_DB.'_notes'</code>. A later change of the structure goes into <code>sql/update.sql</code>.</p>
 
-<h2 id="optional-files"><span>Optional files</span><a class="sl-anchor" href="#optional-files" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
-<h3 id="search"><span>Search</span><a class="sl-anchor" href="#search" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h2 id="optional-files"><span>Optional files</span><a class="sl-anchor" href="#optional-files" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
+<h3 id="search"><span>Search</span><a class="sl-anchor" href="#search" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <p><code>search.php</code> returns a function that finds the records of the module. See <a href="/site-search.html#make-a-module-searchable">Make a module searchable</a>.</p>
-<h3 id="scheduler-jobs"><span>Scheduler jobs</span><a class="sl-anchor" href="#scheduler-jobs" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h3 id="scheduler-jobs"><span>Scheduler jobs</span><a class="sl-anchor" href="#scheduler-jobs" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <p><code>scheduler.php</code> declares jobs and their code. The core runs them only while the module is turned on.</p>
-<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>&lt;?php
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>&lt;?php
 if (!defined(&#039;FUNC_FILE&#039;)) die(&#039;Illegal file access&#039;);
 
 return [
@@ -411,19 +411,19 @@ return [
         }],
 ];</code></pre></div>
 <p>A job returns <code>status</code>, <code>success</code> or <code>failed</code>, and a short <code>message</code> for the list of the scheduler. The scheduler runs only the jobs on its list, so the module adds its row once, for example when its settings are saved:</p>
-<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$data = $conf[&#039;scheduler&#039;];
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$data = $conf[&#039;scheduler&#039;];
 if (!isset($data[&#039;jobs&#039;][&#039;notesclean&#039;])) {
     $data[&#039;jobs&#039;][&#039;notesclean&#039;] = getSchedulerJob(&#039;notesclean&#039;, [&#039;title&#039; =&gt; &#039;Old notes&#039;, &#039;schedule&#039; =&gt; &#039;30 3 * * *&#039;,
         &#039;priority&#039; =&gt; &#039;30&#039;, &#039;lock_timeout&#039; =&gt; &#039;300&#039;, &#039;active&#039; =&gt; &#039;1&#039;, &#039;manual&#039; =&gt; &#039;1&#039;, &#039;settings&#039; =&gt; []]);
     ksort($data[&#039;jobs&#039;]);
     setConfigFile(&#039;scheduler.php&#039;, $data);
 }</code></pre></div>
-<h3 id="a-service-of-the-api"><span>A service of the API</span><a class="sl-anchor" href="#a-service-of-the-api" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h3 id="a-service-of-the-api"><span>A service of the API</span><a class="sl-anchor" href="#a-service-of-the-api" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <p><code>api.php</code> declares actions of the REST API. See <a href="/rest-api.html">REST API</a>.</p>
-<h3 id="sections-of-the-site-builder"><span>Sections of the site builder</span><a class="sl-anchor" href="#sections-of-the-site-builder" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<h3 id="sections-of-the-site-builder"><span>Sections of the site builder</span><a class="sl-anchor" href="#sections-of-the-site-builder" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <p><code>sections/&lt;type&gt;.json</code> describes a section and <code>sections/&lt;type&gt;.html</code> draws it when the theme has no template of its own. See <a href="/custom-themes.html">Custom themes</a>.</p>
 
-<h2 id="install-and-test"><span>Install and test</span><a class="sl-anchor" href="#install-and-test" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="install-and-test"><span>Install and test</span><a class="sl-anchor" href="#install-and-test" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <ol class="sl-steps">
   <li><p>Copy the folder to <code>modules/</code> on the server.</p></li>
   <li><p>Open <span class="sl-ui"><span>Modules</span></span> in the panel. The list reports the new module, turned off.</p></li>
@@ -431,7 +431,7 @@ if (!isset($data[&#039;jobs&#039;][&#039;notesclean&#039;])) {
   <li><p>Turn the module on and open <code>/notes</code>.</p></li>
 </ol>
 
-<h2 id="rules-worth-keeping"><span>Rules worth keeping</span><a class="sl-anchor" href="#rules-worth-keeping" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h2 id="rules-worth-keeping"><span>Rules worth keeping</span><a class="sl-anchor" href="#rules-worth-keeping" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <ul>
   <li>Read input only through <code>getVar()</code>. See <a href="/security-api.html">Security API</a>.</li>
   <li>Every form that changes data carries a token and checks it on arrival.</li>
@@ -442,16 +442,12 @@ if (!isset($data[&#039;jobs&#039;][&#039;notesclean&#039;])) {
       </div>
       <footer class="sl-doc-foot">
         <nav class="sl-pager" aria-label="Previous and next page">
-          <a class="sl-pager-prev" href="/architecture.html" rel="prev">
-            <small>Previous</small><b>Architecture</b>
-          </a>
-          <a class="sl-pager-next" href="/templates.html" rel="next">
-            <small>Next</small><b>Templates</b>
-          </a>
+          <a class="sl-card" href="/architecture.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-boxes"></use></svg></span><span class="sl-card-title">Architecture</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-arrow-left"></use></svg></span><span class="sl-card-text">Previous page</span></a>
+          <a class="sl-card" href="/templates.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-file-earmark-code"></use></svg></span><span class="sl-card-title">Templates</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-arrow-right"></use></svg></span><span class="sl-card-text">Next page</span></a>
         </nav>
         <div class="sl-help">
           <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
-          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/creating-modules.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-pencil-square"></use></svg>Suggest an edit</a>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/creating-modules.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-pencil-square"></use></svg>Suggest an edit</a>
         </div>
       </footer>
     </article>
@@ -476,10 +472,10 @@ if (!isset($data[&#039;jobs&#039;][&#039;notesclean&#039;])) {
     <div>
       <h2>Community</h2>
       <ul>
-        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>GitHub</a></li>
-        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-chat-dots"></use></svg>Discussions</a></li>
-        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-youtube"></use></svg>YouTube</a></li>
-        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-twitter-x"></use></svg>X</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-github"></use></svg>GitHub</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-chat-dots"></use></svg>Discussions</a></li>
+        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-youtube"></use></svg>YouTube</a></li>
+        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-twitter-x"></use></svg>X</a></li>
       </ul>
     </div>
     <div>
@@ -499,11 +495,11 @@ if (!isset($data[&#039;jobs&#039;][&#039;notesclean&#039;])) {
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=1f0616db">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=fafbce73">
   <div class="sl-search-bar">
-    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
-    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-x-lg"></use></svg></button></form>
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-x-lg"></use></svg></button></form>
   </div>
   <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
     data-fail="The search could not load. Check your connection and try again."></p>
