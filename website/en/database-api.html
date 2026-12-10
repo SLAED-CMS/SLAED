@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-sprite="/assets/icons.svg?v=f807fe40">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS database API: queries, placeholders, transactions</title>
+<meta name="description" content="Work with the database in a SLAED CMS module: queries with placeholders, reading rows, errors, transactions and the prefix of the tables, with examples.">
+<link rel="canonical" href="https://slaed.info/database-api.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Documentation">
+<meta property="og:title" content="Database API">
+<meta property="og:description" content="Work with the database in a SLAED CMS module: queries with placeholders, reading rows, errors, transactions and the prefix of the tables, with examples.">
+<meta property="og:url" content="https://slaed.info/database-api.html">
+<meta property="og:image" content="https://slaed.info/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Documentation">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=4409dc11">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=f9f01db3" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Database API","description":"Work with the database in a SLAED CMS module: queries with placeholders, reading rows, errors, transactions and the prefix of the tables, with examples.","url":"https://slaed.info/database-api.html","inLanguage":"en","dateModified":"2026-12-10T12:48:01+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Developers","item":"https://slaed.info/architecture.html"},{"@type":"ListItem","position":3,"name":"Database API"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Skip to content</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Developers</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Documentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-rocket-takeoff"></use></svg>Get started</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Introduction</a></li>
+        <li><a href="/requirements.html">Requirements</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Web server setup</a></li>
+        <li><a href="/first-steps.html">First steps</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/features.html">Features</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-window-sidebar"></use></svg>Admin panel</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel basics</a></li>
+        <li><a href="/configuration.html">Preferences</a></li>
+        <li><a href="/site-builder.html">Site builder</a></li>
+        <li><a href="/blocks.html">Blocks</a></li>
+        <li><a href="/modules.html">Modules</a></li>
+        <li><a href="/categories.html">Categories</a></li>
+        <li><a href="/users.html">Users</a></li>
+        <li><a href="/user-groups.html">Groups and points</a></li>
+        <li><a href="/administrators.html">Administrators</a></li>
+        <li><a href="/security.html">Security</a></li>
+        <li><a href="/comments.html">Comments</a></li>
+        <li><a href="/ratings.html">Ratings</a></li>
+        <li><a href="/favorites.html">Favorites</a></li>
+        <li><a href="/additional-fields.html">Additional fields</a></li>
+        <li><a href="/language-editor.html">Language editor</a></li>
+        <li><a href="/private-messages.html">Private messages</a></li>
+        <li><a href="/mail.html">Mail and newsletters</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Database</a></li>
+        <li><a href="/logs.html">Logs</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistics</a></li>
+        <li><a href="/file-manager.html">File Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-collection"></use></svg>Content</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/writing.html">Writing</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/site-search.html">Site search</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-code-slash"></use></svg>Developers</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architecture</a></li>
+        <li><a href="/creating-modules.html">Creating modules</a></li>
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/custom-themes.html">Custom themes</a></li>
+        <li><a href="/core-functions.html">Core functions</a></li>
+        <li><a href="/database-api.html" aria-current="page">Database API</a></li>
+        <li><a href="/template-api.html">Template API</a></li>
+        <li><a href="/security-api.html">Security API</a></li>
+        <li><a href="/admin-api.html">Admin API</a></li>
+        <li><a href="/content-types.html">Content types</a></li>
+        <li><a href="/rest-api.html">REST API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg>About</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="/">Docs</a></li>
+            <li><a href="/architecture.html">Developers</a></li>
+            <li aria-current="page">Database API</li>
+          </ol>
+        </nav>
+        <h1>Database API</h1>
+        <p class="sl-lead">The core opens one connection per request and shares it as $db. Every value reaches the database as a placeholder, never inside the text of the query.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Developers</span></li>
+          <li><span class="sl-pill">3 min read</span></li>
+          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="On this page" data-parts="7">
+        <details open>
+          <summary>On this page <span class="sl-toc-count">01 / 07</span></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#the-connection" data-part="1">The connection</a>
+            </li>
+            <li><a href="#queries" data-part="2">Queries</a>
+            </li>
+            <li><a href="#reading-rows" data-part="3">Reading rows</a>
+            </li>
+            <li><a href="#errors" data-part="4">Errors</a>
+            </li>
+            <li><a href="#transactions" data-part="5">Transactions</a>
+            </li>
+            <li><a href="#tables-of-a-module" data-part="6">Tables of a module</a>
+            </li>
+            <li><a href="#see-the-queries-of-a-page" data-part="7">See the queries of a page</a>
+            </li>
+          </ol>
+        </details>
+      </nav>
+      <div class="sl-prose">
+<h2 id="the-connection"><span>The connection</span><a class="sl-anchor" href="#the-connection" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The global <code>$db</code> is an object of the class <code>Database</code> over PDO. It connects with the settings of <code>config/db.php</code> and uses real prepared statements of the server.</p>
+<p>Every table carries the prefix of the site. In PHP it is the constant <code>PREFIX_DB</code>:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>global $db;
+$result = $db-&gt;getSqlQuery(&#039;SELECT id, title FROM &#039;.PREFIX_DB.&#039;_notes WHERE id = :id&#039;, [&#039;id&#039; =&gt; $id]);</code></pre></div>
+
+<h2 id="queries"><span>Queries</span><a class="sl-anchor" href="#queries" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p><code>getSqlQuery(string $query, array $params = [])</code> runs one query and returns the result or <code>false</code>.</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>// Named placeholders
+$db-&gt;getSqlQuery(&#039;UPDATE &#039;.PREFIX_DB.&#039;_notes SET title = :title WHERE id = :id&#039;, [&#039;title&#039; =&gt; $title, &#039;id&#039; =&gt; $id]);
+
+// Positional placeholders
+$db-&gt;getSqlQuery(&#039;DELETE FROM &#039;.PREFIX_DB.&#039;_notes WHERE id = ?&#039;, [$id]);</code></pre></div>
+<ul>
+  <li>Use a named placeholder only once in a query. To compare one value twice, give it two names, such as <code>:worda</code> and <code>:wordb</code>.</li>
+  <li>A placeholder works in <code>LIMIT</code> too: <code>LIMIT :lim</code>.</li>
+  <li>A name of a table or a column cannot be a placeholder. Pick it from a fixed list in your code, never from the request.</li>
+  <li>For <code>LIKE</code>, escape <code>%</code> and <code>_</code> in the value and name the escape character. See the sample on <a href="/site-search.html#make-a-module-searchable">Site search</a>.</li>
+</ul>
+<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">Never glue a value into SQL</p><p>A value from a visitor, a setting or another table goes into the array of parameters. Gluing it into the text of the query opens the site to SQL injection.</p></div></div>
+
+<h2 id="reading-rows"><span>Reading rows</span><a class="sl-anchor" href="#reading-rows" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table"><table>
+  <thead><tr><th>Method</th><th>Returns</th></tr></thead>
+  <tbody>
+    <tr><td><code>getSqlRow($result)</code></td><td>The next row with numbered and named keys, or <code>null</code> after the last one</td></tr>
+    <tr><td><code>getSqlRows($result)</code></td><td>All rows as an array</td></tr>
+    <tr><td><code>getSqlField('title', 0, $result)</code></td><td>One field of a row, the first row by default</td></tr>
+    <tr><td><code>getSqlAffected()</code></td><td>The number of rows the last <code>INSERT</code>, <code>UPDATE</code> or <code>DELETE</code> changed</td></tr>
+    <tr><td><code>getSqlLastId()</code></td><td>The id of the last inserted row</td></tr>
+  </tbody>
+</table></div>
+<p>Read a list in a loop. The loop ends at <code>null</code>:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$result = $db-&gt;getSqlQuery(&#039;SELECT id, title FROM &#039;.PREFIX_DB.&#039;_notes ORDER BY id DESC LIMIT :lim&#039;, [&#039;lim&#039; =&gt; 20]);
+while ([$id, $title] = $db-&gt;getSqlRow($result)) {
+    $rows[] = [&#039;id&#039; =&gt; (int)$id, &#039;title&#039; =&gt; $title];
+}</code></pre></div>
+<p>One row reads by name:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$row = $db-&gt;getSqlRow($db-&gt;getSqlQuery(&#039;SELECT title, body FROM &#039;.PREFIX_DB.&#039;_notes WHERE id = :id&#039;, [&#039;id&#039; =&gt; $id]));
+if (!$row) setError(404);
+$title = $row[&#039;title&#039;];</code></pre></div>
+<p>Cast an id with <code>(int)</code> before you use it as a number.</p>
+
+<h2 id="errors"><span>Errors</span><a class="sl-anchor" href="#errors" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>A failed query returns <code>false</code>, and no exception is thrown. While <span class="sl-ui"><span>Enable error log?</span></span> is on in <a href="/logs.html#which-logs-are-kept">Logs</a>, the query and the error go to <code>error_sql.log</code>.</p>
+<ul>
+  <li><code>getSqlError()</code> returns <code>sqlstate</code>, <code>code</code> and <code>message</code> of the last error. Read it right after the <code>false</code>.</li>
+  <li><code>getSqlTwin()</code> names the unique key that refused a duplicate, error 1062, or returns an empty string.</li>
+</ul>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>if (!$db-&gt;getSqlQuery(&#039;INSERT INTO &#039;.PREFIX_DB.&#039;_notes (title, body, time) VALUES (:title, :body, NOW())&#039;, [&#039;title&#039; =&gt; $title, &#039;body&#039; =&gt; $body])) {
+    $twin = $db-&gt;getSqlTwin();
+    return $twin === &#039;title&#039; ? _NOTES_TAKEN : _ERROR;
+}
+$id = (int)$db-&gt;getSqlLastId();</code></pre></div>
+
+<h2 id="transactions"><span>Transactions</span><a class="sl-anchor" href="#transactions" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>Several writes that belong together run in one transaction, so they all happen or none does.</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>if (!$db-&gt;setSqlBegin()) return false;
+$done = $db-&gt;getSqlQuery(&#039;UPDATE &#039;.PREFIX_DB.&#039;_notes SET title = :title WHERE id = :id&#039;, [&#039;title&#039; =&gt; $title, &#039;id&#039; =&gt; $id])
+    &amp;&amp; $db-&gt;getSqlQuery(&#039;INSERT INTO &#039;.PREFIX_DB.&#039;_notes_log (nid, time) VALUES (:nid, NOW())&#039;, [&#039;nid&#039; =&gt; $id]);
+if ($done) $done = $db-&gt;setSqlCommit();
+else $db-&gt;setSqlRollback();</code></pre></div>
+<div class="sl-table"><table>
+  <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>setSqlBegin()</code></td><td>Opens a transaction. It returns <code>false</code> when one is already open.</td></tr>
+    <tr><td><code>checkSqlActive()</code></td><td>Whether a transaction is open</td></tr>
+    <tr><td><code>setSqlCommit()</code></td><td>Saves the transaction</td></tr>
+    <tr><td><code>setSqlRollback()</code></td><td>Undoes it. Safe to call with no transaction open.</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Code that may run inside a transaction of its caller asks <code>checkSqlActive()</code> first. Inside one, it uses <code>SAVEPOINT</code> instead of a transaction of its own.</li>
+  <li>The errors 1213, a deadlock, and 1020, a row changed by another request, undo the whole transaction on the server. Repeat the whole operation, never a part of it.</li>
+  <li>Keep a transaction short and send no mail and no outside request inside it.</li>
+</ul>
+
+<h2 id="tables-of-a-module"><span>Tables of a module</span><a class="sl-anchor" href="#tables-of-a-module" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>A module creates its tables from <code>sql/table.sql</code>, written with <code>{prefix}</code>, <code>{engine}</code>, <code>{charset}</code> and <code>{collate}</code>. These words work in that file and on the tab <span class="sl-ui"><span>Query</span></span> of <a href="/database.html">Database</a>, not in <code>getSqlQuery()</code>. See <a href="/creating-modules.html#tables">Creating modules</a>.</p>
+
+<h2 id="see-the-queries-of-a-page"><span>See the queries of a page</span><a class="sl-anchor" href="#see-the-queries-of-a-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The panel of debugging lists every query of a page with its time. How to turn it on is on <a href="/performance.html">Performance</a>.</p>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Previous and next page">
+          <a class="sl-pager-prev" href="/core-functions.html" rel="prev">
+            <small>Previous</small><b>Core functions</b>
+          </a>
+          <a class="sl-pager-next" href="/template-api.html" rel="next">
+            <small>Next</small><b>Template API</b>
+          </a>
+        </nav>
+        <div class="sl-help">
+          <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/database-api.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-pencil-square"></use></svg>Suggest an edit</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+      <p>A free, open source system for building websites and running them in the browser.</p>
+    </div>
+    <div>
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/admin-guide.html">Admin panel</a></li>
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/architecture.html">Developers</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Community</h2>
+      <ul>
+        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>GitHub</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-chat-dots"></use></svg>Discussions</a></li>
+        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-youtube"></use></svg>YouTube</a></li>
+        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-twitter-x"></use></svg>X</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://slaed.net/">slaed.net</a></li>
+        <li><a href="/support.html">Help and support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Released under the MIT License.</p>
+      <p>Documentation for SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=2285caf8">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
+    data-fail="The search could not load. Check your connection and try again."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Results"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+    <span><kbd>Enter</kbd> Open</span>
+    <span><kbd>Esc</kbd> Close</span>
+    <a class="sl-search-more" href="/search.html">Search page</a>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!--
+title: REST API
+nav: REST API
+head: SLAED CMS REST API: addresses, replies and your own services
+description: The REST API of SLAED CMS: addresses, the JSON envelope, error codes, limits and settings, and how a module offers a service of its own, with examples.
+summary: Addresses, the JSON envelope, error codes, limits, settings and services of modules.
+lead: The site answers JSON under /api/. A module offers its data there by declaring a service: one file with the list of its actions and one with the functions behind them.
+icon: plug
+keys: rest api, json api, api endpoint, headless cms, api versioning, rate limit, cors, api error codes, php api module
+-->
+<h2>Addresses</h2>
+<p>Every action of the API has an address of three parts: the version, the service and the action.</p>
+<sample lang="text">GET https://example.com/api/v1/system/ping</sample>
+<sample lang="json">{"ok":true,"data":{},"meta":{"id":"…","ver":"v1","ms":1.2,"now":"…"}}</sample>
+<p>Two actions of the service <code>system</code> come with every site:</p>
+<table>
+  <thead><tr><th>Action</th><th>Answers</th></tr></thead>
+  <tbody>
+    <tr><td><code>/api/v1/system/ping</code></td><td>An empty success: the API is up</td></tr>
+    <tr><td><code>/api/v1/system/schema</code></td><td>Every service with its actions, methods and parameters, built from the declarations</td></tr>
+  </tbody>
+</table>
+<p>Today the API serves public actions: data a guest may see on the site anyway. Actions for clients with a key are not part of the API yet, and an action that needs a key answers 401.</p>
+
+<h2>Replies</h2>
+<p>Every reply is a JSON envelope. <code>meta</code> carries the id of the request, the version, the time of the work in milliseconds and the time of the server.</p>
+<sample lang="json">{"ok":false,"error":{"code":"no_route","message":"Not found","details":{}},"meta":{"id":"…","ver":"v1","ms":0.4,"now":"…"}}</sample>
+<table>
+  <thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>400</td><td><code>bad_request</code></td><td>The body is not a JSON object</td></tr>
+    <tr><td>401</td><td><code>no_auth</code></td><td>The action needs a key</td></tr>
+    <tr><td>403</td><td><code>no_scope</code></td><td>The key lacks the right, or the origin of the page is not allowed</td></tr>
+    <tr><td>404</td><td><code>no_route</code></td><td>No such service, action or record</td></tr>
+    <tr><td>405</td><td><code>no_method</code></td><td>The action takes another HTTP method</td></tr>
+    <tr><td>409</td><td><code>conflict</code></td><td>The request does not fit the current state of the data</td></tr>
+    <tr><td>413</td><td><code>too_large</code></td><td>The body is larger than the action takes</td></tr>
+    <tr><td>422</td><td><code>invalid</code></td><td>A parameter is missing or wrong. <code>details.param</code> names it.</td></tr>
+    <tr><td>429</td><td><code>too_many</code></td><td>Too many requests. <code>Retry-After</code> says how many seconds to wait.</td></tr>
+    <tr><td>503</td><td><code>maintenance</code>, <code>disabled</code></td><td>The API or the service is switched off</td></tr>
+    <tr><td>500</td><td><code>internal</code></td><td>An error on the server. The reply holds no detail.</td></tr>
+  </tbody>
+</table>
+<p>The <code>message</code> is short English. A client shows its own text by the <code>code</code>.</p>
+
+<h2>Settings</h2>
+<p>The API has no section in the panel. Its switches live in <code>config/api.php</code>. After an edit, delete <code>config/local.php</code>, the compiled cache of the settings.</p>
+<table>
+  <thead><tr><th>Key</th><th>After the installation</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>active</code></td><td>1</td><td>0 turns the whole API off</td></tr>
+    <tr><td><code>maint</code></td><td>0</td><td>1 answers <code>maintenance</code> for every service but <code>system</code></td></tr>
+    <tr><td><code>off</code></td><td>empty</td><td>Services or actions turned off, such as <code>notes</code> or <code>notes/list</code></td></tr>
+    <tr><td><code>cors</code></td><td>empty</td><td>Other sites whose pages may call the API, such as <code>https://app.example.com</code></td></tr>
+    <tr><td><code>limits.flood</code>, <code>limits.burst</code></td><td>60, 30</td><td>Requests a minute from one address, and how many may come at once</td></tr>
+    <tr><td><code>limits.size</code></td><td>65536</td><td>The largest body of a request in bytes</td></tr>
+  </tbody>
+</table>
+<p>A page of your own site may always call the API. A page of another site gets 403 unless its origin is in <code>cors</code>.</p>
+
+<h2>A service of a module</h2>
+<p>A module <code>notes</code> offers the service <code>notes</code> with two files. The service works while the module is on.</p>
+<h3>The declaration</h3>
+<sample lang="php"><?php
+// modules/notes/api.php
+if (!defined('FUNC_FILE')) die('Illegal file access');
+
+return [
+    'title' => 'Notes',
+    'scopes' => [],
+    'events' => [],
+    'actions' => [
+        'list' => ['method' => 'GET', 'auth' => 'public', 'cache' => 60, 'call' => 'getNotesApiList',
+            'params' => ['limit' => ['num', 50, 'def' => 10]]],
+        'item' => ['method' => 'GET', 'auth' => 'public', 'call' => 'getNotesApiItem',
+            'params' => ['id' => ['num']]],
+    ],
+];</sample>
+<p>The file only returns the array. It runs no query and defines no function. A declaration with a wrong key is refused whole, and the reason goes to <code>error_php.log</code>.</p>
+<table>
+  <thead><tr><th>Key of an action</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>method</code></td><td><code>GET</code> or <code>POST</code></td></tr>
+    <tr><td><code>call</code></td><td>The function that answers</td></tr>
+    <tr><td><code>auth</code></td><td><code>public</code> for an action without a key. Only a <code>GET</code> action may be public, and only for data the site shows to guests.</td></tr>
+    <tr><td><code>params</code></td><td>The parameters: a type, its limit and <code>def</code> for an optional one</td></tr>
+    <tr><td><code>cache</code></td><td>Seconds a browser or a proxy may keep the reply</td></tr>
+    <tr><td><code>size</code></td><td>The largest body in bytes, when the default does not fit</td></tr>
+    <tr><td><code>reply</code></td><td><code>file</code> to send a stored file instead of JSON</td></tr>
+  </tbody>
+</table>
+<h3>Types of parameters</h3>
+<table>
+  <thead><tr><th>Type</th><th>Accepts</th><th>Limit</th></tr></thead>
+  <tbody>
+    <tr><td><code>num</code></td><td>A whole number from 0</td><td>The largest value</td></tr>
+    <tr><td><code>word</code></td><td>Latin letters, digits, <code>_</code> and <code>-</code>, up to 64 characters</td><td>A list of allowed words</td></tr>
+    <tr><td><code>text</code></td><td>A text without control characters</td><td>The largest length, 255 without it</td></tr>
+    <tr><td><code>json</code></td><td>An object or a list</td><td>—</td></tr>
+    <tr><td><code>ver</code></td><td>A version such as <code>8.0.1</code></td><td>—</td></tr>
+    <tr><td><code>hex</code></td><td>Hexadecimal digits in small letters</td><td>The exact length</td></tr>
+    <tr><td><code>host</code></td><td>A domain name</td><td>—</td></tr>
+  </tbody>
+</table>
+<p>A GET action reads its parameters from the address, a POST action from the JSON body. A parameter the action does not declare is dropped.</p>
+<h3>The handlers</h3>
+<sample lang="php"><?php
+// modules/notes/common.php
+if (!defined('FUNC_FILE')) die('Illegal file access');
+
+function getNotesApiList(array $in, ApiClient $cli): array {
+    global $db;
+    $rows = [];
+    $result = $db->getSqlQuery('SELECT id, title FROM '.PREFIX_DB.'_notes ORDER BY id DESC LIMIT :lim', ['lim' => $in['limit']]);
+    while ([$id, $title] = $db->getSqlRow($result)) {
+        $rows[] = ['id' => (int)$id, 'title' => $title];
+    }
+    return ['items' => $rows];
+}
+
+function getNotesApiItem(array $in, ApiClient $cli): array {
+    global $db;
+    $row = $db->getSqlRow($db->getSqlQuery('SELECT id, title, body FROM '.PREFIX_DB.'_notes WHERE id = :id', ['id' => $in['id']]));
+    if (!$row) throw new ApiError('no_route');
+    return ['id' => (int)$row['id'], 'title' => $row['title'], 'body' => $row['body']];
+}</sample>
+<ul>
+  <li>A handler reads only <code>$in</code>, never <code>getVar()</code> or <code>$_GET</code>. The values there have passed their types.</li>
+  <li>It returns an array, and the API wraps it in the envelope. It never prints, sends headers or stops the script.</li>
+  <li>An error is <code>throw new ApiError('&lt;code&gt;')</code> with a code from the table above.</li>
+  <li>The API loads no theme and no session, so a handler builds no HTML.</li>
+</ul>
+<p>After the upload, <code>/api/v1/system/schema</code> lists the new service, and <code>/api/v1/notes/list?limit=5</code> answers.</p>
+
+<h2>Versions</h2>
+<ul>
+  <li>An action of <code>v1</code> keeps its fields and parameters. A new field or an optional parameter may be added.</li>
+  <li>A change that would break a client becomes a new action of <code>v2</code> beside the old one.</li>
+</ul>

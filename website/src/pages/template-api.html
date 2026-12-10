@@ -1,0 +1,99 @@
+<!--
+title: Template API
+nav: Template API
+head: SLAED CMS template API: render parts, fragments and pages
+description: Render the markup of a SLAED CMS module through the theme: the methods of $tpl, names and data of templates, the layout, the pager and shared pieces.
+summary: The methods of $tpl, names and data of templates, the layout, the pager and shared fragments.
+lead: A module never prints HTML of its own. It hands data to the object $tpl, and the active theme turns the data into markup.
+icon: layers
+keys: template api, gethtmlpart, gethtmlfrag, gethtmlpage, render template php, pagination, pager, theme fragments, separation of logic and markup
+-->
+<h2>The object $tpl</h2>
+<p>The global <code>$tpl</code> renders the templates of the active theme. It reads them from <code>public/templates/&lt;theme&gt;/</code> and keeps the compiled copies in <code>storage/cache/templates/&lt;theme&gt;/</code>.</p>
+<table>
+  <thead><tr><th>Method</th><th>Renders</th></tr></thead>
+  <tbody>
+    <tr><td><code>getHtmlPart(string $name, array $data = [])</code></td><td><code>partials/&lt;name&gt;.html</code>: the body of a page or a larger part</td></tr>
+    <tr><td><code>getHtmlFrag(string $name, array $data = [])</code></td><td><code>fragments/&lt;name&gt;.html</code>: a small piece, such as a link or an alert</td></tr>
+    <tr><td><code>getHtmlSection(string $name, array $data = [], string $dir = '')</code></td><td><code>sections/&lt;name&gt;.html</code>: a section of the site builder. <code>$dir</code> names the module whose own section is the fallback.</td></tr>
+    <tr><td><code>getHtmlPage(string $name, array $data = [], string $layout = 'app')</code></td><td><code>pages/&lt;name&gt;.html</code> inside <code>layouts/&lt;layout&gt;.html</code>. <code>setFoot()</code> calls it for you.</td></tr>
+    <tr><td><code>checkTemplateFile(string $kind, string $name)</code></td><td>Nothing. It answers whether the theme has the file, such as <code>checkTemplateFile('partials', 'notes')</code>.</td></tr>
+  </tbody>
+</table>
+<sample lang="php">function notes(): void {
+    global $tpl;
+    setHead(['title' => _NOTES]);
+    echo $tpl->getHtmlPart('notes', ['title' => _NOTES, 'rows' => getNotesRows()]);
+    setFoot();
+}</sample>
+<p>The whole module around this sample is on <a href="/creating-modules.html">Creating modules</a>. The syntax inside the files is on <a href="/templates.html">Templates</a>.</p>
+
+<h2>Names</h2>
+<ul>
+  <li>A name has small Latin letters, digits and <code>-</code>: <code>notes</code>, <code>notes-view</code>.</li>
+  <li>A <code>/</code> reaches a subfolder: <code>notes/row</code> reads <code>partials/notes/row.html</code>.</li>
+  <li>A name has no extension, no <code>..</code> and no <code>/</code> at either end.</li>
+</ul>
+<p>A wrong name or a missing file returns an empty string. The line <code>[Template]</code> with the theme and the name goes to <code>error_php.log</code>. With <ui>Developer Mode?</ui> on, a warning shows in place of the missing part.</p>
+
+<h2>Data</h2>
+<ul>
+  <li>Keys are small Latin letters, digits and <code>_</code>, as the template reads them: <code>{{ title }}</code>.</li>
+  <li>A value is a string, a number, <code>true</code> or <code>false</code>, or an array. An object arrives as nothing.</li>
+  <li><code>{{ key }}</code> escapes the value. A key that holds ready markup ends in <code>_html</code> and is printed as <code>{{{ key_html }}}</code>.</li>
+  <li>Pass a list as an array and let the template walk it with <code>{% for %}</code>. Do not glue HTML in PHP.</li>
+</ul>
+<sample lang="php">$rows = [];
+while ([$id, $title] = $db->getSqlRow($result)) {
+    $rows[] = ['url' => getSeoUrl(['name' => 'notes', 'id' => (int)$id]), 'title' => $title];
+}
+echo $tpl->getHtmlPart('notes', ['rows' => $rows, 'pager_html' => getTplPager(['count' => $total, 'limit' => $limit, 'mod' => 'notes'])]);</sample>
+<note kind="danger" title="Raw output trusts you">The template prints a <code>_html</code> value as it is. Put there only markup that <code>$tpl</code>, the parser or a function of the core has made, never a text from a visitor.</note>
+
+<h2>Values for the layout</h2>
+<p><code>setFoot()</code> puts the output of the module into the layout of the theme. Two globals change what the layout gets:</p>
+<table>
+  <thead><tr><th>Global</th><th>Use</th></tr></thead>
+  <tbody>
+    <tr><td><code>$sitevars['key']</code></td><td>Adds a value for the layout or replaces one. Set it after <code>setHead()</code> and before <code>setFoot()</code>.</td></tr>
+    <tr><td><code>$sitepage</code></td><td>The name of the page template in <code>pages/</code>: <code>home</code> on the home page, <code>module</code> on every other page.</td></tr>
+  </tbody>
+</table>
+<sample lang="php">global $sitevars;
+setHead(['title' => _NOTES]);
+$sitevars['has_own_title'] = true;</sample>
+<p>On the home page, aurora prints the name of the site as the heading. With <code>has_own_title</code> it leaves that heading out, because the module prints its own.</p>
+
+<h2>The pager</h2>
+<p><code>getTplPager()</code> builds the page numbers of a list. It reads the current page from <code>?page=</code> and returns an empty string when the list fits on one page.</p>
+<table>
+  <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>count</code></td><td>The number of rows of the whole list</td></tr>
+    <tr><td><code>limit</code></td><td>Rows on a page. Without it, the number from Configuration.</td></tr>
+    <tr><td><code>mod</code></td><td>The module of the links</td></tr>
+    <tr><td><code>url_extra</code></td><td>More keys for the links, such as a category</td></tr>
+    <tr><td><code>table</code>, <code>where</code>, <code>where_params</code></td><td>Instead of <code>count</code>: the pager counts the rows itself. <code>table</code> is the name after the prefix, such as <code>_notes</code>.</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>getPageRows($conf['notes'] ?? [])</code> gives the rows on a page: the number the module saves under <code>rows</code>, or the one of <a href="/configuration.html#lists-and-live-blocks">Configuration</a>.</li>
+  <li>A page number past the last page answers 404 by itself. The module does not check it.</li>
+</ul>
+<sample lang="php">$limit = getPageRows($conf['notes'] ?? []);
+$page = getVar('get', 'page', 'num', 1);
+$result = $db->getSqlQuery('SELECT id, title FROM '.PREFIX_DB.'_notes ORDER BY id DESC LIMIT :off, :lim', ['off' => ($page - 1) * $limit, 'lim' => $limit]);</sample>
+
+<h2>Shared pieces</h2>
+<p>A module uses the pieces of the theme instead of its own markup. Then a new theme changes them for every module at once.</p>
+<table>
+  <thead><tr><th>Piece</th><th>Use</th></tr></thead>
+  <tbody>
+    <tr><td><code>{% include 'fragments/empty.html' %}</code></td><td>The empty state of a list. Keys: <code>title_text</code>, <code>text</code>, <code>icon_name</code>, and <code>act_url</code> for a button <ui>Add</ui>.</td></tr>
+    <tr><td><code>$tpl->getHtmlFrag('alert', ['type' => 'warn', 'text' => $text])</code></td><td>A message on the page. <code>text</code> is printed as markup, so pass an escaped text.</td></tr>
+    <tr><td><code>getTplTextarea()</code></td><td>The editor of the site over a stored text</td></tr>
+    <tr><td><code>getTplCategoryTrail('notes', $cid)</code></td><td>The path of categories above a record</td></tr>
+    <tr><td><code>$row += getTplEditMenu($edit, $del, $title, 'notes')</code></td><td>The menu of a moderator on a row of a list: edit, and delete as a POST with a token of <code>notes</code>. Add it only when <code>is_moder('notes')</code> answers 1. The template prints it with <code>{% include 'fragments/dial.html' with row %}</code>.</td></tr>
+    <tr><td><code>setFlash($text)</code></td><td>A message for the next page, such as after a save</td></tr>
+  </tbody>
+</table>

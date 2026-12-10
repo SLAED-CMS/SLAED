@@ -1,0 +1,86 @@
+<!--
+title: Server requirements
+nav: Requirements
+head: SLAED CMS 8.0 requirements: PHP, MySQL, web server
+description: What a server needs for SLAED CMS 8.0: PHP 8.4 with five extensions, MySQL 8.0.16+ or MariaDB 10.5.2+, Apache, LiteSpeed or nginx.
+summary: PHP 8.4, MySQL or MariaDB, a web server with readable addresses and three folders PHP can write to.
+lead: SLAED runs on ordinary hosting. Check the list below before you download it. The installer checks the same things again in its second step.
+icon: clipboard
+keys: php version, mysql version, mariadb, extensions, hosting, system requirements
+-->
+<h2>At a glance</h2>
+<table>
+  <thead><tr><th>Part</th><th>What SLAED needs</th></tr></thead>
+  <tbody>
+    <tr><td>PHP</td><td>8.4 or newer</td></tr>
+    <tr><td>PHP extensions</td><td>PDO MySQL, JSON, mbstring, GD and cURL</td></tr>
+    <tr><td>Database</td><td>MySQL 8.0.16+ or MariaDB 10.5.2+ with InnoDB</td></tr>
+    <tr><td>Encoding</td><td>utf8mb4 with the collation <code>utf8mb4_unicode_520_ci</code></td></tr>
+    <tr><td>Web server</td><td>Apache or LiteSpeed with <code>mod_rewrite</code>, or nginx</td></tr>
+    <tr><td>Folders</td><td>PHP can create files in <code>config/</code>, <code>storage/</code> and <code>uploads/</code></td></tr>
+  </tbody>
+</table>
+<p>SLAED needs no Composer, no Node.js and no command line on the server. A release holds everything the site uses.</p>
+
+<h2>PHP 8.4</h2>
+<p>SLAED uses the language features of PHP 8.4. On an older version the installer stops at its second step. Most hosts let you choose the PHP version per site in their panel.</p>
+<h3>Required extensions</h3>
+<p>The installer does not go on while one of these is missing.</p>
+<table>
+  <thead><tr><th>Extension</th><th>What the site does with it</th></tr></thead>
+  <tbody>
+    <tr><td>PDO MySQL</td><td>Access to the database</td></tr>
+    <tr><td>JSON</td><td>Configuration and answers</td></tr>
+    <tr><td>mbstring</td><td>Strings in UTF-8</td></tr>
+    <tr><td>GD</td><td>Pictures and thumbnails</td></tr>
+    <tr><td>cURL</td><td>Requests to other sites</td></tr>
+  </tbody>
+</table>
+<h3>Suggested extensions</h3>
+<p>The site works without them. Each one makes a part of it faster or stricter.</p>
+<table>
+  <thead><tr><th>Extension</th><th>Without it</th></tr></thead>
+  <tbody>
+    <tr><td>Sodium</td><td>The site checks the signature of an update in pure PHP. It takes about a tenth of a second per check.</td></tr>
+    <tr><td>Fileinfo</td><td>The upload check tells file types apart by its own rules.</td></tr>
+    <tr><td>Zip</td><td>ZIP archives and backups stay off. The installer shows a warning.</td></tr>
+    <tr><td>Zlib</td><td>GZ archives and backups stay off. The installer shows a warning.</td></tr>
+  </tbody>
+</table>
+<p>Mail over SMTP with TLS uses OpenSSL. The Sendmail transport needs the PHP function <code>proc_open</code>.</p>
+
+<h2>Database</h2>
+<p>SLAED works with MySQL 8.0.16 or newer and with MariaDB 10.5.2 or newer. The tables use InnoDB.</p>
+<p>Older versions cannot run the schema. It relies on <code>CHECK</code> constraints and on renaming columns, which arrived in these versions.</p>
+<note kind="tip" title="Choose a supported version">MySQL 8.0, MariaDB 10.5 and MariaDB 10.6 no longer get updates from their makers. Take MySQL 8.4 or MariaDB 10.11 and newer when your host offers them.</note>
+<p>The installer writes the collation <code>utf8mb4_unicode_520_ci</code>. It is the newest collation that both MySQL and MariaDB know.</p>
+<p>You need one empty database and a user with full rights on it. The installer creates the tables itself. <a href="/installation.html#create-an-empty-database">How to create the database</a></p>
+
+<h2>Web server</h2>
+<p>Every page of SLAED has a readable address, such as <code>/news/</code>. The web server must send such addresses to <code>index.php</code>. This cannot be turned off.</p>
+<ul>
+  <li><b>Apache or LiteSpeed.</b> The <code>.htaccess</code> files of the release do the work. The server needs <code>mod_rewrite</code> and <code>AllowOverride All</code>.</li>
+  <li><b>nginx.</b> Copy the <code>server</code> block from <code>nginx.conf.example</code> and change three lines.</li>
+  <li><b>Another server.</b> IIS or Caddy needs its own rule. It sends every path that is not a file or folder to <code>index.php</code>.</li>
+</ul>
+<p>The setup of each server is on the page <a href="/web-server.html">Web server setup</a>.</p>
+
+<h2>Folders PHP writes to</h2>
+<p>The site creates files in three folders of the project:</p>
+<ul>
+  <li><code>config/</code> holds the settings. The installer writes the connection to the database here.</li>
+  <li><code>storage/</code> holds the cache, the logs, the backups and the downloaded updates.</li>
+  <li><code>uploads/</code> holds the files that users and administrators upload.</li>
+</ul>
+<p>The account PHP runs under must own these folders or share a group with their owner. <a href="/web-server.html#permissions">How to set the permissions</a></p>
+
+<h2>What the installer checks</h2>
+<p>The second step of the installer, <ui>Server</ui>, shows one row per check:</p>
+<ul>
+  <li>The PHP version, with the note <ui>Required: 8.4 or newer</ui>.</li>
+  <li>Each extension from the tables above.</li>
+  <li>The three folders, with <ui>Writing allowed</ui> or the reason why PHP cannot write.</li>
+  <li>The address the site answers at, with HTTP or HTTPS.</li>
+  <li>The <ui>Document root</ui>: <code>public/</code> or the whole project.</li>
+</ul>
+<p>A failed check stops the installer. A warning lets the installation go on. <a href="/installation.html#server">The step Server in detail</a></p>

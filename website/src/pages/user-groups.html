@@ -1,0 +1,73 @@
+<!--
+title: User groups and points
+nav: Groups and points
+head: SLAED CMS user groups, ranks and points
+description: Set up user groups in SLAED CMS: a ladder of ranks earned with points, special groups you assign, colours and rank badges, the points rules and the journal.
+summary: A ladder of groups earned with points, special groups, ranks, colours and the points rules.
+lead: Groups give users a rank and a colour and can open modules and categories to some of them. Users climb a ladder of groups with points, or you put them into special groups.
+icon: award
+keys: user groups, ranks, reputation, points, karma, gamification, special group, moderators group, badges
+-->
+<h2>Two kinds of groups</h2>
+<ul>
+  <li><b>Groups by points</b> form a ladder. Users climb it on their own with the points they earn for their actions.</li>
+  <li><b>Special groups</b> are for the people you choose, such as moderators or partners. No threshold applies. Assign one in the form of the user in <ui>Users</ui>. <a href="/users.html">Users</a></li>
+</ul>
+<p>Each group has a colour and a rank. The colour paints the name of the group and the ring around the avatar. The rank is a row of 1 to 10 marks under the avatar on the forum, in comments, in the profile and in the user block.</p>
+<p>A user is on every step of the ladder whose threshold they reached. The highest step gives the rank and the colour. A special group wins over the ladder.</p>
+<note kind="info" title="0 points means no group by points">A user with 0 points is on no step, even one with the threshold 0. The first point puts them on it.</note>
+<h3>What groups can limit</h3>
+<p>One rule works everywhere: membership lets a user into a special group, the threshold into a group by points. You can limit by group:</p>
+<ul>
+  <li>a module, with <ui>Users Group</ui> in <ui>Modules</ui>;</li>
+  <li>a category, on its tab <ui>Access</ui>;</li>
+  <li>a content type, with <ui>Who may submit</ui> and <ui>Publish without review</ui>.</li>
+</ul>
+<p>The section is open only to an administrator with full access.</p>
+
+<h2>The list of groups</h2>
+<p>The tab <ui>Home</ui> shows two lists: <ui>Points ladder</ui> by threshold and <ui>Special groups</ui> by size. Each row shows the threshold, the rank, the name in its colour and a link to the members.</p>
+<p>A deleted group cannot be brought back. Its members stay on the site without it. A module that was limited to it opens to all users again.</p>
+
+<h2>Add a group</h2>
+<p>A new group comes as the next step of the ladder with the form filled in. Its threshold is one and a half times the top step, and its rank has one more mark. Only the name is left to write.</p>
+<h3>Rank</h3>
+<ul>
+  <li><ui>Ready rank</ui> offers eighteen ranks. A click copies one into <ui>Own rank</ui>.</li>
+  <li><ui>Own rank</ui> sets the icon, <ui>Marks in all</ui>, how many of them are <ui>Lit</ui> and the <ui>Rank color</ui>. <ui>Same as the group color</ui> keeps them alike.</li>
+</ul>
+<p>The preview shows the rank on a <ui>Light theme</ui> and a <ui>Dark theme</ui>. A contrast below 3:1 brings a warning: the colour would be hard to see on one of them.</p>
+<h3>Group</h3>
+<ul>
+  <li><ui>Name</ui>, required, and a short description.</li>
+  <li><ui>Group color</ui>: one of fourteen samples or <ui>Own color</ui>.</li>
+  <li><ui>Special group</ui> makes the group special and hides the threshold.</li>
+  <li><ui>Points threshold</ui>: from how many points a user joins. The hint shows where the group will stand on the ladder. Two steps cannot share a threshold.</li>
+</ul>
+
+<h2>Points</h2>
+<p>The tab <ui>Points</ui> runs the points of the whole site. <ui>To activate calculation of points of users?</ui> with <ui>No</ui> stops the rewards and hides the balance and the ladder on the site. Special groups still show.</p>
+<p>Each of the thirteen actions has three numbers:</p>
+<ul>
+  <li><ui>Points</ui>: the reward for one event, from 0 to 1000. 0 turns the reward off.</li>
+  <li><ui>Period</ui>: a window in seconds. A day is 86400.</li>
+  <li><ui>Limit</ui>: how many rewards one user gets in the period.</li>
+</ul>
+<p>Period and limit go together: both 0 for no limit, or both above 0.</p>
+<table>
+  <thead><tr><th>Actions that earn points</th></tr></thead>
+  <tbody>
+    <tr><td>Publication of a material or a topic · Comment or reply · Counted view · Counted download · Counted visit of an external link · Vote in a poll · Adding to favorites · Message or request · Recommendation of the site · Registration · Counted login · Confirmed useful report · Completed moderator action</td></tr>
+  </tbody>
+</table>
+<h3>When points come and go</h3>
+<ul>
+  <li>One event is rewarded once. A second vote in the same poll brings nothing.</li>
+  <li>A comment, a topic or a forum post earns points when it first becomes visible. A post waiting for a moderator waits for its points too.</li>
+  <li>Deleting a post takes its points back. Hiding it does not.</li>
+  <li><b>Counted login</b> brings points once a day.</li>
+  <li>Guests earn no points.</li>
+</ul>
+
+<h2>Journal</h2>
+<p>The tab <ui>Journal</ui> lists every reward, every cancellation and every correction, newest first. Filter it by user number, type and date. The rows can never be changed or deleted.</p>

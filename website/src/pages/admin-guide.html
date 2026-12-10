@@ -1,0 +1,124 @@
+<!--
+title: Admin panel basics
+nav: Panel basics
+head: SLAED CMS admin panel: menu, home, lists and keys
+description: How the admin panel of SLAED CMS works: the menu and Quick jump, the home page with the system state, lists with undo, the floating menu and the keyboard.
+summary: The menu, Quick jump, the home page, lists with undo, the floating menu and the keys of the panel.
+lead: The panel of SLAED looks and works the same in every section. Learn it once here, then each section page covers only its own settings.
+icon: window-sidebar
+keys: admin panel, dashboard, backend, control panel, quick jump, ctrl k, keyboard shortcuts, floating menu, undo
+-->
+<h2>The header and the menu</h2>
+<p>The logo in the header leads to the home page of the panel. An administrator with full access also sees the links <ui>Home</ui>, <ui>Blocks</ui>, <ui>Modules</ui>, <ui>Categories</ui>, <ui>Site</ui>, <ui>Account</ui> and <ui>Logout</ui>.</p>
+<p>The menu on the left lists every section you may open. It has three groups:</p>
+<ul>
+  <li><ui>Administrator</ui> holds the system sections.</li>
+  <li><ui>Modules</ui> holds the modules of the site.</li>
+  <li><ui>Content types</ui> holds the sections of the site with materials.</li>
+</ul>
+<p>A number on an item is the queue of that section, such as new users or comments to review. Drag an item by its icon to change the order. The order is kept in this browser.</p>
+<p>The field <ui>Find a section</ui> above the menu narrows the list as you type. <ui>Fold the menu</ui> next to it turns the menu into a narrow column of icons.</p>
+<h3>The menu of a section</h3>
+<p>The button <b>…</b> on an item opens its menu. Hover over an icon to see its name.</p>
+<ul>
+  <li><ui>Full editing</ui> opens the module in <ui>Modules</ui>.</li>
+  <li><ui>Preferences</ui> and <ui>Categories</ui> open the settings and rubrics of the module, when it has them.</li>
+  <li><ui>View on site</ui> opens the module on the site.</li>
+  <li><ui>Help</ui> opens the help of the section.</li>
+  <li><ui>Pin to the floating menu</ui> and <ui>Deactivate</ui> or <ui>Activate</ui>.</li>
+</ul>
+<p>The help of the panel is written in Russian. In another language the tab <ui>Help</ui> shows <ui>No info</ui>, and the pages of this documentation describe the sections instead.</p>
+
+<h2>Quick jump</h2>
+<p><kbd>Ctrl</kbd> + <kbd>K</kbd>, or <kbd>Cmd</kbd> + <kbd>K</kbd> on a Mac, opens the <ui>Quick jump</ui> on any screen. Type a part of a name, choose with the arrows and press <kbd>Enter</kbd>.</p>
+<ul>
+  <li><b>Actions</b>: fold the menu, switch the theme or the motion, open the options or the help.</li>
+  <li><b>Sections</b>: every section open to you.</li>
+  <li><b>Settings</b>: every field of the form on pages with the field <ui>Find a setting</ui>, such as <ui>Preferences</ui>.</li>
+</ul>
+
+<h2>Options</h2>
+<p>The button <ui>Options</ui> in the header opens your personal settings. Each one applies at once.</p>
+<table>
+  <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Theme</ui></td><td>Light, system or dark.</td></tr>
+    <tr><td><ui>Motion</ui></td><td>Turned off, the panel stops all animations. The panel does the same when your system asks to reduce motion.</td></tr>
+    <tr><td><ui>Sound</ui></td><td>Short sounds for messages and events. On by default.</td></tr>
+    <tr><td><ui>Screensaver</ui></td><td>After how many minutes of rest the panel shows its screensaver.</td></tr>
+    <tr><td><ui>Floating menu</ui> and <ui>Menu on the site</ui></td><td>Whether the floating menu shows in the panel and on the site.</td></tr>
+    <tr><td><ui>Menu position</ui></td><td>The edge of the screen for the floating menu.</td></tr>
+    <tr><td><ui>Editor</ui></td><td>The text editor you write with in the panel.</td></tr>
+  </tbody>
+</table>
+<p>The theme, the motion and the menus are stored in cookies of this browser. The editor is stored in your administrator account.</p>
+
+<h2>The home page</h2>
+<p>Messages stand at the top: a new version of SLAED, notices of the update service and the <ui>Administrator notes</ui> that all administrators see.</p>
+<p>An administrator with full access sees the <ui>System state</ui> below them. Four rings show the processor load, the memory, the disk and the hits of OPcache. A lamp sums up sixteen checks:</p>
+<table>
+  <thead><tr><th>State</th><th>When</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Stable state</ui></td><td>All checks pass.</td></tr>
+    <tr><td><ui>Needs attention</ui></td><td>Some checks give warnings.</td></tr>
+    <tr><td><ui>Failure</ui></td><td>At least one check fails.</td></tr>
+    <tr><td><ui>Lull</ui></td><td>All checks pass, but the site had fewer than 20 page views in the last hour.</td></tr>
+  </tbody>
+</table>
+<p>Click the lamp to see the list of problems with links to the sections. The page <a href="/monitoring.html">Monitoring</a> explains every ring and check.</p>
+<p>Below are the cards of the modules and the content types. A card shows who sees the module on the site: <ui>All Visitors</ui>, <ui>Registered Users Only</ui> or <ui>Only administrators</ui>. The lamp on its icon shows whether the module is on.</p>
+
+<h2>The bell and the queues</h2>
+<p>The bell in the header counts everything that waits for a decision: new users, comments and materials to review, and support requests. Hover over it to see the queues. The block <ui>Awaiting attention</ui> on the home page shows the same queues.</p>
+<p>The numbers refresh on their own, once a minute by default. While the tab is hidden, the number of new items stands in its title.</p>
+
+<h2>Lists</h2>
+<p>All lists of the panel work the same way.</p>
+<ul>
+  <li><b>Filter.</b> The fields above a list change it without a reload. The filter stays in the address, so you can bookmark it.</li>
+  <li><b>View.</b> Standard, full, compact or cards. On a phone the rows are always cards.</li>
+  <li><b>Sort.</b> Click the head of a column. Each list remembers its sort.</li>
+  <li><b>Rows per page.</b> Click the range in the pager, such as <code>1–25</code>, and pick a number.</li>
+  <li><b>Dates</b> show as relative time. Hover to see the exact time.</li>
+</ul>
+<h3>Undo instead of a question</h3>
+<p>Deleting a row or changing its status happens at once. A message with <ui>Undo</ui> and a countdown appears at the bottom. The action reaches the server after 10 seconds or when you leave the page.</p>
+<p>The panel still asks before actions that cannot be undone or touch many things. Examples are emptying or deleting database tables, deleting an administrator or a group, and stopping a newsletter.</p>
+<h3>Many rows at once</h3>
+<p>Tick the box at the end of a row. The bar <ui>Marked</ui> at the bottom offers the actions of this list, such as <ui>Activate</ui>, <ui>Deactivate</ui> or deleting. Tick the whole page, and the panel offers to mark all rows of the filter. Then it works in portions with a progress bar and a pause.</p>
+
+<h2>Forms</h2>
+<p>A form checks a field when you leave it and when you try to save. A form with errors does not leave. A summary at the top links to each wrong field, also on hidden tabs.</p>
+<p>Leaving a page with unsaved changes asks <ui>The changes are not saved. Leave without saving?</ui></p>
+
+<h2>The floating menu</h2>
+<p>A small bar at the edge of the screen. It works in the panel and on the site, where only a signed-in administrator sees it.</p>
+<ul>
+  <li>The sign of SLAED leads to the home page of the panel.</li>
+  <li><ui>This page in the panel</ui> opens the editing of the page you look at on the site.</li>
+  <li>The <ui>Site builder</ui> button.</li>
+  <li>Up to eight pinned sections.</li>
+  <li><ui>Quick jump</ui> in the panel, the queues and <ui>All panel sections</ui> on the site.</li>
+</ul>
+<p>Drag the menu by its handle to any place. From the keyboard, focus the handle and use the arrows. <kbd>Home</kbd> returns it to its edge.</p>
+
+<h2>The session</h2>
+<p>The session of an administrator ends after a time without actions. The time is set in <ui>Security › Preferences</ui>, 60 minutes by default.</p>
+<p>Two minutes before the end, the window <ui>The session is ending</ui> appears with a countdown. <ui>Extend the session</ui> starts the time again. When you sign in again, the panel opens the same section.</p>
+<note kind="warn" title="Unsaved data is lost">When the session ends, the changes of an open form are lost.</note>
+
+<h2>Keys</h2>
+<p>Keys without <kbd>Ctrl</kbd> work while the cursor is not in a field and no window is open.</p>
+<table>
+  <thead><tr><th>Keys</th><th>Where</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>Everywhere</td><td>Quick jump</td></tr>
+    <tr><td><kbd>[</kbd></td><td>Everywhere but a phone</td><td>Fold or unfold the menu</td></tr>
+    <tr><td><kbd>/</kbd></td><td>Everywhere</td><td>Go to the search field of the page</td></tr>
+    <tr><td><kbd>J</kbd>, <kbd>K</kbd></td><td>List</td><td>Next and previous row</td></tr>
+    <tr><td><kbd>X</kbd></td><td>List</td><td>Mark the row</td></tr>
+    <tr><td><kbd>E</kbd></td><td>List</td><td>Edit the row</td></tr>
+    <tr><td><kbd>←</kbd>, <kbd>→</kbd></td><td>List with pages</td><td>Previous and next page</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Window, menu on a phone</td><td>Close</td></tr>
+  </tbody>
+</table>

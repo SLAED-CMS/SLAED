@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-sprite="/assets/icons.svg?v=f807fe40">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to update SLAED CMS from the admin panel</title>
+<meta name="description" content="Update SLAED CMS from the admin panel: find a new version, download it, run a test installation, install it and roll back when something goes wrong.">
+<link rel="canonical" href="https://slaed.info/upgrade.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Documentation">
+<meta property="og:title" content="Update SLAED CMS">
+<meta property="og:description" content="Update SLAED CMS from the admin panel: find a new version, download it, run a test installation, install it and roll back when something goes wrong.">
+<meta property="og:url" content="https://slaed.info/upgrade.html">
+<meta property="og:image" content="https://slaed.info/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Documentation">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=4409dc11">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=f9f01db3" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Update SLAED CMS","description":"Update SLAED CMS from the admin panel: find a new version, download it, run a test installation, install it and roll back when something goes wrong.","url":"https://slaed.info/upgrade.html","inLanguage":"en","dateModified":"2026-12-10T11:58:59+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Updates"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Skip to content</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Get started</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Documentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-rocket-takeoff"></use></svg>Get started</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Introduction</a></li>
+        <li><a href="/requirements.html">Requirements</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Web server setup</a></li>
+        <li><a href="/first-steps.html">First steps</a></li>
+        <li><a href="/upgrade.html" aria-current="page">Updates</a></li>
+        <li><a href="/features.html">Features</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-window-sidebar"></use></svg>Admin panel</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel basics</a></li>
+        <li><a href="/configuration.html">Preferences</a></li>
+        <li><a href="/site-builder.html">Site builder</a></li>
+        <li><a href="/blocks.html">Blocks</a></li>
+        <li><a href="/modules.html">Modules</a></li>
+        <li><a href="/categories.html">Categories</a></li>
+        <li><a href="/users.html">Users</a></li>
+        <li><a href="/user-groups.html">Groups and points</a></li>
+        <li><a href="/administrators.html">Administrators</a></li>
+        <li><a href="/security.html">Security</a></li>
+        <li><a href="/comments.html">Comments</a></li>
+        <li><a href="/ratings.html">Ratings</a></li>
+        <li><a href="/favorites.html">Favorites</a></li>
+        <li><a href="/additional-fields.html">Additional fields</a></li>
+        <li><a href="/language-editor.html">Language editor</a></li>
+        <li><a href="/private-messages.html">Private messages</a></li>
+        <li><a href="/mail.html">Mail and newsletters</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Database</a></li>
+        <li><a href="/logs.html">Logs</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistics</a></li>
+        <li><a href="/file-manager.html">File Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-collection"></use></svg>Content</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/writing.html">Writing</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/site-search.html">Site search</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-code-slash"></use></svg>Developers</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architecture</a></li>
+        <li><a href="/creating-modules.html">Creating modules</a></li>
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/custom-themes.html">Custom themes</a></li>
+        <li><a href="/core-functions.html">Core functions</a></li>
+        <li><a href="/database-api.html">Database API</a></li>
+        <li><a href="/template-api.html">Template API</a></li>
+        <li><a href="/security-api.html">Security API</a></li>
+        <li><a href="/admin-api.html">Admin API</a></li>
+        <li><a href="/content-types.html">Content types</a></li>
+        <li><a href="/rest-api.html">REST API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg>About</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="/">Docs</a></li>
+            <li aria-current="page">Updates</li>
+          </ol>
+        </nav>
+        <h1>Update SLAED CMS</h1>
+        <p class="sl-lead">SLAED updates itself from the admin panel. It checks the signature of every release, backs up your site first and can roll everything back.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Get started</span></li>
+          <li><span class="sl-pill">7 min read</span></li>
+          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="On this page" data-parts="8">
+        <details open>
+          <summary>On this page <span class="sl-toc-count">01 / 08</span></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#how-a-new-version-reaches-your-site" data-part="1">How a new version reaches your site</a>
+              <ol>
+                <li><a href="#channels" data-part="1">Channels</a></li>
+              </ol>
+            </li>
+            <li><a href="#update-in-five-steps" data-part="2">Update in five steps</a>
+              <ol>
+                <li><a href="#find-the-release" data-part="2">Find the release</a></li>
+                <li><a href="#download-it" data-part="2">Download it</a></li>
+                <li><a href="#run-a-test-installation" data-part="2">Run a test installation</a></li>
+                <li><a href="#install-it" data-part="2">Install it</a></li>
+                <li><a href="#start-the-installation" data-part="2">Start the installation</a></li>
+                <li><a href="#upload-the-archive-yourself" data-part="2">Upload the archive yourself</a></li>
+              </ol>
+            </li>
+            <li><a href="#before-you-install" data-part="3">Before you install</a>
+            </li>
+            <li><a href="#what-happens-during-the-installation" data-part="4">What happens during the installation</a>
+              <ol>
+                <li><a href="#the-browser-closed-in-the-middle" data-part="4">The browser closed in the middle</a></li>
+              </ol>
+            </li>
+            <li><a href="#rollback" data-part="5">Roll back</a>
+            </li>
+            <li><a href="#compare-files" data-part="6">Compare files</a>
+            </li>
+            <li><a href="#settings-and-privacy" data-part="7">Settings and privacy</a>
+            </li>
+            <li><a href="#update-by-hand" data-part="8">Update by hand</a>
+            </li>
+          </ol>
+        </details>
+      </nav>
+      <div class="sl-prose">
+<h2 id="how-a-new-version-reaches-your-site"><span>How a new version reaches your site</span><a class="sl-anchor" href="#how-a-new-version-reaches-your-site" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>Once a day your site asks the update service at <code>slaed.net</code> for a new version. When there is one, the home page of the panel shows <span class="sl-ui"><span>Version … of SLAED CMS is available.</span></span> The link <span class="sl-ui"><span>Release notes</span></span> in the banner opens the description of the release on GitHub.</p>
+<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">A red banner means a security fix</p><p>Such a release closes vulnerabilities. Install it as soon as you can.</p></div></div>
+<p>Every release and every answer of the service is signed with the release key of SLAED. The signature is made on the computer of the project owner, not on the server. Even a hacked <code>slaed.net</code> cannot give your site a foreign release.</p>
+<h3 id="channels"><span>Channels</span><a class="sl-anchor" href="#channels" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><b>Stable</b> is for a live site. The release is already tested. This is the default.</li>
+  <li><b>Beta</b> is for a test copy of your site. It gets releases earlier, and they may still have errors. A site on Beta gets Stable releases too.</li>
+</ul>
+<p>A new release reaches sites step by step. Another site may see it a day before yours. This is not an error.</p>
+
+<h2 id="update-in-five-steps"><span>Update in five steps</span><a class="sl-anchor" href="#update-in-five-steps" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>Everything happens in <span class="sl-ui"><span>Updates</span></span>. The section is open only to an administrator with full access.</p>
+<ol class="sl-steps">
+  <li><h3 id="find-the-release"><span>Find the release</span><a class="sl-anchor" href="#find-the-release" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3><p>Press <span class="sl-ui"><span>Find updates</span></span>. The row <span class="sl-ui"><span>Version found</span></span> shows the new version.</p></li>
+  <li><h3 id="download-it"><span>Download it</span><a class="sl-anchor" href="#download-it" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3><p>Press <span class="sl-ui"><span>Download</span></span>. The site downloads the archive from <code>slaed.net</code>, checks it and unpacks it. On slow hosting the button turns into <span class="sl-ui"><span>Continue download</span></span>. Press it until the page says the version is downloaded, checked and unpacked.</p></li>
+  <li><h3 id="run-a-test-installation"><span>Run a test installation</span><a class="sl-anchor" href="#run-a-test-installation" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3><p>Press <span class="sl-ui"><span>Test installation</span></span>. It changes nothing. It shows which files change, which steps the database takes and how much space is needed.</p></li>
+  <li><h3 id="install-it"><span>Install it</span><a class="sl-anchor" href="#install-it" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3><p>Press <span class="sl-ui"><span>Install</span></span>. The page shows a <b>rollback code</b> of five groups of four characters. Write it down. The page shows it only once.</p></li>
+  <li><h3 id="start-the-installation"><span>Start the installation</span><a class="sl-anchor" href="#start-the-installation" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3><p>Press <span class="sl-ui"><span>Start the installation</span></span>. The site closes for visitors, installs the release and opens again. It usually takes from a few seconds to two minutes.</p></li>
+</ol>
+<p>At the end the site checks itself. The row <span class="sl-ui"><span>Last installation</span></span> shows one of three answers:</p>
+<ul>
+  <li><span class="sl-ui"><span>The site answers</span></span>. Everything is fine.</li>
+  <li><span class="sl-ui"><span>The site does not answer (code …)</span></span>. Go back to the previous version and ask for help.</li>
+  <li><span class="sl-ui"><span>No self-check</span></span>. Some hosting does not let a site request itself. Open your site in a new tab and look at it. Then press <span class="sl-ui"><span>All is well</span></span> or <span class="sl-ui"><span>Go back to the previous version</span></span>.</li>
+</ul>
+<h3 id="upload-the-archive-yourself"><span>Upload the archive yourself</span><a class="sl-anchor" href="#upload-the-archive-yourself" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<p>You can also download the archive yourself, for example from the release page on GitHub. Then send it with the form <span class="sl-ui"><span>Upload archive</span></span>. The form appears after <span class="sl-ui"><span>Find updates</span></span> has found a release.</p>
+<p>The site accepts the file only when it matches the archive the update service offers right now, byte for byte. A large archive may exceed the upload limits of your hosting. Then use <span class="sl-ui"><span>Download</span></span>.</p>
+
+<h2 id="before-you-install"><span>Before you install</span><a class="sl-anchor" href="#before-you-install" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li><b>Your own edits.</b> After the download, the page lists the files of the system you changed on the site. The release replaces them, and your edits are lost. Move them elsewhere first. The installation starts only with the box <span class="sl-ui"><span>Overwrite the files changed on this site</span></span> ticked.</li>
+  <li><b>Free space.</b> The window <span class="sl-ui"><span>Install</span></span> says how much space the installation needs and how much is free. When space is short, the button stays off and says how much to free.</li>
+  <li><b>Settings are safe.</b> The files in <code>config/</code> and <code>public/robots.txt</code> belong to your site. A release never replaces them. It only adds new options.</li>
+</ul>
+<div class="sl-note" data-kind="info"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Language files and themes</p><p>A release replaces the language files and the themes <code>admin</code> and <code>aurora</code> as a whole, without asking. This includes edits made in the Language editor or in the file manager. The old files stay in the backup of the installation.</p></div></div>
+
+<h2 id="what-happens-during-the-installation"><span>What happens during the installation</span><a class="sl-anchor" href="#what-happens-during-the-installation" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The installation runs in short steps, so the time limit of the hosting cannot break it. The pages of these steps are in English and have no theme of the panel.</p>
+<ol>
+  <li>The site checks the PHP version, the rights to write, the free space and the database.</li>
+  <li>The site closes. Visitors see a static page with the code 503. The scheduler runs no jobs.</li>
+  <li>The site backs up its tables in the database.</li>
+  <li>Old files move into the backup, new files take their place.</li>
+  <li>The database takes the steps of the new version. New options are added to <code>config/</code>.</li>
+  <li>The site clears its caches and opens again.</li>
+</ol>
+<h3 id="the-browser-closed-in-the-middle"><span>The browser closed in the middle</span><a class="sl-anchor" href="#the-browser-closed-in-the-middle" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<p>The installation waits at its last step, and the site stays closed. Open the address of your site with <code>?rescue</code> at the end, for example <code>https://example.com/?rescue</code>. Enter the rollback code. The arrow continues the installation. The circular arrow rolls it back.</p>
+
+<h2 id="rollback"><span>Roll back</span><a class="sl-anchor" href="#rollback" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>A rollback returns the files, the settings in <code>config/</code> and the database to their state before the installation.</p>
+<ul>
+  <li><b>On its own.</b> When a step of the installation fails, the site rolls back by itself. The row <span class="sl-ui"><span>Last rollback</span></span> shows the step and the reason.</li>
+  <li><b>With the rollback code.</b> When the panel does not open, go to <code>https://example.com/?rescue</code> and enter the code. Dashes, spaces and letter case do not matter.</li>
+  <li><b>Without the code.</b> Lost the code? Put an empty file <code>storage/update/client/rescue.now</code> on the server with FTP and open any page of the site. Access to FTP proves that you own the site, so the rollback starts at once.</li>
+</ul>
+<p>After a successful installation, the button <span class="sl-ui"><span>Go back to the previous version</span></span> returns the version that stood before it. It works while the backup of the installation is kept.</p>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Going back loses new data</p><p>Everything that changed in the database and the settings after the installation is lost: new materials, users, comments and saved settings.</p></div></div>
+
+<h2 id="compare-files"><span>Compare files</span><a class="sl-anchor" href="#compare-files" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The button <span class="sl-ui"><span>Compare files</span></span> checks the files of your site against the list of the installed release. It changes nothing and does not contact <code>slaed.net</code>. The row <span class="sl-ui"><span>Integrity</span></span> shows <span class="sl-ui"><span>Files intact</span></span> or <span class="sl-ui"><span>Findings</span></span>.</p>
+<p>The findings come in three lists:</p>
+<ul>
+  <li><b>Changed files of the system.</b> This is your edit, the edit of a developer, or a hack.</li>
+  <li><b>Missing files of the system.</b> A file of the release was deleted.</li>
+  <li><b>PHP files that no release has</b> in <code>admin/</code>, <code>core/</code>, <code>lang/</code> and <code>public/</code>. Such a file is the first sign of a hack.</li>
+</ul>
+<p>Found a foreign PHP file? Delete it. Then change the passwords of the administrators and of the database.</p>
+<p>Modules, blocks and themes of other authors are not part of the release, so they are not checked. A site installed from git has no list of files and cannot be compared.</p>
+
+<h2 id="settings-and-privacy"><span>Settings and privacy</span><a class="sl-anchor" href="#settings-and-privacy" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The tab <span class="sl-ui"><span>Preferences</span></span> of <span class="sl-ui"><span>Updates</span></span> has four settings:</p>
+<div class="sl-table"><table>
+  <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Channel</span></span></td><td>Stable or Beta.</td></tr>
+    <tr><td><span class="sl-ui"><span>Check for a new version daily</span></span></td><td>Turned off, the site asks only when you press <span class="sl-ui"><span>Find updates</span></span>.</td></tr>
+    <tr><td><span class="sl-ui"><span>Report the domain to the master</span></span></td><td>The domain helps support and personal notices. <code>localhost</code>, IP addresses and test zones are never sent.</td></tr>
+    <tr><td><span class="sl-ui"><span>Keep the backup of the last installation to go back</span></span></td><td>Turned off, the backup is deleted after a successful installation, and you cannot go back from the panel.</td></tr>
+  </tbody>
+</table></div>
+<p>The check talks only to <code>https://slaed.net</code>. It sends:</p>
+<ul>
+  <li>the <span class="sl-ui"><span>Installation ID</span></span>, 32 random characters that tell sites apart;</li>
+  <li>the version and channel of SLAED and the number of the last key change it accepted;</li>
+  <li>the PHP version, the kind and version of the database and three extensions;</li>
+  <li>the number of PHP and database errors since the last check, never their text;</li>
+  <li>the domain, unless you turned it off;</li>
+  <li>once, the version and step of a failed installation.</li>
+</ul>
+<p>Nothing else leaves the site: no content, no users and no messages. The service does not keep IP addresses in its database.</p>
+<div class="sl-note" data-kind="tip"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-lightbulb"></use></svg><div class="sl-note-body"><p class="sl-note-title">Name the Installation ID in support requests</p><p>The ID is on the home tab of <span class="sl-ui"><span>Updates</span></span> with a copy button. With it the service can answer your site with a personal notice.</p></div></div>
+
+<h2 id="update-by-hand"><span>Update by hand</span><a class="sl-anchor" href="#update-by-hand" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>You can also upload the files of a new version with FTP. This is the fallback path: only the panel checks the signature of an archive. Take the full archive only from the release page on GitHub or from <code>slaed.net</code>.</p>
+<ul>
+  <li>Never upload the folder <code>config/</code>. It holds the settings of your site.</li>
+  <li>Never upload <code>public/robots.txt</code>. It belongs to your site.</li>
+  <li>Upload <code>public/admin.php</code> under the name of your panel file. Otherwise a second entry to the panel appears under a name everyone knows.</li>
+  <li>Delete <code>public/setup.php</code> and the folder <code>setup/</code> after the upload.</li>
+  <li>The upload does not delete files the release removed. <span class="sl-ui"><span>Compare files</span></span> shows foreign PHP files afterwards. Delete them.</li>
+</ul>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Previous and next page">
+          <a class="sl-pager-prev" href="/first-steps.html" rel="prev">
+            <small>Previous</small><b>First steps</b>
+          </a>
+          <a class="sl-pager-next" href="/features.html" rel="next">
+            <small>Next</small><b>Features</b>
+          </a>
+        </nav>
+        <div class="sl-help">
+          <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/upgrade.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-pencil-square"></use></svg>Suggest an edit</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+      <p>A free, open source system for building websites and running them in the browser.</p>
+    </div>
+    <div>
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/admin-guide.html">Admin panel</a></li>
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/architecture.html">Developers</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Community</h2>
+      <ul>
+        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>GitHub</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-chat-dots"></use></svg>Discussions</a></li>
+        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-youtube"></use></svg>YouTube</a></li>
+        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-twitter-x"></use></svg>X</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://slaed.net/">slaed.net</a></li>
+        <li><a href="/support.html">Help and support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Released under the MIT License.</p>
+      <p>Documentation for SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=2285caf8">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
+    data-fail="The search could not load. Check your connection and try again."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Results"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+    <span><kbd>Enter</kbd> Open</span>
+    <span><kbd>Esc</kbd> Close</span>
+    <a class="sl-search-more" href="/search.html">Search page</a>
+  </div>
+</dialog>
+</body>
+</html>

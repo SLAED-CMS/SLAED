@@ -1,0 +1,41 @@
+<!--
+title: Feedback form
+nav: Feedback
+head: SLAED CMS feedback: the contact form and its mail
+description: Set up the contact page of SLAED CMS: the text above the form, the administrator who gets the letter, the checks of the form and how the mail arrives.
+summary: The contact page, who receives the letters, the checks of the form and the delivery through the mail queue.
+lead: The module Feedback is the contact page of the site. A visitor writes a message, and it arrives in the mailbox of the administration.
+icon: envelope-at
+keys: contact form, contact page, feedback form, contact us, email form, captcha
+-->
+<h2>Set up the page</h2>
+<p>The tab <ui>Preferences</ui> has two settings:</p>
+<ul>
+  <li><ui>Contact to all managers?</ui>: Yes adds the choice <ui>To</ui> to the form, so a visitor picks the administrator. It is on after the installation.</li>
+  <li><ui>The contact information</ui>: the text above the form, such as opening hours, a phone and an address. It is written in Markdown. <a href="/writing.html">Writing</a></li>
+</ul>
+<p>The choice <ui>To</ui> lists the administrators who turned on <ui>Reports and receive alerts?</ui> in their profile. On a site with several languages, a visitor sees the administrators of their language and those without one.</p>
+<note kind="tip" title="Split the questions">Give technical questions to one administrator and billing to another. Turn on <ui>Contact to all managers?</ui> and check that each has a working e-mail in their profile.</note>
+
+<h2>The form</h2>
+<table>
+  <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><ui>To</ui></td><td>The administrator who gets the letter. Shown only when the choice is on and someone is in it.</td></tr>
+    <tr><td><ui>Your Name</ui></td><td>Up to 25 characters</td></tr>
+    <tr><td><ui>Your E-Mail</ui></td><td>The address for the answer</td></tr>
+    <tr><td><ui>Message</ui></td><td>The text, up to 65,535 bytes</td></tr>
+  </tbody>
+</table>
+<p>For a signed-in user the form fills in the name and the address from the profile. A guest gets a captcha when it is on with <ui>Protect contact and recommend forms</ui>. <a href="/security.html">Security</a></p>
+<p>The site checks the whole form at once. If anything fails, it lists all problems and keeps what was typed.</p>
+
+<h2>The letter</h2>
+<p>When the letter is queued, the page answers <ui>Thank you, mail has been sent!</ui> and returns to the home page after 5 seconds.</p>
+<ul>
+  <li>It goes to the chosen administrator, or else to <ui>Administrator Email</ui> of the general settings.</li>
+  <li>The subject is the name of the site and the word Feedback.</li>
+  <li>The text holds the name, the e-mail and the message, then the IP address and the browser of the visitor.</li>
+  <li>The letter comes from the address of the site. The address of the visitor is set for replies, so the Reply button of your mail program writes straight to them.</li>
+</ul>
+<note kind="warn" title="The scheduler delivers the letters">The site puts the letter into the mail queue with the highest priority. The job <code>maildrain</code> sends it. If the scheduler does not run, the letters stay in the queue. <a href="/mail.html#the-queue">The mail queue</a></note>

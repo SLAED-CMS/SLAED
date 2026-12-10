@@ -1,0 +1,373 @@
+<?php
+# Author: Eduard Laas
+# 2005 - 2026 SLAED
+# License: MIT
+# Website: slaed.net
+
+# Builds the documentation site: php website/build.php writes every page, the sitemap, robots.txt and the search index
+# into website/en, the folder that goes to the server as it is
+
+const DOC_SRC = __DIR__.'/src';
+const DOC_OUT = __DIR__.'/en';
+const DOC_ICONS = '/assets/icons.svg?v=@ICONS@';
+const DOC_PACE = 220;
+const DOC_KINDS = ['tip' => 'Tip', 'info' => 'Note', 'warn' => 'Warning', 'danger' => 'Important'];
+const DOC_MARKS = ['tip' => 'lightbulb', 'info' => 'info-circle', 'warn' => 'exclamation-triangle', 'danger' => 'exclamation-octagon'];
+const DOC_JSON = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_THROW_ON_ERROR;
+
+# Escape a text for an element or an attribute
+function getSafeText(string $text): string {
+    return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+# Return the markup of one icon of the sprite
+function getIconHtml(string $name): string {
+    return '<svg class="sl-icon" aria-hidden="true"><use href="'.DOC_ICONS.'#i-'.getSafeText($name).'"></use></svg>';
+}
+
+# Return a short hash of a file, the version that makes a browser fetch it again after a change
+function getFileHash(string $file): string {
+    return substr((string)md5_file($file), 0, 8);
+}
+
+# Return the start script of every page in one line: the saved scheme and the season of the band
+function getBootText(): string {
+    $text = (string)file_get_contents(DOC_SRC.'/boot.js');
+    $text = (string)preg_replace('#/\*.*?\*/#s', '', $text);
+    return trim((string)preg_replace('#\s*\n\s*#', ' ', $text));
+}
+
+# Read a page source: the front matter of its leading comment and the body below it
+function getPageSource(string $slug): array {
+    $file = DOC_SRC.'/pages/'.$slug.'.html';
+    if (!is_file($file)) throw new RuntimeException('No page source '.$file);
+    $text = str_replace("\r\n", "\n", (string)file_get_contents($file));
+    if (!preg_match('#^<!--\n(.*?)\n-->\n#s', $text, $hit)) throw new RuntimeException('No front matter in '.$file);
+    $page = ['slug' => $slug, 'time' => (int)filemtime($file), 'body' => substr($text, strlen($hit[0]))];
+    foreach (explode("\n", $hit[1]) as $line) {
+        if (preg_match('#^([a-z]+):\s*(.*)$#', $line, $part)) $page[$part[1]] = trim($part[2]);
+    }
+    foreach (['title', 'description'] as $key) {
+        if (($page[$key] ?? '') === '') throw new RuntimeException('No '.$key.' in '.$file);
+    }
+    return $page;
+}
+
+# Collect every page in the order of the navigation, with its group, its address and its file
+function getPageList(array $site): array {
+    $list = [];
+    $more = array_map(fn (string $slug): array => ['slug' => $slug, 'group' => ''], $site['extra']);
+    foreach ($site['groups'] as $group) {
+        foreach ($group['pages'] as $slug) $more[] = ['slug' => $slug, 'group' => $group['title']];
+    }
+    foreach ($more as $item) {
+        $page = getPageSource($item['slug']);
+        $page['group'] = $item['group'];
+        $page['kind'] = $item['slug'] === 'index' ? 'home' : ($item['slug'] === '404' ? 'lost' : 'doc');
+        $page['url'] = $item['slug'] === 'index' ? '/' : '/'.$item['slug'].'.html';
+        $page['file'] = $item['slug'].'.html';
+        $page['nav'] ??= $page['title'];
+        $page['robots'] ??= '';
+        $list[$item['slug']] = $page;
+    }
+    return $list;
+}
+
+# Turn a heading into the address of its section
+function getSlugText(string $text): string {
+    $slug = strtolower(trim((string)preg_replace('#[^A-Za-z0-9]+#', '-', $text), '-'));
+    return $slug !== '' ? $slug : 'part';
+}
+
+# Return the markup of a path through the menus of the panel: every label framed, a chevron between them
+function getPathHtml(string $text): string {
+    $list = array_map(fn (string $item): string => '<span>'.trim($item).'</span>', explode('›', $text));
+    return '<span class="sl-ui">'.implode(getIconHtml('chevron-right'), $list).'</span>';
+}
+
+# Return the markup of a note: tip, info, warning or danger, with its title and text
+function getNoteHtml(string $text, string $kind, string $title): string {
+    if (!isset(DOC_KINDS[$kind])) throw new RuntimeException('Unknown note kind '.$kind);
+    $text = preg_match('#^<(?:p|ul|ol|div|pre)\b#', $text) ? $text : '<p>'.$text.'</p>';
+    $head = '<p class="sl-note-title">'.getSafeText($title !== '' ? $title : DOC_KINDS[$kind]).'</p>';
+    return '<div class="sl-note" data-kind="'.$kind.'">'.getIconHtml(DOC_MARKS[$kind]).'<div class="sl-note-body">'.$head.$text.'</div></div>';
+}
+
+# Return the markup of a card: an internal page fills the icon, the title and the text the source leaves out
+function getCardHtml(string $url, string $icon, string $title, string $text, array $list): string {
+    $page = [];
+    foreach ($list as $item) {
+        if ($item['url'] === strtok($url, '#')) $page = $item;
+    }
+    if ($page === [] && ($title === '' || $text === '')) throw new RuntimeException('A card needs a title and a text for '.$url);
+    $icon = $icon !== '' ? $icon : ($page['icon'] ?? 'file-earmark-text');
+    $title = $title !== '' ? $title : getSafeText($page['nav']);
+    $text = trim($text) !== '' ? trim($text) : getSafeText($page['summary'] ?? $page['description']);
+    $html = '<span class="sl-card-icon">'.getIconHtml($icon).'</span><span class="sl-card-title">'.$title.'</span>';
+    $html .= '<span class="sl-card-text">'.$text.'</span><span class="sl-card-go">'.getIconHtml('arrow-right').'</span>';
+    return '<a class="sl-card" href="'.getSafeText($url).'">'.$html.'</a>';
+}
+
+# Return the markup of a code sample: its language, a copy button and the escaped code
+function getSampleHtml(string $code, string $lang): string {
+    $copy = '<button class="sl-copy" type="button" data-done="Copied">'.getIconHtml('clipboard').'<span>Copy</span></button>';
+    $bar = '<div class="sl-code-bar"><span>'.getSafeText($lang !== '' ? $lang : 'text').'</span>'.$copy.'</div>';
+    return '<div class="sl-code">'.$bar.'<pre tabindex="0"><code>'.getSafeText($code).'</code></pre></div>';
+}
+
+# Turn the short tags of a page source into the markup of the site: samples, icons, menu paths, notes, cards and tables
+function getBodyHtml(string $body, array $list): string {
+    $keep = [];
+    $body = (string)preg_replace_callback('#<sample(?: lang="([a-z0-9+-]*)")?>\n?(.*?)\n?</sample>#s', function (array $hit) use (&$keep): string {
+        $keep[] = getSampleHtml($hit[2], $hit[1]);
+        return "\x01".(count($keep) - 1)."\x01";
+    }, $body);
+    $body = (string)preg_replace_callback('#<ico ([a-z0-9-]+)>#', fn (array $hit): string => getIconHtml($hit[1]), $body);
+    $body = (string)preg_replace_callback('#<ui>(.*?)</ui>#s', fn (array $hit): string => getPathHtml($hit[1]), $body);
+    $body = (string)preg_replace_callback('#<note(?: kind="([a-z]+)")?(?: title="([^"]*)")?>\s*(.*?)\s*</note>#s', function (array $hit): string {
+        return getNoteHtml($hit[3], $hit[1] !== '' ? $hit[1] : 'info', $hit[2]);
+    }, $body);
+    $body = (string)preg_replace_callback('#<card href="([^"]+)"(?: icon="([a-z0-9-]+)")?(?: title="([^"]*)")?>(.*?)</card>#s', function (array $hit) use ($list): string {
+        return getCardHtml($hit[1], $hit[2], $hit[3], $hit[4], $list);
+    }, $body);
+    $body = str_replace(['<cards>', '</cards>', '<table>', '</table>'], ['<div class="sl-cards">', '</div>', '<div class="sl-table"><table>', '</table></div>'], $body);
+    return (string)preg_replace_callback("#\x01(\\d+)\x01#", fn (array $hit): string => $keep[(int)$hit[1]], $body);
+}
+
+# Give every heading of the second and third level an address and a link to it, and collect the contents of the page
+function getHeadList(string $body): array {
+    $toc = [];
+    $seen = [];
+    $body = (string)preg_replace_callback('#<h([23])(?: id="([^"]+)")?>(.*?)</h\1>#s', function (array $hit) use (&$toc, &$seen): string {
+        $label = getPlainText($hit[3]);
+        $base = $hit[2] !== '' ? $hit[2] : getSlugText($label);
+        $id = $base;
+        for ($num = 2; isset($seen[$id]); $num++) $id = $base.'-'.$num;
+        $seen[$id] = true;
+        if ($hit[1] === '2') $toc[] = ['id' => $id, 'label' => $label, 'subs' => []];
+        elseif ($toc !== []) $toc[count($toc) - 1]['subs'][] = ['id' => $id, 'label' => $label];
+        $link = '<a class="sl-anchor" href="#'.$id.'" aria-label="Link to this section">'.getIconHtml('link-45deg').'</a>';
+        return '<h'.$hit[1].' id="'.$id.'"><span>'.$hit[3].'</span>'.$link.'</h'.$hit[1].'>';
+    }, $body);
+    return ['body' => $body, 'toc' => $toc];
+}
+
+# Return the readable text of a piece of markup, without tags and with single spaces
+function getPlainText(string $html): string {
+    $text = (string)preg_replace('#<(svg|script|style)\b.*?</\1>#s', ' ', $html);
+    $text = (string)preg_replace('#</?(?:p|li|h[1-6]|div|td|th|tr|pre|dt|dd|ul|ol|table|br)\b[^>]*>#i', ' ', $text);
+    $text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    return trim((string)preg_replace('#\s+#u', ' ', $text));
+}
+
+# Split the body of a page into its sections for the search index: the heading, its address and its text
+function getPartList(string $body, int $num): array {
+    $list = [];
+    $bits = preg_split('#(<h[23] id="[^"]+">.*?</h[23]>)#s', $body, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [];
+    for ($key = 1; $key < count($bits); $key += 2) {
+        preg_match('#<h[23] id="([^"]+)">(.*?)</h[23]>#s', $bits[$key], $hit);
+        $text = mb_substr(getPlainText($bits[$key + 1] ?? ''), 0, 1500);
+        $list[] = ['p' => $num, 'h' => getPlainText($hit[2]), 'a' => $hit[1], 'x' => $text];
+    }
+    return $list;
+}
+
+# Return the navigation: every group with its pages, the open page marked
+function getNavList(array $site, array $list, string $slug): array {
+    $nav = [];
+    foreach ($site['groups'] as $group) {
+        $items = array_map(fn (string $item): array => ['url' => $list[$item]['url'], 'label' => $list[$item]['nav'], 'here' => $item === $slug], $group['pages']);
+        $nav[] = ['title' => $group['title'], 'icon' => $group['icon'], 'items' => $items];
+    }
+    return $nav;
+}
+
+# Return the breadcrumbs of a page: the home, the group led by its first page, the page itself
+function getCrumbList(array $site, array $list, array $page): array {
+    $crumbs = [['url' => '/', 'label' => 'Docs']];
+    foreach ($site['groups'] as $group) {
+        if ($group['title'] === $page['group'] && $group['pages'][0] !== 'index') $crumbs[] = ['url' => $list[$group['pages'][0]]['url'], 'label' => $group['title']];
+    }
+    $crumbs[] = ['url' => '', 'label' => $page['nav']];
+    return $crumbs;
+}
+
+# Return the structured data of a page: the article and its breadcrumbs, the site and the software on the home page
+function getJsonData(array $site, array $page): array {
+    $org = ['@type' => 'Organization', 'name' => 'SLAED', 'url' => 'https://slaed.net/', 'logo' => $site['base'].'/assets/img/mark.svg'];
+    $soft = ['@type' => 'SoftwareApplication', 'name' => 'SLAED CMS', 'applicationCategory' => 'WebApplication', 'operatingSystem' => 'Any'];
+    $soft += ['softwareVersion' => $site['version'], 'license' => 'https://opensource.org/licenses/MIT', 'url' => 'https://slaed.net/'];
+    $data = [];
+    if ($page['kind'] === 'home') {
+        $data[] = ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => $site['name'], 'url' => $site['base'].'/', 'inLanguage' => 'en', 'publisher' => $org];
+        $offer = ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD'];
+        $need = 'PHP 8.4 or newer, MySQL 8.0.16 or newer or MariaDB 10.5.2 or newer';
+        $data[] = ['@context' => 'https://schema.org'] + $soft + ['downloadUrl' => $site['zip'], 'offers' => $offer, 'softwareRequirements' => $need, 'author' => $org];
+    } elseif ($page['kind'] === 'doc' && $page['robots'] === '') {
+        $about = ($page['type'] ?? '') === 'person' ? ['@type' => 'Person', 'name' => $page['title'], 'url' => 'https://slaed.net/'] : $soft;
+        $part = ['@type' => 'WebSite', 'name' => $site['name'], 'url' => $site['base'].'/'];
+        $data[] = ['@context' => 'https://schema.org', '@type' => 'TechArticle', 'headline' => $page['title'], 'description' => $page['description']]
+            + ['url' => $page['canonical'], 'inLanguage' => 'en', 'dateModified' => date('c', $page['time']), 'author' => $org, 'publisher' => $org]
+            + ['isPartOf' => $part, 'about' => $about];
+        $items = [];
+        foreach ($page['crumbs'] as $num => $item) {
+            $items[] = ['@type' => 'ListItem', 'position' => $num + 1, 'name' => $item['label']] + ($item['url'] !== '' ? ['item' => $site['base'].$item['url']] : []);
+        }
+        $data[] = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $items];
+    }
+    return array_map(fn (array $item): string => json_encode($item, DOC_JSON), $data);
+}
+
+# Render one page through the layout and return its markup
+function getLayoutHtml(array $site, array $page): string {
+    ob_start();
+    include DOC_SRC.'/layout.php';
+    return (string)ob_get_clean();
+}
+
+# Write the search index the site reads on the first search and return its address with a version
+function setSearchIndex(array $site, array $list): string {
+    $pages = [];
+    $parts = [];
+    $nums = [];
+    foreach ($list as $slug => $page) {
+        if ($page['robots'] !== '') continue;
+        $nums[$slug] = count($pages);
+        $pages[] = ['t' => $page['title'], 'u' => $page['url'], 'g' => $page['group'] !== '' ? $page['group'] : 'Docs', 'd' => $page['description']]
+            + ['k' => trim($page['nav'].' '.($page['keys'] ?? ''))];
+        array_push($parts, ...getPartList($page['body'], $nums[$slug]));
+    }
+    $top = array_values(array_filter(array_map(fn (string $slug): int => $nums[$slug] ?? -1, $site['top']), fn (int $num): bool => $num >= 0));
+    $json = json_encode(['pages' => $pages, 'parts' => $parts, 'top' => $top], DOC_JSON);
+    file_put_contents(DOC_OUT.'/search.json', $json);
+    return '/search.json?v='.substr(md5($json), 0, 8);
+}
+
+# Write the icon sprite with only the icons the pages and the script use, and return its version
+function setIconSprite(array $pages): string {
+    $text = (string)file_get_contents(DOC_SRC.'/icons.svg');
+    preg_match_all('#<symbol id="i-([a-z0-9-]+)".*?</symbol>#s', $text, $hits, PREG_SET_ORDER);
+    $have = [];
+    foreach ($hits as $hit) $have[$hit[1]] = $hit[0];
+    preg_match_all('#(?:\#i-|icon: \')([a-z0-9-]+)#', implode('', $pages).file_get_contents(DOC_OUT.'/assets/site.js'), $hits);
+    $used = array_unique($hits[1]);
+    $miss = array_diff($used, array_keys($have));
+    if ($miss !== []) throw new RuntimeException('No icon '.implode(', ', $miss).' in src/icons.svg');
+    $keep = array_intersect_key($have, array_flip($used));
+    ksort($keep);
+    $note = '<!-- Bootstrap Icons 1.11.3, MIT License, https://icons.getbootstrap.com -->';
+    $svg = '<svg xmlns="http://www.w3.org/2000/svg">'."\n".$note."\n".implode("\n", $keep)."\n</svg>\n";
+    file_put_contents(DOC_OUT.'/assets/icons.svg', $svg);
+    return substr(md5($svg), 0, 8);
+}
+
+# Write the sitemap of every page search engines may index
+function setSiteMap(array $list): void {
+    $rows = [];
+    foreach ($list as $page) {
+        if ($page['robots'] === '') $rows[] = '  <url><loc>'.getSafeText($page['canonical']).'</loc><lastmod>'.date('Y-m-d', $page['time']).'</lastmod></url>';
+    }
+    $head = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
+    file_put_contents(DOC_OUT.'/sitemap.xml', $head.implode("\n", $rows)."\n</urlset>\n");
+}
+
+# Write robots.txt: every page is open to crawlers and the sitemap is named
+function setRobotsFile(array $site): void {
+    file_put_contents(DOC_OUT.'/robots.txt', "User-agent: *\nAllow: /\n\nSitemap: ".$site['base']."/sitemap.xml\n");
+}
+
+# Delete the pages an earlier build wrote that no source has any more
+function deleteStaleFiles(array $list): void {
+    $keep = array_flip(array_column($list, 'file'));
+    foreach (glob(DOC_OUT.'/*.html') ?: [] as $file) {
+        if (!isset($keep[basename($file)])) unlink($file);
+    }
+}
+
+# Check every link that stays on the site: the page or the file must exist, and so must the section it points to
+function checkLinkList(array $list, array $pages): array {
+    $ids = [];
+    foreach ($list as $slug => $page) {
+        preg_match_all('# id="([^"]+)"#', $pages[$slug], $hits);
+        $ids[$page['url']] = array_flip($hits[1]);
+    }
+    $errs = [];
+    foreach ($list as $slug => $page) {
+        preg_match_all('# (?:href|src)="([^"]*)"#', $pages[$slug], $hits);
+        foreach ($hits[1] as $href) {
+            $href = html_entity_decode($href, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            if (preg_match('#^(?:https?:|mailto:|//)#', $href)) continue;
+            [$path, $frag] = array_pad(explode('#', $href, 2), 2, '');
+            $path = $path === '' ? $page['url'] : (string)strtok($path, '?');
+            if (!isset($ids[$path]) && !is_file(DOC_OUT.$path)) $errs[] = $page['url'].' -> '.$href;
+            elseif ($frag !== '' && isset($ids[$path]) && !isset($ids[$path][$frag])) $errs[] = $page['url'].' -> '.$href.' (no section)';
+        }
+    }
+    return array_values(array_unique($errs));
+}
+
+# Check what a search engine reads first: a title of up to 60 characters and a description of 70 to 160
+function checkPageMeta(array $list): array {
+    $errs = [];
+    foreach ($list as $page) {
+        if ($page['robots'] !== '') continue;
+        if (mb_strlen($page['head']) > 60) $errs[] = $page['url'].' title has '.mb_strlen($page['head']).' characters';
+        $size = mb_strlen($page['description']);
+        if ($size < 70 || $size > 160) $errs[] = $page['url'].' description has '.$size.' characters';
+    }
+    return $errs;
+}
+
+# Build the whole site and report what it wrote and what it found wrong
+function setSiteBuild(): int {
+    $site = require DOC_SRC.'/site.php';
+    $site += ['year' => date('Y'), 'boot' => getBootText()];
+    $site['css'] = '/assets/site.css?v='.getFileHash(DOC_OUT.'/assets/site.css');
+    $site['js'] = '/assets/site.js?v='.getFileHash(DOC_OUT.'/assets/site.js');
+    $list = getPageList($site);
+    foreach ($list as $slug => $page) {
+        $head = getHeadList(getBodyHtml($page['body'], $list));
+        $text = getPlainText($head['body']);
+        $page['body'] = $head['body'];
+        $page['toc'] = $page['kind'] === 'doc' && count($head['toc']) > 1 ? $head['toc'] : [];
+        $page['head'] ??= $page['title'].' · '.$site['short'];
+        $page['lead'] ??= '';
+        $page['band'] ??= $page['group'];
+        $page['canonical'] = $page['kind'] === 'lost' ? '' : $site['base'].$page['url'];
+        $page['nav'] = $page['nav'] ?: $page['title'];
+        $page['words'] = str_word_count($text);
+        $list[$slug] = $page;
+    }
+    $site['index'] = setSearchIndex($site, $list);
+    $flow = [];
+    foreach ($site['groups'] as $group) array_push($flow, ...$group['pages']);
+    $pages = [];
+    foreach ($list as $slug => $page) {
+        $at = array_search($slug, $flow, true);
+        $prev = $at !== false && $at > 0 ? $list[$flow[$at - 1]] : [];
+        $next = $at !== false && $at < count($flow) - 1 ? $list[$flow[$at + 1]] : [];
+        $page['prev'] = $page['kind'] === 'doc' && $prev !== [] ? ['url' => $prev['url'], 'label' => $prev['nav']] : [];
+        $page['next'] = $page['kind'] === 'doc' && $next !== [] ? ['url' => $next['url'], 'label' => $next['nav']] : [];
+        $page['crumbs'] = getCrumbList($site, $list, $page);
+        $page['nav'] = getNavList($site, $list, $slug);
+        $read = max(1, (int)round($page['words'] / DOC_PACE)).' min read';
+        $page['pills'] = $page['kind'] === 'doc' && $page['robots'] === '' ? [$page['group'], $read, 'Updated '.date('j M Y', $page['time'])] : [];
+        $page['edit'] = $page['kind'] === 'doc' && $page['robots'] === '' ? $site['edit'].$slug.'.html' : '';
+        $page['ld'] = getJsonData($site, $page);
+        $pages[$slug] = getLayoutHtml($site, $page);
+    }
+    $hash = setIconSprite($pages);
+    foreach ($pages as $slug => $html) {
+        $pages[$slug] = str_replace('@ICONS@', $hash, $html);
+        file_put_contents(DOC_OUT.'/'.$list[$slug]['file'], $pages[$slug]);
+    }
+    setSiteMap($list);
+    setRobotsFile($site);
+    deleteStaleFiles($list);
+    $errs = array_merge(checkLinkList($list, $pages), checkPageMeta($list));
+    foreach ($errs as $line) fwrite(STDERR, 'WARN '.$line."\n");
+    echo count($pages).' pages written to '.DOC_OUT.', '.count($errs).' warnings'."\n";
+    return $errs === [] ? 0 : 1;
+}
+
+exit(setSiteBuild());

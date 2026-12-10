@@ -1,0 +1,112 @@
+<!--
+title: Security API
+nav: Security API
+head: SLAED CMS security API: tokens, input, output and files
+description: Write a safe SLAED CMS module: form tokens against CSRF, filtered input, escaped output, rights checked on the server, the captcha and uploads through the core.
+summary: Form tokens, filtered input, escaped output, rights, the captcha and uploads.
+lead: The core carries the hard parts of security. A module stays safe when it calls them every time: a token on each form, a filter on each value and a check of rights in each handler.
+icon: shield-check
+keys: csrf token, xss, sql injection, input validation, output escaping, file upload security, captcha, access control, secure php module
+-->
+<h2>Seven rules</h2>
+<ol>
+  <li>Read the request only through <code>getVar()</code>.</li>
+  <li>Pass every value to SQL as a placeholder.</li>
+  <li>Print values through templates, which escape them.</li>
+  <li>Change data only on a POST with a token.</li>
+  <li>Check the rights of the visitor in every handler, on the server.</li>
+  <li>Take files only through the upload service of the core.</li>
+  <li>Keep secrets in <code>config/</code>, never in the code of a module.</li>
+</ol>
+
+<h2>Tokens of forms</h2>
+<p>A token proves that a form came from your site and not from a page of an attacker. Every form that changes data carries one in the hidden field <code>token</code>.</p>
+<table>
+  <thead><tr><th>Function</th><th>Use</th></tr></thead>
+  <tbody>
+    <tr><td><code>getSiteToken('notes')</code></td><td>The token of the scope <code>notes</code> for the form</td></tr>
+    <tr><td><code>checkSitePost('notes')</code></td><td>On the site: <code>true</code> only for a POST whose body carries the right token</td></tr>
+    <tr><td><code>checkAdminPost('notes')</code></td><td>In the panel: the same, and the action goes to the log of the panel</td></tr>
+  </tbody>
+</table>
+<sample lang="html"><form method="post" action="{{ action }}">
+  <input type="hidden" name="op" value="save">
+  <input type="hidden" name="token" value="{{ token }}">
+  <input type="text" name="title" required>
+  <button type="submit">{{ _SAVE }}</button>
+</form></sample>
+<sample lang="php">function save(): void {
+    if (!checkSitePost('notes')) setError(403);
+    if (!is_user()) setError(403);
+    $title = getVar('post', 'title', 'title');
+    // write, then send the visitor on
+}</sample>
+<ul>
+  <li>The token depends on the scope and on the session of the visitor. It works as long as the session lives.</li>
+  <li>Use the name of the module as the scope. A token of one scope never passes the check of another.</li>
+  <li>A link that deletes or changes something is a small form, never a GET address. <a href="/template-api.html#shared-pieces"><code>getTplEditMenu()</code></a> builds one.</li>
+  <li>A request of htmx carries the token in its body too, from the hidden field of its form.</li>
+</ul>
+
+<h2>Input</h2>
+<p><code>getVar()</code> filters each value by its type. The types are on <a href="/core-functions.html#input">Core functions</a>.</p>
+<ul>
+  <li>Take the narrowest type: <code>num</code> for an id, <code>var</code> for a key, <code>title</code> for a text.</li>
+  <li><code>raw</code> skips the filter. Check such a value yourself before you use it.</li>
+  <li>A value that fails its filter becomes the default. Test for it before you write.</li>
+</ul>
+<p>The core also reads every value of every request for patterns of known attacks, whatever the module reads. A hit leaves a line in <code>hack.log</code>. A few, such as <code>../</code> or <code>&lt;script</code> in the address, stop the request at once. What happens next is set in <a href="/security.html">Security</a>.</p>
+
+<h2>Output</h2>
+<ul>
+  <li><code>{{ value }}</code> in a template escapes the value. Use it for everything a person typed.</li>
+  <li>A text with formatting is stored as its source and turned into HTML by the parser: <code>$prs-&gt;filterContent($body, true, 'notes')</code>. The parser escapes what it does not know.</li>
+  <li>The tags <code>[usehtml]</code> and <code>[usephp]</code> work only in a text an administrator with full access wrote. The filter <code>title</code> removes them from the texts of everyone else, and the parser runs them only when you pass <code>$trust</code>.</li>
+  <li>A value inside an attribute or a URL is escaped by the template too. A URL from a visitor goes through the type <code>url</code>, which accepts only <code>http</code> and <code>https</code>.</li>
+</ul>
+
+<h2>Rights</h2>
+<p>Hide a button for those who may not press it, and check the right again in the handler. A hidden button stops nobody.</p>
+<sample lang="php">if (!is_moder('notes')) setError(403);</sample>
+<ul>
+  <li>The panel opens the section of a module only for an administrator with full access or with the rights to that module.</li>
+  <li>The site has no such gate: every handler of the page checks the rights it needs.</li>
+  <li>The functions of rights are on <a href="/core-functions.html#visitors-and-rights">Core functions</a>.</li>
+</ul>
+
+<h2>The captcha</h2>
+<p>A form of guests asks for the captcha with two calls:</p>
+<sample lang="php">// in the form
+'captcha_html' => getCaptcha('notes'),
+
+// in the handler
+if (checkCaptcha('notes')) setError(403);</sample>
+<ul>
+  <li><code>getCaptcha()</code> returns an empty string when no captcha is needed. Members never get one here.</li>
+  <li><code>checkCaptcha()</code> returns <code>true</code> when the request must stop.</li>
+  <li>A form of a module follows the switch <ui>Protect comments and content forms</ui> of <a href="/security.html#captcha">Security</a>.</li>
+</ul>
+
+<h2>Files from visitors</h2>
+<p>Take a file only through the upload service. It checks much more than the extension:</p>
+<sample lang="php">$rule = getUploadRuleData('notes');
+$res = getUploadService()->addUploadedFile($_FILES['file'] ?? [], $rule, 'notes', 'notes');
+if ($res['ok']) {
+    $path = $res['path'];
+} else {
+    $text = getUploadFailText((string)$res['error'], $rule);
+}</sample>
+<ul>
+  <li>It accepts only the extensions of the rule and only formats it can check. PHP, HTML, JavaScript and other formats a server or a browser would run are refused always.</li>
+  <li>It reads the content: the real type must match the extension, and the structure of the file must hold.</li>
+  <li>It holds the limits of the rule: size, number of files, quota and the size of a picture.</li>
+  <li>It stores the file under a new name with a random part, so a visitor never chooses the name.</li>
+</ul>
+<p>The rule is the line of the module in <code>config/uploads.php</code>. The tab <ui>Preferences</ui> of the <a href="/file-manager.html#upload-rules">File Manager</a> edits only the lines that exist, so a module writes its own line once, the way it adds a job of the scheduler.</p>
+
+<h2>Secrets</h2>
+<ul>
+  <li><code>getSecret('notes')</code> returns a key for one purpose, made from the master secret of the site. Use it to sign a value, for example with <code>hash_hmac()</code>.</li>
+  <li>A key of an outside service lives in the settings of the module, in <code>config/</code>, never in its code or its templates.</li>
+  <li>Compare tokens and signatures with <code>hash_equals()</code>, never with <code>==</code>.</li>
+</ul>

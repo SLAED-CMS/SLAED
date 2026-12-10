@@ -1,0 +1,104 @@
+<!--
+title: Monitoring
+nav: Monitoring
+head: SLAED CMS monitoring: server health, load and checks
+description: Watch the health of the server of a SLAED CMS site: processor, memory, disk, traffic, PHP, the database, security events and the checks of the lamp.
+summary: The state of the server on one page, the lamp with its checks, and the cockpit on the home page of the panel.
+lead: The section Monitoring shows the state of the server on one page: processor, memory, disk and network, PHP and the database, and security events. Look at it now and then, and a problem shows before it becomes a failure.
+icon: activity
+keys: server monitoring, server health, cpu load, memory usage, disk space, opcache, php extensions, uptime, health check
+-->
+<p>The section is open only to an administrator with full access.</p>
+
+<h2>The lamp</h2>
+<p>The cockpit <ui>Server state</ui> on top has four rings: processor, memory, disk and OPcache hits. Point at a ring to see the details. In the middle stands a lamp with a pulse. Its number is the pages of the site and the panel per minute over the last hour.</p>
+<table>
+  <thead><tr><th>Colour</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Green</td><td>All checks passed.</td></tr>
+    <tr><td>Blue</td><td>Quiet: all checks passed, but fewer than 20 pages in the hour.</td></tr>
+    <tr><td>Yellow</td><td>Something needs attention.</td></tr>
+    <tr><td>Red</td><td>A failure.</td></tr>
+  </tbody>
+</table>
+<p>Point at the lamp or press it to see the checks that fired, under <ui>Awaiting attention</ui>, the red ones first.</p>
+<h3>What the lamp checks</h3>
+<table>
+  <thead><tr><th>Check</th><th>Yellow</th><th>Red</th></tr></thead>
+  <tbody>
+    <tr><td>Processor</td><td>from 75%</td><td>from 90%</td></tr>
+    <tr><td>Memory</td><td>from 75%</td><td>from 90%</td></tr>
+    <tr><td>Disk</td><td>from 80%</td><td>from 95%</td></tr>
+    <tr><td>OPcache</td><td>off, or under 80% hits</td><td>—</td></tr>
+    <tr><td>Database connections</td><td>from 75% of <code>max_connections</code></td><td>from 90%</td></tr>
+    <tr><td>InnoDB buffer</td><td>smaller than the database</td><td>—</td></tr>
+    <tr><td>PHP memory</td><td>peak from 75% of <code>memory_limit</code></td><td>from 90%</td></tr>
+    <tr><td>Page generation</td><td>over 0.5 s on average in the hour</td><td>over 2 s</td></tr>
+    <tr><td>PHP version</td><td>its support has ended</td><td>—</td></tr>
+    <tr><td>Database and web server</td><td>the support of the database has ended</td><td>—</td></tr>
+    <tr><td>HTTPS / HTTP/2</td><td>the site is not on <code>https://</code> or not on HTTP/2</td><td>—</td></tr>
+    <tr><td>PHP extensions</td><td>a recommended one is missing</td><td>a required one is missing</td></tr>
+    <tr><td>Uptime</td><td>the server restarted less than an hour ago</td><td>—</td></tr>
+  </tbody>
+</table>
+<p>The support dates come with SLAED CMS and change with each release.</p>
+
+<h2>Live updates</h2>
+<p>The cockpit and <ui>Traffic and load</ui> update themselves while the tab is on the screen. The interval is <ui>Live blocks of the panel, seconds (10–300)</ui> in <a href="/configuration.html#lists-and-live-blocks">Preferences</a>, 10 seconds by default. <ui>Pause</ui> stops one part of the page, <ui>Resume</ui> brings fresh data at once.</p>
+<p><ui>Traffic and load</ui> shows the outgoing and incoming traffic, the processor and the memory: now, the peak and the average. Its chart keeps 30 points.</p>
+
+<h2>The windows</h2>
+<table>
+  <thead><tr><th>Window</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Server and PHP</ui></td><td>The system, the web server, HTTPS, the settings of PHP and OPcache</td></tr>
+    <tr><td><ui>Software</ui></td><td>The versions of SLAED CMS, PHP, the database and the web server</td></tr>
+    <tr><td><ui>OPcache</ui></td><td>Whether OPcache works, how many scripts it keeps and how often it finds them ready</td></tr>
+    <tr><td><ui>Database and request</ui></td><td>The server, the size, the connections and how much of the InnoDB buffer the database takes</td></tr>
+    <tr><td><ui>Security</ui></td><td>The last 24 hours: failed panel logins, the last log event and database errors</td></tr>
+    <tr><td><ui>Storage</ui></td><td>The size of uploads, backups, logs and cache, and the date of the last backup</td></tr>
+    <tr><td><ui>Disk</ui></td><td>Used and free space, with <ui>Low on space</ui> under 10% free</td></tr>
+    <tr><td><ui>Limits</ui></td><td>The memory limit, the time limit and the upload sizes of PHP</td></tr>
+    <tr><td><ui>Site</ui></td><td>The largest upload, whether the site is open, whether statistics, the newsletter and the cache are on, and the number of news and files</td></tr>
+    <tr><td><ui>PHP extensions</ui></td><td><ui>Required by SLAED</ui>, <ui>Recommended</ui>, <ui>Other loaded</ui> and <ui>Off</ui></td></tr>
+  </tbody>
+</table>
+<p>A line the server did not report shows <ui>No info</ui>.</p>
+<table>
+  <thead><tr><th>Group</th><th>Extensions</th></tr></thead>
+  <tbody>
+    <tr><td>Required by SLAED</td><td>ctype, curl, filter, gd, json, mbstring, PDO, pdo_mysql, session</td></tr>
+    <tr><td>Recommended</td><td>dom, fileinfo, intl, OPcache, openssl, Phar, sodium, zip, zlib</td></tr>
+  </tbody>
+</table>
+<note kind="warn" title="Watch the logs and the cache">If their folders grow fast, clear the cache in <a href="/configuration.html#optimization">Preferences</a> and delete old logs in <a href="/logs.html">Logs</a>. Otherwise they fill the quota of the hosting.</note>
+
+<h2>The cockpit on the home page</h2>
+<p>The home page of the panel has its own cockpit, <ui>System state</ui>. Its rings are the same, but its lamp checks SLAED itself with 16 checks. Each line of its panel leads to the place where you fix the cause.</p>
+<table>
+  <thead><tr><th>Check</th><th>Yellow</th><th>Red</th></tr></thead>
+  <tbody>
+    <tr><td>Folder protection</td><td>no self-check for a day, or an unclear answer</td><td>a service folder is open to the web</td></tr>
+    <tr><td>Setup file</td><td><code>setup.php</code> is in the root of the site</td><td>—</td></tr>
+    <tr><td>PHP, site and file errors</td><td>from 1 a day</td><td>from 100 a day</td></tr>
+    <tr><td>Database errors</td><td>from 1 a day</td><td>from 10 a day</td></tr>
+    <tr><td>Disk</td><td>over 75% used</td><td>under 10% free</td></tr>
+    <tr><td>Backup</td><td>older than its limit, or backups are off</td><td>no backup at all</td></tr>
+    <tr><td>Failed logins</td><td>from 20 failed panel logins a day</td><td>—</td></tr>
+    <tr><td>Security events</td><td>from 1 a day</td><td>—</td></tr>
+    <tr><td>Scheduler</td><td>a job is late by more than an hour</td><td>—</td></tr>
+    <tr><td>HTTPS</td><td>the address of the site is not on <code>https://</code></td><td>—</td></tr>
+    <tr><td>OPcache</td><td>off</td><td>—</td></tr>
+    <tr><td>PHP version</td><td>below 8.5.0</td><td>—</td></tr>
+    <tr><td>Mail</td><td>a letter waits in the queue over an hour</td><td>—</td></tr>
+    <tr><td>Updates</td><td>a new release is out</td><td>the release fixes security</td></tr>
+  </tbody>
+</table>
+<p>A backup or a self-check that has not run yet on a new site shows a blue mark, waiting for the first run. It is not a failure.</p>
+
+<h2>Notes for administrators</h2>
+<p>With <ui>Activate the editor of the Department of information?</ui> on in <a href="/configuration.html#panel">Preferences</a>, the tab <ui>Help</ui> of the section holds your own notes: hosting contacts, maintenance steps, paths to logs. The notes are kept for the language of the panel.</p>
+<note kind="danger" title="Not a place for passwords">Every administrator with full access sees these notes.</note>
+
+<h2>On shared hosting</h2>
+<p>The site reads the processor, the network and the disk from the system: the files of <code>/proc/</code> on Linux, one PowerShell call on Windows. Shared hosting often closes <code>/proc/</code>. The processor and network charts then stay at 0%. It is a limit of the hosting, not an error of the site.</p>

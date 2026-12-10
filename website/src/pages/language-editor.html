@@ -1,0 +1,51 @@
+<!--
+title: Language editor
+nav: Language editor
+head: SLAED CMS language editor: translate the interface
+description: Translate the texts of the SLAED CMS interface in the panel: edit language constants of the site and the panel, add new ones and use machine translation.
+summary: Translate and edit the texts of the site and the panel, add constants, use machine translation.
+lead: Every button, message and label of SLAED CMS is a language constant. The Language editor changes and translates them in the browser, without editing PHP files.
+icon: translate
+keys: translation, localization, language files, language constants, multilingual interface, translate admin panel, mymemory
+-->
+<h2>Six languages out of the box</h2>
+<p>SLAED CMS speaks English, German, French, Polish, Russian and Ukrainian. The site and the panel use the same language files. The section is open only to an administrator with full access.</p>
+<note kind="info" title="Content in several languages">The editor translates the interface only. For materials in another language, turn on the multilingual site in <ui>Preferences</ui>. Then create a category with its <ui>Language</ui> and add the materials to it. <a href="/configuration.html#localization">Localization</a></note>
+
+<h2>The list</h2>
+<p>The tab <ui>Home</ui> lists the core, named <ui>System</ui>, and every module with its own page on the site. The menu <b>…</b> of a row offers up to two kinds of <ui>Full editing</ui>:</p>
+<ul>
+  <li>the texts of the panel of the module, or of the whole panel for <ui>System</ui>;</li>
+  <li>the texts the visitors of the site see, or the common texts of the site for <ui>System</ui>.</li>
+</ul>
+<p>A missing action means the module has no such texts.</p>
+
+<h2>Translate</h2>
+<p>The editor shows the constants by the alphabet, page by page. Each constant has its name and one field per language.</p>
+<ul>
+  <li><ui>Language constant</ui> is the name the code uses, such as <code>_ACCESS</code>.</li>
+  <li>The button <b>OK</b> beside a language asks the service MyMemory for a translation from the source language. Your browser sends the text there. The translation reaches the files only after <ui>Save</ui>.</li>
+  <li><ui>Save</ui> writes the page into all language files of the module.</li>
+</ul>
+<note kind="warn" title="Save before you turn the page">A jump to another page of constants does not save the fields.</note>
+<p>An empty field never erases a translation. The file keeps the text, and the form warns about it. A line break inside a value is removed, because a constant is one line.</p>
+<h3>Add a constant</h3>
+<p>Open the last page of constants. Empty boxes for new constants stand after the last one. Write a name of Latin letters, digits and <code>_</code>, usually with <code>_</code> first, such as <code>_MYTEXT</code>. Fill in the texts and press <ui>Save</ui>.</p>
+<p>A changed name writes a new constant, and the old one stays in the files. Constants cannot be deleted here.</p>
+
+<h2>Preferences</h2>
+<ul>
+  <li><ui>API-Key</ui>: your key of MyMemory. The button <b>OK</b> works without it too. MyMemory decides how much it translates for free each day.</li>
+  <li><ui>Language, which will be used translation</ui>: the source language of machine translation.</li>
+  <li><ui>The number of new fields of linguistic constants</ui>: empty boxes on the last page, 5 by default.</li>
+  <li><ui>Constants per page</ui>: 100 by default. More can hit the limits of the server for one form.</li>
+</ul>
+
+<h2>Updates replace language files</h2>
+<p>An update replaces the language files of the core, the panel and the modules of a release as a whole. This is how corrected translations reach your site.</p>
+<ul>
+  <li>Your edits of these files are lost with an update. The backup of the installation keeps the old files while it exists, so you can copy your edits back.</li>
+  <li><ui>Compare files</ui> on the page of updates shows an edited language file as changed. This is expected.</li>
+  <li>An update never touches the language files of your own modules.</li>
+</ul>
+<p>A yellow warning in the editor reminds you of this. <a href="/upgrade.html">Updates</a></p>

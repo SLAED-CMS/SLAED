@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-sprite="/assets/icons.svg?v=f807fe40">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS features: content, site builder, panel, security</title>
+<meta name="description" content="What SLAED CMS can do: content types, a visual site builder, Markdown, readable addresses, signed updates, built-in statistics, a scheduler and a REST API.">
+<link rel="canonical" href="https://slaed.info/features.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Documentation">
+<meta property="og:title" content="SLAED CMS features">
+<meta property="og:description" content="What SLAED CMS can do: content types, a visual site builder, Markdown, readable addresses, signed updates, built-in statistics, a scheduler and a REST API.">
+<meta property="og:url" content="https://slaed.info/features.html">
+<meta property="og:image" content="https://slaed.info/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Documentation">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=4409dc11">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=f9f01db3" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SLAED CMS features","description":"What SLAED CMS can do: content types, a visual site builder, Markdown, readable addresses, signed updates, built-in statistics, a scheduler and a REST API.","url":"https://slaed.info/features.html","inLanguage":"en","dateModified":"2026-12-10T13:17:56+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Features"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Skip to content</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Get started</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Documentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-rocket-takeoff"></use></svg>Get started</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Introduction</a></li>
+        <li><a href="/requirements.html">Requirements</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Web server setup</a></li>
+        <li><a href="/first-steps.html">First steps</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/features.html" aria-current="page">Features</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-window-sidebar"></use></svg>Admin panel</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel basics</a></li>
+        <li><a href="/configuration.html">Preferences</a></li>
+        <li><a href="/site-builder.html">Site builder</a></li>
+        <li><a href="/blocks.html">Blocks</a></li>
+        <li><a href="/modules.html">Modules</a></li>
+        <li><a href="/categories.html">Categories</a></li>
+        <li><a href="/users.html">Users</a></li>
+        <li><a href="/user-groups.html">Groups and points</a></li>
+        <li><a href="/administrators.html">Administrators</a></li>
+        <li><a href="/security.html">Security</a></li>
+        <li><a href="/comments.html">Comments</a></li>
+        <li><a href="/ratings.html">Ratings</a></li>
+        <li><a href="/favorites.html">Favorites</a></li>
+        <li><a href="/additional-fields.html">Additional fields</a></li>
+        <li><a href="/language-editor.html">Language editor</a></li>
+        <li><a href="/private-messages.html">Private messages</a></li>
+        <li><a href="/mail.html">Mail and newsletters</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Database</a></li>
+        <li><a href="/logs.html">Logs</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistics</a></li>
+        <li><a href="/file-manager.html">File Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-collection"></use></svg>Content</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/writing.html">Writing</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/site-search.html">Site search</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-code-slash"></use></svg>Developers</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architecture</a></li>
+        <li><a href="/creating-modules.html">Creating modules</a></li>
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/custom-themes.html">Custom themes</a></li>
+        <li><a href="/core-functions.html">Core functions</a></li>
+        <li><a href="/database-api.html">Database API</a></li>
+        <li><a href="/template-api.html">Template API</a></li>
+        <li><a href="/security-api.html">Security API</a></li>
+        <li><a href="/admin-api.html">Admin API</a></li>
+        <li><a href="/content-types.html">Content types</a></li>
+        <li><a href="/rest-api.html">REST API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg>About</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="/">Docs</a></li>
+            <li aria-current="page">Features</li>
+          </ol>
+        </nav>
+        <h1>SLAED CMS features</h1>
+        <p class="sl-lead">An overview of what SLAED CMS does out of the box. Each part links to its own page with the details.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Get started</span></li>
+          <li><span class="sl-pill">3 min read</span></li>
+          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="On this page" data-parts="12">
+        <details open>
+          <summary>On this page <span class="sl-toc-count">01 / 12</span></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#content-of-any-kind" data-part="1">Content of any kind</a>
+            </li>
+            <li><a href="#the-site-builder" data-part="2">The Site builder</a>
+            </li>
+            <li><a href="#markdown-for-every-text" data-part="3">Markdown for every text</a>
+            </li>
+            <li><a href="#readable-addresses" data-part="4">Readable addresses</a>
+            </li>
+            <li><a href="#updates-from-the-panel" data-part="5">Updates from the panel</a>
+            </li>
+            <li><a href="#themes" data-part="6">Themes</a>
+            </li>
+            <li><a href="#the-panel" data-part="7">The panel</a>
+            </li>
+            <li><a href="#built-in-tools" data-part="8">Built-in tools</a>
+            </li>
+            <li><a href="#security" data-part="9">Security</a>
+            </li>
+            <li><a href="#community" data-part="10">Community</a>
+            </li>
+            <li><a href="#languages" data-part="11">Languages</a>
+            </li>
+            <li><a href="#for-developers" data-part="12">For developers</a>
+            </li>
+          </ol>
+        </details>
+      </nav>
+      <div class="sl-prose">
+<h2 id="content-of-any-kind"><span>Content of any kind</span><a class="sl-anchor" href="#content-of-any-kind" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>News, pages, files, a gallery, questions and answers live in one module, <span class="sl-ui"><span>Content</span></span>. Each section of the site is a <b>content type</b> with its own list, card, rubrics and rules.</p>
+<ul>
+  <li>A site starts with 16 types from ready profiles.</li>
+  <li>The panel creates more types from a profile or from scratch. A type can be cloned, exported and imported.</li>
+  <li>A material has one of five states: <span class="sl-ui"><span>Draft</span></span>, <span class="sl-ui"><span>Waiting for review</span></span>, <span class="sl-ui"><span>Published</span></span>, <span class="sl-ui"><span>Disabled</span></span> or <span class="sl-ui"><span>In the trash</span></span>.</li>
+  <li>A material can be published on a date in the future.</li>
+  <li>Files attach to a material by role: a cover, a gallery, a download.</li>
+</ul>
+<p><a href="/content.html">Content and content types</a></p>
+
+<h2 id="the-site-builder"><span>The Site builder</span><a class="sl-anchor" href="#the-site-builder" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The <span class="sl-ui"><span>Site builder</span></span> sets up the look of the site without HTML. You see the page in the middle and change it on the right.</p>
+<ul>
+  <li>It edits the sections of pages, two menus, the header, the footer and the side blocks.</li>
+  <li>Every change goes into a draft. Visitors see it only after <span class="sl-ui"><span>Publish</span></span>.</li>
+  <li>Ready pages, such as a landing page or a contact page, are one click away.</li>
+  <li>The history keeps the last ten publications. Any of them can go back into the draft.</li>
+</ul>
+<p><a href="/site-builder.html">How the Site builder works</a></p>
+
+<h2 id="markdown-for-every-text"><span>Markdown for every text</span><a class="sl-anchor" href="#markdown-for-every-text" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>Texts are written in Markdown by the rules of CommonMark and GitHub Flavored Markdown. Tables, task lists and strikethrough work as on GitHub. A few SLAED tags do what Markdown cannot, such as tabs or text only signed-in users see. <a href="/writing.html">Writing with Markdown</a></p>
+
+<h2 id="readable-addresses"><span>Readable addresses</span><a class="sl-anchor" href="#readable-addresses" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>Every page has one readable address, such as <code>/files/modules</code>. Any other form of the same address leads to it with one permanent redirect 301. The address of a deleted page answers 410.</p>
+<p>The address of a material comes from its title when you publish it. When you change it later, the old address keeps leading to the page.</p>
+
+<h2 id="updates-from-the-panel"><span>Updates from the panel</span><a class="sl-anchor" href="#updates-from-the-panel" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The panel finds, downloads and installs releases. Each release is signed, and the site checks the signature before it uses a single file.</p>
+<p>The installation backs up the database and the files first. When a step fails, the site rolls everything back by itself. <a href="/upgrade.html">How updates work</a></p>
+
+<h2 id="themes"><span>Themes</span><a class="sl-anchor" href="#themes" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li><b>aurora</b> is the theme of the site.</li>
+  <li><b>admin</b> is the theme of the panel.</li>
+</ul>
+<p>Both have a light, a dark and a system mode. Both respect the setting of the system to reduce motion. <a href="/custom-themes.html">Themes</a></p>
+
+<h2 id="the-panel"><span>The panel</span><a class="sl-anchor" href="#the-panel" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li><kbd>Ctrl</kbd> + <kbd>K</kbd> opens the <span class="sl-ui"><span>Quick jump</span></span> to any section, action or setting.</li>
+  <li>The bell shows what waits for a decision: new users, comments and materials to review.</li>
+  <li>A floating menu with your pinned sections works in the panel and on the site.</li>
+  <li>Almost everything works from the keyboard.</li>
+</ul>
+<p><a href="/admin-guide.html">Panel basics</a></p>
+
+<h2 id="built-in-tools"><span>Built-in tools</span><a class="sl-anchor" href="#built-in-tools" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table"><table>
+  <thead><tr><th>Section</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/scheduler.html">Scheduler</a></td><td>Runs background jobs: mail, newsletters, scheduled publication, the sitemap, backups and checks.</td></tr>
+    <tr><td><a href="/statistics.html">Statistics</a></td><td>Web analytics without external scripts. It counts visits in files, not in the database.</td></tr>
+    <tr><td><a href="/monitoring.html">Monitoring</a></td><td>The state of the server and the site.</td></tr>
+    <tr><td><a href="/mail.html">Mail</a></td><td>Newsletters, the mail queue, dead addresses and the transport of outgoing mail.</td></tr>
+    <tr><td><a href="/logs.html">Logs</a></td><td>Events of the system and every login attempt.</td></tr>
+    <tr><td><a href="/file-manager.html">File Manager</a></td><td>Files of the modules, system files and upload rules.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="security"><span>Security</span><a class="sl-anchor" href="#security" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li>The panel lives at a random address that the installer creates.</li>
+  <li>The captcha ALTCHA works on the site itself, without external services.</li>
+  <li>Visitors can sign in with Google and Microsoft.</li>
+  <li>The site checks every hour that nothing outside <code>public/</code> is open to the web.</li>
+  <li>Too many failed logins close the login for 15 minutes.</li>
+</ul>
+<p><a href="/security.html">Security settings</a></p>
+
+<h2 id="community"><span>Community</span><a class="sl-anchor" href="#community" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li><b>Points</b> reward users for their actions. Groups by points form a ladder that users climb on their own.</li>
+  <li><b>Ratings</b> from 1 to 5 with their own rules.</li>
+  <li><b>Additional fields</b> add your own fields to the forms of the site without code.</li>
+  <li><b>Favorites</b> let users bookmark materials and forum topics.</li>
+  <li>A <b>forum</b>, <b>surveys</b>, <b>private messages</b> and <b>comments</b>.</li>
+</ul>
+
+<h2 id="languages"><span>Languages</span><a class="sl-anchor" href="#languages" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The site and the panel speak six languages: English, German, French, Polish, Russian and Ukrainian. The <span class="sl-ui"><span>Language editor</span></span> changes any text of the interface from the panel. <a href="/language-editor.html">Language editor</a></p>
+
+<h2 id="for-developers"><span>For developers</span><a class="sl-anchor" href="#for-developers" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li>PHP 8.4 code with typed functions and a database layer on PDO with prepared statements.</li>
+  <li>A REST API at <code>/api/v1/</code> with a live schema. Modules add their own services.</li>
+  <li>A template engine that escapes every value it prints by default.</li>
+  <li>No Composer dependencies at runtime.</li>
+</ul>
+<p><a href="/architecture.html">How SLAED is built</a></p>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Previous and next page">
+          <a class="sl-pager-prev" href="/upgrade.html" rel="prev">
+            <small>Previous</small><b>Updates</b>
+          </a>
+          <a class="sl-pager-next" href="/admin-guide.html" rel="next">
+            <small>Next</small><b>Panel basics</b>
+          </a>
+        </nav>
+        <div class="sl-help">
+          <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/features.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-pencil-square"></use></svg>Suggest an edit</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+      <p>A free, open source system for building websites and running them in the browser.</p>
+    </div>
+    <div>
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/admin-guide.html">Admin panel</a></li>
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/architecture.html">Developers</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Community</h2>
+      <ul>
+        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>GitHub</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-chat-dots"></use></svg>Discussions</a></li>
+        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-youtube"></use></svg>YouTube</a></li>
+        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-twitter-x"></use></svg>X</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://slaed.net/">slaed.net</a></li>
+        <li><a href="/support.html">Help and support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Released under the MIT License.</p>
+      <p>Documentation for SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=2285caf8">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
+    data-fail="The search could not load. Check your connection and try again."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Results"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+    <span><kbd>Enter</kbd> Open</span>
+    <span><kbd>Esc</kbd> Close</span>
+    <a class="sl-search-more" href="/search.html">Search page</a>
+  </div>
+</dialog>
+</body>
+</html>

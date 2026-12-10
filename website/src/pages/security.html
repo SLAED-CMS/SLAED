@@ -1,0 +1,108 @@
+<!--
+title: Security
+nav: Security
+head: SLAED CMS security: bans, panel lock, OAuth and captcha
+description: Protect a SLAED CMS site: ban addresses and users, lock the panel to your IP, add a second password, set up Google and Microsoft sign-in, tune the captcha.
+summary: Bans, panel access by IP, a second password, OAuth keys, attack protection and the captcha.
+lead: The section Security bans visitors, locks the panel, keeps the keys of sign-in through Google and Microsoft and sets the protection against attacks and spam.
+icon: shield-lock
+keys: security settings, ban ip, block user, cidr, admin ip whitelist, http authentication, oauth setup, google client id, microsoft entra, captcha, altcha, brute force, rename admin.php
+-->
+<h2>What works without settings</h2>
+<ul>
+  <li><b>Queries with parameters.</b> Every query to the database passes values apart from the SQL.</li>
+  <li><b>Form tokens.</b> Every form and every action that changes data carries a token.</li>
+  <li><b>Login limit.</b> 5 wrong attempts with one name, or 30 with any names, close the sign-in from that address for 15 minutes. This works with the captcha off too.</li>
+  <li><b>Request check.</b> A request with clear signs of an attack, such as <code>../</code>, <code>&lt;script</code> or <code>php://</code>, is stopped. Words like <code>SELECT</code> only leave a line in the attack log.</li>
+  <li><b>Directory protection.</b> The job <code>selfcheck</code> checks every hour that only <code>public/</code> is open to the web. <a href="/web-server.html#check-the-result">Check the result</a></li>
+</ul>
+<p>The section has the tabs <ui>Blocking</ui>, <ui>Access</ui>, <b>OAuth</b> and <ui>Preferences</ui>. It is open only to an administrator with full access.</p>
+
+<h2>Blocking</h2>
+<p>A ban closes the whole site to a visitor. They see <ui>Access on a site is forbidden to you!</ui>, the time left and the reason. The tab has two lists, <ui>IP addresses</ui> and <ui>Users</ui>, each with its form below.</p>
+<h3>Ban addresses</h3>
+<ul>
+  <li>One address, such as <code>203.0.113.7</code>, or a whole range in CIDR, such as <code>203.0.113.0/24</code>.</li>
+  <li>Several addresses at once, separated by commas, spaces or new lines.</li>
+  <li><ui>Hash a browser</ui> narrows the ban to one browser on that address. The attack log records the hash.</li>
+  <li><ui>The reason of blocking</ui> is optional.</li>
+</ul>
+<p>An address or a range that covers your own address is never saved, so you cannot lock yourself out. A ban with the reason <ui>Attempt of breaking</ui> was added by the automatic ban.</p>
+<h3>Ban users</h3>
+<p>Enter the <ui>Nickname</ui> and a reason. The ban works while the visitor is signed in with that name. A letter can tell the user: <code>[time]</code> becomes the time left and <code>[info]</code> the reason.</p>
+<h3>How long a ban lasts</h3>
+<p>The period is set in days, 30 by default. The site also puts a cookie into the browser of a banned visitor for the whole period. While it lives, that browser is refused from any address and with any name. Deleting the ban does not remove the cookie.</p>
+
+<h2>Access to the panel</h2>
+<note kind="danger" title="These settings can lock you out">Check every value before you save.</note>
+<ul>
+  <li><ui>Allowed administrator IP ranges (CIDR)</ui>: the panel opens only from these addresses, such as <code>198.51.100.7</code> or <code>203.0.113.0/24</code>.</li>
+  <li><ui>Trusted proxy addresses (CIDR)</ui>: only for a site behind a reverse proxy or a CDN. Without them, all visitors look like one address, and the login limit and bans hit everyone at once.</li>
+  <li><ui>Additional login of manager</ui> and <ui>Additional password of manager</ui>: a second lock. The browser asks for them in its own window before the form of the panel.</li>
+</ul>
+<p>The site keeps the second login and password in a form that cannot be read back. Once set, the fields disappear from the form.</p>
+<h3>If you are locked out</h3>
+<p>Open <code>config/security.php</code> on the server:</p>
+<ul>
+  <li>to remove the second lock, write <code>'login' => ''</code> and <code>'password' => ''</code>;</li>
+  <li>to remove the IP lock, write <code>'admin_ip' => ''</code>.</li>
+</ul>
+<p>Then delete <code>config/local.php</code>. It is a compiled cache of the settings, and the site builds it again.</p>
+
+<h2>Sign-in with Google and Microsoft</h2>
+<p>The tab <b>OAuth</b> holds the switches and the keys. The keys are stored in <code>config/oauth.php</code> and never reach the logs.</p>
+<ol class="sl-steps">
+  <li>
+    <h3>Copy the return address</h3>
+    <p>The service sends a visitor back to this address after the sign-in. It must match exactly and work over HTTPS:</p>
+    <sample lang="text">https://example.com/index.php?name=account&op=oauth</sample>
+  </li>
+  <li>
+    <h3>Get the keys from Google</h3>
+    <p>In the Google Cloud console create a project. Fill in the <b>OAuth consent screen</b> with the type External. Then open <b>Credentials › Create Credentials › OAuth client ID</b>, choose <b>Web application</b> and paste the return address into <b>Authorized redirect URIs</b>. Copy the Client ID and the Client Secret.</p>
+  </li>
+  <li>
+    <h3>Get the keys from Microsoft</h3>
+    <p>In Microsoft Entra open <b>App registrations › New registration</b>. Choose accounts in any organization and personal Microsoft accounts. Set the <b>Redirect URI</b> to the platform Web with the return address. The <b>Application (client) ID</b> is the Client ID. Create a secret in <b>Certificates &amp; secrets</b> and copy its value at once.</p>
+  </li>
+  <li>
+    <h3>Turn it on</h3>
+    <p>Set <ui>Activate OAuth authorization via external services?</ui> and <ui>Activate sign-in via Google?</ui> or Microsoft to <ui>Yes</ui>. Paste both keys and press <ui>Save</ui>.</p>
+  </li>
+  <li>
+    <h3>Check it</h3>
+    <p>Open the site in a private window. The sign-in form shows <ui>Sign in via</ui> with the button of the service.</p>
+  </li>
+</ol>
+<note kind="warn" title="The Client Secret is a password">Never publish it or send it by mail. If it leaks, create a new one at the provider and paste it here.</note>
+
+<h2>Preferences</h2>
+<h3>System</h3>
+<ul>
+  <li><ui>PHP error messages</ui>: keep <ui>No</ui> on a live site. An error text reveals paths and the build of the site.</li>
+  <li><ui>Name of the file to enter the administration department</ui>: a new name for <code>admin.php</code> without <code>.php</code>. The site renames the file itself. Bots that scan for panels no longer find it.</li>
+  <li><ui>Administrator session idle limit, in minutes</ui>: 60 by default. Two minutes before the end the panel offers <ui>Extend the session</ui>.</li>
+  <li><ui>Regenerate site secret key</ui>: a new master secret. All open forms stop working, so reload them.</li>
+</ul>
+<h3>Attack protection</h3>
+<ul>
+  <li><b>Links in GET and POST</b>: a link in a request leaves a line in the attack log. The request passes.</li>
+  <li><ui>To block attacking?</ui>: bans the address for a day after a stopped request.</li>
+  <li><ui>To inform on attacks on E-Mail?</ui> and <ui>To inform on the forbidden actions on E-Mail?</ui>: at most one letter an hour to the administrator e-mail.</li>
+  <li><ui>Cookies for the blocked visitors</ui>: the name of the cookie of a ban.</li>
+</ul>
+<h3>Captcha</h3>
+<p>The captcha is ALTCHA. It runs on your own site with a small proof of work, without Google or any outside service. After the installation it is on, and both sign-ins ask for it after failed attempts.</p>
+<table>
+  <thead><tr><th>Setting</th><th>Values</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Enable captcha</ui></td><td>The main switch</td></tr>
+    <tr><td><ui>Protect registration</ui>, <ui>Protect contact and recommend forms</ui>, <ui>Protect comments and content forms</ui></td><td>Only guests solve it there. Signed-in users never do.</td></tr>
+    <tr><td><ui>Captcha at user login</ui>, <ui>Captcha at administrator login</ui></td><td><ui>Never</ui>, <ui>After failed attempts</ui> (three within 15 minutes from one address) or <ui>Always</ui></td></tr>
+    <tr><td><ui>Look</ui></td><td><ui>Hidden</ui> takes no room: the form sends itself after about a second. <ui>Visible</ui> shows a box with a tick.</td></tr>
+    <tr><td><ui>Difficulty</ui></td><td><ui>Low</ui>, <ui>Normal</ui> or <ui>High</ui></td></tr>
+    <tr><td><ui>Challenge lifetime (seconds)</ui></td><td>600 by default. A form open longer is sent again.</td></tr>
+  </tbody>
+</table>
+<note kind="info" title="Content-Security-Policy">The captcha loads its worker from your own domain, so a strict policy like <code>default-src 'self'</code> needs nothing more. Only if your policy sets <code>worker-src</code>, add <code>'self'</code> to it.</note>
+<p>The folder <code>storage/captcha</code> must be writable. The window <ui>Captcha</ui> warns when it is not.</p>

@@ -1,0 +1,164 @@
+<!--
+title: Custom themes
+nav: Custom themes
+head: Make a SLAED CMS theme: files, tokens and the site builder
+description: Make your own SLAED CMS theme: copy aurora, change the design tokens, keep the files the core needs, add a theme hook and sections for the site builder.
+summary: Copy aurora, change the tokens, keep the required files and add sections for the site builder.
+lead: A theme is a folder in public/templates/. The quickest way to a theme of your own is a copy of aurora with new colours, fonts and sizes.
+icon: palette
+keys: custom theme, theme development, css variables, design tokens, dark mode, light-dark, theme.json, site builder sections, theme hook
+-->
+<note kind="warn" title="Do not edit aurora itself">An update replaces the files of the themes <code>aurora</code> and <code>admin</code>. A theme in a folder of its own stays as it is.</note>
+
+<h2>Make a theme</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Copy aurora</h3>
+    <p>Copy <code>public/templates/aurora</code> to a new folder, such as <code>public/templates/harbor</code>. The name of the folder is the name of the theme.</p>
+  </li>
+  <li>
+    <h3>Set its version</h3>
+    <p>Open <code>theme.json</code> and give the theme a version of its own. Leave <code>api</code> as it is: it names the version of the rules of themes that the theme meets.</p>
+    <sample lang="json">{
+    "api": "8.0",
+    "version": "1.0.0"
+}</sample>
+  </li>
+  <li>
+    <h3>Change the design</h3>
+    <p>Edit the block <code>:root</code> at the top of <code>assets/css/base.css</code>, down to the line <code>/* --- end tokens --- */</code>. See <a href="#colours-fonts-and-sizes">Colours, fonts and sizes</a>.</p>
+  </li>
+  <li>
+    <h3>Turn it on</h3>
+    <p>Choose the theme in <ui>Configuration</ui>, field <ui>Theme</ui>. Members can pick it in their profile when the section <a href="/users.html">Users</a> allows it.</p>
+  </li>
+</ol>
+
+<h2>What a theme must have</h2>
+<p>The core accepts a folder as a theme only when it holds these files:</p>
+<table>
+  <thead><tr><th>File</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><code>theme.json</code> with <code>api</code> and <code>version</code></td><td>The manifest of the theme</td></tr>
+    <tr><td><code>assets/css/base.css</code>, <code>assets/css/theme.css</code></td><td>The tokens and the components</td></tr>
+    <tr><td><code>assets/vendor/bootstrap-icons/css/bootstrap-icons.min.css</code> and <code>css/fonts/bootstrap-icons.woff2</code></td><td>The icons</td></tr>
+    <tr><td><code>images/avatars/system/user.svg</code>, <code>guest.svg</code>, <code>deleted.svg</code></td><td>The avatars of a member without a picture, a guest and a deleted account</td></tr>
+    <tr><td>The folder <code>images/avatars/presets/</code></td><td>The avatars members can choose</td></tr>
+    <tr><td><code>assets/editors/&lt;editor&gt;/skin.css</code> and the partials of the editors</td><td>The look of each editor that asks for one</td></tr>
+  </tbody>
+</table>
+<p>Members never see a folder that lacks one of them. When the theme of the site lacks one, the site still uses it and writes the missing files to its error log.</p>
+
+<h2>The folders of a theme</h2>
+<sample lang="text">templates/harbor/
+  theme.json       the manifest
+  index.php        optional: data for the templates
+  assets/
+    css/           base.css, theme.css and any other sheet
+    js/            scripts of the theme
+    vendor/        libraries, such as the icons
+    editors/       skins of the editors
+  images/          logos, avatars, pictures
+  sound/           optional: the sounds of the theme
+  layouts/         the frames of pages
+  pages/           the bodies of pages
+  partials/        larger parts
+  fragments/       small pieces
+  sections/        optional: sections of the site builder
+  places.json      optional: parts, menus and zones of blocks
+  presets.json     optional: ready pages of the site builder</sample>
+<p>A theme stands alone. It never includes a template or loads a file of another theme. The syntax of the templates is on <a href="/templates.html">Templates</a>.</p>
+
+<h2>Colours, fonts and sizes</h2>
+<p><code>base.css</code> starts with the fonts in <code>@font-face</code> and the block <code>:root</code>. The block holds the tokens: custom properties such as <code>--sl-bg</code>, <code>--sl-layout-container</code> and the colours of buttons and texts. Everything below the line <code>/* --- end tokens --- */</code> is the reset and the styles of elements.</p>
+<sample lang="css">:root {
+  color-scheme: light dark;
+  --sl-layout-container: 1320px;
+  --sl-bg: light-dark(#ffffff, #111827);
+  --sl-surface: light-dark(#f8f9fb, #151d2b);
+}</sample>
+<ul>
+  <li>A colour is written as <code>light-dark(light, dark)</code>. The switch of the colour scheme of the site picks one of the two.</li>
+  <li><code>theme.css</code> holds the components and reads only tokens, so a new colour or size is a change of one token.</li>
+  <li>Every <code>.css</code> file in <code>assets/css/</code> and every <code>.js</code> file in <code>assets/js/</code> is added to every page, after the files of <ui>Styles and scripts</ui> in <a href="/configuration.html">Configuration</a>.</li>
+</ul>
+<note kind="tip" title="See a change at once">The address of every style and script carries the version of its content. After you upload a changed file, save any setting in the panel, and the address changes. While you work on a theme, turn on <ui>Developer Mode?</ui> in Configuration.</note>
+
+<h2>Data for templates</h2>
+<p>A theme may bring <code>index.php</code>. The core loads it for the active theme and calls up to three functions in it:</p>
+<table>
+  <thead><tr><th>Function</th><th>When</th></tr></thead>
+  <tbody>
+    <tr><td><code>getThemeHeadVars()</code></td><td>Before the page of the site opens</td></tr>
+    <tr><td><code>getThemeFootVars()</code></td><td>Before the page of the site closes</td></tr>
+    <tr><td><code>getAdminHeadVars()</code></td><td>Before a page of the panel, in a theme of the panel</td></tr>
+  </tbody>
+</table>
+<p>Each returns an array, and its keys become values of the layout:</p>
+<sample lang="php"><?php
+if (!defined('FUNC_FILE')) die('Illegal file access');
+
+function getThemeHeadVars(): array {
+    return [
+        'season' => date('n') == 12 ? 'sl-winter' : '',
+    ];
+}</sample>
+<p>The layout then prints <code>{{ season }}</code>. Keep the hook small: no <code>echo</code>, no writes to the database, no <code>setHead()</code> and no routing.</p>
+
+<h2>Sections of the site builder</h2>
+<p>The <a href="/site-builder.html">site builder</a> places the sections a theme describes. Four kinds of files describe them, and a new theme copies all of them:</p>
+<table>
+  <thead><tr><th>File</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td><code>sections/&lt;type&gt;.json</code></td><td>The description of one type of section</td></tr>
+    <tr><td><code>sections/&lt;type&gt;.html</code></td><td>Its template</td></tr>
+    <tr><td><code>places.json</code></td><td>The parts of the theme, its menus and its zones of blocks</td></tr>
+    <tr><td><code>presets.json</code></td><td>The ready pages</td></tr>
+  </tbody>
+</table>
+<p>Aurora describes 17 types of sections and 13 ready pages. A theme without these files shows no sections and no parts in the builder.</p>
+<h3>A description</h3>
+<p>This is the section Text of aurora. The labels are constants of the panel, written with their <code>_</code>:</p>
+<sample lang="json">{
+    "title": "_TEXT",
+    "note": "_LAYOUT_TEXT_INFO",
+    "icon": "file-text",
+    "group": "base",
+    "order": 4,
+    "frame": true,
+    "fields": [
+        {"key": "title", "label": "_TITLE", "type": "text"},
+        {"key": "lead", "label": "_LAYOUT_LEAD", "type": "text"},
+        {"key": "icon", "label": "_ICON", "type": "icon", "tab": "look"},
+        {"key": "body", "label": "_TEXT", "type": "markdown"}
+    ],
+    "make": {
+        "title": "_LAYOUT_TEXT_TITLE",
+        "lead": "",
+        "icon": "file-text",
+        "body": "_LAYOUT_TEXT_BODY"
+    }
+}</sample>
+<table>
+  <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>title</code>, <code>note</code>, <code>icon</code></td><td>The card of the type in the library of the builder</td></tr>
+    <tr><td><code>group</code></td><td><code>base</code>, <code>media</code>, <code>content</code>, <code>trust</code>, <code>contact</code> or <code>master</code></td></tr>
+    <tr><td><code>order</code></td><td>The place of the card in its group</td></tr>
+    <tr><td><code>frame</code></td><td>Draw the head of the section with its title, lead and icon</td></tr>
+    <tr><td><code>fields</code></td><td>The fields: <code>key</code>, <code>label</code>, <code>type</code>, and <code>tab</code> <code>look</code> for the tab of the look</td></tr>
+    <tr><td><code>items</code></td><td>An optional list, such as the cards of a price table</td></tr>
+    <tr><td><code>make</code></td><td>The values of a new section</td></tr>
+  </tbody>
+</table>
+<p>The types of fields are <code>text</code>, <code>textarea</code>, <code>email</code>, <code>date</code>, <code>url</code>, <code>int</code>, <code>bool</code>, <code>select</code>, <code>markdown</code>, <code>code</code>, <code>file</code>, <code>focus</code>, <code>icon</code>, <code>tone</code>, <code>video</code>, <code>page</code>, <code>point</code>, <code>nodetype</code>, <code>noderef</code> and <code>blockref</code>. A field <code>markdown</code> reaches the template as <code>&lt;key&gt;_html</code>, ready to print.</p>
+<h3>The template of a section</h3>
+<sample lang="html"><div class="sl-entry-content sl-sec-md"{% if is_build %} data-sl-md="body"{% endif %}>
+  {{{ body_html }}}
+</div></sample>
+<p><code>is_build</code> is set while the page is open in the builder. The marks <code>data-sl-text</code> and <code>data-sl-md</code> let the editor type in place. A visitor never gets them.</p>
+<p>A module may bring sections of its own in <code>modules/&lt;name&gt;/sections/</code>. A template of the theme with the same name wins.</p>
+
+<h2>After an update</h2>
+<p>An update never touches a theme of your own. A new release may add a fragment that the core expects. Compare your theme with the new <code>aurora</code> after an update and copy the new files.</p>
+<p>To edit the files of a theme on the server without SFTP, use the tab <ui>Theme</ui> of the <a href="/file-manager.html#theme-files">File Manager</a>.</p>

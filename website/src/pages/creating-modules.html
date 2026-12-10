@@ -1,0 +1,240 @@
+<!--
+title: Creating modules
+nav: Creating modules
+head: Create a SLAED CMS module: files, page, panel and texts
+description: Write a module for SLAED CMS step by step: its folder and files, the page of the site, the section of the panel, settings, texts in six languages and tables.
+summary: The folder of a module, its page, its section of the panel, settings, texts and tables.
+lead: A module is a folder in modules/. This page builds a small module of notes step by step, with the same files and calls the shipped modules use.
+icon: box-seam
+keys: create module, cms module development, php module, module structure, admin section, language constants, module settings, scheduler job, module table
+-->
+<h2>The files of a module</h2>
+<p>The site finds a module by its folder. The folder needs <code>index.php</code> or <code>admin/index.php</code>, every other file is optional.</p>
+<table>
+  <thead><tr><th>File</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td><code>index.php</code></td><td>The page of the site</td></tr>
+    <tr><td><code>lang/en.php</code> and the other languages</td><td>The texts of the page</td></tr>
+    <tr><td><code>admin/index.php</code></td><td>The section of the panel</td></tr>
+    <tr><td><code>admin/lang/en.php</code> and the other languages</td><td>The texts of the section</td></tr>
+    <tr><td><code>admin/info/en.md</code></td><td>The help on the tab <ui>Help</ui> of the section</td></tr>
+    <tr><td><code>sql/table.sql</code>, <code>sql/update.sql</code></td><td>The tables and later changes of their structure</td></tr>
+    <tr><td><code>search.php</code></td><td>The records for the search of the site</td></tr>
+    <tr><td><code>scheduler.php</code></td><td>Jobs of the scheduler</td></tr>
+    <tr><td><code>api.php</code></td><td>A service of the REST API</td></tr>
+    <tr><td><code>sections/</code></td><td>Sections for the site builder</td></tr>
+  </tbody>
+</table>
+<p>Name the folder in lower-case Latin letters, such as <code>notes</code>. The name is the key <code>name</code> of every request and the start of the address of the module.</p>
+
+<h2>The page of the site</h2>
+<p>The core includes <code>modules/notes/index.php</code> when a request names the module. The file runs in the global scope, so it sees <code>$op</code> and the shared objects.</p>
+<sample lang="php"><?php
+if (!defined('MODULE_FILE')) {
+    header('Location: ../../index.php');
+    exit;
+}
+
+function notes(): void {
+    global $db, $tpl;
+    $id = getVar('get', 'id', 'num', 0);
+    if ($id) {
+        note($id);
+        return;
+    }
+    setHead(['title' => _NOTES, 'kind' => 'collection']);
+    $rows = [];
+    $result = $db->getSqlQuery('SELECT id, title, time FROM '.PREFIX_DB.'_notes ORDER BY time DESC LIMIT 20');
+    while ([$nid, $title, $time] = $db->getSqlRow($result)) {
+        $rows[] = ['url' => getSeoUrl(['name' => 'notes', 'id' => $nid]), 'title' => $title, 'time' => $time];
+    }
+    echo $tpl->getHtmlPart('notes', ['title' => _NOTES, 'rows' => $rows]);
+    setFoot();
+}
+
+function note(int $id): void {
+    global $db, $tpl, $prs;
+    $row = $db->getSqlRow($db->getSqlQuery('SELECT title, body FROM '.PREFIX_DB.'_notes WHERE id = :id', ['id' => $id]));
+    if (!$row) setError(404);
+    setHead(['title' => $row['title'], 'kind' => 'article']);
+    echo $tpl->getHtmlPart('notes-view', ['title' => $row['title'], 'body_html' => $prs->filterContent($row['body'], true, 'notes')]);
+    setFoot();
+}
+
+switch ($op) {
+    default: notes(); break;
+}</sample>
+<ul>
+  <li>The guard stops a direct call of the file.</li>
+  <li><code>switch ($op)</code> picks the function. The default branch is the home of the module.</li>
+  <li><code>setHead()</code> takes the title and the kind of the page, and builds the head and the meta tags of search engines from them. <code>setFoot()</code> closes the page.</li>
+  <li><code>setError(404)</code> answers with the page Not found and stops.</li>
+</ul>
+<p>A text that users write is shown through the parser with <code>safe</code> set to <code>true</code>. The keys of <code>setHead()</code> and the parser are on <a href="/core-functions.html">Core functions</a>.</p>
+
+<h3>The templates of the page</h3>
+<p>PHP passes data and the theme writes the HTML. The two templates of the sample live in the theme of the site: <code>templates/aurora/partials/notes.html</code> and <code>partials/notes-view.html</code>.</p>
+<sample lang="html"><h1 class="sl-title">{{ title }}</h1>
+{% if rows %}
+<ul class="sl-list">
+  {% for row in rows %}
+  <li><a href="{{ row.url }}">{{ row.title }}</a></li>
+  {% endfor %}
+</ul>
+{% else %}
+{% include 'fragments/empty.html' %}
+{% endif %}</sample>
+<p>An update changes only the files a release ships, so the templates of your module stay. A theme that lacks them shows an empty place and writes the error to the log. Ask <code>$tpl-&gt;checkTemplateFile('partials', 'notes')</code> when the module has to work with any theme. The syntax is on <a href="/templates.html">Templates</a>.</p>
+
+<h2 id="addresses">Addresses of a module</h2>
+<p>The readable operations, such as <code>/forum/add</code>, are a list of the core, and it holds only the shipped modules. A module of your own works with these addresses:</p>
+<table>
+  <thead><tr><th>Page</th><th>Address</th><th>Build it with</th></tr></thead>
+  <tbody>
+    <tr><td>The home of the module</td><td><code>/notes</code></td><td><code>getSeoUrl(['name' =&gt; 'notes'])</code></td></tr>
+    <tr><td>One record</td><td><code>/notes?id=5</code></td><td><code>getSeoUrl(['name' =&gt; 'notes', 'id' =&gt; 5])</code></td></tr>
+    <tr><td>Another operation</td><td><code>/index.php?name=notes&amp;op=edit</code></td><td><code>HOME_PATH.'index.php?name=notes&amp;op=edit'</code></td></tr>
+  </tbody>
+</table>
+<p>An operation in the path, such as <code>/notes/edit</code>, answers 404. A form posts to the home of the module and sends <code>op</code> in its body, from the value of its button.</p>
+
+<h2>Texts in six languages</h2>
+<p>A language file defines constants. The page loads <code>lang/&lt;code&gt;.php</code> of the module, the panel loads <code>admin/lang/&lt;code&gt;.php</code>.</p>
+<sample lang="php"><?php
+define('_NOTES', 'Notes');
+define('_NOTES_SHOW', 'Show the notes to guests?');</sample>
+<ul>
+  <li>A constant starts with <code>_</code>, is written in capitals and is 2 to 18 characters long.</li>
+  <li>The constants of a module start with its name, such as <code>_NOTES_</code>. Words such as <code>_YES</code>, <code>_NO</code> and <code>_SAVE</code> already exist in the core: use them.</li>
+  <li>A template prints a constant of up to 12 characters, such as <code>{{ _NOTES }}</code>.</li>
+  <li>The menu names a new module by the constant <code>_</code> plus its folder in capitals, <code>_NOTES</code> here. Define it in both <code>lang/</code> and <code>admin/lang/</code>.</li>
+</ul>
+<note kind="warn" title="Ship all six languages">The site reads the file of the language of the visitor, then the file of its default language. A constant that is still not defined stops the page with an error. Ship <code>de</code>, <code>en</code>, <code>fr</code>, <code>pl</code>, <code>ru</code> and <code>uk</code>.</note>
+
+<h2>The section of the panel</h2>
+<p>The panel includes <code>modules/notes/admin/index.php</code> for an administrator with full access or with the rights to the module. This section saves one setting and shows the help:</p>
+<sample lang="php"><?php
+if (!defined('ADMIN_FILE') || !is_admin_modul('notes')) die('Illegal file access');
+
+function notes(): void {
+    global $afile, $conf, $tpl;
+    setHead();
+    $cont = getTplAdminTabs([
+        'ops' => ['name=notes', 'name=notes&op=info'],
+        'tabs' => [_PREFERENCES, _MANUAL],
+    ]);
+    $rows = [[
+        'label_html' => _NOTES_SHOW,
+        'label_id' => $labid = getFieldIds('', 'show')['label'],
+        'field_html' => getTplRadioGroup(['labelledby' => $labid,
+            'name' => 'show',
+            'value' => (string)($conf['notes']['show'] ?? '1'),
+            'options' => [
+                ['value' => '1', 'label' => _YES],
+                ['value' => '0', 'label' => _NO],
+            ],
+        ]),
+    ]];
+    $body = $tpl->getHtmlPart('form', [
+        'action_url' => $afile.'.php?name=notes&op=save',
+        'hidden' => [['nameattr' => 'token', 'valueattr' => getSiteToken('notes')]],
+        'content_html' => $tpl->getHtmlFrag('pane', ['icon' => 'sliders', 'title' => _GENPREF,
+            'content_html' => $tpl->getHtmlPart('div', ['rows' => $rows])]),
+        'submit_label' => _SAVE,
+    ]);
+    echo $cont.$tpl->getHtmlPart('box', ['content_html' => $body]);
+    setFoot();
+}
+
+function save(): void {
+    global $afile;
+    $warn = !checkAdminPost('notes');
+    if (!$warn) $warn = !setConfigFile('notes.php', ['show' => getVar('post', 'show', 'num', 0)]);
+    setRedirect($afile.'.php?name=notes', false, 302, $warn ? _ERROR : _SUCCSAVE, $warn);
+}
+
+function info(): void {
+    setTplAdminInfoPage([
+        'ops' => ['name=notes', 'name=notes&op=info'],
+        'tabs' => [_PREFERENCES, _MANUAL],
+    ]);
+}
+
+switch ($op) {
+    default: notes(); break;
+    case 'save': save(); break;
+    case 'info': info(); break;
+}</sample>
+<ul>
+  <li><code>getTplAdminTabs()</code> draws the tabs on top of the section.</li>
+  <li>The form carries a token of the scope <code>notes</code>. <code>checkAdminPost('notes')</code> accepts only a POST with that token and writes the action to the log of the panel.</li>
+  <li><code>setRedirect()</code> returns to the section and shows the message.</li>
+  <li><code>setTplAdminInfoPage()</code> shows <code>admin/info/&lt;code&gt;.md</code> in the language of the panel.</li>
+</ul>
+<p>More helpers of the panel are on <a href="/admin-api.html">Admin API</a>.</p>
+
+<h2>Settings</h2>
+<p><code>setConfigFile('notes.php', $data)</code> writes <code>config/notes.php</code> and rebuilds the cache of the settings. The module reads them as <code>$conf['notes']</code>.</p>
+<ul>
+  <li>Every value is stored as a string, so read numbers through <code>intval()</code>.</li>
+  <li>The call replaces the whole array of the file. Pass every key, or pass the current array as the third argument to keep the keys you do not send: <code>setConfigFile('notes.php', $data, $conf['notes'] ?? [])</code>.</li>
+  <li>Read a setting with a default, such as <code>$conf['notes']['show'] ?? '1'</code>. A site that has not saved the form yet has no file.</li>
+</ul>
+
+<h2>Tables</h2>
+<p>The tables of a module are created by the section <a href="/modules.html#tables-of-a-module">Modules</a> from <code>sql/table.sql</code>. The panel does not open the section of the module until they exist.</p>
+<sample lang="sql">CREATE TABLE `{prefix}_notes` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `title` VARCHAR(255) NOT NULL DEFAULT '',
+  `body` MEDIUMTEXT NOT NULL,
+  `time` DATETIME NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `time` (`time`)
+) ENGINE={engine} DEFAULT CHARSET={charset} COLLATE={collate};</sample>
+<p>The site replaces <code>{prefix}</code>, <code>{engine}</code>, <code>{charset}</code> and <code>{collate}</code> with the values of its database. In PHP the name of the table is <code>PREFIX_DB.'_notes'</code>. A later change of the structure goes into <code>sql/update.sql</code>.</p>
+
+<h2>Optional files</h2>
+<h3>Search</h3>
+<p><code>search.php</code> returns a function that finds the records of the module. See <a href="/site-search.html#make-a-module-searchable">Make a module searchable</a>.</p>
+<h3>Scheduler jobs</h3>
+<p><code>scheduler.php</code> declares jobs and their code. The core runs them only while the module is turned on.</p>
+<sample lang="php"><?php
+if (!defined('FUNC_FILE')) die('Illegal file access');
+
+return [
+    'notesclean' => ['title' => 'Old notes', 'schedule' => '30 3 * * *', 'priority' => '30', 'lock_timeout' => '300',
+        'run' => static function (): array {
+            global $db;
+            $db->getSqlQuery('DELETE FROM '.PREFIX_DB.'_notes WHERE time < NOW() - INTERVAL 1 YEAR');
+            return ['status' => 'success', 'message' => 'Old notes removed'];
+        }],
+];</sample>
+<p>A job returns <code>status</code>, <code>success</code> or <code>failed</code>, and a short <code>message</code> for the list of the scheduler. The scheduler runs only the jobs on its list, so the module adds its row once, for example when its settings are saved:</p>
+<sample lang="php">$data = $conf['scheduler'];
+if (!isset($data['jobs']['notesclean'])) {
+    $data['jobs']['notesclean'] = getSchedulerJob('notesclean', ['title' => 'Old notes', 'schedule' => '30 3 * * *',
+        'priority' => '30', 'lock_timeout' => '300', 'active' => '1', 'manual' => '1', 'settings' => []]);
+    ksort($data['jobs']);
+    setConfigFile('scheduler.php', $data);
+}</sample>
+<h3>A service of the API</h3>
+<p><code>api.php</code> declares actions of the REST API. See <a href="/rest-api.html">REST API</a>.</p>
+<h3>Sections of the site builder</h3>
+<p><code>sections/&lt;type&gt;.json</code> describes a section and <code>sections/&lt;type&gt;.html</code> draws it when the theme has no template of its own. See <a href="/custom-themes.html">Custom themes</a>.</p>
+
+<h2>Install and test</h2>
+<ol class="sl-steps">
+  <li><p>Copy the folder to <code>modules/</code> on the server.</p></li>
+  <li><p>Open <ui>Modules</ui> in the panel. The list reports the new module, turned off.</p></li>
+  <li><p>Create the tables with <ui>Installation of tables of a database</ui> in the menu <b>…</b> of the module.</p></li>
+  <li><p>Turn the module on and open <code>/notes</code>.</p></li>
+</ol>
+
+<h2>Rules worth keeping</h2>
+<ul>
+  <li>Read input only through <code>getVar()</code>. See <a href="/security-api.html">Security API</a>.</li>
+  <li>Every form that changes data carries a token and checks it on arrival.</li>
+  <li>Put values into SQL only as placeholders. See <a href="/database-api.html">Database API</a>.</li>
+  <li>Keep HTML in the theme. PHP passes data. See <a href="/template-api.html">Template API</a>.</li>
+  <li>Build links with <code>getSeoUrl()</code>, never by hand.</li>
+</ul>

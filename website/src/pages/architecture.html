@@ -1,0 +1,177 @@
+<!--
+title: Architecture
+nav: Architecture
+head: SLAED CMS architecture: folders, entry points and requests
+description: How SLAED CMS is built: the folders of a project, the entry files, the path of a request from the address to the page and the shared objects of the core.
+summary: The folders, the entry files, the path of a request and the shared objects of the core.
+lead: SLAED CMS is plain PHP without a framework. One front controller takes every page of the site, the core loads once per request, and a module prints its page through the theme.
+icon: boxes
+keys: php cms architecture, front controller, request lifecycle, bootstrap, folder structure, routing, globals, config cache, readable urls
+-->
+<h2>The shape</h2>
+<p>The core is procedural PHP with shared state. There is no framework, no container of services and no chain of middleware. A request takes these steps:</p>
+<ol>
+  <li>An entry file in <code>public/</code> sets up the request.</li>
+  <li><code>core/system.php</code> loads the settings, the security layer, the database and the theme.</li>
+  <li>The router picks a module, a section of the panel, a helper call or the scheduler.</li>
+  <li>The module reads its data and calls <code>setHead()</code>, prints its content and calls <code>setFoot()</code>.</li>
+  <li><code>setFoot()</code> puts the page together through the theme.</li>
+</ol>
+
+<h2>Folders of a project</h2>
+<p>Only <code>public/</code> is open to the web. Every other folder lies beside it, so a browser never reaches the code, the settings or the uploads.</p>
+<table>
+  <thead><tr><th>Folder</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td><code>public/</code></td><td>The document root: the entry files, <code>.htaccess</code>, <code>robots.txt</code>, <code>error.html</code>, the themes in <code>templates/</code> and the scripts in <code>plugins/</code></td></tr>
+    <tr><td><code>core/</code></td><td>The core: bootstrap, security, users, templates, parser, database, helpers of the panel</td></tr>
+    <tr><td><code>config/</code></td><td>The settings, one file per area</td></tr>
+    <tr><td><code>modules/</code></td><td>The modules, one folder each</td></tr>
+    <tr><td><code>admin/</code></td><td>The panel: its own sections, texts and help</td></tr>
+    <tr><td><code>blocks/</code></td><td>The file blocks</td></tr>
+    <tr><td><code>lang/</code></td><td>The texts of the site in six languages</td></tr>
+    <tr><td><code>storage/</code></td><td>What the site writes itself: cache, logs, backups, counters, the map of the site</td></tr>
+    <tr><td><code>uploads/</code></td><td>The files of users and editors</td></tr>
+    <tr><td><code>setup/</code></td><td>The installer. It deletes itself when the installation is done.</td></tr>
+  </tbody>
+</table>
+
+<h2>Entry files</h2>
+<table>
+  <thead><tr><th>File</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td><code>public/index.php</code></td><td>Every page of the site, the files of public upload folders and the REST API under <code>/api/</code></td></tr>
+    <tr><td><code>public/admin.php</code></td><td>The panel. The installer and the section Security can give it another name.</td></tr>
+    <tr><td><code>public/setup.php</code></td><td>The installer. It is deleted with <code>setup/</code>.</td></tr>
+  </tbody>
+</table>
+<p>Each entry defines <code>BASE_DIR</code>, the folder of the project, and <code>PUBLIC_DIR</code>, the folder <code>public/</code>. Read paths from these constants and never spell a folder by hand.</p>
+<p>Each entry passes <code>core/gate.php</code> before the core. While an update is being installed, the gate answers 503, so no request sees half-copied files.</p>
+
+<h2>The path of a request</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Light paths first</h3>
+    <p><code>public/index.php</code> answers an address under <code>uploads/</code> before the core starts. A path under <code>api/</code> starts a light core without theme, templates, session or users and answers in JSON.</p>
+  </li>
+  <li>
+    <h3>The core starts</h3>
+    <p><code>core/system.php</code> reads the settings, then <code>core/security.php</code> connects the database, checks bans and starts the session of the visitor.</p>
+  </li>
+  <li>
+    <h3>The address is read</h3>
+    <p>A readable path such as <code>/news/internet</code> is cut into words before the database is asked. The registry of addresses turns them into the keys <code>name</code>, <code>op</code>, <code>id</code> and <code>cat</code>.</p>
+  </li>
+  <li>
+    <h3>The module is chosen</h3>
+    <p><code>name</code> names the folder in <code>modules/</code>. Without it the home page runs. It shows the module of the home page of the layout, or the first module of the list in the configuration.</p>
+  </li>
+  <li>
+    <h3>Access is checked</h3>
+    <p>A module that is turned off answers 404. A module for members or administrators answers 403 to other visitors and says why. Content types of Node run through <code>modules/node/index.php</code>.</p>
+  </li>
+  <li>
+    <h3>The page is printed</h3>
+    <p>The module calls <code>setHead()</code>, prints its content and calls <code>setFoot()</code>. The core adds the blocks, the menus and the parts of the theme around it.</p>
+  </li>
+</ol>
+
+<h3>The key go</h3>
+<p>The key <code>go</code> switches <code>index.php</code> away from pages. These are the values you will meet:</p>
+<table>
+  <thead><tr><th>Value</th><th>What answers</th></tr></thead>
+  <tbody>
+    <tr><td><code>1</code></td><td>Calls of the site from the browser: comments, ratings, private messages, quick edits</td></tr>
+    <tr><td><code>3</code></td><td>The run of the scheduler</td></tr>
+    <tr><td><code>4</code></td><td>Uploads from the editor</td></tr>
+    <tr><td><code>5</code></td><td>Calls of the panel from the browser</td></tr>
+    <tr><td><code>rss</code></td><td>The RSS channels</td></tr>
+    <tr><td><code>search</code></td><td>The OpenSearch description of the site</td></tr>
+    <tr><td><code>captcha</code></td><td>The task of the captcha</td></tr>
+    <tr><td><code>file</code></td><td>A file whose folder is not public, after a check of rights</td></tr>
+  </tbody>
+</table>
+<p>A call with a number of <code>go</code> that changes data needs a token. See <a href="/security-api.html">Security API</a>.</p>
+
+<h2>Request keys</h2>
+<table>
+  <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>name</code></td><td>The module</td></tr>
+    <tr><td><code>op</code></td><td>The operation of the module. The panel takes <code>show</code> when it is empty.</td></tr>
+    <tr><td><code>file</code></td><td>Another file of the module than <code>index.php</code></td></tr>
+    <tr><td><code>id</code>, <code>cat</code>, <code>uname</code></td><td>The material, the category or the user of the page</td></tr>
+    <tr><td><code>page</code></td><td>The page number of a list</td></tr>
+  </tbody>
+</table>
+<p>Read every key through <code>getVar()</code>, never from <code>$_GET</code> or <code>$_POST</code>. On a page of the site the keys usually come from the readable path, and <code>getVar()</code> sees them there too.</p>
+
+<h2>Readable addresses</h2>
+<p>Every page of the site has one readable address. Addresses are always on and no setting turns them off.</p>
+<ul>
+  <li>All addresses live in one table, <code>_routes</code> after the prefix of the site. It maps a path to a material, a category, a user or a page, never to code.</li>
+  <li>Every other form of the same page answers one redirect 301 to its address.</li>
+  <li>An address once given never points to another page.</li>
+  <li>Calls of the browser, feeds, the panel and <code>file=</code> keep addresses with a query.</li>
+</ul>
+<p>Build an address with <code>getSeoUrl()</code> and never glue one by hand. A link to a material, a topic, a user or a poll passes its path from the registry. A list reads it with a <code>LEFT JOIN</code> of <code>_routes</code> in its own query:</p>
+<sample lang="php">$url = getSeoUrl(['name' => 'forum', 'op' => 'view', 'id' => $tid, 'route' => $path]);</sample>
+<p>A call with <code>op=view</code> and an <code>id</code> but without <code>route</code> is written to the error log of the site with its caller.</p>
+<p>The readable operations are a list of the core, and it holds the shipped modules only. A module of your own answers at its readable home, such as <code>/notes</code>. Its other pages keep an address with a query, such as <code>/index.php?name=notes&amp;op=view&amp;id=5</code>.</p>
+
+<h2>Shared objects</h2>
+<p>The core creates a few objects once per request. Modules reach them with <code>global</code>.</p>
+<table>
+  <thead><tr><th>Object</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td><code>$conf</code></td><td>All settings, merged from <code>config/</code></td></tr>
+    <tr><td><code>$db</code></td><td>The database. See <a href="/database-api.html">Database API</a>.</td></tr>
+    <tr><td><code>$tpl</code></td><td>The template engine of the active theme. See <a href="/template-api.html">Template API</a>.</td></tr>
+    <tr><td><code>$prs</code></td><td>The parser of Markdown and SLAED tags</td></tr>
+    <tr><td><code>$user</code></td><td>The signed-in member</td></tr>
+    <tr><td><code>$admin</code></td><td>The signed-in administrator</td></tr>
+    <tr><td><code>$afile</code></td><td>The name of the file of the panel, <code>admin</code> after the installation</td></tr>
+  </tbody>
+</table>
+<p>These globals are part of the contract. Do not add new ones without a strong reason.</p>
+
+<h2>Settings</h2>
+<p>Each file of <code>config/</code> returns an array under its own name. <code>config/contact.php</code> fills <code>$conf['contact']</code>, and <code>config/global.php</code> fills the top level of <code>$conf</code>.</p>
+<p>Reading many files on every request would be slow. So the site compiles them into one file, <code>config/local.php</code>, and reads only that file.</p>
+<ul>
+  <li>A save in the panel writes the source file and the compiled file together through <code>setConfigFile()</code>.</li>
+  <li>A file edited by hand takes effect only after <code>config/local.php</code> is deleted. The site builds it again on the next request.</li>
+  <li><code>config/local.php</code> is never edited by hand.</li>
+</ul>
+<p>The installer creates the files of one site, such as <code>config/db.php</code> with the connection to the database. The others come with the release as defaults.</p>
+
+<h2>Modules, blocks and the layout</h2>
+<ul>
+  <li><b>A module</b> is a folder in <code>modules/</code>. Its page is <code>index.php</code>, its section of the panel is <code>admin/index.php</code>. See <a href="/creating-modules.html">Creating modules</a>.</li>
+  <li><b>A block</b> is a row of the table of blocks, sometimes with a file in <code>blocks/</code>. The core prints blocks in four zones: left, right, center and down. A free block is placed with <code>[block=42]</code> in a text or <code>{% freeblock 42 %}</code> in a template.</li>
+  <li><b>The layout</b> is the file <code>config/layout.php</code>. It holds the pages of the site builder, their sections, the menus and the parts of the theme. The theme says which sections exist. See <a href="/custom-themes.html">Custom themes</a>.</li>
+</ul>
+
+<h2>Storage</h2>
+<p>The site writes these folders itself. They are data, not source, so never put your own code there.</p>
+<table>
+  <thead><tr><th>Folder</th><th>What the site keeps there</th></tr></thead>
+  <tbody>
+    <tr><td><code>storage/cache/</code></td><td>Compiled templates, rendered texts and locks</td></tr>
+    <tr><td><code>storage/logs/</code></td><td>The logs and the state of every scheduler job</td></tr>
+    <tr><td><code>storage/backup/</code></td><td>Backups of the database and of the settings</td></tr>
+    <tr><td><code>storage/layout/</code></td><td>The draft and the history of the site builder</td></tr>
+    <tr><td><code>storage/sitemap/</code></td><td>The parts of the map of the site</td></tr>
+    <tr><td><code>storage/counter/</code>, <code>storage/captcha/</code></td><td>Counters of visitors and of login attempts</td></tr>
+    <tr><td><code>storage/geoip/</code></td><td>The databases that find the country of an address</td></tr>
+  </tbody>
+</table>
+<p>A file of a public upload folder is served at <code>uploads/&lt;folder&gt;/&lt;name&gt;</code>. Any other folder opens only through the module that owns it, which checks the rights first. Get the address of an upload from <code>getUploadUrl()</code>.</p>
+
+<h2>Read next</h2>
+<cards>
+  <card href="/creating-modules.html">Write a module of your own, step by step.</card>
+  <card href="/core-functions.html">The functions of the core you call most.</card>
+  <card href="/templates.html">How a theme turns data into HTML.</card>
+  <card href="/performance.html">How to measure a slow page.</card>
+</cards>

@@ -1,0 +1,107 @@
+<!--
+title: Scheduler and backups
+nav: Scheduler
+head: SLAED CMS scheduler: cron jobs and database backups
+description: Run the background jobs of SLAED CMS: mail, newsletters, sitemap, backups and checks. Set up a real cron or the built-in pseudo-cron and restore a backup.
+summary: The background jobs, real cron or pseudo-cron, your own jobs, and database backups with their restore.
+lead: The scheduler runs the background work of the site: it delivers mail, builds the sitemap, backs up the database and checks the files. It runs from a real cron of the server or from the visits of your visitors.
+icon: clock-history
+keys: cron, cron job, crontab, pseudo cron, background jobs, scheduled tasks, database backup, mysqldump, restore backup, file integrity scan
+-->
+<h2>Real cron or pseudo-cron</h2>
+<table>
+  <thead><tr><th>Way</th><th>How it works</th><th>When to use it</th></tr></thead>
+  <tbody>
+    <tr><td>Real cron</td><td>The server calls the site every minute.</td><td>Whenever the hosting offers cron. It is the most reliable.</td></tr>
+    <tr><td>Pseudo-cron</td><td>A page of the site, after it loads, sends a small background request when a job is due. At most once a minute.</td><td>When there is no cron. No visits mean no runs, so night jobs wait for the first visitor.</td></tr>
+  </tbody>
+</table>
+<p>Pseudo-cron is on after the installation. It goes quiet by itself while a real cron is working.</p>
+<h2>Set up a real cron</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Create a key</h3>
+    <p>Open <code>config/scheduler.php</code> and write a long random string into <code>token</code>. Until it is set, cron calls are refused.</p>
+    <p>Then delete <code>config/local.php</code>. It is a compiled cache of the settings, and the site builds it again with your key.</p>
+  </li>
+  <li>
+    <h3>Add the line to crontab</h3>
+    <p>Put your domain and your key into this line. The key goes in the body of a POST request, never in the address:</p>
+    <sample lang="bash">* * * * * curl -sS -X POST "https://example.com/index.php?go=3&op=scheduler" -d "trigger=cron" -d "token=YOUR_KEY" >/dev/null 2>&1</sample>
+  </li>
+  <li>
+    <h3>Check the answer</h3>
+    <p>Run the <code>curl</code> part of the line by hand. The site answers JSON with <code>status</code>: <code>done</code> with the jobs it ran, <code>idle</code> when none was due, <code>denied</code> when the key or the method is wrong.</p>
+  </li>
+</ol>
+<p>One call runs every due job, one after another by priority. A long call stops starting new jobs, and the rest run with the next call.</p>
+
+<h2>The list of jobs</h2>
+<p>The table shows each job with its next <ui>Launch</ui>, its <ui>Priority</ui> and its <ui>Execution</ui>:</p>
+<ul>
+  <li><ui>Waiting</ui>: not run yet, or waiting for its time.</li>
+  <li><b>Yes</b> or <b>No</b>: the last run succeeded or failed. The hint holds the error.</li>
+  <li><ui>Running</ui>: the job works right now.</li>
+  <li><ui>Crashed</ui>: the process ended without finishing the job. The next run puts it in order, or <ui>Unlock</ui> does it at once.</li>
+  <li><ui>Disabled</ui>: the job refused because its feature is off, such as backups.</li>
+</ul>
+<p><ui>Run</ui> in the menu starts a job now. A job late by more than an hour turns the signal <ui>Scheduler</ui> on the home page of the panel yellow.</p>
+
+<h2>System jobs</h2>
+<table>
+  <thead><tr><th>Job</th><th>Key</th><th>When</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Newsletter</td><td><code>newsletter</code></td><td>every 5 minutes</td><td>Turns newsletters into letters and watches the test batch.</td></tr>
+    <tr><td>File scan</td><td><code>filescan</code></td><td>03:00</td><td>Checks the files for changes. Off until you turn it on.</td></tr>
+    <tr><td>Sitemap</td><td><code>sitemap</code></td><td>03:15</td><td>Builds <code>sitemap.xml</code>.</td></tr>
+    <tr><td>Database backup</td><td><code>dbbackup</code></td><td>03:30</td><td>Backs up the database. Off until you turn it on.</td></tr>
+    <tr><td>Cache cleanup</td><td><code>cachegc</code></td><td>03:45</td><td>Deletes cache files older than a day.</td></tr>
+    <tr><td>Node publication</td><td><code>nodepublish</code></td><td>every minute</td><td>Gives points for materials whose publication date has come.</td></tr>
+    <tr><td>Node sync</td><td><code>nodesync</code></td><td>every 5 minutes</td><td>Reads the outside sources of content types.</td></tr>
+    <tr><td>Mail delivery</td><td><code>maildrain</code></td><td>every 5 minutes</td><td>Sends the mail queue and reads the bounce mailbox.</td></tr>
+    <tr><td>Server monitor sample</td><td><code>monitor</code></td><td>every minute</td><td>Records the load of the server for Monitoring.</td></tr>
+    <tr><td>Self-check</td><td><code>selfcheck</code></td><td>every hour</td><td>Checks that only <code>public/</code> is open to the web.</td></tr>
+    <tr><td>Update check</td><td><code>updatecheck</code></td><td>once a day</td><td>Asks for a new version. <a href="/upgrade.html">Updates</a></td></tr>
+  </tbody>
+</table>
+<p>A system job cannot be deleted. You can turn it off and change its title, schedule, priority and time limit.</p>
+
+<h2>Add your own job</h2>
+<p>Your own job calls an address of your choice on a schedule. Open <ui>Add</ui>:</p>
+<ul>
+  <li><ui>Job key</ui>: small Latin letters, up to 32, such as <code>myreport</code>.</li>
+  <li><ui>Target URL</ui>: the address to call with GET. A relative address starts with <code>/</code>. An answer of 400 or more, or none within 15 seconds, is an error.</li>
+  <li><ui>Schedule</ui>: five fields of cron, <code>minute hour day month weekday</code>.</li>
+  <li><ui>Priority</ui>: a number no other job uses. Smaller runs first.</li>
+  <li><ui>Allow manual start</ui>: shows <ui>Run</ui> in the menu.</li>
+</ul>
+<table>
+  <thead><tr><th>Schedule</th><th>Runs</th></tr></thead>
+  <tbody>
+    <tr><td><code>*/5 * * * *</code></td><td>every 5 minutes</td></tr>
+    <tr><td><code>0 2 * * *</code></td><td>every day at 02:00</td></tr>
+    <tr><td><code>0 3 * * 1</code></td><td>on Mondays at 03:00</td></tr>
+  </tbody>
+</table>
+
+<h2>Database backups</h2>
+<p>Turn backups on in the form of the job <b>Database backup</b> with <ui>To activate automatic copying a database?</ui>. <ui>Backup age limit, in days</ui> sets when an old backup turns the signal <ui>Backup</ui> yellow, 7 days by default.</p>
+<p>Each run copies the chosen tables into one file in <code>storage/backup</code>, outside <code>public/</code>. It reads them in one transaction, so the copy shows one moment. It then unpacks the archive and compares it with the original before keeping it.</p>
+<note kind="warn" title="Backups are kept forever by default">Set <code>keep</code> in <code>config/scheduler.php</code>, for example to <code>7</code>, to keep only the last seven copies. Then delete <code>config/local.php</code>, so the site reads the file again.</note>
+<h3>Settings in the file</h3>
+<p>The section <code>jobs › dbbackup › settings</code> of <code>config/scheduler.php</code> holds the settings below. After an edit, delete <code>config/local.php</code>, the compiled cache of the settings.</p>
+<table>
+  <thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>include</code></td><td><code>*</code></td><td>Tables to copy, patterns separated by commas</td></tr>
+    <tr><td><code>exclude</code></td><td><code>ipb_*</code></td><td>Tables to skip. It wins over <code>include</code>.</td></tr>
+    <tr><td><code>compress</code></td><td><code>auto</code></td><td><code>zip</code>, <code>gz</code>, <code>bz2</code> or <code>none</code>. <code>auto</code> takes the first one the server has.</td></tr>
+    <tr><td><code>keep</code></td><td><code>0</code></td><td>How many copies to keep, 0 keeps all</td></tr>
+  </tbody>
+</table>
+<p>The job refuses to make a copy that would silently miss a part of the database, such as views, triggers or routines. It also needs rights to see them: <code>SELECT</code>, <code>TRIGGER</code> and <code>EVENT</code> on the database. MySQL 8.0 and MariaDB 10.4 or newer are supported.</p>
+<h3>Restore a backup</h3>
+<p>Unpack the archive and load the file with the usual client, best into an empty database:</p>
+<sample lang="bash">unzip slaed_2026-08-03_13-41-10_a4312a12.sql.zip
+mysql -u USER -p DATABASE < dump.sql</sample>
+<note kind="tip" title="Restore once to be sure">A backup is good only when it was restored at least once. Try it one time into a separate database.</note>

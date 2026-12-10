@@ -1,0 +1,130 @@
+<!--
+title: Templates
+nav: Templates
+head: SLAED CMS templates: the syntax of the template engine
+description: The template syntax of SLAED CMS: output and escaping, constants, conditions, loops, includes, layouts, components, free blocks and the limits of the engine.
+summary: Output, constants, conditions, loops, includes, layouts and the limits of the engine.
+lead: A theme is HTML with a small set of tags. The engine compiles every template to PHP once and escapes every value unless you ask for raw output.
+icon: file-earmark-code
+keys: template engine, template syntax, html escaping, layouts, partials, fragments, include, for loop, if condition, theme development
+-->
+<h2>Kinds of templates</h2>
+<p>Every template is an HTML file in the folder of a theme. The folder says what it is for:</p>
+<table>
+  <thead><tr><th>Folder</th><th>What it holds</th><th>PHP renders it with</th></tr></thead>
+  <tbody>
+    <tr><td><code>layouts/</code></td><td>The frame of a page: head, header, zones of blocks, footer</td><td>the core, in <code>setFoot()</code></td></tr>
+    <tr><td><code>pages/</code></td><td>The body of one kind of page: the home page, a module, a message</td><td><code>getHtmlPage()</code></td></tr>
+    <tr><td><code>partials/</code></td><td>Larger parts: a form, a list, the header of the site</td><td><code>getHtmlPart()</code></td></tr>
+    <tr><td><code>fragments/</code></td><td>Small pieces: a button, a link, an alert</td><td><code>getHtmlFrag()</code></td></tr>
+    <tr><td><code>sections/</code></td><td>Sections of the site builder</td><td><code>getHtmlSection()</code></td></tr>
+  </tbody>
+</table>
+<p>The calls from PHP are on <a href="/template-api.html">Template API</a>. How a theme is built as a whole is on <a href="/custom-themes.html">Custom themes</a>.</p>
+
+<h2>Output</h2>
+<table>
+  <thead><tr><th>Tag</th><th>What it prints</th></tr></thead>
+  <tbody>
+    <tr><td><code>{{ title }}</code></td><td>The value, escaped for HTML</td></tr>
+    <tr><td><code>{{ user.name }}</code></td><td>A key of an array, with dots between the keys</td></tr>
+    <tr><td><code>{{{ content_html }}}</code></td><td>The value as it is, without escaping</td></tr>
+    <tr><td><code>{{ _SAVE }}</code></td><td>A language constant, escaped</td></tr>
+    <tr><td><code>{{ root }}</code></td><td>The root of the site, <code>/</code> or <code>/folder/</code></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>A name is written in lower case: letters, digits and <code>_</code>.</li>
+  <li>A key that holds HTML ends in <code>_html</code>. Print such a key with three braces and every other key with two.</li>
+  <li>A constant is 2 to 12 characters long, with the <code>_</code>. A constant that is not defined prints nothing.</li>
+  <li>An array or an object prints nothing. Objects never reach a template, so a template calls no method.</li>
+  <li>Only <code>root</code> is in every template. Every other value comes from the PHP that renders the template.</li>
+</ul>
+<note kind="danger" title="Three braces print code">A value with three braces reaches the page as it is. Print a text from a user, a title or an address only with two braces.</note>
+
+<h2>Conditions</h2>
+<sample lang="html">{% if is_active %}
+<span class="sl-chip">{{ _ON }}</span>
+{% elseif is_waiting and not is_moder %}
+<span class="sl-chip">{{ _WAITING }}</span>
+{% else %}
+<span class="sl-chip">{{ _OFF }}</span>
+{% endif %}</sample>
+<ul>
+  <li>A condition asks whether a value is not empty. <code>0</code>, <code>"0"</code>, an empty text and an empty list count as false.</li>
+  <li>Join conditions with <code>and</code> and <code>or</code>. Turn one around with <code>not</code> or <code>!</code>.</li>
+  <li>There are no comparisons such as <code>==</code> or <code>&gt;</code>. PHP passes a flag, such as <code>is_detail</code>, and the template asks for it.</li>
+</ul>
+
+<h2>Loops</h2>
+<sample lang="html"><ul class="sl-list">
+  {% for row in rows %}
+  <li><a href="{{ row.url }}">{{ row.title }}</a></li>
+  {% endfor %}
+</ul></sample>
+<p>A value that is not a list prints nothing. PHP passes the rows of a list as an array, and the template writes the markup of every row. PHP never glues the HTML of a list together.</p>
+
+<h2>Includes</h2>
+<table>
+  <thead><tr><th>Tag</th><th>What it includes</th></tr></thead>
+  <tbody>
+    <tr><td><code>{% include 'menu' %}</code></td><td><code>partials/menu.html</code>, with all current values</td></tr>
+    <tr><td><code>{% include 'fragments/empty.html' %}</code></td><td>The file by its path in the theme</td></tr>
+    <tr><td><code>{% include 'fragments/row.html' with row %}</code></td><td>The file with the values of <code>row</code> only</td></tr>
+  </tbody>
+</table>
+<p>A file from another theme cannot be included. A template that includes itself prints nothing on the repeat.</p>
+<p>When <code>partials/menu.css</code> or <code>partials/menu.js</code> lies beside <code>partials/menu.html</code>, the engine adds it to the page with the include.</p>
+
+<h3>Components</h3>
+<p>A component is a partial that takes pieces of markup, called slots, from the template that uses it:</p>
+<sample lang="html">{% component 'card' %}
+  {% slot head %}<h3>{{ title }}</h3>{% endslot %}
+  <p>{{ text }}</p>
+{% endcomponent %}</sample>
+<p>Inside <code>partials/card.html</code>, <code>{% slot head %}A default title{% endslot %}</code> prints the slot or its default, and <code>{{{ slot }}}</code> prints the rest of the body.</p>
+
+<h2>Layouts and pages</h2>
+<p>A page names its layout in its first line and fills the blocks of the layout:</p>
+<sample lang="html">{% extends 'layouts/app.html' %}
+{% block content %}
+{{{ content }}}
+{% endblock %}</sample>
+<p>The layout marks each block with a default: <code>{% block content %}{{{ content }}}{% endblock %}</code>. A page that names no layout lands in the block <code>content</code> of <code>layouts/app.html</code>.</p>
+<ul>
+  <li>Inheritance has one level: a page and its layout.</li>
+  <li>A block cannot hold another block.</li>
+  <li>Blocks of a layout are not the blocks of the site. Those are printed with <code>freeblock</code>.</li>
+</ul>
+
+<h2>Free blocks</h2>
+<p><code>{% freeblock 15 %}</code> prints the block 15 of the site. Its state, end date, language, rights and modules apply, and a block a visitor may not see prints nothing. The tag works on the site, not in the panel. <a href="/blocks.html#free-blocks">Free blocks</a></p>
+
+<h2>Notes</h2>
+<p><code>{# a note for the next author #}</code> is removed when the template is compiled and never reaches the page.</p>
+
+<h2>Links and files</h2>
+<p>A page opens at a path such as <code>/news/internet</code>, so a relative address would point into <code>/news/</code>. Start every address at the root:</p>
+<table>
+  <thead><tr><th>Link to</th><th>How</th></tr></thead>
+  <tbody>
+    <tr><td>A material, a category, a user</td><td>An address built in PHP by <code>getSeoUrl()</code>, printed as <code>{{ url }}</code></td></tr>
+    <tr><td>A fixed page</td><td><code>{{ root }}account/privat</code></td></tr>
+    <tr><td>A form or a call of the browser</td><td><code>{{ root }}index.php?go=1&amp;op=…</code></td></tr>
+    <tr><td>A file of the theme</td><td>An address from <code>getThemeFileUrl('images/…')</code> in PHP</td></tr>
+    <tr><td>A style or a script</td><td>An address from PHP with its version, never written by hand</td></tr>
+    <tr><td>An anchor on the same page</td><td><code>href="#part"</code> as it is</td></tr>
+  </tbody>
+</table>
+
+<h2>Compiling</h2>
+<p>The engine compiles a template to PHP in <code>storage/cache/templates/&lt;theme&gt;/</code>. It compiles again when the template or the engine is newer than the compiled file, so a saved template works at once. There is no cache to clear.</p>
+<note kind="warn" title="A template is code">The engine does not filter PHP. A PHP tag in a template runs when the page shows. That is why only an administrator with full access edits the files of a theme.</note>
+
+<h2>What the engine does not do</h2>
+<ul>
+  <li>No comparisons, no arithmetic, no filters such as <code>upper</code> or <code>date</code>.</li>
+  <li>No calls of functions or methods.</li>
+  <li>No inheritance deeper than a page and its layout.</li>
+</ul>
+<p>PHP prepares every value: a formatted date, a ready address, a flag for each state. The template only places them.</p>

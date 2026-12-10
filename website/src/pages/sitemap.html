@@ -1,0 +1,71 @@
+<!--
+title: Sitemap
+nav: Sitemap
+head: SLAED CMS sitemap: sitemap.xml, robots.txt and the map page
+description: Build the sitemap.xml of a SLAED CMS site for Google and Bing: what goes in, how often it rebuilds, priority, dates, the XSL view and the map page.
+summary: The sitemap.xml for search engines, its schedule and contents, the XSL view and the map page for visitors.
+lead: The sitemap tells search engines which pages your site has. SLAED CMS builds sitemap.xml by itself, writes its address into robots.txt and can show a map page to visitors too.
+icon: diagram-3
+keys: sitemap.xml, xml sitemap, google search console, bing webmaster, robots.txt, indexing, seo, lastmod, changefreq
+-->
+<h2>How the map is built</h2>
+<p>The scheduler job <code>sitemap</code> builds the map every 24 hours after the installation. One build:</p>
+<ul>
+  <li>writes <code>sitemap.xml</code> into the root of the site;</li>
+  <li>writes the line <code>Sitemap:</code> with its address into <code>robots.txt</code>;</li>
+  <li>prepares the data of the map page for visitors.</li>
+</ul>
+<sample lang="text">Sitemap: https://example.com/sitemap.xml</sample>
+<p><ui>Update</ui> on the tab <ui>Home</ui> builds the map at once. The tab shows the address of the map for search engines, every map file with its date, size and links, and a preview of the code.</p>
+<note kind="tip" title="Tell search engines">Add the address of the map in Google Search Console and Bing Webmaster Tools once. They come back to it by themselves.</note>
+<p>One map file holds up to 50,000 addresses. A larger site gets <code>sitemap-1.xml</code>, <code>sitemap-2.xml</code> and so on, and <code>sitemap.xml</code> becomes their index.</p>
+<h3>When the map does not build</h3>
+<table>
+  <thead><tr><th>Message</th><th>Cause</th></tr></thead>
+  <tbody>
+    <tr><td><code>Scheduler is disabled</code></td><td>The scheduler is off.</td></tr>
+    <tr><td><code>Job is already running</code></td><td>The job works right now.</td></tr>
+    <tr><td><code>Sitemap has no modules selected, the existing map was left untouched</code></td><td>No module and no content type is ticked.</td></tr>
+    <tr><td><code>Sitemap generation failed</code></td><td>The build broke off. The cause is in the log of the site.</td></tr>
+  </tbody>
+</table>
+
+<h2>What goes into the map</h2>
+<p>The window <ui>Contents</ui> of <ui>Preferences</ui> chooses the modules and the content types. A content type goes in when <b>Sitemap</b> is ticked on its tab <a href="/content.html#the-tabs-of-a-type">Integrations</a>.</p>
+<ul>
+  <li>The forum gives the topics open to guests, surveys their pages, the module <code>account</code> the profiles of users.</li>
+  <li>Four switches choose the kinds of links: the home page, modules, categories and publications.</li>
+  <li>Only modules open to all visitors go in. Categories closed to guests stay out.</li>
+</ul>
+<h3>Hints for search engines</h3>
+<p>Each kind of link can carry three optional hints:</p>
+<table>
+  <thead><tr><th>Window</th><th>Hint</th><th>After the installation</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Update frequency</ui></td><td>How often the page changes</td><td>home always, modules daily, categories weekly, publications monthly</td></tr>
+    <tr><td><ui>Priority</ui></td><td>How important the page is, from 0.1 to 1.0</td><td>not written</td></tr>
+    <tr><td><ui>Modification date</ui></td><td>The date of the last change</td><td>written</td></tr>
+  </tbody>
+</table>
+<p>The date of a publication is its own date. Other links take the day of the build.</p>
+
+<h2>The map file</h2>
+<table>
+  <thead><tr><th>Setting</th><th>After the installation</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Automatic generation and updating of the map file?</ui></td><td>Yes. With No, only <ui>Update</ui> builds the map.</td></tr>
+    <tr><td><ui>The time interval between updates of the map file in hours</ui></td><td>24</td></tr>
+    <tr><td><ui>Use the design template for the XSL map file?</ui></td><td>Yes</td></tr>
+    <tr><td><ui>Create a regular structure card to view on the website?</ui></td><td>Yes</td></tr>
+    <tr><td><ui>Pages of a category in the map on the website</ui></td><td>5</td></tr>
+  </tbody>
+</table>
+<p>The XSL template makes <code>sitemap.xml</code> readable for a person who opens it in a browser. Robots ignore it. An administrator with full access edits it on the tab <ui>Template</ui>, then presses <ui>Update</ui>.</p>
+
+<h2>The map page for visitors</h2>
+<p>The module Sitemap shows the sections of the site in windows, with their categories and the newest pages. Turn the module on in <a href="/modules.html">Modules</a>.</p>
+<ul>
+  <li>A category opens with a click. <ui>More</ui> adds 50 more pages.</li>
+  <li><ui>Expand</ui> and <ui>Collapse</ui> open and close all categories.</li>
+  <li>The search field leaves only what matches the typed text.</li>
+</ul>

@@ -1,0 +1,92 @@
+<!--
+title: Database API
+nav: Database API
+head: SLAED CMS database API: queries, placeholders, transactions
+description: Work with the database in a SLAED CMS module: queries with placeholders, reading rows, errors, transactions and the prefix of the tables, with examples.
+summary: Queries with placeholders, reading rows, errors, transactions and the prefix of tables.
+lead: The core opens one connection per request and shares it as $db. Every value reaches the database as a placeholder, never inside the text of the query.
+icon: table
+keys: pdo, prepared statements, sql injection, placeholders, mysql, mariadb, transactions, savepoint, getsqlquery, getsqlrow, table prefix
+-->
+<h2>The connection</h2>
+<p>The global <code>$db</code> is an object of the class <code>Database</code> over PDO. It connects with the settings of <code>config/db.php</code> and uses real prepared statements of the server.</p>
+<p>Every table carries the prefix of the site. In PHP it is the constant <code>PREFIX_DB</code>:</p>
+<sample lang="php">global $db;
+$result = $db->getSqlQuery('SELECT id, title FROM '.PREFIX_DB.'_notes WHERE id = :id', ['id' => $id]);</sample>
+
+<h2>Queries</h2>
+<p><code>getSqlQuery(string $query, array $params = [])</code> runs one query and returns the result or <code>false</code>.</p>
+<sample lang="php">// Named placeholders
+$db->getSqlQuery('UPDATE '.PREFIX_DB.'_notes SET title = :title WHERE id = :id', ['title' => $title, 'id' => $id]);
+
+// Positional placeholders
+$db->getSqlQuery('DELETE FROM '.PREFIX_DB.'_notes WHERE id = ?', [$id]);</sample>
+<ul>
+  <li>Use a named placeholder only once in a query. To compare one value twice, give it two names, such as <code>:worda</code> and <code>:wordb</code>.</li>
+  <li>A placeholder works in <code>LIMIT</code> too: <code>LIMIT :lim</code>.</li>
+  <li>A name of a table or a column cannot be a placeholder. Pick it from a fixed list in your code, never from the request.</li>
+  <li>For <code>LIKE</code>, escape <code>%</code> and <code>_</code> in the value and name the escape character. See the sample on <a href="/site-search.html#make-a-module-searchable">Site search</a>.</li>
+</ul>
+<note kind="danger" title="Never glue a value into SQL">A value from a visitor, a setting or another table goes into the array of parameters. Gluing it into the text of the query opens the site to SQL injection.</note>
+
+<h2>Reading rows</h2>
+<table>
+  <thead><tr><th>Method</th><th>Returns</th></tr></thead>
+  <tbody>
+    <tr><td><code>getSqlRow($result)</code></td><td>The next row with numbered and named keys, or <code>null</code> after the last one</td></tr>
+    <tr><td><code>getSqlRows($result)</code></td><td>All rows as an array</td></tr>
+    <tr><td><code>getSqlField('title', 0, $result)</code></td><td>One field of a row, the first row by default</td></tr>
+    <tr><td><code>getSqlAffected()</code></td><td>The number of rows the last <code>INSERT</code>, <code>UPDATE</code> or <code>DELETE</code> changed</td></tr>
+    <tr><td><code>getSqlLastId()</code></td><td>The id of the last inserted row</td></tr>
+  </tbody>
+</table>
+<p>Read a list in a loop. The loop ends at <code>null</code>:</p>
+<sample lang="php">$result = $db->getSqlQuery('SELECT id, title FROM '.PREFIX_DB.'_notes ORDER BY id DESC LIMIT :lim', ['lim' => 20]);
+while ([$id, $title] = $db->getSqlRow($result)) {
+    $rows[] = ['id' => (int)$id, 'title' => $title];
+}</sample>
+<p>One row reads by name:</p>
+<sample lang="php">$row = $db->getSqlRow($db->getSqlQuery('SELECT title, body FROM '.PREFIX_DB.'_notes WHERE id = :id', ['id' => $id]));
+if (!$row) setError(404);
+$title = $row['title'];</sample>
+<p>Cast an id with <code>(int)</code> before you use it as a number.</p>
+
+<h2>Errors</h2>
+<p>A failed query returns <code>false</code>, and no exception is thrown. While <ui>Enable error log?</ui> is on in <a href="/logs.html#which-logs-are-kept">Logs</a>, the query and the error go to <code>error_sql.log</code>.</p>
+<ul>
+  <li><code>getSqlError()</code> returns <code>sqlstate</code>, <code>code</code> and <code>message</code> of the last error. Read it right after the <code>false</code>.</li>
+  <li><code>getSqlTwin()</code> names the unique key that refused a duplicate, error 1062, or returns an empty string.</li>
+</ul>
+<sample lang="php">if (!$db->getSqlQuery('INSERT INTO '.PREFIX_DB.'_notes (title, body, time) VALUES (:title, :body, NOW())', ['title' => $title, 'body' => $body])) {
+    $twin = $db->getSqlTwin();
+    return $twin === 'title' ? _NOTES_TAKEN : _ERROR;
+}
+$id = (int)$db->getSqlLastId();</sample>
+
+<h2>Transactions</h2>
+<p>Several writes that belong together run in one transaction, so they all happen or none does.</p>
+<sample lang="php">if (!$db->setSqlBegin()) return false;
+$done = $db->getSqlQuery('UPDATE '.PREFIX_DB.'_notes SET title = :title WHERE id = :id', ['title' => $title, 'id' => $id])
+    && $db->getSqlQuery('INSERT INTO '.PREFIX_DB.'_notes_log (nid, time) VALUES (:nid, NOW())', ['nid' => $id]);
+if ($done) $done = $db->setSqlCommit();
+else $db->setSqlRollback();</sample>
+<table>
+  <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>setSqlBegin()</code></td><td>Opens a transaction. It returns <code>false</code> when one is already open.</td></tr>
+    <tr><td><code>checkSqlActive()</code></td><td>Whether a transaction is open</td></tr>
+    <tr><td><code>setSqlCommit()</code></td><td>Saves the transaction</td></tr>
+    <tr><td><code>setSqlRollback()</code></td><td>Undoes it. Safe to call with no transaction open.</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Code that may run inside a transaction of its caller asks <code>checkSqlActive()</code> first. Inside one, it uses <code>SAVEPOINT</code> instead of a transaction of its own.</li>
+  <li>The errors 1213, a deadlock, and 1020, a row changed by another request, undo the whole transaction on the server. Repeat the whole operation, never a part of it.</li>
+  <li>Keep a transaction short and send no mail and no outside request inside it.</li>
+</ul>
+
+<h2>Tables of a module</h2>
+<p>A module creates its tables from <code>sql/table.sql</code>, written with <code>{prefix}</code>, <code>{engine}</code>, <code>{charset}</code> and <code>{collate}</code>. These words work in that file and on the tab <ui>Query</ui> of <a href="/database.html">Database</a>, not in <code>getSqlQuery()</code>. See <a href="/creating-modules.html#tables">Creating modules</a>.</p>
+
+<h2>See the queries of a page</h2>
+<p>The panel of debugging lists every query of a page with its time. How to turn it on is on <a href="/performance.html">Performance</a>.</p>

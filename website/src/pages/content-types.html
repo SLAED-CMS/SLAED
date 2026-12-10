@@ -1,0 +1,134 @@
+<!--
+title: Content types for developers
+nav: Content types
+head: SLAED CMS content types for developers: profiles and code
+description: Work with SLAED CMS content types in code: where a type lives, the profile file, extra fields, the templates of a type, and reading materials from PHP.
+summary: Where a type lives, profile files, extra fields, templates of a type and materials in PHP.
+lead: A content type is configuration, not code. You create one in the panel, ship it as a profile file, dress it with templates of the theme and read its materials from PHP.
+icon: collection
+keys: custom content type, content model, node, type profile, json export, custom fields, theme templates for content, read content php, headless content
+-->
+<p>How to create a type in the panel is on <a href="/content.html">Content</a>. This page is about what lies behind it.</p>
+
+<h2>Where a type lives</h2>
+<p>A type has a name, such as <code>reviews</code>. The name is the start of every address of the type: <code>/reviews</code>, <code>/reviews/&lt;category&gt;</code>, <code>/reviews/&lt;material&gt;</code>. It is fixed when the type is created.</p>
+<table>
+  <thead><tr><th>Part</th><th>Place</th></tr></thead>
+  <tbody>
+    <tr><td>The row of the type</td><td>The table <code>_node_types</code></td></tr>
+    <tr><td>Its settings</td><td><code>config/node.php</code>, key <code>types</code></td></tr>
+    <tr><td>Its extra fields</td><td><code>config/fields.php</code></td></tr>
+    <tr><td>Its rule of uploads</td><td><code>config/uploads.php</code>, files in <code>uploads/node/&lt;name&gt;</code></td></tr>
+    <tr><td>Its rule of ratings</td><td><code>config/ratings.php</code></td></tr>
+    <tr><td>Its materials</td><td>The table <code>_nodes</code>, one id for all types</td></tr>
+    <tr><td>The right to moderate it</td><td>The key <code>node-&lt;name&gt;</code> of an administrator</td></tr>
+  </tbody>
+</table>
+<p>The panel writes all of these together. Change a type in the panel, never in the files by hand.</p>
+<h3>Rules of the name</h3>
+<ul>
+  <li>Small Latin letters and digits, up to 20 characters, starting with a letter.</li>
+  <li>Not the name of a module, a folder of the site or a system name such as <code>admin</code> or <code>uploads</code>.</li>
+  <li>The name of a deleted type is never given again, because its old addresses stay in the registry of addresses.</li>
+</ul>
+
+<h2>Profiles</h2>
+<p>A profile is a type in one JSON file. The 16 ready types of the installation come from the profiles in <code>modules/node/profiles/</code>. The button <ui>Export</ui> of a type in the panel makes such a file, and <ui>Import</ui> creates a type from it on another site.</p>
+<sample lang="json">{
+    "format": "slaed.node",
+    "version": 1,
+    "type": {
+        "name": "reviews",
+        "title": "_REVIEWS",
+        "intro": "",
+        "ext": "",
+        "sort": 140,
+        "settings": { "list": {}, "view": {}, "form": [], "workflow": {}, "admin": {}, "features": {}, "assets": {}, "integrations": {}, "ext": {} },
+        "fields": {},
+        "uploads": [],
+        "rating": []
+    }
+}</sample>
+<ul>
+  <li><code>settings</code> holds the tabs of the type in the panel: the list, the view, the form, publishing, features such as comments or categories, resources and integrations.</li>
+  <li><code>fields</code>, <code>uploads</code> and <code>rating</code> are the extra fields, the rule of uploads and the rule of ratings.</li>
+  <li>A title may be a constant with <code>_</code>. It must be defined in <code>lang/</code> of the site.</li>
+</ul>
+<p>To hand a type to other sites, build it in the panel, export it and share the file. It carries no code and no materials. An imported type is created turned off.</p>
+
+<h2>Extra fields</h2>
+<p>A field adds a value to every material of the type, such as a price or a score.</p>
+<sample lang="json">"fields": {
+    "stars": {
+        "title": "_NODE_SCORE",
+        "intro": "",
+        "type": "int",
+        "default": null,
+        "options": {"min": 1, "max": 5},
+        "req": true,
+        "multi": false,
+        "active": true,
+        "sort": 10
+    }
+}</sample>
+<table>
+  <thead><tr><th>Type</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td><code>text</code>, <code>textarea</code></td><td>A line or a longer text</td></tr>
+    <tr><td><code>select</code></td><td>One key of a list, or several with <code>multi</code></td></tr>
+    <tr><td><code>bool</code></td><td>Yes or no</td></tr>
+    <tr><td><code>int</code>, <code>decimal</code></td><td>A whole number, or a number with a fixed count of decimals in <code>scale</code></td></tr>
+    <tr><td><code>date</code>, <code>datetime</code></td><td>A date, or a date with a time</td></tr>
+    <tr><td><code>email</code>, <code>url</code></td><td>A mail address or a web address</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>A field name has small Latin letters, digits and <code>_</code>, up to 32 characters. Keep it once values are stored under it.</li>
+  <li><code>min</code> and <code>max</code> count characters for texts, the value for numbers and dates, and the chosen items for a multiple list.</li>
+  <li>A field switched off leaves the form and the page, and its stored values stay.</li>
+</ul>
+<p>The same fields serve accounts and the forum. See <a href="/additional-fields.html">Additional fields</a>.</p>
+
+<h2>Templates of a type</h2>
+<p>A type has no templates of its own. All types share the templates of Node in the theme:</p>
+<table>
+  <thead><tr><th>File</th><th>Shows</th></tr></thead>
+  <tbody>
+    <tr><td><code>partials/node/list.html</code></td><td>The list of materials</td></tr>
+    <tr><td><code>partials/node/view.html</code></td><td>One material</td></tr>
+    <tr><td><code>partials/node/head.html</code>, <code>hints.html</code></td><td>The head of a list and its hints</td></tr>
+    <tr><td><code>fragments/node/card.html</code>, <code>block.html</code></td><td>A material in a list and in a block</td></tr>
+    <tr><td><code>fragments/node/image.html</code>, <code>gallery.html</code>, <code>download.html</code>, <code>player.html</code>, <code>link.html</code>, <code>tree.html</code></td><td>Pictures, files, media, links and the tree of documentation</td></tr>
+  </tbody>
+</table>
+<p>The <ui>Display mode</ui> of a type picks a set of its own: <code>article</code>, <code>docs</code>, <code>faq</code>, <code>files</code>, <code>media</code>, <code>support</code> or <code>event</code>. A file in <code>partials/node/&lt;mode&gt;/</code> or <code>fragments/node/&lt;mode&gt;/</code> replaces the base file of the same name for that mode. A mode without the file uses the base file. <code>head.html</code> and <code>hints.html</code> are never replaced.</p>
+
+<h2>Materials in PHP</h2>
+<p>The block <code>node.php</code> and the section <ui>Latest materials</ui> of the site builder show the newest materials without code. A module that needs the same reads them through the core:</p>
+<sample lang="php">global $tpl, $prs, $fld;
+[$types, $list] = getNodeFeed(['type' => ['news'], 'mode' => 'last', 'limit' => 5], ['mod' => 'notes']);
+$view = new NodeView($prs, $fld);
+$items = '';
+foreach ($list as $node) {
+    $type = $types[$node->tid];
+    $items .= $tpl->getHtmlFrag(getNodeTplName('fragments', 'block', $type), $view->getNodeView($type, $node, 'card'));
+}</sample>
+<ul>
+  <li><code>type</code> lists the names of types, or is empty for all types. <code>mode</code> is <code>last</code> for the newest, or <code>home</code> for the materials marked for the home page.</li>
+  <li>A type is read only when <ui>Blocks</ui> is on among its <ui>Integrations</ui>.</li>
+  <li>The reader applies the rights of the visitor: unpublished materials, closed categories and other languages never come back.</li>
+  <li>The second argument names the caller in the log, if the read fails.</li>
+</ul>
+<p>A <code>$node</code> carries the stored values: <code>id</code>, <code>title</code>, <code>intro</code>, <code>pubdate</code>, <code>views</code> and the extra fields in <code>fields</code>. For a full read with filters, <code>getNodeReader()</code> returns the reader the module Node itself uses.</p>
+
+<h2>Extensions</h2>
+<p>Most behaviour comes from settings and fields. Three types need code of their own, and the core has it as extensions:</p>
+<table>
+  <thead><tr><th>Extension</th><th>Adds</th></tr></thead>
+  <tbody>
+    <tr><td><code>support</code></td><td>Private requests with replies, states and priorities</td></tr>
+    <tr><td><code>sync</code></td><td>Materials loaded and refreshed from an RSS or Atom feed</td></tr>
+    <tr><td><code>event</code></td><td>The start, the end and the place of an event, with upcoming events first</td></tr>
+  </tbody>
+</table>
+<p>The list of extensions is fixed in the core. A type takes its extension when it is created, and a type with materials keeps it.</p>

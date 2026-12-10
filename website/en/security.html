@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" data-sprite="/assets/icons.svg?v=f807fe40">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS security: bans, panel lock, OAuth and captcha</title>
+<meta name="description" content="Protect a SLAED CMS site: ban addresses and users, lock the panel to your IP, add a second password, set up Google and Microsoft sign-in, tune the captcha.">
+<link rel="canonical" href="https://slaed.info/security.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Documentation">
+<meta property="og:title" content="Security">
+<meta property="og:description" content="Protect a SLAED CMS site: ban addresses and users, lock the panel to your IP, add a second password, set up Google and Microsoft sign-in, tune the captcha.">
+<meta property="og:url" content="https://slaed.info/security.html">
+<meta property="og:image" content="https://slaed.info/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Documentation">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=4409dc11">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=f9f01db3" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Security","description":"Protect a SLAED CMS site: ban addresses and users, lock the panel to your IP, add a second password, set up Google and Microsoft sign-in, tune the captcha.","url":"https://slaed.info/security.html","inLanguage":"en","dateModified":"2026-12-10T12:12:28+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Security"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Skip to content</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Admin panel</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Documentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-rocket-takeoff"></use></svg>Get started</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Introduction</a></li>
+        <li><a href="/requirements.html">Requirements</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Web server setup</a></li>
+        <li><a href="/first-steps.html">First steps</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/features.html">Features</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-window-sidebar"></use></svg>Admin panel</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel basics</a></li>
+        <li><a href="/configuration.html">Preferences</a></li>
+        <li><a href="/site-builder.html">Site builder</a></li>
+        <li><a href="/blocks.html">Blocks</a></li>
+        <li><a href="/modules.html">Modules</a></li>
+        <li><a href="/categories.html">Categories</a></li>
+        <li><a href="/users.html">Users</a></li>
+        <li><a href="/user-groups.html">Groups and points</a></li>
+        <li><a href="/administrators.html">Administrators</a></li>
+        <li><a href="/security.html" aria-current="page">Security</a></li>
+        <li><a href="/comments.html">Comments</a></li>
+        <li><a href="/ratings.html">Ratings</a></li>
+        <li><a href="/favorites.html">Favorites</a></li>
+        <li><a href="/additional-fields.html">Additional fields</a></li>
+        <li><a href="/language-editor.html">Language editor</a></li>
+        <li><a href="/private-messages.html">Private messages</a></li>
+        <li><a href="/mail.html">Mail and newsletters</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Database</a></li>
+        <li><a href="/logs.html">Logs</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistics</a></li>
+        <li><a href="/file-manager.html">File Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-collection"></use></svg>Content</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/writing.html">Writing</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/site-search.html">Site search</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-code-slash"></use></svg>Developers</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architecture</a></li>
+        <li><a href="/creating-modules.html">Creating modules</a></li>
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/custom-themes.html">Custom themes</a></li>
+        <li><a href="/core-functions.html">Core functions</a></li>
+        <li><a href="/database-api.html">Database API</a></li>
+        <li><a href="/template-api.html">Template API</a></li>
+        <li><a href="/security-api.html">Security API</a></li>
+        <li><a href="/admin-api.html">Admin API</a></li>
+        <li><a href="/content-types.html">Content types</a></li>
+        <li><a href="/rest-api.html">REST API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg>About</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="/">Docs</a></li>
+            <li><a href="/admin-guide.html">Admin panel</a></li>
+            <li aria-current="page">Security</li>
+          </ol>
+        </nav>
+        <h1>Security</h1>
+        <p class="sl-lead">The section Security bans visitors, locks the panel, keeps the keys of sign-in through Google and Microsoft and sets the protection against attacks and spam.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Admin panel</span></li>
+          <li><span class="sl-pill">5 min read</span></li>
+          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="On this page" data-parts="5">
+        <details open>
+          <summary>On this page <span class="sl-toc-count">01 / 05</span></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#what-works-without-settings" data-part="1">What works without settings</a>
+            </li>
+            <li><a href="#blocking" data-part="2">Blocking</a>
+              <ol>
+                <li><a href="#ban-addresses" data-part="2">Ban addresses</a></li>
+                <li><a href="#ban-users" data-part="2">Ban users</a></li>
+                <li><a href="#how-long-a-ban-lasts" data-part="2">How long a ban lasts</a></li>
+              </ol>
+            </li>
+            <li><a href="#access-to-the-panel" data-part="3">Access to the panel</a>
+              <ol>
+                <li><a href="#if-you-are-locked-out" data-part="3">If you are locked out</a></li>
+              </ol>
+            </li>
+            <li><a href="#sign-in-with-google-and-microsoft" data-part="4">Sign-in with Google and Microsoft</a>
+              <ol>
+                <li><a href="#copy-the-return-address" data-part="4">Copy the return address</a></li>
+                <li><a href="#get-the-keys-from-google" data-part="4">Get the keys from Google</a></li>
+                <li><a href="#get-the-keys-from-microsoft" data-part="4">Get the keys from Microsoft</a></li>
+                <li><a href="#turn-it-on" data-part="4">Turn it on</a></li>
+                <li><a href="#check-it" data-part="4">Check it</a></li>
+              </ol>
+            </li>
+            <li><a href="#preferences" data-part="5">Preferences</a>
+              <ol>
+                <li><a href="#system" data-part="5">System</a></li>
+                <li><a href="#attack-protection" data-part="5">Attack protection</a></li>
+                <li><a href="#captcha" data-part="5">Captcha</a></li>
+              </ol>
+            </li>
+          </ol>
+        </details>
+      </nav>
+      <div class="sl-prose">
+<h2 id="what-works-without-settings"><span>What works without settings</span><a class="sl-anchor" href="#what-works-without-settings" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li><b>Queries with parameters.</b> Every query to the database passes values apart from the SQL.</li>
+  <li><b>Form tokens.</b> Every form and every action that changes data carries a token.</li>
+  <li><b>Login limit.</b> 5 wrong attempts with one name, or 30 with any names, close the sign-in from that address for 15 minutes. This works with the captcha off too.</li>
+  <li><b>Request check.</b> A request with clear signs of an attack, such as <code>../</code>, <code>&lt;script</code> or <code>php://</code>, is stopped. Words like <code>SELECT</code> only leave a line in the attack log.</li>
+  <li><b>Directory protection.</b> The job <code>selfcheck</code> checks every hour that only <code>public/</code> is open to the web. <a href="/web-server.html#check-the-result">Check the result</a></li>
+</ul>
+<p>The section has the tabs <span class="sl-ui"><span>Blocking</span></span>, <span class="sl-ui"><span>Access</span></span>, <b>OAuth</b> and <span class="sl-ui"><span>Preferences</span></span>. It is open only to an administrator with full access.</p>
+
+<h2 id="blocking"><span>Blocking</span><a class="sl-anchor" href="#blocking" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>A ban closes the whole site to a visitor. They see <span class="sl-ui"><span>Access on a site is forbidden to you!</span></span>, the time left and the reason. The tab has two lists, <span class="sl-ui"><span>IP addresses</span></span> and <span class="sl-ui"><span>Users</span></span>, each with its form below.</p>
+<h3 id="ban-addresses"><span>Ban addresses</span><a class="sl-anchor" href="#ban-addresses" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li>One address, such as <code>203.0.113.7</code>, or a whole range in CIDR, such as <code>203.0.113.0/24</code>.</li>
+  <li>Several addresses at once, separated by commas, spaces or new lines.</li>
+  <li><span class="sl-ui"><span>Hash a browser</span></span> narrows the ban to one browser on that address. The attack log records the hash.</li>
+  <li><span class="sl-ui"><span>The reason of blocking</span></span> is optional.</li>
+</ul>
+<p>An address or a range that covers your own address is never saved, so you cannot lock yourself out. A ban with the reason <span class="sl-ui"><span>Attempt of breaking</span></span> was added by the automatic ban.</p>
+<h3 id="ban-users"><span>Ban users</span><a class="sl-anchor" href="#ban-users" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<p>Enter the <span class="sl-ui"><span>Nickname</span></span> and a reason. The ban works while the visitor is signed in with that name. A letter can tell the user: <code>[time]</code> becomes the time left and <code>[info]</code> the reason.</p>
+<h3 id="how-long-a-ban-lasts"><span>How long a ban lasts</span><a class="sl-anchor" href="#how-long-a-ban-lasts" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<p>The period is set in days, 30 by default. The site also puts a cookie into the browser of a banned visitor for the whole period. While it lives, that browser is refused from any address and with any name. Deleting the ban does not remove the cookie.</p>
+
+<h2 id="access-to-the-panel"><span>Access to the panel</span><a class="sl-anchor" href="#access-to-the-panel" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">These settings can lock you out</p><p>Check every value before you save.</p></div></div>
+<ul>
+  <li><span class="sl-ui"><span>Allowed administrator IP ranges (CIDR)</span></span>: the panel opens only from these addresses, such as <code>198.51.100.7</code> or <code>203.0.113.0/24</code>.</li>
+  <li><span class="sl-ui"><span>Trusted proxy addresses (CIDR)</span></span>: only for a site behind a reverse proxy or a CDN. Without them, all visitors look like one address, and the login limit and bans hit everyone at once.</li>
+  <li><span class="sl-ui"><span>Additional login of manager</span></span> and <span class="sl-ui"><span>Additional password of manager</span></span>: a second lock. The browser asks for them in its own window before the form of the panel.</li>
+</ul>
+<p>The site keeps the second login and password in a form that cannot be read back. Once set, the fields disappear from the form.</p>
+<h3 id="if-you-are-locked-out"><span>If you are locked out</span><a class="sl-anchor" href="#if-you-are-locked-out" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<p>Open <code>config/security.php</code> on the server:</p>
+<ul>
+  <li>to remove the second lock, write <code>'login' => ''</code> and <code>'password' => ''</code>;</li>
+  <li>to remove the IP lock, write <code>'admin_ip' => ''</code>.</li>
+</ul>
+<p>Then delete <code>config/local.php</code>. It is a compiled cache of the settings, and the site builds it again.</p>
+
+<h2 id="sign-in-with-google-and-microsoft"><span>Sign-in with Google and Microsoft</span><a class="sl-anchor" href="#sign-in-with-google-and-microsoft" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The tab <b>OAuth</b> holds the switches and the keys. The keys are stored in <code>config/oauth.php</code> and never reach the logs.</p>
+<ol class="sl-steps">
+  <li>
+    <h3 id="copy-the-return-address"><span>Copy the return address</span><a class="sl-anchor" href="#copy-the-return-address" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+    <p>The service sends a visitor back to this address after the sign-in. It must match exactly and work over HTTPS:</p>
+    <div class="sl-code"><div class="sl-code-bar"><span>text</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>https://example.com/index.php?name=account&amp;op=oauth</code></pre></div>
+  </li>
+  <li>
+    <h3 id="get-the-keys-from-google"><span>Get the keys from Google</span><a class="sl-anchor" href="#get-the-keys-from-google" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+    <p>In the Google Cloud console create a project. Fill in the <b>OAuth consent screen</b> with the type External. Then open <b>Credentials › Create Credentials › OAuth client ID</b>, choose <b>Web application</b> and paste the return address into <b>Authorized redirect URIs</b>. Copy the Client ID and the Client Secret.</p>
+  </li>
+  <li>
+    <h3 id="get-the-keys-from-microsoft"><span>Get the keys from Microsoft</span><a class="sl-anchor" href="#get-the-keys-from-microsoft" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+    <p>In Microsoft Entra open <b>App registrations › New registration</b>. Choose accounts in any organization and personal Microsoft accounts. Set the <b>Redirect URI</b> to the platform Web with the return address. The <b>Application (client) ID</b> is the Client ID. Create a secret in <b>Certificates &amp; secrets</b> and copy its value at once.</p>
+  </li>
+  <li>
+    <h3 id="turn-it-on"><span>Turn it on</span><a class="sl-anchor" href="#turn-it-on" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+    <p>Set <span class="sl-ui"><span>Activate OAuth authorization via external services?</span></span> and <span class="sl-ui"><span>Activate sign-in via Google?</span></span> or Microsoft to <span class="sl-ui"><span>Yes</span></span>. Paste both keys and press <span class="sl-ui"><span>Save</span></span>.</p>
+  </li>
+  <li>
+    <h3 id="check-it"><span>Check it</span><a class="sl-anchor" href="#check-it" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+    <p>Open the site in a private window. The sign-in form shows <span class="sl-ui"><span>Sign in via</span></span> with the button of the service.</p>
+  </li>
+</ol>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">The Client Secret is a password</p><p>Never publish it or send it by mail. If it leaks, create a new one at the provider and paste it here.</p></div></div>
+
+<h2 id="preferences"><span>Preferences</span><a class="sl-anchor" href="#preferences" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<h3 id="system"><span>System</span><a class="sl-anchor" href="#system" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><span class="sl-ui"><span>PHP error messages</span></span>: keep <span class="sl-ui"><span>No</span></span> on a live site. An error text reveals paths and the build of the site.</li>
+  <li><span class="sl-ui"><span>Name of the file to enter the administration department</span></span>: a new name for <code>admin.php</code> without <code>.php</code>. The site renames the file itself. Bots that scan for panels no longer find it.</li>
+  <li><span class="sl-ui"><span>Administrator session idle limit, in minutes</span></span>: 60 by default. Two minutes before the end the panel offers <span class="sl-ui"><span>Extend the session</span></span>.</li>
+  <li><span class="sl-ui"><span>Regenerate site secret key</span></span>: a new master secret. All open forms stop working, so reload them.</li>
+</ul>
+<h3 id="attack-protection"><span>Attack protection</span><a class="sl-anchor" href="#attack-protection" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><b>Links in GET and POST</b>: a link in a request leaves a line in the attack log. The request passes.</li>
+  <li><span class="sl-ui"><span>To block attacking?</span></span>: bans the address for a day after a stopped request.</li>
+  <li><span class="sl-ui"><span>To inform on attacks on E-Mail?</span></span> and <span class="sl-ui"><span>To inform on the forbidden actions on E-Mail?</span></span>: at most one letter an hour to the administrator e-mail.</li>
+  <li><span class="sl-ui"><span>Cookies for the blocked visitors</span></span>: the name of the cookie of a ban.</li>
+</ul>
+<h3 id="captcha"><span>Captcha</span><a class="sl-anchor" href="#captcha" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<p>The captcha is ALTCHA. It runs on your own site with a small proof of work, without Google or any outside service. After the installation it is on, and both sign-ins ask for it after failed attempts.</p>
+<div class="sl-table"><table>
+  <thead><tr><th>Setting</th><th>Values</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Enable captcha</span></span></td><td>The main switch</td></tr>
+    <tr><td><span class="sl-ui"><span>Protect registration</span></span>, <span class="sl-ui"><span>Protect contact and recommend forms</span></span>, <span class="sl-ui"><span>Protect comments and content forms</span></span></td><td>Only guests solve it there. Signed-in users never do.</td></tr>
+    <tr><td><span class="sl-ui"><span>Captcha at user login</span></span>, <span class="sl-ui"><span>Captcha at administrator login</span></span></td><td><span class="sl-ui"><span>Never</span></span>, <span class="sl-ui"><span>After failed attempts</span></span> (three within 15 minutes from one address) or <span class="sl-ui"><span>Always</span></span></td></tr>
+    <tr><td><span class="sl-ui"><span>Look</span></span></td><td><span class="sl-ui"><span>Hidden</span></span> takes no room: the form sends itself after about a second. <span class="sl-ui"><span>Visible</span></span> shows a box with a tick.</td></tr>
+    <tr><td><span class="sl-ui"><span>Difficulty</span></span></td><td><span class="sl-ui"><span>Low</span></span>, <span class="sl-ui"><span>Normal</span></span> or <span class="sl-ui"><span>High</span></span></td></tr>
+    <tr><td><span class="sl-ui"><span>Challenge lifetime (seconds)</span></span></td><td>600 by default. A form open longer is sent again.</td></tr>
+  </tbody>
+</table></div>
+<div class="sl-note" data-kind="info"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Content-Security-Policy</p><p>The captcha loads its worker from your own domain, so a strict policy like <code>default-src 'self'</code> needs nothing more. Only if your policy sets <code>worker-src</code>, add <code>'self'</code> to it.</p></div></div>
+<p>The folder <code>storage/captcha</code> must be writable. The window <span class="sl-ui"><span>Captcha</span></span> warns when it is not.</p>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Previous and next page">
+          <a class="sl-pager-prev" href="/administrators.html" rel="prev">
+            <small>Previous</small><b>Administrators</b>
+          </a>
+          <a class="sl-pager-next" href="/comments.html" rel="next">
+            <small>Next</small><b>Comments</b>
+          </a>
+        </nav>
+        <div class="sl-help">
+          <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/security.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-pencil-square"></use></svg>Suggest an edit</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+      <p>A free, open source system for building websites and running them in the browser.</p>
+    </div>
+    <div>
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/admin-guide.html">Admin panel</a></li>
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/architecture.html">Developers</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Community</h2>
+      <ul>
+        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>GitHub</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-chat-dots"></use></svg>Discussions</a></li>
+        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-youtube"></use></svg>YouTube</a></li>
+        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-twitter-x"></use></svg>X</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://slaed.net/">slaed.net</a></li>
+        <li><a href="/support.html">Help and support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Released under the MIT License.</p>
+      <p>Documentation for SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=2285caf8">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
+    data-fail="The search could not load. Check your connection and try again."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Results"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+    <span><kbd>Enter</kbd> Open</span>
+    <span><kbd>Esc</kbd> Close</span>
+    <a class="sl-search-more" href="/search.html">Search page</a>
+  </div>
+</dialog>
+</body>
+</html>

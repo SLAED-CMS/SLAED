@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-sprite="/assets/icons.svg?v=f807fe40">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS users: accounts, registration and sign-in</title>
+<meta name="description" content="Manage user accounts in SLAED CMS: search and filter, add users, points and warnings, registration rules, avatars and sign-in with Google or Microsoft.">
+<link rel="canonical" href="https://slaed.info/users.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Documentation">
+<meta property="og:title" content="Users">
+<meta property="og:description" content="Manage user accounts in SLAED CMS: search and filter, add users, points and warnings, registration rules, avatars and sign-in with Google or Microsoft.">
+<meta property="og:url" content="https://slaed.info/users.html">
+<meta property="og:image" content="https://slaed.info/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Documentation">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=4409dc11">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=f9f01db3" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Users","description":"Manage user accounts in SLAED CMS: search and filter, add users, points and warnings, registration rules, avatars and sign-in with Google or Microsoft.","url":"https://slaed.info/users.html","inLanguage":"en","dateModified":"2026-12-10T12:10:01+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Users"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Skip to content</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Admin panel</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Documentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-rocket-takeoff"></use></svg>Get started</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Introduction</a></li>
+        <li><a href="/requirements.html">Requirements</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Web server setup</a></li>
+        <li><a href="/first-steps.html">First steps</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/features.html">Features</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-window-sidebar"></use></svg>Admin panel</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel basics</a></li>
+        <li><a href="/configuration.html">Preferences</a></li>
+        <li><a href="/site-builder.html">Site builder</a></li>
+        <li><a href="/blocks.html">Blocks</a></li>
+        <li><a href="/modules.html">Modules</a></li>
+        <li><a href="/categories.html">Categories</a></li>
+        <li><a href="/users.html" aria-current="page">Users</a></li>
+        <li><a href="/user-groups.html">Groups and points</a></li>
+        <li><a href="/administrators.html">Administrators</a></li>
+        <li><a href="/security.html">Security</a></li>
+        <li><a href="/comments.html">Comments</a></li>
+        <li><a href="/ratings.html">Ratings</a></li>
+        <li><a href="/favorites.html">Favorites</a></li>
+        <li><a href="/additional-fields.html">Additional fields</a></li>
+        <li><a href="/language-editor.html">Language editor</a></li>
+        <li><a href="/private-messages.html">Private messages</a></li>
+        <li><a href="/mail.html">Mail and newsletters</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Database</a></li>
+        <li><a href="/logs.html">Logs</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistics</a></li>
+        <li><a href="/file-manager.html">File Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-collection"></use></svg>Content</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/writing.html">Writing</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/site-search.html">Site search</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-code-slash"></use></svg>Developers</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architecture</a></li>
+        <li><a href="/creating-modules.html">Creating modules</a></li>
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/custom-themes.html">Custom themes</a></li>
+        <li><a href="/core-functions.html">Core functions</a></li>
+        <li><a href="/database-api.html">Database API</a></li>
+        <li><a href="/template-api.html">Template API</a></li>
+        <li><a href="/security-api.html">Security API</a></li>
+        <li><a href="/admin-api.html">Admin API</a></li>
+        <li><a href="/content-types.html">Content types</a></li>
+        <li><a href="/rest-api.html">REST API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg>About</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="/">Docs</a></li>
+            <li><a href="/admin-guide.html">Admin panel</a></li>
+            <li aria-current="page">Users</li>
+          </ol>
+        </nav>
+        <h1>Users</h1>
+        <p class="sl-lead">The section Users keeps the accounts of the people of your site. It also sets the rules of registration, sign-in, profiles and avatars.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Admin panel</span></li>
+          <li><span class="sl-pill">5 min read</span></li>
+          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="On this page" data-parts="6">
+        <details open>
+          <summary>On this page <span class="sl-toc-count">01 / 06</span></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#the-list-of-users" data-part="1">The list of users</a>
+              <ol>
+                <li><a href="#find-users" data-part="1">Find users</a></li>
+                <li><a href="#act-on-many-users" data-part="1">Act on many users</a></li>
+                <li><a href="#what-deleting-removes" data-part="1">What deleting removes</a></li>
+                <li><a href="#actions-of-a-row" data-part="1">Actions of a row</a></li>
+              </ol>
+            </li>
+            <li><a href="#add-or-edit-a-user" data-part="2">Add or edit a user</a>
+            </li>
+            <li><a href="#new-registrations" data-part="3">New registrations</a>
+            </li>
+            <li><a href="#registration-and-sign-in" data-part="4">Registration and sign-in</a>
+              <ol>
+                <li><a href="#registration-sign-in-and-profile" data-part="4">Registration, sign-in and profile</a></li>
+                <li><a href="#avatar" data-part="4">Avatar</a></li>
+              </ol>
+            </li>
+            <li><a href="#sign-in-with-google-or-microsoft" data-part="5">Sign in with Google or Microsoft</a>
+            </li>
+            <li><a href="#reset-for-everyone" data-part="6">Reset for everyone</a>
+            </li>
+          </ol>
+        </details>
+      </nav>
+      <div class="sl-prose">
+<h2 id="the-list-of-users"><span>The list of users</span><a class="sl-anchor" href="#the-list-of-users" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The tab <span class="sl-ui"><span>Home</span></span> lists every registered user with the <span class="sl-ui"><span>Nickname</span></span>, the IP address, the e-mail and the date of registration. The icon <b>(i)</b> before a nickname shows more: the last visit, the special group, the site, the points.</p>
+<h3 id="find-users"><span>Find users</span><a class="sl-anchor" href="#find-users" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<p>The quick search looks in one field: the nickname, the number, the e-mail, the IP address, the link to a site or the points. With <span class="sl-ui"><span>Points</span></span> it finds users with at least that many points. Five filters narrow the list and work together with the search:</p>
+<ul>
+  <li><b>E-mail</b>: <span class="sl-ui"><span>Undeliverable</span></span> keeps the users whose address bounces.</li>
+  <li><span class="sl-ui"><span>Last visit</span></span>: more than one, 5 or 10 years ago, or never.</li>
+  <li><span class="sl-ui"><span>Contribution</span></span>: comments, forum posts and materials together. None, up to 5 or up to 20.</li>
+  <li><span class="sl-ui"><span>Points</span></span>: up to 100, 500 or 1000.</li>
+  <li><span class="sl-ui"><span>Special group</span></span>: the members of one special group.</li>
+</ul>
+<h3 id="act-on-many-users"><span>Act on many users</span><a class="sl-anchor" href="#act-on-many-users" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<p>Tick the rows, or tick the header to mark the page. Then choose an action at the bottom and press <span class="sl-ui"><span>OK</span></span>. The action runs after 10 seconds, and <span class="sl-ui"><span>Undo</span></span> cancels it.</p>
+<p>With a whole page marked, <span class="sl-ui"><span>Mark all</span></span> above the table marks every row of the current search. The action then runs in portions of 100 rows. <span class="sl-ui"><span>Pause</span></span> stops and resumes it.</p>
+<div class="sl-note" data-kind="tip"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-lightbulb"></use></svg><div class="sl-note-body"><p class="sl-note-title">Clean up abandoned accounts</p><p>Choose <span class="sl-ui"><span>Undeliverable</span></span> for the e-mail, more than 5 years for <span class="sl-ui"><span>Last visit</span></span> and no <span class="sl-ui"><span>Contribution</span></span>. Mark all rows and choose deleting.</p></div></div>
+<h3 id="what-deleting-removes"><span>What deleting removes</span><a class="sl-anchor" href="#what-deleting-removes" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<p>The account, its favourites, its sign-in links with other services, the address of its profile and its uploaded avatar. Comments stay on the site without the name of the author. Private messages leave the folders of the deleted user. The other side keeps them.</p>
+<h3 id="actions-of-a-row"><span>Actions of a row</span><a class="sl-anchor" href="#actions-of-a-row" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><span class="sl-ui"><span>Full editing</span></span> opens the form of the user. The key <kbd>E</kbd> on a row does the same.</li>
+  <li><span class="sl-ui"><span>OAuth links</span></span> lists the services the user signs in with.</li>
+  <li><span class="sl-ui"><span>Ban IP address</span></span> opens <span class="sl-ui"><span>Security</span></span> with the last address of the user in the form.</li>
+</ul>
+<p>The keys <kbd>J</kbd> and <kbd>K</kbd> move between rows, and <kbd>X</kbd> ticks a row.</p>
+
+<h2 id="add-or-edit-a-user"><span>Add or edit a user</span><a class="sl-anchor" href="#add-or-edit-a-user" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The tab <span class="sl-ui"><span>Add</span></span> registers a user by hand. The <span class="sl-ui"><span>Nickname</span></span>, the e-mail and the password twice are required. The form has five windows:</p>
+<div class="sl-table"><table>
+  <thead><tr><th>Window</th><th>Fields</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>User</span></span></td><td>Nickname up to 25 characters, e-mail, password, <span class="sl-ui"><span>Rank</span></span>, <span class="sl-ui"><span>Special group</span></span> and the date of registration</td></tr>
+    <tr><td>Profile</td><td>Site, occupation, location, interests, birthday, gender, extra fields and <span class="sl-ui"><span>Signature</span></span>. Clear the name of the avatar file to remove it.</td></tr>
+    <tr><td>Settings</td><td>Show the e-mail to others, news by mail, theme, language and a personal menu</td></tr>
+    <tr><td><span class="sl-ui"><span>Points and warnings</span></span></td><td>The balance of points, five warnings and the check of posts by a moderator</td></tr>
+    <tr><td><span class="sl-ui"><span>Notice</span></span></td><td>A letter to the user with the new password</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><b>Profile address.</b> It is built from the nickname, such as <code>/users/anna</code>. A new nickname moves it. The old address answers a redirect 301 for good.</li>
+  <li><b>Points.</b> Change the balance with <span class="sl-ui"><span>Change of the balance, with a sign</span></span>, such as <code>50</code> or <code>-20</code>, and give a reason. The log of points records the change with your name.</li>
+  <li><b>Warnings.</b> A warning is a short text for the user, such as "Flood in the weather topic". The profile shows the warnings.</li>
+  <li><b>Moderation.</b> With <span class="sl-ui"><span>Messages from the moderator can check?</span></span> on, every post of the user waits for a moderator.</li>
+  <li><b>Personal menu.</b> <span class="sl-ui"><span>Activate Personal Menu?</span></span> shows the user's own links, written in Markdown, in a side block.</li>
+  <li><b>Notice.</b> The letter goes only with a new password. <code>[login]</code> becomes the nickname, <code>[pass]</code> the password.</li>
+</ul>
+
+<h2 id="new-registrations"><span>New registrations</span><a class="sl-anchor" href="#new-registrations" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The tab <span class="sl-ui"><span>New</span></span> holds the registrations that are not activated yet. A visitor activates one with the link from the letter.</p>
+<ul>
+  <li><b>Activate</b> turns a registration into an account by hand.</li>
+  <li><b>Delete</b> removes it, for example a spam registration.</li>
+</ul>
+<p>A registration lives 24 hours. Until it is removed, its nickname and e-mail stay taken. Delete it to free them at once.</p>
+
+<h2 id="registration-and-sign-in"><span>Registration and sign-in</span><a class="sl-anchor" href="#registration-and-sign-in" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The tab <span class="sl-ui"><span>Preferences</span></span> has two windows. One <span class="sl-ui"><span>Save</span></span> button saves both.</p>
+<h3 id="registration-sign-in-and-profile"><span>Registration, sign-in and profile</span><a class="sl-anchor" href="#registration-sign-in-and-profile" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<div class="sl-table"><table>
+  <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>To activate registration of new users?</span></span></td><td>With <span class="sl-ui"><span>No</span></span> the site takes no new registrations. An administrator can still add users.</td></tr>
+    <tr><td><span class="sl-ui"><span>Registration without confirmation on E-Mail?</span></span></td><td>With <span class="sl-ui"><span>Yes</span></span> the account works right after the form. With <span class="sl-ui"><span>No</span></span> the visitor gets a letter with a link for 24 hours.</td></tr>
+    <tr><td><span class="sl-ui"><span>To demand acknowledgement of rules at registration of users?</span></span></td><td>Shows your rules on the registration form with a tick to accept them.</td></tr>
+    <tr><td><span class="sl-ui"><span>Minimum users password length</span></span></td><td>From 3 to 10 characters. A password the system makes is at least 12 characters.</td></tr>
+    <tr><td><span class="sl-ui"><span>To define the user on the last IP to the Address?</span></span></td><td>The sign-in works only from the address it was made from. Users on mobile networks would sign in often.</td></tr>
+    <tr><td><span class="sl-ui"><span>To resolve change of a subject of registration?</span></span></td><td>Lets users choose a theme in their profile.</td></tr>
+    <tr><td><span class="sl-ui"><span>Activate viewing profile only for registered users?</span></span></td><td>Guests cannot open profiles.</td></tr>
+    <tr><td><span class="sl-ui"><span>Type of a greeting of anonymous visitors</span></span></td><td>Nickname and password fields in the header, or one link to sign in and register.</td></tr>
+    <tr><td><span class="sl-ui"><span>The forbidden names</span></span>, <span class="sl-ui"><span>Forbidden E-Mail addresses</span></span></td><td>Lists separated by commas. A whole name or address is compared, so a mail domain cannot be blocked this way.</td></tr>
+  </tbody>
+</table></div>
+<h3 id="avatar"><span>Avatar</span><a class="sl-anchor" href="#avatar" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><span class="sl-ui"><span>To resolve loading avatars on a server?</span></span> With <span class="sl-ui"><span>No</span></span> users choose from the gallery of ready avatars.</li>
+  <li>The folder of avatars inside <code>uploads/</code>, <code>avatars</code> by default.</li>
+  <li>The allowed formats, such as <code>jpg,jpeg,gif,png</code>.</li>
+  <li>The largest file in MB, 5 by default. A larger picture is reduced to the largest width and height, 256 pixels by default.</li>
+  <li><span class="sl-ui"><span>Directory quota</span></span>, the total size of the folder, 512 MB by default.</li>
+</ul>
+<p>An old avatar is deleted from the disk when a user uploads a new one, picks a ready one or is deleted.</p>
+<p>The number of rows on a page of the lists is set in <span class="sl-ui"><span>Preferences</span></span> of the site. <a href="/configuration.html#lists-and-live-blocks">Lists and live blocks</a></p>
+
+<h2 id="sign-in-with-google-or-microsoft"><span>Sign in with Google or Microsoft</span><a class="sl-anchor" href="#sign-in-with-google-or-microsoft" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>Visitors can sign in and register with their Google or Microsoft account. The site never gets the password of the mail account. The buttons <span class="sl-ui"><span>Sign in via</span></span> show up on their own when at least one service is set up. Only an administrator with full access sets them up, in <span class="sl-ui"><span>Security</span></span> on the tab <b>OAuth</b>. <a href="/security.html">Security</a></p>
+<ul>
+  <li><b>First sign-in.</b> The visitor links the service to an existing account with the password of the site once, or creates a new account. A new account needs registration turned on.</li>
+  <li><b>No password.</b> An account made this way has no password. The user can set one through <span class="sl-ui"><span>Password recovery</span></span>.</li>
+  <li><b>Links.</b> The user manages them in the profile, on the tab <span class="sl-ui"><span>External services</span></span>. The last way to sign in cannot be removed there.</li>
+</ul>
+<p>An administrator sees the links of a user with <span class="sl-ui"><span>OAuth links</span></span> and can remove any of them. Every sign-in, link and error goes to <code>storage/logs/oauth.log</code>.</p>
+
+<h2 id="reset-for-everyone"><span>Reset for everyone</span><a class="sl-anchor" href="#reset-for-everyone" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The tab <span class="sl-ui"><span>Reset</span></span> clears the points, the signatures or the warnings of <b>all</b> users at once. Each switch starts with <span class="sl-ui"><span>No</span></span>. Choose <span class="sl-ui"><span>Yes</span></span> where you want a reset and press <span class="sl-ui"><span>Save</span></span>.</p>
+<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">A reset cannot be undone</p><p>The site cannot bring back cleared points, warnings or signatures.</p></div></div>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Previous and next page">
+          <a class="sl-pager-prev" href="/categories.html" rel="prev">
+            <small>Previous</small><b>Categories</b>
+          </a>
+          <a class="sl-pager-next" href="/user-groups.html" rel="next">
+            <small>Next</small><b>Groups and points</b>
+          </a>
+        </nav>
+        <div class="sl-help">
+          <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/users.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-pencil-square"></use></svg>Suggest an edit</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+      <p>A free, open source system for building websites and running them in the browser.</p>
+    </div>
+    <div>
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/admin-guide.html">Admin panel</a></li>
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/architecture.html">Developers</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Community</h2>
+      <ul>
+        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>GitHub</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-chat-dots"></use></svg>Discussions</a></li>
+        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-youtube"></use></svg>YouTube</a></li>
+        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-twitter-x"></use></svg>X</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://slaed.net/">slaed.net</a></li>
+        <li><a href="/support.html">Help and support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Released under the MIT License.</p>
+      <p>Documentation for SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=2285caf8">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
+    data-fail="The search could not load. Check your connection and try again."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Results"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+    <span><kbd>Enter</kbd> Open</span>
+    <span><kbd>Esc</kbd> Close</span>
+    <a class="sl-search-more" href="/search.html">Search page</a>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!--
+title: Surveys
+nav: Surveys
+head: SLAED CMS surveys: polls on a page or in a material
+description: Create surveys in SLAED CMS: answers, dates, open or private results, several choices, a survey under a news story and the block with the latest survey.
+summary: Polls with their own page or attached to materials, open or private results, and the block of surveys.
+lead: The section Surveys creates polls for visitors. A survey has its own page, or it stands under the materials of a content type.
+icon: bar-chart
+keys: poll, survey, voting, vote, poll widget, multiple choice, poll results, private poll
+-->
+<h2>Create a survey</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Write the question</h3>
+    <p>Open <ui>Add</ui> and write the question, up to 255 characters.</p>
+  </li>
+  <li>
+    <h3>Add the answers</h3>
+    <p>Each answer has its own window <ui>Variant of the answer</ui>. The <b>+</b> in the head of the last one adds the next. <ui>Votes</ui> sets a starting number of votes.</p>
+  </li>
+  <li>
+    <h3>Set the dates</h3>
+    <p>Voting runs from the publication date to the <ui>End date</ui>. Before the publication date the survey is not on the site.</p>
+  </li>
+  <li>
+    <h3>Save</h3>
+    <p>Press <ui>Save</ui>. A survey without a module gets its own page, such as <code>/voting/best-feature</code>.</p>
+  </li>
+</ol>
+<h3>The options</h3>
+<table>
+  <thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Module</ui></td><td>A content type with surveys turned on. You then attach the survey in the form of a material. <b>None</b> gives the survey its own page.</td></tr>
+    <tr><td><ui>After Expiration</ui></td><td><ui>Deactivate the survey</ui> removes it from the site. <ui>Turn off vote</ui> keeps it visible but takes no more votes.</td></tr>
+    <tr><td><ui>Type</ui></td><td><ui>Open survey</ui> shows the results to everyone who voted, and to all after the end. A private survey shows them only to administrators.</td></tr>
+    <tr><td><ui>To enable the selection of multiple options?</ui></td><td>Yes lets a visitor tick several answers.</td></tr>
+    <tr><td><ui>Comments</ui></td><td>Turns the discussion of the survey on or off.</td></tr>
+  </tbody>
+</table>
+
+<h2>How a visitor votes</h2>
+<p>The visitor ticks an answer and presses <ui>Vote</ui>. Then they see the results, or a thank-you for a private survey. The site remembers the vote by a cookie, the IP address and the account, 30 days after the installation. Nobody votes twice in that time.</p>
+<p>The page Surveys of the site lists the surveys without a module whose publication date has come.</p>
+
+<h2>The list</h2>
+<p>The tab <ui>Home</ui> shows all surveys, the newest first. Filter it by module, by status (<ui>Voting in progress</ui>, <ui>Voting has not started yet</ui>, <ui>Voting has ended</ui>), by language and by title. A lamp in the status column glows while voting runs.</p>
+<p>Deleting a survey removes it with its votes and comments. Its address then answers 410.</p>
+
+<h2>The block of surveys</h2>
+<p>The block <code>blocks/voting.php</code> shows one survey without a module. Add it in <a href="/blocks.html">Blocks</a> and choose which survey in <ui>Display in a block of polls</ui>:</p>
+<ul>
+  <li><ui>Last active</ui> or <ui>Random active</ui>: a survey where voting runs.</li>
+  <li><ui>The last is completed</ui> or <ui>Random is completed</ui>: a finished survey that kept <ui>Turn off vote</ui>.</li>
+</ul>
+
+<h2>Preferences</h2>
+<ul>
+  <li><ui>Interval between votings of the user, in days</ui>: how long the site remembers a vote, 30 after the installation.</li>
+  <li><ui>The number of variants of the answer</ui>: how many answers a survey may have, 25 after the installation.</li>
+  <li><ui>Entries per page of the site</ui>: surveys on a page of the list. Empty takes the number of the site.</li>
+</ul>

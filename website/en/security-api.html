@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-sprite="/assets/icons.svg?v=f807fe40">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS security API: tokens, input, output and files</title>
+<meta name="description" content="Write a safe SLAED CMS module: form tokens against CSRF, filtered input, escaped output, rights checked on the server, the captcha and uploads through the core.">
+<link rel="canonical" href="https://slaed.info/security-api.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Documentation">
+<meta property="og:title" content="Security API">
+<meta property="og:description" content="Write a safe SLAED CMS module: form tokens against CSRF, filtered input, escaped output, rights checked on the server, the captcha and uploads through the core.">
+<meta property="og:url" content="https://slaed.info/security-api.html">
+<meta property="og:image" content="https://slaed.info/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Documentation">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=4409dc11">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=f9f01db3" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Security API","description":"Write a safe SLAED CMS module: form tokens against CSRF, filtered input, escaped output, rights checked on the server, the captcha and uploads through the core.","url":"https://slaed.info/security-api.html","inLanguage":"en","dateModified":"2026-12-10T12:54:12+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Developers","item":"https://slaed.info/architecture.html"},{"@type":"ListItem","position":3,"name":"Security API"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Skip to content</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Developers</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Documentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-rocket-takeoff"></use></svg>Get started</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Introduction</a></li>
+        <li><a href="/requirements.html">Requirements</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Web server setup</a></li>
+        <li><a href="/first-steps.html">First steps</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/features.html">Features</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-window-sidebar"></use></svg>Admin panel</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel basics</a></li>
+        <li><a href="/configuration.html">Preferences</a></li>
+        <li><a href="/site-builder.html">Site builder</a></li>
+        <li><a href="/blocks.html">Blocks</a></li>
+        <li><a href="/modules.html">Modules</a></li>
+        <li><a href="/categories.html">Categories</a></li>
+        <li><a href="/users.html">Users</a></li>
+        <li><a href="/user-groups.html">Groups and points</a></li>
+        <li><a href="/administrators.html">Administrators</a></li>
+        <li><a href="/security.html">Security</a></li>
+        <li><a href="/comments.html">Comments</a></li>
+        <li><a href="/ratings.html">Ratings</a></li>
+        <li><a href="/favorites.html">Favorites</a></li>
+        <li><a href="/additional-fields.html">Additional fields</a></li>
+        <li><a href="/language-editor.html">Language editor</a></li>
+        <li><a href="/private-messages.html">Private messages</a></li>
+        <li><a href="/mail.html">Mail and newsletters</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Database</a></li>
+        <li><a href="/logs.html">Logs</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistics</a></li>
+        <li><a href="/file-manager.html">File Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-collection"></use></svg>Content</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/writing.html">Writing</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/site-search.html">Site search</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-code-slash"></use></svg>Developers</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architecture</a></li>
+        <li><a href="/creating-modules.html">Creating modules</a></li>
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/custom-themes.html">Custom themes</a></li>
+        <li><a href="/core-functions.html">Core functions</a></li>
+        <li><a href="/database-api.html">Database API</a></li>
+        <li><a href="/template-api.html">Template API</a></li>
+        <li><a href="/security-api.html" aria-current="page">Security API</a></li>
+        <li><a href="/admin-api.html">Admin API</a></li>
+        <li><a href="/content-types.html">Content types</a></li>
+        <li><a href="/rest-api.html">REST API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg>About</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="/">Docs</a></li>
+            <li><a href="/architecture.html">Developers</a></li>
+            <li aria-current="page">Security API</li>
+          </ol>
+        </nav>
+        <h1>Security API</h1>
+        <p class="sl-lead">The core carries the hard parts of security. A module stays safe when it calls them every time: a token on each form, a filter on each value and a check of rights in each handler.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Developers</span></li>
+          <li><span class="sl-pill">4 min read</span></li>
+          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="On this page" data-parts="8">
+        <details open>
+          <summary>On this page <span class="sl-toc-count">01 / 08</span></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#seven-rules" data-part="1">Seven rules</a>
+            </li>
+            <li><a href="#tokens-of-forms" data-part="2">Tokens of forms</a>
+            </li>
+            <li><a href="#input" data-part="3">Input</a>
+            </li>
+            <li><a href="#output" data-part="4">Output</a>
+            </li>
+            <li><a href="#rights" data-part="5">Rights</a>
+            </li>
+            <li><a href="#the-captcha" data-part="6">The captcha</a>
+            </li>
+            <li><a href="#files-from-visitors" data-part="7">Files from visitors</a>
+            </li>
+            <li><a href="#secrets" data-part="8">Secrets</a>
+            </li>
+          </ol>
+        </details>
+      </nav>
+      <div class="sl-prose">
+<h2 id="seven-rules"><span>Seven rules</span><a class="sl-anchor" href="#seven-rules" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<ol>
+  <li>Read the request only through <code>getVar()</code>.</li>
+  <li>Pass every value to SQL as a placeholder.</li>
+  <li>Print values through templates, which escape them.</li>
+  <li>Change data only on a POST with a token.</li>
+  <li>Check the rights of the visitor in every handler, on the server.</li>
+  <li>Take files only through the upload service of the core.</li>
+  <li>Keep secrets in <code>config/</code>, never in the code of a module.</li>
+</ol>
+
+<h2 id="tokens-of-forms"><span>Tokens of forms</span><a class="sl-anchor" href="#tokens-of-forms" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>A token proves that a form came from your site and not from a page of an attacker. Every form that changes data carries one in the hidden field <code>token</code>.</p>
+<div class="sl-table"><table>
+  <thead><tr><th>Function</th><th>Use</th></tr></thead>
+  <tbody>
+    <tr><td><code>getSiteToken('notes')</code></td><td>The token of the scope <code>notes</code> for the form</td></tr>
+    <tr><td><code>checkSitePost('notes')</code></td><td>On the site: <code>true</code> only for a POST whose body carries the right token</td></tr>
+    <tr><td><code>checkAdminPost('notes')</code></td><td>In the panel: the same, and the action goes to the log of the panel</td></tr>
+  </tbody>
+</table></div>
+<div class="sl-code"><div class="sl-code-bar"><span>html</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>&lt;form method=&quot;post&quot; action=&quot;{{ action }}&quot;&gt;
+  &lt;input type=&quot;hidden&quot; name=&quot;op&quot; value=&quot;save&quot;&gt;
+  &lt;input type=&quot;hidden&quot; name=&quot;token&quot; value=&quot;{{ token }}&quot;&gt;
+  &lt;input type=&quot;text&quot; name=&quot;title&quot; required&gt;
+  &lt;button type=&quot;submit&quot;&gt;{{ _SAVE }}&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>function save(): void {
+    if (!checkSitePost(&#039;notes&#039;)) setError(403);
+    if (!is_user()) setError(403);
+    $title = getVar(&#039;post&#039;, &#039;title&#039;, &#039;title&#039;);
+    // write, then send the visitor on
+}</code></pre></div>
+<ul>
+  <li>The token depends on the scope and on the session of the visitor. It works as long as the session lives.</li>
+  <li>Use the name of the module as the scope. A token of one scope never passes the check of another.</li>
+  <li>A link that deletes or changes something is a small form, never a GET address. <a href="/template-api.html#shared-pieces"><code>getTplEditMenu()</code></a> builds one.</li>
+  <li>A request of htmx carries the token in its body too, from the hidden field of its form.</li>
+</ul>
+
+<h2 id="input"><span>Input</span><a class="sl-anchor" href="#input" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p><code>getVar()</code> filters each value by its type. The types are on <a href="/core-functions.html#input">Core functions</a>.</p>
+<ul>
+  <li>Take the narrowest type: <code>num</code> for an id, <code>var</code> for a key, <code>title</code> for a text.</li>
+  <li><code>raw</code> skips the filter. Check such a value yourself before you use it.</li>
+  <li>A value that fails its filter becomes the default. Test for it before you write.</li>
+</ul>
+<p>The core also reads every value of every request for patterns of known attacks, whatever the module reads. A hit leaves a line in <code>hack.log</code>. A few, such as <code>../</code> or <code>&lt;script</code> in the address, stop the request at once. What happens next is set in <a href="/security.html">Security</a>.</p>
+
+<h2 id="output"><span>Output</span><a class="sl-anchor" href="#output" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li><code>{{ value }}</code> in a template escapes the value. Use it for everything a person typed.</li>
+  <li>A text with formatting is stored as its source and turned into HTML by the parser: <code>$prs-&gt;filterContent($body, true, 'notes')</code>. The parser escapes what it does not know.</li>
+  <li>The tags <code>[usehtml]</code> and <code>[usephp]</code> work only in a text an administrator with full access wrote. The filter <code>title</code> removes them from the texts of everyone else, and the parser runs them only when you pass <code>$trust</code>.</li>
+  <li>A value inside an attribute or a URL is escaped by the template too. A URL from a visitor goes through the type <code>url</code>, which accepts only <code>http</code> and <code>https</code>.</li>
+</ul>
+
+<h2 id="rights"><span>Rights</span><a class="sl-anchor" href="#rights" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>Hide a button for those who may not press it, and check the right again in the handler. A hidden button stops nobody.</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>if (!is_moder(&#039;notes&#039;)) setError(403);</code></pre></div>
+<ul>
+  <li>The panel opens the section of a module only for an administrator with full access or with the rights to that module.</li>
+  <li>The site has no such gate: every handler of the page checks the rights it needs.</li>
+  <li>The functions of rights are on <a href="/core-functions.html#visitors-and-rights">Core functions</a>.</li>
+</ul>
+
+<h2 id="the-captcha"><span>The captcha</span><a class="sl-anchor" href="#the-captcha" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>A form of guests asks for the captcha with two calls:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>// in the form
+&#039;captcha_html&#039; =&gt; getCaptcha(&#039;notes&#039;),
+
+// in the handler
+if (checkCaptcha(&#039;notes&#039;)) setError(403);</code></pre></div>
+<ul>
+  <li><code>getCaptcha()</code> returns an empty string when no captcha is needed. Members never get one here.</li>
+  <li><code>checkCaptcha()</code> returns <code>true</code> when the request must stop.</li>
+  <li>A form of a module follows the switch <span class="sl-ui"><span>Protect comments and content forms</span></span> of <a href="/security.html#captcha">Security</a>.</li>
+</ul>
+
+<h2 id="files-from-visitors"><span>Files from visitors</span><a class="sl-anchor" href="#files-from-visitors" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>Take a file only through the upload service. It checks much more than the extension:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$rule = getUploadRuleData(&#039;notes&#039;);
+$res = getUploadService()-&gt;addUploadedFile($_FILES[&#039;file&#039;] ?? [], $rule, &#039;notes&#039;, &#039;notes&#039;);
+if ($res[&#039;ok&#039;]) {
+    $path = $res[&#039;path&#039;];
+} else {
+    $text = getUploadFailText((string)$res[&#039;error&#039;], $rule);
+}</code></pre></div>
+<ul>
+  <li>It accepts only the extensions of the rule and only formats it can check. PHP, HTML, JavaScript and other formats a server or a browser would run are refused always.</li>
+  <li>It reads the content: the real type must match the extension, and the structure of the file must hold.</li>
+  <li>It holds the limits of the rule: size, number of files, quota and the size of a picture.</li>
+  <li>It stores the file under a new name with a random part, so a visitor never chooses the name.</li>
+</ul>
+<p>The rule is the line of the module in <code>config/uploads.php</code>. The tab <span class="sl-ui"><span>Preferences</span></span> of the <a href="/file-manager.html#upload-rules">File Manager</a> edits only the lines that exist, so a module writes its own line once, the way it adds a job of the scheduler.</p>
+
+<h2 id="secrets"><span>Secrets</span><a class="sl-anchor" href="#secrets" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li><code>getSecret('notes')</code> returns a key for one purpose, made from the master secret of the site. Use it to sign a value, for example with <code>hash_hmac()</code>.</li>
+  <li>A key of an outside service lives in the settings of the module, in <code>config/</code>, never in its code or its templates.</li>
+  <li>Compare tokens and signatures with <code>hash_equals()</code>, never with <code>==</code>.</li>
+</ul>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Previous and next page">
+          <a class="sl-pager-prev" href="/template-api.html" rel="prev">
+            <small>Previous</small><b>Template API</b>
+          </a>
+          <a class="sl-pager-next" href="/admin-api.html" rel="next">
+            <small>Next</small><b>Admin API</b>
+          </a>
+        </nav>
+        <div class="sl-help">
+          <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/security-api.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-pencil-square"></use></svg>Suggest an edit</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+      <p>A free, open source system for building websites and running them in the browser.</p>
+    </div>
+    <div>
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/admin-guide.html">Admin panel</a></li>
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/architecture.html">Developers</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Community</h2>
+      <ul>
+        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>GitHub</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-chat-dots"></use></svg>Discussions</a></li>
+        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-youtube"></use></svg>YouTube</a></li>
+        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-twitter-x"></use></svg>X</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://slaed.net/">slaed.net</a></li>
+        <li><a href="/support.html">Help and support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Released under the MIT License.</p>
+      <p>Documentation for SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=2285caf8">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
+    data-fail="The search could not load. Check your connection and try again."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Results"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+    <span><kbd>Enter</kbd> Open</span>
+    <span><kbd>Esc</kbd> Close</span>
+    <a class="sl-search-more" href="/search.html">Search page</a>
+  </div>
+</dialog>
+</body>
+</html>

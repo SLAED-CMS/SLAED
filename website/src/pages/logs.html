@@ -1,0 +1,64 @@
+<!--
+title: Logs
+nav: Logs
+head: SLAED CMS logs: errors, attacks, actions and logins
+description: Read the logs of a SLAED CMS site in the panel: errors, attacks, the actions of administrators and every login, with filters by level, address and date.
+summary: The log files of errors, attacks and actions, the table of logins and which logs are kept.
+lead: The section Logs shows what happened on the site: errors, stopped attacks, every change made in the panel and every attempt to sign in.
+icon: journal-text
+keys: error log, php errors, audit log, admin actions, login history, failed logins, attack log, log rotation
+-->
+<h2>Log files</h2>
+<p>The tab <ui>Home</ui> lists the files of <code>storage/logs/</code> with their size and the time of the last entry. The menu <b>…</b> offers <ui>Show</ui>, <ui>Download</ui> and deleting. A deleted log starts again with its next entry.</p>
+<table>
+  <thead><tr><th>File</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td><code>error_php.log</code>, <code>error_site.log</code>, <code>error_sql.log</code></td><td>Failures of PHP, of the site and of database queries, with the request</td></tr>
+    <tr><td><code>error_file.log</code></td><td>File operations that failed</td></tr>
+    <tr><td><code>file.log</code></td><td>File events below an error, such as a refused outside address</td></tr>
+    <tr><td><code>hack.log</code>, <code>warn.log</code></td><td>Stopped requests and suspicious values that passed</td></tr>
+    <tr><td><code>request.log</code></td><td>Every request, while it is turned on</td></tr>
+    <tr><td><code>admin.log</code></td><td>Every change in the panel and the logins of administrators</td></tr>
+    <tr><td><code>user.log</code></td><td>Logins on the site</td></tr>
+    <tr><td><code>oauth.log</code></td><td>Sign-ins through Google and Microsoft</td></tr>
+    <tr><td><code>database.log</code></td><td>Runs of the tab <ui>Query</ui> of <ui>Database</ui></td></tr>
+    <tr><td><code>filescan.log</code></td><td>Changed files found by the job <code>filescan</code></td></tr>
+  </tbody>
+</table>
+<p>A log that grows over its limit moves into an archive beside it, such as <code>error_php_2026-12-01_03-15-00.log.zip</code>.</p>
+<note kind="info" title="Passwords never reach the logs">The value of any field whose name contains <code>pass</code>, <code>pwd</code>, <code>secret</code>, <code>token</code>, <code>key</code> or <code>code</code> is written as <code>[masked]</code>. The name of the field stays.</note>
+
+<h2>Read a log</h2>
+<p><ui>Show</ui> opens a log as a table, newest first, with the date, the <ui>Level</ui>, the <ui>Message</ui> and the IP address. Filter it:</p>
+<ul>
+  <li><ui>Level</ui> shows the chosen level and above. The levels go debug, info, notice, warning, error, critical.</li>
+  <li>The IP address shows one address.</li>
+  <li><ui>Date from</ui> and <ui>Date to</ui> give a period, both days included.</li>
+</ul>
+<h3>The log of actions</h3>
+<p>The <ui>Action log</ui> shows the time, the administrator, the section, the action, the number of the record, the address and the result: <ui>Done</ui>, <ui>Refused</ui> or <ui>Unfinished</ui>. Filter it by section to see the changes of one part of the panel.</p>
+<p>Every section of the panel writes it, also a new one, because the record is made where the form token is checked. Changes outside the panel, such as quick edits on the site or scheduler jobs, are not in it.</p>
+
+<h2>Logins</h2>
+<p>The tab <ui>Logins</ui> shows every attempt to sign in to the site and to the panel, with a password or an outside service. It keeps them in the database, and it is always on.</p>
+<ul>
+  <li>Filter by account number, <ui>Role</ui> (administrator or user), result, way and dates.</li>
+  <li>The results are <ui>Signed in</ui>, <ui>Wrong name or password</ui> and <ui>Stopped by the protection</ui>.</li>
+  <li>An attempt with a name that does not exist is kept too, without an account.</li>
+</ul>
+<p>Users see their own logins in their profile, in the <ui>Login journal</ui>. The job <code>cachegc</code> deletes entries older than 90 days.</p>
+
+<h2>Which logs are kept</h2>
+<p>The tab <ui>Preferences</ui> turns logs on and off:</p>
+<table>
+  <thead><tr><th>Switch</th><th>Log</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Enable error log?</ui></td><td><code>error_php.log</code>, <code>error_sql.log</code>, <code>error_site.log</code></td></tr>
+    <tr><td><ui>To conduct statistics of attacks?</ui></td><td><code>hack.log</code></td></tr>
+    <tr><td><ui>To conduct statistics of the forbidden actions?</ui></td><td><code>warn.log</code></td></tr>
+    <tr><td><ui>To conduct statistics of all acting information?</ui></td><td><code>request.log</code>. It grows fast: turn it on only while you look into a problem.</td></tr>
+    <tr><td><ui>Keep the log of administrator actions and logins?</ui></td><td><code>admin.log</code></td></tr>
+    <tr><td><ui>To conduct statistics of inputs of users?</ui></td><td><code>user.log</code></td></tr>
+  </tbody>
+</table>
+<p>The logs of files, OAuth and database changes are always kept. <ui>The maximal size of files of statistics, in bytes</ui> sets the size at which a log moves into an archive, 10 MB after the installation.</p>

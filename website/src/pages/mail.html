@@ -1,0 +1,118 @@
+<!--
+title: Mail and newsletters
+nav: Mail and newsletters
+head: SLAED CMS mail: SMTP, queue, newsletters and bounces
+description: Set up the outgoing mail of SLAED CMS: PHP mail, Sendmail or SMTP, the queue, newsletters with a test batch, bounces and the unsubscribe link.
+summary: SMTP and other transports, the mail queue, newsletters with a test batch, bounces and unsubscribing.
+lead: Every letter of the site goes through one queue: activations, password links, notices and newsletters. The section Mail sets the transport, sends newsletters and tracks the addresses that bounce.
+icon: envelope-paper
+keys: smtp settings, email delivery, newsletter, mailing list, mail queue, bounce handling, unsubscribe, sendmail, starttls, return-path, pop3
+-->
+<h2>How the site sends mail</h2>
+<p>The site never sends a letter while a page loads. Every letter goes into a queue, and the scheduler job <code>maildrain</code> delivers it. A slow mail server never makes a visitor wait.</p>
+<note kind="warn" title="Two jobs must run">With <code>maildrain</code> off, letters pile up in the queue. With <code>newsletter</code> off, a newsletter stays in <ui>Preparing</ui>. The section warns about both. <a href="/scheduler.html">Scheduler</a></note>
+<p>The section has the tabs <ui>Home</ui>, <ui>Add</ui>, <ui>Queue</ui>, <ui>Bounces</ui>, <ui>Transport</ui> and <ui>Preferences</ui>. It is open only to an administrator with full access.</p>
+
+<h2>Transport</h2>
+<p>Set the transport first, then send a test letter.</p>
+<h3>Message</h3>
+<ul>
+  <li><ui>Sender name</ui>: empty takes the name of the site.</li>
+  <li><ui>Sender address</ui>: empty takes the administrator e-mail from <ui>Preferences</ui>.</li>
+  <li><ui>Reply-To address</ui>: empty takes the sender of each letter.</li>
+  <li><ui>The basic post pattern</ui>: the frame of every letter. The tag <code>[text]</code> marks where the text of a letter goes. Never remove it.</li>
+</ul>
+<h3>Transport</h3>
+<table>
+  <thead><tr><th>Transport</th><th>When to choose it</th></tr></thead>
+  <tbody>
+    <tr><td>PHP mail</td><td>The hosting sends mail for you. Nothing to set.</td></tr>
+    <tr><td>Sendmail</td><td>The server has Sendmail. Give the <ui>Sendmail path</ui> without arguments.</td></tr>
+    <tr><td>SMTP</td><td>You have a mailbox at a mail service. Fill in <ui>SMTP host</ui>, <ui>SMTP port</ui> (587 by default), <ui>Encryption</ui> (STARTTLS or SSL/TLS), <ui>Authentication</ui>, the user and the password.</td></tr>
+  </tbody>
+</table>
+<p>A password field left empty keeps the saved password.</p>
+<h3>Test it</h3>
+<p>Save the form first. Then enter an address in <ui>Test message</ui> and press <ui>Send</ui>. An empty address sends the test to the administrator. The answer <ui>The transport accepted the test message.</ui> means it went out.</p>
+<h3>Queue limits</h3>
+<ul>
+  <li><ui>Messages per drain run</ui>: 25 by default.</li>
+  <li><ui>Messages per minute, 0 disables the limit</ui>: 60 by default.</li>
+  <li><ui>Delivery attempts</ui>: 5 by default, with <ui>Retry delay, seconds</ui> of 300. The delay doubles after each failure, up to a day.</li>
+  <li><ui>Keep delivered mail, days</ui>: 30, and <ui>Keep delivered mailings, days</ui>: 3.</li>
+</ul>
+<h3>Address check</h3>
+<p><ui>Check addresses before a mailing</ui> checks the spelling, the past bounces and whether the domain exists. A check that cannot run is skipped, and the letter goes anyway.</p>
+
+<h2>Newsletters</h2>
+<p>A newsletter describes its audience by a rule, not by a list of addresses. The site counts the readers at the moment of sending.</p>
+<ol class="sl-steps">
+  <li>
+    <h3>Write it</h3>
+    <p>Open <ui>Add</ui>. Write the subject, up to 50 characters, and the text. The text goes into the frame of all letters, so no greeting or signature is needed.</p>
+  </li>
+  <li>
+    <h3>Choose the readers</h3>
+    <p><ui>Dispatch will receive</ui> shows how many users fit each rule right now:</p>
+    <ul>
+      <li><ui>A Newsletter to subscribed users only</ui>: users who asked for news in their profile. This is the default.</li>
+      <li><ui>Users seen within the last days</ui>: subscribed users who visited within the <ui>Activity window, days</ui>, 365 by default.</li>
+      <li>A group or a special group: its subscribed members.</li>
+      <li><ui>Massive newsletter to all users</ui>: every account, <b>also those who unsubscribed</b>. Only for letters every user must get.</li>
+    </ul>
+  </li>
+  <li>
+    <h3>Save or run</h3>
+    <p><ui>Save</ui> keeps a draft. <ui>Run</ui> saves and starts it after a question with the number of readers.</p>
+  </li>
+</ol>
+<h3>The test batch</h3>
+<p>A large newsletter first sends a small test batch, one address per mail domain and the rest at random. It then waits in <ui>Held</ui>. Look at the bounces, then choose <ui>Send the rest of the audience</ui> or <ui>Abort the mailing</ui>.</p>
+<p>When the share of hard bounces reaches the limit, the newsletter stops on its own.</p>
+<h3>States</h3>
+<p><ui>Draft</ui> › <ui>Preparing</ui> › <ui>Queued</ui> › <ui>Canary</ui> › <ui>Held</ui> › <ui>Running</ui> › <ui>Done</ui>. A stopped newsletter is <ui>Aborted</ui>.</p>
+<ul>
+  <li><ui>Launch again</ui> sends the same text to the whole audience once more.</li>
+  <li><ui>Copy into a new mailing</ui> starts a new draft from it and keeps the results of the old one.</li>
+</ul>
+<h3>Unsubscribing</h3>
+<p>Every letter of a newsletter carries a personal link <ui>Unsubscribe from the newsletter</ui>. It also carries the headers for one-click unsubscribing, so Gmail and other services show their own button.</p>
+
+<h2>The queue</h2>
+<p>The tab <ui>Queue</ui> shows every letter of the site, newest first. Four tiles count <ui>Queued</ui>, <ui>Held</ui>, <ui>Accepted by the transport</ui> and <ui>Failed</ui>.</p>
+<ul>
+  <li>After a temporary error a letter waits and tries again.</li>
+  <li>A letter fails for good when the server refuses it or the attempts run out.</li>
+  <li><ui>Send again</ui> in the menu of a failed letter puts it back into the queue.</li>
+</ul>
+
+<h2>Bounces</h2>
+<p>The tab <ui>Bounces</ui> lists the addresses that do not take mail, with the reason, the count and the owner.</p>
+<ul>
+  <li>An address leaves the newsletters at once when the mailbox does not exist, is disabled or its domain takes no mail.</li>
+  <li>Other reasons count. The address leaves after <ui>Failures before an address leaves bulk audiences</ui>, 2 by default.</li>
+  <li>Letters like password recovery still go to such an address.</li>
+  <li><ui>Restore</ui> takes an address off the list when the user says the mailbox works again.</li>
+</ul>
+<p>To find the accounts behind dead addresses, choose <ui>Undeliverable</ui> in the list of users. <a href="/users.html">Users</a></p>
+<h3>Collect bounce reports</h3>
+<p>With PHP mail or Sendmail, a bounce comes later as a letter. The site can read these letters itself:</p>
+<ol class="sl-steps">
+  <li><p>Create a <b>separate</b> mailbox at your hosting, such as <code>bounces@example.com</code>. The site deletes everything it reads there.</p></li>
+  <li><p>On the tab <ui>Transport</ui>, enter it as the <ui>Bounce address</ui>.</p></li>
+  <li><p>Fill in the <ui>POP3 server of the bounce mailbox</ui>, the port, the encryption, the login and the password.</p></li>
+</ol>
+<p>Each run of <code>maildrain</code> then reads up to 50 letters from the mailbox. The site trusts only reports about letters it sent itself, so fakes and holiday replies change nothing.</p>
+
+<h2>Preferences</h2>
+<table>
+  <thead><tr><th>Setting</th><th>Default</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Canary batch size</ui>, 0 turns the test batch off</td><td>100</td></tr>
+    <tr><td><ui>Smallest audience that gets a canary</ui></td><td>500</td></tr>
+    <tr><td><ui>Failure evaluation window, messages</ui></td><td>100</td></tr>
+    <tr><td><ui>Hard failure rate that aborts a mailing, percent</ui></td><td>10</td></tr>
+    <tr><td><ui>Failures before an address leaves bulk audiences</ui></td><td>2</td></tr>
+    <tr><td><ui>Add the unsubscribe link</ui></td><td>Yes</td></tr>
+  </tbody>
+</table>

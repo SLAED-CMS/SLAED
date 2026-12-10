@@ -1,0 +1,73 @@
+<!--
+title: Database
+nav: Database
+head: SLAED CMS database: tables, check, optimize and run SQL
+description: Look after the database of a SLAED CMS site in the panel: see the tables, check and optimize them, and run SQL queries or whole dumps without phpMyAdmin.
+summary: The tables of the site, their check and optimization, and SQL queries without phpMyAdmin.
+lead: The section Database shows the tables of the site, checks and optimizes them and runs SQL queries. It is meant for an experienced administrator.
+icon: database
+keys: mysql, mariadb, sql query, optimize table, repair table, check table, truncate, phpmyadmin alternative, table prefix
+-->
+<note kind="danger" title="Back up first">Clearing or deleting a table and running a query cannot be undone. Make a backup before you do it. <a href="/scheduler.html#database-backups">Database backups</a></note>
+<p>The section is open only to an administrator with full access.</p>
+
+<h2>The tables</h2>
+<p>The tab <ui>Home</ui> lists every table of the site on one page. Tiles on top show the number of <ui>Tables</ui>, the <ui>Lines</ui>, the <ui>Total size</ui> and the free space.</p>
+<table>
+  <thead><tr><th>Column</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td>Table</td><td>The name with the prefix of the site, such as <code>slaed_users</code>.</td></tr>
+    <tr><td><ui>Type</ui></td><td>The engine, usually InnoDB.</td></tr>
+    <tr><td><ui>Comparison</ui></td><td>The collation, such as <code>utf8mb4_unicode_520_ci</code>.</td></tr>
+    <tr><td><ui>Lines</ui></td><td>The exact number of rows, counted when the tab opens.</td></tr>
+    <tr><td><ui>Size</ui></td><td>The space of data and indexes.</td></tr>
+    <tr><td><ui>Space Saved</ui></td><td>The free space inside the table. Red for MyISAM, where it is left over from deleted rows. InnoDB keeps it for new rows.</td></tr>
+  </tbody>
+</table>
+<p>The menu of a table has two actions. Each asks first with the name of the table:</p>
+<ul>
+  <li><ui>Clear</ui> removes all rows and keeps the empty table.</li>
+  <li><ui>Deleting an object</ui> removes the table for good.</li>
+</ul>
+
+<h2>Maintenance</h2>
+<p>The tab <ui>Maintenance</ui> runs two actions for all tables at once. Turn on one or both and press <ui>To execute action</ui>. The list then shows a result for every table.</p>
+<ul>
+  <li><ui>Check</ui> reads every table. It repairs a damaged MyISAM or Aria table at once. A damaged InnoDB table is only marked, because only a backup restores it.</li>
+  <li><ui>Optimization</ui> rebuilds the tables and refreshes their statistics. The result shows the space it freed.</li>
+</ul>
+<table>
+  <thead><tr><th>Result</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Sound</ui></td><td>No damage found</td></tr>
+    <tr><td><ui>Repaired</ui></td><td>A damaged MyISAM or Aria table was repaired</td></tr>
+    <tr><td><ui>Damaged</ui></td><td>A damaged InnoDB table. Restore it from a backup.</td></tr>
+    <tr><td><b>−16 KB</b></td><td>Optimization freed this much space</td></tr>
+    <tr><td><ui>Already optimized</ui></td><td>The table did not get smaller</td></tr>
+  </tbody>
+</table>
+<note kind="tip" title="When to optimize">InnoDB tables need no regular optimization. Run it after large changes, such as a mass delete. A check is safe at any time.</note>
+
+<h2>Run SQL</h2>
+<p>The tab <ui>Query</ui> runs SQL queries and whole dumps right from the panel. Four placeholders become the values of your site before the query runs:</p>
+<table>
+  <thead><tr><th>Placeholder</th><th>Becomes</th></tr></thead>
+  <tbody>
+    <tr><td><code>{prefix}</code></td><td>The prefix of the tables</td></tr>
+    <tr><td><code>{engine}</code></td><td>The engine of the tables, such as InnoDB</td></tr>
+    <tr><td><code>{charset}</code></td><td>The character set, such as utf8mb4</td></tr>
+    <tr><td><code>{collate}</code></td><td>The collation of the database settings</td></tr>
+  </tbody>
+</table>
+<sample lang="sql">CREATE TABLE IF NOT EXISTS {prefix}_notes (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  note VARCHAR(255) NOT NULL
+) ENGINE={engine} DEFAULT CHARSET={charset} COLLATE={collate};</sample>
+<ul>
+  <li><ui>Parse check</ui> shows how the text splits into commands and runs nothing.</li>
+  <li><ui>To execute action</ui> runs the commands in order.</li>
+</ul>
+<p>A command ends with a semicolon. The tab understands quoted strings, comments and <code>DELIMITER</code>. The rows a <code>SELECT</code> returns are not shown.</p>
+<note kind="warn" title="The run stops at the first error">The summary names the <ui>Stop block</ui>. The commands before it are done and stay done. The commands after it did not run.</note>
+<p>Every run and every command go to the log <code>database.log</code>.</p>
+<note kind="tip" title="Delete old accounts in Users, not with SQL">The filters of <ui>Users</ui> delete an account with its avatar, favourites and sign-in links. A query would leave them behind. <a href="/users.html">Users</a></note>

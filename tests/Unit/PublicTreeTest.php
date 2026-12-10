@@ -189,13 +189,14 @@ final class PublicTreeTest extends TestCase
     }
 
     # Exactly one .htaccess lies outside public/, the one of the project, and no guard page at all: a folder outside the document root needs no guard
+    # The documentation site in website/ is a site of its own, so its index.html is a home page and no guard
     #[Test]
     public function noGuardLiesOutsideTheDocumentRoot(): void
     {
         $list = explode("\0", (string)shell_exec('git -C '.escapeshellarg(BASE_DIR).' ls-files -co --exclude-standard -z'));
         $left = [];
         foreach ($list as $one) {
-            if ($one === '' || str_starts_with($one, 'public/') || $one === '.htaccess') continue;
+            if ($one === '' || str_starts_with($one, 'public/') || str_starts_with($one, 'website/') || $one === '.htaccess') continue;
             if (in_array(basename($one), ['.htaccess', 'index.html'], true)) $left[] = $one;
         }
         $this->assertSame([], $left, 'A guard file lies outside the document root');

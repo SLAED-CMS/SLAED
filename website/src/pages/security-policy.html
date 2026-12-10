@@ -1,0 +1,67 @@
+<!--
+title: Security policy
+nav: Security policy
+head: SLAED CMS security policy: report a vulnerability
+description: How to report a security vulnerability in SLAED CMS privately, what to send with it, which versions get fixes and what counts as a security issue.
+summary: Supported versions, how to report a vulnerability privately, and what counts as one.
+lead: Found a security hole in SLAED CMS? Report it privately, so it can be fixed before anyone can use it against a site.
+icon: patch-check
+keys: security policy, report a vulnerability, responsible disclosure, security advisory, security fix, supported versions, cms vulnerability
+-->
+<h2>Supported versions</h2>
+<table>
+  <thead><tr><th>Version</th><th>Security fixes</th><th>PHP</th></tr></thead>
+  <tbody>
+    <tr><td>8.0.x</td><td>Yes</td><td>8.4 or newer</td></tr>
+    <tr><td>Older versions</td><td>No</td><td>—</td></tr>
+  </tbody>
+</table>
+<p>A fix comes as a new release. Install it from the panel, as <a href="/upgrade.html">Updates</a> describes.</p>
+
+<h2>Report a vulnerability</h2>
+<p>Send the report privately, in one of two ways:</p>
+<ul>
+  <li><a href="https://github.com/SLAED-CMS/SLAED/security/advisories/new">Report a vulnerability</a> on GitHub. Only the maintainers see it.</li>
+  <li>An e-mail to <a href="mailto:info@slaed.net">info@slaed.net</a> with the subject <code>[SECURITY] A short description</code>.</li>
+</ul>
+<note kind="danger" title="Keep it private until the fix">Never post an open vulnerability in Discussions, in an issue or on social media. Wait until a release with the fix is out.</note>
+<h3>What to send</h3>
+<ol>
+  <li>What the problem is.</li>
+  <li>The steps to repeat it.</li>
+  <li>The versions it affects.</li>
+  <li>What an attacker could do with it.</li>
+  <li>A proof of concept, if it is safe to share.</li>
+</ol>
+<p>Every report is read. There is no fixed time for an answer.</p>
+
+<h2>What counts</h2>
+<h3>A security issue</h3>
+<ul>
+  <li>SQL injection</li>
+  <li>Cross-site scripting (XSS)</li>
+  <li>A way around the protection of forms (CSRF)</li>
+  <li>Running code on the server</li>
+  <li>Signing in without the right password</li>
+  <li>Getting more rights than the account has</li>
+  <li>Reading private data</li>
+  <li>Reaching files outside the allowed folders</li>
+</ul>
+<h3>Not a security issue</h3>
+<ul>
+  <li>Social engineering</li>
+  <li>Spam</li>
+  <li>A problem in software that is not part of SLAED CMS, such as a module of another author or the web server</li>
+</ul>
+
+<h2>Keep your site safe</h2>
+<ul>
+  <li>Run the installer right after the upload. Until it finishes, anyone who opens it can install the site.</li>
+  <li>Open only the folder <code>public/</code> to the web, as <a href="/web-server.html">Web server</a> shows.</li>
+  <li>Use strong passwords for the administrators and the database.</li>
+  <li>Install new releases and keep PHP up to date.</li>
+  <li>Read <a href="/logs.html">Logs</a> and check the list of <a href="/administrators.html">Administrators</a> now and then.</li>
+  <li>Run <a href="/upgrade.html#compare-files">Compare files</a> after anything strange. A PHP file that no release has is the first sign of a hack.</li>
+  <li>Keep backups of the database and the files. See <a href="/scheduler.html#database-backups">Database backups</a>.</li>
+</ul>
+<p>The protection the site has without settings, and its switches, are on <a href="/security.html">Security</a>. Developers find the rules of safe code on <a href="/security-api.html">Security API</a>.</p>

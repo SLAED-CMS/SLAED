@@ -1,0 +1,160 @@
+<!--
+title: File Manager
+nav: File Manager
+head: SLAED CMS file manager: uploads, system files and themes
+description: Manage the files of a SLAED CMS site: uploads and their rules, system files such as robots.txt and .htaccess, theme files, attachment templates and formats.
+summary: Uploads and their rules per module, system and theme files, attachment templates, formats and the file window of the editor.
+lead: The File Manager is the one file layer of the site. Here you manage uploads, edit system and theme files, set the upload rules of every module and the look of attachments in texts.
+icon: folder2-open
+keys: file manager, upload files, allowed file types, upload limit, image resize, thumbnails, robots.txt, htaccess, edit theme files, attachments
+-->
+<p>The section is open only to an administrator with full access. File actions apply at once. The tabs <ui>Templates</ui> and <ui>Preferences</ui> save with one button at the bottom.</p>
+<table>
+  <thead><tr><th>Tab</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Home</ui></td><td>The uploads of the site, folder by folder</td></tr>
+    <tr><td><ui>System</ui></td><td>The files of the site itself</td></tr>
+    <tr><td><ui>Theme</ui></td><td>The files of one theme</td></tr>
+    <tr><td><ui>Templates</ui></td><td>The HTML of attachments in texts</td></tr>
+    <tr><td><ui>Preferences</ui></td><td>The upload rules of every module</td></tr>
+  </tbody>
+</table>
+
+<h2>Work with uploads</h2>
+<p>The tab <ui>Home</ui> looks like a file manager of a desktop: the folders on the left, the list in the middle, the properties of a file on the right. <ui>Directory</ui> in the head jumps to the folder of a module.</p>
+<ul>
+  <li>The filter finds files by name in the open folder, on all its pages.</li>
+  <li>A click on a column head sorts the whole folder. Folders always come first.</li>
+  <li>The chip <ui>Unused</ui> leaves only files that no text, comment, avatar or resource uses. Files of the last day are not counted.</li>
+</ul>
+<h3>Actions on a file</h3>
+<p>The round button <b>⋯</b> of a file, or the right mouse button, opens its actions: <ui>Preview</ui>, <ui>Download</ui>, <ui>Rename</ui>, <ui>Copy</ui>, <ui>Move</ui>, <ui>Compress to ZIP</ui> and <ui>Delete</ui>. A folder can only be renamed, moved or deleted, and only an empty folder is deleted.</p>
+<p>Mark several files to act on them at once. You can also <ui>Pack into one archive</ui> or <ui>Drop the marks</ui>.</p>
+<note kind="warn" title="Renaming breaks old links">Renaming or moving a file does not change the texts that link to it. The old address stops working.</note>
+<p>A new name keeps the extension or takes another one allowed in its folder. <code>photo.png</code> can become <code>logo.webp</code>, but never <code>logo.php</code>.</p>
+
+<h2>Upload files</h2>
+<p>Press <ui>Upload a file</ui>. Choose files on your computer, drop them on the browser, or give an address in <ui>Load a file under the link</ui>. Files go one by one with a progress bar, and one refused file does not stop the rest.</p>
+<ul>
+  <li>A file gets a new name: the module, a dash and ten random characters, such as <code>news-k3d9x0a7bq.jpg</code>.</li>
+  <li>A link must be <code>http</code> or <code>https</code> on a public address. Local and private addresses are refused, also after a redirect.</li>
+  <li>A downloaded file is checked exactly like one from your computer.</li>
+</ul>
+
+<h2>Upload rules</h2>
+<p>Every folder follows the rule of its module in <ui>Preferences</ui>: the first part of the path is the name of the rule. <code>uploads/forum</code> follows the rule of the forum, <code>uploads/all</code> the rule <b>All</b>.</p>
+<table>
+  <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Upload by users</ui>, <ui>Upload by guests</ui></td><td>Who may upload from the editor</td></tr>
+    <tr><td><ui>Resolved to loading on a server types of files</ui></td><td>The allowed formats</td></tr>
+    <tr><td><ui>Size of one file</ui></td><td>The limit of one file in MB, such as <code>0.5</code></td></tr>
+    <tr><td><ui>As much as possible admissible width of the image</ui> and height</td><td>The size an image shrinks to, 4096 × 4096 after the installation</td></tr>
+    <tr><td><ui>Files per upload</ui></td><td>How many files at once</td></tr>
+    <tr><td><ui>Directory quota</ui></td><td>The total of the folder in MB</td></tr>
+    <tr><td><ui>Thumbnail width</ui></td><td>The width of a thumbnail, 320 after the installation</td></tr>
+    <tr><td><ui>Files in the editor window: moderator</ui>, user, guest</td><td>How many files the editor window lists, 0 for all</td></tr>
+  </tbody>
+</table>
+<p>After the installation a content type takes files up to 25 MB, 10 at once and 1 GB in its folder. The forum, private messages, surveys and the profile take 5 MB, 5 at once and 512 MB.</p>
+<p>The quota limits what visitors gather. It does not limit uploads in the panel.</p>
+<note kind="danger" title="Uploads by guests">If guests may upload, allow only safe formats and keep the sizes strict.</note>
+<h3>Large images</h3>
+<p>An image larger than the limits is not refused. It shrinks to fit and is saved smaller.</p>
+<ul>
+  <li>The proportions stay and nothing is cut: 6000 × 3000 within 4096 × 4096 becomes 4096 × 2048.</li>
+  <li>The format stays. JPEG and WebP save at quality 85, AVIF at 60, PNG without loss.</li>
+  <li>The rotation of a phone photo is applied to the picture itself.</li>
+  <li>The metadata goes, with the place of the shot and the camera. Only the colour profile of a JPEG stays.</li>
+  <li>An image within the limits is kept byte for byte.</li>
+</ul>
+<p>An animation larger than the limits is refused, because only one frame would be left. A very large photo may need more memory than PHP has: a 24-megapixel photo needs about 153 MB.</p>
+
+<h2>Formats</h2>
+<p>SLAED CMS knows 21 formats:</p>
+<table>
+  <thead><tr><th>Group</th><th>Formats</th></tr></thead>
+  <tbody>
+    <tr><td>Images</td><td>avif, gif, jpeg, jpg, png, webp</td></tr>
+    <tr><td>Audio</td><td>flac, m4a, mp3, oga, ogg, opus, wav</td></tr>
+    <tr><td>Video</td><td>mp4, webm</td></tr>
+    <tr><td>Documents</td><td>pdf</td></tr>
+    <tr><td>Archives</td><td>7z, gz, rar, tar, zip</td></tr>
+  </tbody>
+</table>
+<p>After the installation the content types allow all of them. The forum, private messages, surveys and the profile allow images and the archives rar and zip.</p>
+<h3>The type comes from the content</h3>
+<p>The name of a file and the type the browser sends decide nothing. The site reads the content, with the PHP extension <code>fileinfo</code> or with its own reader of each format. A file that is not what its extension says is refused.</p>
+<table>
+  <thead><tr><th>Message</th><th>Cause</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Inadmissible format of a file!</ui></td><td>The file: its content differs from its name, or the format is not allowed in this folder.</td></tr>
+    <tr><td><ui>This file type cannot be processed on the server at the moment!</ui></td><td>The server lacks a part. Another file will not help.</td></tr>
+    <tr><td><ui>Size of a loaded graphic element exceeds admissible!</ui></td><td>A large animation, too little memory, or a format the server reads but cannot write.</td></tr>
+    <tr><td><ui>Loaded file too big!</ui></td><td>The file is over <ui>Size of one file</ui> or the upload limit of PHP.</td></tr>
+  </tbody>
+</table>
+<p>GD is required for images and cURL for uploads by link. <code>fileinfo</code>, <code>zip</code> and <code>zlib</code> are recommended. A missing part is written to <code>storage/logs/error_file.log</code>.</p>
+
+<h2>System files</h2>
+<p>The tab <ui>System</ui> opens the folder of the site. Links above the tree open the three files people edit most:</p>
+<table>
+  <thead><tr><th>File</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>public/robots.txt</code></td><td>Rules for search robots. <ui>Standard</ui> puts in the default rules.</td></tr>
+    <tr><td><code>public/.htaccess</code></td><td>Rules of Apache and LiteSpeed: addresses, compression, cache</td></tr>
+    <tr><td><code>config/header.php</code></td><td>Code in the <code>&lt;head&gt;</code> of every page of the site, such as a verification tag</td></tr>
+  </tbody>
+</table>
+<p>A text file up to 2 MB opens in a code editor right in the list. On save the site checks that nobody changed the file since you opened it. If someone did, nothing is written, so you never overwrite another change.</p>
+<note kind="danger" title="config/header.php runs on every page">An error in it stops the whole site with HTTP 500. Edit it only if you know PHP.</note>
+<sample lang="php">echo '<meta name="google-site-verification" content="0123456789">';</sample>
+<p><code>.git/</code>, <code>.env</code> and <code>storage/sessions/</code> are closed for any action. Logs can be read and deleted, but not edited. Every change is written to <code>storage/logs/file.log</code>.</p>
+<h3>Nginx</h3>
+<p>Nginx does not read <code>.htaccess</code>. Put the error pages into the block <code>server</code> of its config. The shipped <code>nginx.conf.example</code> has them already:</p>
+<sample lang="nginx">fastcgi_intercept_errors off;
+error_page 400 401 402 403 404 500 503 /index.php?error=$status;
+error_page 502 504 /error.html;</sample>
+
+<h2>Theme files</h2>
+<p>The tab <ui>Theme</ui> opens the folder of one theme, chosen in <ui>Theme</ui> in the head. Here you can only view, download and edit. A template rebuilds itself after a save.</p>
+<note kind="warn" title="Updates replace admin and aurora">An update replaces the files of the themes <code>admin</code> and <code>aurora</code>. Make your own design as a separate theme, and it stays. <a href="/custom-themes.html">Custom themes</a></note>
+<p>After you change a CSS or JS file of a theme, save any setting in the panel. The address of the file then gets its new version, and visitors load the new file.</p>
+
+<h2>Attachment templates</h2>
+<p>The tab <ui>Templates</ui> sets the HTML of each attachment format in a text. The list follows <ui>Attachment formats that have an output template</ui> in <ui>Preferences</ui>. The last block, the full size, shows an image inserted at full size.</p>
+<table>
+  <thead><tr><th>Variable</th><th>Becomes</th></tr></thead>
+  <tbody>
+    <tr><td><code>[src]</code></td><td>The address of the file</td></tr>
+    <tr><td><code>[tsrc]</code></td><td>The address of the thumbnail</td></tr>
+    <tr><td><code>[width]</code>, <code>[height]</code></td><td>The size of the image or of the insert</td></tr>
+    <tr><td><code>[twidth]</code></td><td>The width of the thumbnail</td></tr>
+    <tr><td><code>[align]</code></td><td>left, right or center</td></tr>
+    <tr><td><code>[title]</code></td><td>The description of the file</td></tr>
+    <tr><td><code>[rel]</code></td><td>The group of images of a gallery</td></tr>
+  </tbody>
+</table>
+<p>The template of a JPEG after the installation:</p>
+<sample lang="html"><a rel="[rel]" title="[title]" href="[src]" class="sl-attach sl-attach-[align]"><img src="[tsrc]" style="max-width:[twidth]px" alt="[title]" loading="lazy"></a></sample>
+
+<h2>The file window of the editor</h2>
+<p>The file button of the editor opens a window with four parts: <ui>Upload to the server</ui>, <ui>Image link</ui>, <ui>Embed into the text</ui> and <ui>My files</ui>. A part that is not allowed is dimmed with a lock and says why.</p>
+<ul>
+  <li>Members and guests see only their own files in <ui>My files</ui>. The moderator of the module sees all.</li>
+  <li>The window shows the last 6 files. <ui>Open the whole catalogue</ui> shows all.</li>
+  <li><ui>Embed into the text</ui> puts an image of up to 64 KB right into the text. It works in main texts and messages, not in short introductions, signatures or blocks.</li>
+</ul>
+
+<h2>Mouse and keys</h2>
+<table>
+  <thead><tr><th>Key</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td>Right mouse button</td><td>The actions of a file, at the pointer</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + click, <kbd>Shift</kbd> + click</td><td>Mark one file, mark a range</td></tr>
+    <tr><td>Arrows, <kbd>Home</kbd>, <kbd>End</kbd></td><td>Move between files</td></tr>
+    <tr><td><kbd>Space</kbd></td><td>Mark a file</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Open a folder, or insert a file in the editor window</td></tr>
+    <tr><td>Drag and drop</td><td>A file from the desktop uploads, a file dropped on a folder moves</td></tr>
+  </tbody>
+</table>

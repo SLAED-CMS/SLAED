@@ -1,0 +1,74 @@
+<!--
+title: Additional fields
+nav: Additional fields
+head: SLAED CMS additional fields for profiles, topics and content
+description: Add your own fields to user profiles, forum topics and content types in SLAED CMS without code: text, numbers, dates, lists, switches, e-mail and links.
+summary: Your own fields in profiles, forum topics and content types, with types, limits and checks.
+lead: Additional fields add your own questions to the forms of the site without touching code or templates. A phone number in the profile, a price in a catalogue, a date for an event.
+icon: input-cursor-text
+keys: custom fields, profile fields, extra fields, form fields, meta fields, field types, required field
+-->
+<h2>Where fields go</h2>
+<p>Each tab of the section holds the fields of one form, up to 256 fields per tab:</p>
+<ul>
+  <li><ui>Account</ui>: the profile of a user;</li>
+  <li><ui>Forum</ui>: the topics of the forum;</li>
+  <li>one tab per content type, such as News or Files.</li>
+</ul>
+<p>One <ui>Save</ui> button saves all tabs. If one definition is wrong, nothing is saved. The form keeps your values and names the first error. The section is open only to an administrator with full access.</p>
+
+<h2>Set up a field</h2>
+<p>Each field is a folded block. Its header shows the title, the type, the key and the position. Click it to open the settings. The last block adds a new field.</p>
+<table>
+  <thead><tr><th>Setting</th><th>What it sets</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Key</ui></td><td>The name the values are stored under: a small Latin letter, then letters, digits or <code>_</code>, up to 32 characters. It never changes after the first save.</td></tr>
+    <tr><td><ui>Title</ui></td><td>The label in the form, required. A value that starts with <code>_</code> is a language constant of <code>lang/</code>.</td></tr>
+    <tr><td><ui>Description</ui></td><td>A hint under the field, up to 1000 characters.</td></tr>
+    <tr><td><ui>Type</ui></td><td>The kind of field, see below. It never changes after the first save.</td></tr>
+    <tr><td><ui>Default value</ui></td><td>The value of a new entry. It must pass the checks of the field.</td></tr>
+    <tr><td><ui>Lower limit</ui>, <ui>Upper limit</ui></td><td>The range allowed. Both ends are included, and an empty limit means none.</td></tr>
+    <tr><td><ui>Digits after the point</ui></td><td>For a decimal number only, from 1 to 18.</td></tr>
+    <tr><td><ui>Options</ui></td><td>For a list only: a key, a title and a position for each option, up to 256.</td></tr>
+    <tr><td><ui>Is obligatory to filling</ui></td><td>The form refuses an empty value.</td></tr>
+    <tr><td><ui>Allow several values</ui></td><td>For a list only.</td></tr>
+    <tr><td><ui>Activate?</ui></td><td>An inactive field is hidden, its values are kept.</td></tr>
+    <tr><td><ui>Position</ui></td><td>The order in the form. Equal positions go by key.</td></tr>
+  </tbody>
+</table>
+<note kind="warn" title="Deleting a field loses its values">The field leaves the form at once. Its stored values go away the next time their profile, topic or material is saved.</note>
+
+<h2>Types and limits</h2>
+<table>
+  <thead><tr><th>Type</th><th>The limits mean</th></tr></thead>
+  <tbody>
+    <tr><td><ui>One line</ui></td><td>The number of characters, at most 4096</td></tr>
+    <tr><td><ui>Textarea</ui></td><td>The number of characters, at most 262144</td></tr>
+    <tr><td><ui>The list with the choice of</ui></td><td>The number of chosen options, at most 64, with several values only</td></tr>
+    <tr><td><ui>Switch: yes or no</ui></td><td>No limits</td></tr>
+    <tr><td><ui>Whole number</ui></td><td>The value itself</td></tr>
+    <tr><td><ui>Decimal number</ui></td><td>The value itself, with a point</td></tr>
+    <tr><td><ui>Date: year-month-day</ui></td><td>The date, written as <code>2026-01-31</code></td></tr>
+    <tr><td><ui>Date: year-month-day hours:minutes</ui></td><td>The date and time, written as <code>2026-01-31 18:30:00</code></td></tr>
+    <tr><td><ui>E-Mail</ui></td><td>The number of characters, at most 254</td></tr>
+    <tr><td><ui>Link</ui></td><td>The number of characters, at most 2048</td></tr>
+  </tbody>
+</table>
+
+<h2>Read an error</h2>
+<p>A refusal looks like <ui>The definitions were refused, first error: account: field1.options.max</ui>. Before the first colon stands the tab: <code>account</code>, <code>forum</code> or <code>node.</code> with the name of a content type. After it stand the key of the field and the part that is wrong:</p>
+<table>
+  <thead><tr><th>Ending</th><th>Check</th></tr></thead>
+  <tbody>
+    <tr><td>only the key</td><td>The key breaks the rules, is empty or repeats on the tab.</td></tr>
+    <tr><td><code>.title</code>, <code>.intro</code></td><td>The title or the description.</td></tr>
+    <tr><td><code>.sort</code></td><td>The position. It must be a whole number.</td></tr>
+    <tr><td><code>.default</code></td><td>The default value fails the checks of the field.</td></tr>
+    <tr><td><code>.req</code></td><td>An inactive field is marked as required.</td></tr>
+    <tr><td><code>.multi</code></td><td>Several values are allowed on a field that is not a list.</td></tr>
+    <tr><td><code>.options.min</code>, <code>.options.max</code></td><td>The lower or the upper limit.</td></tr>
+    <tr><td><code>.options.scale</code></td><td>The digits after the point.</td></tr>
+    <tr><td><code>.options.items</code></td><td>The options of a list. A key after it names the option.</td></tr>
+  </tbody>
+</table>
+<p>The fields of profiles and the forum are stored in <code>config/fields.php</code>. The fields of a content type are stored with the type.</p>

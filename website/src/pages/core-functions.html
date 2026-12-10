@@ -1,0 +1,176 @@
+<!--
+title: Core functions
+nav: Core functions
+head: SLAED CMS core functions: input, pages, users, mail, logs
+description: The functions of the SLAED CMS core a module calls most: input, the page, addresses, rights of visitors, settings, mail, logs and the cache of files.
+summary: Input, the page, addresses, rights, settings, mail, logs and the cache of files.
+lead: These are the functions of the core that a module calls on almost every page. Each one is a plain function or a static method, ready after the core has started.
+icon: braces
+keys: getvar, sethead, setfoot, getseourl, setredirect, is_user, isadmin, getuserinfo, setconfigfile, mail queue, logger, cache, php cms api
+-->
+<h2>Input</h2>
+<p><code>getVar()</code> reads one value of the request and filters it by type. Never read <code>$_GET</code>, <code>$_POST</code> or <code>$_REQUEST</code> directly.</p>
+<sample lang="php">getVar(string $var, string $key, string $type = '', mixed $default = ''): mixed
+
+$id   = getVar('get', 'id', 'num', 0);
+$name = getVar('post', 'name', 'name');
+$ids  = getVar('post', 'ids[]', 'num');</sample>
+<ul>
+  <li><code>$var</code> is <code>get</code>, <code>post</code> or <code>req</code>. <code>req</code> takes the POST value first, then the address.</li>
+  <li>An empty value returns <code>$default</code>.</li>
+  <li><code>ids[]</code> returns the whole list, each item filtered. <code>row[title]</code> returns one item of a list.</li>
+</ul>
+<table>
+  <thead><tr><th>Type</th><th>Returns</th></tr></thead>
+  <tbody>
+    <tr><td><code>num</code></td><td>A whole number from the digits alone. Every other character is dropped, so <code>-5</code> gives <code>5</code>.</td></tr>
+    <tr><td><code>var</code></td><td>A key of Latin letters, digits, <code>-</code> and <code>_</code>. Anything else gives the default.</td></tr>
+    <tr><td><code>word</code></td><td>A search word: letters, digits, spaces and a few marks</td></tr>
+    <tr><td><code>name</code></td><td>A name without tags, escaped for HTML, up to 25 characters</td></tr>
+    <tr><td><code>title</code></td><td>A text to store and show through the parser. It is not escaped.</td></tr>
+    <tr><td><code>text</code></td><td>A text with the HTML the editor of the site allows</td></tr>
+    <tr><td><code>url</code></td><td>An <code>http</code> or <code>https</code> address, escaped. Other schemes give the default.</td></tr>
+    <tr><td><code>bool</code></td><td><code>true</code> or <code>false</code></td></tr>
+    <tr><td><code>date</code></td><td>A date as <code>Y-m-d</code>, or the default</td></tr>
+    <tr><td><code>time</code></td><td>A time sent as <code>Y-m-d H:i</code>, returned with seconds. Any other value gives the current time.</td></tr>
+    <tr><td><code>let</code></td><td>The first character</td></tr>
+    <tr><td><code>raw</code></td><td>The value as it came. Check it yourself.</td></tr>
+  </tbody>
+</table>
+
+<h2>The page</h2>
+<table>
+  <thead><tr><th>Function</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>setHead(array $seo = [])</code></td><td>Opens the page: title, meta tags, canonical address, Open Graph and structured data</td></tr>
+    <tr><td><code>setFoot()</code></td><td>Puts the page together through the theme, sends it and stops</td></tr>
+    <tr><td><code>setError(int $code = 404)</code></td><td>Answers with an error page, such as 404, 403 or 410, and stops</td></tr>
+    <tr><td><code>setRedirect(string $url, bool $refer = false, int $code = 302, string $text = '', bool $warn = false)</code></td><td>Sends the visitor to another page and stops</td></tr>
+  </tbody>
+</table>
+<h3>Keys of setHead()</h3>
+<table>
+  <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>title</code></td><td>The title of the page</td></tr>
+    <tr><td><code>desc</code></td><td>The description for search engines</td></tr>
+    <tr><td><code>kind</code></td><td><code>website</code>, <code>collection</code>, <code>article</code>, <code>news</code>, <code>product</code>, <code>forum</code>, <code>profile</code> or <code>utility</code></td></tr>
+    <tr><td><code>ctitle</code></td><td>The title of the category</td></tr>
+    <tr><td><code>time</code>, <code>mtime</code></td><td>The dates of publication and of the last change</td></tr>
+    <tr><td><code>author</code>, <code>img</code></td><td>The author and the picture for social networks</td></tr>
+    <tr><td><code>route</code></td><td>The path of the record from the registry. The canonical address is built from it.</td></tr>
+    <tr><td><code>robots</code>, <code>canon</code></td><td>Your own robots rule and canonical address, when the defaults do not fit</td></tr>
+    <tr><td><code>jsonld</code></td><td>One object of structured data or a list of them</td></tr>
+  </tbody>
+</table>
+<p>Search, account forms and pages that send something get <code>noindex, follow</code> and no canonical address by themselves.</p>
+<h3>Redirects with a message</h3>
+<sample lang="php">setRedirect(getSeoUrl(['name' => 'notes']), false, 302, _SUCCSAVE);</sample>
+<ul>
+  <li>After a POST, the code 302 turns into 303, so a reload does not send the form again.</li>
+  <li><code>$text</code> shows as a message on the next page. <code>$warn</code> shows it as a warning.</li>
+  <li><code>$refer</code> returns to the page the visitor came from, when the request carries <code>refer</code>.</li>
+</ul>
+
+<h2>Addresses</h2>
+<table>
+  <thead><tr><th>Function</th><th>Returns</th></tr></thead>
+  <tbody>
+    <tr><td><code>getSeoUrl(array $params)</code></td><td>The address of a page from the root of the site. See <a href="/architecture.html#readable-addresses">Readable addresses</a>.</td></tr>
+    <tr><td><code>getPublicUrl($vars)</code></td><td>The full address with the domain, for mail and feeds</td></tr>
+    <tr><td><code>getThemeFileUrl(string $file)</code></td><td>The address of a file of the active theme</td></tr>
+    <tr><td><code>getUploadUrl(string $path)</code></td><td>The address of an uploaded file</td></tr>
+    <tr><td><code>getLoginUrl()</code></td><td>The login page with the way back to the current page</td></tr>
+  </tbody>
+</table>
+<p>The constant <code>HOME_PATH</code> holds the root of the site: <code>/</code>, or <code>/folder/</code> for a site in a folder.</p>
+
+<h2>Visitors and rights</h2>
+<table>
+  <thead><tr><th>Function</th><th>Answers</th></tr></thead>
+  <tbody>
+    <tr><td><code>is_user()</code></td><td><code>1</code> for a signed-in member, <code>0</code> for a guest. The id of the member is <code>intval($user[0])</code>.</td></tr>
+    <tr><td><code>getUserInfo()</code></td><td>The row of the member in the table of users, or an empty array for a guest</td></tr>
+    <tr><td><code>isAdmin()</code></td><td>Whether the visitor is signed in to the panel</td></tr>
+    <tr><td><code>isAdmin(true)</code></td><td>Whether the visitor is an administrator with full access</td></tr>
+    <tr><td><code>is_admin_modul('notes')</code></td><td>Whether the administrator may manage the module</td></tr>
+    <tr><td><code>is_moder('notes')</code></td><td>Whether the visitor is signed in to the panel with full access or with the rights to the module</td></tr>
+  </tbody>
+</table>
+
+<h2>Forms</h2>
+<table>
+  <thead><tr><th>Function</th><th>Use</th></tr></thead>
+  <tbody>
+    <tr><td><code>getSiteToken(string $scope)</code></td><td>The token for the hidden field <code>token</code> of a form</td></tr>
+    <tr><td><code>checkSitePost(string $scope)</code></td><td>On the site: true for a POST with the right token</td></tr>
+    <tr><td><code>checkAdminPost(string $scope)</code></td><td>In the panel: the same, and the action is written to the log of the panel</td></tr>
+    <tr><td><code>getCaptcha(string $act)</code></td><td>The captcha of an action, when the settings ask for one</td></tr>
+    <tr><td><code>checkCaptcha(string $act)</code></td><td><code>true</code> when the answer is wrong and the request must stop</td></tr>
+  </tbody>
+</table>
+<p>More on tokens, filters and escaping is on <a href="/security-api.html">Security API</a>.</p>
+
+<h2>Texts and settings</h2>
+<ul>
+  <li><code>getLang('notes')</code> loads the texts of a module, <code>getLang('notes', true)</code> those of its section in the panel. The core does it before it runs the module.</li>
+  <li>The global <code>$locale</code> holds the code of the current language, such as <code>en</code>.</li>
+  <li><code>$conf</code> holds every setting. <code>setConfigFile('notes.php', $data)</code> saves the settings of a module. See <a href="/creating-modules.html#settings">Creating modules</a>.</li>
+</ul>
+
+<h2>Formatted texts</h2>
+<p>The global <code>$prs</code> turns a stored text into HTML: Markdown, the tags of SLAED and attached files.</p>
+<sample lang="php">$html = $prs->filterContent($row['body'], true, 'notes');</sample>
+<table>
+  <thead><tr><th>Argument</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>$src</code></td><td>The text as it is stored</td></tr>
+    <tr><td><code>$safe</code></td><td><code>true</code> for every text a person typed. HTML in it is escaped.</td></tr>
+    <tr><td><code>$mod</code></td><td>The module of the text. Its attached files are read from the folder of that module.</td></tr>
+    <tr><td><code>$hoff</code></td><td>Moves the headings down: with <code>1</code>, a heading <code>#</code> becomes <code>h2</code></td></tr>
+    <tr><td><code>$fmt</code></td><td>Empty for Markdown. <code>breaks</code> turns every line break into a new line, <code>plain</code> reads the text without Markdown.</td></tr>
+    <tr><td><code>$trust</code></td><td><code>true</code> only for a text an administrator with full access wrote. The tags <code>[usehtml]</code> and <code>[usephp]</code> work then.</td></tr>
+  </tbody>
+</table>
+<p>While <ui>Cache parsed content?</ui> is on in <a href="/configuration.html#optimization">Configuration</a>, a text of 2 KB or more is kept as a ready result for a day, so the next page with it costs almost nothing. The syntax for writers is on <a href="/writing.html">Writing</a>.</p>
+
+<h2>Mail</h2>
+<p>A letter goes into the queue, and the scheduler sends it. The page does not wait for the mail server.</p>
+<sample lang="php">global $mailer;
+$mailer->addQueue([
+    'kind' => 'notes',
+    'email' => $to,
+    'title' => $subject,
+    'body' => $html,
+]);</sample>
+<ul>
+  <li><code>kind</code> names the letter in the queue of the panel.</li>
+  <li>The letter leaves from the address of the site. <code>sender</code> sets the address for replies, such as a visitor who filled a form.</li>
+  <li><code>prio</code> sets the priority, 3 by default.</li>
+</ul>
+<p>The queue is described on <a href="/mail.html#the-queue">Mail</a>.</p>
+
+<h2>Logs</h2>
+<sample lang="php">Logger::addSite('warning', 'A note could not be read', ['id' => $id]);</sample>
+<p>The line goes to <code>error_site.log</code> with the request. The levels are <code>debug</code>, <code>info</code>, <code>notice</code>, <code>warning</code>, <code>error</code> and <code>critical</code>. A value whose key looks like a password, a token, a key or a code is masked. The logs are on <a href="/logs.html">Logs</a>.</p>
+
+<h2>The cache of files</h2>
+<sample lang="php">$file = Cache::getFile(['notes', 'list', $locale], 'html');
+if (Cache::isFresh($file, 600)) {
+    $html = Cache::getBody($file);
+} else {
+    $html = getNotesHtml();
+    Cache::setBody($file, $html);
+}</sample>
+<ul>
+  <li>The parts of the key name the entry. Put everything that changes the result into them, such as the language.</li>
+  <li><code>isFresh()</code> takes the age in seconds.</li>
+  <li>The files lie in <code>storage/cache/data/</code>. The scheduler job <code>cachegc</code> removes a file a day after its last write.</li>
+  <li><code>setBody()</code> writes through a temporary file, so a reader never sees half a file.</li>
+</ul>
+
+<h2>Work after the answer</h2>
+<sample lang="php">addDeferredTask(static function () use ($id): void {
+    updateNoteViews($id);
+});</sample>
+<p>The task runs after <code>setFoot()</code> has sent the page, so the visitor does not wait for it. An error in the task goes to <code>error_site.log</code>.</p>

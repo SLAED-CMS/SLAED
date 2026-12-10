@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-sprite="/assets/icons.svg?v=f807fe40">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS admin API: tabs, lists and forms of the panel</title>
+<meta name="description" content="Build the section of a SLAED CMS module in the panel: tabs, lists with actions and undo, form rows, messages and the help page, with examples.">
+<link rel="canonical" href="https://slaed.info/admin-api.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Documentation">
+<meta property="og:title" content="Admin API">
+<meta property="og:description" content="Build the section of a SLAED CMS module in the panel: tabs, lists with actions and undo, form rows, messages and the help page, with examples.">
+<meta property="og:url" content="https://slaed.info/admin-api.html">
+<meta property="og:image" content="https://slaed.info/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Documentation">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=4409dc11">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=f9f01db3" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Admin API","description":"Build the section of a SLAED CMS module in the panel: tabs, lists with actions and undo, form rows, messages and the help page, with examples.","url":"https://slaed.info/admin-api.html","inLanguage":"en","dateModified":"2026-12-10T13:17:56+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Developers","item":"https://slaed.info/architecture.html"},{"@type":"ListItem","position":3,"name":"Admin API"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Skip to content</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Developers</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Documentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-rocket-takeoff"></use></svg>Get started</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Introduction</a></li>
+        <li><a href="/requirements.html">Requirements</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Web server setup</a></li>
+        <li><a href="/first-steps.html">First steps</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/features.html">Features</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-window-sidebar"></use></svg>Admin panel</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel basics</a></li>
+        <li><a href="/configuration.html">Preferences</a></li>
+        <li><a href="/site-builder.html">Site builder</a></li>
+        <li><a href="/blocks.html">Blocks</a></li>
+        <li><a href="/modules.html">Modules</a></li>
+        <li><a href="/categories.html">Categories</a></li>
+        <li><a href="/users.html">Users</a></li>
+        <li><a href="/user-groups.html">Groups and points</a></li>
+        <li><a href="/administrators.html">Administrators</a></li>
+        <li><a href="/security.html">Security</a></li>
+        <li><a href="/comments.html">Comments</a></li>
+        <li><a href="/ratings.html">Ratings</a></li>
+        <li><a href="/favorites.html">Favorites</a></li>
+        <li><a href="/additional-fields.html">Additional fields</a></li>
+        <li><a href="/language-editor.html">Language editor</a></li>
+        <li><a href="/private-messages.html">Private messages</a></li>
+        <li><a href="/mail.html">Mail and newsletters</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Database</a></li>
+        <li><a href="/logs.html">Logs</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistics</a></li>
+        <li><a href="/file-manager.html">File Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-collection"></use></svg>Content</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/writing.html">Writing</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/site-search.html">Site search</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-code-slash"></use></svg>Developers</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architecture</a></li>
+        <li><a href="/creating-modules.html">Creating modules</a></li>
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/custom-themes.html">Custom themes</a></li>
+        <li><a href="/core-functions.html">Core functions</a></li>
+        <li><a href="/database-api.html">Database API</a></li>
+        <li><a href="/template-api.html">Template API</a></li>
+        <li><a href="/security-api.html">Security API</a></li>
+        <li><a href="/admin-api.html" aria-current="page">Admin API</a></li>
+        <li><a href="/content-types.html">Content types</a></li>
+        <li><a href="/rest-api.html">REST API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg>About</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="/">Docs</a></li>
+            <li><a href="/architecture.html">Developers</a></li>
+            <li aria-current="page">Admin API</li>
+          </ol>
+        </nav>
+        <h1>Admin API</h1>
+        <p class="sl-lead">The panel has one look for every section. A module builds its section from the same builders the core uses, so it looks and works like the rest of the panel.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Developers</span></li>
+          <li><span class="sl-pill">5 min read</span></li>
+          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="On this page" data-parts="6">
+        <details open>
+          <summary>On this page <span class="sl-toc-count">01 / 06</span></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#the-frame-of-a-section" data-part="1">The frame of a section</a>
+            </li>
+            <li><a href="#tabs" data-part="2">Tabs</a>
+            </li>
+            <li><a href="#lists" data-part="3">Lists</a>
+              <ol>
+                <li><a href="#keys-of-the-list" data-part="3">Keys of the list</a></li>
+                <li><a href="#keys-of-a-cell" data-part="3">Keys of a cell</a></li>
+                <li><a href="#delete-with-undo" data-part="3">Delete with undo</a></li>
+              </ol>
+            </li>
+            <li><a href="#forms" data-part="4">Forms</a>
+            </li>
+            <li><a href="#messages" data-part="5">Messages</a>
+            </li>
+            <li><a href="#the-help-page" data-part="6">The help page</a>
+            </li>
+          </ol>
+        </details>
+      </nav>
+      <div class="sl-prose">
+<h2 id="the-frame-of-a-section"><span>The frame of a section</span><a class="sl-anchor" href="#the-frame-of-a-section" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The panel includes <code>modules/&lt;name&gt;/admin/index.php</code> for an administrator with full access or with the rights to the module. A whole small section is on <a href="/creating-modules.html#the-section-of-the-panel">Creating modules</a>.</p>
+<ul>
+  <li>Every function of the section starts with <code>setHead()</code> and ends with <code>setFoot()</code>.</li>
+  <li>The file of the panel can be renamed, so a link inside the panel is built from <code>$afile</code>: <code>$afile.'.php?name=notes'</code>.</li>
+  <li>When the first table of <code>sql/table.sql</code> does not exist yet, the panel shows a warning with the way to install it instead of the section.</li>
+</ul>
+
+<h2 id="tabs"><span>Tabs</span><a class="sl-anchor" href="#tabs" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p><code>getTplAdminTabs()</code> draws the head of the section: its icon, its name, the tabs and the message of the last action.</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$head = getTplAdminTabs([
+    &#039;ops&#039; =&gt; [&#039;name=notes&#039;, &#039;name=notes&amp;op=add&#039;, &#039;name=notes&amp;op=info&#039;],
+    &#039;tabs&#039; =&gt; [_HOME, _ADD, _MANUAL],
+    &#039;tab&#039; =&gt; 1,
+]);</code></pre></div>
+<div class="sl-table"><table>
+  <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>ops</code></td><td>The address of each tab after <code>?</code></td></tr>
+    <tr><td><code>tabs</code></td><td>The labels of the tabs, in the same order</td></tr>
+    <tr><td><code>tab</code></td><td>The number of the open tab, from 0</td></tr>
+    <tr><td><code>part</code></td><td>The numbers of tabs that load without a reload of the page</td></tr>
+    <tr><td><code>subtitle_html</code></td><td>Markup under the name, such as a search field</td></tr>
+  </tbody>
+</table></div>
+<p>The name and the icon of the section come from the settings of the module in <a href="/modules.html">Modules</a>.</p>
+
+<h2 id="lists"><span>Lists</span><a class="sl-anchor" href="#lists" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p><code>getTplAdminList()</code> draws the table of a section with page numbers, the choice of rows on a page, four views and the empty state.</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>function notes(): void {
+    global $db, $afile;
+    setHead();
+    [$total] = $db-&gt;getSqlRow($db-&gt;getSqlQuery(&#039;SELECT COUNT(id) FROM &#039;.PREFIX_DB.&#039;_notes&#039;));
+    $limit = getListLimit((int)$total);
+    $pages = max(1, (int)ceil($total / $limit));
+    $num = min(max(1, getVar(&#039;get&#039;, &#039;num&#039;, &#039;num&#039;, 1)), $pages);
+    $result = $db-&gt;getSqlQuery(&#039;SELECT id, title, time FROM &#039;.PREFIX_DB.&#039;_notes ORDER BY id DESC LIMIT :off, :lim&#039;,
+        [&#039;off&#039; =&gt; ($num - 1) * $limit, &#039;lim&#039; =&gt; $limit]);
+    $head = [
+        [&#039;content&#039; =&gt; _ID, &#039;is_col_id&#039; =&gt; true],
+        [&#039;content&#039; =&gt; _TITLE, &#039;is_col_title&#039; =&gt; true],
+        [&#039;content&#039; =&gt; _DATE, &#039;is_col_date&#039; =&gt; true],
+        [&#039;content&#039; =&gt; _FUNCTIONS, &#039;is_col_actions&#039; =&gt; true, &#039;nosort&#039; =&gt; true],
+    ];
+    $rows = [];
+    while ([$id, $title, $time] = $db-&gt;getSqlRow($result)) {
+        $rows[] = [
+            &#039;name&#039; =&gt; $title,
+            &#039;cells&#039; =&gt; [
+                [&#039;is_col_id&#039; =&gt; true, &#039;has_content_text&#039; =&gt; true, &#039;content_text&#039; =&gt; $id],
+                [&#039;is_col_title&#039; =&gt; true, &#039;has_content_text&#039; =&gt; true, &#039;content_text&#039; =&gt; $title],
+                [&#039;is_col_date&#039; =&gt; true, &#039;moment&#039; =&gt; $time],
+                [&#039;is_col_actions&#039; =&gt; true, &#039;dial&#039; =&gt; [
+                    [&#039;href&#039; =&gt; $afile.&#039;.php?name=notes&amp;op=add&amp;id=&#039;.$id, &#039;icon_name&#039; =&gt; &#039;pencil&#039;, &#039;title&#039; =&gt; _FULLEDIT],
+                ]],
+            ],
+            &#039;drop&#039; =&gt; getTplPostAction([&#039;name&#039; =&gt; &#039;notes&#039;, &#039;op&#039; =&gt; &#039;delete&#039;, &#039;id[]&#039; =&gt; $id], &#039;trash&#039;, _ONDELETE),
+        ];
+    }
+    echo getTplAdminList([
+        &#039;head_html&#039; =&gt; getTplAdminTabs([&#039;ops&#039; =&gt; [&#039;name=notes&#039;, &#039;name=notes&amp;op=info&#039;], &#039;tabs&#039; =&gt; [_HOME, _MANUAL]]),
+        &#039;head&#039; =&gt; $head,
+        &#039;rows&#039; =&gt; $rows,
+        &#039;href&#039; =&gt; $afile.&#039;.php?name=notes&amp;&#039;,
+        &#039;page&#039; =&gt; $num,
+        &#039;pages&#039; =&gt; $pages,
+        &#039;count&#039; =&gt; (int)$total,
+        &#039;limit&#039; =&gt; $limit,
+        &#039;add_url&#039; =&gt; $afile.&#039;.php?name=notes&amp;op=add&#039;,
+    ]);
+    setFoot();
+}</code></pre></div>
+<h3 id="keys-of-the-list"><span>Keys of the list</span><a class="sl-anchor" href="#keys-of-the-list" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<div class="sl-table"><table>
+  <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>head_html</code></td><td>The head of the section, usually from <code>getTplAdminTabs()</code></td></tr>
+    <tr><td><code>head</code></td><td>The columns: <code>content</code> is the label, a flag such as <code>is_col_title</code> gives the width</td></tr>
+    <tr><td><code>rows</code></td><td>The rows, each with <code>name</code>, <code>cells</code> and, for a row that can be deleted, <code>drop</code></td></tr>
+    <tr><td><code>href</code>, <code>page</code>, <code>pages</code>, <code>count</code>, <code>limit</code></td><td>The page numbers. <code>href</code> ends with <code>&amp;</code>, and the list adds <code>num=</code>.</td></tr>
+    <tr><td><code>add_url</code></td><td>The button <span class="sl-ui"><span>Add</span></span> of the empty state</td></tr>
+    <tr><td><code>reset_url</code></td><td>For a filtered list: the empty state says that nothing was found and offers to reset the filter</td></tr>
+  </tbody>
+</table></div>
+<p><code>getListLimit()</code> gives the rows on a page: the choice the administrator made under the list, or the number of <a href="/configuration.html#lists-and-live-blocks">Configuration</a>.</p>
+<h3 id="keys-of-a-cell"><span>Keys of a cell</span><a class="sl-anchor" href="#keys-of-a-cell" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<div class="sl-table"><table>
+  <thead><tr><th>Key</th><th>Shows</th></tr></thead>
+  <tbody>
+    <tr><td><code>has_content_text</code> and <code>content_text</code></td><td>A text, escaped</td></tr>
+    <tr><td><code>content_html</code></td><td>Ready markup</td></tr>
+    <tr><td><code>moment</code></td><td>A date and time as a timestamp or text. The panel prints it in its format.</td></tr>
+    <tr><td><code>stat</code></td><td>A lamp of the status: <code>['is_on' =&gt; true]</code></td></tr>
+    <tr><td><code>dial</code></td><td>The actions of the row: <code>href</code>, <code>icon_name</code> and <code>title</code> of each</td></tr>
+  </tbody>
+</table></div>
+<h3 id="delete-with-undo"><span>Delete with undo</span><a class="sl-anchor" href="#delete-with-undo" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<p>A row with <code>drop</code> gets a delete action and a box to tick, and the list gets a field for actions on the ticked rows. When the administrator deletes, the rows go at once and the button <span class="sl-ui"><span>Undo</span></span> stays for 10 seconds. Only then does the panel send the POST.</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>function delete(): void {
+    global $db, $afile;
+    $warn = !checkAdminPost(&#039;notes&#039;);
+    $ids = $warn ? [] : array_map(&#039;intval&#039;, getVar(&#039;post&#039;, &#039;id[]&#039;, &#039;num&#039;));
+    foreach ($ids as $id) {
+        if (!$db-&gt;getSqlQuery(&#039;DELETE FROM &#039;.PREFIX_DB.&#039;_notes WHERE id = :id&#039;, [&#039;id&#039; =&gt; $id])) $warn = true;
+    }
+    setRedirect($afile.&#039;.php?name=notes&#039;, false, 302, $warn ? _ERROR : _SUCCDELETE, $warn);
+}</code></pre></div>
+<p><code>getTplPostAction()</code> puts the token of the module into the form, and <code>setRedirect()</code> answers the delayed POST without a redirect. The handler stays the same for one row and for many.</p>
+
+<h2 id="forms"><span>Forms</span><a class="sl-anchor" href="#forms" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>A form of the panel is a list of rows inside the parts <code>form</code>, <code>pane</code> and <code>div</code> of the theme. A row has a label on the left and the field on the right.</p>
+<div class="sl-table"><table>
+  <thead><tr><th>Key of a row</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>label_html</code></td><td>The label</td></tr>
+    <tr><td><code>label_for</code></td><td>The id of the field the label belongs to</td></tr>
+    <tr><td><code>field_html</code></td><td>The field</td></tr>
+    <tr><td><code>hint_html</code>, <code>hint_id</code></td><td>A hint under the label</td></tr>
+    <tr><td><code>label_id</code></td><td>The id of the label, for a group of radio buttons</td></tr>
+  </tbody>
+</table></div>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$rows = [[
+    &#039;label_for&#039; =&gt; &#039;f-title&#039;,
+    &#039;label_html&#039; =&gt; _TITLE,
+    &#039;field_html&#039; =&gt; $tpl-&gt;getHtmlFrag(&#039;input&#039;, [
+        &#039;itype&#039; =&gt; &#039;text&#039;, &#039;name_attr&#039; =&gt; &#039;title&#039;, &#039;input_id&#039; =&gt; &#039;f-title&#039;,
+        &#039;value_attr&#039; =&gt; $title, &#039;is_required&#039; =&gt; true, &#039;maxlength_num&#039; =&gt; 255,
+    ]),
+]];</code></pre></div>
+<div class="sl-table"><table>
+  <thead><tr><th>Builder</th><th>Field</th></tr></thead>
+  <tbody>
+    <tr><td><code>$tpl-&gt;getHtmlFrag('input', …)</code></td><td>A line of text, a number, an address or a password</td></tr>
+    <tr><td><code>getTplRadioGroup()</code></td><td>A choice of a few values, such as Yes and No</td></tr>
+    <tr><td><code>getTplTextarea()</code></td><td>The editor of texts</td></tr>
+    <tr><td><code>getTplAddDateTime()</code></td><td>A date with a time</td></tr>
+    <tr><td><code>getFieldIds('', 'show')</code></td><td>The ids of a field, its label and its hint, unique on the page</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="messages"><span>Messages</span><a class="sl-anchor" href="#messages" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li>After an action, <code>setRedirect()</code> with a text shows it under the tabs. A fourth argument <code>true</code> shows it as a warning.</li>
+  <li>A list of errors of a form shows above the form: <code>$tpl-&gt;getHtmlFrag('alert', ['is_warn' =&gt; true, 'messages' =&gt; $errors])</code>.</li>
+</ul>
+
+<h2 id="the-help-page"><span>The help page</span><a class="sl-anchor" href="#the-help-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p><code>setTplAdminInfoPage()</code> shows the help of the section on its last tab. It reads <code>modules/&lt;name&gt;/admin/info/&lt;code&gt;.md</code> in the language of the panel, such as <code>en.md</code>. There is no fallback to another language: without the file of the language of the panel the tab shows <span class="sl-ui"><span>No info</span></span>.</p>
+<ul>
+  <li>Write the help in all six languages. A language without its file shows <span class="sl-ui"><span>No info</span></span>.</li>
+  <li>The help describes the section as it is. The style is on <a href="/writing.html">Writing</a>.</li>
+  <li>With <span class="sl-ui"><span>Activate the editor of the Department of information?</span></span> on in <a href="/configuration.html#panel">Configuration</a>, an administrator with full access edits the help right on its tab.</li>
+</ul>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Previous and next page">
+          <a class="sl-pager-prev" href="/security-api.html" rel="prev">
+            <small>Previous</small><b>Security API</b>
+          </a>
+          <a class="sl-pager-next" href="/content-types.html" rel="next">
+            <small>Next</small><b>Content types</b>
+          </a>
+        </nav>
+        <div class="sl-help">
+          <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/admin-api.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-pencil-square"></use></svg>Suggest an edit</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+      <p>A free, open source system for building websites and running them in the browser.</p>
+    </div>
+    <div>
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/admin-guide.html">Admin panel</a></li>
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/architecture.html">Developers</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Community</h2>
+      <ul>
+        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>GitHub</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-chat-dots"></use></svg>Discussions</a></li>
+        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-youtube"></use></svg>YouTube</a></li>
+        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-twitter-x"></use></svg>X</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://slaed.net/">slaed.net</a></li>
+        <li><a href="/support.html">Help and support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Released under the MIT License.</p>
+      <p>Documentation for SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=2285caf8">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
+    data-fail="The search could not load. Check your connection and try again."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Results"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+    <span><kbd>Enter</kbd> Open</span>
+    <span><kbd>Esc</kbd> Close</span>
+    <a class="sl-search-more" href="/search.html">Search page</a>
+  </div>
+</dialog>
+</body>
+</html>

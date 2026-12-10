@@ -1,0 +1,89 @@
+<!--
+title: First steps after the installation
+nav: First steps
+head: First steps after installing SLAED CMS
+description: What to do after the installation of SLAED CMS: sign in to the panel, name the site, change its look, publish the first news and check security.
+summary: Sign in to the panel, name the site, change its look, publish the first news and check the background jobs.
+lead: The site works right after the installation. It already has sections, menus and sample content. Six short steps make it your own.
+icon: signpost-split
+keys: after install, admin panel address, sign in, login, site name, time zone, logo, first news, sample content
+-->
+<h2>Sign in to the panel</h2>
+<p>The last step of the installer shows the address of the panel, for example <code>https://example.com/k7m2q.php</code>. The installer gave the file <code>admin.php</code> a random name, so nobody can guess the address.</p>
+<note kind="warn" title="Bookmark the address now">The site has no link to the panel. Without the address you cannot sign in.</note>
+<p>Open the address and enter your <ui>Nickname</ui> and <ui>Password</ui>. Then press <ui>Login</ui>.</p>
+<p>Administrators and users of the site are separate accounts. In the installer you could also create an account on the site with the same nickname and password. Then the same pair signs you in on the site too.</p>
+<h3>Lost the address of the panel?</h3>
+<p>Open the folder <code>public/</code> on the server with an FTP client or the file manager of your hosting. The panel is the PHP file next to <code>index.php</code> and <code>update.php</code>.</p>
+<p>After five failed attempts with one nickname the panel closes the login from your address for 15 minutes. It answers <ui>Too many failed attempts. Please try again in 15 minutes.</ui></p>
+
+<h2>Look around the panel</h2>
+<p>The home page of the panel shows the state of the site. The menu on the left has three groups:</p>
+<ul>
+  <li><ui>Administrator</ui> holds the system sections, such as <ui>Preferences</ui>, <ui>Site builder</ui> and <ui>Security</ui>.</li>
+  <li><ui>Modules</ui> holds the modules of the site, such as the forum and the search.</li>
+  <li><ui>Content types</ui> holds the sections of the site with materials, such as <ui>News</ui> and <ui>Files</ui>.</li>
+</ul>
+<p>The field <ui>Find a section</ui> above the menu finds a section by its name. <kbd>Ctrl</kbd> + <kbd>K</kbd> opens the <ui>Quick jump</ui> on any screen of the panel.</p>
+<note kind="tip" title="Stuck on a screen?">The pages under <b>Admin panel</b> in the menu of this documentation describe the sections of the panel one by one.</note>
+
+<h2>Name the site</h2>
+<p>Open <ui>Preferences › General</ui> and fill in the main fields:</p>
+<ul>
+  <li><ui>Site Name</ui> is the name of your site.</li>
+  <li><ui>Description</ui> is a short line about the site. The title of the home page and the RSS feed show it.</li>
+  <li><ui>Administrator Email</ui> is the sender of the mail of the site. Security notices arrive at it too.</li>
+  <li><ui>The global system time</ui> is the time zone. The site and the panel show dates in it.</li>
+</ul>
+<p>The tab <ui>Localization</ui> sets the main language of the site. Press <ui>Save</ui> at the bottom of the tab.</p>
+<p>Your site runs on HTTPS? Then turn on <ui>Always use HTTPS (redirect from http)?</ui> on the tab <ui>Redirects</ui>. Do it only when HTTPS already works, or the site stops opening. <a href="/configuration.html">All settings of Preferences</a></p>
+
+<h2>Change the look</h2>
+<p>The <ui>Site builder</ui> sets up the look without editing files. The page of your site is in the middle of the screen, the settings are on the right.</p>
+<ul>
+  <li><b>Header</b>: the logo, the motto and the badge on the right.</li>
+  <li><b>Menus</b>: the items of the main menu and the bottom menu, their order and icons.</li>
+  <li><b>Footer</b>: the address, the phone, the email and the links to social networks.</li>
+  <li><b>Pages</b>: which sections and blocks the home page and the other pages show.</li>
+</ul>
+<p>Every change first goes into a draft. Visitors see the old version until you press <ui>Publish</ui>. So you can try things without fear of breaking the site.</p>
+<p>The button <ui>Pick a ready page</ui> offers complete pages, such as a landing page or a contact page. <a href="/site-builder.html">How the Site builder works</a></p>
+
+<h2>Publish your first news</h2>
+<ol class="sl-steps">
+  <li><p>In the menu of the panel open <ui>Content types › News</ui>.</p></li>
+  <li><p>Press <ui>Add</ui>.</p></li>
+  <li><p>Write a title, a short intro for the list and the full text. The editor has headings, lists, links and pictures.</p></li>
+  <li><p>Next to <ui>Save</ui>, choose the state <ui>Published</ui> and save. The default state is <ui>Draft</ui>, which only moderators see.</p></li>
+</ol>
+<p>Rubrics of the sections are in <ui>Categories</ui>. Rename the ready ones, delete them or add your own. <a href="/writing.html">How to format a text</a></p>
+
+<h2>Check security and background jobs</h2>
+<p>The installer already renamed the panel, turned on the login protection and deleted itself. A few settings depend on your server. Check them on the first day.</p>
+<ul>
+  <li><ui>Security</ui>: the login protection and the captcha. <a href="/security.html">Security settings</a></li>
+  <li><ui>Scheduler</ui>: the backup of the database, the self-check and the search for updates. <a href="/scheduler.html">The Scheduler</a></li>
+  <li><ui>Updates</ui>: new releases of SLAED. The panel installs them after it checks their signature. <a href="/upgrade.html">How updates work</a></li>
+  <li><ui>Mail</ui>: how the site sends its mail. <a href="/mail.html">Mail settings</a></li>
+</ul>
+<p>Until a system cron is set up, the background jobs run when people visit the site. On a live site hand them to cron. Then backups and checks do not depend on visitors.</p>
+<p>Until the first backup of the database exists, the panel reminds you about it.</p>
+
+<h2>Keep or delete the sample content</h2>
+<p>The installer filled the site with content, so you can see how it works:</p>
+<ul>
+  <li>16 content types, from news and files to a gallery and jobs;</li>
+  <li>rubrics for news, files, documentation and questions with answers;</li>
+  <li>a forum with a few topics and access rights;</li>
+  <li>menus, a footer and side blocks;</li>
+  <li>four news that explain where to start.</li>
+</ul>
+<p>All of it is ordinary content. Change it or delete it in the panel. A content type you do not need is switched off on the tab <ui>Types</ui> of <ui>Content</ui>. <a href="/content.html">More about content types</a></p>
+
+<h2>Where to go next</h2>
+<cards>
+  <card href="/admin-guide.html"></card>
+  <card href="/configuration.html"></card>
+  <card href="/site-builder.html"></card>
+  <card href="/content.html"></card>
+</cards>

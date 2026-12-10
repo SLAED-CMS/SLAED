@@ -1,0 +1,72 @@
+<!--
+title: Performance
+nav: Performance
+head: SLAED CMS performance: fast pages, caches and measurement
+description: Make a SLAED CMS site fast: OPcache, a real cron, the caches the site keeps, static files with long lifetimes, and how to measure a page first.
+summary: OPcache, a real cron, the caches of the site, static files and how to measure.
+lead: A SLAED CMS page is built fresh for every visitor, and the work behind it is kept small. Most of the speed comes from three things: OPcache, a real cron and a web server that serves the static files itself.
+icon: speedometer2
+keys: website speed, page speed, opcache, php performance, cache, browser cache, gzip, brotli, cron, core web vitals, slow site
+-->
+<h2>Three steps first</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Turn on OPcache</h3>
+    <p>Without OPcache, PHP compiles the code of the core and the templates again on every request, and that costs more than everything else. Check it in the PHP of the web server, not in the console: <code>opcache.enable</code> must be on. From PHP 8.5 it is built in.</p>
+  </li>
+  <li>
+    <h3>Use a real cron</h3>
+    <p>Without a cron, the visits of the site run the background jobs. A real cron takes them off the pages of your visitors. See <a href="/scheduler.html#set-up-a-real-cron">Scheduler</a>.</p>
+  </li>
+  <li>
+    <h3>Let the web server serve the files</h3>
+    <p>Use the rules of the release for Apache or nginx. They give styles, scripts and pictures long lifetimes and compress the pages. See <a href="/web-server.html">Web server</a>.</p>
+  </li>
+</ol>
+
+<h2>What the site keeps ready</h2>
+<table>
+  <thead><tr><th>Cache</th><th>What it saves</th></tr></thead>
+  <tbody>
+    <tr><td>Settings</td><td>All files of <code>config/</code> compiled into <code>config/local.php</code>. A save in the panel builds it again.</td></tr>
+    <tr><td>Templates</td><td>Every template compiled to PHP once, in <code>storage/cache/templates/</code></td></tr>
+    <tr><td>Long texts</td><td>The ready HTML of a text of 2 KB or more, while <ui>Cache parsed content?</ui> is on</td></tr>
+    <tr><td>Small data</td><td>Paths of categories, counts of materials, read RSS channels and a few others, in <code>storage/cache/data/</code></td></tr>
+  </tbody>
+</table>
+<p>A cache follows its source by itself: a changed text, setting or file makes the old copy unused. The job <code>cachegc</code> removes files not written for a day. The button <ui>Clear</ui> of <a href="/configuration.html#optimization">Configuration</a> empties the cache at once.</p>
+<p>The pages themselves are never cached. Each visitor gets a fresh page with <code>Cache-Control: no-store</code>, so a proxy never hands the page of one visitor to another.</p>
+
+<h2>Static files</h2>
+<ul>
+  <li>The address of every style and script carries the version of its content, such as <code>theme.css?v=0a5af6e4ae</code>. The web server lets a browser keep such a file for a year.</li>
+  <li>A changed file gets a new address, so visitors fetch it on their next page. The new version appears after any save in the panel.</li>
+  <li>Fonts, pictures and other files without a version are kept for a week and checked by their <code>ETag</code>.</li>
+  <li>Scripts load with <code>defer</code>: in parallel, and they run in order after the page is read.</li>
+</ul>
+<p>A returning visitor loads one request from the network, the page itself. Everything else comes from the cache of the browser.</p>
+
+<h2>Work that never slows a page</h2>
+<ul>
+  <li><b>Mail.</b> A letter goes into the queue, and the job <code>maildrain</code> sends it every five minutes.</li>
+  <li><b>Heavy jobs.</b> Backups, the check of files and the sitemap run in the scheduler, under locks.</li>
+  <li><b>Statistics.</b> The counts of a visit are written after the page has been sent.</li>
+</ul>
+
+<h2>Measure first</h2>
+<p>Measure a page before you change anything, and measure it again after the change.</p>
+<ul>
+  <li><ui>To display speed of generation of page?</ui> in <a href="/configuration.html#debugging">Configuration</a> adds the time of the page and the number of queries to the footer.</li>
+  <li>The debug panel lists every query with its time and the data of the request. Show it only to administrators on a live site.</li>
+  <li>Measure a cold and a warm load apart: the first visit fills the caches, the second one reads them.</li>
+  <li>Measure the start page, a list, a material and a page with blocks on both sides.</li>
+</ul>
+<note kind="tip" title="Read before you guess">A slow page is rarely the database. Check OPcache first, then the number of queries in the footer, then the time of the browser in its developer tools.</note>
+
+<h2>For developers</h2>
+<ul>
+  <li>Read a list with one query, not one query per row.</li>
+  <li>Keep a heavy result in the cache of files. See <a href="/core-functions.html#the-cache-of-files">Core functions</a>.</li>
+  <li>Put work the visitor need not wait for after the answer with <code>addDeferredTask()</code>.</li>
+  <li>Never call another server inside a page. A job of the scheduler does it.</li>
+</ul>

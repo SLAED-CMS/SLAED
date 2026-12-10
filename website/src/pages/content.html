@@ -1,0 +1,174 @@
+<!--
+title: Content and content types
+nav: Content
+head: SLAED CMS content: types, materials and publishing
+description: Publish news, pages, files, FAQ, docs and your own sections in SLAED CMS: content types, states of a material, scheduling, quick edits and support desks.
+summary: One core for all sections: the 16 ready types, the states of a material, the form, quick edits, and how to build your own type.
+lead: The section Content runs every content section of the site with one core: news, pages, questions and answers, files, media, links, documentation, a support desk and any section you create. Each such section is a type.
+icon: file-earmark-text
+keys: content types, custom post types, news, pages, faq, file archive, documentation, support tickets, events, scheduled publishing, draft, moderation
+-->
+<h2>The words</h2>
+<table>
+  <thead><tr><th>Word</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Type</td><td>A section of the site and its rules. It has its own address, categories, fields and upload rules. A type is turned on and off as a whole.</td></tr>
+    <tr><td>Material</td><td>One entry of a type: a news story, a page, a file, a question, a support request.</td></tr>
+    <tr><td>Resource</td><td>A file or a link attached to a material in a role: a cover, a gallery, a download, a player source.</td></tr>
+    <tr><td>Extension</td><td>Extra behaviour of a type: a support desk, outside sources or events.</td></tr>
+    <tr><td>Profile</td><td>A ready definition of a type to start a new one from.</td></tr>
+  </tbody>
+</table>
+
+<h2>The ready types</h2>
+<p>A new installation creates and turns on sixteen types:</p>
+<table>
+  <thead><tr><th>Type</th><th>For</th></tr></thead>
+  <tbody>
+    <tr><td><code>news</code></td><td>News, with surveys</td></tr>
+    <tr><td><code>pages</code></td><td>Pages</td></tr>
+    <tr><td><code>faq</code></td><td>Questions and answers</td></tr>
+    <tr><td><code>help</code></td><td>A support desk</td></tr>
+    <tr><td><code>jokes</code></td><td>Short texts</td></tr>
+    <tr><td><code>content</code></td><td>Materials from outside sources</td></tr>
+    <tr><td><code>links</code></td><td>A catalogue of links</td></tr>
+    <tr><td><code>files</code></td><td>A file archive</td></tr>
+    <tr><td><code>media</code></td><td>A media library with a player</td></tr>
+    <tr><td><code>docs</code></td><td>Documentation with a tree of sections</td></tr>
+    <tr><td><code>album</code></td><td>Photo albums: a cover and a gallery of up to 100 photos</td></tr>
+    <tr><td><code>portfolio</code></td><td>Projects: client, year, link, services</td></tr>
+    <tr><td><code>board</code></td><td>Classified ads: price, city, contacts, shown for 30 days</td></tr>
+    <tr><td><code>reviews</code></td><td>Reviews with a rating from 1 to 5, guests too</td></tr>
+    <tr><td><code>events</code></td><td>Events: start, end and place, upcoming and archive</td></tr>
+    <tr><td><code>jobs</code></td><td>Vacancies: salary, city, contacts, shown for 30 days</td></tr>
+  </tbody>
+</table>
+<p>Each type has its own address, such as <code>/news</code> or <code>/files</code>.</p>
+
+<h2>The states of a material</h2>
+<table>
+  <thead><tr><th>State</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Draft</ui></td><td>Saved and sent nowhere. Only moderators see it.</td></tr>
+    <tr><td><ui>Waiting for review</ui></td><td>Sent and waiting for a moderator.</td></tr>
+    <tr><td><ui>Published</ui></td><td>Visitors see it from its publication date and until its end date, if there is one.</td></tr>
+    <tr><td><ui>Disabled</ui></td><td>Taken off the site and kept.</td></tr>
+    <tr><td><ui>In the trash</ui></td><td>Removed from every page. Its links and files are kept.</td></tr>
+  </tbody>
+</table>
+<p>The menu of a material in the list changes its state: <ui>To drafts</ui>, <ui>Send to review</ui>, <ui>Publish</ui>, <ui>Disable</ui>, <ui>To the trash</ui>. A material comes back from the trash disabled, so nothing goes public again by itself.</p>
+<p>To send a material to review or publish it, fill its required fields and attach the required resources. A draft may stay incomplete.</p>
+<note kind="danger" title="Delete is final">Delete removes the material with its comments, favourites and files, and takes back the points for it. If you may need it again, put it in the trash.</note>
+
+<h2>Write a material</h2>
+<p>Open <ui>Add</ui>. The form opens for the first type you moderate, and <ui>Type</ui> in the head switches to another. Save it as <ui>Draft</ui>, <ui>Waiting for review</ui> or <ui>Published</ui>. Draft is the default.</p>
+<ul>
+  <li>The title is required, up to 100 characters.</li>
+  <li>Tick one or more categories. The main one sets the language of the material and who may read it.</li>
+  <li>The introduction and the text use the editor of the site. <a href="/writing.html">Writing and formatting</a></li>
+  <li>Each resource role has its own line with a file button.</li>
+  <li>The publication date may be in the future when the type allows scheduling. The material then appears by itself.</li>
+</ul>
+<p>An image inserted into the text gets a size: <ui>Thumbnail</ui> links to the full file, <ui>Full size</ui> shows the image itself.</p>
+<h3>The address</h3>
+<p>Until the first publication the address follows the title, such as <code>/files/responsive-theme</code>. After it, only the field of the address changes it. The old address then answers with a permanent redirect 301 to the new one, so links and search results keep working.</p>
+<h3>Quick edits on the site</h3>
+<p>On the page of a material, the menu offers <ui>Quick editing</ui> of the introduction and of the text. The text turns into an editor right there. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> saves, <kbd>Esc</kbd> goes back.</p>
+<ul>
+  <li>A moderator of the type edits any material this way.</li>
+  <li>An author edits their own published material for 10 minutes after creating it.</li>
+  <li>If the type checks materials, the edit of an author sends it back to review.</li>
+</ul>
+<h3>When two people edit</h3>
+<p>If another moderator saved the material while you edited it, your save writes nothing and shows the parts that differ. <ui>Open the current version</ui> loads the saved one. <ui>Continue with my data</ui> moves your values onto it, and the next save writes them.</p>
+<h3>Reports about broken files</h3>
+<p>A role may let visitors report a broken file or link. Open reports show above the edit form in <ui>Reports about resources</ui>. <ui>Useful</ui> accepts a report and gives its author points.</p>
+
+<h2>Create your own type</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Start from a profile</h3>
+    <p>Open <ui>New type</ui> and choose a <ui>Profile</ui> in the head, or none for a blank form.</p>
+  </li>
+  <li>
+    <h3>Give it a name</h3>
+    <p>The name is the address of the section: small Latin letters and digits, up to 20, starting with a letter, such as <code>recipes</code>.</p>
+  </li>
+  <li>
+    <h3>Set it up and save</h3>
+    <p>Go through the tabs below. A new type is saved turned off.</p>
+  </li>
+  <li>
+    <h3>Turn it on</h3>
+    <p>The site checks the upload folder <code>uploads/node/recipes</code> first: PHP must be able to write to it.</p>
+  </li>
+</ol>
+<h3>The tabs of a type</h3>
+<table>
+  <thead><tr><th>Tab</th><th>What it sets</th></tr></thead>
+  <tbody>
+    <tr><td><ui>General</ui></td><td>The name, the title, the description and the <ui>Extension</ui></td></tr>
+    <tr><td><ui>List</ui></td><td>Sorting, materials per page, the letter index, the <ui>Allowed views</ui> (<ui>Cards</ui>, <ui>Compact</ui>, <ui>List</ui>, <ui>Accordion</ui>, <ui>Tiles</ui>, <ui>Rail</ui>), the <ui>Display mode</ui> and the columns of blocks</td></tr>
+    <tr><td><ui>Features</ui></td><td>Categories, comments, ratings, favourites, surveys, home page, pinning, public submission, review, scheduling, related materials, tree</td></tr>
+    <tr><td><ui>Submission</ui></td><td><ui>Who may submit</ui>, <ui>Publish without review</ui>, notices and how many days a material of an author is shown</td></tr>
+    <tr><td><ui>Resources</ui></td><td>The roles of files and links</td></tr>
+    <tr><td><ui>Integrations</ui></td><td>Search, RSS, the sitemap and blocks</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>Display mode</th><th>Looks like</th></tr></thead>
+  <tbody>
+    <tr><td><code>default</code>, <code>article</code></td><td>A list of articles</td></tr>
+    <tr><td><code>docs</code></td><td>A table of contents. The page has no author and no views.</td></tr>
+    <tr><td><code>faq</code></td><td>Questions that open to their answer</td></tr>
+    <tr><td><code>files</code></td><td>Cards with a download button, size and downloads</td></tr>
+    <tr><td><code>media</code></td><td>Tiles with a cover. The page has a player and a gallery.</td></tr>
+    <tr><td><code>support</code>, <code>event</code></td><td>Only with the extension of the same name</td></tr>
+  </tbody>
+</table>
+<note kind="warn" title="Guests who publish at once">If anyone may submit and review is off, every guest publishes at once. Such a type saves only with <ui>I confirm direct publication by guests</ui>.</note>
+<h3>Resource roles</h3>
+<p>Each role says which files a material takes: its key, title, kinds, extensions, size limit, minimum and maximum. Its display decides how it shows:</p>
+<table>
+  <thead><tr><th>Display</th><th>Shows</th></tr></thead>
+  <tbody>
+    <tr><td><code>image</code></td><td>One image</td></tr>
+    <tr><td><code>gallery</code></td><td>A gallery of images</td></tr>
+    <tr><td><code>download</code></td><td>Files to download, with a counter</td></tr>
+    <tr><td><code>player</code></td><td>A player for audio or video</td></tr>
+    <tr><td><code>link</code></td><td>An outside link, one per material</td></tr>
+    <tr><td><code>none</code></td><td>Nothing: the file is kept, such as a poster for the cover</td></tr>
+  </tbody>
+</table>
+<p>The first image of the role <code>poster</code>, or else of an image or gallery role, is the cover of the card. It is also the picture for social networks.</p>
+<h3>Clone, export and import</h3>
+<p><ui>Clone</ui>, <ui>Export</ui> and <ui>Import</ui> move the definition of a type as a file <code>node-recipes.json</code>, without materials and files. An imported or cloned type is created turned off. A type is deleted only when it has no materials, categories and files.</p>
+
+<h2>Extensions</h2>
+<h3>Support desk</h3>
+<p>A type with the extension <code>support</code> is a closed desk of requests. A request is a material, the replies are comments, the categories are departments. Only the author and the moderators of the type see a request.</p>
+<p>The list of such a type opens as a queue. The <ui>Working card of the request</ui> sets the <ui>Assignee</ui>, the state and the priority. The states are <ui>Waiting</ui>, <ui>Answered</ui> and <ui>Closed</ui>. A reply of the author makes it Waiting, a reply of support makes it Answered.</p>
+<h3>Outside sources</h3>
+<p>A type with the extension <code>sync</code> takes the text of a material from an RSS or Atom feed. The form has <ui>Source of the text (RSS or Atom)</ui> and <ui>Check period, seconds</ui>, from 300 seconds to a year, or 0 for checks by hand only.</p>
+<p>The scheduler job <code>nodesync</code> reads due sources every 5 minutes. <ui>Check the source now</ui> reads one at once. If a source fails, the old text stays and the next try waits longer, up to a day.</p>
+<h3>Events</h3>
+<p>A type with the extension <code>event</code> shows events. Each has a <ui>Start</ui>, an end and a <ui>Place</ui>. The list shows upcoming events, the nearest first, and <ui>Archive</ui> shows past ones.</p>
+
+<h2>Limits</h2>
+<p>The tab <ui>Preferences</ui> sets limits for all types:</p>
+<table>
+  <thead><tr><th>Limit</th><th>Default</th></tr></thead>
+  <tbody>
+    <tr><td>Resources of one material</td><td>100</td></tr>
+    <tr><td>Materials per page, at most</td><td>100</td></tr>
+    <tr><td>Seconds between public submissions from one IP, 0 for none</td><td>60</td></tr>
+    <tr><td>Seconds after creation an author may quick-edit, 0 for never</td><td>600</td></tr>
+  </tbody>
+</table>
+
+<h2>Rights</h2>
+<ul>
+  <li>The right <code>node</code> manages types, import and limits. It gives no access to materials.</li>
+  <li>The right <code>node-news</code> moderates the materials of the type <code>news</code>, and so on for every type.</li>
+  <li>An administrator with full access has all rights for all types. <a href="/administrators.html">Administrators</a></li>
+</ul>

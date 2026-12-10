@@ -1,0 +1,87 @@
+<!--
+title: Statistics
+nav: Statistics
+head: SLAED CMS statistics: built-in analytics of visitors
+description: Read the built-in web analytics of SLAED CMS: visitors, traffic sources, countries, devices, sessions, bots and the load of every day, without outside scripts.
+summary: The built-in analytics: visitors, sources, sessions, bots and the table of days, and how to tune the lists.
+lead: The section Statistics is web analytics built into the site. It shows how many people come, where from and how they read, with no outside script and no load on the database.
+icon: graph-up
+keys: web analytics, visitor statistics, traffic sources, referrers, bots, crawlers, ai bots, google analytics alternative, privacy friendly analytics
+-->
+<p>The section is open only to an administrator with full access. It counts from the files of the counter in <code>storage/counter</code>. It keeps no log of single visitors, their IP addresses or what they searched for.</p>
+
+<h2>Choose a month</h2>
+<p>The page shows one month, the current one first. Choose another in three ways:</p>
+<ul>
+  <li>the list <ui>Show Statistics</ui> above the tabs;</li>
+  <li>the arrows <b>‹ ›</b> in the head of the cockpit;</li>
+  <li>a click on a bar of <ui>Statistics archive</ui>.</li>
+</ul>
+<p>The browser button Back returns to the month before.</p>
+
+<h2>The cockpit</h2>
+<p>Four gauges count the month:</p>
+<table>
+  <thead><tr><th>Gauge</th><th>Share of</th></tr></thead>
+  <tbody>
+    <tr><td><ui>People</ui></td><td>people among all visits, the rest are bots</td></tr>
+    <tr><td><ui>From a phone</ui></td><td>phones among people</td></tr>
+    <tr><td><ui>Came back</ui></td><td>returning visitors among sessions</td></tr>
+    <tr><td><ui>From search</ui></td><td>search engines among the starts of sessions</td></tr>
+  </tbody>
+</table>
+<p>The dial in the middle shows one day. Each hour has a spoke as long as its visits, and a dot outside for the time to build a page. In the current month <ui>Now</ui> and <ui>Yesterday</ui> switch between the day that runs and the last full one. A click on a day of the chart or of the table shows that day.</p>
+<h3>The pace of the hour</h3>
+<p>While the dial shows the running hour, a word compares the last 60 minutes with the norm. The norm is the same hour on the same weekday, averaged over four weeks.</p>
+<table>
+  <thead><tr><th>Word</th><th>When</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Lull</ui></td><td>fewer than 20 visits in the hour</td></tr>
+    <tr><td><ui>Below the norm</ui></td><td>under half the norm</td></tr>
+    <tr><td><ui>Stable state</ui></td><td>up to 1.3 times the norm</td></tr>
+    <tr><td><ui>Above the norm</ui></td><td>up to twice the norm</td></tr>
+    <tr><td><ui>Surge</ui></td><td>more than twice the norm</td></tr>
+  </tbody>
+</table>
+<p>The current month updates itself with the interval <a href="/configuration.html#lists-and-live-blocks">Live blocks of the panel</a>, 10 seconds by default. The mark in the head of a window pauses it.</p>
+
+<h2>The windows</h2>
+<table>
+  <thead><tr><th>Window</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Statistics archive</ui></td><td>All months as bars, unique visitors per day on average</td></tr>
+    <tr><td>Traffic</td><td><ui>Unique</ui>, <ui>Entrances</ui>, the home page and <ui>Audience</ui>, against the same days of the month before</td></tr>
+    <tr><td>Sources</td><td><ui>Direct</ui>, <ui>Search</ui>, <ui>Social media</ui>, <ui>AI</ui> and <ui>Sites</ui>, counted once per session</td></tr>
+    <tr><td>Countries, browsers, systems, devices</td><td>Shares of visits. The country names need the PHP extension <code>intl</code>.</td></tr>
+    <tr><td><ui>Hits by hour</ui></td><td><ui>24h</ui> for one day by hour, 7 or 30 days by day</td></tr>
+    <tr><td><ui>Week by hour</ui></td><td>The average visits of each hour of each weekday</td></tr>
+    <tr><td><ui>Sessions</ui></td><td><ui>New</ui> and returning visitors, pages per session and its length</td></tr>
+    <tr><td><ui>Landing pages</ui> and <ui>Where visitors come from</ui></td><td>The pages people land on from other sites, and those sites</td></tr>
+    <tr><td><ui>Bots</ui></td><td>Visits of bots by kind (AI, search, SEO, social media, others) and by name</td></tr>
+  </tbody>
+</table>
+<p>Tracking marks such as <code>utm_*</code> and <code>gclid</code> are cut from the address of a landing page, so one page counts once. A returning visitor is a browser with the cookie of the counter from an earlier session. It keeps it for a year.</p>
+
+<h2>The table of days</h2>
+<p>Under the windows stands a table of the days of the month. The first line is the total. Click a column head to sort.</p>
+<table>
+  <thead><tr><th>Column</th><th>Counts</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Unique</ui></td><td>Different IP addresses of the day, robots included</td></tr>
+    <tr><td><ui>Entrances</ui></td><td>All pages loaded</td></tr>
+    <tr><td><ui>Referers</ui></td><td>Visitors who came by a link from another site</td></tr>
+    <tr><td><ui>Crawlers</ui></td><td>Robots of all kinds, each address once a day</td></tr>
+    <tr><td><ui>Audience</ui></td><td>Visitors who came on their own: unique without referers and crawlers</td></tr>
+    <tr><td><ui>Signed in</ui></td><td>Users who opened the site under their name, while <ui>To activate sessions of visitors?</ui> is on in <a href="/configuration.html#sessions-and-cookies">Preferences</a></td></tr>
+    <tr><td><ui>Time</ui>, <ui>Queries</ui>, <ui>Memory</ui></td><td>The load of an average page that day</td></tr>
+  </tbody>
+</table>
+<note kind="tip" title="Read entrances and unique together">Entrances are usually several times more than unique visitors, because one person opens several pages. If the two are close, most visitors leave after the first page.</note>
+
+<h2>Preferences</h2>
+<ul>
+  <li><ui>Statistics activate?</ui> turns counting on and off. What was counted stays on the page.</li>
+  <li>Five fields of bots, one per kind. One entry per line: a part of the user agent, then <code>=</code> and a name, such as <code>GPTBot=OpenAI GPTBot</code>. A bot takes the kind of the first field that matches.</li>
+  <li><ui>List of the sites of search engines</ui>, <ui>List of social networks</ui> and <ui>List of AI services</ui> sort the sources. An entry without a dot matches a whole part of the domain: <code>google</code> is <code>google.fr</code> and <code>google.com.hk</code>. An entry with a dot matches the end of the domain.</li>
+</ul>
+<p>An update of the system adds new entries to the bot lists. It does not change the lists of sites.</p>

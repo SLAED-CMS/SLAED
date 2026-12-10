@@ -1,0 +1,134 @@
+<!--
+title: Site builder
+nav: Site builder
+head: SLAED CMS Site builder: pages, sections and menus
+description: Build pages, menus and the header and footer of a SLAED CMS site visually, without HTML. Changes wait in a draft until you publish them.
+summary: Pages from sections, two menus, the header, the footer and the blocks, with a draft and a history.
+lead: The Site builder changes everything the site shows without HTML: the sections of pages, the menus, the parts of the theme around the content and the side blocks.
+icon: bricks
+keys: page builder, visual editor, landing page, sections, menu editor, header, footer, logo, draft, publish
+-->
+<h2>The screen</h2>
+<p>Open <ui>Site builder</ui> from the menu of the panel or from the floating menu. The section is open only to an administrator with full access. It fills the whole window.</p>
+<table>
+  <thead><tr><th>Place</th><th>What is there</th></tr></thead>
+  <tbody>
+    <tr><td>Top bar</td><td>The page to edit, the width (computer, tablet, phone), undo and redo, preview tools and <ui>Publish</ui> on the right</td></tr>
+    <tr><td>Left</td><td>The structure, with the tabs <ui>Page</ui>, <ui>Menu</ui> and <ui>Theme</ui></td></tr>
+    <tr><td>Middle</td><td>The page as a visitor will see it after publishing</td></tr>
+    <tr><td>Right</td><td>The settings of the part you selected</td></tr>
+  </tbody>
+</table>
+<note kind="info" title="Everything goes into a draft first">Each change is saved at once into a draft. The site keeps showing the published version until you press <ui>Publish</ui>. The draft stays when you leave the panel.</note>
+<p>A green chip <ui>Published</ui> means the draft matches the site. An orange chip <b>Draft · 3</b> counts the changes that wait.</p>
+
+<h2>Edit right on the page</h2>
+<ul>
+  <li><b>Hover</b> over a section, a menu item or a block to see its outline.</li>
+  <li><b>Click</b> it to select it. Its settings open on the right.</li>
+  <li><b>Double-click</b> a text to edit it in place. <kbd>Enter</kbd> saves a line, <kbd>Ctrl</kbd> + <kbd>Enter</kbd> saves a longer text, <kbd>Esc</kbd> cancels.</li>
+</ul>
+<p>A selected section has a toolbar in its corner: drag, up, down, duplicate, copy its link, hide and delete. <ui>Add section</ui> at its bottom edge adds a new section below it.</p>
+<p><ui>View as a guest</ui> shows the page as a visitor who is not signed in sees it.</p>
+
+<h2>Sections</h2>
+<p>A page is a list of sections. <ui>Add section</ui> opens the library. Its groups are:</p>
+<table>
+  <thead><tr><th>Group</th><th>Sections</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Basics</ui></td><td>Cover, Features, Text and picture, Text, Steps, Call to action</td></tr>
+    <tr><td><ui>Media</ui></td><td>Gallery, Video and the showcase of the Presentation module</td></tr>
+    <tr><td><ui>Site content</ui></td><td>Module content, Latest materials, Material</td></tr>
+    <tr><td><ui>Trust</ui></td><td>Figures, Testimonials, Team</td></tr>
+    <tr><td><ui>Contact</ui></td><td>Questions and answers, Plans, Map and contacts</td></tr>
+    <tr><td><ui>For experts</ui></td><td>Site block, Embed, Own HTML</td></tr>
+  </tbody>
+</table>
+<p>The theme of the site decides which sections exist. A module can bring its own.</p>
+<p>The settings of a section have three tabs:</p>
+<ul>
+  <li><ui>Content</ui>: texts, links and lists, such as cards, steps or questions.</li>
+  <li><ui>Look</ui>: the picture, its focus point, columns, tone and other switches.</li>
+  <li><ui>Display</ui>: who sees it, the language, the dates of display, the anchor and the devices.</li>
+</ul>
+<p>Texts in Markdown open in the editor of your profile, with the file manager and a preview. Pictures go into the folder <code>uploads/layout/</code>.</p>
+<note kind="warn" title="Own HTML is printed as it is">An unclosed tag breaks the whole page. Use the section Text for ordinary text.</note>
+<h3>Actions of a section</h3>
+<ul>
+  <li><ui>Duplicate</ui> puts a copy below it.</li>
+  <li><ui>Copy to another page</ui> puts a copy at the end of another page.</li>
+  <li><ui>Save to my sections</ui> keeps it in <ui>My sections</ui> of the library for any page. My sections are shared by all administrators.</li>
+  <li><ui>Hide from visitors</ui> keeps the section in the draft but not on the site.</li>
+</ul>
+
+<h2>Pages</h2>
+<p>Choose a page in the top bar. The same list holds the modules and content types without a page of their own. <ui>New page</ui> at its end creates a page from a ready set:</p>
+<table>
+  <thead><tr><th>Ready page</th><th>Sections</th></tr></thead>
+  <tbody>
+    <tr><td>Landing page</td><td>Cover, Features, Figures, Showcase, Testimonials, Call to action</td></tr>
+    <tr><td>About us</td><td>Cover, Text and picture, Team, Figures, Questions and answers</td></tr>
+    <tr><td>Services</td><td>Cover, Features, Steps, Plans, Call to action</td></tr>
+    <tr><td>Portfolio</td><td>Cover, Gallery, Testimonials, Call to action</td></tr>
+    <tr><td>Contacts</td><td>Cover, Map and contacts, the Feedback form</td></tr>
+    <tr><td>Questions and answers</td><td>Cover, Questions and answers, Call to action</td></tr>
+    <tr><td>News and articles</td><td>Cover, Latest materials, Material</td></tr>
+    <tr><td>Article</td><td>Cover, a whole material</td></tr>
+    <tr><td>Jobs</td><td>Cover, Text, Steps, Call to action</td></tr>
+    <tr><td>Video page</td><td>Cover, Video, Text, Call to action</td></tr>
+    <tr><td>Opening soon</td><td>Cover, Call to action</td></tr>
+    <tr><td>Event</td><td>Cover, Steps of the program, Map and contacts, Call to action</td></tr>
+    <tr><td>Business card</td><td>A one-page site with anchors for the menu</td></tr>
+    <tr><td>From a text</td><td>A Markdown document. <code># Title</code> becomes the cover, each <code>## Part</code> a Text section.</td></tr>
+    <tr><td>Empty</td><td>No sections</td></tr>
+  </tbody>
+</table>
+<h3>Settings of a page</h3>
+<ul>
+  <li><b>Title</b>, up to 255 characters.</li>
+  <li><b>Address</b> in Latin letters. An empty address is built from the title.</li>
+  <li><b>Description for search engines</b> and a <b>picture for social networks</b>.</li>
+  <li><b>In search engines</b>: show or hide the page.</li>
+  <li><b>Who sees it</b>: all visitors or only users. A guest gets the code 403 and a link to sign in.</li>
+  <li>The side and center blocks of the page.</li>
+</ul>
+<p>The home page has no address of its own. Its description comes from <ui>Preferences</ui>.</p>
+<h3>Show the draft to someone</h3>
+<p>The button <ui>Preview link</ui> creates a link to the draft of the page. It works for 1, 7 or 30 days and needs no sign-in.</p>
+
+<h2>Menus and parts of the theme</h2>
+<p>The tab <ui>Menu</ui> holds the menus of the theme. A menu item has a title, <ui>Leads to</ui>, <ui>Who sees it</ui>, an icon and the switch for a new window. <ui>Add item</ui> puts a new item at the end. In aurora the main menu has two levels.</p>
+<p>The tab <ui>Theme</ui> holds the parts the theme draws around the content. In aurora they are the logo and its line, the version badge, the links of the top line, the band before the footer, the contacts, the signs in the footer and the side tabs.</p>
+<p>Colours, fonts and spacing belong to the theme and are not changed here. The values of the parts are kept by keys, so another theme keeps them.</p>
+
+<h2>Blocks</h2>
+<p>The structure of a page lists the blocks by zones: <ui>Left</ui>, <ui>Right</ui>, <ui>Center Up</ui>, <ui>Center Down</ui> and <ui>Free blocks</ui>. Drag a block inside its zone. The field <ui>Position</ui> moves it to another zone.</p>
+<p><ui>Add Block</ui> creates an HTML block, off, at the end of the right zone. Fill in its content and turn it on. New, changed and deleted blocks wait for the publication with the draft. <a href="/blocks.html">More about blocks</a></p>
+
+<h2>Publish</h2>
+<p><ui>Publish</ui> opens the window <ui>Before publishing</ui> with two lists:</p>
+<ul>
+  <li><ui>What will change</ui>: new, changed and deleted pages, sections, menu items and blocks.</li>
+  <li><ui>Remarks</ui>: what a visitor would stumble over, such as a link to a missing address, a picture without a description, a picture over 500 KB or a button without a link.</li>
+</ul>
+<p>Each row leads to its place. The publication writes everything at once, or nothing.</p>
+<h3>Publication history</h3>
+<p><ui>Publication history</ui> keeps the last ten publications with the date, the note and the author. <ui>Back to the draft</ui> makes the draft as it was in that version. You can also return one section of it.</p>
+
+<h2>Move a layout to another site</h2>
+<p>The window <ui>Settings</ui> of the builder has <ui>Download file</ui> and <ui>Upload file</ui>. The file is JSON with the parts of the theme, the menus and the pages with their sections. An upload goes into the draft and can be undone. The file must be <code>.json</code> and up to 1 MB.</p>
+
+<h2>Keys</h2>
+<table>
+  <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Undo a step</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>, <kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Redo a step</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td><td>Duplicate the selected section</td></tr>
+    <tr><td><kbd>Alt</kbd> + <kbd>↑</kbd>, <kbd>Alt</kbd> + <kbd>↓</kbd></td><td>Move the selected section up or down</td></tr>
+    <tr><td><kbd>Delete</kbd></td><td>Delete the selected section. <kbd>Ctrl</kbd> + <kbd>Z</kbd> brings it back.</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>All commands</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd></td><td>Full-screen preview</td></tr>
+  </tbody>
+</table>
+<p><ui>All commands</ui> in the top bar searches commands, section types, sections, menus and pages.</p>

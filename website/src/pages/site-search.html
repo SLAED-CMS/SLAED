@@ -1,0 +1,96 @@
+<!--
+title: Site search
+nav: Site search
+head: SLAED CMS site search: sources, statistics and handlers
+description: Set up the site search of SLAED CMS: choose the sources, read what visitors search for, clean the statistics and make your own module searchable.
+summary: One search form for the sections of the site, the statistics of queries, and the search handler of a module.
+lead: The module Search gives visitors one search page for the sections of the site. It also shows the administrator what visitors look for and how often.
+icon: search
+keys: site search, internal search, search box, search statistics, popular queries, search handler, search.php
+-->
+<h2>Search on the site</h2>
+<p>The search page lives at <code>/search</code>. Its form has one line: the choice of a section, the field and the button.</p>
+<ul>
+  <li><ui>In all departments</ui> searches every source that is on. Another item searches one source.</li>
+  <li>The query looks for the whole phrase in the titles and texts, up to 100 characters.</li>
+  <li>A result shows the section, the category, the title, a piece of text with the query marked, and the date.</li>
+  <li>A moderator of a section sees a menu to edit the record right in the results.</li>
+</ul>
+<p>A query shorter than the minimum is not searched. The minimum is 3 characters after the installation.</p>
+
+<h2>Sources</h2>
+<p>The module searches nothing itself. It collects the answers of its sources: the content types and the modules that carry a search handler. The forum and surveys have one.</p>
+<p>The tab <ui>Preferences</ui> lists every possible source with its state, and a tick turns it on:</p>
+<table>
+  <thead><tr><th>State</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><ui>On</ui></td><td>Searched, and listed in the choice of sections</td></tr>
+    <tr><td><ui>Off</ui></td><td>Able to search, but not turned on</td></tr>
+    <tr><td><ui>No handler</ui></td><td>The module has no search handler and cannot be turned on</td></tr>
+  </tbody>
+</table>
+<p>A module closed to some visitors is never searched. The tick of a content type is stored in the settings of the type, the same as <b>Search</b> on its tab <a href="/content.html#the-tabs-of-a-type">Integrations</a>.</p>
+<note kind="warn" title="Search on a large site">Search compares the query with the title and text of every record and uses no full-text index. On a site with tens of thousands of records, turn on fewer sources and keep the minimum at 3 or more.</note>
+
+<h2>What visitors search for</h2>
+<p>Turn on <ui>Activate the search engine analyser?</ui> in <ui>Preferences</ui> to collect the queries. It is off after the installation. Queries of search robots are never counted.</p>
+<ul>
+  <li><ui>Home</ui> lists the queries, newest first, with their section and how many times they were typed. Tiles on top show <ui>Total queries</ui>, <ui>Unique</ui>, <ui>Last query</ui>, <ui>Top queries</ui> and <ui>Top module</ui>.</li>
+  <li><ui>Top queries</ui> adds up the same query from all sections, the most frequent first.</li>
+</ul>
+<p>One query in one section is one record with a counter, so the statistics stay small.</p>
+<h3>Clean the statistics</h3>
+<p>The tab <ui>Delete</ui> has four modes: <ui>Delete search statistics</ui> removes all, <ui>Delete by module</ui> one section, <ui>Delete older than</ui> records older than a number of days, <ui>Delete empty queries</ui> records without text. Deleted records do not come back.</p>
+
+<h2>Preferences</h2>
+<table>
+  <thead><tr><th>Setting</th><th>After the installation</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Activate the search engine analyser?</ui></td><td>No</td></tr>
+    <tr><td><ui>Minimally admissible quantity of symbols in search inquiry</ui></td><td>3</td></tr>
+    <tr><td><ui>Maximum results from one section</ui></td><td>500. All content types together count as one section.</td></tr>
+    <tr><td><ui>Entries per page of the site</ui></td><td>Empty: the number of the site</td></tr>
+  </tbody>
+</table>
+
+<h2>Make a module searchable</h2>
+<p>A module joins the search with a file <code>modules/&lt;name&gt;/search.php</code>. It returns one function. The function gets the query in <code>$state['word']</code> and the row limit in <code>$state['lim']</code>, and returns the rows a visitor may see.</p>
+<sample lang="php"><?php
+if (!defined('FUNC_FILE')) die('Illegal file access');
+
+return static function (array $state): array {
+    global $db;
+    $rows = [];
+    $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $state['word']).'%';
+    $result = $db->getSqlQuery(
+        'SELECT id, title, body, time FROM '.PREFIX_DB.'_notes'
+        .' WHERE title LIKE :worda ESCAPE \'!\' OR body LIKE :wordb ESCAPE \'!\''
+        .' ORDER BY time DESC LIMIT :lim',
+        ['worda' => $like, 'wordb' => $like, 'lim' => $state['lim']]
+    );
+    while ([$id, $title, $body, $time] = $db->getSqlRow($result)) {
+        $rows[] = [
+            'link' => ['name' => 'notes', 'id' => $id],
+            'title' => htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
+            'time' => $time,
+            'content' => $body,
+            'safe' => true,
+        ];
+    }
+    return $rows;
+};</sample>
+<table>
+  <thead><tr><th>Key of a row</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>link</code></td><td>The parts of the address of the record for <code>getSeoUrl()</code>. Required.</td></tr>
+    <tr><td><code>title</code></td><td>The title, already escaped for HTML. Required.</td></tr>
+    <tr><td><code>time</code></td><td>The date of the record. Required.</td></tr>
+    <tr><td><code>content</code></td><td>The text the piece is cut from</td></tr>
+    <tr><td><code>safe</code></td><td>Read <code>content</code> safely</td></tr>
+    <tr><td><code>edit</code></td><td>The address to edit the record, for moderators</td></tr>
+    <tr><td><code>cid</code></td><td>The category of the record</td></tr>
+    <tr><td><code>comments</code>, <code>reads</code></td><td>The counters of comments and views</td></tr>
+  </tbody>
+</table>
+<p>The handler alone decides what is visible: published records, open sections, the language. Put the query into SQL only as a parameter and escape <code>%</code> and <code>_</code> as above.</p>
+<p>The link of the sample gives <code>/notes?id=5</code>, the address a module of your own can have. The shipped modules pass the path of the record from the registry instead. <a href="/creating-modules.html#addresses">Addresses of a module</a></p>

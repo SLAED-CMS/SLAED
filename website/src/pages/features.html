@@ -1,0 +1,101 @@
+<!--
+title: SLAED CMS features
+nav: Features
+head: SLAED CMS features: content, site builder, panel, security
+description: What SLAED CMS can do: content types, a visual site builder, Markdown, readable addresses, signed updates, built-in statistics, a scheduler and a REST API.
+summary: Content types, the Site builder, Markdown, readable addresses, signed updates and the tools of the panel.
+lead: An overview of what SLAED CMS does out of the box. Each part links to its own page with the details.
+icon: stars
+keys: features, overview, capabilities, what can slaed do, cms comparison
+-->
+<h2>Content of any kind</h2>
+<p>News, pages, files, a gallery, questions and answers live in one module, <ui>Content</ui>. Each section of the site is a <b>content type</b> with its own list, card, rubrics and rules.</p>
+<ul>
+  <li>A site starts with 16 types from ready profiles.</li>
+  <li>The panel creates more types from a profile or from scratch. A type can be cloned, exported and imported.</li>
+  <li>A material has one of five states: <ui>Draft</ui>, <ui>Waiting for review</ui>, <ui>Published</ui>, <ui>Disabled</ui> or <ui>In the trash</ui>.</li>
+  <li>A material can be published on a date in the future.</li>
+  <li>Files attach to a material by role: a cover, a gallery, a download.</li>
+</ul>
+<p><a href="/content.html">Content and content types</a></p>
+
+<h2>The Site builder</h2>
+<p>The <ui>Site builder</ui> sets up the look of the site without HTML. You see the page in the middle and change it on the right.</p>
+<ul>
+  <li>It edits the sections of pages, two menus, the header, the footer and the side blocks.</li>
+  <li>Every change goes into a draft. Visitors see it only after <ui>Publish</ui>.</li>
+  <li>Ready pages, such as a landing page or a contact page, are one click away.</li>
+  <li>The history keeps the last ten publications. Any of them can go back into the draft.</li>
+</ul>
+<p><a href="/site-builder.html">How the Site builder works</a></p>
+
+<h2>Markdown for every text</h2>
+<p>Texts are written in Markdown by the rules of CommonMark and GitHub Flavored Markdown. Tables, task lists and strikethrough work as on GitHub. A few SLAED tags do what Markdown cannot, such as tabs or text only signed-in users see. <a href="/writing.html">Writing with Markdown</a></p>
+
+<h2>Readable addresses</h2>
+<p>Every page has one readable address, such as <code>/files/modules</code>. Any other form of the same address leads to it with one permanent redirect 301. The address of a deleted page answers 410.</p>
+<p>The address of a material comes from its title when you publish it. When you change it later, the old address keeps leading to the page.</p>
+
+<h2>Updates from the panel</h2>
+<p>The panel finds, downloads and installs releases. Each release is signed, and the site checks the signature before it uses a single file.</p>
+<p>The installation backs up the database and the files first. When a step fails, the site rolls everything back by itself. <a href="/upgrade.html">How updates work</a></p>
+
+<h2>Themes</h2>
+<ul>
+  <li><b>aurora</b> is the theme of the site.</li>
+  <li><b>admin</b> is the theme of the panel.</li>
+</ul>
+<p>Both have a light, a dark and a system mode. Both respect the setting of the system to reduce motion. <a href="/custom-themes.html">Themes</a></p>
+
+<h2>The panel</h2>
+<ul>
+  <li><kbd>Ctrl</kbd> + <kbd>K</kbd> opens the <ui>Quick jump</ui> to any section, action or setting.</li>
+  <li>The bell shows what waits for a decision: new users, comments and materials to review.</li>
+  <li>A floating menu with your pinned sections works in the panel and on the site.</li>
+  <li>Almost everything works from the keyboard.</li>
+</ul>
+<p><a href="/admin-guide.html">Panel basics</a></p>
+
+<h2>Built-in tools</h2>
+<table>
+  <thead><tr><th>Section</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/scheduler.html">Scheduler</a></td><td>Runs background jobs: mail, newsletters, scheduled publication, the sitemap, backups and checks.</td></tr>
+    <tr><td><a href="/statistics.html">Statistics</a></td><td>Web analytics without external scripts. It counts visits in files, not in the database.</td></tr>
+    <tr><td><a href="/monitoring.html">Monitoring</a></td><td>The state of the server and the site.</td></tr>
+    <tr><td><a href="/mail.html">Mail</a></td><td>Newsletters, the mail queue, dead addresses and the transport of outgoing mail.</td></tr>
+    <tr><td><a href="/logs.html">Logs</a></td><td>Events of the system and every login attempt.</td></tr>
+    <tr><td><a href="/file-manager.html">File Manager</a></td><td>Files of the modules, system files and upload rules.</td></tr>
+  </tbody>
+</table>
+
+<h2>Security</h2>
+<ul>
+  <li>The panel lives at a random address that the installer creates.</li>
+  <li>The captcha ALTCHA works on the site itself, without external services.</li>
+  <li>Visitors can sign in with Google and Microsoft.</li>
+  <li>The site checks every hour that nothing outside <code>public/</code> is open to the web.</li>
+  <li>Too many failed logins close the login for 15 minutes.</li>
+</ul>
+<p><a href="/security.html">Security settings</a></p>
+
+<h2>Community</h2>
+<ul>
+  <li><b>Points</b> reward users for their actions. Groups by points form a ladder that users climb on their own.</li>
+  <li><b>Ratings</b> from 1 to 5 with their own rules.</li>
+  <li><b>Additional fields</b> add your own fields to the forms of the site without code.</li>
+  <li><b>Favorites</b> let users bookmark materials and forum topics.</li>
+  <li>A <b>forum</b>, <b>surveys</b>, <b>private messages</b> and <b>comments</b>.</li>
+</ul>
+
+<h2>Languages</h2>
+<p>The site and the panel speak six languages: English, German, French, Polish, Russian and Ukrainian. The <ui>Language editor</ui> changes any text of the interface from the panel. <a href="/language-editor.html">Language editor</a></p>
+
+<h2>For developers</h2>
+<ul>
+  <li>PHP 8.4 code with typed functions and a database layer on PDO with prepared statements.</li>
+  <li>A REST API at <code>/api/v1/</code> with a live schema. Modules add their own services.</li>
+  <li>A template engine that escapes every value it prints by default.</li>
+  <li>No Composer dependencies at runtime.</li>
+</ul>
+<p><a href="/architecture.html">How SLAED is built</a></p>

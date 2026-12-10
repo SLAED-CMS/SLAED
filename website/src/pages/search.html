@@ -1,0 +1,15 @@
+<!--
+title: Search
+head: Search the SLAED CMS documentation
+description: Search every page of the SLAED CMS documentation: installation, the admin panel, content, modules, themes and the APIs for developers.
+summary: Search every page of the documentation.
+lead: Type a word or a name, such as cron, backup or getVar.
+icon: search
+robots: noindex, follow
+-->
+<form class="sl-found-bar" action="/search.html" role="search">
+  <input type="search" name="q" aria-label="Search the documentation" placeholder="Search the documentation" autocomplete="off" spellcheck="false">
+  <button class="sl-btn sl-btn-main" type="submit"><ico search>Search</button>
+</form>
+<ul class="sl-found" id="sl-found" aria-live="polite"></ul>
+<noscript><p>The search needs JavaScript. The menu lists every page of the documentation.</p></noscript>

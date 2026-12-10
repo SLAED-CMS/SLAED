@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-sprite="/assets/icons.svg?v=f807fe40">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS additional fields for profiles, topics and content</title>
+<meta name="description" content="Add your own fields to user profiles, forum topics and content types in SLAED CMS without code: text, numbers, dates, lists, switches, e-mail and links.">
+<link rel="canonical" href="https://slaed.info/additional-fields.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Documentation">
+<meta property="og:title" content="Additional fields">
+<meta property="og:description" content="Add your own fields to user profiles, forum topics and content types in SLAED CMS without code: text, numbers, dates, lists, switches, e-mail and links.">
+<meta property="og:url" content="https://slaed.info/additional-fields.html">
+<meta property="og:image" content="https://slaed.info/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Documentation">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=4409dc11">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=f9f01db3" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Additional fields","description":"Add your own fields to user profiles, forum topics and content types in SLAED CMS without code: text, numbers, dates, lists, switches, e-mail and links.","url":"https://slaed.info/additional-fields.html","inLanguage":"en","dateModified":"2026-12-10T12:15:02+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Additional fields"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Skip to content</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Admin panel</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Documentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-rocket-takeoff"></use></svg>Get started</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Introduction</a></li>
+        <li><a href="/requirements.html">Requirements</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Web server setup</a></li>
+        <li><a href="/first-steps.html">First steps</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/features.html">Features</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-window-sidebar"></use></svg>Admin panel</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel basics</a></li>
+        <li><a href="/configuration.html">Preferences</a></li>
+        <li><a href="/site-builder.html">Site builder</a></li>
+        <li><a href="/blocks.html">Blocks</a></li>
+        <li><a href="/modules.html">Modules</a></li>
+        <li><a href="/categories.html">Categories</a></li>
+        <li><a href="/users.html">Users</a></li>
+        <li><a href="/user-groups.html">Groups and points</a></li>
+        <li><a href="/administrators.html">Administrators</a></li>
+        <li><a href="/security.html">Security</a></li>
+        <li><a href="/comments.html">Comments</a></li>
+        <li><a href="/ratings.html">Ratings</a></li>
+        <li><a href="/favorites.html">Favorites</a></li>
+        <li><a href="/additional-fields.html" aria-current="page">Additional fields</a></li>
+        <li><a href="/language-editor.html">Language editor</a></li>
+        <li><a href="/private-messages.html">Private messages</a></li>
+        <li><a href="/mail.html">Mail and newsletters</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Database</a></li>
+        <li><a href="/logs.html">Logs</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistics</a></li>
+        <li><a href="/file-manager.html">File Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-collection"></use></svg>Content</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/writing.html">Writing</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/site-search.html">Site search</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-code-slash"></use></svg>Developers</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architecture</a></li>
+        <li><a href="/creating-modules.html">Creating modules</a></li>
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/custom-themes.html">Custom themes</a></li>
+        <li><a href="/core-functions.html">Core functions</a></li>
+        <li><a href="/database-api.html">Database API</a></li>
+        <li><a href="/template-api.html">Template API</a></li>
+        <li><a href="/security-api.html">Security API</a></li>
+        <li><a href="/admin-api.html">Admin API</a></li>
+        <li><a href="/content-types.html">Content types</a></li>
+        <li><a href="/rest-api.html">REST API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg>About</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="/">Docs</a></li>
+            <li><a href="/admin-guide.html">Admin panel</a></li>
+            <li aria-current="page">Additional fields</li>
+          </ol>
+        </nav>
+        <h1>Additional fields</h1>
+        <p class="sl-lead">Additional fields add your own questions to the forms of the site without touching code or templates. A phone number in the profile, a price in a catalogue, a date for an event.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Admin panel</span></li>
+          <li><span class="sl-pill">3 min read</span></li>
+          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="On this page" data-parts="4">
+        <details open>
+          <summary>On this page <span class="sl-toc-count">01 / 04</span></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#where-fields-go" data-part="1">Where fields go</a>
+            </li>
+            <li><a href="#set-up-a-field" data-part="2">Set up a field</a>
+            </li>
+            <li><a href="#types-and-limits" data-part="3">Types and limits</a>
+            </li>
+            <li><a href="#read-an-error" data-part="4">Read an error</a>
+            </li>
+          </ol>
+        </details>
+      </nav>
+      <div class="sl-prose">
+<h2 id="where-fields-go"><span>Where fields go</span><a class="sl-anchor" href="#where-fields-go" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>Each tab of the section holds the fields of one form, up to 256 fields per tab:</p>
+<ul>
+  <li><span class="sl-ui"><span>Account</span></span>: the profile of a user;</li>
+  <li><span class="sl-ui"><span>Forum</span></span>: the topics of the forum;</li>
+  <li>one tab per content type, such as News or Files.</li>
+</ul>
+<p>One <span class="sl-ui"><span>Save</span></span> button saves all tabs. If one definition is wrong, nothing is saved. The form keeps your values and names the first error. The section is open only to an administrator with full access.</p>
+
+<h2 id="set-up-a-field"><span>Set up a field</span><a class="sl-anchor" href="#set-up-a-field" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>Each field is a folded block. Its header shows the title, the type, the key and the position. Click it to open the settings. The last block adds a new field.</p>
+<div class="sl-table"><table>
+  <thead><tr><th>Setting</th><th>What it sets</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Key</span></span></td><td>The name the values are stored under: a small Latin letter, then letters, digits or <code>_</code>, up to 32 characters. It never changes after the first save.</td></tr>
+    <tr><td><span class="sl-ui"><span>Title</span></span></td><td>The label in the form, required. A value that starts with <code>_</code> is a language constant of <code>lang/</code>.</td></tr>
+    <tr><td><span class="sl-ui"><span>Description</span></span></td><td>A hint under the field, up to 1000 characters.</td></tr>
+    <tr><td><span class="sl-ui"><span>Type</span></span></td><td>The kind of field, see below. It never changes after the first save.</td></tr>
+    <tr><td><span class="sl-ui"><span>Default value</span></span></td><td>The value of a new entry. It must pass the checks of the field.</td></tr>
+    <tr><td><span class="sl-ui"><span>Lower limit</span></span>, <span class="sl-ui"><span>Upper limit</span></span></td><td>The range allowed. Both ends are included, and an empty limit means none.</td></tr>
+    <tr><td><span class="sl-ui"><span>Digits after the point</span></span></td><td>For a decimal number only, from 1 to 18.</td></tr>
+    <tr><td><span class="sl-ui"><span>Options</span></span></td><td>For a list only: a key, a title and a position for each option, up to 256.</td></tr>
+    <tr><td><span class="sl-ui"><span>Is obligatory to filling</span></span></td><td>The form refuses an empty value.</td></tr>
+    <tr><td><span class="sl-ui"><span>Allow several values</span></span></td><td>For a list only.</td></tr>
+    <tr><td><span class="sl-ui"><span>Activate?</span></span></td><td>An inactive field is hidden, its values are kept.</td></tr>
+    <tr><td><span class="sl-ui"><span>Position</span></span></td><td>The order in the form. Equal positions go by key.</td></tr>
+  </tbody>
+</table></div>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Deleting a field loses its values</p><p>The field leaves the form at once. Its stored values go away the next time their profile, topic or material is saved.</p></div></div>
+
+<h2 id="types-and-limits"><span>Types and limits</span><a class="sl-anchor" href="#types-and-limits" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table"><table>
+  <thead><tr><th>Type</th><th>The limits mean</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>One line</span></span></td><td>The number of characters, at most 4096</td></tr>
+    <tr><td><span class="sl-ui"><span>Textarea</span></span></td><td>The number of characters, at most 262144</td></tr>
+    <tr><td><span class="sl-ui"><span>The list with the choice of</span></span></td><td>The number of chosen options, at most 64, with several values only</td></tr>
+    <tr><td><span class="sl-ui"><span>Switch: yes or no</span></span></td><td>No limits</td></tr>
+    <tr><td><span class="sl-ui"><span>Whole number</span></span></td><td>The value itself</td></tr>
+    <tr><td><span class="sl-ui"><span>Decimal number</span></span></td><td>The value itself, with a point</td></tr>
+    <tr><td><span class="sl-ui"><span>Date: year-month-day</span></span></td><td>The date, written as <code>2026-01-31</code></td></tr>
+    <tr><td><span class="sl-ui"><span>Date: year-month-day hours:minutes</span></span></td><td>The date and time, written as <code>2026-01-31 18:30:00</code></td></tr>
+    <tr><td><span class="sl-ui"><span>E-Mail</span></span></td><td>The number of characters, at most 254</td></tr>
+    <tr><td><span class="sl-ui"><span>Link</span></span></td><td>The number of characters, at most 2048</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="read-an-error"><span>Read an error</span><a class="sl-anchor" href="#read-an-error" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>A refusal looks like <span class="sl-ui"><span>The definitions were refused, first error: account: field1.options.max</span></span>. Before the first colon stands the tab: <code>account</code>, <code>forum</code> or <code>node.</code> with the name of a content type. After it stand the key of the field and the part that is wrong:</p>
+<div class="sl-table"><table>
+  <thead><tr><th>Ending</th><th>Check</th></tr></thead>
+  <tbody>
+    <tr><td>only the key</td><td>The key breaks the rules, is empty or repeats on the tab.</td></tr>
+    <tr><td><code>.title</code>, <code>.intro</code></td><td>The title or the description.</td></tr>
+    <tr><td><code>.sort</code></td><td>The position. It must be a whole number.</td></tr>
+    <tr><td><code>.default</code></td><td>The default value fails the checks of the field.</td></tr>
+    <tr><td><code>.req</code></td><td>An inactive field is marked as required.</td></tr>
+    <tr><td><code>.multi</code></td><td>Several values are allowed on a field that is not a list.</td></tr>
+    <tr><td><code>.options.min</code>, <code>.options.max</code></td><td>The lower or the upper limit.</td></tr>
+    <tr><td><code>.options.scale</code></td><td>The digits after the point.</td></tr>
+    <tr><td><code>.options.items</code></td><td>The options of a list. A key after it names the option.</td></tr>
+  </tbody>
+</table></div>
+<p>The fields of profiles and the forum are stored in <code>config/fields.php</code>. The fields of a content type are stored with the type.</p>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Previous and next page">
+          <a class="sl-pager-prev" href="/favorites.html" rel="prev">
+            <small>Previous</small><b>Favorites</b>
+          </a>
+          <a class="sl-pager-next" href="/language-editor.html" rel="next">
+            <small>Next</small><b>Language editor</b>
+          </a>
+        </nav>
+        <div class="sl-help">
+          <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/additional-fields.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-pencil-square"></use></svg>Suggest an edit</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+      <p>A free, open source system for building websites and running them in the browser.</p>
+    </div>
+    <div>
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/admin-guide.html">Admin panel</a></li>
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/architecture.html">Developers</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Community</h2>
+      <ul>
+        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>GitHub</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-chat-dots"></use></svg>Discussions</a></li>
+        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-youtube"></use></svg>YouTube</a></li>
+        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-twitter-x"></use></svg>X</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://slaed.net/">slaed.net</a></li>
+        <li><a href="/support.html">Help and support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Released under the MIT License.</p>
+      <p>Documentation for SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=2285caf8">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
+    data-fail="The search could not load. Check your connection and try again."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Results"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+    <span><kbd>Enter</kbd> Open</span>
+    <span><kbd>Esc</kbd> Close</span>
+    <a class="sl-search-more" href="/search.html">Search page</a>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!--
+title: Writing with Markdown
+nav: Writing
+head: Writing in SLAED CMS: Markdown and SLAED tags
+description: Format texts in SLAED CMS with Markdown (CommonMark and GFM): headings, lists, tables, code, alerts, plus the SLAED tags for hidden text, tabs and attachments.
+summary: Markdown as CommonMark and GFM, the extras of SLAED, and the tags for hidden text, tabs, attachments and blocks.
+lead: Texts in SLAED CMS are written in Markdown. One parser shows every text the same way, whatever editor wrote it, and makes it safe HTML.
+icon: markdown
+keys: markdown, commonmark, gfm, github flavored markdown, formatting, bbcode alternative, tables, code blocks, callouts, alerts, spoiler, tabs, attachments
+-->
+<p>SLAED CMS reads Markdown by CommonMark 0.31.2 with the extensions of GitHub (GFM): tables, task lists, strikethrough and links from bare addresses. Any editor of the site stores Markdown, and the parser turns it into HTML when the page shows. <a href="/configuration.html#editors">Content editors</a></p>
+
+<h2>The basics</h2>
+<table>
+  <thead><tr><th>You type</th><th>You get</th></tr></thead>
+  <tbody>
+    <tr><td><code>**bold**</code></td><td><b>bold</b></td></tr>
+    <tr><td><code>*italic*</code></td><td><i>italic</i></td></tr>
+    <tr><td><code>~~struck~~</code></td><td><s>struck</s></td></tr>
+    <tr><td><code>==marked==</code></td><td><mark>marked</mark></td></tr>
+    <tr><td><code>`code`</code></td><td><code>code</code></td></tr>
+    <tr><td><code>[SLAED](https://slaed.net)</code></td><td>a link</td></tr>
+    <tr><td><code>![Logo](/uploads/all/logo.png)</code></td><td>an image</td></tr>
+    <tr><td><code>## Heading</code></td><td>a heading of level 2</td></tr>
+    <tr><td><code>- item</code> or <code>1. item</code></td><td>a list</td></tr>
+    <tr><td><code>- [x] done</code></td><td>a task with a tick</td></tr>
+    <tr><td><code>&gt; quote</code></td><td>a quote</td></tr>
+    <tr><td><code>***</code> on its own line</td><td>a horizontal line</td></tr>
+  </tbody>
+</table>
+<p>An empty line starts a new paragraph. Two spaces or a backslash at the end of a line break the line inside a paragraph.</p>
+<p>Every heading gets an anchor of its own, so you can link to a part of a long text. A bare address such as <code>https://slaed.net</code> becomes a link by itself.</p>
+
+<h2>Tables</h2>
+<p>Separate the cells with <code>|</code> and put a line of dashes under the head. Colons in that line align a column.</p>
+<sample lang="markdown">| Plan  | Price | Users |
+|:------|------:|:-----:|
+| Basic |    $0 |     1 |
+| Team  |   $20 |    10 |</sample>
+
+<h2>Code</h2>
+<p>Put a block of code between two lines of three backticks. A word after the first backticks names the language.</p>
+<sample lang="markdown">```php
+echo 'Hello';
+```</sample>
+
+<h2>Alerts</h2>
+<p>A quote that starts with a marker becomes a coloured box:</p>
+<sample lang="markdown">> [!TIP]
+> Save a draft before you leave the page.</sample>
+<table>
+  <thead><tr><th>Marker</th><th>Use it for</th></tr></thead>
+  <tbody>
+    <tr><td><code>[!NOTE]</code></td><td>Something worth knowing</td></tr>
+    <tr><td><code>[!TIP]</code></td><td>A better way to do it</td></tr>
+    <tr><td><code>[!IMPORTANT]</code></td><td>Something the reader must not miss</td></tr>
+    <tr><td><code>[!WARNING]</code></td><td>A risk to look out for</td></tr>
+    <tr><td><code>[!CAUTION]</code></td><td>An action with a bad result</td></tr>
+  </tbody>
+</table>
+
+<h2>SLAED tags</h2>
+<p>Beside Markdown, SLAED CMS has a few tags in square brackets. A tag has no space after <code>[</code> or before <code>]</code>. Anything else in brackets stays text.</p>
+<table>
+  <thead><tr><th>Tag</th><th>What it does</th><th>Who may use it</th></tr></thead>
+  <tbody>
+    <tr><td><code>[hide]…[/hide]</code></td><td>Shows the text only to signed-in users. Guests see a note instead.</td><td>Everyone</td></tr>
+    <tr><td><code>[tabs=1]…[/tabs]</code> with <code>[tab=Title]…[/tab]</code></td><td>Tabs. The number tells sets of tabs on one page apart.</td><td>Everyone</td></tr>
+    <tr><td><code>[attach=file.png]</code></td><td>An uploaded file. An image gets its thumbnail by itself.</td><td>Everyone</td></tr>
+    <tr><td><code>[block=42]</code></td><td>A free block by its number</td><td>Administrator with full access</td></tr>
+    <tr><td><code>[usehtml]…[/usehtml]</code></td><td>Real HTML</td><td>Administrator with full access</td></tr>
+    <tr><td><code>[usephp]…[/usephp]</code></td><td>PHP code that runs</td><td>Administrator with full access</td></tr>
+  </tbody>
+</table>
+<p>The last three tags are removed when anyone else saves a text.</p>
+<h3>Tabs</h3>
+<sample lang="text">[tabs=1]
+[tab=Windows]Run the installer.[/tab]
+[tab=Linux]Unpack the archive.[/tab]
+[/tabs]</sample>
+<h3>Attachments</h3>
+<p>The editor writes <code>[attach]</code> for you when you insert a file. After the name of the file come <code>align</code> and <code>title</code>. The optional parts follow in this order: <code>width</code> and <code>height</code>, then <code>rel</code> for a gallery, and last <code>size=full</code>.</p>
+<sample lang="text">[attach=news-k3d9x0a7bq.jpg align=left title=Our office size=full]</sample>
+<p>With <code>size=full</code> an image shows at its own size instead of a thumbnail. Its look comes from the <a href="/file-manager.html#attachment-templates">attachment templates</a>.</p>
+
+<h2>Show a tag as text</h2>
+<p>To show a tag as an example, put it in backticks: <code>`[hide]`</code>. A backslash before a bracket or a star also makes it plain text: <code>\[hide]</code>.</p>
+<note kind="info" title="Some links never work">Links with <code>javascript:</code>, <code>data:</code> or <code>vbscript:</code> are always blocked, in texts of users and of administrators.</note>
+<p>Emoji are ordinary characters of the text. A survey is not a tag: you attach it to a material in its form.</p>

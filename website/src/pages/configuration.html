@@ -1,0 +1,159 @@
+<!--
+title: Preferences
+nav: Preferences
+head: SLAED CMS Preferences: site, SEO, language and cache
+description: Preferences of SLAED CMS: the name and address of the site, SEO and redirects, languages and GeoIP, censorship, replacements, cache and editors.
+summary: The name and address of the site, SEO, redirects, languages, censorship, replacements, cache and editors.
+lead: Preferences holds the general settings of the site and the panel. The section is open only to an administrator with full access.
+icon: gear
+keys: configuration, settings, site name, site url, time zone, maintenance mode, https redirect, www redirect, open graph, schema.org, multilingual, geoip, cache, editor
+-->
+<h2>How the section works</h2>
+<p>The settings are spread over tabs: <ui>General</ui>, <ui>SEO</ui>, <ui>Localization</ui>, <ui>Censure</ui> and <ui>Optimization</ui>. One <ui>Save</ui> button at the bottom saves all of them. <ui>Replacements</ui> is a separate page with its own form.</p>
+<ul>
+  <li><b>Find a setting.</b> The field <ui>Find a setting</ui> in the header searches the names of all fields. A hit opens its tab and puts the cursor into the field. The <kbd>/</kbd> key jumps into it.</li>
+  <li><b>Checks.</b> A wrong value stops the save. A summary at the top links to each wrong field, also on other tabs. A dot marks a tab with changes.</li>
+  <li><b>The answer.</b> A successful save answers <ui>Changes were saved successfully.</ui> and opens the same tab.</li>
+</ul>
+<p>The settings of outgoing mail are in <ui>Mail › Transport</ui>. <a href="/mail.html">Mail settings</a></p>
+
+<h2>General</h2>
+<h3>Site</h3>
+<table>
+  <thead><tr><th>Field</th><th>What it sets</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Site Name</ui></td><td>The name of the site. Required, up to 255 characters.</td></tr>
+    <tr><td><ui>URL a site</ui></td><td>The full address with the scheme, such as <code>https://example.com</code>.</td></tr>
+    <tr><td><ui>Description</ui></td><td>A short line about the site. Required. The title of the home page shows it when it is not longer than 60 characters. The RSS feed shows it too.</td></tr>
+    <tr><td><ui>Administrator Email</ui></td><td>The sender of the mail of the site. Security notices arrive at it.</td></tr>
+    <tr><td><ui>The module loaded on the main page</ui></td><td>What the home page shows. With several marked, it shows a random one.</td></tr>
+    <tr><td><ui>The global system time</ui></td><td>The time zone. The site and the panel show dates in it.</td></tr>
+    <tr><td><ui>Close the site on prevention?</ui></td><td>Maintenance mode. Visitors see a message and the code 503. A signed-in administrator sees the site as usual.</td></tr>
+  </tbody>
+</table>
+<h3>Appearance</h3>
+<ul>
+  <li><ui>Theme</ui> is the theme of the site, from the folder <code>public/templates/</code>.</li>
+  <li>The logo of the site is a file from the folder <code>images/logos/</code> of the theme.</li>
+  <li><ui>User editor</ui> is the text editor of visitors and users. Each administrator chooses an editor of their own. <a href="#editors">Editors</a></li>
+  <li><ui>Syntax highlighting of code</ui> sets how code blocks in texts are coloured.</li>
+</ul>
+<h3>Sessions and cookies</h3>
+<p>The names of the cookies of users and of the sessions of administrators, the life of the login cookie in days and how long a visitor counts as online. With <ui>To activate sessions of visitors?</ui> turned on, the block of users counts the visitors online.</p>
+<h3>Lists and live blocks</h3>
+<p>Four numbers set the pages of all lists:</p>
+<ul>
+  <li>rows on a page of the site, 15 by default;</li>
+  <li>page numbers in the pager of the site, 8 by default;</li>
+  <li>rows on a page of the panel, 50 by default;</li>
+  <li>page numbers in the pager of the panel, 10 by default.</li>
+</ul>
+<p>A module or a content type can set its own number of rows on the site. Three intervals set how often the live parts refresh:</p>
+<table>
+  <thead><tr><th>Interval</th><th>Default</th><th>What refreshes</th></tr></thead>
+  <tbody>
+    <tr><td>Live blocks of the site</td><td>10 s</td><td>The blocks of users and surveys. 0 turns it off.</td></tr>
+    <tr><td>Live blocks of the panel</td><td>10 s</td><td>The <ui>System state</ui> of the home page, Monitoring and Statistics.</td></tr>
+    <tr><td>Notifications</td><td>60 s</td><td>The bell, the queues and the counter of private messages.</td></tr>
+  </tbody>
+</table>
+<h3>Panel</h3>
+<ul>
+  <li><ui>Administrator notes</ui> is a notepad that all administrators see on the home page of the panel.</li>
+  <li>A link to a service that checks IP addresses. Every IP in the lists becomes a link to it.</li>
+  <li>The number of columns of the module cards on the home page of the panel.</li>
+  <li>With <ui>Activate the editor of the Department of information?</ui> on, an administrator with full access edits the help of a section on its <ui>Help</ui> tab.</li>
+</ul>
+<h3>Debugging</h3>
+<ul>
+  <li>The debug panel shows the performance, the data of the request and the database queries. Choose who sees it: all visitors or only administrators.</li>
+  <li><ui>To display speed of generation of page?</ui> adds the time of the page and the number of queries to the footer.</li>
+  <li><ui>Developer Mode?</ui> makes every edit of a style or script visible at once. Keep it off on a live site.</li>
+</ul>
+
+<h2>SEO</h2>
+<h3>Titles and description</h3>
+<ul>
+  <li><ui>Symbol separating titles and headings</ui>, such as <code>-</code> or <code>|</code>.</li>
+  <li>The longest description of a page in characters.</li>
+  <li><ui>Use long titles?</ui> With it on, the title of a page holds the material, the category, the module and the name of the site. With it off, only the name of the page.</li>
+  <li><ui>Automatic description generation?</ui></li>
+</ul>
+<p>Readable addresses and canonical links need no settings. Every page has one address, and any other form of it answers one redirect 301. Pages of a search answer <code>noindex, follow</code>.</p>
+<h3>Redirects</h3>
+<ul>
+  <li><ui>Always use HTTPS (redirect from http)?</ui> sends every <code>http</code> request to <code>https</code>. It understands the header <code>X-Forwarded-Proto</code> of a proxy.</li>
+  <li><ui>Single site domain (redirect www to main)?</ui> sends every other host to the host of <ui>URL a site</ui>, for example <code>www.example.com</code> to <code>example.com</code>.</li>
+</ul>
+<p>The site makes both redirects itself. They need no rules in <code>.htaccess</code> or nginx. Both are off after the installation.</p>
+<note kind="danger" title="Turn on HTTPS only when it works">Without a working certificate the site and the panel stop opening. Every request goes to <code>https</code>.</note>
+<h3>Markup</h3>
+<ul>
+  <li><ui>Enable Open Graph?</ui> adds the tags for cards in social networks: the name of the site, the language, the title, the description, the picture, the type and the address.</li>
+  <li><ui>Open Graph Template</ui> adds your own <code>&lt;meta property="og:…"&gt;</code> tags or replaces standard ones.</li>
+  <li><ui>Enable Schema.org?</ui> adds structured data for search engines: the page, the site on the home page, and the path to the page.</li>
+  <li>The Schema.org template adds your own objects in <code>&lt;script type="application/ld+json"&gt;</code> blocks.</li>
+</ul>
+<p>Both templates take placeholders such as <code>[site]</code>, <code>[title]</code>, <code>[desc]</code>, <code>[img]</code> and <code>[url]</code>. The full list stands under each field. A template with an unknown placeholder is not saved.</p>
+
+<h2>Localization</h2>
+<h3>Language</h3>
+<ul>
+  <li><ui>Select the Language for your Site</ui> is the main language.</li>
+  <li><ui>Activate Multilingual features?</ui> lets visitors switch the language. A material with a language set shows only in that language.</li>
+  <li><ui>Display flags instead of a dropdown box?</ui></li>
+  <li>The automatic language sends a first-time visitor to the language of their country. It needs the country detection below. Search bots are never redirected.</li>
+</ul>
+<h3>GeoIP</h3>
+<p>The site finds the country of a visitor in local MaxMind databases in <code>storage/geoip/</code>. It sends no requests to other servers.</p>
+<ul>
+  <li><ui>Detect visitor country by IP?</ui> is the main switch. Flags in the lists, the automatic language and the countries in Statistics depend on it.</li>
+  <li><ui>Anonymize IP before storage?</ui> stores a one-way hash instead of the address. It helps with the GDPR.</li>
+  <li>A test IP shows what the databases know about an address.</li>
+</ul>
+
+<h2>Censure</h2>
+<p>Replaces forbidden words in the texts of visitors and users. The texts of administrators stay as they are.</p>
+<ul>
+  <li><ui>Censor Mode</ui> turns the filter on or off.</li>
+  <li>The replacement, such as <code>***</code>, up to 10 characters.</li>
+  <li><ui>The forbidden words</ui>, separated by commas without spaces.</li>
+</ul>
+<p>A word is replaced inside other words too. Latin letters match in any case. Cyrillic letters match only in the same case, so add both forms.</p>
+
+<h2>Replacements</h2>
+<p>Rules that turn a word in a text into another text or HTML when the page is shown, for example into a link. Each content type has its own rules, up to 50. They apply to the texts of the type, its comments and its text fields.</p>
+<ul>
+  <li><b>Word</b> is what to find. A dot means any character.</li>
+  <li><b>Content</b> is the text or HTML to put in its place. Never leave it empty.</li>
+</ul>
+<p>The sign <code>|</code> separates the rules, so it is refused in both fields. Rules run from top to bottom, and each rule sees the result of the one before it.</p>
+<note kind="warn" title="Rules insert HTML without checks">This is why the page is open only to an administrator with full access. A rule also fires inside other words: <code>paid</code> replaces a part of <code>unpaid</code>.</note>
+
+<h2>Optimization</h2>
+<p>The window <ui>Cache</ui> shows how many files the cache holds and how large they are.</p>
+<ul>
+  <li><ui>Cache parsed content?</ui> keeps the ready HTML of long texts. A change of the text or the settings makes the old copy unused on its own.</li>
+  <li><ui>Clear</ui> deletes every file of the cache at once. The site builds them again on the next requests. Save your changes of the form first.</li>
+  <li>The scheduler job <code>cachegc</code> deletes cache files older than a day, at 03:45 by default.</li>
+</ul>
+<p>The window <ui>Styles and scripts</ui> lists the styles and scripts of the site, separated by commas. <code>[theme]</code> stands for the current theme.</p>
+<note kind="warn" title="Commas, not new lines">A new line instead of a comma glues two entries into one. An entry that matches no file is skipped without a warning.</note>
+
+<h2>Recovery</h2>
+<p>Settings are saved in several steps. When a save breaks off, the section warns <ui>A configuration operation was interrupted. New configuration saves are refused until it is restored.</ui> Until then no form of settings saves.</p>
+<p>Open the tab <ui>Recovery</ui> and press <ui>Restore configuration</ui>. The site either returns the files to their state before the operation or completes it. When it cannot decide, the tab names the reason. Then check the files in <code>storage/backup/config</code> by hand.</p>
+
+<h2 id="editors">Content editors</h2>
+<p>The editor of users is set in <ui>General</ui>. Each administrator chooses an editor in their profile in <ui>Administration</ui> or in <ui>Options</ui> of the panel. The choice works in every module.</p>
+<table>
+  <thead><tr><th>Editor</th><th>Who</th><th>Stores</th></tr></thead>
+  <tbody>
+    <tr><td>Plain Plus</td><td>Users and administrators</td><td>Markdown. HTML shows as text.</td></tr>
+    <tr><td>TOAST UI</td><td>Users and administrators</td><td>Markdown, written in a Markdown or a visual mode</td></tr>
+    <tr><td>CodeMirror</td><td>Users and administrators</td><td>Markdown with highlighting and search</td></tr>
+    <tr><td>TinyMCE</td><td>Administrators only</td><td>Ready HTML</td></tr>
+    <tr><td>CKEditor</td><td>Administrators only</td><td>Ready HTML</td></tr>
+  </tbody>
+</table>
+<p>A change of the editor affects only new saves. Saved texts keep showing correctly, because every text goes through one parser. Quick editing on the pages of the site always uses the editor of users. <a href="/writing.html">Writing with Markdown</a></p>

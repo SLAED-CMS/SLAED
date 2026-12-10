@@ -1,0 +1,104 @@
+<!--
+title: Users
+nav: Users
+head: SLAED CMS users: accounts, registration and sign-in
+description: Manage user accounts in SLAED CMS: search and filter, add users, points and warnings, registration rules, avatars and sign-in with Google or Microsoft.
+summary: Accounts, registration, avatars, points, warnings and sign-in with Google or Microsoft.
+lead: The section Users keeps the accounts of the people of your site. It also sets the rules of registration, sign-in, profiles and avatars.
+icon: people
+keys: user management, members, registration, sign up, activation, avatar, points, warnings, ban, oauth, google login, microsoft login, delete inactive users
+-->
+<h2>The list of users</h2>
+<p>The tab <ui>Home</ui> lists every registered user with the <ui>Nickname</ui>, the IP address, the e-mail and the date of registration. The icon <b>(i)</b> before a nickname shows more: the last visit, the special group, the site, the points.</p>
+<h3>Find users</h3>
+<p>The quick search looks in one field: the nickname, the number, the e-mail, the IP address, the link to a site or the points. With <ui>Points</ui> it finds users with at least that many points. Five filters narrow the list and work together with the search:</p>
+<ul>
+  <li><b>E-mail</b>: <ui>Undeliverable</ui> keeps the users whose address bounces.</li>
+  <li><ui>Last visit</ui>: more than one, 5 or 10 years ago, or never.</li>
+  <li><ui>Contribution</ui>: comments, forum posts and materials together. None, up to 5 or up to 20.</li>
+  <li><ui>Points</ui>: up to 100, 500 or 1000.</li>
+  <li><ui>Special group</ui>: the members of one special group.</li>
+</ul>
+<h3>Act on many users</h3>
+<p>Tick the rows, or tick the header to mark the page. Then choose an action at the bottom and press <ui>OK</ui>. The action runs after 10 seconds, and <ui>Undo</ui> cancels it.</p>
+<p>With a whole page marked, <ui>Mark all</ui> above the table marks every row of the current search. The action then runs in portions of 100 rows. <ui>Pause</ui> stops and resumes it.</p>
+<note kind="tip" title="Clean up abandoned accounts">Choose <ui>Undeliverable</ui> for the e-mail, more than 5 years for <ui>Last visit</ui> and no <ui>Contribution</ui>. Mark all rows and choose deleting.</note>
+<h3>What deleting removes</h3>
+<p>The account, its favourites, its sign-in links with other services, the address of its profile and its uploaded avatar. Comments stay on the site without the name of the author. Private messages leave the folders of the deleted user. The other side keeps them.</p>
+<h3>Actions of a row</h3>
+<ul>
+  <li><ui>Full editing</ui> opens the form of the user. The key <kbd>E</kbd> on a row does the same.</li>
+  <li><ui>OAuth links</ui> lists the services the user signs in with.</li>
+  <li><ui>Ban IP address</ui> opens <ui>Security</ui> with the last address of the user in the form.</li>
+</ul>
+<p>The keys <kbd>J</kbd> and <kbd>K</kbd> move between rows, and <kbd>X</kbd> ticks a row.</p>
+
+<h2>Add or edit a user</h2>
+<p>The tab <ui>Add</ui> registers a user by hand. The <ui>Nickname</ui>, the e-mail and the password twice are required. The form has five windows:</p>
+<table>
+  <thead><tr><th>Window</th><th>Fields</th></tr></thead>
+  <tbody>
+    <tr><td><ui>User</ui></td><td>Nickname up to 25 characters, e-mail, password, <ui>Rank</ui>, <ui>Special group</ui> and the date of registration</td></tr>
+    <tr><td>Profile</td><td>Site, occupation, location, interests, birthday, gender, extra fields and <ui>Signature</ui>. Clear the name of the avatar file to remove it.</td></tr>
+    <tr><td>Settings</td><td>Show the e-mail to others, news by mail, theme, language and a personal menu</td></tr>
+    <tr><td><ui>Points and warnings</ui></td><td>The balance of points, five warnings and the check of posts by a moderator</td></tr>
+    <tr><td><ui>Notice</ui></td><td>A letter to the user with the new password</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><b>Profile address.</b> It is built from the nickname, such as <code>/users/anna</code>. A new nickname moves it. The old address answers a redirect 301 for good.</li>
+  <li><b>Points.</b> Change the balance with <ui>Change of the balance, with a sign</ui>, such as <code>50</code> or <code>-20</code>, and give a reason. The log of points records the change with your name.</li>
+  <li><b>Warnings.</b> A warning is a short text for the user, such as "Flood in the weather topic". The profile shows the warnings.</li>
+  <li><b>Moderation.</b> With <ui>Messages from the moderator can check?</ui> on, every post of the user waits for a moderator.</li>
+  <li><b>Personal menu.</b> <ui>Activate Personal Menu?</ui> shows the user's own links, written in Markdown, in a side block.</li>
+  <li><b>Notice.</b> The letter goes only with a new password. <code>[login]</code> becomes the nickname, <code>[pass]</code> the password.</li>
+</ul>
+
+<h2>New registrations</h2>
+<p>The tab <ui>New</ui> holds the registrations that are not activated yet. A visitor activates one with the link from the letter.</p>
+<ul>
+  <li><b>Activate</b> turns a registration into an account by hand.</li>
+  <li><b>Delete</b> removes it, for example a spam registration.</li>
+</ul>
+<p>A registration lives 24 hours. Until it is removed, its nickname and e-mail stay taken. Delete it to free them at once.</p>
+
+<h2>Registration and sign-in</h2>
+<p>The tab <ui>Preferences</ui> has two windows. One <ui>Save</ui> button saves both.</p>
+<h3>Registration, sign-in and profile</h3>
+<table>
+  <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><ui>To activate registration of new users?</ui></td><td>With <ui>No</ui> the site takes no new registrations. An administrator can still add users.</td></tr>
+    <tr><td><ui>Registration without confirmation on E-Mail?</ui></td><td>With <ui>Yes</ui> the account works right after the form. With <ui>No</ui> the visitor gets a letter with a link for 24 hours.</td></tr>
+    <tr><td><ui>To demand acknowledgement of rules at registration of users?</ui></td><td>Shows your rules on the registration form with a tick to accept them.</td></tr>
+    <tr><td><ui>Minimum users password length</ui></td><td>From 3 to 10 characters. A password the system makes is at least 12 characters.</td></tr>
+    <tr><td><ui>To define the user on the last IP to the Address?</ui></td><td>The sign-in works only from the address it was made from. Users on mobile networks would sign in often.</td></tr>
+    <tr><td><ui>To resolve change of a subject of registration?</ui></td><td>Lets users choose a theme in their profile.</td></tr>
+    <tr><td><ui>Activate viewing profile only for registered users?</ui></td><td>Guests cannot open profiles.</td></tr>
+    <tr><td><ui>Type of a greeting of anonymous visitors</ui></td><td>Nickname and password fields in the header, or one link to sign in and register.</td></tr>
+    <tr><td><ui>The forbidden names</ui>, <ui>Forbidden E-Mail addresses</ui></td><td>Lists separated by commas. A whole name or address is compared, so a mail domain cannot be blocked this way.</td></tr>
+  </tbody>
+</table>
+<h3>Avatar</h3>
+<ul>
+  <li><ui>To resolve loading avatars on a server?</ui> With <ui>No</ui> users choose from the gallery of ready avatars.</li>
+  <li>The folder of avatars inside <code>uploads/</code>, <code>avatars</code> by default.</li>
+  <li>The allowed formats, such as <code>jpg,jpeg,gif,png</code>.</li>
+  <li>The largest file in MB, 5 by default. A larger picture is reduced to the largest width and height, 256 pixels by default.</li>
+  <li><ui>Directory quota</ui>, the total size of the folder, 512 MB by default.</li>
+</ul>
+<p>An old avatar is deleted from the disk when a user uploads a new one, picks a ready one or is deleted.</p>
+<p>The number of rows on a page of the lists is set in <ui>Preferences</ui> of the site. <a href="/configuration.html#lists-and-live-blocks">Lists and live blocks</a></p>
+
+<h2>Sign in with Google or Microsoft</h2>
+<p>Visitors can sign in and register with their Google or Microsoft account. The site never gets the password of the mail account. The buttons <ui>Sign in via</ui> show up on their own when at least one service is set up. Only an administrator with full access sets them up, in <ui>Security</ui> on the tab <b>OAuth</b>. <a href="/security.html">Security</a></p>
+<ul>
+  <li><b>First sign-in.</b> The visitor links the service to an existing account with the password of the site once, or creates a new account. A new account needs registration turned on.</li>
+  <li><b>No password.</b> An account made this way has no password. The user can set one through <ui>Password recovery</ui>.</li>
+  <li><b>Links.</b> The user manages them in the profile, on the tab <ui>External services</ui>. The last way to sign in cannot be removed there.</li>
+</ul>
+<p>An administrator sees the links of a user with <ui>OAuth links</ui> and can remove any of them. Every sign-in, link and error goes to <code>storage/logs/oauth.log</code>.</p>
+
+<h2>Reset for everyone</h2>
+<p>The tab <ui>Reset</ui> clears the points, the signatures or the warnings of <b>all</b> users at once. Each switch starts with <ui>No</ui>. Choose <ui>Yes</ui> where you want a reset and press <ui>Save</ui>.</p>
+<note kind="danger" title="A reset cannot be undone">The site cannot bring back cleared points, warnings or signatures.</note>

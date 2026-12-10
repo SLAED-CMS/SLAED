@@ -1,0 +1,69 @@
+<!--
+title: Administrators
+nav: Administrators
+head: SLAED CMS administrators: accounts and permissions
+description: Add administrators to the SLAED CMS panel, give each one only the sections they need, choose their editor and send them their sign-in details.
+summary: Panel accounts with their own permissions, editor and language, and how signing in works.
+lead: Administrators are the people who work in the panel. Each one sees only the sections you allow, or everything with full access.
+icon: person-gear
+keys: admin accounts, editors, moderators, permissions, roles, full access, panel login, staff accounts
+-->
+<h2>Administrators and users are apart</h2>
+<p>The accounts of the panel are kept apart from the users of the site. An administrator signs in with their own nickname and password and needs no account on the site. Registration on the site never gives rights in the panel.</p>
+<p>The section <ui>Administration</ui> is open only to an administrator with full access.</p>
+
+<h2>The list</h2>
+<p>The tab <ui>Home</ui> lists the administrators with their nickname, rank, e-mail, language and access. A shield shows the access:</p>
+<ul>
+  <li>purple: <ui>Full access</ui>;</li>
+  <li>green: at least one permission;</li>
+  <li>grey: no permissions.</li>
+</ul>
+<p>The menu <b>…</b> has <ui>Full editing</ui> and deleting. You cannot delete your own account. You cannot delete or demote the last administrator with full access.</p>
+
+<h2>Add an administrator</h2>
+<p>Open the tab <ui>Add</ui>.</p>
+<table>
+  <thead><tr><th>Field</th><th>What it sets</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Nickname</ui></td><td>The name to sign in with, up to 25 characters. After a few letters the field suggests nicknames of users of the site.</td></tr>
+    <tr><td><ui>Rank</ui></td><td>A role, such as Editor or Comment moderator, up to 50 characters.</td></tr>
+    <tr><td>E-mail</td><td>Required and unique. Notices and the letter with the sign-in details arrive here.</td></tr>
+    <tr><td><ui>Link</ui></td><td>A personal site or blog.</td></tr>
+    <tr><td><ui>Password</ui>, <ui>Re-type Password</ui></td><td>At least as long as the minimum set in <ui>Users</ui>. Leave both empty when editing to keep the password.</td></tr>
+    <tr><td><ui>Reports and receive alerts?</ui></td><td>Letters about new materials and comments. With full access about all modules, otherwise about the allowed ones.</td></tr>
+    <tr><td><ui>Editor</ui></td><td>The editor this administrator writes in. <a href="/configuration.html#editors">Editors</a></td></tr>
+    <tr><td><ui>Language</ui></td><td>On a multilingual site, the language of the notices. Each administrator chooses the language of the panel in <ui>Options</ui>.</td></tr>
+  </tbody>
+</table>
+<note kind="info" title="No password recovery in the panel">The panel cannot send a new password by mail. An administrator with full access sets a new one in this form.</note>
+<h3>Send the sign-in details</h3>
+<p>Tick <ui>To send the notice on E-Mail the user?</ui>. The field <ui>The text from the message</ui> opens with a ready letter. <code>[login]</code> becomes the nickname and <code>[pass]</code> the password.</p>
+<p>The letter has no address of the panel. Add it to the text yourself. When you edit an existing administrator, the letter goes only with a new password.</p>
+
+<h2>Permissions</h2>
+<p>The list <ui>Permissions</ui> holds every module that has a section in the panel. Tick the ones the person works with. The home page and the menu of the panel show them only their sections.</p>
+<ul>
+  <li>The permissions of content stand at the end. <ui>Node types and their settings</ui> opens the whole section. The tick of one type opens only its materials.</li>
+  <li>System sections, such as groups, administrators, security and logs, are open only with full access.</li>
+  <li><ui>Full access</ui> opens every section of the panel, so the ticks of modules do not matter.</li>
+</ul>
+<note kind="tip" title="Suspend an administrator for a while">Remove all ticks and <ui>Full access</ui>. The person can still sign in but sees no section. To close the sign-in too, set a new password or delete the account.</note>
+
+<h2>Signing in</h2>
+<p>An administrator opens the address of the panel, enters the <ui>Nickname</ui> and the <ui>Password</ui> and presses <ui>Login</ui>.</p>
+<ul>
+  <li><b>Attempts.</b> 5 wrong attempts with one nickname close the sign-in with it from that address. 30 wrong attempts with any nicknames close the whole sign-in from that address. The form answers <ui>Too many failed attempts. Please try again in 15 minutes.</ui></li>
+  <li><b>Captcha.</b> It shows on the form by the setting <ui>Captcha at administrator login</ui> in <ui>Security</ui>.</li>
+  <li><b>One address.</b> A session belongs to the address it started from. A sign-in from another address ends the open session.</li>
+  <li><b>Idle time.</b> A session without actions ends after <ui>Administrator session idle limit, in minutes</ui> in <ui>Security</ui>.</li>
+  <li><b>New nickname or password.</b> The administrator signs in again.</li>
+</ul>
+<p>While there are no administrators at all, the address of the panel shows the form <ui>To create the manager of a site</ui>. It creates the first administrator with full access. <ui>Create a normal user?</ui> also creates a user of the site with the same nickname and password.</p>
+
+<h2>Tell new administrators</h2>
+<ul>
+  <li><b>Extra login.</b> <ui>Security</ui> can ask for an additional login and password before the form of the panel. Give them to every new administrator.</li>
+  <li><b>Panel address.</b> <ui>Security</ui> can rename the file of the panel, for example <code>admin.php</code> to <code>office.php</code>. The old address stops working. Give the new address to everyone in person.</li>
+</ul>
+<p><a href="/security.html">Security</a></p>

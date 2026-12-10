@@ -51,6 +51,7 @@
 /tests export-ignore
 /tools export-ignore
 /docs export-ignore
+/website export-ignore
 /.github export-ignore
 /public/demo export-ignore
 /public/phoenix export-ignore

@@ -1,0 +1,52 @@
+<!--
+title: RSS channels
+nav: RSS
+head: SLAED CMS RSS: feeds of content types and outside channels
+description: Share the news of a SLAED CMS site through RSS: the feed of each content type, feed addresses by category and number, and a reader of outside channels.
+summary: The feed of every content type, its address parameters, and the reader of outside channels.
+lead: RSS lets readers and other sites follow your news. Every content type can have its own feed, and visitors can read the channels of other sites on yours.
+icon: rss
+keys: rss, rss feed, atom, news feed, feed reader, syndication, rss address
+-->
+<h2>The feeds of the site</h2>
+<p>The feed of the site lives at <code>index.php?go=rss</code>. Each content type has its own feed when <b>RSS</b> is ticked on its tab <a href="/content.html#the-tabs-of-a-type">Integrations</a>.</p>
+<table>
+  <thead><tr><th>Parameter</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>name</code></td><td>The content type, such as <code>news</code></td></tr>
+    <tr><td><code>cat</code></td><td>The number of a category, for its materials only</td></tr>
+    <tr><td><code>num</code></td><td>How many entries the feed holds</td></tr>
+  </tbody>
+</table>
+<sample lang="text">https://example.com/index.php?go=rss&name=news&cat=3&num=20</sample>
+<p>Without <code>name</code> the address gives the feed of the module of the home page. A type without a feed, or a closed category, answers 404.</p>
+<p>Visitors build such an address on the page <ui>RSS Channels</ui> of the site. They choose the <ui>Department</ui>, the categories and the <ui>Amount</ui>, and press <ui>To receive the link</ui>.</p>
+
+<h2>Channels in the list</h2>
+<p>The tab <ui>Home</ui> holds a list of channels, up to 50. Each has a name, an address and a <ui>Use</ui>:</p>
+<ul>
+  <li><ui>Standard channel</ui> is a feed of your site. It is announced in the <code>&lt;head&gt;</code> of the pages, so browsers and feed readers find it.</li>
+  <li><ui>Foreign channel</ui> is a feed of another site, for reading only.</li>
+</ul>
+<p>The <b>+</b> in the head of the last channel adds the next. To delete a saved channel, clear its name and address and save.</p>
+
+<h2>Read outside channels</h2>
+<p>On the page <ui>RSS Channels</ui> and in the account, visitors choose a channel in <ui>Read the information</ui> or paste an address. The page shows the entries of the channel: title, date, link and plain text.</p>
+<p>The site reads the channel itself, so the address must pass checks:</p>
+<ul>
+  <li><code>http://</code> or <code>https://</code> on the usual port, 80 or 443;</li>
+  <li>a public server, never an address of an inner network;</li>
+  <li>up to 2 MB, within 10 seconds and 3 redirects.</li>
+</ul>
+<p>The site keeps a result for 15 minutes, good or bad. A fixed channel therefore shows up a little later.</p>
+
+<h2>Preferences</h2>
+<table>
+  <thead><tr><th>Setting</th><th>After the installation</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Minimum quantity by default</ui>: entries in a feed without <code>num</code></td><td>10</td></tr>
+    <tr><td><ui>Maximum quantity by default</ui>: the most entries a feed gives</td><td>50</td></tr>
+    <tr><td><ui>To activate a conclusion of channels to pages of a site</ui>: links to the feeds in the <code>&lt;head&gt;</code> of every page</td><td>Yes</td></tr>
+    <tr><td><ui>Activate Headlines Reader?</ui>: the reader of channels on the site</td><td>Yes</td></tr>
+  </tbody>
+</table>

@@ -1,0 +1,84 @@
+<!--
+title: Comments
+nav: Comments
+head: SLAED CMS comments: moderation, replies and spam limits
+description: Moderate comments in SLAED CMS: the queue, threads of replies, quick editing on the site and the limits against spam, links and guests.
+summary: The list and the queue of comments, moderation on the site, threads, editing and the limits against spam.
+lead: Visitors comment on materials, polls and profiles. The section Comments lists every comment, holds the moderation queue and sets the rules against spam.
+icon: chat-left-text
+keys: comment moderation, premoderation, spam protection, threaded comments, replies, guest comments, links in comments, flood control
+-->
+<h2>Where comments work</h2>
+<p>Comments work under materials of content types with comments turned on, under polls and in user profiles. The section is open only to an administrator with full access.</p>
+<p>A comment is stored as the author wrote it, in Markdown. The site turns it into HTML when it shows it, so a change of the editor never changes old comments.</p>
+
+<h2>The list</h2>
+<p>The tab <ui>Home</ui> lists the published comments: the beginning of the text, the module, the author, the date and the status. Filter it by <ui>Module</ui> or search by number, text, author, module or IP address.</p>
+<h3>Actions of a comment</h3>
+<ul>
+  <li><ui>Detailed view</ui> opens the page of the material at this comment.</li>
+  <li><ui>Reply on the site</ui> opens the same page with the reply form.</li>
+  <li><ui>Full editing</ui> edits the text. The limits of authors do not apply here.</li>
+  <li><ui>All comments of the author</ui> and <ui>All comments from this IP</ui> narrow the list. This helps to clean up spam from one source.</li>
+  <li><ui>Deactivate</ui> and deleting.</li>
+</ul>
+<p>An action takes effect after 10 seconds, and <ui>Undo</ui> cancels it. Tick several rows for one action on all of them, or <ui>Mark all</ui> for every comment of the filter.</p>
+<h3>Views and keys</h3>
+<p>Four buttons over the table switch the view: <ui>Standard</ui>, <ui>Full</ui>, <ui>Compact</ui> and <ui>Cards</ui>. The choice holds for all lists of the panel.</p>
+<table>
+  <thead><tr><th>Key</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>J</kbd>, <kbd>K</kbd></td><td>Next and previous row</td></tr>
+    <tr><td><kbd>X</kbd></td><td>Tick the row</td></tr>
+    <tr><td><kbd>E</kbd></td><td>Edit the row</td></tr>
+    <tr><td><kbd>/</kbd></td><td>Search the list</td></tr>
+    <tr><td><kbd>←</kbd>, <kbd>→</kbd></td><td>Previous and next page</td></tr>
+  </tbody>
+</table>
+<p>The same lists, views and keys work in every section of the panel. <a href="/admin-guide.html#lists">Panel basics</a></p>
+
+<h2>Moderation</h2>
+<p>The tab <ui>Moderation</ui> holds the comments that wait for a check. A comment goes there when:</p>
+<ul>
+  <li>the material has its comments set to <ui>With control of moderator</ui>;</li>
+  <li>a guest wrote it and guests post <ui>With control of moderator</ui>;</li>
+  <li>its author has the check by a moderator turned on in their account.</li>
+</ul>
+<p>Comments of administrators of the module are published at once. A moderator sees waiting comments on the site pale. Other visitors do not see them at all.</p>
+<h3>Moderate on the site</h3>
+<p>Administrators and moderators of a module act right on the page of the material. The menu of a comment has <ui>Quick editing</ui>, <ui>Close to the verification of the</ui> to send it back to the queue, <ui>Activate</ui> and deleting. Only that comment changes, and the page keeps its place.</p>
+<note kind="info" title="Deleting keeps the thread">A deleted comment with replies stays as a stub marked deleted, so the thread below it holds. The stub goes when its replies are deleted too.</note>
+
+<h2>Replies and threads</h2>
+<ul>
+  <li><ui>Reply</ui> ties the form to a comment. A second press unties it.</li>
+  <li>Replies stand under their comment with an indent, up to 20 levels deep.</li>
+  <li><ui>Replies shown under one comment</ui> sets how many show at once. The rest hide under <ui>Show replies</ui>.</li>
+  <li>Page numbers count only top comments, and replies come with their comment.</li>
+</ul>
+<h3>Quick editing</h3>
+<p><ui>Quick editing</ui> turns the text into an editor in place. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> saves, <kbd>Esc</kbd> cancels. The mark <ui>Edited</ui> shows the time of the change.</p>
+<ul>
+  <li>A moderator of the module edits any comment at any time.</li>
+  <li>An author with an account edits their own comment for 10 minutes after sending it, by default. Guests cannot edit.</li>
+</ul>
+
+<h2>Preferences</h2>
+<table>
+  <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Entries per page of the site</ui></td><td>Top comments on one page. Empty takes the number of the site.</td></tr>
+    <tr><td><ui>Sorting</ui></td><td><ui>Ascending</ui> puts old comments first, <ui>Descending</ui> new ones.</td></tr>
+    <tr><td><ui>Allow Anonymous to Post?</ui></td><td>Off, <ui>With control of moderator</ui> or <ui>Without control by moderator</ui>.</td></tr>
+    <tr><td><ui>As much as possible admissible quantity of signs in a word</ui></td><td>The longest word allowed, 100 by default. 0 removes the limit.</td></tr>
+    <tr><td><ui>The period you are editing a message the user, in minutes</ui></td><td>How long an author may edit, 10 by default. 0 forbids it.</td></tr>
+    <tr><td><ui>The minimum period of time between publications, in seconds</ui></td><td>Flood control by IP address, 30 by default.</td></tr>
+    <tr><td><ui>Prohibition of publication of the references</ui></td><td>No, <ui>Only anonymous users</ui> or <ui>All users</ui>.</td></tr>
+    <tr><td><ui>Notify administrator of new additions?</ui></td><td>A letter to the administrators of the module. The scheduler sends it.</td></tr>
+  </tbody>
+</table>
+<p>Three more switches add the links to the private message, the profile and the site of an author to the menu of a comment. The limits of words and links never apply to administrators of the module.</p>
+
+<h2>Comment counters</h2>
+<p>Every material keeps its number of comments for cards and chips. The number is counted again after each new, hidden or deleted comment, so a wrong number fixes itself.</p>
+<p>A poll nobody commented on since the error keeps it. The list then warns that the counters differ. <ui>Repair counters</ui> sets the numbers right and deletes nothing.</p>

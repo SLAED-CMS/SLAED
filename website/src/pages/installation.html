@@ -1,0 +1,125 @@
+<!--
+title: Install SLAED CMS
+nav: Installation
+head: How to install SLAED CMS 8.0 · SLAED CMS Docs
+description: Install SLAED CMS 8.0 step by step: download the archive, upload it, point the site at the public folder, create a database and run the web installer.
+summary: Upload the files, create a database and walk the seven steps of the installer.
+lead: The web installer sets up the whole site for you. You upload the files, create an empty database and answer a few questions in the browser.
+icon: download
+keys: install installer setup.php download zip upload database first administrator
+-->
+<h2>Before you start</h2>
+<p>Check four things before the upload:</p>
+<ul>
+  <li>Your hosting meets the <a href="/requirements.html">requirements</a>: PHP 8.4 or newer and MySQL 8.0.16+ or MariaDB 10.5.2+.</li>
+  <li>You can create a database and a user for it in the panel of your hosting.</li>
+  <li>You can upload files with an FTP or SFTP client or with the file manager of the hosting.</li>
+  <li>You can choose the folder your domain opens. This folder is called the document root.</li>
+</ul>
+<note kind="warn" title="Version 8.0 is in open alpha testing">Install it on a test site, not on a live one.</note>
+
+<h2 id="download">Download SLAED</h2>
+<p>A release comes as one ZIP archive of about 68 MB. It holds everything a site needs and nothing else.</p>
+<p><a class="sl-btn sl-btn-main sl-btn-big" href="https://slaed.net/slaed-8.0.0.zip"><ico download>Download SLAED CMS 8.0.0</a></p>
+<p>Developers can clone the repository instead. It also holds tests and tools that a release leaves out.</p>
+<sample lang="bash">
+git clone https://github.com/SLAED-CMS/SLAED.git
+</sample>
+
+<h2>Install in six steps</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Upload the files</h3>
+    <p>Unpack the archive on your computer and upload its content to the server. Keep the folders as they are: <code>public/</code> must stay next to <code>core/</code>, <code>config/</code> and the others.</p>
+  </li>
+  <li>
+    <h3>Point the document root at <code>public/</code></h3>
+    <p>In the panel of your hosting, set the folder of the domain to <code>public/</code> inside the uploaded project. A browser may reach this folder and nothing else. Settings, logs, backups and uploaded files stay outside it.</p>
+    <p>Your host does not let you choose the folder? <a href="/web-server.html#shared-hosting">Web server setup</a> shows the safe options for shared hosting and for nginx.</p>
+  </li>
+  <li>
+    <h3>Let PHP write to three folders</h3>
+    <p>PHP must be able to create files in <code>config/</code>, <code>storage/</code> and <code>uploads/</code>. On most shared hosting this already works. If the installer reports a red row here, see <a href="/web-server.html#permissions">Permissions</a>.</p>
+  </li>
+  <li>
+    <h3>Create an empty database</h3>
+    <p>Create a database with the <code>utf8mb4</code> character set and a user with full rights on it. The installer creates the tables, but not the database itself.</p>
+  </li>
+  <li>
+    <h3>Open the installer</h3>
+    <p>Open <code>https://your-site/setup.php</code> in the browser and walk its seven steps. They are described below.</p>
+  </li>
+  <li>
+    <h3>Save the address of the panel</h3>
+    <p>The last step shows the address of the admin panel. Bookmark it. The site carries no link to the panel, and the file of the panel gets a random name.</p>
+  </li>
+</ol>
+<note kind="danger" title="Run the installer right after the upload">Until it has finished, whoever opens <code>setup.php</code> first installs the site. At the end the installer deletes itself.</note>
+
+<h2>The steps of the installer</h2>
+<p>A row of seven steps runs across the top of the installer. <ui>Next</ui> checks your answers and moves on. <ui>Back</ui> keeps what you typed.</p>
+
+<h3>Language</h3>
+<p>Pick the language of the installer. It also becomes the default language of the site. The other five languages stay available to visitors.</p>
+
+<h3>Server</h3>
+<p>The installer checks the server and marks every row green or red. You cannot go on while a required row is red.</p>
+<table>
+  <thead><tr><th>Row</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td>PHP version</td><td>PHP 8.4 or newer is required.</td></tr>
+    <tr><td>Access to the database</td><td>The PDO MySQL extension. Required.</td></tr>
+    <tr><td>Strings in UTF-8</td><td>The mbstring extension. Required.</td></tr>
+    <tr><td>Configuration and answers</td><td>The JSON extension. Required.</td></tr>
+    <tr><td>Pictures and thumbnails</td><td>The GD extension. Required.</td></tr>
+    <tr><td>Requests to other sites</td><td>The cURL extension. Required.</td></tr>
+    <tr><td>Zip and Zlib archives and backups</td><td>Optional. Without them the site works, but archives of that kind stay off.</td></tr>
+    <tr><td><code>config/</code>, <code>storage/</code>, <code>uploads/</code></td><td><ui>Writing allowed</ui> means PHP can create files there.</td></tr>
+    <tr><td>Document root</td><td>Shows the mode the installer found: <code>public/</code> or the whole project.</td></tr>
+  </tbody>
+</table>
+
+<h3>Database</h3>
+<p>Enter the connection to your empty database: <ui>Server</ui>, <ui>User</ui>, <ui>Password</ui> and <ui>Database name</ui>.</p>
+<p><ui>Table prefix</ui> is filled with a random value, so the names of the tables cannot be guessed. It may hold Latin letters, digits and <code>_</code>, up to 32 characters. Press <ui>Check</ui> to test the connection and to make sure no table uses this prefix yet.</p>
+
+<h3>Site</h3>
+<ul>
+  <li><ui>Site Name</ui> is the name of your site. Visitors see it in the title of the browser tab. You can change it later in <a href="/configuration.html">Preferences</a>.</li>
+  <li><ui>Address</ui> is taken from your request. Change it only if the site will live at another address.</li>
+  <li><ui>Panel file</ui> is the new name of <code>admin.php</code>. A random name hides the address of the panel from bots.</li>
+</ul>
+
+<h3>Administrator</h3>
+<p>Create the first administrator: <ui>Nickname</ui>, <ui>E-Mail</ui>, <ui>Password</ui> and <ui>Re-type Password</ui>. Add the other administrators later in the panel.</p>
+<p><ui>Account on the site</ui> set to <ui>Yes</ui> also creates a user account with the same nickname and password. You need it to post on the site as a user. Press <ui>Install</ui> when everything is filled in.</p>
+
+<h3>Installation</h3>
+<p>A progress bar shows the work. The installer writes the configuration, creates the tables, the content types with starter material, the first forum section and the administrator. Keep the tab open until it finishes.</p>
+
+<h3>Done</h3>
+<p>The last step reports the version and the number of tables, modules and languages. It shows the address of the panel and a button <ui>Sign in to the panel</ui>. The installer has deleted <code>setup.php</code> and its folder <code>setup/</code>.</p>
+
+<h2>After the installation</h2>
+<ul>
+  <li>Sign in to the panel at the address from the last step. If you lose it, look for the renamed file of the panel in the folder <code>public/</code>.</li>
+  <li>The installer has already switched on the login protection. Passwords are stored as hashes.</li>
+  <li>Follow <a href="/first-steps.html">First steps</a> to name your site, change the logo and publish the first news.</li>
+  <li>On a live site hand the background jobs to the system cron, as <a href="/scheduler.html">Scheduler and backups</a> explains.</li>
+</ul>
+
+<h2>If something goes wrong</h2>
+<dl>
+  <dt>PHP may not write here</dt>
+  <dd>PHP runs under another account than the owner of the files. Make that account the owner of <code>config/</code>, <code>storage/</code> and <code>uploads/</code>, or open writing to its group. See <a href="/web-server.html#permissions">Permissions</a>.</dd>
+  <dt>The database already holds tables of the prefix</dt>
+  <dd>A new installation needs an empty database or another prefix.</dd>
+  <dt>The database server is older than required</dt>
+  <dd>Ask your host for MySQL 8.0.16+ or MariaDB 10.5.2+. MySQL 8.4 or MariaDB 10.11 and newer are recommended.</dd>
+  <dt>The start page opens, every other page answers 404</dt>
+  <dd>The server does not send the addresses of the site to <code>index.php</code>. Turn on <code>mod_rewrite</code> on Apache or use the nginx block from <a href="/web-server.html#nginx">Web server setup</a>.</dd>
+  <dt>The installer says the site is already installed</dt>
+  <dd>The installer refuses to run over an installed site. Delete <code>setup.php</code> and the folder <code>setup/</code> from the server.</dd>
+  <dt>The folder setup is still on the server</dt>
+  <dd>It lies outside the site root and cannot start without <code>setup.php</code>. Delete it when convenient.</dd>
+</dl>

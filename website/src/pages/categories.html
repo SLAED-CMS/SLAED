@@ -1,0 +1,68 @@
+<!--
+title: Categories
+nav: Categories
+head: SLAED CMS categories: sections for content and the forum
+description: Create categories and subcategories in SLAED CMS for the forum and content types: addresses, icons, access by group and the rights of forum sections.
+summary: Categories and subcategories for the forum and content types, with addresses and access rights.
+lead: Categories sort the forum and the content types into sections, such as News › Releases. Subcategories go as deep as you need.
+icon: folder2
+keys: category, subcategory, sections, rubric, forum sections, category access, category address, nesting
+-->
+<h2>Where categories work</h2>
+<p>Categories serve the Forum and every content type that has categories turned on in its settings. The section is open only to an administrator with full access.</p>
+<p>The list <ui>Module</ui> at the top picks whose categories you see. <ui>All modules</ui> shows them all, grouped by module. Categories of content are named by the module and the type, such as <b>Content - News</b>.</p>
+
+<h2>The list</h2>
+<p>Each module is a group. Click its title to fold it. Subcategories stand under their parent with an indent.</p>
+<ul>
+  <li><b>Materials</b> counts what the category holds.</li>
+  <li>Drag a row by the handle in the column <ui>Position</ui>. A category moves only among the categories of the same parent. Its subcategories move with it.</li>
+  <li>The menu <b>…</b> has <ui>Full editing</ui>, <ui>Deactivate</ui> or <ui>Activate</ui>, and deleting.</li>
+</ul>
+<note kind="info" title="Only an empty category can be deleted">A category with materials or subcategories has no delete action. Move its materials to another category or delete them first.</note>
+
+<h2>Add a category</h2>
+<p>The tab <ui>Add</ui> creates a top category. Its form has three tabs.</p>
+<h3>Category</h3>
+<table>
+  <thead><tr><th>Field</th><th>What it sets</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Activate?</ui></td><td>A new category starts with <ui>No</ui>. Choose <ui>Yes</ui> to show it on the site.</td></tr>
+    <tr><td><ui>Title</ui></td><td>Required.</td></tr>
+    <tr><td><ui>Address</ui></td><td>The part of the path after the module or the type, as in <code>/forum/general</code>. An empty field builds it from the title. A taken address gets a number, such as <code>-2</code>.</td></tr>
+    <tr><td><ui>Description</ui></td><td>The text at the top of the category on the site.</td></tr>
+    <tr><td><ui>Icon</ui></td><td>An icon name. <ui>Choose icon</ui> opens a window with a search.</td></tr>
+    <tr><td><ui>Module</ui></td><td>The module the category belongs to.</td></tr>
+    <tr><td><ui>Language</ui></td><td>On a multilingual site, the language of the category.</td></tr>
+  </tbody>
+</table>
+<p>A changed address answers the old one with a redirect 301 for good. The address of a deleted category answers 410 and never goes to a new category.</p>
+<h3>Access</h3>
+<p>Two rights decide who sees the category:</p>
+<ul>
+  <li><b>May look</b>: the title of the category shows in lists, such as the home page of the forum.</li>
+  <li><b>May read</b>: a visitor can open the category and read what it holds.</li>
+</ul>
+<p>Each right is a list of ticks: <ui>All</ui>, <ui>Users</ui>, the groups of the site and <ui>Administrator</ui>. Several ticks work only for groups. With nothing ticked, everyone may look and read.</p>
+<note kind="tip" title="Groups by points">A user is in a group by points when they have at least its points. A user with 0 points is in no such group. <a href="/user-groups.html">User groups</a></note>
+<h3>Forum</h3>
+<p>The third tab works only for categories of the Forum. It gives five more rights:</p>
+<table>
+  <thead><tr><th>Right</th><th>With nothing ticked</th></tr></thead>
+  <tbody>
+    <tr><td><b>May create</b> new topics</td><td>Everyone</td></tr>
+    <tr><td><b>May reply</b> in topics</td><td>Everyone</td></tr>
+    <tr><td><b>May edit</b> their own posts</td><td>Administrators only</td></tr>
+    <tr><td><b>May delete</b> their own posts</td><td>Administrators only</td></tr>
+    <tr><td><b>May moderate</b> the category</td><td>Administrators only</td></tr>
+  </tbody>
+</table>
+<p>The list of moderators holds only special groups and the administrator.</p>
+
+<h2>Subcategories</h2>
+<p>The tab <ui>Subcategory</ui> has the same form with one more field, <ui>Category</ui>. Choose the parent there: a category or another subcategory. The parents come from the module chosen at the top, so keep the same module in the form.</p>
+<note kind="warn" title="Decide first: category or subcategory">A top category can never become a subcategory, and a subcategory can never become a top category. A subcategory can move to another parent in <ui>Full editing</ui>, with all its topics and materials.</note>
+
+<h2>Edit a category</h2>
+<p>Open <ui>Full editing</ui> in the list, or pick a category on the tab <ui>Edit</ui>. The form is the same as for a new one. An empty <ui>Address</ui> keeps the current address. The hint under the field shows the full path.</p>
+<p>A category cannot be put under itself or under one of its own subcategories. The panel then answers <ui>The category cannot be placed under itself or one of its subcategories, nothing was written.</ui></p>

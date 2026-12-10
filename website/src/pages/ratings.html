@@ -1,0 +1,49 @@
+<!--
+title: Ratings
+nav: Ratings
+head: SLAED CMS ratings: stars for materials, votes for profiles
+description: Set up ratings in SLAED CMS: where visitors rate from 1 to 5, how often they may vote, whether guests may vote, and how to annul a vote in the journal.
+summary: Where visitors rate from 1 to 5, how often, whether guests may, and the journal of votes.
+lead: Visitors rate materials, forum topics and profiles from 1 to 5. The section Ratings sets the rules for each place and keeps the journal of votes.
+icon: star-half
+keys: rating, stars, votes, star rating, like, rate content, vote interval, annul vote
+-->
+<h2>Where ratings work</h2>
+<p>Materials show five stars. Profiles and forum topics show two buttons: <ui>Bad</ui> gives 1 and the other button gives 5. Ratings bring no points.</p>
+<p>The tab <ui>Home</ui> has one block of settings for each place:</p>
+<ul>
+  <li><ui>Users</ui>: the rating of a profile;</li>
+  <li><ui>Forum</ui>: the rating of a whole topic, with buttons only at its first post;</li>
+  <li>each content type with its own block.</li>
+</ul>
+<note kind="info" title="Turn on the rating of a content type first">A content type shows ratings only when <ui>Rating</ui> is turned on in its own settings. <a href="/content.html">Content</a></note>
+<p>The section is open only to an administrator with full access.</p>
+
+<h2>Settings of a place</h2>
+<table>
+  <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Rating enabled</ui></td><td>With <ui>No</ui> no new votes come in. The rating stays visible.</td></tr>
+    <tr><td><ui>Interval between votings of the user, in days</ui></td><td>How long a visitor waits before rating the same thing again. 0 means no wait.</td></tr>
+    <tr><td><ui>Rating only on the detailed view</ui></td><td>With <ui>Yes</ui> lists only show the rating. Visitors vote on the page of the material.</td></tr>
+    <tr><td><ui>Rating by guests</ui></td><td>Lets visitors rate without signing in.</td></tr>
+  </tbody>
+</table>
+<p>One <ui>Save</ui> button saves all blocks.</p>
+<h3>Who may rate</h3>
+<ul>
+  <li>The site knows a user by the account and a guest by the IP address.</li>
+  <li>Nobody rates their own profile or their own material.</li>
+  <li>Only existing, published materials can be rated.</li>
+</ul>
+
+<h2>The journal of votes</h2>
+<p>The second tab lists the votes, newest first: the date, the <ui>Target</ui>, the <ui>Voter</ui> and the <ui>Value</ui>.</p>
+<ul>
+  <li>The target is the place and the number of the material, such as <code>forum#12</code> or <code>node.news#40</code>.</li>
+  <li>The voter is <code>u:</code> with the number of a user, or <code>g:</code> with the IP address of a guest.</li>
+</ul>
+<p>Filter the journal by target. The field of the number then narrows it to one material.</p>
+<h3>Annul a vote</h3>
+<p><ui>Annul</ui> in the menu of a vote opens a form with <ui>Reason of the annulment</ui>. The reason is required, up to 255 characters of plain text. The value of the vote leaves the rating of the material.</p>
+<p>The row stays in the journal with the date, your number and the reason. The interval of the voter keeps running.</p>

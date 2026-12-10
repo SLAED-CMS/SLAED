@@ -1,0 +1,163 @@
+<!--
+title: Admin API
+nav: Admin API
+head: SLAED CMS admin API: tabs, lists and forms of the panel
+description: Build the section of a SLAED CMS module in the panel: tabs, lists with actions and undo, form rows, messages and the help page, with examples.
+summary: Tabs, lists with actions and undo, form rows, messages and the help page of a section.
+lead: The panel has one look for every section. A module builds its section from the same builders the core uses, so it looks and works like the rest of the panel.
+icon: window-stack
+keys: admin panel api, admin section, admin list, data table, bulk actions, undo delete, admin form, admin tabs, help page, php admin interface
+-->
+<h2>The frame of a section</h2>
+<p>The panel includes <code>modules/&lt;name&gt;/admin/index.php</code> for an administrator with full access or with the rights to the module. A whole small section is on <a href="/creating-modules.html#the-section-of-the-panel">Creating modules</a>.</p>
+<ul>
+  <li>Every function of the section starts with <code>setHead()</code> and ends with <code>setFoot()</code>.</li>
+  <li>The file of the panel can be renamed, so a link inside the panel is built from <code>$afile</code>: <code>$afile.'.php?name=notes'</code>.</li>
+  <li>When the first table of <code>sql/table.sql</code> does not exist yet, the panel shows a warning with the way to install it instead of the section.</li>
+</ul>
+
+<h2>Tabs</h2>
+<p><code>getTplAdminTabs()</code> draws the head of the section: its icon, its name, the tabs and the message of the last action.</p>
+<sample lang="php">$head = getTplAdminTabs([
+    'ops' => ['name=notes', 'name=notes&op=add', 'name=notes&op=info'],
+    'tabs' => [_HOME, _ADD, _MANUAL],
+    'tab' => 1,
+]);</sample>
+<table>
+  <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>ops</code></td><td>The address of each tab after <code>?</code></td></tr>
+    <tr><td><code>tabs</code></td><td>The labels of the tabs, in the same order</td></tr>
+    <tr><td><code>tab</code></td><td>The number of the open tab, from 0</td></tr>
+    <tr><td><code>part</code></td><td>The numbers of tabs that load without a reload of the page</td></tr>
+    <tr><td><code>subtitle_html</code></td><td>Markup under the name, such as a search field</td></tr>
+  </tbody>
+</table>
+<p>The name and the icon of the section come from the settings of the module in <a href="/modules.html">Modules</a>.</p>
+
+<h2>Lists</h2>
+<p><code>getTplAdminList()</code> draws the table of a section with page numbers, the choice of rows on a page, four views and the empty state.</p>
+<sample lang="php">function notes(): void {
+    global $db, $afile;
+    setHead();
+    [$total] = $db->getSqlRow($db->getSqlQuery('SELECT COUNT(id) FROM '.PREFIX_DB.'_notes'));
+    $limit = getListLimit((int)$total);
+    $pages = max(1, (int)ceil($total / $limit));
+    $num = min(max(1, getVar('get', 'num', 'num', 1)), $pages);
+    $result = $db->getSqlQuery('SELECT id, title, time FROM '.PREFIX_DB.'_notes ORDER BY id DESC LIMIT :off, :lim',
+        ['off' => ($num - 1) * $limit, 'lim' => $limit]);
+    $head = [
+        ['content' => _ID, 'is_col_id' => true],
+        ['content' => _TITLE, 'is_col_title' => true],
+        ['content' => _DATE, 'is_col_date' => true],
+        ['content' => _FUNCTIONS, 'is_col_actions' => true, 'nosort' => true],
+    ];
+    $rows = [];
+    while ([$id, $title, $time] = $db->getSqlRow($result)) {
+        $rows[] = [
+            'name' => $title,
+            'cells' => [
+                ['is_col_id' => true, 'has_content_text' => true, 'content_text' => $id],
+                ['is_col_title' => true, 'has_content_text' => true, 'content_text' => $title],
+                ['is_col_date' => true, 'moment' => $time],
+                ['is_col_actions' => true, 'dial' => [
+                    ['href' => $afile.'.php?name=notes&op=add&id='.$id, 'icon_name' => 'pencil', 'title' => _FULLEDIT],
+                ]],
+            ],
+            'drop' => getTplPostAction(['name' => 'notes', 'op' => 'delete', 'id[]' => $id], 'trash', _ONDELETE),
+        ];
+    }
+    echo getTplAdminList([
+        'head_html' => getTplAdminTabs(['ops' => ['name=notes', 'name=notes&op=info'], 'tabs' => [_HOME, _MANUAL]]),
+        'head' => $head,
+        'rows' => $rows,
+        'href' => $afile.'.php?name=notes&',
+        'page' => $num,
+        'pages' => $pages,
+        'count' => (int)$total,
+        'limit' => $limit,
+        'add_url' => $afile.'.php?name=notes&op=add',
+    ]);
+    setFoot();
+}</sample>
+<h3>Keys of the list</h3>
+<table>
+  <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>head_html</code></td><td>The head of the section, usually from <code>getTplAdminTabs()</code></td></tr>
+    <tr><td><code>head</code></td><td>The columns: <code>content</code> is the label, a flag such as <code>is_col_title</code> gives the width</td></tr>
+    <tr><td><code>rows</code></td><td>The rows, each with <code>name</code>, <code>cells</code> and, for a row that can be deleted, <code>drop</code></td></tr>
+    <tr><td><code>href</code>, <code>page</code>, <code>pages</code>, <code>count</code>, <code>limit</code></td><td>The page numbers. <code>href</code> ends with <code>&amp;</code>, and the list adds <code>num=</code>.</td></tr>
+    <tr><td><code>add_url</code></td><td>The button <ui>Add</ui> of the empty state</td></tr>
+    <tr><td><code>reset_url</code></td><td>For a filtered list: the empty state says that nothing was found and offers to reset the filter</td></tr>
+  </tbody>
+</table>
+<p><code>getListLimit()</code> gives the rows on a page: the choice the administrator made under the list, or the number of <a href="/configuration.html#lists-and-live-blocks">Configuration</a>.</p>
+<h3>Keys of a cell</h3>
+<table>
+  <thead><tr><th>Key</th><th>Shows</th></tr></thead>
+  <tbody>
+    <tr><td><code>has_content_text</code> and <code>content_text</code></td><td>A text, escaped</td></tr>
+    <tr><td><code>content_html</code></td><td>Ready markup</td></tr>
+    <tr><td><code>moment</code></td><td>A date and time as a timestamp or text. The panel prints it in its format.</td></tr>
+    <tr><td><code>stat</code></td><td>A lamp of the status: <code>['is_on' =&gt; true]</code></td></tr>
+    <tr><td><code>dial</code></td><td>The actions of the row: <code>href</code>, <code>icon_name</code> and <code>title</code> of each</td></tr>
+  </tbody>
+</table>
+<h3>Delete with undo</h3>
+<p>A row with <code>drop</code> gets a delete action and a box to tick, and the list gets a field for actions on the ticked rows. When the administrator deletes, the rows go at once and the button <ui>Undo</ui> stays for 10 seconds. Only then does the panel send the POST.</p>
+<sample lang="php">function delete(): void {
+    global $db, $afile;
+    $warn = !checkAdminPost('notes');
+    $ids = $warn ? [] : array_map('intval', getVar('post', 'id[]', 'num'));
+    foreach ($ids as $id) {
+        if (!$db->getSqlQuery('DELETE FROM '.PREFIX_DB.'_notes WHERE id = :id', ['id' => $id])) $warn = true;
+    }
+    setRedirect($afile.'.php?name=notes', false, 302, $warn ? _ERROR : _SUCCDELETE, $warn);
+}</sample>
+<p><code>getTplPostAction()</code> puts the token of the module into the form, and <code>setRedirect()</code> answers the delayed POST without a redirect. The handler stays the same for one row and for many.</p>
+
+<h2>Forms</h2>
+<p>A form of the panel is a list of rows inside the parts <code>form</code>, <code>pane</code> and <code>div</code> of the theme. A row has a label on the left and the field on the right.</p>
+<table>
+  <thead><tr><th>Key of a row</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>label_html</code></td><td>The label</td></tr>
+    <tr><td><code>label_for</code></td><td>The id of the field the label belongs to</td></tr>
+    <tr><td><code>field_html</code></td><td>The field</td></tr>
+    <tr><td><code>hint_html</code>, <code>hint_id</code></td><td>A hint under the label</td></tr>
+    <tr><td><code>label_id</code></td><td>The id of the label, for a group of radio buttons</td></tr>
+  </tbody>
+</table>
+<sample lang="php">$rows = [[
+    'label_for' => 'f-title',
+    'label_html' => _TITLE,
+    'field_html' => $tpl->getHtmlFrag('input', [
+        'itype' => 'text', 'name_attr' => 'title', 'input_id' => 'f-title',
+        'value_attr' => $title, 'is_required' => true, 'maxlength_num' => 255,
+    ]),
+]];</sample>
+<table>
+  <thead><tr><th>Builder</th><th>Field</th></tr></thead>
+  <tbody>
+    <tr><td><code>$tpl-&gt;getHtmlFrag('input', …)</code></td><td>A line of text, a number, an address or a password</td></tr>
+    <tr><td><code>getTplRadioGroup()</code></td><td>A choice of a few values, such as Yes and No</td></tr>
+    <tr><td><code>getTplTextarea()</code></td><td>The editor of texts</td></tr>
+    <tr><td><code>getTplAddDateTime()</code></td><td>A date with a time</td></tr>
+    <tr><td><code>getFieldIds('', 'show')</code></td><td>The ids of a field, its label and its hint, unique on the page</td></tr>
+  </tbody>
+</table>
+
+<h2>Messages</h2>
+<ul>
+  <li>After an action, <code>setRedirect()</code> with a text shows it under the tabs. A fourth argument <code>true</code> shows it as a warning.</li>
+  <li>A list of errors of a form shows above the form: <code>$tpl-&gt;getHtmlFrag('alert', ['is_warn' =&gt; true, 'messages' =&gt; $errors])</code>.</li>
+</ul>
+
+<h2>The help page</h2>
+<p><code>setTplAdminInfoPage()</code> shows the help of the section on its last tab. It reads <code>modules/&lt;name&gt;/admin/info/&lt;code&gt;.md</code> in the language of the panel, such as <code>en.md</code>. There is no fallback to another language: without the file of the language of the panel the tab shows <ui>No info</ui>.</p>
+<ul>
+  <li>Write the help in all six languages. A language without its file shows <ui>No info</ui>.</li>
+  <li>The help describes the section as it is. The style is on <a href="/writing.html">Writing</a>.</li>
+  <li>With <ui>Activate the editor of the Department of information?</ui> on in <a href="/configuration.html#panel">Configuration</a>, an administrator with full access edits the help right on its tab.</li>
+</ul>

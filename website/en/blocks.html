@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-sprite="/assets/icons.svg?v=f807fe40">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS blocks: side blocks, banners and free blocks</title>
+<meta name="description" content="Add side blocks, banners, RSS feeds and free blocks to a SLAED CMS site: positions, pages, who sees a block, its expiry and the code of file blocks.">
+<link rel="canonical" href="https://slaed.info/blocks.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Documentation">
+<meta property="og:title" content="Blocks">
+<meta property="og:description" content="Add side blocks, banners, RSS feeds and free blocks to a SLAED CMS site: positions, pages, who sees a block, its expiry and the code of file blocks.">
+<meta property="og:url" content="https://slaed.info/blocks.html">
+<meta property="og:image" content="https://slaed.info/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Documentation">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=4409dc11">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=f9f01db3" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Blocks","description":"Add side blocks, banners, RSS feeds and free blocks to a SLAED CMS site: positions, pages, who sees a block, its expiry and the code of file blocks.","url":"https://slaed.info/blocks.html","inLanguage":"en","dateModified":"2026-12-10T12:06:24+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Blocks"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Skip to content</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Admin panel</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Documentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-rocket-takeoff"></use></svg>Get started</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Introduction</a></li>
+        <li><a href="/requirements.html">Requirements</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Web server setup</a></li>
+        <li><a href="/first-steps.html">First steps</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/features.html">Features</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-window-sidebar"></use></svg>Admin panel</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel basics</a></li>
+        <li><a href="/configuration.html">Preferences</a></li>
+        <li><a href="/site-builder.html">Site builder</a></li>
+        <li><a href="/blocks.html" aria-current="page">Blocks</a></li>
+        <li><a href="/modules.html">Modules</a></li>
+        <li><a href="/categories.html">Categories</a></li>
+        <li><a href="/users.html">Users</a></li>
+        <li><a href="/user-groups.html">Groups and points</a></li>
+        <li><a href="/administrators.html">Administrators</a></li>
+        <li><a href="/security.html">Security</a></li>
+        <li><a href="/comments.html">Comments</a></li>
+        <li><a href="/ratings.html">Ratings</a></li>
+        <li><a href="/favorites.html">Favorites</a></li>
+        <li><a href="/additional-fields.html">Additional fields</a></li>
+        <li><a href="/language-editor.html">Language editor</a></li>
+        <li><a href="/private-messages.html">Private messages</a></li>
+        <li><a href="/mail.html">Mail and newsletters</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Database</a></li>
+        <li><a href="/logs.html">Logs</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistics</a></li>
+        <li><a href="/file-manager.html">File Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-collection"></use></svg>Content</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/writing.html">Writing</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Surveys</a></li>
+        <li><a href="/site-search.html">Site search</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-code-slash"></use></svg>Developers</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architecture</a></li>
+        <li><a href="/creating-modules.html">Creating modules</a></li>
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/custom-themes.html">Custom themes</a></li>
+        <li><a href="/core-functions.html">Core functions</a></li>
+        <li><a href="/database-api.html">Database API</a></li>
+        <li><a href="/template-api.html">Template API</a></li>
+        <li><a href="/security-api.html">Security API</a></li>
+        <li><a href="/admin-api.html">Admin API</a></li>
+        <li><a href="/content-types.html">Content types</a></li>
+        <li><a href="/rest-api.html">REST API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-info-circle"></use></svg>About</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="/">Docs</a></li>
+            <li><a href="/admin-guide.html">Admin panel</a></li>
+            <li aria-current="page">Blocks</li>
+          </ol>
+        </nav>
+        <h1>Blocks</h1>
+        <p class="sl-lead">A block is a small box beside the content: a menu, a banner, a feed or a notice. The section Blocks adds blocks and decides where and to whom they show.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Admin panel</span></li>
+          <li><span class="sl-pill">4 min read</span></li>
+          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="On this page" data-parts="6">
+        <details open>
+          <summary>On this page <span class="sl-toc-count">01 / 06</span></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#kinds-of-blocks" data-part="1">Kinds of blocks</a>
+            </li>
+            <li><a href="#the-list-of-blocks" data-part="2">The list of blocks</a>
+            </li>
+            <li><a href="#add-a-block" data-part="3">Add a block</a>
+              <ol>
+                <li><a href="#where-a-block-shows" data-part="3">Where a block shows</a></li>
+              </ol>
+            </li>
+            <li><a href="#an-announcement-on-the-home-page" data-part="4">An announcement on the home page</a>
+            </li>
+            <li><a href="#free-blocks" data-part="5">Free blocks</a>
+            </li>
+            <li><a href="#file-blocks" data-part="6">File blocks</a>
+            </li>
+          </ol>
+        </details>
+      </nav>
+      <div class="sl-prose">
+<h2 id="kinds-of-blocks"><span>Kinds of blocks</span><a class="sl-anchor" href="#kinds-of-blocks" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table"><table>
+  <thead><tr><th>Kind</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td>HTML</td><td>A text in Markdown from the field <span class="sl-ui"><span>Content</span></span>.</td></tr>
+    <tr><td>RSS</td><td>A news feed of another site. The site reads it again every 30 minutes to 24 hours.</td></tr>
+    <tr><td>File</td><td>A PHP file from the folder <code>blocks/</code>.</td></tr>
+    <tr><td>System</td><td>A block of the core, such as <span class="sl-ui"><span>Administration</span></span> or the user block. It cannot be deleted.</td></tr>
+  </tbody>
+</table></div>
+<p>Blocks stand in four positions of the theme: <span class="sl-ui"><span>Left</span></span>, <span class="sl-ui"><span>Right</span></span>, <span class="sl-ui"><span>Center Up</span></span> and <span class="sl-ui"><span>Center Down</span></span>. A <b>free block</b> has no position. It shows only where you put its tag.</p>
+
+<h2 id="the-list-of-blocks"><span>The list of blocks</span><a class="sl-anchor" href="#the-list-of-blocks" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The home tab lists the blocks by position. Click the name of a group to fold it.</p>
+<ul>
+  <li>Drag a row by the handle in the column <span class="sl-ui"><span>Position</span></span> to change the order. The order is saved at once. A row moves only inside its group.</li>
+  <li>The menu <b>…</b> of a row has <span class="sl-ui"><span>Full editing</span></span>, <span class="sl-ui"><span>Deactivate</span></span> or <span class="sl-ui"><span>Activate</span></span>, and deleting.</li>
+  <li>A mark <span class="sl-ui"><span>Block file missing</span></span> means that the file of the block is not in <code>blocks/</code>. A mark <span class="sl-ui"><span>No such page</span></span> means that the block points at a page that does not exist, such as a deleted module.</li>
+</ul>
+<p>On the site, an administrator with full access sees a gear in the title of each block. It offers <span class="sl-ui"><span>Configure</span></span>, <span class="sl-ui"><span>Switch off</span></span> and <span class="sl-ui"><span>Delete</span></span>.</p>
+
+<h2 id="add-a-block"><span>Add a block</span><a class="sl-anchor" href="#add-a-block" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>Open the tab <span class="sl-ui"><span>Add</span></span> and fill in the form:</p>
+<div class="sl-table"><table>
+  <thead><tr><th>Field</th><th>What it sets</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Title</span></span></td><td>Required, up to 60 characters.</td></tr>
+    <tr><td><span class="sl-ui"><span>URL of RSS file</span></span>, <span class="sl-ui"><span>RSS channel</span></span></td><td>The feed of an RSS block. Leave them empty for an HTML block.</td></tr>
+    <tr><td><span class="sl-ui"><span>Filename</span></span></td><td>A file from <code>blocks/</code> for a file block.</td></tr>
+    <tr><td><span class="sl-ui"><span>Content</span></span></td><td>The text of an HTML block in Markdown, up to 64 KB.</td></tr>
+    <tr><td><span class="sl-ui"><span>Position</span></span></td><td>Left, right, center up or center down.</td></tr>
+    <tr><td><span class="sl-ui"><span>Display the block in modules</span></span></td><td>The pages that show the block. See below.</td></tr>
+    <tr><td><span class="sl-ui"><span>Activate?</span></span></td><td>On or off.</td></tr>
+    <tr><td><span class="sl-ui"><span>Time of work in the day</span></span></td><td>How many days the block works, up to 3650. 0 means without a limit.</td></tr>
+    <tr><td><span class="sl-ui"><span>After Expiration</span></span></td><td>Deactivate or delete the block when its time is over.</td></tr>
+    <tr><td><span class="sl-ui"><span>Who can View This?</span></span></td><td><span class="sl-ui"><span>All Visitors</span></span>, <span class="sl-ui"><span>Registered Users Only</span></span>, <span class="sl-ui"><span>Only administrators</span></span> or <span class="sl-ui"><span>Anonymous Users Only</span></span>.</td></tr>
+  </tbody>
+</table></div>
+<p>A block without content, file and feed is not saved. On a multilingual site the field <b>Language</b> shows a block in one language only.</p>
+<h3 id="where-a-block-shows"><span>Where a block shows</span><a class="sl-anchor" href="#where-a-block-shows" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h3>
+<p>The list <span class="sl-ui"><span>Display the block in modules</span></span> holds the modules, each content type and the pages of the Site builder. Tick the pages for the block. Four switches change the meaning:</p>
+<ul>
+  <li><span class="sl-ui"><span>In Home</span></span> shows the block only on the home page.</li>
+  <li><span class="sl-ui"><span>In all modules</span></span> shows it on every page.</li>
+  <li><span class="sl-ui"><span>Denying of noted modules</span></span> shows it everywhere except the ticked pages.</li>
+  <li><span class="sl-ui"><span>Free block</span></span> takes it out of its position. It shows only through a tag.</li>
+</ul>
+<div class="sl-note" data-kind="tip"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-lightbulb"></use></svg><div class="sl-note-body"><p class="sl-note-title">Banners and counters</p><p>An administrator with full access puts the code of a banner, an ad network or an analytics counter into <span class="sl-ui"><span>Content</span></span> inside <code>[usehtml]…[/usehtml]</code>. No file is needed.</p></div></div>
+
+<h2 id="an-announcement-on-the-home-page"><span>An announcement on the home page</span><a class="sl-anchor" href="#an-announcement-on-the-home-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>A notice for visitors is an ordinary block:</p>
+<ol class="sl-steps">
+  <li><p>Write the <span class="sl-ui"><span>Title</span></span> and the <span class="sl-ui"><span>Content</span></span>.</p></li>
+  <li><p>Set <span class="sl-ui"><span>Position</span></span> to <span class="sl-ui"><span>Center Up</span></span> and tick <span class="sl-ui"><span>In Home</span></span>.</p></li>
+  <li><p>Set the days in <span class="sl-ui"><span>Time of work in the day</span></span> and what happens after them.</p></li>
+  <li><p>For a call to register, set <span class="sl-ui"><span>Who can View This?</span></span> to <span class="sl-ui"><span>Anonymous Users Only</span></span>.</p></li>
+</ol>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Turn on the center blocks of the home page</p><p>After the installation the home page shows no center blocks. Open the <span class="sl-ui"><span>Site builder</span></span>, choose the home page and set <span class="sl-ui"><span>Centre blocks</span></span> to <span class="sl-ui"><span>Top only</span></span>.</p></div></div>
+
+<h2 id="free-blocks"><span>Free blocks</span><a class="sl-anchor" href="#free-blocks" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>A free block shows only where you place its tag. The <code>id</code> is the number of the block in the column <b>№</b>.</p>
+<ul>
+  <li><b>In a text</b>: <code>[block=42]</code> in a material, a page or a forum post. Only an administrator with full access may write this tag.</li>
+  <li><b>In a theme</b>: <code>{% freeblock 42 %}</code> in an HTML file of the theme, for example in <code>layouts/app.html</code>.</li>
+</ul>
+<p>The status, the expiry, the language and <span class="sl-ui"><span>Who can View This?</span></span> still apply. A <span class="sl-ui"><span>Free fixed block</span></span> also keeps its list of pages.</p>
+
+<h2 id="file-blocks"><span>File blocks</span><a class="sl-anchor" href="#file-blocks" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-link-45deg"></use></svg></a></h2>
+<p>The tab <span class="sl-ui"><span>Create</span></span> creates a file in <code>blocks/</code> from the panel. Give it a name in Latin letters and choose <code>PHP</code> or <code>HTML</code>. Then write its body in the code editor. The tab <span class="sl-ui"><span>Code</span></span> edits an existing file.</p>
+<p>The system adds the header and the protection of the file itself. A PHP block adds its output to the variable <code>$content</code>:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$content .= &#039;&lt;p&gt;Hello from my block&lt;/p&gt;&#039;;</code></pre></div>
+<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">Never print with echo</p><p>Do not use <code>echo</code>, <code>print</code> or <code>printf</code> in a block. They break the layout of the page.</p></div></div>
+<p>The block of materials <code>node.php</code> can serve any number of blocks. In its form choose the content types and whether it shows the newest materials or those marked for the home page.</p>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Previous and next page">
+          <a class="sl-pager-prev" href="/site-builder.html" rel="prev">
+            <small>Previous</small><b>Site builder</b>
+          </a>
+          <a class="sl-pager-next" href="/modules.html" rel="next">
+            <small>Next</small><b>Modules</b>
+          </a>
+        </nav>
+        <div class="sl-help">
+          <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/blocks.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-pencil-square"></use></svg>Suggest an edit</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+      <p>A free, open source system for building websites and running them in the browser.</p>
+    </div>
+    <div>
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/admin-guide.html">Admin panel</a></li>
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/architecture.html">Developers</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Community</h2>
+      <ul>
+        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-github"></use></svg>GitHub</a></li>
+        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-chat-dots"></use></svg>Discussions</a></li>
+        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-youtube"></use></svg>YouTube</a></li>
+        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-twitter-x"></use></svg>X</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Project</h2>
+      <ul>
+        <li><a href="https://slaed.net/">slaed.net</a></li>
+        <li><a href="/support.html">Help and support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Released under the MIT License.</p>
+      <p>Documentation for SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=2285caf8">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=f807fe40#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
+    data-fail="The search could not load. Check your connection and try again."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Results"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+    <span><kbd>Enter</kbd> Open</span>
+    <span><kbd>Esc</kbd> Close</span>
+    <a class="sl-search-more" href="/search.html">Search page</a>
+  </div>
+</dialog>
+</body>
+</html>

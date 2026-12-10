@@ -1,0 +1,76 @@
+<!--
+title: Modules
+nav: Modules
+head: SLAED CMS modules: turn sections on, set access
+description: Manage the modules of a SLAED CMS site: turn them on and off, decide who sees them, set their blocks and icons, install a module from a folder.
+summary: Turn modules on and off, set who sees them, their blocks and icons, and install new ones.
+lead: A module is a part of the site, such as the forum, the search or the feedback form. The section Modules turns them on and off and decides who may open them.
+icon: puzzle
+keys: install module, enable module, disable module, module access, permissions, module tables, third-party module
+-->
+<h2>The list of modules</h2>
+<p>The home tab lists every module the site has. The filter <ui>Type</ui> shows <ui>All</ui>, only the modules of the site or only the sections of the panel.</p>
+<table>
+  <thead><tr><th>Column</th><th>What it shows</th></tr></thead>
+  <tbody>
+    <tr><td>Name</td><td>The title of the module with an icon of its kind.</td></tr>
+    <tr><td>Module</td><td>The system name, the name of its folder.</td></tr>
+    <tr><td>Access</td><td>Who sees the module: <ui>All Visitors</ui>, <ui>Registered Users Only</ui> or <ui>Only administrators</ui>.</td></tr>
+    <tr><td>Group</td><td>The group of users the module is open to, if any.</td></tr>
+    <tr><td><ui>Status</ui></td><td>On or off.</td></tr>
+  </tbody>
+</table>
+<p>The menu <b>…</b> of a row turns a module on or off. The change takes effect after 10 seconds, and <ui>Undo</ui> cancels it. The same switch is in the menu of each section in the panel.</p>
+
+<h2>Install a module</h2>
+<p>Copy the folder of the module into <code>modules/</code> on the server. Then open <ui>Modules</ui>. The section finds the new folder and reports <ui>New modules found</ui>.</p>
+<ul>
+  <li>A module of the site is added turned off. Turn it on when it is ready.</li>
+  <li>A section of the panel is added turned on.</li>
+  <li>A folder that is gone from the server is removed from the list with its settings: <ui>Deleted modules</ui>.</li>
+  <li><ui>Duplicate modules found</ui> means that a section of the panel and a module have one name. Rename one of them.</li>
+</ul>
+<h3>Tables of a module</h3>
+<p>Many modules keep their data in tables of their own. Three actions in the menu <b>…</b> manage them:</p>
+<ul>
+  <li><ui>Installation of tables of a database</ui> creates the tables. It shows while the module has none.</li>
+  <li><ui>Removal of tables of a database</ui> deletes the tables with all their data. This cannot be undone.</li>
+  <li><ui>Updating of tables of a database</ui> updates their structure when the module brings <code>sql/update.sql</code>.</li>
+</ul>
+<p>Each action asks first, then reports every table with <code>OK</code> or an error. Until its tables exist, the section of a module does not open.</p>
+
+<h2>Settings of a module</h2>
+<p>Open the menu <b>…</b> of a module and choose <ui>Full editing</ui>.</p>
+<table>
+  <thead><tr><th>Field</th><th>What it sets</th></tr></thead>
+  <tbody>
+    <tr><td>Language</td><td>The language constant of the title, such as <code>_NEWS</code>. The menu and the navigation show its text.</td></tr>
+    <tr><td><ui>Icon</ui></td><td>An icon from Bootstrap Icons. <ui>Choose icon</ui> opens a window with a search.</td></tr>
+    <tr><td><ui>Status</ui></td><td>On or off. The address of a module that is off answers visitors with 404. Administrators with rights on it still open it.</td></tr>
+    <tr><td><ui>Who can View This?</ui></td><td>All visitors, only users or only administrators. A guest sees an invitation to register in place of a module for users.</td></tr>
+    <tr><td><ui>Users Group</ui></td><td>For a module for users, open it to one group only.</td></tr>
+    <tr><td><ui>Side blocks</ui>, <ui>Centre blocks</ui></td><td>Which blocks the pages of the module show, for example <ui>Left and right</ui> or none.</td></tr>
+    <tr><td><ui>Visible in Modules Block?</ui></td><td>Whether the block of modules on the site links to it.</td></tr>
+  </tbody>
+</table>
+<p>Press <ui>Save</ui>. The list opens again with the same filter.</p>
+<note kind="info" title="Where the settings live">The list of modules and their settings are stored in the file <code>config/modules.php</code>, not in the database. PHP must be able to write it.</note>
+
+<h2>Modules of a release</h2>
+<table>
+  <thead><tr><th>Module</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/content.html">Content</a></td><td>All content types: news, pages, files, a gallery and more.</td></tr>
+    <tr><td><a href="/forum.html">Forum</a></td><td>A forum with topics, posts and access rights.</td></tr>
+    <tr><td><a href="/users.html">Users</a></td><td>Registration, sign-in, profiles and the account of a user with its <a href="/private-messages.html">private messages</a>.</td></tr>
+    <tr><td><a href="/site-search.html">Search</a></td><td>The search of the site.</td></tr>
+    <tr><td><a href="/surveys.html">Surveys</a></td><td>Polls on their own page or with materials.</td></tr>
+    <tr><td><a href="/feedback.html">Feedback</a></td><td>A contact form that sends mail to the administration.</td></tr>
+    <tr><td><a href="/rss.html">RSS Channels</a></td><td>The RSS feeds of the site.</td></tr>
+    <tr><td><a href="/sitemap.html">Sitemap</a></td><td>The file <code>sitemap.xml</code> and the sitemap page.</td></tr>
+    <tr><td>Top Users</td><td>The list of the most active users.</td></tr>
+    <tr><td>Recommend</td><td>A form to recommend the site to a friend.</td></tr>
+    <tr><td>Presentation</td><td>A page that presents SLAED CMS with live figures of your site: visits, speed and modules.</td></tr>
+  </tbody>
+</table>
+<p>Want to write your own? <a href="/creating-modules.html">Creating modules</a></p>

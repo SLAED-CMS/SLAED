@@ -1,0 +1,88 @@
+<!--
+title: Web server setup
+nav: Web server setup
+head: Apache, nginx and shared hosting for SLAED CMS
+description: Point the document root at public/, set up Apache, LiteSpeed or nginx, choose a variant for shared hosting and give PHP the right to write.
+summary: The document root, Apache, nginx, three variants for shared hosting and the permissions of three folders.
+lead: Only the folder public/ of SLAED may be reachable from the web. This page shows how to set that up on your own server and on shared hosting.
+icon: server
+keys: document root, public folder, apache, litespeed, nginx, htaccess, mod_rewrite, shared hosting, cpanel, public_html, chmod, chown, permissions
+-->
+<h2>Only public/ is open to the web</h2>
+<p>A release of SLAED has several folders. The browser may reach one of them, <code>public/</code>. It holds the entry files, the themes and the plugins.</p>
+<p>Everything else stays outside it:</p>
+<table>
+  <thead><tr><th>Folder</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td><code>core/</code>, <code>admin/</code>, <code>modules/</code></td><td>The code of the system</td></tr>
+    <tr><td><code>config/</code></td><td>The settings and the password of the database</td></tr>
+    <tr><td><code>storage/</code></td><td>The cache, the logs and the backups of the database</td></tr>
+    <tr><td><code>uploads/</code></td><td>Every file that users and administrators upload</td></tr>
+    <tr><td><code>setup/</code></td><td>The installer. It deletes itself at the end.</td></tr>
+  </tbody>
+</table>
+<p>Uploaded pictures still open in the browser. The site serves them itself at <code>/uploads/…</code> and checks each request. Private files, such as attachments of private messages, open only for those who may see them.</p>
+<note kind="danger" title="Never open the whole project on nginx">nginx and IIS do not read <code>.htaccess</code>. With the document root on the whole project they serve the logs, the backups and the private uploads to anyone. On such a server only the root on <code>public/</code> is safe.</note>
+
+<h2>Root on public/</h2>
+<p>This is the recommended setup for every server. Point the document root of your domain at the folder <code>public</code> inside the project, for example <code>/var/www/slaed/public</code>.</p>
+<h3>Apache and LiteSpeed</h3>
+<p>The file <code>public/.htaccess</code> holds all the rules. The server needs two things:</p>
+<ul>
+  <li>The module <code>mod_rewrite</code> is on.</li>
+  <li>The site allows <code>.htaccess</code> files with <code>AllowOverride All</code>.</li>
+</ul>
+<h3 id="nginx">nginx</h3>
+<p>nginx reads no <code>.htaccess</code>. The release has the file <code>nginx.conf.example</code> with a ready <code>server</code> block. Copy it into the configuration of your site and change three lines:</p>
+<sample lang="nginx">server_name example.com;
+root /var/www/slaed/public;
+fastcgi_pass unix:/run/php/php8.4-fpm.sock;</sample>
+<ul>
+  <li><code>server_name</code> is your domain.</li>
+  <li><code>root</code> is the folder <code>public</code> of your project.</li>
+  <li><code>fastcgi_pass</code> is the socket or address of PHP-FPM 8.4 on your server.</li>
+</ul>
+<p>The block does the rest. It sends every address to <code>index.php</code>, serves <code>/uploads/</code> through the site and closes the theme files. When PHP is down, the errors 502 and 504 show the static page <code>error.html</code>.</p>
+<p>Check the file and reload nginx:</p>
+<sample lang="bash">nginx -t && nginx -s reload</sample>
+<h3>Another web server</h3>
+<p>IIS, Caddy and other servers need one rule written by hand. Every path that is not a file or a folder goes to <code>index.php</code>.</p>
+<p>Without this rule the start page opens, and every other page shows the 404 of the server. Every page of SLAED has a readable address, such as <code>/news/</code>, and no setting turns them off.</p>
+
+<h2 id="shared-hosting">Shared hosting</h2>
+<p>On shared hosting you often cannot edit the server configuration. Take the first variant your hosting allows.</p>
+<h3>Variant 1. You can choose the document root</h3>
+<p>Most hosting panels allow this, for example cPanel for addon domains and subdomains, Plesk and ISPmanager.</p>
+<ol class="sl-steps">
+  <li><p>Upload the project into a folder of its own, for example <code>slaed/</code>.</p></li>
+  <li><p>In the panel of the hosting, set the document root of the domain to <code>slaed/public</code>.</p></li>
+</ol>
+<p>This is the same safe setup as on your own server.</p>
+<h3>Variant 2. The root is fixed, and the server is Apache or LiteSpeed</h3>
+<p>The document root is a folder you cannot change, such as <code>public_html</code> or <code>www</code>. Upload the whole project into it.</p>
+<p>The file <code>.htaccess</code> at the top of the project sends every request into <code>public/</code>. An address such as <code>/config/db.php</code> answers with the page Not found.</p>
+<p>Without <code>mod_rewrite</code> this file refuses every request. The site does not open, and nothing private does either. The installer shows this variant as a warning in the row <ui>Document root</ui>.</p>
+<h3>Variant 3. The root is fixed, and its parent folder is yours</h3>
+<p>This is the classic cPanel layout <code>/home/&lt;user&gt;/public_html</code>.</p>
+<ol class="sl-steps">
+  <li><p>Upload the project into your home folder, the parent of <code>public_html</code>.</p></li>
+  <li><p>Move the content of <code>public/</code> into <code>public_html</code> and delete the empty <code>public/</code>.</p></li>
+</ol>
+<p>Now <code>core/</code>, <code>config/</code>, <code>storage/</code> and <code>uploads/</code> lie beside <code>public_html</code>, never inside it. The entry files find the project as the parent of their own folder, so the folder may have any name.</p>
+
+<h2 id="permissions">Permissions</h2>
+<p>PHP creates files in three folders: <code>config/</code>, <code>storage/</code> and <code>uploads/</code>. It is not enough to make the files inside them writable. A release has no <code>config/db.php</code>, and every save of the settings replaces a file through a temporary one.</p>
+<p>On most shared hosting PHP runs under your own account. Then nothing has to change.</p>
+<p>The files may have been uploaded under another account than the one PHP runs under. Then the installer names that account in a failed row of its step <ui>Server</ui>. Make this account the owner of the folders, or open writing to their group:</p>
+<sample lang="bash"># Make the account of PHP the owner
+chown -R <php-account> config/ storage/ uploads/
+
+# Or, when that account is in the group of the folders
+chmod -R 775 config/ storage/ uploads/</sample>
+<p>The file manager of a hosting panel can usually do the same without a command line.</p>
+<note kind="warn" title="Avoid 777">Use <code>777</code> only when the host leaves no other way. It lets every account on the server write into these folders.</note>
+
+<h2>Check the result</h2>
+<p>Open your site in the browser and add <code>/config/db.php</code> to its address. You must see the page Not found, never a download or a blank page.</p>
+<p>The site checks this on its own too. The project and the folders <code>config/</code>, <code>storage/</code> and <code>uploads/</code> hold a file <code>check.txt</code> with random text. Once an hour the scheduler job <code>selfcheck</code> requests each of them over the web. When the server delivers one, the home page of the panel shows a warning with its address.</p>
+<p>The last result with its date is on the first tab of <ui>Security</ui>. <a href="/security.html">More about the security settings</a></p>

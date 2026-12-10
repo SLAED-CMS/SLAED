@@ -1,0 +1,214 @@
+<?php
+# Author: Eduard Laas
+# 2005 - 2026 SLAED
+# License: MIT
+# Website: slaed.net
+
+# The one shell of every page: build.php hands it $site and $page, the template walks them and writes the markup
+?>
+<!DOCTYPE html>
+<html lang="en" data-sprite="<?= getSafeText(DOC_ICONS) ?>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?= getSafeText($page['head']) ?></title>
+<meta name="description" content="<?= getSafeText($page['description']) ?>">
+<?php if ($page['robots'] !== ''): ?>
+<meta name="robots" content="<?= getSafeText($page['robots']) ?>">
+<?php endif ?>
+<?php if ($page['canonical'] !== ''): ?>
+<link rel="canonical" href="<?= getSafeText($page['canonical']) ?>">
+<?php endif ?>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="<?= $page['kind'] === 'home' ? 'website' : 'article' ?>">
+<meta property="og:site_name" content="<?= getSafeText($site['name']) ?>">
+<meta property="og:title" content="<?= getSafeText($page['title']) ?>">
+<meta property="og:description" content="<?= getSafeText($page['description']) ?>">
+<?php if ($page['canonical'] !== ''): ?>
+<meta property="og:url" content="<?= getSafeText($page['canonical']) ?>">
+<?php endif ?>
+<meta property="og:image" content="<?= getSafeText($site['base'].$site['social']) ?>">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="<?= getSafeText($site['name']) ?>">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="<?= getSafeText($site['css']) ?>">
+<script><?= $site['boot'] ?></script>
+<script src="<?= getSafeText($site['js']) ?>" defer></script>
+<?php foreach ($page['ld'] as $data): ?>
+<script type="application/ld+json"><?= $data ?></script>
+<?php endforeach ?>
+</head>
+<body>
+<a class="sl-skip" href="#main">Skip to content</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><?= getIconHtml('list') ?></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
+      <?= getIconHtml('search') ?><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+    </button>
+    <div class="sl-tools">
+<?php include __DIR__.'/tools.php' ?>
+    </div>
+  </div>
+</header>
+<?php if ($page['band'] !== ''): ?>
+<section class="sl-band<?= $page['kind'] === 'home' ? ' sl-band-home' : '' ?>" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title"><?= getSafeText($page['band']) ?></p>
+    <p class="sl-band-note"><?= getSafeText($site['version'].' '.$site['code']) ?></p>
+  </div>
+</section>
+<?php endif ?>
+<div class="sl-page<?= $page['kind'] === 'doc' ? '' : ' sl-page-solo' ?>">
+  <nav class="sl-side" id="sl-side" aria-label="Documentation">
+<?php foreach ($page['nav'] as $group): ?>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><?= getIconHtml($group['icon']) ?><?= getSafeText($group['title']) ?></p>
+      <ul class="sl-nav-list">
+<?php foreach ($group['items'] as $item): ?>
+        <li><a href="<?= getSafeText($item['url']) ?>"<?= $item['here'] ? ' aria-current="page"' : '' ?>><?= getSafeText($item['label']) ?></a></li>
+<?php endforeach ?>
+      </ul>
+    </div>
+<?php endforeach ?>
+    <div class="sl-side-more">
+<?php include __DIR__.'/tools.php' ?>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+<?php if ($page['kind'] === 'doc'): ?>
+  <main class="sl-main" id="main">
+    <article class="sl-doc<?= $page['toc'] === [] ? ' sl-doc-solo' : '' ?>">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Breadcrumbs">
+          <ol>
+<?php foreach ($page['crumbs'] as $item): ?>
+<?php if ($item['url'] !== ''): ?>
+            <li><a href="<?= getSafeText($item['url']) ?>"><?= getSafeText($item['label']) ?></a></li>
+<?php else: ?>
+            <li aria-current="page"><?= getSafeText($item['label']) ?></li>
+<?php endif ?>
+<?php endforeach ?>
+          </ol>
+        </nav>
+        <h1><?= getSafeText($page['title']) ?></h1>
+<?php if ($page['lead'] !== ''): ?>
+        <p class="sl-lead"><?= $page['lead'] ?></p>
+<?php endif ?>
+<?php if ($page['pills'] !== []): ?>
+        <ul class="sl-meta">
+<?php foreach ($page['pills'] as $num => $item): ?>
+          <li><span class="sl-pill<?= $num === 0 ? ' sl-pill-main' : '' ?>"><?= getSafeText($item) ?></span></li>
+<?php endforeach ?>
+        </ul>
+<?php endif ?>
+      </header>
+<?php if ($page['toc'] !== []): ?>
+      <nav class="sl-toc" aria-label="On this page" data-parts="<?= count($page['toc']) ?>">
+        <details open>
+          <summary>On this page <span class="sl-toc-count">01 / <?= sprintf('%02d', count($page['toc'])) ?></span></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+<?php foreach ($page['toc'] as $num => $item): ?>
+            <li><a href="#<?= getSafeText($item['id']) ?>" data-part="<?= $num + 1 ?>"><?= getSafeText($item['label']) ?></a>
+<?php if ($item['subs'] !== []): ?>
+              <ol>
+<?php foreach ($item['subs'] as $sub): ?>
+                <li><a href="#<?= getSafeText($sub['id']) ?>" data-part="<?= $num + 1 ?>"><?= getSafeText($sub['label']) ?></a></li>
+<?php endforeach ?>
+              </ol>
+<?php endif ?>
+            </li>
+<?php endforeach ?>
+          </ol>
+        </details>
+      </nav>
+<?php endif ?>
+      <div class="sl-prose">
+<?= $page['body'] ?>
+      </div>
+      <footer class="sl-doc-foot">
+<?php if ($page['prev'] !== [] || $page['next'] !== []): ?>
+        <nav class="sl-pager" aria-label="Previous and next page">
+<?php if ($page['prev'] !== []): ?>
+          <a class="sl-pager-prev" href="<?= getSafeText($page['prev']['url']) ?>" rel="prev">
+            <small>Previous</small><b><?= getSafeText($page['prev']['label']) ?></b>
+          </a>
+<?php endif ?>
+<?php if ($page['next'] !== []): ?>
+          <a class="sl-pager-next" href="<?= getSafeText($page['next']['url']) ?>" rel="next">
+            <small>Next</small><b><?= getSafeText($page['next']['label']) ?></b>
+          </a>
+<?php endif ?>
+        </nav>
+<?php endif ?>
+        <div class="sl-help">
+          <p>Something unclear? Ask in <a href="<?= getSafeText($site['talk']) ?>">GitHub Discussions</a>.</p>
+<?php if ($page['edit'] !== ''): ?>
+          <a href="<?= getSafeText($page['edit']) ?>"><?= getIconHtml('pencil-square') ?>Suggest an edit</a>
+<?php endif ?>
+        </div>
+      </footer>
+    </article>
+  </main>
+<?php else: ?>
+  <main class="sl-home-main" id="main">
+<?= $page['body'] ?>
+  </main>
+<?php endif ?>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+      <p>A free, open source system for building websites and running them in the browser.</p>
+    </div>
+<?php foreach ($site['foot'] as $group): ?>
+    <div>
+      <h2><?= getSafeText($group['title']) ?></h2>
+      <ul>
+<?php foreach ($group['links'] as $item): ?>
+        <li><a href="<?= getSafeText($item['url']) ?>"><?= isset($item['icon']) ? getIconHtml($item['icon']) : '' ?><?= getSafeText($item['label']) ?></a></li>
+<?php endforeach ?>
+      </ul>
+    </div>
+<?php endforeach ?>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–<?= getSafeText($site['year']) ?> SLAED. Released under the MIT License.</p>
+      <p>Documentation for SLAED CMS <?= getSafeText($site['version'].' «'.$site['code'].'»') ?></p>
+    </div>
+  </div>
+</footer>
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="<?= getSafeText($site['index']) ?>">
+  <div class="sl-search-bar">
+    <?= getIconHtml('search') ?>
+    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><?= getIconHtml('x-lg') ?></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
+    data-fail="The search could not load. Check your connection and try again."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Results"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+    <span><kbd>Enter</kbd> Open</span>
+    <span><kbd>Esc</kbd> Close</span>
+    <a class="sl-search-more" href="/search.html">Search page</a>
+  </div>
+</dialog>
+</body>
+</html>

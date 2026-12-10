@@ -1,0 +1,80 @@
+<!--
+title: Forum
+nav: Forum
+head: SLAED CMS forum: sections, rights and moderation
+description: Run the forum of SLAED CMS: create sections in Categories, give rights to groups, moderate topics on the site, use a trash forum and set the forum preferences.
+summary: Sections and their seven rights, moderation on the site, the trash forum, quick edits and the preferences.
+lead: The forum has two levels. The panel holds the structure and the preferences. Moderation happens on the forum itself, right next to the topics.
+icon: chat-square-text
+keys: forum, message board, community, topics, moderators, forum rights, sticky topic, announcement, trash, quick reply
+-->
+<h2>Sections and rights</h2>
+<p>The sections of the forum are categories. Create them in <a href="/categories.html">Categories</a>, with subsections as deep as you need, such as Web development › CSS.</p>
+<p>Each section has seven rights, given to groups:</p>
+<table>
+  <thead><tr><th>Right</th><th>Lets a member</th></tr></thead>
+  <tbody>
+    <tr><td>May look</td><td>see the section and its list of topics</td></tr>
+    <tr><td>May read</td><td>open the topics</td></tr>
+    <tr><td>May create</td><td>start new topics</td></tr>
+    <tr><td>May reply</td><td>reply in topics</td></tr>
+    <tr><td>May edit</td><td>edit their own posts</td></tr>
+    <tr><td>May delete</td><td>delete their own posts</td></tr>
+    <tr><td>May moderate</td><td>moderate the section</td></tr>
+  </tbody>
+</table>
+<p>Under the list of topics the forum tells each visitor what they may do there.</p>
+<h3>Add moderators</h3>
+<ol class="sl-steps">
+  <li><p>Create a group for moderators in <a href="/user-groups.html">Groups</a>.</p></li>
+  <li><p>Add the users to the group.</p></li>
+  <li><p>In <a href="/categories.html#forum">Categories</a>, give this group the right to moderate the sections.</p></li>
+</ol>
+
+<h2>The list of sections</h2>
+<p>The tab <ui>Home</ui> lists every section with its topics, posts and state. <ui>Synchronization</ui> recounts the totals of all sections and the replies of every topic. It writes only what differs, and says so: <ui>Forum totals agree with its topics and messages.</ui></p>
+<p>Run it after you delete many posts at once or restore a backup.</p>
+
+<h2>Moderate topics</h2>
+<p>Moderation happens on the forum, not in the panel. A moderator sees a line of actions under the list of topics. Tick the topics, choose an action and press <b>OK</b>.</p>
+<table>
+  <thead><tr><th>Action</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Close to the verification of the</ui></td><td>Hidden from users. Only moderators see it.</td></tr>
+    <tr><td><ui>Fully close</ui></td><td>Shown in the list, but closed for reading and replies.</td></tr>
+    <tr><td><ui>Open for reading only</ui></td><td>Users read, but cannot reply.</td></tr>
+    <tr><td><ui>Open for reading and publishing</ui></td><td>The usual state.</td></tr>
+    <tr><td><ui>Set the status of an important</ui></td><td>Above the usual topics.</td></tr>
+    <tr><td><ui>Set the status of announcements</ui></td><td>On top of all topics.</td></tr>
+    <tr><td><ui>Move into the category of</ui></td><td>Moves the topic with all replies to another section.</td></tr>
+  </tbody>
+</table>
+<p>A topic with a publication date in the future stays hidden until then. The moderator sees it with the mark <ui>Programmed topic</ui>.</p>
+<h3>Posts of guests</h3>
+<p>Where guests may create or reply, the preferences decide: <ui>With control of moderator</ui> hides a post of a guest until a moderator opens it, <ui>Without control by moderator</ui> publishes it at once.</p>
+<h3>Edit and delete posts</h3>
+<p>The menu of a post offers <ui>Quick editing</ui>, <ui>Full editing</ui> and deleting. Quick editing turns the text into an editor right there. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> saves, <kbd>Esc</kbd> goes back.</p>
+<ul>
+  <li>A moderator edits any post of their section, also in a closed topic.</li>
+  <li>An author edits their own post with the right <b>May edit</b>, while the topic is open.</li>
+  <li>If someone else changed the post meanwhile, the save asks before it replaces that text.</li>
+</ul>
+<h3>The trash forum</h3>
+<p>Choose a section in <ui>The forum is used as a basket</ui>. A deleted topic then moves there with all its replies, and you can still bring it back. Without a trash forum, deleting is final, and the address of the topic answers 410.</p>
+
+<h2>Preferences</h2>
+<table>
+  <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Number of topics per page</ui></td><td>The page of the list of topics, 50 after the installation</td></tr>
+    <tr><td><ui>The minimum number of messages in a popular topic</ui></td><td>From this number a topic gets the mark <ui>A popular topic</ui></td></tr>
+    <tr><td><ui>As much as possible admissible quantity of signs in a word</ui></td><td>A filter of spam: a post with a longer word is refused. 0 turns it off.</td></tr>
+    <tr><td><ui>Entries per page of the site</ui></td><td>Posts on a page of a topic. Empty takes the number of the site.</td></tr>
+    <tr><td>Sorting</td><td><ui>Ascending</ui> puts old posts on top, <ui>Descending</ui> the new ones</td></tr>
+    <tr><td><ui>Allow the publication, editing and deleting of messages and topics on the forum?</ui></td><td>Off closes posting, editing and deleting for everyone, moderators too</td></tr>
+    <tr><td><ui>Activate the quick reply form?</ui></td><td>A reply field under the posts of a topic</td></tr>
+    <tr><td><ui>Show the date of the last edit for messages?</ui></td><td>Moderators always see it</td></tr>
+    <tr><td><ui>Notify the authors of the topics of the forum about new messages?</ui></td><td>The author of a topic gets an e-mail about each reply, if their profile allows it</td></tr>
+  </tbody>
+</table>
+<p>The window <ui>User buttons</ui> adds items to the menu of an author: a private message, the profile and their website.</p>
