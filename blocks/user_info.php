@@ -40,7 +40,7 @@ if (is_user()) {
                 continue;
             }
             if (!$pnt->active) continue;
-            if ($gpts <= $points) {
+            if ($points > 0 && $gpts <= $points) {
                 $rank = $name;
                 if ($gname === '') {
                     $grank = $grimg;

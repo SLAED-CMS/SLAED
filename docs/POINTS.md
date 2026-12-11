@@ -92,6 +92,8 @@ aggregate.
 - The visibility of points in the interface (`blocks/user_info.php`, profile, user lists, `getUserTip()`,
   `getUserLevelData()`, the window of the rules and the window «Ваше место» of `modules/users`) follows `Point::$active`: `points.active = '1'`
   of a configuration that passed its check behind the mark `update.points`, so a closed class shows no points.
+  The groups by points follow it as well: a closed class leaves only the special groups in `modules/users`, beside the authors of
+  the forum and of comments, and in the card and the pane of private messages.
 
 ### Limits
 
@@ -338,7 +340,7 @@ Every call site of `addEvent()`/`getEventId()` in the tree. "Never" means the aw
 | Action | Scope | Source, data | Owner | Moment | Compensation |
 |---|---|---|---|---|---|
 | `publish` | `node.<type>` | `node:<id>` | `NodeService::setPublishJob()` from `addNode()`, `updateNode()`, `updateNodeStatus()`; `setPublishDue()` from `updateNodePublishList()` | First Published state with a reached date, in the write's transaction; a future date is awarded when the scheduler job `nodepublish` delivers it. Recipient: the registered author. | `deleteNode()`, in the delete transaction; a failed compensation fails the delete |
-| `publish` | `forum.topic` | `topic:<id>`, `mid` topic id | `modules/forum/index.php` `send()` | Registered author creates a visible topic, or a moderator edit makes a hidden one visible | Final `delete()` of the topic |
+| `publish` | `forum.topic` | `topic:<id>`, `mid` topic id | `modules/forum/index.php` `send()`, `move()` | Registered author creates a visible topic, or a moderator edit or the moderator bar makes a hidden one visible | Final `delete()` of the topic |
 | `comment` | `forum.topic` | `post:<id>`, `mid` topic id | `modules/forum/index.php` `send()` | Registered author creates a visible post, or a moderator edit makes a hidden one visible | Final `delete()` of the post or of its topic |
 | `comment` | `account`, `voting`, `node.<type>` | `comment:<id>`, `mid` target id | `Comment::addComment()`, `Comment::setStatus()` via `updateTargetPoints()` | The comment first becomes visible: added published, or approved | `Comment::deleteComment()`, `Comment::deleteTarget()` |
 | `view` | `node.<type>` | `node:<id>` | `NodeService::updateNodeViews()` | Counted view by a registered reader, once per material | Never |

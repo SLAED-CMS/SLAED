@@ -949,7 +949,8 @@ class Comment {
         $sql = 'SELECT u.id, u.name, u.rank, u.email, u.website, u.avatar, u.regdate, u.origin, u.sig, u.viewmail, u.points, u.warnings, u.gender, u.votes, u.tvotes,'
             .' g.name AS gnam, g.rank AS grnk, g.color AS gclr, r.path FROM '.PREFIX_DB.'_users AS u'
             .' LEFT JOIN '.PREFIX_DB.'_routes AS r ON r.kind = \'user\' AND r.oid = u.id AND r.cur = 1'
-            .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points > 0 AND u.points >= g.points))'
+            .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id)'
+            .($this->pnt->active ? ' OR (g.extra != 1 AND u.points > 0 AND u.points >= g.points)' : '').')'
             .' WHERE u.id IN ('.implode(', ', $keys).') ORDER BY g.extra ASC, g.points ASC';
         $out = [];
         foreach ($this->db->getSqlRows($this->db->getSqlQuery($sql, $pars)) ?: [] as $row) {

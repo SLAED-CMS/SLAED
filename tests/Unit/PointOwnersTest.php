@@ -23,7 +23,7 @@ final class PointOwnersTest extends TestCase
         'modules/account/index.php' => ["addEvent('register', 'account', 'user:'.\$nuid,", "addEvent('login', 'account', 'day:'.gmdate('Ymd'),"],
         'modules/contact/index.php' => ["addEvent('message', 'contact', 'req:'.bin2hex(random_bytes(16)),"],
         'modules/forum/index.php' => [
-            "addEvent('comment', 'forum.topic', 'post:'.\$lpid,", "addEvent('publish', 'forum.topic', 'topic:'.\$lpid,",
+            "addEvent('comment', 'forum.topic', 'post:'.\$lpid,", "addEvent('publish', 'forum.topic', 'topic:'.\$lpid,", "addEvent('publish', 'forum.topic', 'topic:'.\$topic,",
             "getEventId(\$act, 'forum.topic', (\$pid ? 'post:' : 'topic:').\$id,", "getEventId('comment', 'forum.topic', 'post:'.\$id,",
             "addEvent(\$act, 'forum.topic', 'reverse:'.\$rid,",
         ],
@@ -184,7 +184,8 @@ final class PointOwnersTest extends TestCase
             if ($path === 'admin/modules/groups.php') continue;
             $this->assertStringNotContainsString("\$conf['points']['active']", $code, $path.' shows points by the stored switch');
         }
-        foreach (['core/helpers.php', 'core/user.php', 'modules/account/index.php', 'modules/users/index.php', 'blocks/user_info.php'] as $path) {
+        $show = ['core/helpers.php', 'core/system.php', 'core/user.php', 'modules/account/index.php', 'modules/forum/index.php', 'modules/users/index.php', 'blocks/user_info.php'];
+        foreach ($show as $path) {
             $this->assertStringContainsString('$pnt->active', (string)file_get_contents($this->getRoot().'/'.$path), $path);
         }
     }

@@ -85,7 +85,7 @@ If you leave a changed form by a tab, by the button "Cancel" or by closing the p
 
 ## 3. Points (the scoring system)
 
-The tab "Points" manages the common scoring of the site. At the top, in the window **Points**, stands the switch **Enable counting of user points?**. With "No", ordinary awards stop, and the balance, the page of rules and the column of points in the list of users leave the site. The rank and the color of the steps of the ladder are not shown on the site either, and special groups show as usual. Cancelling awards already given and manual corrections of the administrator keep working.
+The tab "Points" manages the common scoring of the site. At the top, in the window **Points**, stands the switch **Enable counting of user points?**. With "No", ordinary awards stop, and the balance, the page of rules and the column of points in the list of users leave the site. The rank and the color of the steps of the ladder are not shown on the site either, and special groups show as usual. Access by the steps stays. A module, a category and the submission of Node content let a member in by the points reached before the switch was turned off. Cancelling awards already given and manual corrections of the administrator keep working.
 
 Below is the table of the actions that earn points. Each action has three numbers:
 

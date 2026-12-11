@@ -420,7 +420,7 @@ function forum(): void {
 
 # A removal is submitted, never followed: a link would delete on a prefetch and carry its token through history and logs
 function view(): void {
-    global $db, $conf, $tpl, $prs;
+    global $db, $conf, $tpl, $prs, $pnt;
     $rows = [];
     $where = [];
     $users = [];
@@ -555,7 +555,7 @@ function view(): void {
             $query = $db->getSqlQuery(
                 'SELECT u.id, u.name, u.rank, u.email, u.website, u.avatar, u.regdate, u.origin, u.sig, u.viewmail, u.points, u.warnings, u.gender, u.votes, u.tvotes, g.name,'
                     .' g.rank, g.color, r.path FROM '.PREFIX_DB.'_users AS u LEFT JOIN '.PREFIX_DB.'_routes AS r ON r.kind = \'user\' AND r.oid = u.id AND r.cur = 1'
-                    .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra=1 AND u.grp=g.id) OR (g.extra!=1 AND u.points>=g.points))'
+                    .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra=1 AND u.grp=g.id)'.($pnt->active ? ' OR (g.extra!=1 AND u.points>0 AND u.points>=g.points)' : '').')'
                     .' WHERE u.id IN ('.implode(', ', $where).') ORDER BY g.extra ASC, g.points ASC'
             );
             while ([
@@ -827,7 +827,7 @@ function quickreply(int|string|null $id, int|string|null $catid, string $subject
 
 # A moderator acts only on the topics stored in the category they moderate, whatever else the form lists
 function move(): void {
-    global $db, $conf;
+    global $db, $conf, $pnt;
     if (!checkSitePost('forum')) setRedirect(getSeoUrl(['name' => $conf['name']]), false, 302, _TOKENMISS, true);
     $cat = getVar('post', 'cat', 'num');
     $catid = $cat;
@@ -843,9 +843,11 @@ function move(): void {
         $move = (is_numeric($tmove[0])) ? (int)$tmove : (int)substr($tmove, 1);
         if ($ismod && is_array($id) && $tmove[0]) {
             foreach ($id as $val) {
-                if ((int)$val && getForumPlace((int)$val)['cid'] === (int)$catid) {
+                ['cid' => $fcid, 'topic' => $topic, 'uid' => $fuid, 'status' => $fwas] = getForumPlace((int)$val);
+                if ((int)$val && $fcid === (int)$catid) {
                     if ($tmove[0] == 's') {
                         $db->getSqlQuery('UPDATE '.PREFIX_DB.'_forum SET status = :tmove WHERE id = :val', ['tmove' => $move, 'val' => $val]);
+                        if ($topic === (int)$val && $fuid && $move && !$fwas) $pnt->addEvent('publish', 'forum.topic', 'topic:'.$topic, $fuid, ['mid' => $topic]);
                         setForumLast((int)$catid, (int)$val);
                     } elseif ($tmove[0] == 'd') {
                         delete($val);

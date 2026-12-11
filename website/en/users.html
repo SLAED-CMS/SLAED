@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=223dd8d4">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Users","description":"Manage user accounts in SLAED CMS: search and filter, add users, points and warnings, registration rules, avatars and sign-in with Google or Microsoft.","url":"https://slaed.info/users.html","inLanguage":"en","dateModified":"2026-12-11T12:35:01+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Users","description":"Manage user accounts in SLAED CMS: search and filter, add users, points and warnings, registration rules, avatars and sign-in with Google or Microsoft.","url":"https://slaed.info/users.html","inLanguage":"en","dateModified":"2026-12-11T20:18:50+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Users"}]}</script>
 </head>
 <body>
@@ -312,7 +312,7 @@
   <li>A signed-in member sees the window <span class="sl-ui"><span>Your place</span></span>: their place, their points and the points they need for the next group.</li>
 </ul>
 <p>The addresses <code>/users/rules</code> and <code>/users/stats</code> open the page with that window open.</p>
-<p>The ladder comes from <a href="/user-groups.html">User groups</a>. With <span class="sl-ui"><span>Enable counting of user points?</span></span> off, the page hides the points and the windows <span class="sl-ui"><span>Rules</span></span> and <span class="sl-ui"><span>Your place</span></span>. A page holds as many members as <span class="sl-ui"><span>Entries per page of the site</span></span> in <a href="/configuration.html#lists-and-live-blocks">Configuration</a>.</p>
+<p>The ladder comes from <a href="/user-groups.html">User groups</a>. With <span class="sl-ui"><span>Enable counting of user points?</span></span> off, the page hides the points and the windows <span class="sl-ui"><span>Rules</span></span> and <span class="sl-ui"><span>Your place</span></span>. The ladder goes too. <span class="sl-ui"><span>Group</span></span> and the view <span class="sl-ui"><span>Steps</span></span> disappear, and <span class="sl-ui"><span>Statistics</span></span> counts only the special groups. Only a special group gives a member a rank and a color. A page holds as many members as <span class="sl-ui"><span>Entries per page of the site</span></span> in <a href="/configuration.html#lists-and-live-blocks">Configuration</a>.</p>
       </div>
       <footer class="sl-doc-foot">
         <nav class="sl-pager" aria-label="Previous and next page">
@@ -466,7 +466,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=3539bd6d">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=b5f1201a">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

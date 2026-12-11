@@ -983,7 +983,7 @@ function getPrivateMessageView(string|array $stop = '', string $info = '', int $
 
 # Render one private message column: a mailbox for typ 1-3, a message or compose for 4, the empty pane for 0; the bulk controls reach the selection form by name, not nesting
 function getPrivateMessagePane(string|array $stop, string $info, int $typ, array $view): string {
-    global $db, $user, $conf, $tpl, $prs, $prv;
+    global $db, $user, $conf, $tpl, $prs, $prv, $pnt;
     if (!is_user() || !$conf['privat']['act']) return $tpl->getHtmlFrag('alert', ['text' => _ERROR, 'meta' => '', 'type' => 'warn', 'is_warn' => true]);
     if ($typ < 0) $typ = getVar('req', 'typ', 'num', 0);
     $uid = intval($user[0]);
@@ -1085,7 +1085,8 @@ function getPrivateMessagePane(string|array $stop, string $info, int $typ, array
         }
         $sql = 'SELECT u.id, u.name, u.avatar, u.website, u.sig, g.name AS gname, g.color AS gcolor, r.path FROM '.PREFIX_DB.'_users AS u'
             .' LEFT JOIN '.PREFIX_DB.'_routes AS r ON r.kind = \'user\' AND r.oid = u.id AND r.cur = 1'
-            .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points > 0 AND u.points >= g.points))'
+            .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id)'
+            .($pnt->active ? ' OR (g.extra != 1 AND u.points > 0 AND u.points >= g.points)' : '').')'
             .' WHERE u.id = :pid ORDER BY g.extra DESC, g.points DESC';
         $mate = $db->getSqlRow($db->getSqlQuery($sql, ['pid' => $view['partner']])) ?: [];
         $pname = (string)($mate['name'] ?? '');

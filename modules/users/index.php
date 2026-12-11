@@ -78,7 +78,7 @@ function getUsersGroups(array $steps, array $specs, string $name): array {
     return $rows;
 }
 
-# The place of the reader and his way to the next step, empty for a guest; the place counts the members above him in the order of the list
+# The place of the reader in the order of the list and his way to the next step, empty for a guest; a step of the threshold 0 is reached with the first point
 function getUsersMine(array $steps, int $total): array {
     global $db;
     $info = getUserInfo();
@@ -89,11 +89,11 @@ function getUsersMine(array $steps, int $total): array {
     $base = 0;
     $next = [];
     foreach ($steps as $one) {
-        if ($one['from'] <= $pts) $base = $one['from'];
-        if ($one['from'] > $pts && !$next) $next = $one;
+        if (max(1, $one['from']) <= $pts) $base = $one['from'];
+        if (max(1, $one['from']) > $pts && !$next) $next = $one;
     }
     $part = $next ? min(99, intdiv(($pts - $base) * 100, max(1, $next['from'] - $base))) : 100;
-    $gap = $next ? $next['from'] - $pts : 0;
+    $gap = $next ? max(1, $next['from']) - $pts : 0;
     return ['icon' => 'person-check', 'title' => _USERS_MINE, 'level' => 2, 'part' => $part,
         'note' => $next ? sprintf(_USERS_NEXT, $next['name'], sprintf(getPluralForm($gap, _USERS_PTS), filterDecimal($gap, 0))) : _USERS_TOPSTEP,
         'chips' => [['tone' => 'neutral', 'icon' => 'hash', 'label' => sprintf(_NUMOF, filterDecimal((int)$place, 0), filterDecimal($total, 0)), 'title' => _USERS_PLACE],
@@ -117,6 +117,7 @@ function users(string $open = ''): void {
     $part = strtolower($_SERVER['HTTP_HX_REQUEST'] ?? '') === 'true';
     header('Vary: HX-Request');
     [$steps, $specs, $total] = getUsersLadder();
+    if (!$pnt->active) $steps = [];
     if ($total < 0) [$total] = $db->getSqlRow($db->getSqlQuery('SELECT COUNT(*) FROM '.PREFIX_DB.'_users'));
     $pick = [];
     foreach ($steps as $i => $one) if ($one['id'] === $grp) $pick = $one + (isset($steps[$i + 1]) ? ['till' => $steps[$i + 1]['from']] : []);
@@ -124,7 +125,8 @@ function users(string $open = ''): void {
     $base = ['name' => $name] + ($find !== '' ? ['find' => rawurlencode($find)] : []) + ($pick ? ['grp' => $grp] : []);
     $turn = static fn(string $one, string $to): array => ($one === 'points' && $to === 'desc') ? [] : ['order' => $one, 'dir' => $to];
     $link = static fn(int $i): array => ['href' => getSeoUrl($base + $turn($key, $way) + ($i > 1 ? ['page' => $i] : []))];
-    $views = ['podium', 'cards', 'steps'];
+    $looks = ['podium' => [_USERS_VPODIUM, 'trophy'], 'cards' => [_USERS_VCARDS, 'person-vcard']] + ($pnt->active ? ['steps' => [_USERS_VSTEPS, 'bar-chart-steps']] : []);
+    $views = array_keys($looks);
     if (strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         $look = getVar('post', 'view', 'var', '');
         if (checkSitePost('users') && in_array($look, $views, true)) setCookies('view-'.$name, time() + 31536000, $look);
@@ -154,7 +156,7 @@ function users(string $open = ''): void {
     while ($row = $db->getSqlRow($res)) {
         [$uid, $nick, $ava, $site, $reg, $from, $last, $pts, $ip, $gname, $grank, $gcolor, $path, $spot] = $row;
         $step = [];
-        foreach ($steps as $one) if ($one['from'] <= $pts) $step = $one;
+        foreach ($steps as $one) if (max(1, $one['from']) <= $pts) $step = $one;
         $place = $plain ? $off + count($rows) + 1 : (int)$spot;
         $tips = [['label' => _REG, 'value_text' => format_time($reg, _TIMESTRING), 'has_value_text' => true],
             ['label' => _LAST_VISIT, 'value_text' => format_time($last, _TIMESTRING), 'has_value_text' => true]];
@@ -193,7 +195,6 @@ function users(string $open = ''): void {
     foreach ($names as $one => [$label, $icon]) $sorts[] = ['href' => getSeoUrl($base + $turn($one, ($one === $key) ? $way : $ways[$one])), 'label' => $label, 'icon_name' => $icon,
         'is_current' => $one === $key];
     $cells = [];
-    $looks = ['podium' => [_USERS_VPODIUM, 'trophy'], 'cards' => [_USERS_VCARDS, 'person-vcard'], 'steps' => [_USERS_VSTEPS, 'bar-chart-steps']];
     foreach ($looks as $one => [$label, $icon]) $cells[] = ['key' => $one, 'title' => $label, 'icon_name' => $icon, 'is_now' => $one === $look];
     $keep = [];
     foreach (($pick ? ['grp' => $grp] : []) + $turn($key, $way) as $one => $val) $keep[] = ['name' => $one, 'value' => $val];

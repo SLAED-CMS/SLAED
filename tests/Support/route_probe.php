@@ -34,6 +34,7 @@
 # The argument master runs the module master: its panel, master/check and master/file over its inbox/; its child masterext runs the two jobs of the master
 # The argument blocks runs the zones of a type and of a page, the expired, lost, gone and free blocks, the free tag of a writer, the order, the term and the title of a save
 # The argument mailing runs the form of a mailing and its launch in the panel: the draft, the edit, the launch and the campaigns that take neither
+# The argument ladder runs the groups by points: no step of the threshold 0 at 0 points, the ladder of points switched off, a topic approved from the moderator bar
 # The argument refuse runs the refusals: a contact message past its room, a number field of the settings forms and the status of the pages of setExit()
 # The argument loose runs the loose ends of the live test: a journal page past the last, a legacy name in the file window, a forged moderation and forms of the panel
 # The argument gate runs the closed site of a code newer than its step mark: every entry at 503, the light mode of the panel, its login and steps, then the notices and settings
@@ -4670,6 +4671,91 @@ function getRouteHome(string $work): array {
     return $out;
 }
 
+# StepZero of the threshold 0, StepTen of 10 and the special SpecClub of anna paint rings of their own; only clara has points, and the topic 811 of helper waits for the bar
+function addRouteLadderRows(PDO $pdo): void {
+    $pre = RPREF.'_';
+    $pdo->exec('UPDATE '.$pre.'groups SET name = \'SpecClub\', color = \'#333333\' WHERE id = 1');
+    $pdo->exec('INSERT INTO '.$pre.'groups (id, name, intro, points, extra, `rank`, color) VALUES (2, \'StepZero\', \'\', 0, 0, \'star-fill:1:5:#111111\', \'#111111\'),'
+        .' (3, \'StepTen\', \'\', 10, 0, \'star-fill:2:5:#222222\', \'#222222\')');
+    $pdo->exec('UPDATE '.$pre.'users SET points = 15 WHERE id = 4');
+    $pdo->exec('INSERT INTO '.$pre.'categories (id, modul, title, intro, pview, pread, ppost, preply, pedit, pdelete, pmod, lang) VALUES'
+        .' (6, \'forum\', \'Open\', \'\', \'0|0\', \'0|0\', \'1|0\', \'1|0\', \'1|0\', \'1|0\', \'3|0\', \'\')');
+    $st = $pdo->prepare('INSERT INTO '.$pre.'forum (id, pid, cid, uid, name, title, time, body, field, luid, lname, ltime, status)'
+        .' VALUES (?, ?, 6, ?, ?, ?, ?, ?, \'\', ?, ?, ?, ?)');
+    $posts = [[801, 0, 3, 'boris', '2026-01-02 10:00:00', 3], [802, 801, 4, 'clara', '2026-01-02 11:00:00', 1], [803, 801, 2, 'anna', '2026-01-02 12:00:00', 1],
+        [811, 0, 5, 'helper', '2026-01-03 10:00:00', 0]];
+    foreach ($posts as [$id, $pid, $uid, $nick, $time, $stat]) $st->execute([$id, $pid, $uid, $nick, 'Ladder topic '.$id, $time, 'Text of '.$id, $uid, $nick, $time, $stat]);
+    $pdo->exec('UPDATE '.$pre.'nodes SET comon = 2 WHERE id = 101');
+    $st = $pdo->prepare('INSERT INTO '.$pre.'comment (cid, modul, time, uid, name, ip, body, status, shown) VALUES (101, \'news\', ?, ?, ?, \'127.0.0.1\', ?, 1, ?)');
+    foreach ([[3, 'boris', '2026-01-04 10:00:00'], [4, 'clara', '2026-01-04 11:00:00'], [2, 'anna', '2026-01-04 12:00:00']] as [$uid, $nick, $time]) {
+        $st->execute([$time, $uid, $nick, 'Comment of '.$nick, $time]);
+    }
+    $pdo->exec('INSERT INTO '.$pre.'privat (id, uidin, uidout, title, body) VALUES (901, 3, 4, \'Ladder note\', \'Text of the note\')');
+    $pdo->exec('INSERT INTO '.$pre.'blocks (id, bkey, title, content, url, bpos, weight, status, refresh, time, lang, bfile, view, expire, action, which, param)'
+        .' VALUES (99, \'\', \'User box\', \'\', \'\', \'r\', 1, 1, 0, 0, \'\', \'user_info.php\', 0, NULL, \'d\', \'all\', \'\')');
+}
+
+# What each place shows of the groups under the current switch of points: the ring colours, the names of the groups and the ladder of /users with its look Steps
+function getRouteLadderLook(): array {
+    $rings = static function (string $html): array {
+        $list = preg_match_all('#--sl-d-ring:(\#[0-9a-f]{6})#', $html, $hit) ? $hit[1] : [];
+        sort($list);
+        return $list;
+    };
+    $names = static fn(string $html): array => array_map(fn(string $one): bool => str_contains($html, $one), ['StepZero', 'StepTen', 'SpecClub']);
+    $box = static fn(string $who): string => preg_match('#class="sl-user-card"(?: style="--sl-d-ring:(\#[0-9a-f]{6})")?#',
+        getRouteReply($who, 'GET', 'index.php?name=forum')['body'], $hit) ? ($hit[1] ?? '') : '?';
+    $head = static fn(string $who): array => ['X-CSRF-TOKEN: '.(preg_match('#<meta name="sl-token" content="([a-f0-9]{64})"#',
+        getRouteReply($who, 'GET', 'index.php?name=forum')['body'], $hit) ? $hit[1] : '')];
+    $list = getRouteReply('', 'GET', 'index.php?name=users')['body'];
+    $mine = getRouteReply('boris', 'GET', 'index.php?name=users')['body'];
+    $topic = getRouteReply('', 'GET', 'index.php?name=forum&op=view&id=801')['body'];
+    $news = getRouteReply('', 'GET', 'index.php?name=news&op=view&id=101')['body'];
+    $card = json_decode(getRouteReply('boris', 'GET', 'index.php?go=1&op=getUserList&rich=1&term=clara', [], $head('boris'))['body'], true);
+    $pane = getRouteReply('boris', 'POST', 'index.php?go=1&op=setPrivateMessageRead', ['id' => '901'], $head('boris'))['body'];
+    return [
+        'list' => [$rings($list), $names($list), str_contains($list, 'name="view" value="steps"'), getRouteReply('', 'GET', 'index.php?name=users&grp=3')['code']],
+        'steps' => preg_match_all('#id="sl-users-step-(\d+)"#', getRouteReply('helper', 'GET', 'index.php?name=users')['body'], $hit) ? $hit[1] : [],
+        'mine' => preg_match('#sl-profile-meter-head"><span>(.*?)</span><b>(\d+)%</b>#s', $mine, $hit) ? [str_contains($hit[1], 'StepZero'), (int)$hit[2]] : [],
+        'topic' => [$rings($topic), $names($topic)],
+        'news' => [$rings($news), $names($news)],
+        'block' => [$box('boris'), $box('clara'), $box('anna')],
+        'card' => is_array($card) ? str_contains((string)($card['card']['group'] ?? ''), 'StepTen') : null,
+        'pane' => [$rings($pane), $names($pane)],
+    ];
+}
+
+# The groups by points over real requests with points on and off, the audience of a mailing to a step, and a waiting topic approved from the moderator bar twice
+function getRouteLadder(PDO $pdo, string $work): array {
+    $pre = RPREF.'_';
+    addRouteLadderRows($pdo);
+    $set = static function (string $on) use ($work): void {
+        $data = require $work.'/config/points.php';
+        $data['points']['active'] = $on;
+        $data['points']['actions']['publish'] = ['points' => '10', 'period' => '0', 'limit' => '0'];
+        setRouteFile($work.'/config/points.php', $data);
+        if (is_file($work.'/config/local.php')) unlink($work.'/config/local.php');
+    };
+    $set('1');
+    $users = getRouteReply('helper', 'GET', 'index.php?name=users')['body'];
+    $view = getRouteReply('helper', 'POST', 'index.php?name=users', ['view' => 'steps', 'token' => getRouteToken($users, 'name="view"')])['code'];
+    $out = ['view' => $view, 'on' => getRouteLadderLook()];
+    $form = getRouteReply('root', 'GET', 'admin.php?name=newsletter&op=add')['body'];
+    $aud = static fn(int $gid): int => preg_match('#<option[^>]*value="group-'.$gid.'"[^>]*>[^<]* - (\d+)</option>#', $form, $hit) ? (int)$hit[1] : -1;
+    $out['audience'] = [$aud(2), $aud(3)];
+    $tok = getRouteToken(getRouteReply('root', 'GET', 'index.php?name=forum&cat=6')['body'], 'move');
+    $move = static fn(string $to): int => getRouteReply('root', 'POST', 'index.php?name=forum', ['op' => 'move', 'cat' => '6', 'id' => ['811'], 'tmove' => $to,
+        'token' => $tok])['code'];
+    $won = static fn(): array => [$pdo->query('SELECT action, scope, source, points FROM '.$pre.'points WHERE uid = 5')->fetchAll(PDO::FETCH_NUM),
+        (int)$pdo->query('SELECT points FROM '.$pre.'users WHERE id = 5')->fetchColumn(), (int)$pdo->query('SELECT status FROM '.$pre.'forum WHERE id = 811')->fetchColumn()];
+    $out['bar'] = [$tok !== '', $move('s3'), $won()];
+    $move('s0');
+    $out['again'] = [$move('s3'), $won()];
+    $set('0');
+    $out['off'] = getRouteLadderLook();
+    return $out;
+}
+
 # The blocks run: docs without side columns, the page About with all four at about-us, and blocks that expire, lost their file, name a page or a gone place, or stand free
 function addRouteBlockConf(PDO $pdo, string $work): void {
     $pre = RPREF.'_';
@@ -5187,6 +5273,8 @@ try {
         $report['runs']['blocks'] = getRouteBlocks($rpdo);
     } elseif (($argv[2] ?? '') === 'home') {
         $report['runs']['home'] = getRouteHome($rwork);
+    } elseif (($argv[2] ?? '') === 'ladder') {
+        $report['runs']['ladder'] = getRouteLadder($rpdo, $rwork);
     } elseif (($argv[2] ?? '') === 'publish') {
         $report['runs']['publish'] = getRoutePublish($rpdo, $rwork);
     } elseif (($argv[2] ?? '') === 'time') {

@@ -3899,7 +3899,7 @@ function getMailAudience(string $audit, string $apar): array {
                 $cond = 'newslet = 1 AND grp = :grp';
                 $pars['grp'] = intval($apar);
             } else {
-                $cond = 'newslet = 1 AND points >= :pts';
+                $cond = 'newslet = 1 AND points > 0 AND points >= :pts';
                 $pars['pts'] = intval($grup['points']);
             }
             break;
@@ -5519,11 +5519,12 @@ function getUserList(): void {
 
 # Answer the recipient card of the private message form for an exact name only; it gives a grade and not numbers, because how full a mailbox is belongs to its owner
 function getUserCardData(string $name): array {
-    global $db, $conf, $prv;
+    global $db, $conf, $prv, $pnt;
     $name = filterText(mb_substr($name, 0, 25));
     if ($name === '' || !is_user() || empty($conf['privat']['act'])) return [];
     $sql = 'SELECT u.id, u.name, u.avatar, u.lastvis, g.name AS gname FROM '.PREFIX_DB.'_users AS u'
-        .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points > 0 AND u.points >= g.points))'
+        .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id)'
+        .($pnt->active ? ' OR (g.extra != 1 AND u.points > 0 AND u.points >= g.points)' : '').')'
         .' WHERE u.name = :name ORDER BY g.extra DESC, g.points DESC LIMIT 1';
     $mate = $db->getSqlRow($db->getSqlQuery($sql, ['name' => $name]));
     if (!$mate) return [];
