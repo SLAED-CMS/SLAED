@@ -388,6 +388,30 @@ function isModGroup(string $name): int {
     return ($points > 0 && $points >= intval($ginfo['points'] ?? 0)) ? 1 : 0;
 }
 
+# Whether this visitor may open a site module: its moderator always, anyone else while it is on and open to all or to the users of its group
+function isModuleOpen(string $name): bool {
+    global $conf;
+    if (is_moder($name)) return true;
+    $mconf = $conf['modules'][$name] ?? [];
+    $view = $mconf['view'] ?? 0;
+    return intval($mconf['active'] ?? 0) && ($view == 0 || ($view == 1 && is_user() && isModGroup($name)));
+}
+
+# The modules marked for the home page in the order of the setting
+function getHomeNames(): array {
+    global $conf;
+    return array_values(array_filter(array_map('trim', explode(',', (string)($conf['module'] ?? ''))), static fn(string $v): bool => $v !== ''));
+}
+
+# The module of the home page: one at random among the marked this visitor may open, else the first marked, whose own answer then refuses or reports it
+function getHomeModule(): string {
+    global $conf;
+    $list = getHomeNames();
+    $open = array_values(array_filter($list, static fn(string $v): bool => isset($conf['node']['types'][$v]) ? isset(getNodeTypeMap()[$v])
+        : (is_file(BASE_DIR.'/modules/'.$v.'/index.php') && isModuleOpen($v))));
+    return $open ? $open[array_rand($open)] : ($list[0] ?? '');
+}
+
 # Fetch the full database record for the currently logged-in user, or an empty array for a guest and for an account that no longer exists
 function getUserInfo(): array {
     global $db, $user;

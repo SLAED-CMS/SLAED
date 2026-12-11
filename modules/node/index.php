@@ -694,7 +694,7 @@ function setNodeList(): void {
         $spot = ($cat ? ['cat' => $cat] : []) + ($num > 1 ? ['page' => $num] : []) + (($arch !== '') ? ['archive' => 1] : []);
         $hkey = ($layout instanceof Layout) ? $layout->getHomeKey() : 0;
         $hslot = $hkey ? $layout->getSlotName($hkey) : '';
-        $front = $home || (($hslot === '') ? trim(explode(',', (string)($conf['module'] ?? ''))[0]) : (string)$hslot) === $type->name;
+        $front = $home || (($hslot === '') ? getHomeNames() === [$type->name] : (string)$hslot === $type->name);
         $seo = ['title' => ($ctitle !== '') ? $ctitle : $title, 'ctitle' => ($ctitle !== '') ? $title : '', 'cid' => $cat, 'kind' => 'collection',
             'robots' => $priv ? 'noindex, nofollow' : ($plain ? '' : 'noindex, follow'),
             'canon' => ($front && !$spot) ? getPublicUrl() : getSeoUrl(['name' => $type->name] + $spot)]

@@ -850,7 +850,7 @@ function getBlocks(string $side, string $fly = ''): void {
         }
         if ($flag == 1) {
             $show = !in_array('flyfix', $where, true) || isBlockShown(array_values(array_diff($where, ['infly'])));
-            if ($show && Layout::isViewShown($view, is_user() > 0, is_moder() > 0)) {
+            if ($show && !checkBlockExpiry($bid, $expire, $action) && Layout::isViewShown($view, is_user() > 0, is_moder() > 0)) {
                 setBlockView($side, $bfile, $title, $content, $bid, $url, $param, (string)$bkey); return;
             }
         }
@@ -860,15 +860,7 @@ function getBlocks(string $side, string $fly = ''): void {
             if ($barr[$i][9] != $side) continue;
             if (isBlockShown($barr[$i][10])) {
                 [$bid, $bkey, $title, $content, $url, $bfile, $view, $expire, $action, $bpos, $where, $param] = $barr[$i];
-                if ($expire && strtotime($expire) < time()) {
-                    if ($action == 'd') {
-                        $db->getSqlQuery('UPDATE '.PREFIX_DB."_blocks SET status = '0', expire = NULL WHERE id = :bid", ['bid' => $bid]);
-                        continue;
-                    } elseif ($action == 'r') {
-                        $db->getSqlQuery('DELETE FROM '.PREFIX_DB.'_blocks WHERE id = :bid', ['bid' => $bid]);
-                        continue;
-                    }
-                }
+                if (checkBlockExpiry($bid, $expire, $action)) continue;
                 switch ($bkey) {
                     case 'admin':
                     echo adminblock();
@@ -883,6 +875,15 @@ function getBlocks(string $side, string $fly = ''): void {
             }
         }
     }
+}
+
+# Take a block past its expiry off the page by its action, d switching it off and r deleting it; a block with neither action stays shown
+function checkBlockExpiry(int $bid, ?string $expire, ?string $action): bool {
+    global $db;
+    if (!$expire || strtotime($expire) >= time() || !in_array($action, ['d', 'r'], true)) return false;
+    $sql = ($action === 'd') ? 'UPDATE '.PREFIX_DB."_blocks SET status = '0', expire = NULL WHERE id = :bid" : 'DELETE FROM '.PREFIX_DB.'_blocks WHERE id = :bid';
+    $db->getSqlQuery($sql, ['bid' => $bid]);
+    return true;
 }
 
 # Read _blocks.which as the columns read it: all or empty everywhere, home on the home page, ihome there and on its pages, the pages by name elsewhere, otricanie turning it

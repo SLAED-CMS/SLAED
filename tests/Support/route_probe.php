@@ -4639,6 +4639,37 @@ function getRoutePage(string $work): array {
     return $out;
 }
 
+# The home page over real requests: a closed module refused as its own address refuses it, one at random among those the visitor may open, a list canonical alone
+function getRouteHome(string $work): array {
+    $set = static function (string $home, array $mods) use ($work): void {
+        setRouteFile($work.'/config/global.php', array_replace(require $work.'/config/global.php', ['module' => $home]));
+        $data = require $work.'/config/modules.php';
+        foreach ($mods as $name => $over) $data['modules'][$name] = array_replace($data['modules'][$name] ?? [], $over);
+        setRouteFile($work.'/config/modules.php', $data);
+        if (is_file($work.'/config/local.php')) unlink($work.'/config/local.php');
+    };
+    $look = static function (string $who): array {
+        $rep = getRouteReply($who, 'GET', '');
+        return [$rep['code'], str_contains($rep['body'], 'name="send"')];
+    };
+    $canon = static fn(): bool => (bool)preg_match('#<link\s+rel="canonical"[^>]*href="https?://[^/"]+/?"#s', getRouteReply('', 'GET', 'index.php?name=news')['body']);
+    $open = ['active' => '1', 'view' => '0'];
+    $set('contact', ['contact' => ['active' => '1', 'view' => '1']]);
+    $out = ['users' => [$look(''), $look('anna')]];
+    $set('contact', ['contact' => ['active' => '0', 'view' => '0']]);
+    $out['off'] = [$look(''), $look('root')];
+    $set('contact,voting', ['contact' => ['active' => '1', 'view' => '1'], 'voting' => $open]);
+    $out['skip'] = array_map(fn(int $i): array => $look(''), range(1, 6));
+    $set('contact,voting', ['contact' => $open, 'voting' => $open]);
+    $seen = array_map(fn(int $i): bool => $look('')[1], range(1, 24));
+    $out['random'] = [in_array(true, $seen, true), in_array(false, $seen, true)];
+    $set('news', []);
+    $out['canon'] = [$canon()];
+    $set('news,docs', []);
+    $out['canon'][] = $canon();
+    return $out;
+}
+
 # The blocks run: docs without side columns, the page About with all four at about-us, and blocks that expire, lost their file, name a page or a gone place, or stand free
 function addRouteBlockConf(PDO $pdo, string $work): void {
     $pre = RPREF.'_';
@@ -4659,9 +4690,9 @@ function addRouteBlockConf(PDO $pdo, string $work): void {
         [93, 'After gone', 'after text', 'c', 2, '', null, 'all'], [94, 'Lost file', '', 'r', 2, 'gone.php', null, 'all'],
         [95, 'Page block', 'page text', 'r', 3, '', null, 'page-10'],
         [96, 'Stray block', 'stray text', 'r', 4, '', null, 'Account,news'], [97, 'Fixed free', 'fixed text', 'r', 5, '', null, 'infly,news,flyfix'],
-        [98, 'Free one', 'free text', 'r', 6, '', null, 'infly,']];
+        [98, 'Free one', 'free text', 'r', 6, '', null, 'infly,'], [91, 'Lapsed free', 'lapsed text', 'c', 3, '', date('Y-m-d H:i:s', time() - 3600), 'infly,']];
     foreach ($rows as $row) $st->execute($row);
-    $pdo->exec('UPDATE '.$pre.'nodes SET body = CONCAT(body, \'\n\n[block=98]\n\n[block=97]\n\n`[block=98]` coded\') WHERE id IN (102, 201)');
+    $pdo->exec('UPDATE '.$pre.'nodes SET body = CONCAT(body, \'\n\n[block=98]\n\n[block=97]\n\n[block=91]\n\n`[block=98]` coded\') WHERE id IN (102, 201)');
 }
 
 # The blocks over real requests: the columns of a type and of a page, the expired block, the lost file, the free blocks in a trusted text, the panel writing order, term and title
@@ -4678,6 +4709,7 @@ function getRouteBlocks(PDO $pdo): array {
         'docs' => [$has($docs, ['right text', 'after text', 'Doc one']), $has($doc, ['right text', 'after text'])],
         'about' => $has($about, ['right text', 'page text', 'after text']), 'root' => $has($boss, ['Lost file']),
         'gone' => [(int)$one('SELECT status FROM '.$pre.'blocks WHERE id = 92'), $one('SELECT expire FROM '.$pre.'blocks WHERE id = 92')],
+        'lapse' => [str_contains($beta, 'lapsed text'), (int)$one('SELECT status FROM '.$pre.'blocks WHERE id = 91'), $one('SELECT expire FROM '.$pre.'blocks WHERE id = 91')],
         'free' => [$has($beta, ['free text', 'fixed text', '[block=98]</code>']), $has($doc, ['free text', 'fixed text'])]];
     $form = getRouteReply('clara', 'GET', 'index.php?name=account&op=edithome')['body'];
     getRouteReply('clara', 'POST', 'index.php?name=account', array_replace(getRoutePairs(getRouteInputs($form, 'savehome')), ['sig' => '[block=98] [usehtml]x[/usehtml] keep',
@@ -5153,6 +5185,8 @@ try {
         $report['runs']['page'] = getRoutePage($rwork);
     } elseif (($argv[2] ?? '') === 'blocks') {
         $report['runs']['blocks'] = getRouteBlocks($rpdo);
+    } elseif (($argv[2] ?? '') === 'home') {
+        $report['runs']['home'] = getRouteHome($rwork);
     } elseif (($argv[2] ?? '') === 'publish') {
         $report['runs']['publish'] = getRoutePublish($rpdo, $rwork);
     } elseif (($argv[2] ?? '') === 'time') {

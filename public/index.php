@@ -107,6 +107,20 @@ if (empty($go)) {
         setFoot();
         exit;
     };
+    # Let a module page through when it exists and this visitor may open the module, else refuse it: users and administrators only in words, even with no page, the rest not found
+    $guard = static function (string $name, string $path) use ($deny): void {
+        global $conf, $db;
+        if (file_exists($path) && isModuleOpen($name)) return;
+        $mconf = $conf['modules'][$name] ?? [];
+        $view = $mconf['view'] ?? 0;
+        if (is_moder($name) || !intval($mconf['active'] ?? 0) || ($view != 1 && $view != 2)) setError(404);
+        if ($view == 2) $deny(_MODULESADMINS);
+        $info = is_user() ? '' : sprintf(_MODULEUSERS, getLoginUrl()).' ';
+        $group = $mconf['group'] ?? 0;
+        $gname = $group ? ($db->getSqlRow($db->getSqlQuery('SELECT name FROM '.PREFIX_DB.'_groups WHERE id = :id', ['id' => $group]))['name'] ?? '') : '';
+        if ($gname) $info .= _ADDITIONALYGRP.': '.htmlspecialchars($gname, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $deny($info ?: _MODULECLOSED);
+    };
     # A page page-<key>: the draft by a valid link, guest=1 as a guest, edit=1 for the builder, else a page with an address; a slot or a module page not written runs as its module
     $pkey = 0;
     $ppath = '';
@@ -153,7 +167,7 @@ if (empty($go)) {
     $hname = '';
     if (!$name) {
         $hslot = $lkey ? $layout->getSlotName($lkey) : '';
-        $hname = ($hslot === '') ? trim(explode(',', (string)($conf['module'] ?? ''))[0]) : (string)$hslot;
+        $hname = ($hslot === '') ? getHomeModule() : (string)$hslot;
     }
     $nname = $name ?: $hname;
     if ($nname === 'node' || isset($conf['node']['types'][$nname])) {
@@ -176,39 +190,12 @@ if (empty($go)) {
         $conf['name'] = $name;
         $module = 1;
         $mconf = $conf['modules'][$name] ?? [];
-        $active = $mconf['active'] ?? 0;
-        $view = $mconf['view'] ?? 0;
         $blocks = (string)($mconf['side'] ?? '');
         $blocks_c = (string)($mconf['top'] ?? '');
         $path = BASE_DIR.'/modules/'.$name.'/'.$file.'.php';
-        if (intval($active) || is_moder($name)) {
-            if ($view == 0 && file_exists($path)) {
-                getLang($name);
-                require_once $path;
-            } elseif (($view == 1 && (is_user() && isModGroup($name)) || is_moder($name)) && file_exists($path)) {
-                getLang($name);
-                require_once $path;
-            } elseif ($view == 1 && !is_moder($name)) {
-                $info = is_user() ? '' : sprintf(_MODULEUSERS, getLoginUrl()).' ';
-                $group = $mconf['group'] ?? 0;
-                $gname = '';
-                if ($group) {
-                    $grp = $db->getSqlRow($db->getSqlQuery('SELECT name FROM '.PREFIX_DB.'_groups WHERE id = :id', ['id' => $group]));
-                    $gname = $grp['name'] ?? '';
-                }
-                if ($gname) $info .= _ADDITIONALYGRP.': '.htmlspecialchars($gname, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-                $deny($info ?: _MODULECLOSED);
-            } elseif ($view == 2 && is_moder($name) && file_exists($path)) {
-                getLang($name);
-                require_once $path;
-            } elseif ($view == 2 && !is_moder($name)) {
-                $deny(_MODULESADMINS);
-            } else {
-                setError(404);
-            }
-        } else {
-            setError(404);
-        }
+        $guard($name, $path);
+        getLang($name);
+        require_once $path;
     } else {
         $home = 1;
         if ($hname === '') {
@@ -224,6 +211,7 @@ if (empty($go)) {
             $blocks_c = (string)($mconf['top'] ?? '');
             $path = BASE_DIR.'/modules/'.$name.'/'.$file.'.php';
             if (file_exists($path)) {
+                $guard($name, $path);
                 getLang($name);
                 require_once $path;
                 exit;

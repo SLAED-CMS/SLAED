@@ -57,6 +57,13 @@ final class BlocksTest extends TestCase
         $this->assertTrue($run['news'][5], 'A block that names a gone place beside news was not shown on news');
     }
 
+    # A free block past its expiry takes its action as a block of a column does: the text loses it and it is switched off with no expiry left
+    #[Test]
+    public function anExpiredFreeBlockSwitchesOff(): void
+    {
+        $this->assertSame([false, 0, null], $this->getRun()['lapse'], 'An expired free block was shown or stayed on');
+    }
+
     # D7: a trusted text prints a free block and a fixed one only where its places allow, code keeps the tag; a writer who is no super administrator loses the tag
     #[Test]
     public function aFreeBlockPrintsInATrustedText(): void
