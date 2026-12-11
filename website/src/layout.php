@@ -169,13 +169,10 @@
         <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
         <p>A free, open source system for building websites and running them in the browser.</p>
       </div>
-      <div class="sl-foot-release">
-        <p>
-          <span class="sl-pill sl-pill-main">Version <?= getSafeText($site['version'].' «'.$site['code'].'»') ?></span>
-          <span class="sl-pill"><?= getSafeText($site['stage']) ?></span>
-        </p>
-        <a class="sl-btn sl-btn-main" href="/installation.html#download"><?= getIconHtml('download') ?>Download <?= getSafeText($site['version']) ?></a>
-      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version <?= getSafeText($site['version'].' «'.$site['code'].'»') ?></span>
+        <span class="sl-pill"><?= getSafeText($site['stage']) ?></span>
+      </p>
       <ul class="sl-foot-social">
 <?php foreach ($site['social'] as $item): ?>
         <li>

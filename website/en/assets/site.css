@@ -1850,19 +1850,13 @@ h3:hover > .sl-anchor,
 }
 
 .sl-foot-release {
-  display: grid;
-  justify-items: start;
-  gap: var(--sl-space-6);
-}
-
-.sl-foot-release p {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sl-space-3);
   margin: 0;
 }
 
-/* The band is dark in both schemes, so its pills and its button take the inverse tokens */
+/* The band is dark in both schemes, so its pills take the inverse tokens */
 .sl-foot .sl-pill {
   border-color: var(--sl-border-inverse);
   color: var(--sl-text-inverse);
@@ -1872,19 +1866,6 @@ h3:hover > .sl-anchor,
   border-color: var(--sl-primary-inverse);
   background: transparent;
   color: var(--sl-primary-inverse);
-}
-
-.sl-foot .sl-btn-main {
-  border-color: var(--sl-primary-inverse);
-  background: var(--sl-primary-inverse);
-  color: var(--sl-bg-inverse);
-}
-
-.sl-foot .sl-btn-main:hover {
-  border-color: #ffffff;
-  background: #ffffff;
-  color: var(--sl-bg-inverse);
-  text-decoration: none;
 }
 
 .sl-foot-social {
