@@ -1920,7 +1920,7 @@ h3:hover > .sl-anchor,
   align-self: end;
 }
 
-/* The tiles of the stack are mono; the colours of the brand lie over them and show on hover, as in aurora */
+/* The tiles of the stack are mono; the colours of the brand lie over them and show on hover and keyboard focus, as in aurora */
 .sl-tiles {
   display: grid;
   grid-template-columns: repeat(6, max-content);
@@ -1932,6 +1932,7 @@ h3:hover > .sl-anchor,
   border: 1px solid var(--sl-border-inverse);
 }
 
+.sl-tiles li > a,
 .sl-tiles img {
   display: block;
 }
@@ -1944,7 +1945,8 @@ h3:hover > .sl-anchor,
   transition: opacity var(--sl-time-base) var(--sl-ease-out);
 }
 
-.sl-tiles li:hover img + img {
+.sl-tiles a:hover img + img,
+.sl-tiles a:focus-visible img + img {
   opacity: 1;
 }
 

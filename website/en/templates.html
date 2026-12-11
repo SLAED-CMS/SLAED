@@ -13,7 +13,7 @@
 <meta property="og:title" content="Templates">
 <meta property="og:description" content="The template syntax of SLAED CMS: output and escaping, constants, conditions, loops, includes, layouts, components, free blocks and the limits of the engine.">
 <meta property="og:url" content="https://slaed.info/templates.html">
-<meta property="og:image" content="https://slaed.info/assets/img/social.png">
+<meta property="og:image" content="https://slaed.info/assets/img/social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SLAED CMS Documentation">
@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=fe8258dd">
+<link rel="stylesheet" href="/assets/site.css?v=223dd8d4">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Templates","description":"The template syntax of SLAED CMS: output and escaping, constants, conditions, loops, includes, layouts, components, free blocks and the limits of the engine.","url":"https://slaed.info/templates.html","inLanguage":"en","dateModified":"2026-12-10T12:43:21+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
@@ -432,29 +432,41 @@
     <div class="sl-foot-tech">
       <h2>Built with</h2>
       <ul class="sl-tiles">
-        <li title="PHP">
-          <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
-          <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
         </li>
-        <li title="MySQL / MariaDB">
-          <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
-          <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
         </li>
-        <li title="htmx">
-          <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
-          <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
         </li>
-        <li title="HTML5">
-          <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
-          <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
         </li>
-        <li title="CSS3">
-          <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
-          <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
         </li>
-        <li title="JavaScript">
-          <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
-          <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
         </li>
       </ul>
     </div>

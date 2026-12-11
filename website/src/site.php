@@ -16,7 +16,7 @@ return [
     'edit' => 'https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/',
     'talk' => 'https://github.com/SLAED-CMS/SLAED/discussions',
     'zip' => 'https://slaed.net/slaed-8.0.0.zip',
-    'social' => '/assets/img/social.png',
+    'social' => '/assets/img/social.jpg',
     'top' => ['installation', 'requirements', 'upgrade', 'first-steps', 'admin-guide', 'creating-modules'],
     'groups' => [
         [
@@ -73,6 +73,11 @@ return [
         ['label' => 'X', 'url' => 'https://x.com/slaed_cms', 'icon' => 'twitter-x'],
     ],
     'tech' => [
-        'php' => 'PHP', 'mysql' => 'MySQL / MariaDB', 'htmx' => 'htmx', 'html5' => 'HTML5', 'css' => 'CSS3', 'javascript' => 'JavaScript',
+        'php' => ['title' => 'PHP', 'url' => 'https://www.php.net/'],
+        'mysql' => ['title' => 'MySQL / MariaDB', 'url' => 'https://mariadb.org/'],
+        'htmx' => ['title' => 'htmx', 'url' => 'https://htmx.org/'],
+        'html5' => ['title' => 'HTML5', 'url' => 'https://developer.mozilla.org/en-US/docs/Web/HTML'],
+        'css' => ['title' => 'CSS3', 'url' => 'https://developer.mozilla.org/en-US/docs/Web/CSS'],
+        'javascript' => ['title' => 'JavaScript', 'url' => 'https://developer.mozilla.org/en-US/docs/Web/JavaScript'],
     ],
 ];

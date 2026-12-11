@@ -202,10 +202,12 @@
     <div class="sl-foot-tech">
       <h2>Built with</h2>
       <ul class="sl-tiles">
-<?php foreach ($site['tech'] as $id => $title): ?>
-        <li title="<?= getSafeText($title) ?>">
-          <img src="/assets/img/tech/<?= getSafeText($id) ?>.svg" alt="<?= getSafeText($title) ?>" width="74" height="74" loading="lazy">
-          <img src="/assets/img/tech/<?= getSafeText($id) ?>-color.svg" alt="" width="74" height="74" loading="lazy">
+<?php foreach ($site['tech'] as $id => $item): ?>
+        <li>
+          <a href="<?= getSafeText($item['url']) ?>" title="<?= getSafeText($item['title']) ?>">
+            <img src="/assets/img/tech/<?= getSafeText($id) ?>.svg" alt="<?= getSafeText($item['title']) ?>" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/<?= getSafeText($id) ?>-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
         </li>
 <?php endforeach ?>
       </ul>
