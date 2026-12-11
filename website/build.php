@@ -383,4 +383,5 @@ function setSiteBuild(): int {
     return $errs === [] ? 0 : 1;
 }
 
+set_error_handler(fn (int $num, string $text, string $file, int $line): never => throw new ErrorException($text, 0, $num, $file, $line));
 exit(setSiteBuild());

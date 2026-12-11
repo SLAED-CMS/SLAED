@@ -174,7 +174,7 @@
         <span class="sl-pill"><?= getSafeText($site['stage']) ?></span>
       </p>
       <ul class="sl-foot-social">
-<?php foreach ($site['social'] as $item): ?>
+<?php foreach ($site['community'] as $item): ?>
         <li>
           <a href="<?= getSafeText($item['url']) ?>" aria-label="<?= getSafeText($item['label']) ?>" title="<?= getSafeText($item['label']) ?>">
             <?= getIconHtml($item['icon']) ?>

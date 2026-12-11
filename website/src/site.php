@@ -66,7 +66,7 @@ return [
             'links' => [['label' => 'slaed.net', 'url' => 'https://slaed.net/'], 'support', 'security-policy', 'eduard-laas', 'privacy-policy'],
         ],
     ],
-    'social' => [
+    'community' => [
         ['label' => 'GitHub', 'url' => 'https://github.com/SLAED-CMS/SLAED', 'icon' => 'github'],
         ['label' => 'GitHub Discussions', 'url' => 'https://github.com/SLAED-CMS/SLAED/discussions', 'icon' => 'chat-dots'],
         ['label' => 'YouTube', 'url' => 'https://www.youtube.com/@SLAED-CMS', 'icon' => 'youtube'],
