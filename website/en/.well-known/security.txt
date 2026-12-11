@@ -1,0 +1,6 @@
+Contact: https://github.com/SLAED-CMS/SLAED/security/advisories/new
+Contact: mailto:info@slaed.net
+Expires: 2027-12-11T00:00:00Z
+Policy: https://slaed.info/security-policy.html
+Preferred-Languages: en
+Canonical: https://slaed.info/.well-known/security.txt

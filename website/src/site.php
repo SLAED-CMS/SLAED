@@ -15,6 +15,7 @@ return [
     'repo' => 'https://github.com/SLAED-CMS/SLAED',
     'edit' => 'https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/',
     'talk' => 'https://github.com/SLAED-CMS/SLAED/discussions',
+    'report' => ['https://github.com/SLAED-CMS/SLAED/security/advisories/new', 'mailto:info@slaed.net'],
     'zip' => 'https://slaed.net/slaed-8.0.0.zip',
     'social' => '/assets/img/social.jpg',
     'top' => ['installation', 'requirements', 'upgrade', 'first-steps', 'admin-guide', 'creating-modules'],

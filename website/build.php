@@ -4,7 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# Builds the documentation site: php website/build.php writes every page, the sitemap, robots.txt and the search index
+# Builds the documentation site: php website/build.php writes every page, the sitemap, robots.txt, security.txt and the search index
 # into website/en, the folder that goes to the server as it is
 
 const DOC_SRC = __DIR__.'/src';
@@ -288,6 +288,15 @@ function setRobotsFile(array $site): void {
     file_put_contents(DOC_OUT.'/robots.txt', "User-agent: *\nAllow: /\n\nSitemap: ".$site['base']."/sitemap.xml\n");
 }
 
+# Write security.txt (RFC 9116): where to report a vulnerability, the policy, and an expiry a year after the build
+function setSecurityFile(array $site): void {
+    $lines = array_map(fn (string $item): string => 'Contact: '.$item, $site['report']);
+    array_push($lines, 'Expires: '.gmdate('Y-m-d', strtotime('+1 year')).'T00:00:00Z', 'Policy: '.$site['base'].'/security-policy.html');
+    array_push($lines, 'Preferred-Languages: en', 'Canonical: '.$site['base'].'/.well-known/security.txt');
+    if (!is_dir(DOC_OUT.'/.well-known')) mkdir(DOC_OUT.'/.well-known');
+    file_put_contents(DOC_OUT.'/.well-known/security.txt', implode("\n", $lines)."\n");
+}
+
 # Delete the pages an earlier build wrote that no source has any more
 function deleteStaleFiles(array $list): void {
     $keep = array_flip(array_column($list, 'file'));
@@ -376,6 +385,7 @@ function setSiteBuild(): int {
     }
     setSiteMap($list);
     setRobotsFile($site);
+    setSecurityFile($site);
     deleteStaleFiles($list);
     $errs = array_merge(checkLinkList($list, $pages), checkPageMeta($list));
     foreach ($errs as $line) fwrite(STDERR, 'WARN '.$line."\n");
