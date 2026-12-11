@@ -99,8 +99,8 @@ An announcement for visitors is an ordinary block. On the tab "Add" set:
 * **After expiration** — *Deactivate*, so that the block stays in the list switched off, or *Delete*;
 * **Who can see this?** — such as *Guests only* for a call to register. **Language** — on a multilingual site.
 
-> [!IMPORTANT]
-> The shipped home page has the centre blocks off, and the announcement does not show on it until you switch them on. Open the **Site builder**, the page of the home page, and choose *Top only* in the field **Centre blocks**. If the module of the home page has no page in the builder, the same field is in its settings in the section **Modules**.
+> [!TIP]
+> A centre block shows only where the field **Centre blocks** of the page lets its zone through. The home page of a new site shows both zones. Change the field in the settings of the page in the **Site builder**. A module without a page there keeps the field in its settings in the section **Modules**.
 
 ## Kinds of blocks
 

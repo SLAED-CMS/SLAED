@@ -16,7 +16,7 @@ keys: template api, gethtmlpart, gethtmlfrag, gethtmlpage, render template php, 
     <tr><td><code>getHtmlPart(string $name, array $data = [])</code></td><td><code>partials/&lt;name&gt;.html</code>: the body of a page or a larger part</td></tr>
     <tr><td><code>getHtmlFrag(string $name, array $data = [])</code></td><td><code>fragments/&lt;name&gt;.html</code>: a small piece, such as a link or an alert</td></tr>
     <tr><td><code>getHtmlSection(string $name, array $data = [], string $dir = '')</code></td><td><code>sections/&lt;name&gt;.html</code>: a section of the site builder. <code>$dir</code> names the module whose own section is the fallback.</td></tr>
-    <tr><td><code>getHtmlPage(string $name, array $data = [], string $layout = 'app')</code></td><td><code>pages/&lt;name&gt;.html</code> inside <code>layouts/&lt;layout&gt;.html</code>. <code>setFoot()</code> calls it for you.</td></tr>
+    <tr><td><code>getHtmlPage(string $name, array $data = [], string $layout = 'app')</code></td><td><code>pages/&lt;name&gt;.html</code> inside its layout. The layout the page names with <code>extends</code> wins, and <code>$layout</code> serves a page that names none. <code>setFoot()</code> calls it for you.</td></tr>
     <tr><td><code>checkTemplateFile(string $kind, string $name)</code></td><td>Nothing. It answers whether the theme has the file, such as <code>checkTemplateFile('partials', 'notes')</code>.</td></tr>
   </tbody>
 </table>

@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=223dd8d4">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Forum","description":"Run the forum of SLAED CMS: create sections in Categories, give rights to groups, moderate topics on the site, use a trash forum and set the forum preferences.","url":"https://slaed.info/forum.html","inLanguage":"en","dateModified":"2026-12-10T17:52:21+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Forum","description":"Run the forum of SLAED CMS: create sections in Categories, give rights to groups, moderate topics on the site, use a trash forum and set the forum preferences.","url":"https://slaed.info/forum.html","inLanguage":"en","dateModified":"2026-12-11T09:58:10+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Content","item":"https://slaed.info/content.html"},{"@type":"ListItem","position":3,"name":"Forum"}]}</script>
 </head>
 <body>
@@ -169,7 +169,7 @@
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Content</span></li>
           <li><span class="sl-pill">3 min read</span></li>
-          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+          <li><span class="sl-pill">Updated 11 Dec 2026</span></li>
         </ul>
       </header>
       <nav class="sl-toc" aria-label="On this page" data-parts="4">
@@ -203,13 +203,13 @@
 <div class="sl-table"><table>
   <thead><tr><th>Right</th><th>Lets a member</th></tr></thead>
   <tbody>
-    <tr><td>May look</td><td>see the section and its list of topics</td></tr>
-    <tr><td>May read</td><td>open the topics</td></tr>
-    <tr><td>May create</td><td>start new topics</td></tr>
-    <tr><td>May reply</td><td>reply in topics</td></tr>
-    <tr><td>May edit</td><td>edit their own posts</td></tr>
-    <tr><td>May delete</td><td>delete their own posts</td></tr>
-    <tr><td>May moderate</td><td>moderate the section</td></tr>
+    <tr><td><span class="sl-ui"><span>Can view</span></span></td><td>see the section and its list of topics</td></tr>
+    <tr><td><span class="sl-ui"><span>Can read</span></span></td><td>open the topics</td></tr>
+    <tr><td><span class="sl-ui"><span>Can create</span></span></td><td>start new topics</td></tr>
+    <tr><td><span class="sl-ui"><span>Can reply</span></span></td><td>reply in topics</td></tr>
+    <tr><td><span class="sl-ui"><span>Can edit</span></span></td><td>edit their own posts</td></tr>
+    <tr><td><span class="sl-ui"><span>Can delete</span></span></td><td>delete their own posts</td></tr>
+    <tr><td><span class="sl-ui"><span>Can moderate</span></span></td><td>moderate the section</td></tr>
   </tbody>
 </table></div>
 <p>Under the list of topics the forum tells each visitor what they may do there.</p>
@@ -245,7 +245,7 @@
 <p>The menu of a post offers <span class="sl-ui"><span>Quick editing</span></span>, <span class="sl-ui"><span>Full editing</span></span> and deleting. Quick editing turns the text into an editor right there. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> saves, <kbd>Esc</kbd> goes back.</p>
 <ul>
   <li>A moderator edits any post of their section, also in a closed topic.</li>
-  <li>An author edits their own post with the right <b>May edit</b>, while the topic is open.</li>
+  <li>An author edits their own post with the right <span class="sl-ui"><span>Can edit</span></span>, while the topic is open.</li>
   <li>If someone else changed the post meanwhile, the save asks before it replaces that text.</li>
 </ul>
 <h3 id="the-trash-forum"><span>The trash forum</span><a class="sl-anchor" href="#the-trash-forum" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
@@ -420,7 +420,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=85124026">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=e51b031b">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=223dd8d4">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Templates","description":"The template syntax of SLAED CMS: output and escaping, constants, conditions, loops, includes, layouts, components, free blocks and the limits of the engine.","url":"https://slaed.info/templates.html","inLanguage":"en","dateModified":"2026-12-10T12:43:21+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Templates","description":"The template syntax of SLAED CMS: output and escaping, constants, conditions, loops, includes, layouts, components, free blocks and the limits of the engine.","url":"https://slaed.info/templates.html","inLanguage":"en","dateModified":"2026-12-11T09:57:39+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Developers","item":"https://slaed.info/architecture.html"},{"@type":"ListItem","position":3,"name":"Templates"}]}</script>
 </head>
 <body>
@@ -169,7 +169,7 @@
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Developers</span></li>
           <li><span class="sl-pill">4 min read</span></li>
-          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+          <li><span class="sl-pill">Updated 11 Dec 2026</span></li>
         </ul>
       </header>
       <nav class="sl-toc" aria-label="On this page" data-parts="11">
@@ -233,7 +233,7 @@
 </table></div>
 <ul>
   <li>A name is written in lower case: letters, digits and <code>_</code>.</li>
-  <li>A key that holds HTML ends in <code>_html</code>. Print such a key with three braces and every other key with two.</li>
+  <li>A key that holds HTML ends in <code>_html</code>. Print such a key with three braces and every other key with two. The keys the core gives a layout hold HTML under short names and print with three braces too: <code>content</code>, <code>meta</code>, <code>links</code>, <code>scripts</code>, <code>blocks_left</code>, <code>blocks_right</code> and <code>blocks_down</code>.</li>
   <li>A constant is 2 to 12 characters long, with the <code>_</code>. A constant that is not defined prints nothing.</li>
   <li>An array or an object prints nothing. Objects never reach a template, so a template calls no method.</li>
   <li>Only <code>root</code> is in every template. Every other value comes from the PHP that renders the template.</li>
@@ -288,7 +288,7 @@
 {% block content %}
 {{{ content }}}
 {% endblock %}</code></pre></div>
-<p>The layout marks each block with a default: <code>{% block content %}{{{ content }}}{% endblock %}</code>. A page that names no layout lands in the block <code>content</code> of <code>layouts/app.html</code>.</p>
+<p>The layout marks each block with a default: <code>{% block content %}{{{ content }}}{% endblock %}</code>. A page that names no layout lands in the block <code>content</code> of the layout <code>setFoot()</code> picks: <code>layouts/home.html</code> on the home page and <code>layouts/app.html</code> on the others.</p>
 <ul>
   <li>Inheritance has one level: a page and its layout.</li>
   <li>A block cannot hold another block.</li>
@@ -296,7 +296,7 @@
 </ul>
 
 <h2 id="free-blocks"><span>Free blocks</span><a class="sl-anchor" href="#free-blocks" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
-<p><code>{% freeblock 15 %}</code> prints the block 15 of the site. Its state, end date, language, rights and modules apply, and a block a visitor may not see prints nothing. The tag works on the site, not in the panel. <a href="/blocks.html#free-blocks">Free blocks</a></p>
+<p><code>{% freeblock 15 %}</code> prints the block 15 of the site. Its state, end date, language and rights apply, and a block a visitor may not see prints nothing. A <span class="sl-ui"><span>Free fixed block</span></span> also shows only on the pages of its list. The tag works on the site, not in the panel. <a href="/blocks.html#free-blocks">Free blocks</a></p>
 
 <h2 id="notes"><span>Notes</span><a class="sl-anchor" href="#notes" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <p><code>{# a note for the next author #}</code> is removed when the template is compiled and never reaches the page.</p>
@@ -479,7 +479,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=85124026">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=e51b031b">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

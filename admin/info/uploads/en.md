@@ -244,8 +244,8 @@ The tab can only view, download and edit: a theme file cannot be created, rename
 ### What a theme is made of
 
 * **layouts/** — the common page layouts.
-* **pages/** — the page templates of modules.
-* **partials/** — large repeating blocks: the header, the menu, the footer.
+* **pages/** — the shells of whole pages, such as the home page and the page of a module.
+* **partials/** — the larger parts, such as the markup of the modules, the header, the menu and the footer.
 * **fragments/** — small elements: buttons, fields, icons.
 * **assets/** — styles (`assets/css/`), scripts (`assets/js/`), libraries (`assets/vendor/`).
 * **theme.json** — the manifest of the theme: the version of the contract the theme fulfills, and the version of the theme itself.

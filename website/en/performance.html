@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=223dd8d4">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Performance","description":"Make a SLAED CMS site fast: OPcache, a real cron, the caches the site keeps, static files with long lifetimes, and how to measure a page first.","url":"https://slaed.info/performance.html","inLanguage":"en","dateModified":"2026-12-10T16:27:53+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Performance","description":"Make a SLAED CMS site fast: OPcache, a real cron, the caches the site keeps, static files with long lifetimes, and how to measure a page first.","url":"https://slaed.info/performance.html","inLanguage":"en","dateModified":"2026-12-11T09:57:12+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Developers","item":"https://slaed.info/architecture.html"},{"@type":"ListItem","position":3,"name":"Performance"}]}</script>
 </head>
 <body>
@@ -169,7 +169,7 @@
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Developers</span></li>
           <li><span class="sl-pill">3 min read</span></li>
-          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+          <li><span class="sl-pill">Updated 11 Dec 2026</span></li>
         </ul>
       </header>
       <nav class="sl-toc" aria-label="On this page" data-parts="6">
@@ -219,18 +219,18 @@
   <thead><tr><th>Cache</th><th>What it saves</th></tr></thead>
   <tbody>
     <tr><td>Settings</td><td>All files of <code>config/</code> compiled into <code>config/local.php</code>. A save in the panel builds it again.</td></tr>
-    <tr><td>Templates</td><td>Every template compiled to PHP once, in <code>storage/cache/templates/</code></td></tr>
+    <tr><td>Templates</td><td>Every template compiled to PHP, in <code>storage/cache/templates/</code>. A template is compiled again after a change and after <code>cachegc</code> has removed its copy.</td></tr>
     <tr><td>Long texts</td><td>The ready HTML of a text of 2 KB or more, while <span class="sl-ui"><span>Cache parsed content?</span></span> is on</td></tr>
     <tr><td>Small data</td><td>Paths of categories, counts of materials, read RSS channels and a few others, in <code>storage/cache/data/</code></td></tr>
   </tbody>
 </table></div>
-<p>A cache follows its source by itself: a changed text, setting or file makes the old copy unused. The job <code>cachegc</code> removes files not written for a day. The button <span class="sl-ui"><span>Clear</span></span> of <a href="/configuration.html#optimization">Configuration</a> empties the cache at once.</p>
+<p>A cache follows its source by itself: a changed text or template makes the old copy unused. A file of <code>config/</code> edited by hand is the exception. It takes effect after a save of settings in the panel or after <code>config/local.php</code> is deleted. The job <code>cachegc</code> removes files not written for a day. The button <span class="sl-ui"><span>Clear</span></span> of <a href="/configuration.html#optimization">Configuration</a> empties the cache at once and leaves <code>config/local.php</code> as it is.</p>
 <p>The pages themselves are never cached. Each visitor gets a fresh page with <code>Cache-Control: no-store</code>, so a proxy never hands the page of one visitor to another.</p>
 
 <h2 id="static-files"><span>Static files</span><a class="sl-anchor" href="#static-files" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
 <ul>
   <li>The address of every style and script carries the version of its content, such as <code>theme.css?v=0a5af6e4ae</code>. The web server lets a browser keep such a file for a year.</li>
-  <li>A changed file gets a new address, so visitors fetch it on their next page. The new version appears after any save in the panel.</li>
+  <li>A changed file gets a new address after a save of settings in the panel, and visitors fetch it on their next page. With <span class="sl-ui"><span>Developer Mode?</span></span> on, the address follows the file at once.</li>
   <li>Fonts, pictures and other files without a version are kept for a week and checked by their <code>ETag</code>.</li>
   <li>Scripts load with <code>defer</code>: in parallel, and they run in order after the page is read.</li>
 </ul>
@@ -240,7 +240,7 @@
 <ul>
   <li><b>Mail.</b> A letter goes into the queue, and the job <code>maildrain</code> sends it every five minutes.</li>
   <li><b>Heavy jobs.</b> Backups, the check of files and the sitemap run in the scheduler, under locks.</li>
-  <li><b>Statistics.</b> The counts of a visit are written after the page has been sent.</li>
+  <li><b>Statistics.</b> The counts of a visit are written at the end of the request, after the page is printed. The session closes first, so the next click of the visitor does not wait.</li>
 </ul>
 
 <h2 id="measure-first"><span>Measure first</span><a class="sl-anchor" href="#measure-first" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
@@ -413,7 +413,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=85124026">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=e51b031b">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

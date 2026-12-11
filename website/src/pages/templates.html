@@ -35,7 +35,7 @@ keys: template engine, template syntax, html escaping, layouts, partials, fragme
 </table>
 <ul>
   <li>A name is written in lower case: letters, digits and <code>_</code>.</li>
-  <li>A key that holds HTML ends in <code>_html</code>. Print such a key with three braces and every other key with two.</li>
+  <li>A key that holds HTML ends in <code>_html</code>. Print such a key with three braces and every other key with two. The keys the core gives a layout hold HTML under short names and print with three braces too: <code>content</code>, <code>meta</code>, <code>links</code>, <code>scripts</code>, <code>blocks_left</code>, <code>blocks_right</code> and <code>blocks_down</code>.</li>
   <li>A constant is 2 to 12 characters long, with the <code>_</code>. A constant that is not defined prints nothing.</li>
   <li>An array or an object prints nothing. Objects never reach a template, so a template calls no method.</li>
   <li>Only <code>root</code> is in every template. Every other value comes from the PHP that renders the template.</li>
@@ -90,7 +90,7 @@ keys: template engine, template syntax, html escaping, layouts, partials, fragme
 {% block content %}
 {{{ content }}}
 {% endblock %}</sample>
-<p>The layout marks each block with a default: <code>{% block content %}{{{ content }}}{% endblock %}</code>. A page that names no layout lands in the block <code>content</code> of <code>layouts/app.html</code>.</p>
+<p>The layout marks each block with a default: <code>{% block content %}{{{ content }}}{% endblock %}</code>. A page that names no layout lands in the block <code>content</code> of the layout <code>setFoot()</code> picks: <code>layouts/home.html</code> on the home page and <code>layouts/app.html</code> on the others.</p>
 <ul>
   <li>Inheritance has one level: a page and its layout.</li>
   <li>A block cannot hold another block.</li>
@@ -98,7 +98,7 @@ keys: template engine, template syntax, html escaping, layouts, partials, fragme
 </ul>
 
 <h2>Free blocks</h2>
-<p><code>{% freeblock 15 %}</code> prints the block 15 of the site. Its state, end date, language, rights and modules apply, and a block a visitor may not see prints nothing. The tag works on the site, not in the panel. <a href="/blocks.html#free-blocks">Free blocks</a></p>
+<p><code>{% freeblock 15 %}</code> prints the block 15 of the site. Its state, end date, language and rights apply, and a block a visitor may not see prints nothing. A <ui>Free fixed block</ui> also shows only on the pages of its list. The tag works on the site, not in the panel. <a href="/blocks.html#free-blocks">Free blocks</a></p>
 
 <h2>Notes</h2>
 <p><code>{# a note for the next author #}</code> is removed when the template is compiled and never reaches the page.</p>

@@ -33,7 +33,7 @@ keys: php version, mysql version, mariadb, extensions, hosting, system requireme
     <tr><td>JSON</td><td>Configuration and answers</td></tr>
     <tr><td>mbstring</td><td>Strings in UTF-8</td></tr>
     <tr><td>GD</td><td>Pictures and thumbnails</td></tr>
-    <tr><td>cURL</td><td>Requests to other sites</td></tr>
+    <tr><td>cURL</td><td>A file uploaded by its address, RSS channels of other sites and sign-in through OAuth</td></tr>
   </tbody>
 </table>
 <h3>Suggested extensions</h3>
@@ -41,13 +41,14 @@ keys: php version, mysql version, mariadb, extensions, hosting, system requireme
 <table>
   <thead><tr><th>Extension</th><th>Without it</th></tr></thead>
   <tbody>
-    <tr><td>Sodium</td><td>The site checks the signature of an update in pure PHP. It takes about a tenth of a second per check.</td></tr>
+    <tr><td>Sodium</td><td>The site checks the signature of an update in pure PHP. It takes about a tenth of a second per check. On 32-bit PHP this check fails, and the site installs no update.</td></tr>
     <tr><td>Fileinfo</td><td>The upload check tells file types apart by its own rules.</td></tr>
     <tr><td>Zip</td><td>ZIP archives and backups stay off. The installer shows a warning.</td></tr>
     <tr><td>Zlib</td><td>GZ archives and backups stay off. The installer shows a warning.</td></tr>
   </tbody>
 </table>
 <p>Mail over SMTP with TLS uses OpenSSL. The Sendmail transport needs the PHP function <code>proc_open</code>.</p>
+<p>The check of updates, the self-check of the site and the scheduler tasks that call an address open it as a PHP stream. They need <code>allow_url_fopen</code> on, and OpenSSL for HTTPS.</p>
 
 <h2>Database</h2>
 <p>SLAED works with MySQL 8.0.16 or newer and with MariaDB 10.5.2 or newer. The tables use InnoDB.</p>

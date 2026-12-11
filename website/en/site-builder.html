@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=223dd8d4">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Site builder","description":"Build pages, menus and the header and footer of a SLAED CMS site visually, without HTML. Changes wait in a draft until you publish them.","url":"https://slaed.info/site-builder.html","inLanguage":"en","dateModified":"2026-12-10T17:36:09+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Site builder","description":"Build pages, menus and the header and footer of a SLAED CMS site visually, without HTML. Changes wait in a draft until you publish them.","url":"https://slaed.info/site-builder.html","inLanguage":"en","dateModified":"2026-12-11T09:57:40+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Site builder"}]}</script>
 </head>
 <body>
@@ -169,7 +169,7 @@
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Admin panel</span></li>
           <li><span class="sl-pill">5 min read</span></li>
-          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+          <li><span class="sl-pill">Updated 11 Dec 2026</span></li>
         </ul>
       </header>
       <nav class="sl-toc" aria-label="On this page" data-parts="9">
@@ -215,7 +215,7 @@
   <thead><tr><th>Place</th><th>What is there</th></tr></thead>
   <tbody>
     <tr><td>Top bar</td><td>The page to edit, the width (computer, tablet, phone), undo and redo, preview tools and <span class="sl-ui"><span>Publish</span></span> on the right</td></tr>
-    <tr><td>Left</td><td>The structure, with the tabs <span class="sl-ui"><span>Page</span></span>, <span class="sl-ui"><span>Menu</span></span> and <span class="sl-ui"><span>Theme</span></span></td></tr>
+    <tr><td>Left</td><td>The structure, with the tabs <span class="sl-ui"><span>Page</span></span>, <span class="sl-ui"><span>Menus</span></span> and <span class="sl-ui"><span>Theme</span></span></td></tr>
     <tr><td>Middle</td><td>The page as a visitor will see it after publishing</td></tr>
     <tr><td>Right</td><td>The settings of the part you selected</td></tr>
   </tbody>
@@ -298,7 +298,7 @@
 <p>The button <span class="sl-ui"><span>Preview link</span></span> creates a link to the draft of the page. It works for 1, 7 or 30 days and needs no sign-in.</p>
 
 <h2 id="menus-and-parts-of-the-theme"><span>Menus and parts of the theme</span><a class="sl-anchor" href="#menus-and-parts-of-the-theme" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
-<p>The tab <span class="sl-ui"><span>Menu</span></span> holds the menus of the theme. A menu item has a title, <span class="sl-ui"><span>Leads to</span></span>, <span class="sl-ui"><span>Who sees it</span></span>, an icon and the switch for a new window. <span class="sl-ui"><span>Add item</span></span> puts a new item at the end. In aurora the main menu has two levels.</p>
+<p>The tab <span class="sl-ui"><span>Menus</span></span> holds the menus of the theme. A menu item has a title, <span class="sl-ui"><span>Leads to</span></span>, <span class="sl-ui"><span>Who sees it</span></span>, an icon and the switch for a new window. <span class="sl-ui"><span>Add item</span></span> puts a new item at the end. In aurora the main menu has two levels.</p>
 <p>The tab <span class="sl-ui"><span>Theme</span></span> holds the parts the theme draws around the content. In aurora they are the logo and its line, the version badge, the links of the top line, the band before the footer, the contacts, the signs in the footer and the side tabs.</p>
 <p>Colors, fonts and spacing belong to the theme and are not changed here. The values of the parts are kept by keys, so another theme keeps them.</p>
 
@@ -486,7 +486,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=85124026">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=e51b031b">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

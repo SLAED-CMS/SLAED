@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=223dd8d4">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Modules","description":"Manage the modules of a SLAED CMS site: turn them on and off, decide who sees them, set their blocks and icons, install a module from a folder.","url":"https://slaed.info/modules.html","inLanguage":"en","dateModified":"2026-12-10T17:39:00+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Modules","description":"Manage the modules of a SLAED CMS site: turn them on and off, decide who sees them, set their blocks and icons, install a module from a folder.","url":"https://slaed.info/modules.html","inLanguage":"en","dateModified":"2026-12-11T09:57:40+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Modules"}]}</script>
 </head>
 <body>
@@ -169,7 +169,7 @@
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Admin panel</span></li>
           <li><span class="sl-pill">3 min read</span></li>
-          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+          <li><span class="sl-pill">Updated 11 Dec 2026</span></li>
         </ul>
       </header>
       <nav class="sl-toc" aria-label="On this page" data-parts="4">
@@ -232,7 +232,7 @@
     <tr><td><span class="sl-ui"><span>Icon</span></span></td><td>An icon from Bootstrap Icons. <span class="sl-ui"><span>Choose icon</span></span> opens a window with a search.</td></tr>
     <tr><td><span class="sl-ui"><span>Status</span></span></td><td>On or off. The address of a module that is off answers visitors with 404. Administrators with rights on it still open it.</td></tr>
     <tr><td><span class="sl-ui"><span>Who can see this?</span></span></td><td>All visitors, only users or only administrators. A guest sees an invitation to register in place of a module for users.</td></tr>
-    <tr><td><span class="sl-ui"><span>Users of the group</span></span></td><td>For a module for users, open it to one group only.</td></tr>
+    <tr><td><span class="sl-ui"><span>Users of the group</span></span></td><td>For a module for users, open it to one group only. A special group lets in its members, and a group by points every user with at least its points.</td></tr>
     <tr><td><span class="sl-ui"><span>Side blocks</span></span>, <span class="sl-ui"><span>Centre blocks</span></span></td><td>Which blocks the pages of the module show, for example <span class="sl-ui"><span>Left and right</span></span> or none.</td></tr>
     <tr><td><span class="sl-ui"><span>Show in the modules block?</span></span></td><td>Whether the block of modules on the site links to it.</td></tr>
   </tbody>
@@ -411,7 +411,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=85124026">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=e51b031b">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

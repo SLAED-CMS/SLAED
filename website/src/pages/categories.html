@@ -40,23 +40,24 @@ keys: category, subcategory, sections, rubric, forum sections, category access, 
 <h3>Access</h3>
 <p>Two rights decide who sees the category:</p>
 <ul>
-  <li><b>May look</b>: the title of the category shows in lists, such as the home page of the forum.</li>
-  <li><b>May read</b>: a visitor can open the category and read what it holds.</li>
+  <li><ui>Can view</ui>: the title of the category shows in lists, such as the home page of the forum.</li>
+  <li><ui>Can read</ui>: a visitor can open the category and read what it holds.</li>
 </ul>
-<p>Each right is a list of ticks: <ui>All</ui>, <ui>Users</ui>, the groups of the site and <ui>Administrator</ui>. Several ticks work only for groups. With nothing ticked, everyone may look and read.</p>
+<p>Each right is a list of ticks: <ui>All</ui>, <ui>Users</ui>, the groups of the site and <ui>Administrator</ui>. Several ticks work only for groups. With nothing ticked, everyone may view and read.</p>
 <note kind="tip" title="Groups by points">A user is in a group by points when they have at least its points. A user with 0 points is in no such group. <a href="/user-groups.html">User groups</a></note>
 <h3>Forum</h3>
-<p>The third tab works only for categories of the Forum. It gives five more rights:</p>
+<p>The third tab, <ui>Forum</ui>, gives five more rights. The Forum uses all five:</p>
 <table>
   <thead><tr><th>Right</th><th>With nothing ticked</th></tr></thead>
   <tbody>
-    <tr><td><b>May create</b> new topics</td><td>Everyone</td></tr>
-    <tr><td><b>May reply</b> in topics</td><td>Everyone</td></tr>
-    <tr><td><b>May edit</b> their own posts</td><td>Administrators only</td></tr>
-    <tr><td><b>May delete</b> their own posts</td><td>Administrators only</td></tr>
-    <tr><td><b>May moderate</b> the category</td><td>Administrators only</td></tr>
+    <tr><td><ui>Can create</ui> new topics</td><td>Everyone</td></tr>
+    <tr><td><ui>Can reply</ui> in topics</td><td>Everyone</td></tr>
+    <tr><td><ui>Can edit</ui> their own posts</td><td>Administrators only</td></tr>
+    <tr><td><ui>Can delete</ui> their own posts</td><td>Administrators only</td></tr>
+    <tr><td><ui>Can moderate</ui> the category</td><td>Administrators only</td></tr>
   </tbody>
 </table>
+<p>A content type uses only <ui>Can create</ui>. Together with <ui>Can view</ui>, it decides in which categories a visitor may add a material. The other four rights do nothing for a content type.</p>
 <p>The list of moderators holds only special groups and the administrator.</p>
 
 <h2>Subcategories</h2>

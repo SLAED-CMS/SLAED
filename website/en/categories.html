@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=223dd8d4">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Categories","description":"Create categories and subcategories in SLAED CMS for the forum and content types: addresses, icons, access by group and the rights of forum sections.","url":"https://slaed.info/categories.html","inLanguage":"en","dateModified":"2026-12-10T17:53:04+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Categories","description":"Create categories and subcategories in SLAED CMS for the forum and content types: addresses, icons, access by group and the rights of forum sections.","url":"https://slaed.info/categories.html","inLanguage":"en","dateModified":"2026-12-11T09:57:12+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Categories"}]}</script>
 </head>
 <body>
@@ -169,7 +169,7 @@
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Admin panel</span></li>
           <li><span class="sl-pill">3 min read</span></li>
-          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+          <li><span class="sl-pill">Updated 11 Dec 2026</span></li>
         </ul>
       </header>
       <nav class="sl-toc" aria-label="On this page" data-parts="5">
@@ -228,23 +228,24 @@
 <h3 id="access"><span>Access</span><a class="sl-anchor" href="#access" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
 <p>Two rights decide who sees the category:</p>
 <ul>
-  <li><b>May look</b>: the title of the category shows in lists, such as the home page of the forum.</li>
-  <li><b>May read</b>: a visitor can open the category and read what it holds.</li>
+  <li><span class="sl-ui"><span>Can view</span></span>: the title of the category shows in lists, such as the home page of the forum.</li>
+  <li><span class="sl-ui"><span>Can read</span></span>: a visitor can open the category and read what it holds.</li>
 </ul>
-<p>Each right is a list of ticks: <span class="sl-ui"><span>All</span></span>, <span class="sl-ui"><span>Users</span></span>, the groups of the site and <span class="sl-ui"><span>Administrator</span></span>. Several ticks work only for groups. With nothing ticked, everyone may look and read.</p>
+<p>Each right is a list of ticks: <span class="sl-ui"><span>All</span></span>, <span class="sl-ui"><span>Users</span></span>, the groups of the site and <span class="sl-ui"><span>Administrator</span></span>. Several ticks work only for groups. With nothing ticked, everyone may view and read.</p>
 <div class="sl-note" data-kind="tip"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-lightbulb"></use></svg><div class="sl-note-body"><p class="sl-note-title">Groups by points</p><p>A user is in a group by points when they have at least its points. A user with 0 points is in no such group. <a href="/user-groups.html">User groups</a></p></div></div>
 <h3 id="forum"><span>Forum</span><a class="sl-anchor" href="#forum" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h3>
-<p>The third tab works only for categories of the Forum. It gives five more rights:</p>
+<p>The third tab, <span class="sl-ui"><span>Forum</span></span>, gives five more rights. The Forum uses all five:</p>
 <div class="sl-table"><table>
   <thead><tr><th>Right</th><th>With nothing ticked</th></tr></thead>
   <tbody>
-    <tr><td><b>May create</b> new topics</td><td>Everyone</td></tr>
-    <tr><td><b>May reply</b> in topics</td><td>Everyone</td></tr>
-    <tr><td><b>May edit</b> their own posts</td><td>Administrators only</td></tr>
-    <tr><td><b>May delete</b> their own posts</td><td>Administrators only</td></tr>
-    <tr><td><b>May moderate</b> the category</td><td>Administrators only</td></tr>
+    <tr><td><span class="sl-ui"><span>Can create</span></span> new topics</td><td>Everyone</td></tr>
+    <tr><td><span class="sl-ui"><span>Can reply</span></span> in topics</td><td>Everyone</td></tr>
+    <tr><td><span class="sl-ui"><span>Can edit</span></span> their own posts</td><td>Administrators only</td></tr>
+    <tr><td><span class="sl-ui"><span>Can delete</span></span> their own posts</td><td>Administrators only</td></tr>
+    <tr><td><span class="sl-ui"><span>Can moderate</span></span> the category</td><td>Administrators only</td></tr>
   </tbody>
 </table></div>
+<p>A content type uses only <span class="sl-ui"><span>Can create</span></span>. Together with <span class="sl-ui"><span>Can view</span></span>, it decides in which categories a visitor may add a material. The other four rights do nothing for a content type.</p>
 <p>The list of moderators holds only special groups and the administrator.</p>
 
 <h2 id="subcategories"><span>Subcategories</span><a class="sl-anchor" href="#subcategories" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-link-45deg"></use></svg></a></h2>
@@ -407,7 +408,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=85124026">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=e51b031b">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

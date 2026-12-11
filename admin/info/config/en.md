@@ -30,7 +30,7 @@ The basic system information and the behavior of the site. The tab consists of s
 * **Description** — a short description of the site, a required field. It stands in the title of the home page after the site name, if it is no longer than 60 characters, and in the description of the RSS feed.
 * **Site start date** — the launch date of the project.
 * **Administrator E-Mail** — the sender address (`From`) in the letters of the site. The notices of the security system come to it too.
-* **Home page module** — the modules shown on the home page of the site. With several ticked, a random one shows.
+* **Home page module** — the modules shown on the home page of the site. With several ticked, a random one of those open to the visitor shows.
 * **Global system time** — the time zone of the site. The site and the panel show the date and time by it.
 * **Close the site for maintenance?** — with "Yes" a visitor sees the message "The site is temporarily unavailable for maintenance." in place of any page of the site, and the server answers with the code 503. A signed-in administrator sees the site as usual, and the panel works.
 

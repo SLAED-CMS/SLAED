@@ -173,4 +173,4 @@ if (Cache::isFresh($file, 600)) {
 <sample lang="php">addDeferredTask(static function () use ($id): void {
     updateNoteViews($id);
 });</sample>
-<p>The task runs after <code>setFoot()</code> has sent the page, so the visitor does not wait for it. An error in the task goes to <code>error_site.log</code>.</p>
+<p>The task runs at the end of the request, after <code>setFoot()</code> has printed and flushed the page. The request ends only after the task, so keep it short. An error in the task goes to <code>error_site.log</code>.</p>
