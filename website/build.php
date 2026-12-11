@@ -184,6 +184,16 @@ function getNavList(array $site, array $list, string $slug): array {
     return $nav;
 }
 
+# Return the columns of the footer: a page under its name in the menu, an outside link as it is written
+function getFootList(array $site, array $list): array {
+    $foot = [];
+    foreach ($site['foot'] as $group) {
+        $links = array_map(fn (string|array $item): array => is_array($item) ? $item : ['url' => $list[$item]['url'], 'label' => $list[$item]['nav']], $group['links']);
+        $foot[] = ['title' => $group['title'], 'links' => $links];
+    }
+    return $foot;
+}
+
 # Return the breadcrumbs of a page: the home, the group led by its first page, the page itself
 function getCrumbList(array $site, array $list, array $page): array {
     $crumbs = [['url' => '/', 'label' => 'Docs']];
@@ -341,6 +351,7 @@ function setSiteBuild(): int {
         $list[$slug] = $page;
     }
     $site['index'] = setSearchIndex($site, $list);
+    $site['foot'] = getFootList($site, $list);
     $flow = [];
     foreach ($site['groups'] as $group) array_push($flow, ...$group['pages']);
     $pages = [];

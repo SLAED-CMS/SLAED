@@ -165,19 +165,54 @@
 <footer class="sl-foot">
   <div class="sl-wrap sl-foot-grid">
     <div class="sl-foot-brand">
-      <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
-      <p>A free, open source system for building websites and running them in the browser.</p>
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>A free, open source system for building websites and running them in the browser.</p>
+      </div>
+      <div class="sl-foot-release">
+        <p>
+          <span class="sl-pill sl-pill-main">Version <?= getSafeText($site['version'].' «'.$site['code'].'»') ?></span>
+          <span class="sl-pill"><?= getSafeText($site['stage']) ?></span>
+        </p>
+        <a class="sl-btn sl-btn-main" href="/installation.html#download"><?= getIconHtml('download') ?>Download <?= getSafeText($site['version']) ?></a>
+      </div>
+      <ul class="sl-foot-social">
+<?php foreach ($site['social'] as $item): ?>
+        <li>
+          <a href="<?= getSafeText($item['url']) ?>" aria-label="<?= getSafeText($item['label']) ?>" title="<?= getSafeText($item['label']) ?>">
+            <?= getIconHtml($item['icon']) ?>
+          </a>
+        </li>
+<?php endforeach ?>
+      </ul>
+      <div class="sl-madein" title="Official SLAED trademark in Germany">
+        <img src="/assets/img/flag-de.svg" alt="Official registration of the SLAED brand in Germany" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
     </div>
+    <nav class="sl-foot-map" aria-label="Sections">
 <?php foreach ($site['foot'] as $group): ?>
-    <div>
-      <h2><?= getSafeText($group['title']) ?></h2>
-      <ul>
+      <div>
+        <h2><?= getSafeText($group['title']) ?></h2>
+        <ul>
 <?php foreach ($group['links'] as $item): ?>
-        <li><a href="<?= getSafeText($item['url']) ?>"><?= isset($item['icon']) ? getIconHtml($item['icon']) : '' ?><?= getSafeText($item['label']) ?></a></li>
+          <li><a href="<?= getSafeText($item['url']) ?>"><?= getSafeText($item['label']) ?></a></li>
+<?php endforeach ?>
+        </ul>
+      </div>
+<?php endforeach ?>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Built with</h2>
+      <ul class="sl-tiles">
+<?php foreach ($site['tech'] as $id => $title): ?>
+        <li title="<?= getSafeText($title) ?>">
+          <img src="/assets/img/tech/<?= getSafeText($id) ?>.svg" alt="<?= getSafeText($title) ?>" width="74" height="74" loading="lazy">
+          <img src="/assets/img/tech/<?= getSafeText($id) ?>-color.svg" alt="" width="74" height="74" loading="lazy">
+        </li>
 <?php endforeach ?>
       </ul>
     </div>
-<?php endforeach ?>
   </div>
   <div class="sl-foot-base">
     <div class="sl-wrap">

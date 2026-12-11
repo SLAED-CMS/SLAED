@@ -13,7 +13,9 @@
 <meta property="og:title" content="Logs">
 <meta property="og:description" content="Read the logs of a SLAED CMS site in the panel: errors, attacks, the actions of administrators and every login, with filters by level, address and date.">
 <meta property="og:url" content="https://slaed.info/logs.html">
-<meta property="og:image" content="https://slaed.info/assets/img/social.png">
+<meta property="og:image" content="
+Warning: Array to string conversion in E:\OSPanel\home\slaed.loc\public\website\src\layout.php on line 31
+https://slaed.infoArray">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SLAED CMS Documentation">
@@ -23,7 +25,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=9fa66025">
+<link rel="stylesheet" href="/assets/site.css?v=9cab70c5">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Logs","description":"Read the logs of a SLAED CMS site in the panel: errors, attacks, the actions of administrators and every login, with filters by level, address and date.","url":"https://slaed.info/logs.html","inLanguage":"en","dateModified":"2026-12-10T17:36:09+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
@@ -262,35 +264,123 @@
 <footer class="sl-foot">
   <div class="sl-wrap sl-foot-grid">
     <div class="sl-foot-brand">
-      <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
-      <p>A free, open source system for building websites and running them in the browser.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul>
-        <li><a href="/installation.html">Installation</a></li>
-        <li><a href="/admin-guide.html">Admin panel</a></li>
-        <li><a href="/content.html">Content</a></li>
-        <li><a href="/architecture.html">Developers</a></li>
-        <li><a href="/upgrade.html">Updates</a></li>
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>A free, open source system for building websites and running them in the browser.</p>
+      </div>
+      <div class="sl-foot-release">
+        <p>
+          <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+          <span class="sl-pill">Open alpha</span>
+        </p>
+        <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-download"></use></svg>Download 8.0.0</a>
+      </div>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-twitter-x"></use></svg>          </a>
+        </li>
       </ul>
+      <div class="sl-madein" title="Official SLAED trademark in Germany">
+        <img src="/assets/img/flag-de.svg" alt="Official registration of the SLAED brand in Germany" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
     </div>
-    <div>
-      <h2>Community</h2>
-      <ul>
-        <li><a href="https://github.com/SLAED-CMS/SLAED"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-github"></use></svg>GitHub</a></li>
-        <li><a href="https://github.com/SLAED-CMS/SLAED/discussions"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-chat-dots"></use></svg>Discussions</a></li>
-        <li><a href="https://www.youtube.com/@SLAED-CMS"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-youtube"></use></svg>YouTube</a></li>
-        <li><a href="https://x.com/slaed_cms"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-twitter-x"></use></svg>X</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Project</h2>
-      <ul>
-        <li><a href="https://slaed.net/">slaed.net</a></li>
-        <li><a href="/support.html">Help and support</a></li>
-        <li><a href="/security-policy.html">Security policy</a></li>
-        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+    <nav class="sl-foot-map" aria-label="Sections">
+      <div>
+        <h2>Get started</h2>
+        <ul>
+          <li><a href="/requirements.html">Requirements</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Web server setup</a></li>
+          <li><a href="/first-steps.html">First steps</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Features</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Admin panel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel basics</a></li>
+          <li><a href="/configuration.html">Preferences</a></li>
+          <li><a href="/site-builder.html">Site builder</a></li>
+          <li><a href="/modules.html">Modules</a></li>
+          <li><a href="/users.html">Users</a></li>
+          <li><a href="/security.html">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Content</h2>
+        <ul>
+          <li><a href="/content.html">Content</a></li>
+          <li><a href="/writing.html">Writing</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Polls</a></li>
+          <li><a href="/site-search.html">Site search</a></li>
+          <li><a href="/feedback.html">Feedback</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Developers</h2>
+        <ul>
+          <li><a href="/architecture.html">Architecture</a></li>
+          <li><a href="/creating-modules.html">Creating modules</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Custom themes</a></li>
+          <li><a href="/core-functions.html">Core functions</a></li>
+          <li><a href="/rest-api.html">REST API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>About</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Security policy</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Built with</h2>
+      <ul class="sl-tiles">
+        <li title="PHP">
+          <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+          <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+        </li>
+        <li title="MySQL / MariaDB">
+          <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+          <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+        </li>
+        <li title="htmx">
+          <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+          <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+        </li>
+        <li title="HTML5">
+          <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+          <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+        </li>
+        <li title="CSS3">
+          <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+          <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+        </li>
+        <li title="JavaScript">
+          <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+          <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+        </li>
       </ul>
     </div>
   </div>
@@ -301,7 +391,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=fafbce73">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=85124026">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=69d5dec5#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

@@ -4,7 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# The documentation site: its address, the release it describes, the order of its pages and the links of its footer
+# The documentation site: its address, the release it describes, the order of its pages and the contents of its footer
 return [
     'name' => 'SLAED CMS Documentation',
     'short' => 'SLAED CMS Docs',
@@ -54,33 +54,25 @@ return [
     ],
     'extra' => ['search', '404'],
     'foot' => [
+        ['title' => 'Get started', 'links' => ['requirements', 'installation', 'web-server', 'first-steps', 'upgrade', 'features']],
+        ['title' => 'Admin panel', 'links' => ['admin-guide', 'configuration', 'site-builder', 'modules', 'users', 'security']],
+        ['title' => 'Content', 'links' => ['content', 'writing', 'forum', 'surveys', 'site-search', 'feedback']],
         [
-            'title' => 'Documentation',
-            'links' => [
-                ['label' => 'Installation', 'url' => '/installation.html'],
-                ['label' => 'Admin panel', 'url' => '/admin-guide.html'],
-                ['label' => 'Content', 'url' => '/content.html'],
-                ['label' => 'Developers', 'url' => '/architecture.html'],
-                ['label' => 'Updates', 'url' => '/upgrade.html'],
-            ],
+            'title' => 'Developers',
+            'links' => ['architecture', 'creating-modules', 'templates', 'custom-themes', 'core-functions', 'rest-api'],
         ],
         [
-            'title' => 'Community',
-            'links' => [
-                ['label' => 'GitHub', 'url' => 'https://github.com/SLAED-CMS/SLAED', 'icon' => 'github'],
-                ['label' => 'Discussions', 'url' => 'https://github.com/SLAED-CMS/SLAED/discussions', 'icon' => 'chat-dots'],
-                ['label' => 'YouTube', 'url' => 'https://www.youtube.com/@SLAED-CMS', 'icon' => 'youtube'],
-                ['label' => 'X', 'url' => 'https://x.com/slaed_cms', 'icon' => 'twitter-x'],
-            ],
+            'title' => 'About',
+            'links' => [['label' => 'slaed.net', 'url' => 'https://slaed.net/'], 'support', 'security-policy', 'eduard-laas', 'privacy-policy'],
         ],
-        [
-            'title' => 'Project',
-            'links' => [
-                ['label' => 'slaed.net', 'url' => 'https://slaed.net/'],
-                ['label' => 'Help and support', 'url' => '/support.html'],
-                ['label' => 'Security policy', 'url' => '/security-policy.html'],
-                ['label' => 'Privacy policy', 'url' => '/privacy-policy.html'],
-            ],
-        ],
+    ],
+    'social' => [
+        ['label' => 'GitHub', 'url' => 'https://github.com/SLAED-CMS/SLAED', 'icon' => 'github'],
+        ['label' => 'GitHub Discussions', 'url' => 'https://github.com/SLAED-CMS/SLAED/discussions', 'icon' => 'chat-dots'],
+        ['label' => 'YouTube', 'url' => 'https://www.youtube.com/@SLAED-CMS', 'icon' => 'youtube'],
+        ['label' => 'X', 'url' => 'https://x.com/slaed_cms', 'icon' => 'twitter-x'],
+    ],
+    'tech' => [
+        'php' => 'PHP', 'mysql' => 'MySQL / MariaDB', 'htmx' => 'htmx', 'html5' => 'HTML5', 'css' => 'CSS3', 'javascript' => 'JavaScript',
     ],
 ];
