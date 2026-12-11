@@ -24,6 +24,7 @@ keys: forum, message board, community, topics, moderators, forum rights, sticky 
   </tbody>
 </table>
 <p>Under the list of topics the forum tells each visitor what they may do there.</p>
+<p>A new site lets everyone view and read. Users create, reply and edit. Only the tick <ui>Administrator</ui> deletes and moderates.</p>
 <h3>Add moderators</h3>
 <ol class="sl-steps">
   <li><p>Create a group for moderators in <a href="/user-groups.html">Groups</a>.</p></li>
@@ -51,7 +52,7 @@ keys: forum, message board, community, topics, moderators, forum rights, sticky 
 </table>
 <p>A topic with a publication date in the future stays hidden until then. The moderator sees it with the mark <ui>Scheduled topic</ui>.</p>
 <h3>Posts of guests</h3>
-<p>Where guests may create or reply, the preferences decide: <ui>With moderator review</ui> hides a post of a guest until a moderator opens it, <ui>Without moderator review</ui> publishes it at once.</p>
+<p>Where guests may create or reply, the preferences decide. <ui>With moderator review</ui> hides a post of a guest until a moderator opens it. <ui>Without moderator review</ui> publishes it at once.</p>
 <h3>Edit and delete posts</h3>
 <p>The menu of a post offers <ui>Quick editing</ui>, <ui>Full editing</ui> and deleting. Quick editing turns the text into an editor right there. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> saves, <kbd>Esc</kbd> goes back.</p>
 <ul>
@@ -60,14 +61,49 @@ keys: forum, message board, community, topics, moderators, forum rights, sticky 
   <li>If someone else changed the post meanwhile, the save asks before it replaces that text.</li>
 </ul>
 <h3>The trash forum</h3>
-<p>Choose a section in <ui>Forum used as the trash</ui>. A deleted topic then moves there with all its replies, and you can still bring it back. Without a trash forum, deleting is final, and the address of the topic answers 410.</p>
+<p>Choose a section in <ui>Forum used as the trash</ui>. A deleted topic then moves there with all its replies, and you can still bring it back. Without a trash forum, deleting is final, and the address of the topic answers 410. A new site uses the section Outdated posts as the trash.</p>
+
+<h2>Addresses</h2>
+<table>
+  <thead><tr><th>Page</th><th>Address</th></tr></thead>
+  <tbody>
+    <tr><td>The forum</td><td><code>/forum</code></td></tr>
+    <tr><td>A section</td><td><code>/forum/general</code>, from the field <ui>Address</ui> of the section in <a href="/categories.html#category">Categories</a></td></tr>
+    <tr><td>A topic</td><td><code>/forum/my-first-topic</code>, made from the title when the topic is created</td></tr>
+    <tr><td>A page of a topic</td><td><code>?page=2</code> after the address of the topic</td></tr>
+    <tr><td>A new topic</td><td><code>/forum/add?cat=5</code>, where 5 is the number of the section</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>The address of a topic stays when its title changes or it moves to another section.</li>
+  <li>Sections and topics share the names after <code>/forum/</code>. A taken name gets a number, such as <code>-2</code>.</li>
+  <li>An old address such as <code>/forum/view/12</code> leads to the topic with a redirect 301.</li>
+</ul>
+
+<h2>Blocks</h2>
+<p>Two block files show the latest topics. Place them in <a href="/blocks.html">Blocks</a>.</p>
+<ul>
+  <li><code>forum.php</code> shows three topics with the newest posts, with the author and the date of the last post.</li>
+  <li><code>center_forum.php</code> shows fifteen topics with their author, replies, views and last reply.</li>
+</ul>
+<p>Both show only the topics the visitor may read. They leave out the sections number 97 and 98, which are Free talk and Outdated posts on a new site.</p>
+<p>A new site has the block <ui>Forum at the bottom</ui> with <code>forum.php</code>. It is a free block: it shows only where you place its tag. See <a href="/blocks.html#free-blocks">Free blocks</a>.</p>
+
+<h2>Search, favorites, ratings and points</h2>
+<ul>
+  <li><b>Search</b>: the search of the site finds topics by their title and their first post, while the forum is one of its <a href="/site-search.html#sources">sources</a>. It does not search replies.</li>
+  <li><b>Favorites</b>: a signed-in user bookmarks a topic with the star in its tools. <a href="/favorites.html">Favorites</a></li>
+  <li><b>Ratings</b>: two buttons at the first post rate the whole topic. <a href="/ratings.html">Ratings</a></li>
+  <li><b>Points</b>: a new topic brings the points of <b>Publication of a material or a topic</b>, a reply those of <b>Comment or reply</b>. Deleting for good takes them back, the trash keeps them. <a href="/user-groups.html#points">Points</a></li>
+  <li><b>RSS</b>: the forum has no feed.</li>
+</ul>
 
 <h2>Preferences</h2>
 <table>
   <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
   <tbody>
     <tr><td><ui>Number of topics per page</ui></td><td>The page of the list of topics, 50 after the installation</td></tr>
-    <tr><td><ui>Minimum number of messages in a popular topic</ui></td><td>From this number a topic gets the mark <ui>Popular topic</ui></td></tr>
+    <tr><td><ui>Minimum number of messages in a popular topic</ui></td><td>A topic with more replies than this number gets the mark <ui>Popular topic</ui></td></tr>
     <tr><td><ui>Maximum number of characters in a word</ui></td><td>A filter of spam: a post with a longer word is refused. 0 turns it off.</td></tr>
     <tr><td><ui>Entries per page of the site</ui></td><td>Posts on a page of a topic. Empty takes the number of the site.</td></tr>
     <tr><td>Sorting</td><td><ui>Ascending</ui> puts old posts on top, <ui>Descending</ui> the new ones</td></tr>

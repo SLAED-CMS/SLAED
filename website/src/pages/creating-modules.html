@@ -25,7 +25,7 @@ keys: create module, cms module development, php module, module structure, admin
     <tr><td><code>sections/</code></td><td>Sections for the site builder</td></tr>
   </tbody>
 </table>
-<p>Name the folder in lower-case Latin letters, such as <code>notes</code>. The name is the key <code>name</code> of every request and the start of the address of the module.</p>
+<p>Name the folder with 2 to 20 lower-case Latin letters and digits, starting with a letter, such as <code>notes</code>. The name is the key <code>name</code> of every request and the start of the address of the module.</p>
 
 <h2>The page of the site</h2>
 <p>The core includes <code>modules/notes/index.php</code> when a request names the module. The file runs in the global scope, so it sees <code>$op</code> and the shared objects.</p>
@@ -68,12 +68,12 @@ switch ($op) {
   <li>The guard stops a direct call of the file.</li>
   <li><code>switch ($op)</code> picks the function. The default branch is the home of the module.</li>
   <li><code>setHead()</code> takes the title and the kind of the page, and builds the head and the meta tags of search engines from them. <code>setFoot()</code> closes the page.</li>
-  <li><code>setError(404)</code> answers with the page Not found and stops.</li>
+  <li><code>setError(404)</code> answers with the error page 404 of the site and stops.</li>
 </ul>
 <p>A text that users write is shown through the parser with <code>safe</code> set to <code>true</code>. The keys of <code>setHead()</code> and the parser are on <a href="/core-functions.html">Core functions</a>.</p>
 
 <h3>The templates of the page</h3>
-<p>PHP passes data and the theme writes the HTML. The two templates of the sample live in the theme of the site: <code>templates/aurora/partials/notes.html</code> and <code>partials/notes-view.html</code>.</p>
+<p>PHP passes data and the theme writes the HTML. The two templates of the sample live in the theme of the site: <code>public/templates/aurora/partials/notes.html</code> and <code>partials/notes-view.html</code>.</p>
 <sample lang="html"><h1 class="sl-title">{{ title }}</h1>
 {% if rows %}
 <ul class="sl-list">
@@ -84,7 +84,13 @@ switch ($op) {
 {% else %}
 {% include 'fragments/empty.html' %}
 {% endif %}</sample>
-<p>An update changes only the files a release ships, so the templates of your module stay. A theme that lacks them shows an empty place and writes the error to the log. Ask <code>$tpl-&gt;checkTemplateFile('partials', 'notes')</code> when the module has to work with any theme. The syntax is on <a href="/templates.html">Templates</a>.</p>
+<p>A theme looks for templates only in its own folder, never in the folder of a module. Ship them this way:</p>
+<ul>
+  <li>Copy the templates of the page into <code>partials/</code> of every theme of the site. With <ui>Allow changing the theme?</ui> on in <a href="/users.html#registration-sign-in-and-profile">Users</a>, a user may pick any of them.</li>
+  <li>Copy the templates of the section of the panel into <code>public/templates/admin/</code>.</li>
+  <li>Start their names with the name of the module, as in <code>notes-view.html</code>, or keep them in a folder such as <code>partials/notes/</code>. They then do not clash with the files of a release.</li>
+</ul>
+<p>An update changes only the files a release ships, so these templates stay. A theme that lacks one prints nothing in its place and logs the error in <code>error_php.log</code>. With <ui>Developer Mode?</ui> on, the page names the missing file instead. Ask <code>$tpl-&gt;checkTemplateFile('partials', 'notes')</code> when the module has to work with any theme. The syntax is on <a href="/templates.html">Templates</a>.</p>
 
 <h2 id="addresses">Addresses of a module</h2>
 <p>The readable operations, such as <code>/forum/add</code>, are a list of the core, and it holds only the shipped modules. A module of your own works with these addresses:</p>
@@ -97,6 +103,11 @@ switch ($op) {
   </tbody>
 </table>
 <p>An operation in the path, such as <code>/notes/edit</code>, answers 404. A form posts to the home of the module and sends <code>op</code> in its body, from the value of its button.</p>
+<ul>
+  <li><code>getSeoUrl()</code> with <code>op</code> builds the path form, so build the address of an operation by hand, as in the table.</li>
+  <li>The canonical address of an operation page is built the same way and leads to 404. Give such a page <code>robots</code> or <code>canon</code> of <a href="/core-functions.html#keys-of-sethead">setHead()</a>.</li>
+  <li>A page number past the last page answers 404. Draw the pager of a list with <a href="/template-api.html#the-pager"><code>getTplPager()</code></a>, or the second page answers 404 too.</li>
+</ul>
 
 <h2>Texts in six languages</h2>
 <p>A language file defines constants. The page loads <code>lang/&lt;code&gt;.php</code> of the module, the panel loads <code>admin/lang/&lt;code&gt;.php</code>.</p>
@@ -109,7 +120,7 @@ define('_NOTES_SHOW', 'Show the notes to guests?');</sample>
   <li>A template prints a constant of up to 12 characters, such as <code>{{ _NOTES }}</code>.</li>
   <li>The menu names a new module by the constant <code>_</code> plus its folder in capitals, <code>_NOTES</code> here. Define it in both <code>lang/</code> and <code>admin/lang/</code>.</li>
 </ul>
-<note kind="warn" title="Ship all six languages">The site reads the file of the language of the visitor, then the file of its default language. A constant that is still not defined stops the page with an error. Ship <code>de</code>, <code>en</code>, <code>fr</code>, <code>pl</code>, <code>ru</code> and <code>uk</code>.</note>
+<note kind="warn" title="Ship all six languages">The site reads one file: the one of the language of the visitor, or the one of its default language when that file is missing. A constant the file does not define stops the page with an error. Ship <code>de</code>, <code>en</code>, <code>fr</code>, <code>pl</code>, <code>ru</code> and <code>uk</code>.</note>
 
 <h2>The section of the panel</h2>
 <p>The panel includes <code>modules/notes/admin/index.php</code> for an administrator with full access or with the rights to the module. This section saves one setting and shows the help:</p>
@@ -170,6 +181,7 @@ switch ($op) {
   <li>The form carries a token of the scope <code>notes</code>. <code>checkAdminPost('notes')</code> accepts only a POST with that token and writes the action to the log of the panel.</li>
   <li><code>setRedirect()</code> returns to the section and shows the message.</li>
   <li><code>setTplAdminInfoPage()</code> shows <code>admin/info/&lt;code&gt;.md</code> in the language of the panel, and <code>admin/info/en.md</code> when that language has no file.</li>
+  <li>The menu of the module in the panel offers <ui>Help</ui>, which opens <code>op=info</code>. It offers <ui>Preferences</ui> only when <code>config/notes.php</code> exists and the section has the operation <code>config</code>.</li>
 </ul>
 <p>More helpers of the panel are on <a href="/admin-api.html">Admin API</a>.</p>
 
@@ -182,7 +194,7 @@ switch ($op) {
 </ul>
 
 <h2>Tables</h2>
-<p>The tables of a module are created by the section <a href="/modules.html#tables-of-a-module">Modules</a> from <code>sql/table.sql</code>. The panel does not open the section of the module until they exist.</p>
+<p>The tables of a module are created by the section <a href="/modules.html#tables-of-a-module">Modules</a> from <code>sql/table.sql</code>. The panel checks the first table of the file. Until it exists, the section of the module shows only a note to install the tables.</p>
 <sample lang="sql">CREATE TABLE `{prefix}_notes` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `title` VARCHAR(255) NOT NULL DEFAULT '',
@@ -209,6 +221,7 @@ return [
             return ['status' => 'success', 'message' => 'Old notes removed'];
         }],
 ];</sample>
+<p>The names of jobs are shared by the whole site. Start them with the name of the module, as in <code>notesclean</code>. A job with the name of a job of the core, such as <code>backup</code> or <code>sitemap</code>, never runs.</p>
 <p>A job returns <code>status</code>, <code>success</code> or <code>failed</code>, and a short <code>message</code> for the list of the scheduler. The scheduler runs only the jobs on its list, so the module adds its row once, for example when its settings are saved:</p>
 <sample lang="php">$data = $conf['scheduler'];
 if (!isset($data['jobs']['notesclean'])) {
@@ -220,7 +233,58 @@ if (!isset($data['jobs']['notesclean'])) {
 <h3>A service of the API</h3>
 <p><code>api.php</code> declares actions of the REST API. See <a href="/rest-api.html">REST API</a>.</p>
 <h3>Sections of the site builder</h3>
-<p><code>sections/&lt;type&gt;.json</code> describes a section and <code>sections/&lt;type&gt;.html</code> draws it when the theme has no template of its own. See <a href="/custom-themes.html">Custom themes</a>.</p>
+<p><code>sections/&lt;type&gt;.json</code> describes a section and <code>sections/&lt;type&gt;.html</code> draws it when the theme has no template of its own. <code>sections/&lt;type&gt;.php</code> may return a function that gives the template its data. See <a href="/custom-themes.html">Custom themes</a>.</p>
+
+<h2>What the core gives a module</h2>
+<p>A module of your own uses the services of the shipped modules. Pass the name of the module where a call asks for a scope.</p>
+<table>
+  <thead><tr><th>Need</th><th>Call</th><th>Details</th></tr></thead>
+  <tbody>
+    <tr><td>A form that changes data</td><td><code>getSiteToken('notes')</code>, <code>checkSitePost('notes')</code></td><td><a href="/security-api.html#tokens-of-forms">Tokens of forms</a></td></tr>
+    <tr><td>A captcha for guests</td><td><code>getCaptcha('notes')</code>, <code>checkCaptcha('notes')</code></td><td><a href="/security-api.html#the-captcha">The captcha</a></td></tr>
+    <tr><td>The rights of a moderator</td><td><code>is_moder('notes')</code></td><td><a href="/security-api.html#rights">Rights</a></td></tr>
+    <tr><td>Edit and delete on a row</td><td><code>getTplEditMenu()</code></td><td><a href="/template-api.html#shared-pieces">Shared pieces</a></td></tr>
+    <tr><td>A letter</td><td><code>$mailer-&gt;addQueue()</code></td><td><a href="/core-functions.html#mail">Mail</a></td></tr>
+    <tr><td>A letter to the administrators</td><td><code>addAdminMail()</code></td><td><a href="#tell-the-administrators">Below</a></td></tr>
+    <tr><td>Points for an action</td><td><code>$pnt-&gt;addEvent()</code></td><td><a href="#award-points">Below</a></td></tr>
+  </tbody>
+</table>
+
+<h3>Tell the administrators</h3>
+<sample lang="php">addAdminMail(true, 'notes', $name, _NOTES);</sample>
+<p>The letter names the author and says that a new material appeared in the module Notes. It goes to each administrator with <ui>Receive mail and notifications?</ui> turned on.</p>
+<p>An administrator with full access gets it always, any other only with the rights to the module. The first argument decides whether the letter goes at all, so pass a setting of the module there.</p>
+
+<h3>Award points</h3>
+<sample lang="php">global $pnt;
+$pnt->addEvent('publish', 'notes', 'note:'.$nid, $uid);</sample>
+<ul>
+  <li>The first argument is an action of the tab <a href="/user-groups.html#points">Points</a>. The keys follow its list: <code>publish</code>, <code>comment</code>, <code>view</code>, <code>download</code>, <code>visit</code>, <code>poll</code>, <code>favorite</code>, <code>message</code>, <code>recommend</code>, <code>register</code>, <code>login</code>, <code>report</code>, <code>moderate</code>.</li>
+  <li>The tab sets the amount, the period and the limit. A module cannot add an action of its own.</li>
+  <li>The scope <code>notes</code> and the source <code>note:5</code> name the event in the journal. One event of one user brings points once.</li>
+  <li><code>$uid</code> is the id of a signed-in user. Guests earn nothing.</li>
+</ul>
+<p>Take the points back when the record is deleted:</p>
+<sample lang="php">$rid = $pnt->getEventId('publish', 'notes', 'note:'.$nid, $uid);
+$done = $rid !== false && (!$rid || $pnt->addEvent('publish', 'notes', 'reverse:'.$rid, $uid, ['rid' => $rid]));</sample>
+<p><code>getEventId()</code> works only inside an open transaction. Run both calls in the transaction of the delete, and roll it back when <code>$done</code> is <code>false</code>. See <a href="/database-api.html#transactions">Transactions</a>.</p>
+
+<h2>What a module cannot do</h2>
+<p>The core has no hooks or events. A module reaches the site only through its own files, and some parts of the core are closed lists.</p>
+<table>
+  <thead><tr><th>Limit</th><th>The way around</th></tr></thead>
+  <tbody>
+    <tr><td>It cannot change the pages of the core or of other modules.</td><td>Show its content elsewhere with a block or a <a href="#sections-of-the-site-builder">section of the site builder</a>.</td></tr>
+    <tr><td>The key <code>go</code> takes no value of a module.</td><td>Answer on an operation of the module. Print the fragment or the XML there, without <code>setHead()</code> and <code>setFoot()</code>.</td></tr>
+    <tr><td>No readable operations, such as <code>/notes/edit</code>.</td><td>Use <code>op</code> in the query: <a href="#addresses">Addresses of a module</a>.</td></tr>
+    <tr><td>No comments, ratings, favorites, polls or categories. They work with content types and a few shipped modules.</td><td>Keep the records in a content type instead: <a href="/content-types.html">Content types</a>.</td></tr>
+    <tr><td>No RSS feed. The feeds of the site come from content types.</td><td>Print the XML on an operation of the module. Add its address as a <ui>Standard channel</ui> in <a href="/rss.html#channels-in-the-list">RSS channels</a>.</td></tr>
+    <tr><td>Only its home goes into <code>sitemap.xml</code>, while it is open to all visitors and chosen in <a href="/sitemap.html#what-goes-into-the-map">Sitemap</a>.</td><td>A content type puts each material into the map.</td></tr>
+    <tr><td>The site loads blocks only from <code>blocks/</code>.</td><td>Ship the block as a file of <code>blocks/</code>. It may include code from the folder of the module.</td></tr>
+    <tr><td>A theme reads templates only from its own folder.</td><td>Copy them into every theme: <a href="#the-templates-of-the-page">The templates of the page</a>.</td></tr>
+    <tr><td>No actions of points of its own.</td><td>Use one of the thirteen actions: <a href="#award-points">Award points</a>.</td></tr>
+  </tbody>
+</table>
 
 <h2>Install and test</h2>
 <ol class="sl-steps">
@@ -236,5 +300,5 @@ if (!isset($data['jobs']['notesclean'])) {
   <li>Every form that changes data carries a token and checks it on arrival.</li>
   <li>Put values into SQL only as placeholders. See <a href="/database-api.html">Database API</a>.</li>
   <li>Keep HTML in the theme. PHP passes data. See <a href="/template-api.html">Template API</a>.</li>
-  <li>Build links with <code>getSeoUrl()</code>, never by hand.</li>
+  <li>Build links with <code>getSeoUrl()</code>. Only the address of an operation is written by hand: see <a href="#addresses">Addresses of a module</a>.</li>
 </ul>

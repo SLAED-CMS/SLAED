@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=223dd8d4">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Site search","description":"Set up the site search of SLAED CMS: choose the sources, read what visitors search for, clean the statistics and make your own module searchable.","url":"https://slaed.info/site-search.html","inLanguage":"en","dateModified":"2026-12-10T17:39:00+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Site search","description":"Set up the site search of SLAED CMS: choose the sources, read what visitors search for, clean the statistics and make your own module searchable.","url":"https://slaed.info/site-search.html","inLanguage":"en","dateModified":"2026-12-11T12:48:40+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Content","item":"https://slaed.info/content.html"},{"@type":"ListItem","position":3,"name":"Site search"}]}</script>
 </head>
 <body>
@@ -169,8 +169,8 @@
         <p class="sl-lead">The module Search gives visitors one search page for the sections of the site. It also shows the administrator what visitors look for and how often.</p>
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Content</span></li>
-          <li><span class="sl-pill">3 min read</span></li>
-          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+          <li><span class="sl-pill">4 min read</span></li>
+          <li><span class="sl-pill">Updated 11 Dec 2026</span></li>
         </ul>
       </header>
       <nav class="sl-toc" aria-label="On this page" data-parts="5">
@@ -179,6 +179,9 @@
           <div class="sl-toc-bar"><i></i></div>
           <ol>
             <li><a href="#search-on-the-site" data-part="1">Search on the site</a>
+              <ol>
+                <li><a href="#links-to-a-search" data-part="1">Links to a search</a></li>
+              </ol>
             </li>
             <li><a href="#sources" data-part="2">Sources</a>
             </li>
@@ -199,11 +202,28 @@
 <p>The search page lives at <code>/search</code>. Its form has one line: the choice of a section, the field and the button.</p>
 <ul>
   <li><span class="sl-ui"><span>In all sections</span></span> searches every source that is on. Another item searches one source.</li>
-  <li>The query looks for the whole phrase in the titles and texts, up to 100 characters.</li>
+  <li>The query looks for the whole phrase in the titles and texts. The field takes up to 100 characters.</li>
   <li>A result shows the section, the category, the title, a piece of text with the query marked, and the date.</li>
   <li>A moderator of a section sees a menu to edit the record right in the results.</li>
 </ul>
 <p>A query shorter than the minimum is not searched. The minimum is 3 characters after the installation.</p>
+<h3 id="links-to-a-search"><span>Links to a search</span><a class="sl-anchor" href="#links-to-a-search" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h3>
+<p>A link can open the results at once, such as <code>/search?word=theme&amp;mod=forum</code>.</p>
+<div class="sl-table"><table>
+  <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>word</code></td><td>The query. Without it the page shows the form and a hint.</td></tr>
+    <tr><td><code>mod</code></td><td>One source: the name of a module or a content type that is turned on in the search. Any other value searches all sources.</td></tr>
+    <tr><td><code>page</code></td><td>The page of the results. A page past the last one answers 404.</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>The query keeps letters, digits, spaces and the marks <code>% &amp; / | . : ; _ - =</code>. Other marks are dropped, and <code>+</code> becomes a space.</li>
+  <li>The form sends the query in the body of the request, so the address stays <code>/search</code>. The page numbers carry the keys.</li>
+  <li>The link of a result carries <code>word</code> too, and the forum marks the query in the topic.</li>
+  <li>Browsers find the search of the site through OpenSearch and can add it as a search engine.</li>
+  <li>The search page carries <code>noindex</code>, so search engines leave it out.</li>
+</ul>
 
 <h2 id="sources"><span>Sources</span><a class="sl-anchor" href="#sources" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
 <p>The module searches nothing itself. It collects the answers of its sources: the content types and the modules that carry a search handler. The forum and polls have one.</p>
@@ -227,7 +247,13 @@
 </ul>
 <p>One query in one section is one record with a counter, so the statistics stay small.</p>
 <h3 id="clean-the-statistics"><span>Clean the statistics</span><a class="sl-anchor" href="#clean-the-statistics" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h3>
-<p>The tab <span class="sl-ui"><span>Delete</span></span> has four modes: <span class="sl-ui"><span>Delete search statistics</span></span> removes all, <span class="sl-ui"><span>Delete by module</span></span> one section, <span class="sl-ui"><span>Delete older than</span></span> records older than a number of days, <span class="sl-ui"><span>Delete empty queries</span></span> records without text. Deleted records do not come back.</p>
+<p>The tab <span class="sl-ui"><span>Delete</span></span> has four modes. Deleted records do not come back.</p>
+<ul>
+  <li><span class="sl-ui"><span>Delete search statistics</span></span> removes all records.</li>
+  <li><span class="sl-ui"><span>Delete by module</span></span> removes the records of one section.</li>
+  <li><span class="sl-ui"><span>Delete older than</span></span> removes the records older than a number of days.</li>
+  <li><span class="sl-ui"><span>Delete empty queries</span></span> removes the records without text.</li>
+</ul>
 
 <h2 id="preferences"><span>Preferences</span><a class="sl-anchor" href="#preferences" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
 <div class="sl-table"><table>
@@ -269,14 +295,17 @@ return static function (array $state): array {
 <div class="sl-table"><table>
   <thead><tr><th>Key of a row</th><th>Meaning</th></tr></thead>
   <tbody>
-    <tr><td><code>link</code></td><td>The parts of the address of the record for <code>getSeoUrl()</code>. Required.</td></tr>
+    <tr><td><code>link</code></td><td>The parts of the address of the record for <code>getSeoUrl()</code>. Required: a row without it is left out and logged.</td></tr>
     <tr><td><code>title</code></td><td>The title, already escaped for HTML. Required.</td></tr>
     <tr><td><code>time</code></td><td>The date of the record. Required.</td></tr>
     <tr><td><code>content</code></td><td>The text the piece is cut from</td></tr>
-    <tr><td><code>safe</code></td><td>Read <code>content</code> safely</td></tr>
+    <tr><td><code>safe</code>, <code>trust</code></td><td>How <code>content</code> is read: the arguments of the same name of <a href="/core-functions.html#formatted-texts"><code>filterContent()</code></a></td></tr>
     <tr><td><code>edit</code></td><td>The address to edit the record, for moderators</td></tr>
     <tr><td><code>cid</code></td><td>The category of the record</td></tr>
     <tr><td><code>comments</code>, <code>reads</code></td><td>The counters of comments and views</td></tr>
+    <tr><td><code>post</code></td><td><code>true</code> adds the line <span class="sl-ui"><span>Posted by</span></span> with the author</td></tr>
+    <tr><td><code>nick</code>, <code>upath</code></td><td>The name of the member who wrote the record and the path of the profile. The line then links to the profile.</td></tr>
+    <tr><td><code>user</code></td><td>The name of an author without a profile, shown when <code>nick</code> is empty. Without both the line says <span class="sl-ui"><span>Guest</span></span>.</td></tr>
   </tbody>
 </table></div>
 <p>The handler alone decides what is visible: published records, open sections, the language. Put the query into SQL only as a parameter and escape <code>%</code> and <code>_</code> as above.</p>
@@ -434,7 +463,7 @@ return static function (array $state): array {
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=ae027519">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=3539bd6d">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

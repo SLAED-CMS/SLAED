@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=223dd8d4">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Modules","description":"Manage the modules of a SLAED CMS site: turn them on and off, decide who sees them, set their blocks and icons, install a module from a folder.","url":"https://slaed.info/modules.html","inLanguage":"en","dateModified":"2026-12-11T09:57:40+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Modules","description":"Manage the modules of a SLAED CMS site: turn them on and off, decide who sees them, set their blocks and icons, install a module from a folder.","url":"https://slaed.info/modules.html","inLanguage":"en","dateModified":"2026-12-11T12:48:37+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Modules"}]}</script>
 </head>
 <body>
@@ -169,13 +169,13 @@
         <p class="sl-lead">A module is a part of the site, such as the forum, the search or the feedback form. The section Modules turns them on and off and decides who may open them.</p>
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Admin panel</span></li>
-          <li><span class="sl-pill">3 min read</span></li>
+          <li><span class="sl-pill">6 min read</span></li>
           <li><span class="sl-pill">Updated 11 Dec 2026</span></li>
         </ul>
       </header>
-      <nav class="sl-toc" aria-label="On this page" data-parts="4">
+      <nav class="sl-toc" aria-label="On this page" data-parts="6">
         <details open>
-          <summary>On this page <span class="sl-toc-count">01 / 04</span></summary>
+          <summary>On this page <span class="sl-toc-count">01 / 06</span></summary>
           <div class="sl-toc-bar"><i></i></div>
           <ol>
             <li><a href="#the-list-of-modules" data-part="1">The list of modules</a>
@@ -187,7 +187,15 @@
             </li>
             <li><a href="#settings-of-a-module" data-part="3">Settings of a module</a>
             </li>
-            <li><a href="#modules-of-a-release" data-part="4">Modules of a release</a>
+            <li><a href="#what-a-visitor-sees" data-part="4">What a visitor sees</a>
+            </li>
+            <li><a href="#the-module-of-the-home-page" data-part="5">The module of the home page</a>
+            </li>
+            <li><a href="#modules-of-a-release" data-part="6">Modules of a release</a>
+              <ol>
+                <li><a href="#recommend" data-part="6">Recommend</a></li>
+                <li><a href="#presentation" data-part="6">Presentation</a></li>
+              </ol>
             </li>
           </ol>
         </details>
@@ -222,7 +230,7 @@
   <li><span class="sl-ui"><span>Delete database tables</span></span> deletes the tables with all their data. This cannot be undone.</li>
   <li><span class="sl-ui"><span>Update database tables</span></span> updates their structure when the module brings <code>sql/update.sql</code>.</li>
 </ul>
-<p>Each action asks first, then reports every table with <code>OK</code> or an error. Until its tables exist, the section of a module does not open.</p>
+<p>Each action asks first, then reports every table with <code>OK</code> or an error. Until the tables exist, the section of the module in the panel shows only a note to install them.</p>
 
 <h2 id="settings-of-a-module"><span>Settings of a module</span><a class="sl-anchor" href="#settings-of-a-module" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
 <p>Open the menu <b>…</b> of a module and choose <span class="sl-ui"><span>Full editing</span></span>.</p>
@@ -233,7 +241,7 @@
     <tr><td><span class="sl-ui"><span>Icon</span></span></td><td>An icon from Bootstrap Icons. <span class="sl-ui"><span>Choose icon</span></span> opens a window with a search.</td></tr>
     <tr><td><span class="sl-ui"><span>Status</span></span></td><td>On or off. The address of a module that is off answers visitors with 404. Administrators with rights on it still open it.</td></tr>
     <tr><td><span class="sl-ui"><span>Who can see this?</span></span></td><td>All visitors, only users or only administrators. A guest sees an invitation to register in place of a module for users.</td></tr>
-    <tr><td><span class="sl-ui"><span>Users of the group</span></span></td><td>For a module for users, open it to one group only. A special group lets in its members, and a group by points every user with at least its points.</td></tr>
+    <tr><td><span class="sl-ui"><span>Users of the group</span></span></td><td>For a module for users, open it to one group only. A special group lets in its members, and a group by points every user with at least its points and more than 0.</td></tr>
     <tr><td><span class="sl-ui"><span>Side blocks</span></span>, <span class="sl-ui"><span>Centre blocks</span></span></td><td>Which blocks the pages of the module show, for example <span class="sl-ui"><span>Left and right</span></span> or none.</td></tr>
     <tr><td><span class="sl-ui"><span>Show in the modules block?</span></span></td><td>Whether the block of modules on the site links to it.</td></tr>
   </tbody>
@@ -241,23 +249,84 @@
 <p>Press <span class="sl-ui"><span>Save</span></span>. The list opens again with the same filter.</p>
 <div class="sl-note" data-kind="info"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-info-circle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Where the settings live</p><p>The list of modules and their settings are stored in the file <code>config/modules.php</code>, not in the database. PHP must be able to write it.</p></div></div>
 
-<h2 id="modules-of-a-release"><span>Modules of a release</span><a class="sl-anchor" href="#modules-of-a-release" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
+<h2 id="what-a-visitor-sees"><span>What a visitor sees</span><a class="sl-anchor" href="#what-a-visitor-sees" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
 <div class="sl-table"><table>
-  <thead><tr><th>Module</th><th>What it does</th></tr></thead>
+  <thead><tr><th>Case</th><th>Answer</th></tr></thead>
   <tbody>
-    <tr><td><a href="/content.html">Content</a></td><td>All content types: news, pages, files, a gallery and more.</td></tr>
-    <tr><td><a href="/forum.html">Forum</a></td><td>A forum with topics, posts and access rights.</td></tr>
-    <tr><td><a href="/users.html">Users</a></td><td>Registration, sign-in, profiles and the account of a user with its <a href="/private-messages.html">private messages</a>.</td></tr>
-    <tr><td><a href="/site-search.html">Search</a></td><td>The search of the site.</td></tr>
-    <tr><td><a href="/surveys.html">Polls</a></td><td>Polls on their own page or with materials.</td></tr>
-    <tr><td><a href="/feedback.html">Feedback</a></td><td>A contact form that sends mail to the administration.</td></tr>
-    <tr><td><a href="/rss.html">RSS channels</a></td><td>The RSS feeds of the site.</td></tr>
-    <tr><td><a href="/sitemap.html">Sitemap</a></td><td>The file <code>sitemap.xml</code> and the sitemap page.</td></tr>
-    <tr><td>Top users</td><td>The list of the most active users.</td></tr>
-    <tr><td>Recommend</td><td>A form to recommend the site to a friend.</td></tr>
-    <tr><td>Presentation</td><td>A page that presents SLAED CMS with live figures of your site: visits, speed and modules.</td></tr>
+    <tr><td>The module is off</td><td>404</td></tr>
+    <tr><td><span class="sl-ui"><span>Administrators only</span></span></td><td>403 with <span class="sl-ui"><span>Sorry, this section of the site is for administrators only.</span></span></td></tr>
+    <tr><td><span class="sl-ui"><span>Registered users only</span></span>, a guest</td><td>403 with an invitation to register and sign in</td></tr>
+    <tr><td><span class="sl-ui"><span>Registered users only</span></span>, a user outside the group</td><td>403 with the name of the group the module is open to</td></tr>
   </tbody>
 </table></div>
+<ul>
+  <li>A page 403 has the title <span class="sl-ui"><span>Access denied</span></span>.</li>
+  <li>An administrator with full access or with the rights to the module opens it in every case.</li>
+  <li>The block of modules links to a module for users for guests too. A module for administrators shows there only to them.</li>
+</ul>
+
+<h2 id="the-module-of-the-home-page"><span>The module of the home page</span><a class="sl-anchor" href="#the-module-of-the-home-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
+<p>The home page shows a module or a content type. Choose it in <span class="sl-ui"><span>Home page module</span></span> of <a href="/configuration.html#general">Configuration</a>.</p>
+<ul>
+  <li>With several chosen, each visit shows one of them at random, among those the visitor may open.</li>
+  <li>When the visitor may open none of them, the first one answers as on its own address. A module that is off gives 404, a module closed to the visitor gives 403.</li>
+</ul>
+<p>In the <a href="/site-builder.html">Site builder</a> the home page holds the section <span class="sl-ui"><span>Module content</span></span>. Its field <span class="sl-ui"><span>Module</span></span> says what stands there:</p>
+<ul>
+  <li><span class="sl-ui"><span>Home</span></span> takes the module of <span class="sl-ui"><span>Home page module</span></span>.</li>
+  <li>A module or a content type of the list stands there instead.</li>
+  <li>Without this section the home page shows only its other sections.</li>
+</ul>
+
+<h2 id="modules-of-a-release"><span>Modules of a release</span><a class="sl-anchor" href="#modules-of-a-release" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
+<p>A new site has eleven modules. All of them are turned on and open to all visitors, except <span class="sl-ui"><span>Recommend</span></span>, which is for registered users.</p>
+<div class="sl-table"><table>
+  <thead><tr><th>Module</th><th>Address</th><th>Blocks</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/content.html">Content</a>, <code>node</code></td><td>Each content type has its own, such as <code>/news</code></td><td><code>node.php</code></td><td>All content types: news, pages, files, a gallery and more.</td></tr>
+    <tr><td><a href="/forum.html">Forum</a>, <code>forum</code></td><td><code>/forum</code></td><td><code>forum.php</code>, <code>center_forum.php</code></td><td>A forum with topics, posts and access rights.</td></tr>
+    <tr><td><a href="/users.html">Users</a>, <code>account</code></td><td><code>/account</code>, profiles under <code>/users/</code></td><td><code>login.php</code>, <code>user_info.php</code></td><td>Registration, sign-in, profiles and the account of a user with its <a href="/private-messages.html">private messages</a>.</td></tr>
+    <tr><td><a href="/site-search.html">Search</a>, <code>search</code></td><td><code>/search</code></td><td><code>search.php</code></td><td>The search of the site.</td></tr>
+    <tr><td><a href="/surveys.html">Polls</a>, <code>voting</code></td><td><code>/voting</code></td><td><code>voting.php</code></td><td>Polls on their own page or with materials.</td></tr>
+    <tr><td><a href="/feedback.html">Feedback</a>, <code>contact</code></td><td><code>/contact</code></td><td>—</td><td>A contact form that sends mail to the administration.</td></tr>
+    <tr><td><a href="/rss.html">RSS channels</a>, <code>rss</code></td><td><code>/rss</code></td><td>—</td><td>The RSS feeds of the site.</td></tr>
+    <tr><td><a href="/sitemap.html">Sitemap</a>, <code>sitemap</code></td><td><code>/sitemap</code></td><td>—</td><td>The file <code>sitemap.xml</code> and the sitemap page.</td></tr>
+    <tr><td><a href="/users.html#top-users">Top users</a>, <code>users</code></td><td><code>/users</code></td><td>—</td><td>The users ranked by their points.</td></tr>
+    <tr><td><a href="#recommend">Recommend</a>, <code>recommend</code></td><td><code>/recommend</code></td><td>—</td><td>A form to recommend the site to a friend.</td></tr>
+    <tr><td><a href="#presentation">Presentation</a>, <code>presentation</code></td><td><code>/presentation</code></td><td><code>img.php</code></td><td>A page that presents SLAED CMS to your visitors.</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>The column Module of the list shows the name of the folder, such as <code>account</code>.</li>
+  <li>The blocks are files of <code>blocks/</code>. Place them on pages in <a href="/blocks.html">Blocks</a>.</li>
+  <li>The search of the site finds the forum, the polls and the content types with search turned on.</li>
+  <li>Top users, Recommend and Presentation have no section in the panel. Their settings are their row in this list and the shared settings below.</li>
+</ul>
+
+<h3 id="recommend"><span>Recommend</span><a class="sl-anchor" href="#recommend" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h3>
+<p>The form <code>/recommend</code> sends a friend a letter with the name and the address of the site.</p>
+<ul>
+  <li>A guest sees its link in the block of modules, and an invitation to register on its page.</li>
+  <li>The form asks for <span class="sl-ui"><span>Your name</span></span>, <span class="sl-ui"><span>Your E-Mail</span></span>, <span class="sl-ui"><span>Your friend's name</span></span> and <span class="sl-ui"><span>Your friend's E-Mail</span></span>. A user finds the first two filled in.</li>
+  <li>The letter goes through the queue of <a href="/mail.html">Mail</a>. The answer of the friend goes to the sender.</li>
+  <li>A user gets the points of <b>Recommendation of the site</b> from the tab <a href="/user-groups.html#points">Points</a>.</li>
+  <li>Opened to all visitors, the form asks guests for the captcha while <span class="sl-ui"><span>Protect contact and recommend forms</span></span> is on in <a href="/security.html#captcha">Security</a>.</li>
+</ul>
+
+<h3 id="presentation"><span>Presentation</span><a class="sl-anchor" href="#presentation" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h3>
+<p>The page <code>/presentation</code> shows SLAED CMS to your visitors in twelve scenes: modules, speed, protection, history, sites built on it and more. Turn it off in the list when your visitors do not need it.</p>
+<p>Many figures are live data of your site:</p>
+<ul>
+  <li>the visitors online and the visits of today, while <span class="sl-ui"><span>Enable statistics?</span></span> is on in <a href="/statistics.html">Statistics</a>;</li>
+  <li>the time, the queries and the memory of the page itself;</li>
+  <li>the versions of PHP, the database and SLAED CMS;</li>
+  <li>the users, categories, blocks, materials and modules of the site.</li>
+</ul>
+<p>The scenes, the traces and the ratios are a demonstration, and some of them say so on the page. The chart of 30 days draws the days before the first count of your site. The curve of hours mixes your visits with a typical day.</p>
+<p>On your site the scene <span class="sl-ui"><span>Development</span></span> says that the commit history is unavailable.</p>
+<p>The gallery of sites, the brand archive, the principles and the reviews come from <code>config/presentation.php</code> and the folder <code>uploads/presentation/</code>. Edit them there. The reviews are in Russian.</p>
+<p>The section <span class="sl-ui"><span>Showcase</span></span> of the <a href="/site-builder.html">Site builder</a> puts the gallery on any page. The block file <code>img.php</code> shows its pictures.</p>
+
 <p>Want to write your own? <a href="/creating-modules.html">Creating modules</a></p>
       </div>
       <footer class="sl-doc-foot">
@@ -412,7 +481,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=ae027519">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=3539bd6d">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

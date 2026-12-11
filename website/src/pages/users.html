@@ -102,3 +102,16 @@ keys: user management, members, registration, sign up, activation, avatar, point
 <h2>Reset for everyone</h2>
 <p>The tab <ui>Reset</ui> clears the points, the signatures or the warnings of <b>all</b> users at once. Each switch starts with <ui>No</ui>. Choose <ui>Yes</ui> where you want a reset and press <ui>Save</ui>.</p>
 <note kind="danger" title="A reset cannot be undone">The site cannot bring back cleared points, warnings or signatures.</note>
+
+<h2>Top users</h2>
+<p>The module Top users lists every member at <code>/users</code>, by points from the top. It has no section in the panel.</p>
+<ul>
+  <li><ui>Sorting</ui> orders the list by <ui>Points</ui>, <ui>Registration</ui>, <ui>Last visit</ui> or <ui>Nickname</ui>. The button next to it switches between <ui>Ascending</ui> and <ui>Descending</ui>.</li>
+  <li>The field <ui>Find a member</ui> takes a part of the nickname. <ui>Group</ui> shows the members of one step of the ladder.</li>
+  <li><ui>List view</ui> switches between <ui>Podium</ui>, <ui>Cards</ui> and <ui>Steps</ui>. The site keeps the choice for a year.</li>
+  <li><ui>Podium</ui> puts the three leaders on top of the first page, while the list goes by points from the top. <ui>Steps</ui> groups the members of the page by their step.</li>
+  <li>The window <ui>Rules</ui> lists the actions that bring points, with their points and limits. The window <ui>Statistics</ui> counts the members of each group.</li>
+  <li>A signed-in member sees the window <ui>Your place</ui>: their place, their points and the points they need for the next group.</li>
+</ul>
+<p>The addresses <code>/users/rules</code> and <code>/users/stats</code> open the page with that window open.</p>
+<p>The ladder comes from <a href="/user-groups.html">User groups</a>. With <ui>Enable counting of user points?</ui> off, the page hides the points and the windows <ui>Rules</ui> and <ui>Your place</ui>. A page holds as many members as <ui>Entries per page of the site</ui> in <a href="/configuration.html#lists-and-live-blocks">Configuration</a>.</p>

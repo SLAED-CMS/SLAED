@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=223dd8d4">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Forum","description":"Run the forum of SLAED CMS: create sections in Categories, give rights to groups, moderate topics on the site, use a trash forum and set the forum preferences.","url":"https://slaed.info/forum.html","inLanguage":"en","dateModified":"2026-12-11T09:58:10+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Forum","description":"Run the forum of SLAED CMS: create sections in Categories, give rights to groups, moderate topics on the site, use a trash forum and set the forum preferences.","url":"https://slaed.info/forum.html","inLanguage":"en","dateModified":"2026-12-11T12:47:41+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Content","item":"https://slaed.info/content.html"},{"@type":"ListItem","position":3,"name":"Forum"}]}</script>
 </head>
 <body>
@@ -169,13 +169,13 @@
         <p class="sl-lead">The forum has two levels. The panel holds the structure and the preferences. Moderation happens on the forum itself, right next to the topics.</p>
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Content</span></li>
-          <li><span class="sl-pill">3 min read</span></li>
+          <li><span class="sl-pill">4 min read</span></li>
           <li><span class="sl-pill">Updated 11 Dec 2026</span></li>
         </ul>
       </header>
-      <nav class="sl-toc" aria-label="On this page" data-parts="4">
+      <nav class="sl-toc" aria-label="On this page" data-parts="7">
         <details open>
-          <summary>On this page <span class="sl-toc-count">01 / 04</span></summary>
+          <summary>On this page <span class="sl-toc-count">01 / 07</span></summary>
           <div class="sl-toc-bar"><i></i></div>
           <ol>
             <li><a href="#sections-and-rights" data-part="1">Sections and rights</a>
@@ -192,7 +192,13 @@
                 <li><a href="#the-trash-forum" data-part="3">The trash forum</a></li>
               </ol>
             </li>
-            <li><a href="#preferences" data-part="4">Preferences</a>
+            <li><a href="#addresses" data-part="4">Addresses</a>
+            </li>
+            <li><a href="#blocks" data-part="5">Blocks</a>
+            </li>
+            <li><a href="#search-favorites-ratings-and-points" data-part="6">Search, favorites, ratings and points</a>
+            </li>
+            <li><a href="#preferences" data-part="7">Preferences</a>
             </li>
           </ol>
         </details>
@@ -214,6 +220,7 @@
   </tbody>
 </table></div>
 <p>Under the list of topics the forum tells each visitor what they may do there.</p>
+<p>A new site lets everyone view and read. Users create, reply and edit. Only the tick <span class="sl-ui"><span>Administrator</span></span> deletes and moderates.</p>
 <h3 id="add-moderators"><span>Add moderators</span><a class="sl-anchor" href="#add-moderators" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h3>
 <ol class="sl-steps">
   <li><p>Create a group for moderators in <a href="/user-groups.html">Groups</a>.</p></li>
@@ -241,7 +248,7 @@
 </table></div>
 <p>A topic with a publication date in the future stays hidden until then. The moderator sees it with the mark <span class="sl-ui"><span>Scheduled topic</span></span>.</p>
 <h3 id="posts-of-guests"><span>Posts of guests</span><a class="sl-anchor" href="#posts-of-guests" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h3>
-<p>Where guests may create or reply, the preferences decide: <span class="sl-ui"><span>With moderator review</span></span> hides a post of a guest until a moderator opens it, <span class="sl-ui"><span>Without moderator review</span></span> publishes it at once.</p>
+<p>Where guests may create or reply, the preferences decide. <span class="sl-ui"><span>With moderator review</span></span> hides a post of a guest until a moderator opens it. <span class="sl-ui"><span>Without moderator review</span></span> publishes it at once.</p>
 <h3 id="edit-and-delete-posts"><span>Edit and delete posts</span><a class="sl-anchor" href="#edit-and-delete-posts" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h3>
 <p>The menu of a post offers <span class="sl-ui"><span>Quick editing</span></span>, <span class="sl-ui"><span>Full editing</span></span> and deleting. Quick editing turns the text into an editor right there. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> saves, <kbd>Esc</kbd> goes back.</p>
 <ul>
@@ -250,14 +257,49 @@
   <li>If someone else changed the post meanwhile, the save asks before it replaces that text.</li>
 </ul>
 <h3 id="the-trash-forum"><span>The trash forum</span><a class="sl-anchor" href="#the-trash-forum" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h3>
-<p>Choose a section in <span class="sl-ui"><span>Forum used as the trash</span></span>. A deleted topic then moves there with all its replies, and you can still bring it back. Without a trash forum, deleting is final, and the address of the topic answers 410.</p>
+<p>Choose a section in <span class="sl-ui"><span>Forum used as the trash</span></span>. A deleted topic then moves there with all its replies, and you can still bring it back. Without a trash forum, deleting is final, and the address of the topic answers 410. A new site uses the section Outdated posts as the trash.</p>
+
+<h2 id="addresses"><span>Addresses</span><a class="sl-anchor" href="#addresses" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table"><table>
+  <thead><tr><th>Page</th><th>Address</th></tr></thead>
+  <tbody>
+    <tr><td>The forum</td><td><code>/forum</code></td></tr>
+    <tr><td>A section</td><td><code>/forum/general</code>, from the field <span class="sl-ui"><span>Address</span></span> of the section in <a href="/categories.html#category">Categories</a></td></tr>
+    <tr><td>A topic</td><td><code>/forum/my-first-topic</code>, made from the title when the topic is created</td></tr>
+    <tr><td>A page of a topic</td><td><code>?page=2</code> after the address of the topic</td></tr>
+    <tr><td>A new topic</td><td><code>/forum/add?cat=5</code>, where 5 is the number of the section</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>The address of a topic stays when its title changes or it moves to another section.</li>
+  <li>Sections and topics share the names after <code>/forum/</code>. A taken name gets a number, such as <code>-2</code>.</li>
+  <li>An old address such as <code>/forum/view/12</code> leads to the topic with a redirect 301.</li>
+</ul>
+
+<h2 id="blocks"><span>Blocks</span><a class="sl-anchor" href="#blocks" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
+<p>Two block files show the latest topics. Place them in <a href="/blocks.html">Blocks</a>.</p>
+<ul>
+  <li><code>forum.php</code> shows three topics with the newest posts, with the author and the date of the last post.</li>
+  <li><code>center_forum.php</code> shows fifteen topics with their author, replies, views and last reply.</li>
+</ul>
+<p>Both show only the topics the visitor may read. They leave out the sections number 97 and 98, which are Free talk and Outdated posts on a new site.</p>
+<p>A new site has the block <span class="sl-ui"><span>Forum at the bottom</span></span> with <code>forum.php</code>. It is a free block: it shows only where you place its tag. See <a href="/blocks.html#free-blocks">Free blocks</a>.</p>
+
+<h2 id="search-favorites-ratings-and-points"><span>Search, favorites, ratings and points</span><a class="sl-anchor" href="#search-favorites-ratings-and-points" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li><b>Search</b>: the search of the site finds topics by their title and their first post, while the forum is one of its <a href="/site-search.html#sources">sources</a>. It does not search replies.</li>
+  <li><b>Favorites</b>: a signed-in user bookmarks a topic with the star in its tools. <a href="/favorites.html">Favorites</a></li>
+  <li><b>Ratings</b>: two buttons at the first post rate the whole topic. <a href="/ratings.html">Ratings</a></li>
+  <li><b>Points</b>: a new topic brings the points of <b>Publication of a material or a topic</b>, a reply those of <b>Comment or reply</b>. Deleting for good takes them back, the trash keeps them. <a href="/user-groups.html#points">Points</a></li>
+  <li><b>RSS</b>: the forum has no feed.</li>
+</ul>
 
 <h2 id="preferences"><span>Preferences</span><a class="sl-anchor" href="#preferences" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
 <div class="sl-table"><table>
   <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
   <tbody>
     <tr><td><span class="sl-ui"><span>Number of topics per page</span></span></td><td>The page of the list of topics, 50 after the installation</td></tr>
-    <tr><td><span class="sl-ui"><span>Minimum number of messages in a popular topic</span></span></td><td>From this number a topic gets the mark <span class="sl-ui"><span>Popular topic</span></span></td></tr>
+    <tr><td><span class="sl-ui"><span>Minimum number of messages in a popular topic</span></span></td><td>A topic with more replies than this number gets the mark <span class="sl-ui"><span>Popular topic</span></span></td></tr>
     <tr><td><span class="sl-ui"><span>Maximum number of characters in a word</span></span></td><td>A filter of spam: a post with a longer word is refused. 0 turns it off.</td></tr>
     <tr><td><span class="sl-ui"><span>Entries per page of the site</span></span></td><td>Posts on a page of a topic. Empty takes the number of the site.</td></tr>
     <tr><td>Sorting</td><td><span class="sl-ui"><span>Ascending</span></span> puts old posts on top, <span class="sl-ui"><span>Descending</span></span> the new ones</td></tr>
@@ -421,7 +463,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=ae027519">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=3539bd6d">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

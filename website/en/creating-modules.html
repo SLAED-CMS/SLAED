@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=223dd8d4">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Creating modules","description":"Write a module for SLAED CMS step by step: its folder and files, the page of the site, the section of the panel, settings, texts in six languages and tables.","url":"https://slaed.info/creating-modules.html","inLanguage":"en","dateModified":"2026-12-10T17:36:09+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Creating modules","description":"Write a module for SLAED CMS step by step: its folder and files, the page of the site, the section of the panel, settings, texts in six languages and tables.","url":"https://slaed.info/creating-modules.html","inLanguage":"en","dateModified":"2026-12-11T12:49:44+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Developers","item":"https://slaed.info/architecture.html"},{"@type":"ListItem","position":3,"name":"Creating modules"}]}</script>
 </head>
 <body>
@@ -169,13 +169,13 @@
         <p class="sl-lead">A module is a folder in modules/. This page builds a small module of notes step by step, with the same files and calls the shipped modules use.</p>
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Developers</span></li>
-          <li><span class="sl-pill">7 min read</span></li>
-          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+          <li><span class="sl-pill">11 min read</span></li>
+          <li><span class="sl-pill">Updated 11 Dec 2026</span></li>
         </ul>
       </header>
-      <nav class="sl-toc" aria-label="On this page" data-parts="10">
+      <nav class="sl-toc" aria-label="On this page" data-parts="12">
         <details open>
-          <summary>On this page <span class="sl-toc-count">01 / 10</span></summary>
+          <summary>On this page <span class="sl-toc-count">01 / 12</span></summary>
           <div class="sl-toc-bar"><i></i></div>
           <ol>
             <li><a href="#the-files-of-a-module" data-part="1">The files of a module</a>
@@ -203,9 +203,17 @@
                 <li><a href="#sections-of-the-site-builder" data-part="8">Sections of the site builder</a></li>
               </ol>
             </li>
-            <li><a href="#install-and-test" data-part="9">Install and test</a>
+            <li><a href="#what-the-core-gives-a-module" data-part="9">What the core gives a module</a>
+              <ol>
+                <li><a href="#tell-the-administrators" data-part="9">Tell the administrators</a></li>
+                <li><a href="#award-points" data-part="9">Award points</a></li>
+              </ol>
             </li>
-            <li><a href="#rules-worth-keeping" data-part="10">Rules worth keeping</a>
+            <li><a href="#what-a-module-cannot-do" data-part="10">What a module cannot do</a>
+            </li>
+            <li><a href="#install-and-test" data-part="11">Install and test</a>
+            </li>
+            <li><a href="#rules-worth-keeping" data-part="12">Rules worth keeping</a>
             </li>
           </ol>
         </details>
@@ -228,7 +236,7 @@
     <tr><td><code>sections/</code></td><td>Sections for the site builder</td></tr>
   </tbody>
 </table></div>
-<p>Name the folder in lower-case Latin letters, such as <code>notes</code>. The name is the key <code>name</code> of every request and the start of the address of the module.</p>
+<p>Name the folder with 2 to 20 lower-case Latin letters and digits, starting with a letter, such as <code>notes</code>. The name is the key <code>name</code> of every request and the start of the address of the module.</p>
 
 <h2 id="the-page-of-the-site"><span>The page of the site</span><a class="sl-anchor" href="#the-page-of-the-site" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
 <p>The core includes <code>modules/notes/index.php</code> when a request names the module. The file runs in the global scope, so it sees <code>$op</code> and the shared objects.</p>
@@ -271,12 +279,12 @@ switch ($op) {
   <li>The guard stops a direct call of the file.</li>
   <li><code>switch ($op)</code> picks the function. The default branch is the home of the module.</li>
   <li><code>setHead()</code> takes the title and the kind of the page, and builds the head and the meta tags of search engines from them. <code>setFoot()</code> closes the page.</li>
-  <li><code>setError(404)</code> answers with the page Not found and stops.</li>
+  <li><code>setError(404)</code> answers with the error page 404 of the site and stops.</li>
 </ul>
 <p>A text that users write is shown through the parser with <code>safe</code> set to <code>true</code>. The keys of <code>setHead()</code> and the parser are on <a href="/core-functions.html">Core functions</a>.</p>
 
 <h3 id="the-templates-of-the-page"><span>The templates of the page</span><a class="sl-anchor" href="#the-templates-of-the-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h3>
-<p>PHP passes data and the theme writes the HTML. The two templates of the sample live in the theme of the site: <code>templates/aurora/partials/notes.html</code> and <code>partials/notes-view.html</code>.</p>
+<p>PHP passes data and the theme writes the HTML. The two templates of the sample live in the theme of the site: <code>public/templates/aurora/partials/notes.html</code> and <code>partials/notes-view.html</code>.</p>
 <div class="sl-code"><div class="sl-code-bar"><span>html</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>&lt;h1 class=&quot;sl-title&quot;&gt;{{ title }}&lt;/h1&gt;
 {% if rows %}
 &lt;ul class=&quot;sl-list&quot;&gt;
@@ -287,7 +295,13 @@ switch ($op) {
 {% else %}
 {% include &#039;fragments/empty.html&#039; %}
 {% endif %}</code></pre></div>
-<p>An update changes only the files a release ships, so the templates of your module stay. A theme that lacks them shows an empty place and writes the error to the log. Ask <code>$tpl-&gt;checkTemplateFile('partials', 'notes')</code> when the module has to work with any theme. The syntax is on <a href="/templates.html">Templates</a>.</p>
+<p>A theme looks for templates only in its own folder, never in the folder of a module. Ship them this way:</p>
+<ul>
+  <li>Copy the templates of the page into <code>partials/</code> of every theme of the site. With <span class="sl-ui"><span>Allow changing the theme?</span></span> on in <a href="/users.html#registration-sign-in-and-profile">Users</a>, a user may pick any of them.</li>
+  <li>Copy the templates of the section of the panel into <code>public/templates/admin/</code>.</li>
+  <li>Start their names with the name of the module, as in <code>notes-view.html</code>, or keep them in a folder such as <code>partials/notes/</code>. They then do not clash with the files of a release.</li>
+</ul>
+<p>An update changes only the files a release ships, so these templates stay. A theme that lacks one prints nothing in its place and logs the error in <code>error_php.log</code>. With <span class="sl-ui"><span>Developer Mode?</span></span> on, the page names the missing file instead. Ask <code>$tpl-&gt;checkTemplateFile('partials', 'notes')</code> when the module has to work with any theme. The syntax is on <a href="/templates.html">Templates</a>.</p>
 
 <h2 id="addresses"><span>Addresses of a module</span><a class="sl-anchor" href="#addresses" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
 <p>The readable operations, such as <code>/forum/add</code>, are a list of the core, and it holds only the shipped modules. A module of your own works with these addresses:</p>
@@ -300,6 +314,11 @@ switch ($op) {
   </tbody>
 </table></div>
 <p>An operation in the path, such as <code>/notes/edit</code>, answers 404. A form posts to the home of the module and sends <code>op</code> in its body, from the value of its button.</p>
+<ul>
+  <li><code>getSeoUrl()</code> with <code>op</code> builds the path form, so build the address of an operation by hand, as in the table.</li>
+  <li>The canonical address of an operation page is built the same way and leads to 404. Give such a page <code>robots</code> or <code>canon</code> of <a href="/core-functions.html#keys-of-sethead">setHead()</a>.</li>
+  <li>A page number past the last page answers 404. Draw the pager of a list with <a href="/template-api.html#the-pager"><code>getTplPager()</code></a>, or the second page answers 404 too.</li>
+</ul>
 
 <h2 id="texts-in-six-languages"><span>Texts in six languages</span><a class="sl-anchor" href="#texts-in-six-languages" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
 <p>A language file defines constants. The page loads <code>lang/&lt;code&gt;.php</code> of the module, the panel loads <code>admin/lang/&lt;code&gt;.php</code>.</p>
@@ -312,7 +331,7 @@ define(&#039;_NOTES_SHOW&#039;, &#039;Show the notes to guests?&#039;);</code></
   <li>A template prints a constant of up to 12 characters, such as <code>{{ _NOTES }}</code>.</li>
   <li>The menu names a new module by the constant <code>_</code> plus its folder in capitals, <code>_NOTES</code> here. Define it in both <code>lang/</code> and <code>admin/lang/</code>.</li>
 </ul>
-<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Ship all six languages</p><p>The site reads the file of the language of the visitor, then the file of its default language. A constant that is still not defined stops the page with an error. Ship <code>de</code>, <code>en</code>, <code>fr</code>, <code>pl</code>, <code>ru</code> and <code>uk</code>.</p></div></div>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Ship all six languages</p><p>The site reads one file: the one of the language of the visitor, or the one of its default language when that file is missing. A constant the file does not define stops the page with an error. Ship <code>de</code>, <code>en</code>, <code>fr</code>, <code>pl</code>, <code>ru</code> and <code>uk</code>.</p></div></div>
 
 <h2 id="the-section-of-the-panel"><span>The section of the panel</span><a class="sl-anchor" href="#the-section-of-the-panel" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
 <p>The panel includes <code>modules/notes/admin/index.php</code> for an administrator with full access or with the rights to the module. This section saves one setting and shows the help:</p>
@@ -373,6 +392,7 @@ switch ($op) {
   <li>The form carries a token of the scope <code>notes</code>. <code>checkAdminPost('notes')</code> accepts only a POST with that token and writes the action to the log of the panel.</li>
   <li><code>setRedirect()</code> returns to the section and shows the message.</li>
   <li><code>setTplAdminInfoPage()</code> shows <code>admin/info/&lt;code&gt;.md</code> in the language of the panel, and <code>admin/info/en.md</code> when that language has no file.</li>
+  <li>The menu of the module in the panel offers <span class="sl-ui"><span>Help</span></span>, which opens <code>op=info</code>. It offers <span class="sl-ui"><span>Preferences</span></span> only when <code>config/notes.php</code> exists and the section has the operation <code>config</code>.</li>
 </ul>
 <p>More helpers of the panel are on <a href="/admin-api.html">Admin API</a>.</p>
 
@@ -385,7 +405,7 @@ switch ($op) {
 </ul>
 
 <h2 id="tables"><span>Tables</span><a class="sl-anchor" href="#tables" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
-<p>The tables of a module are created by the section <a href="/modules.html#tables-of-a-module">Modules</a> from <code>sql/table.sql</code>. The panel does not open the section of the module until they exist.</p>
+<p>The tables of a module are created by the section <a href="/modules.html#tables-of-a-module">Modules</a> from <code>sql/table.sql</code>. The panel checks the first table of the file. Until it exists, the section of the module shows only a note to install the tables.</p>
 <div class="sl-code"><div class="sl-code-bar"><span>sql</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>CREATE TABLE `{prefix}_notes` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `title` VARCHAR(255) NOT NULL DEFAULT &#039;&#039;,
@@ -412,6 +432,7 @@ return [
             return [&#039;status&#039; =&gt; &#039;success&#039;, &#039;message&#039; =&gt; &#039;Old notes removed&#039;];
         }],
 ];</code></pre></div>
+<p>The names of jobs are shared by the whole site. Start them with the name of the module, as in <code>notesclean</code>. A job with the name of a job of the core, such as <code>backup</code> or <code>sitemap</code>, never runs.</p>
 <p>A job returns <code>status</code>, <code>success</code> or <code>failed</code>, and a short <code>message</code> for the list of the scheduler. The scheduler runs only the jobs on its list, so the module adds its row once, for example when its settings are saved:</p>
 <div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$data = $conf[&#039;scheduler&#039;];
 if (!isset($data[&#039;jobs&#039;][&#039;notesclean&#039;])) {
@@ -423,7 +444,58 @@ if (!isset($data[&#039;jobs&#039;][&#039;notesclean&#039;])) {
 <h3 id="a-service-of-the-api"><span>A service of the API</span><a class="sl-anchor" href="#a-service-of-the-api" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h3>
 <p><code>api.php</code> declares actions of the REST API. See <a href="/rest-api.html">REST API</a>.</p>
 <h3 id="sections-of-the-site-builder"><span>Sections of the site builder</span><a class="sl-anchor" href="#sections-of-the-site-builder" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h3>
-<p><code>sections/&lt;type&gt;.json</code> describes a section and <code>sections/&lt;type&gt;.html</code> draws it when the theme has no template of its own. See <a href="/custom-themes.html">Custom themes</a>.</p>
+<p><code>sections/&lt;type&gt;.json</code> describes a section and <code>sections/&lt;type&gt;.html</code> draws it when the theme has no template of its own. <code>sections/&lt;type&gt;.php</code> may return a function that gives the template its data. See <a href="/custom-themes.html">Custom themes</a>.</p>
+
+<h2 id="what-the-core-gives-a-module"><span>What the core gives a module</span><a class="sl-anchor" href="#what-the-core-gives-a-module" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
+<p>A module of your own uses the services of the shipped modules. Pass the name of the module where a call asks for a scope.</p>
+<div class="sl-table"><table>
+  <thead><tr><th>Need</th><th>Call</th><th>Details</th></tr></thead>
+  <tbody>
+    <tr><td>A form that changes data</td><td><code>getSiteToken('notes')</code>, <code>checkSitePost('notes')</code></td><td><a href="/security-api.html#tokens-of-forms">Tokens of forms</a></td></tr>
+    <tr><td>A captcha for guests</td><td><code>getCaptcha('notes')</code>, <code>checkCaptcha('notes')</code></td><td><a href="/security-api.html#the-captcha">The captcha</a></td></tr>
+    <tr><td>The rights of a moderator</td><td><code>is_moder('notes')</code></td><td><a href="/security-api.html#rights">Rights</a></td></tr>
+    <tr><td>Edit and delete on a row</td><td><code>getTplEditMenu()</code></td><td><a href="/template-api.html#shared-pieces">Shared pieces</a></td></tr>
+    <tr><td>A letter</td><td><code>$mailer-&gt;addQueue()</code></td><td><a href="/core-functions.html#mail">Mail</a></td></tr>
+    <tr><td>A letter to the administrators</td><td><code>addAdminMail()</code></td><td><a href="#tell-the-administrators">Below</a></td></tr>
+    <tr><td>Points for an action</td><td><code>$pnt-&gt;addEvent()</code></td><td><a href="#award-points">Below</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="tell-the-administrators"><span>Tell the administrators</span><a class="sl-anchor" href="#tell-the-administrators" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h3>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>addAdminMail(true, &#039;notes&#039;, $name, _NOTES);</code></pre></div>
+<p>The letter names the author and says that a new material appeared in the module Notes. It goes to each administrator with <span class="sl-ui"><span>Receive mail and notifications?</span></span> turned on.</p>
+<p>An administrator with full access gets it always, any other only with the rights to the module. The first argument decides whether the letter goes at all, so pass a setting of the module there.</p>
+
+<h3 id="award-points"><span>Award points</span><a class="sl-anchor" href="#award-points" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h3>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>global $pnt;
+$pnt-&gt;addEvent(&#039;publish&#039;, &#039;notes&#039;, &#039;note:&#039;.$nid, $uid);</code></pre></div>
+<ul>
+  <li>The first argument is an action of the tab <a href="/user-groups.html#points">Points</a>. The keys follow its list: <code>publish</code>, <code>comment</code>, <code>view</code>, <code>download</code>, <code>visit</code>, <code>poll</code>, <code>favorite</code>, <code>message</code>, <code>recommend</code>, <code>register</code>, <code>login</code>, <code>report</code>, <code>moderate</code>.</li>
+  <li>The tab sets the amount, the period and the limit. A module cannot add an action of its own.</li>
+  <li>The scope <code>notes</code> and the source <code>note:5</code> name the event in the journal. One event of one user brings points once.</li>
+  <li><code>$uid</code> is the id of a signed-in user. Guests earn nothing.</li>
+</ul>
+<p>Take the points back when the record is deleted:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$rid = $pnt-&gt;getEventId(&#039;publish&#039;, &#039;notes&#039;, &#039;note:&#039;.$nid, $uid);
+$done = $rid !== false &amp;&amp; (!$rid || $pnt-&gt;addEvent(&#039;publish&#039;, &#039;notes&#039;, &#039;reverse:&#039;.$rid, $uid, [&#039;rid&#039; =&gt; $rid]));</code></pre></div>
+<p><code>getEventId()</code> works only inside an open transaction. Run both calls in the transaction of the delete, and roll it back when <code>$done</code> is <code>false</code>. See <a href="/database-api.html#transactions">Transactions</a>.</p>
+
+<h2 id="what-a-module-cannot-do"><span>What a module cannot do</span><a class="sl-anchor" href="#what-a-module-cannot-do" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
+<p>The core has no hooks or events. A module reaches the site only through its own files, and some parts of the core are closed lists.</p>
+<div class="sl-table"><table>
+  <thead><tr><th>Limit</th><th>The way around</th></tr></thead>
+  <tbody>
+    <tr><td>It cannot change the pages of the core or of other modules.</td><td>Show its content elsewhere with a block or a <a href="#sections-of-the-site-builder">section of the site builder</a>.</td></tr>
+    <tr><td>The key <code>go</code> takes no value of a module.</td><td>Answer on an operation of the module. Print the fragment or the XML there, without <code>setHead()</code> and <code>setFoot()</code>.</td></tr>
+    <tr><td>No readable operations, such as <code>/notes/edit</code>.</td><td>Use <code>op</code> in the query: <a href="#addresses">Addresses of a module</a>.</td></tr>
+    <tr><td>No comments, ratings, favorites, polls or categories. They work with content types and a few shipped modules.</td><td>Keep the records in a content type instead: <a href="/content-types.html">Content types</a>.</td></tr>
+    <tr><td>No RSS feed. The feeds of the site come from content types.</td><td>Print the XML on an operation of the module. Add its address as a <span class="sl-ui"><span>Standard channel</span></span> in <a href="/rss.html#channels-in-the-list">RSS channels</a>.</td></tr>
+    <tr><td>Only its home goes into <code>sitemap.xml</code>, while it is open to all visitors and chosen in <a href="/sitemap.html#what-goes-into-the-map">Sitemap</a>.</td><td>A content type puts each material into the map.</td></tr>
+    <tr><td>The site loads blocks only from <code>blocks/</code>.</td><td>Ship the block as a file of <code>blocks/</code>. It may include code from the folder of the module.</td></tr>
+    <tr><td>A theme reads templates only from its own folder.</td><td>Copy them into every theme: <a href="#the-templates-of-the-page">The templates of the page</a>.</td></tr>
+    <tr><td>No actions of points of its own.</td><td>Use one of the thirteen actions: <a href="#award-points">Award points</a>.</td></tr>
+  </tbody>
+</table></div>
 
 <h2 id="install-and-test"><span>Install and test</span><a class="sl-anchor" href="#install-and-test" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
 <ol class="sl-steps">
@@ -439,7 +511,7 @@ if (!isset($data[&#039;jobs&#039;][&#039;notesclean&#039;])) {
   <li>Every form that changes data carries a token and checks it on arrival.</li>
   <li>Put values into SQL only as placeholders. See <a href="/database-api.html">Database API</a>.</li>
   <li>Keep HTML in the theme. PHP passes data. See <a href="/template-api.html">Template API</a>.</li>
-  <li>Build links with <code>getSeoUrl()</code>, never by hand.</li>
+  <li>Build links with <code>getSeoUrl()</code>. Only the address of an operation is written by hand: see <a href="#addresses">Addresses of a module</a>.</li>
 </ul>
       </div>
       <footer class="sl-doc-foot">
@@ -594,7 +666,7 @@ if (!isset($data[&#039;jobs&#039;][&#039;notesclean&#039;])) {
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=ae027519">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=3539bd6d">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

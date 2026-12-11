@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=223dd8d4">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=f9f01db3" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Users","description":"Manage user accounts in SLAED CMS: search and filter, add users, points and warnings, registration rules, avatars and sign-in with Google or Microsoft.","url":"https://slaed.info/users.html","inLanguage":"en","dateModified":"2026-12-10T17:52:21+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Users","description":"Manage user accounts in SLAED CMS: search and filter, add users, points and warnings, registration rules, avatars and sign-in with Google or Microsoft.","url":"https://slaed.info/users.html","inLanguage":"en","dateModified":"2026-12-11T12:35:01+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Users"}]}</script>
 </head>
 <body>
@@ -169,13 +169,13 @@
         <p class="sl-lead">The section Users keeps the accounts of the people of your site. It also sets the rules of registration, sign-in, profiles and avatars.</p>
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Admin panel</span></li>
-          <li><span class="sl-pill">5 min read</span></li>
-          <li><span class="sl-pill">Updated 10 Dec 2026</span></li>
+          <li><span class="sl-pill">6 min read</span></li>
+          <li><span class="sl-pill">Updated 11 Dec 2026</span></li>
         </ul>
       </header>
-      <nav class="sl-toc" aria-label="On this page" data-parts="6">
+      <nav class="sl-toc" aria-label="On this page" data-parts="7">
         <details open>
-          <summary>On this page <span class="sl-toc-count">01 / 06</span></summary>
+          <summary>On this page <span class="sl-toc-count">01 / 07</span></summary>
           <div class="sl-toc-bar"><i></i></div>
           <ol>
             <li><a href="#the-list-of-users" data-part="1">The list of users</a>
@@ -199,6 +199,8 @@
             <li><a href="#sign-in-with-google-or-microsoft" data-part="5">Sign in with Google or Microsoft</a>
             </li>
             <li><a href="#reset-for-everyone" data-part="6">Reset for everyone</a>
+            </li>
+            <li><a href="#top-users" data-part="7">Top users</a>
             </li>
           </ol>
         </details>
@@ -298,6 +300,19 @@
 <h2 id="reset-for-everyone"><span>Reset for everyone</span><a class="sl-anchor" href="#reset-for-everyone" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
 <p>The tab <span class="sl-ui"><span>Reset</span></span> clears the points, the signatures or the warnings of <b>all</b> users at once. Each switch starts with <span class="sl-ui"><span>No</span></span>. Choose <span class="sl-ui"><span>Yes</span></span> where you want a reset and press <span class="sl-ui"><span>Save</span></span>.</p>
 <div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">A reset cannot be undone</p><p>The site cannot bring back cleared points, warnings or signatures.</p></div></div>
+
+<h2 id="top-users"><span>Top users</span><a class="sl-anchor" href="#top-users" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-link-45deg"></use></svg></a></h2>
+<p>The module Top users lists every member at <code>/users</code>, by points from the top. It has no section in the panel.</p>
+<ul>
+  <li><span class="sl-ui"><span>Sorting</span></span> orders the list by <span class="sl-ui"><span>Points</span></span>, <span class="sl-ui"><span>Registration</span></span>, <span class="sl-ui"><span>Last visit</span></span> or <span class="sl-ui"><span>Nickname</span></span>. The button next to it switches between <span class="sl-ui"><span>Ascending</span></span> and <span class="sl-ui"><span>Descending</span></span>.</li>
+  <li>The field <span class="sl-ui"><span>Find a member</span></span> takes a part of the nickname. <span class="sl-ui"><span>Group</span></span> shows the members of one step of the ladder.</li>
+  <li><span class="sl-ui"><span>List view</span></span> switches between <span class="sl-ui"><span>Podium</span></span>, <span class="sl-ui"><span>Cards</span></span> and <span class="sl-ui"><span>Steps</span></span>. The site keeps the choice for a year.</li>
+  <li><span class="sl-ui"><span>Podium</span></span> puts the three leaders on top of the first page, while the list goes by points from the top. <span class="sl-ui"><span>Steps</span></span> groups the members of the page by their step.</li>
+  <li>The window <span class="sl-ui"><span>Rules</span></span> lists the actions that bring points, with their points and limits. The window <span class="sl-ui"><span>Statistics</span></span> counts the members of each group.</li>
+  <li>A signed-in member sees the window <span class="sl-ui"><span>Your place</span></span>: their place, their points and the points they need for the next group.</li>
+</ul>
+<p>The addresses <code>/users/rules</code> and <code>/users/stats</code> open the page with that window open.</p>
+<p>The ladder comes from <a href="/user-groups.html">User groups</a>. With <span class="sl-ui"><span>Enable counting of user points?</span></span> off, the page hides the points and the windows <span class="sl-ui"><span>Rules</span></span> and <span class="sl-ui"><span>Your place</span></span>. A page holds as many members as <span class="sl-ui"><span>Entries per page of the site</span></span> in <a href="/configuration.html#lists-and-live-blocks">Configuration</a>.</p>
       </div>
       <footer class="sl-doc-foot">
         <nav class="sl-pager" aria-label="Previous and next page">
@@ -451,7 +466,7 @@
     </div>
   </div>
 </footer>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=ae027519">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=3539bd6d">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=52754fbc#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

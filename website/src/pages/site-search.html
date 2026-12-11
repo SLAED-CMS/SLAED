@@ -12,11 +12,28 @@ keys: site search, internal search, search box, search statistics, popular queri
 <p>The search page lives at <code>/search</code>. Its form has one line: the choice of a section, the field and the button.</p>
 <ul>
   <li><ui>In all sections</ui> searches every source that is on. Another item searches one source.</li>
-  <li>The query looks for the whole phrase in the titles and texts, up to 100 characters.</li>
+  <li>The query looks for the whole phrase in the titles and texts. The field takes up to 100 characters.</li>
   <li>A result shows the section, the category, the title, a piece of text with the query marked, and the date.</li>
   <li>A moderator of a section sees a menu to edit the record right in the results.</li>
 </ul>
 <p>A query shorter than the minimum is not searched. The minimum is 3 characters after the installation.</p>
+<h3>Links to a search</h3>
+<p>A link can open the results at once, such as <code>/search?word=theme&amp;mod=forum</code>.</p>
+<table>
+  <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>word</code></td><td>The query. Without it the page shows the form and a hint.</td></tr>
+    <tr><td><code>mod</code></td><td>One source: the name of a module or a content type that is turned on in the search. Any other value searches all sources.</td></tr>
+    <tr><td><code>page</code></td><td>The page of the results. A page past the last one answers 404.</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>The query keeps letters, digits, spaces and the marks <code>% &amp; / | . : ; _ - =</code>. Other marks are dropped, and <code>+</code> becomes a space.</li>
+  <li>The form sends the query in the body of the request, so the address stays <code>/search</code>. The page numbers carry the keys.</li>
+  <li>The link of a result carries <code>word</code> too, and the forum marks the query in the topic.</li>
+  <li>Browsers find the search of the site through OpenSearch and can add it as a search engine.</li>
+  <li>The search page carries <code>noindex</code>, so search engines leave it out.</li>
+</ul>
 
 <h2>Sources</h2>
 <p>The module searches nothing itself. It collects the answers of its sources: the content types and the modules that carry a search handler. The forum and polls have one.</p>
@@ -40,7 +57,13 @@ keys: site search, internal search, search box, search statistics, popular queri
 </ul>
 <p>One query in one section is one record with a counter, so the statistics stay small.</p>
 <h3>Clean the statistics</h3>
-<p>The tab <ui>Delete</ui> has four modes: <ui>Delete search statistics</ui> removes all, <ui>Delete by module</ui> one section, <ui>Delete older than</ui> records older than a number of days, <ui>Delete empty queries</ui> records without text. Deleted records do not come back.</p>
+<p>The tab <ui>Delete</ui> has four modes. Deleted records do not come back.</p>
+<ul>
+  <li><ui>Delete search statistics</ui> removes all records.</li>
+  <li><ui>Delete by module</ui> removes the records of one section.</li>
+  <li><ui>Delete older than</ui> removes the records older than a number of days.</li>
+  <li><ui>Delete empty queries</ui> removes the records without text.</li>
+</ul>
 
 <h2>Preferences</h2>
 <table>
@@ -82,14 +105,17 @@ return static function (array $state): array {
 <table>
   <thead><tr><th>Key of a row</th><th>Meaning</th></tr></thead>
   <tbody>
-    <tr><td><code>link</code></td><td>The parts of the address of the record for <code>getSeoUrl()</code>. Required.</td></tr>
+    <tr><td><code>link</code></td><td>The parts of the address of the record for <code>getSeoUrl()</code>. Required: a row without it is left out and logged.</td></tr>
     <tr><td><code>title</code></td><td>The title, already escaped for HTML. Required.</td></tr>
     <tr><td><code>time</code></td><td>The date of the record. Required.</td></tr>
     <tr><td><code>content</code></td><td>The text the piece is cut from</td></tr>
-    <tr><td><code>safe</code></td><td>Read <code>content</code> safely</td></tr>
+    <tr><td><code>safe</code>, <code>trust</code></td><td>How <code>content</code> is read: the arguments of the same name of <a href="/core-functions.html#formatted-texts"><code>filterContent()</code></a></td></tr>
     <tr><td><code>edit</code></td><td>The address to edit the record, for moderators</td></tr>
     <tr><td><code>cid</code></td><td>The category of the record</td></tr>
     <tr><td><code>comments</code>, <code>reads</code></td><td>The counters of comments and views</td></tr>
+    <tr><td><code>post</code></td><td><code>true</code> adds the line <ui>Posted by</ui> with the author</td></tr>
+    <tr><td><code>nick</code>, <code>upath</code></td><td>The name of the member who wrote the record and the path of the profile. The line then links to the profile.</td></tr>
+    <tr><td><code>user</code></td><td>The name of an author without a profile, shown when <code>nick</code> is empty. Without both the line says <ui>Guest</ui>.</td></tr>
   </tbody>
 </table>
 <p>The handler alone decides what is visible: published records, open sections, the language. Put the query into SQL only as a parameter and escape <code>%</code> and <code>_</code> as above.</p>
