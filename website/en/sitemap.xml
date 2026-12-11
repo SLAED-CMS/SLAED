@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://slaed.info/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://slaed.info/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://slaed.info/requirements.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://slaed.info/installation.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://slaed.info/web-server.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://slaed.info/first-steps.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://slaed.info/upgrade.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://slaed.info/features.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://slaed.info/upgrade.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://slaed.info/features.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://slaed.info/under-the-hood.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://slaed.info/admin-guide.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://slaed.info/configuration.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://slaed.info/site-builder.html</loc><lastmod>2026-12-11</lastmod></url>
@@ -35,10 +36,10 @@
   <url><loc>https://slaed.info/forum.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://slaed.info/surveys.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://slaed.info/site-search.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://slaed.info/rss.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://slaed.info/rss.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://slaed.info/sitemap.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://slaed.info/feedback.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://slaed.info/architecture.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://slaed.info/architecture.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://slaed.info/creating-modules.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://slaed.info/templates.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://slaed.info/custom-themes.html</loc><lastmod>2026-12-11</lastmod></url>

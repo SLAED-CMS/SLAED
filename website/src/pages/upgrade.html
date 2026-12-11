@@ -6,7 +6,7 @@ description: Update SLAED CMS from the admin panel: find a new version, download
 summary: Find, download and install a new version from the panel, with a backup and a rollback code.
 lead: SLAED updates itself from the admin panel. It checks the signature of every release, backs up your site first and can roll everything back.
 icon: arrow-repeat
-keys: update, upgrade, new version, release, rollback, rescue, backup, signature, beta channel, stable channel
+keys: update, upgrade, new version, release, rollback, rescue, backup, signature, beta channel, stable channel, release keys, key fingerprint, sha256 checksum
 -->
 <h2>How a new version reaches your site</h2>
 <p>Once a day your site asks the update service at <code>slaed.net</code> for a new version. When there is one, the home page of the panel shows <ui>Version … of SLAED CMS is available.</ui> The link <ui>Release notes</ui> in the banner opens the description of the release on GitHub.</p>
@@ -103,12 +103,40 @@ keys: update, upgrade, new version, release, rollback, rescue, backup, signature
 <p>Nothing else leaves the site: no content, no users and no messages. The service does not keep IP addresses in its database.</p>
 <note kind="tip" title="Name the Installation ID in support requests">The ID is on the home tab of <ui>Updates</ui> with a copy button. With it the service can answer your site with a personal notice.</note>
 
+<h2>Release keys</h2>
+<p>Two keys sign everything a site accepts from <code>slaed.net</code>. Their public halves are built into the code of SLAED.</p>
+<table>
+  <thead><tr><th>Key</th><th>Signs</th><th>Fingerprint</th></tr></thead>
+  <tbody>
+    <tr><td>Primary</td><td>Releases and notices</td><td><code>f842 cafa 9f62 d439 0079 5d48 1413 9fb2 127a dc1c de74 13e3 6b60 e137 ebee a574</code></td></tr>
+    <tr><td>Recovery</td><td>Changes of the keys only</td><td><code>95e7 dc3c de9e 10a8 5583 7afd 67b3 1e30 6ac8 149e 64d2 64fa c57f 2b37 2655 b7d5</code></td></tr>
+  </tbody>
+</table>
+<p>A fingerprint is the SHA-256 of a public key. The README of the <a href="https://github.com/SLAED-CMS/SLAED">repository on GitHub</a> shows the same two lines.</p>
+<ul>
+  <li><b>A change of the keys</b> comes with the check of updates, as a statement signed by the recovery key. The site applies it by itself, and a replaced key never comes back.</li>
+  <li><b>The private keys</b> are never on a server or in the repository. The project owner keeps them.</li>
+  <li><b>Without the extension sodium</b> the site checks the signatures in pure PHP. This works on 64-bit PHP only.</li>
+</ul>
+<h3>Check an archive by hand</h3>
+<p>The release page on GitHub lists each archive with its SHA-256. Compute the SHA-256 of your copy and compare the two:</p>
+<table>
+  <thead><tr><th>System</th><th>Command</th></tr></thead>
+  <tbody>
+    <tr><td>Windows</td><td><code>Get-FileHash slaed-8.0.0.zip</code> in PowerShell</td></tr>
+    <tr><td>macOS</td><td><code>shasum -a 256 slaed-8.0.0.zip</code></td></tr>
+    <tr><td>Linux</td><td><code>sha256sum slaed-8.0.0.zip</code></td></tr>
+  </tbody>
+</table>
+<p>That list is only as safe as the GitHub account of the project. The signed check is the form <ui>Upload archive</ui> of the panel, which takes only the archive the signed release names. The archives <ui>Source code</ui> that GitHub adds are the sources for developers, not a release.</p>
+
 <h2>Update by hand</h2>
-<p>You can also upload the files of a new version with FTP. This is the fallback path: only the panel checks the signature of an archive. Take the full archive only from the release page on GitHub or from <code>slaed.net</code>.</p>
+<p>You can also upload the files of a new version with FTP. This is the fallback path: only the panel checks the signature of an archive. Take the full archive only from the release page on GitHub or from <code>slaed.net</code>, and <a href="#check-an-archive-by-hand">check its SHA-256</a>.</p>
 <ul>
   <li>Never upload the folder <code>config/</code>. It holds the settings of your site.</li>
   <li>Never upload <code>public/robots.txt</code>. It belongs to your site.</li>
   <li>Upload <code>public/admin.php</code> under the name of your panel file. Otherwise a second entry to the panel appears under a name everyone knows.</li>
   <li>Delete <code>public/setup.php</code> and the folder <code>setup/</code> after the upload.</li>
+  <li>Then open the panel. The site answers 503 until an administrator with full access signs in there and presses <ui>Apply database steps</ui>. The panel backs up the database first.</li>
   <li>The upload does not delete files the release removed. <ui>Compare files</ui> shows foreign PHP files afterwards. Delete them.</li>
 </ul>

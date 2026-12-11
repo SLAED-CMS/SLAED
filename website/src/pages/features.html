@@ -36,6 +36,15 @@ keys: features, overview, capabilities, what can slaed do, cms comparison
 <p>Every page has one readable address, such as <code>/files/modules</code>. Any other form of the same address leads to it with one permanent redirect 301. The address of a deleted page answers 410.</p>
 <p>The address of a material comes from its title when you publish it. When you change it later, the old address keeps leading to the page.</p>
 
+<h2>Light on the server</h2>
+<p>A guest page of slaed.net takes the server 19 to 45 ms and 15 to 27 database queries. In November 2026 the average page took 42 ms, with robots and the panel counted.</p>
+<ul>
+  <li>The settings come from one compiled file, and OPcache keeps the compiled templates.</li>
+  <li>Statistics, mail and backups run after the answer or in the scheduler.</li>
+  <li>The captcha, the statistics and the country of an address need no outside service.</li>
+</ul>
+<p><a href="/under-the-hood.html">SLAED under the hood</a></p>
+
 <h2>Updates from the panel</h2>
 <p>The panel finds, downloads and installs releases. Each release is signed, and the site checks the signature before it uses a single file.</p>
 <p>The installation backs up the database and the files first. When a step fails, the site rolls everything back by itself. <a href="/upgrade.html">How updates work</a></p>

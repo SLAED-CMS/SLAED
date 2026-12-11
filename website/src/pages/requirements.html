@@ -4,7 +4,7 @@ nav: Requirements
 head: SLAED CMS 8.0 requirements: PHP, MySQL, web server
 description: What a server needs for SLAED CMS 8.0: PHP 8.4 with five extensions, MySQL 8.0.16+ or MariaDB 10.5.2+, Apache, LiteSpeed or nginx.
 summary: PHP 8.4, MySQL or MariaDB, a web server with readable addresses and three folders PHP can write to.
-lead: SLAED runs on ordinary hosting. Check the list below before you download it. The installer checks the same things again in its second step.
+lead: SLAED runs on ordinary hosting. Check the list below before you download it. The installer checks most of it again in its second step.
 icon: clipboard
 keys: php version, mysql version, mariadb, extensions, hosting, system requirements
 -->
@@ -79,9 +79,22 @@ keys: php version, mysql version, mariadb, extensions, hosting, system requireme
 <p>The second step of the installer, <ui>Server</ui>, shows one row per check:</p>
 <ul>
   <li>The PHP version, with the note <ui>Required: 8.4 or newer</ui>.</li>
-  <li>Each extension from the tables above.</li>
+  <li>The five required extensions, and Zip and Zlib with a warning.</li>
   <li>The three folders, with <ui>Writing allowed</ui> or the reason why PHP cannot write.</li>
   <li>The address the site answers at, with HTTP or HTTPS.</li>
   <li>The <ui>Document root</ui>: <code>public/</code> or the whole project.</li>
 </ul>
 <p>A failed check stops the installer. A warning lets the installation go on. <a href="/installation.html#server">The step Server in detail</a></p>
+
+<h2>Ask your host</h2>
+<p>The installer does not check these points. Ask your host about them before you choose a plan.</p>
+<table>
+  <thead><tr><th>Ask for</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>64-bit PHP, or the extension sodium</td><td>Without both the site installs no update. See <a href="#suggested-extensions">Suggested extensions</a>.</td></tr>
+    <tr><td>OPcache on</td><td>Without it every page compiles the code of the core again. See <a href="/performance.html#three-steps-first">Performance</a>.</td></tr>
+    <tr><td>Outgoing connections over HTTPS</td><td>The check of updates talks to <code>slaed.net</code>. The self-check and the end of an update request the site itself.</td></tr>
+    <tr><td><code>allow_url_fopen</code> on</td><td>These requests open the address as a PHP stream.</td></tr>
+    <tr><td>Cron jobs</td><td>A cron job calls the scheduler every minute, so the visits do not have to. See <a href="/scheduler.html#set-up-a-real-cron">Scheduler</a>.</td></tr>
+  </tbody>
+</table>

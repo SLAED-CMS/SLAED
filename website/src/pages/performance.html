@@ -6,7 +6,7 @@ description: Make a SLAED CMS site fast: OPcache, a real cron, the caches the si
 summary: OPcache, a real cron, the caches of the site, static files and how to measure.
 lead: A SLAED CMS page is built fresh for every visitor, and the work behind it is kept small. Most of the speed comes from three things: OPcache, a real cron and a web server that serves the static files itself.
 icon: speedometer2
-keys: website speed, page speed, opcache, php performance, cache, browser cache, gzip, brotli, cron, core web vitals, slow site
+keys: website speed, page speed, opcache, php performance, cache, browser cache, gzip, brotli, cron, core web vitals, slow site, database queries per page, page generation time
 -->
 <h2>Three steps first</h2>
 <ol class="sl-steps">
@@ -23,6 +23,25 @@ keys: website speed, page speed, opcache, php performance, cache, browser cache,
     <p>Use the rules of the release for Apache or nginx. They give styles, scripts and pictures long lifetimes and compress the pages. See <a href="/web-server.html">Web server</a>.</p>
   </li>
 </ol>
+
+<h2>What one page does</h2>
+<p>A page of the site takes the same short path every time. This table counts the database queries of a guest page on a test copy of slaed.net, measured on December 11, 2026:</p>
+<table>
+  <thead><tr><th>Step</th><th>Queries</th></tr></thead>
+  <tbody>
+    <tr><td>The settings come from <code>config/local.php</code>.</td><td>0</td></tr>
+    <tr><td>A short address such as <code>/news</code> names its module.</td><td>0</td></tr>
+    <tr><td>A readable address of a material or a category is found in the registry of addresses.</td><td>1</td></tr>
+    <tr><td>A signed-in member is checked against the account. A guest needs no query.</td><td>1</td></tr>
+    <tr><td>The blocks of all zones are read at once.</td><td>1</td></tr>
+    <tr><td>Each block on the page reads its own data.</td><td>1 to 6 each</td></tr>
+    <tr><td>The module builds its content.</td><td>0 for the search form, 1 for the forum, about 8 for a list of news</td></tr>
+    <tr><td>The visitor is marked online, after the answer.</td><td>1</td></tr>
+    <tr><td>The statistics count the visit in files.</td><td>0</td></tr>
+  </tbody>
+</table>
+<p>On this copy 15 or 16 queries of every page belong to the blocks and the mark of the visitor. A block hidden on a page reads nothing, so a block you take off a page takes its queries with it.</p>
+<p>An RSS block of another site reads that site again when its refresh time has passed. The visitor who opens the page at that moment waits for the other server.</p>
 
 <h2>What the site keeps ready</h2>
 <table>
@@ -45,6 +64,15 @@ keys: website speed, page speed, opcache, php performance, cache, browser cache,
   <li>Scripts load with <code>defer</code>: in parallel, and they run in order after the page is read.</li>
 </ul>
 <p>A returning visitor loads one request from the network, the page itself. Everything else comes from the cache of the browser.</p>
+<h3>Public uploads</h3>
+<p>Pictures and media of the public upload folders, such as avatars, go out through <code>index.php</code> before the core starts. They need no settings, no database and no session.</p>
+<ul>
+  <li>The folder <code>uploads/</code> lies beside <code>public/</code>, not inside it. So the web server never runs or lists an uploaded file.</li>
+  <li>A browser keeps such a file for a day and then asks again with its <code>ETag</code>. An unchanged file answers 304 without a body.</li>
+  <li>The site answers a <code>Range</code> request, so a video or a song can start from any point.</li>
+  <li>The type comes from the extension and a fixed list of pictures, audio and video. Any other file is sent as a download.</li>
+</ul>
+<p>A file of a closed folder, such as an attachment of a material, goes through its module after a check of rights. A shared cache never keeps it.</p>
 
 <h2>Work that never slows a page</h2>
 <ul>
@@ -52,6 +80,16 @@ keys: website speed, page speed, opcache, php performance, cache, browser cache,
   <li><b>Heavy jobs.</b> Backups, the check of files and the sitemap run in the scheduler, under locks.</li>
   <li><b>Statistics.</b> The counts of a visit are written at the end of the request, after the page is printed. The session closes first, so the next click of the visitor does not wait.</li>
 </ul>
+
+<h2>Answers in parts</h2>
+<p>A filter, a sort or the next page of a list does not need the whole page again.</p>
+<ul>
+  <li>The list of a content type and the list of users reload in place. The browser asks with the header <code>HX-Request</code>, and the site sends only the list and the title.</li>
+  <li>Both answers carry <code>Vary: HX-Request</code>. A cache then keeps the list and the whole page apart.</li>
+  <li>The panel asks for a section with <code>X-SL-Part</code> and gets only its content. When the session has ended, the answer makes the browser load the whole page.</li>
+  <li>The live blocks of the panel poll with <code>X-SL-Poll</code>. Such a poll releases the session at once, so the next click does not wait. A poll does not keep the administrator signed in either.</li>
+</ul>
+<p>A module of your own that answers one address in two ways sends <code>Vary: HX-Request</code> too.</p>
 
 <h2>Measure first</h2>
 <p>Measure a page before you change anything, and measure it again after the change.</p>
@@ -62,6 +100,15 @@ keys: website speed, page speed, opcache, php performance, cache, browser cache,
   <li>Measure the start page, a list, a material and a page with blocks on both sides.</li>
 </ul>
 <note kind="tip" title="Read before you guess">A slow page is rarely the database. Check OPcache first, then the number of queries in the footer, then the time of the browser in its developer tools.</note>
+
+<h2>Watch the live site</h2>
+<p>A test shows one page. The live site shows all of them, with real visitors and robots.</p>
+<ul>
+  <li><b>The footer.</b> With <ui>Show the page generation speed?</ui> on, each page ends with a line such as <ui>Generation: 0.038 sec. and 16 database queries in 0.004 sec.</ui></li>
+  <li><b>Statistics.</b> The columns <ui>Time</ui>, <ui>Queries</ui> and <ui>Memory</ui> give the average page of each day. The window <ui>Hits by hour</ui> in its view <ui>24h</ui> adds the time and the queries of each hour. See <a href="/statistics.html#the-table-of-days">Statistics</a>.</li>
+  <li><b>Monitoring.</b> The strip under the rings shows <ui>Generation</ui>, <ui>Queries</ui> and <ui>PHP memory</ui> of the average page of the current hour. The lamp turns yellow when a page takes longer than 0.5 s on average in an hour, and red after 2 s. See <a href="/monitoring.html#the-lamp">Monitoring</a>.</li>
+</ul>
+<p>The averages count the pages of the site and of the panel. The background polls of the panel do not count.</p>
 
 <h2>For developers</h2>
 <ul>

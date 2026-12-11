@@ -46,7 +46,12 @@ keys: php cms architecture, front controller, request lifecycle, bootstrap, fold
   </tbody>
 </table>
 <p>Each entry defines <code>BASE_DIR</code>, the folder of the project, and <code>PUBLIC_DIR</code>, the folder <code>public/</code>. Read paths from these constants and never spell a folder by hand.</p>
-<p>Each entry passes <code>core/gate.php</code> before the core. While an update is being installed, the gate answers 503, so no request sees half-copied files.</p>
+<p>Each entry passes <code>core/gate.php</code> before the core. The gate has three outcomes:</p>
+<ul>
+  <li><b>An installation is running.</b> While <code>storage/update/client/apply.lock</code> exists, a request answers 503 with <code>Retry-After: 600</code>. No request sees half-copied files. The REST API answers in its JSON envelope with the code <code>maintenance</code>. Only the next step of the installation, with its token, and the rescue page pass. See <a href="/upgrade.html#rollback">Roll back</a>.</li>
+  <li><b>The database waits for its steps.</b> This happens when the code is newer than the last step marked in <code>config/update.php</code>, as after an upload with FTP. The panel then opens in a light mode. It admits only an administrator with full access and runs the steps with <ui>Apply database steps</ui>, after a backup of the database. Every other request answers 503 until then.</li>
+  <li><b>Nothing waits.</b> The request goes on to the core.</li>
+</ul>
 
 <h2>The path of a request</h2>
 <ol class="sl-steps">
@@ -64,7 +69,7 @@ keys: php cms architecture, front controller, request lifecycle, bootstrap, fold
   </li>
   <li>
     <h3>The module is chosen</h3>
-    <p><code>name</code> names the folder in <code>modules/</code>. Without it the home page runs. It shows the module of the home page of the layout, or the first module of the list in the configuration.</p>
+    <p><code>name</code> names the folder in <code>modules/</code>. Without it the home page runs. It shows the module of the home page of the layout. Without one it shows a random module of <ui>Home page module</ui> in <a href="/configuration.html#general">Configuration</a>, among those the visitor may open.</p>
   </li>
   <li>
     <h3>Access is checked</h3>
@@ -144,6 +149,14 @@ keys: php cms architecture, front controller, request lifecycle, bootstrap, fold
   <li><code>config/local.php</code> is never edited by hand.</li>
 </ul>
 <p>The installer creates the files of one site, such as <code>config/db.php</code> with the connection to the database. The others come with the release as defaults.</p>
+<p>The compiled file also keeps what would cost time on every page. That is the versions of styles and scripts, the files of each theme, the size of the logo and the data for search engines.</p>
+
+<h2>Code on demand</h2>
+<p>A request loads only the code and the texts it uses.</p>
+<ul>
+  <li><b>Texts.</b> Every request loads the texts of the site from <code>lang/</code>. A module loads its own texts with <code>getLang()</code> only when it runs, and the panel adds <code>admin/lang/</code>. A file loads once per request.</li>
+  <li><b>Classes of Node.</b> <code>core/classes/node/load.php</code> maps each of the 14 classes of Node to its file. A class loads the first time the code uses it. A name outside the map loads nothing.</li>
+</ul>
 
 <h2>Modules, blocks and the layout</h2>
 <ul>

@@ -1,0 +1,103 @@
+<!--
+title: Under the hood
+nav: Under the hood
+head: SLAED CMS under the hood: speed and server load
+description: Why SLAED CMS stays fast on ordinary hosting: light paths of a request, one file of settings, work after the answer, its own services and live numbers.
+summary: Live numbers of slaed.net and what keeps them small: light paths, one file of settings, work after the answer and its own services.
+lead: A guest page of slaed.net takes the server 19 to 45 ms and 15 to 27 database queries. This page shows where these numbers come from and what keeps them small.
+icon: cpu
+keys: lightweight cms, fast php cms, low server load, page generation time, database queries, opcache, cron, self-hosted captcha, signed updates, ed25519
+-->
+<h2>Measured on slaed.net</h2>
+<p>The site slaed.net runs SLAED 8.0 on a dedicated server with an 8-core AMD Ryzen and 64 GB of memory. Other sites share this server. PHP 8.5 runs with OPcache.</p>
+<p>The statistics of a SLAED site record the time, the queries and the memory of each page. These are the averages of one page on slaed.net:</p>
+<table>
+  <thead><tr><th>Period</th><th>Pages</th><th>Time</th><th>Queries</th><th>Memory</th></tr></thead>
+  <tbody>
+    <tr><td>November 2026</td><td>1,430,608</td><td>42.1 ms</td><td>21.9</td><td>1.9 MB</td></tr>
+    <tr><td>December 1 to 10, 2026</td><td>451,887</td><td>45.9 ms</td><td>21.0</td><td>2.2 MB</td></tr>
+  </tbody>
+</table>
+<p>The pages include the panel and the visits of robots. November counts from November 2, when the statistics began to record the load.</p>
+<p>Each page below was loaded three times as a guest on December 11, 2026. The numbers come from the line in the footer.</p>
+<table>
+  <thead><tr><th>Page</th><th>Time</th><th>Queries</th></tr></thead>
+  <tbody>
+    <tr><td>Home page</td><td>38 to 39 ms</td><td>16</td></tr>
+    <tr><td>List of news</td><td>26 to 28 ms</td><td>22</td></tr>
+    <tr><td>One news item</td><td>27 to 29 ms</td><td>27</td></tr>
+    <tr><td>Forum</td><td>21 to 22 ms</td><td>16</td></tr>
+    <tr><td>Section of the forum</td><td>28 to 37 ms</td><td>20</td></tr>
+    <tr><td>Topic of the forum</td><td>33 to 45 ms</td><td>20</td></tr>
+    <tr><td>Search</td><td>19 to 20 ms</td><td>15</td></tr>
+    <tr><td>Site map</td><td>26 to 27 ms</td><td>15</td></tr>
+    <tr><td>Users</td><td>27 to 28 ms</td><td>17</td></tr>
+  </tbody>
+</table>
+<p>The database took 3 to 19 ms of these times. The HTML of a page weighed 12 to 35 KB compressed.</p>
+
+<h2>Light paths first</h2>
+<p>Not every request needs the whole system. <code>public/index.php</code> sorts out three kinds of requests before the full core starts:</p>
+<ul>
+  <li><b>A closed site.</b> While an update is being installed, the gate answers 503. No visitor sees half-copied files.</li>
+  <li><b>An uploaded picture.</b> A file of a public upload folder goes out before the settings, the database and the session. See <a href="/performance.html#public-uploads">Public uploads</a>.</li>
+  <li><b>The REST API.</b> A request under <code>/api/</code> starts a light core without the theme, the templates and the session.</li>
+</ul>
+<p>The whole path of a request is on <a href="/architecture.html#the-path-of-a-request">Architecture</a>.</p>
+
+<h2>Ready before the request</h2>
+<ul>
+  <li><b>One file of settings.</b> All files of <code>config/</code> are compiled into <code>config/local.php</code>. It also keeps what would cost time on every page. That is the versions of styles and scripts, the files of each theme, the size of the logo and the data for search engines.</li>
+  <li><b>Templates in PHP.</b> Each template is compiled to PHP once. OPcache then keeps it in memory together with the code of the core.</li>
+  <li><b>Code on demand.</b> A module loads its texts only when it runs. The classes of content types load only when a page uses one.</li>
+  <li><b>Blocks in one query.</b> One query reads the blocks of all zones of the page. A block hidden on the page reads none of its data.</li>
+</ul>
+<p>The queries of one page, step by step, are on <a href="/performance.html#what-one-page-does">Performance</a>.</p>
+
+<h2>Work after the answer</h2>
+<p>A visitor waits only for the page. The rest runs after the answer or in the scheduler.</p>
+<ul>
+  <li><b>Statistics and who is online</b> are written after the page is sent. The session closes before that, so the next click does not wait.</li>
+  <li><b>Mail</b> goes into a queue. The job <code>maildrain</code> sends it every five minutes.</li>
+  <li><b>Backups, the check of files and the site map</b> run as jobs of the scheduler, each under its own lock.</li>
+  <li><b>Without a cron</b> the visits run the jobs. When a job is due, the page sends one extra request after it has loaded. This happens at most every 15 seconds and never while a real cron works.</li>
+  <li><b>A time budget.</b> One run starts no new job after 60% of the time limit of PHP. The rest waits for the next run.</li>
+</ul>
+
+<h2>Its own services</h2>
+<p>The core and both themes load no file from another server. There is no CDN, no web font from outside and no counter of another company. Only a video or a map that you place on a page comes from its own site.</p>
+<table>
+  <thead><tr><th>Part</th><th>How SLAED does it</th></tr></thead>
+  <tbody>
+    <tr><td>Captcha</td><td>ALTCHA on the site itself. The browser of the visitor solves a small task, and no outside service sees the visit.</td></tr>
+    <tr><td>Country of an address</td><td>A database that comes with the release, in <code>storage/geoip/</code>. The site reads it in pure PHP and takes only the bytes it needs.</td></tr>
+    <tr><td>Statistics</td><td>Counters in files, without the database and without outside scripts</td></tr>
+    <tr><td>Backups</td><td>The dump is compressed, then unpacked again and compared by SHA-256. Only then does the backup count as done.</td></tr>
+  </tbody>
+</table>
+<p>On its own the site talks to one other server: <code>slaed.net</code>, once a day, to check for updates. A setting of <ui>Updates</ui> turns this off. Every other connection comes from what you set up or do. Examples are RSS channels of other sites, sign-in through Google or Microsoft, mail over SMTP and jobs that call an address.</p>
+
+<h2>Signed updates</h2>
+<ul>
+  <li>Each release is signed with Ed25519 on the computer of the project owner, never on a server. A site installs only a release whose signature it has checked.</li>
+  <li>Two keys guard the chain. The primary key signs releases. The recovery key only replaces keys, so a lost primary key does not end the updates.</li>
+  <li>Without the PHP extension sodium, the site checks the signature in pure PHP.</li>
+  <li>A failed step rolls the files, the settings and the database back. When an installation breaks off and the panel does not open, <code>?rescue</code> with the rollback code finishes it or rolls it back.</li>
+</ul>
+<p><a href="/upgrade.html#release-keys">Release keys and their fingerprints</a></p>
+
+<h2>It checks itself</h2>
+<ul>
+  <li>Every hour the job <code>selfcheck</code> puts a random mark into <code>config/</code>, <code>storage/</code>, <code>uploads/</code>, <code>admin/info/</code> and the folder of the project. Then it asks for each mark over the web. A mark that comes back means an open folder, and the panel shows it in red.</li>
+  <li>The line in the footer can show the time and the queries of each page. The statistics keep them by hour and by day.</li>
+  <li><ui>Monitoring</ui> turns its lamp yellow when a page takes longer than 0.5 s on average in an hour. It does the same when OPcache is off or its hits fall under 80%.</li>
+</ul>
+<p><a href="/performance.html#watch-the-live-site">Watch the live site</a></p>
+
+<h2>Read next</h2>
+<cards>
+  <card href="/performance.html">Make a site fast and measure a page.</card>
+  <card href="/architecture.html">The path of a request through the code.</card>
+  <card href="/upgrade.html">How releases are signed and installed.</card>
+  <card href="/requirements.html">What the server needs.</card>
+</cards>

@@ -23,7 +23,7 @@ return [
         [
             'title' => 'Get started',
             'icon' => 'rocket-takeoff',
-            'pages' => ['index', 'requirements', 'installation', 'web-server', 'first-steps', 'upgrade', 'features'],
+            'pages' => ['index', 'requirements', 'installation', 'web-server', 'first-steps', 'upgrade', 'features', 'under-the-hood'],
         ],
         [
             'title' => 'Admin panel',
