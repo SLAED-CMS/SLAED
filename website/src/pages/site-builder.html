@@ -44,7 +44,13 @@ keys: page builder, visual editor, landing page, sections, menu editor, header, 
     <tr><td><ui>For experts</ui></td><td>Site block, Embed, Own HTML</td></tr>
   </tbody>
 </table>
-<p>The theme of the site decides which sections exist. A module can bring its own.</p>
+<p>The sections come from three places:</p>
+<ul>
+  <li>The theme describes most of them. Aurora describes 17. Another theme brings its own set, and the library changes with it.</li>
+  <li>A module brings its own. <ui>Latest materials</ui> and <ui>Material</ui> come from the Content module, <ui>Showcase</ui> from the Presentation module.</li>
+  <li><ui>Module content</ui> belongs to the core and stands first in <ui>Site content</ui>. A page holds it once.</li>
+</ul>
+<p>A theme of your own describes its sections as <a href="/custom-themes.html#sections-of-the-site-builder">Custom themes</a> shows. A module does it in its folder <code>sections/</code>, see <a href="/creating-modules.html#sections-of-the-site-builder">Creating modules</a>.</p>
 <p>The settings of a section have three tabs:</p>
 <ul>
   <li><ui>Content</ui>: texts, links and lists, such as cards, steps or questions.</li>

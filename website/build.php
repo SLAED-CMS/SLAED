@@ -175,16 +175,29 @@ function getTemplateKeys(string $code): array {
     return ['keys' => $keys, 'raw' => $raw, 'uses' => array_values(array_unique($out['uses']))];
 }
 
+# The masks of .gitattributes that keep a template of a theme out of the release, so the reference lists only what ships
+function getIgnoreList(): array {
+    $out = [];
+    foreach (file(__DIR__.'/../.gitattributes', FILE_IGNORE_NEW_LINES) ?: [] as $line) {
+        if (preg_match('#^/(public/templates/\S+)\s+export-ignore\s*$#', $line, $hit)) $out[] = $hit[1];
+    }
+    return $out;
+}
+
 # Turn every tag <templates theme="aurora" folder="partials"> of a page source into the table of that folder, read from the theme at each build
 function getTemplateFill(string $body): array {
     $out = ['tags' => [], 'parts' => [], 'time' => 0];
+    $skip = getIgnoreList();
     preg_match_all('#<templates theme="([a-z0-9-]+)" folder="(layouts|pages|partials|fragments|sections)">#', $body, $hits, PREG_SET_ORDER);
     foreach ($hits as $hit) {
         $base = DOC_THEME.'/'.$hit[1].'/';
         $walk = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($base.$hit[2], FilesystemIterator::SKIP_DOTS));
         $files = [];
         foreach ($walk as $item) {
-            if ($item->getExtension() === 'html') $files[] = $hit[2].'/'.str_replace('\\', '/', $walk->getSubPathname());
+            $name = $hit[2].'/'.str_replace('\\', '/', $walk->getSubPathname());
+            if ($item->getExtension() !== 'html') continue;
+            foreach ($skip as $mask) if (fnmatch($mask, 'public/templates/'.$hit[1].'/'.$name, FNM_PATHNAME)) continue 2;
+            $files[] = $name;
         }
         sort($files);
         if ($files === []) throw new RuntimeException('No templates in '.$base.$hit[2]);

@@ -102,6 +102,33 @@ keys: custom theme, theme development, css variables, design tokens, dark mode, 
 </ul>
 <note kind="tip" title="See a change at once">The address of every style and script carries the version of its content. After you upload a changed file, save any setting in the panel, and the address changes. While you work on a theme, turn on <ui>Developer Mode?</ui> in Configuration.</note>
 
+<p>Every token of aurora with its ladders is on <a href="/design-tokens.html">Design tokens</a>.</p>
+
+<h2>Modes, motion, seasons and sounds</h2>
+<table>
+  <thead><tr><th>Feature</th><th>How it works</th><th>What your theme does</th></tr></thead>
+  <tbody>
+    <tr><td>Light and dark</td><td>The switch of the header keeps <ui>Light</ui> or <ui>Dark</ui> in the cookie <code>mode</code>, and <ui>System</ui> removes it. The layout prints <code>light</code>, <code>dark</code> or <code>auto</code> as <code>data-theme</code> on <code>&lt;html&gt;</code>.</td><td>Give every color both values in <code>light-dark()</code>.</td></tr>
+    <tr><td>Less motion</td><td>The system asks to reduce motion, or <ui>Motion</ui> is off in the options of the panel and <code>&lt;html&gt;</code> gets <code>data-sl-still</code>. Both set <code>--sl-time-scale</code> to 0.</td><td>Build every animation on <code>--sl-time-*</code>, and ask <code>window.isMotionStill()</code> in a script.</td></tr>
+    <tr><td>Seasons</td><td>The hook of aurora puts <code>season</code> on <code>&lt;body&gt;</code>: <code>sl-newyear</code> from 23 December to 5 January, else <code>sl-winter</code> from December to February, then <code>sl-spring</code>, <code>sl-summer</code> and <code>sl-autumn</code> by three months.</td><td>Aurora paints the header with <code>images/seasons/</code> and the colors <code>--sl-season-*</code>. A theme whose hook gives no <code>season</code> has no seasons.</td></tr>
+    <tr><td>Sounds</td><td>On an event the script <code>sound.js</code> of the core plays the file of that name from <code>sound/</code> of the theme.</td><td>Ship the seven files below, or leave the folder out for a silent theme.</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>Files in <code>sound/</code></th><th>When</th><th>Setting in the profile</th></tr></thead>
+  <tbody>
+    <tr><td><code>success.mp3</code>, <code>error.mp3</code>, <code>warn.mp3</code></td><td>A notice or a question</td><td><ui>Sound of notices and questions</ui></td></tr>
+    <tr><td><code>inbox.mp3</code>, <code>send.mp3</code></td><td>A private message comes or leaves</td><td><ui>Sound of private messages</ui></td></tr>
+    <tr><td><code>queue.mp3</code></td><td>A new item waits for moderation. Off by default.</td><td><ui>Sound of the moderation queue</ui>, administrators only</td></tr>
+    <tr><td><code>win.mp3</code></td><td>The queue of moderation is empty</td><td><ui>Sound of an emptied queue</ui>, administrators only</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>The settings are in the profile, section <ui>Privacy and appearance</ui>. The browser keeps them for the site and the panel.</li>
+  <li>The browser plays a sound only after the first click or key on the page. Sounds of one kind come at most every 2.5 seconds.</li>
+  <li>A theme without <code>sound/</code> hides these settings from the profile.</li>
+</ul>
+
 <h2>Data for templates</h2>
 <p>A theme may bring <code>index.php</code>. The core loads it for the active theme and calls up to three functions in it:</p>
 <table>

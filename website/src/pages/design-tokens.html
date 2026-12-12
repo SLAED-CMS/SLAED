@@ -1,0 +1,105 @@
+<!--
+title: Design tokens
+nav: Design tokens
+head: SLAED CMS design tokens: colors, sizes and motion of aurora
+description: The design tokens of the aurora theme of SLAED CMS: colors for light and dark, the ladders of spacing, type, radius, layers and motion.
+summary: Colors for light and dark, the ladders of spacing, type and layers, motion and the names of tokens.
+lead: Every color and size of aurora is a custom property in one block of base.css. A theme changes its look through these values and leaves the components as they are.
+icon: sliders
+keys: design tokens, css custom properties, light-dark, dark mode, spacing scale, type scale, z-index, reduced motion, theme colors
+-->
+<h2>Where the tokens live</h2>
+<p>The file <code>public/templates/aurora/assets/css/base.css</code> starts with the fonts and the block <code>:root</code>. The 467 custom properties of that block are the tokens. The line <code>/* --- end tokens --- */</code> closes it, and the reset and the styles of elements follow.</p>
+<ul>
+  <li><code>theme.css</code> holds the components and reads only tokens. <code>dock.css</code>, <code>presentation.css</code> and a few scripts of the core read them too. A new value of one token reaches every place that uses it.</li>
+  <li>A name starts with <code>--sl-</code>, then names the role: <code>--sl-text-muted</code>, <code>--sl-space-6</code>. It never names the value.</li>
+  <li>A theme of your own keeps every name and changes only the values.</li>
+</ul>
+
+<h2>Kinds of tokens</h2>
+<table>
+  <thead><tr><th>Kind</th><th>Form</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td>Semantic</td><td><code>--sl-text-muted</code>, <code>--sl-space-6</code></td><td>A role of color or a step of a ladder. Components read these.</td></tr>
+    <tr><td>Component</td><td><code>--sl-btn-height</code>, <code>--sl-modal-pad-x</code></td><td>A value of one component. It reads a semantic token where one fits and holds its own value where none does.</td></tr>
+    <tr><td>Set</td><td><code>--sl-season-winter</code>, <code>--sl-progress-1</code></td><td>Members with no order: the colors of the seasons and the five tones of the bars of a poll</td></tr>
+    <tr><td>Ramp</td><td><code>--sl-&lt;family&gt;-&lt;step&gt;</code></td><td>A step of a color scale, read only by semantic tokens. Aurora has no ramps: its colors sit in the semantic tokens.</td></tr>
+  </tbody>
+</table>
+<p>The last part of a component token is one of <code>bg</code>, <code>border</code>, <code>text</code>, <code>radius</code>, <code>height</code>, <code>width</code>, <code>min-width</code>, <code>max-width</code>, <code>min-height</code>, <code>max-height</code>, <code>pad-x</code>, <code>pad-y</code>, <code>gap</code>, <code>shadow</code>, <code>ring</code>, <code>dur</code>, <code>ease</code> or <code>mix</code>.</p>
+
+<h2>Colors for light and dark</h2>
+<p>The block <code>:root</code> declares <code>color-scheme: light dark</code>, and every color gives both values in <code>light-dark()</code>:</p>
+<sample lang="css">--sl-bg: light-dark(#ffffff, #111827);
+--sl-text: light-dark(#222222, #e5e7eb);
+--sl-primary: light-dark(#30a2f6, #38a9de);</sample>
+<ul>
+  <li>The switch in the header of the site keeps <ui>Light</ui> or <ui>Dark</ui> in the cookie <code>mode</code>, and <ui>System</ui> removes it. The layout prints <code>light</code>, <code>dark</code> or <code>auto</code> as <code>data-theme</code> on <code>&lt;html&gt;</code>.</li>
+  <li><code>data-theme="light"</code> and <code>data-theme="dark"</code> fix the scheme. <code>auto</code> follows the operating system.</li>
+  <li>A name must hold in both modes. <code>--sl-surface-sunken</code> stays right in dark, a name with <code>light</code>, <code>dark</code>, <code>white</code> or <code>black</code> would not.</li>
+</ul>
+<table>
+  <thead><tr><th>Role</th><th>Use</th></tr></thead>
+  <tbody>
+    <tr><td><code>bg</code>, <code>surface</code></td><td>The page, cards and panels, with <code>-subtle</code>, <code>-muted</code>, <code>-sunken</code> and <code>-inverse</code></td></tr>
+    <tr><td><code>text</code>, <code>border</code></td><td>Text and lines, from <code>-subtle</code> to <code>-strong</code></td></tr>
+    <tr><td><code>primary</code></td><td>The color of the brand: links, buttons, the current item</td></tr>
+    <tr><td><code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code>, <code>accent</code></td><td>The colors of states and messages</td></tr>
+    <tr><td><code>on-solid</code></td><td>Text on a solid fill. It is white in light and dark in dark.</td></tr>
+    <tr><td><code>scrim</code></td><td>The shade behind a window, from <code>-subtle</code> to <code>-strong</code></td></tr>
+    <tr><td><code>tint</code></td><td>A clear wash of the brand color over what lies behind: a selection, a drop target, a pointed row</td></tr>
+  </tbody>
+</table>
+
+<h2>Ladders</h2>
+<p>A size is a step of a ladder. A component takes the nearest step and never a value between two steps.</p>
+<table>
+  <thead><tr><th>Ladder</th><th>Steps of aurora</th></tr></thead>
+  <tbody>
+    <tr><td>Spacing <code>--sl-space-1</code> to <code>-11</code></td><td>2, 4, 8, 10, 12, 16, 20, 24, 32, 40, 48 px. Steps 9 to 11 part the sections of a page.</td></tr>
+    <tr><td>Radius <code>--sl-radius-*</code></td><td><code>1</code> 4 px, <code>2</code> 8 px, <code>3</code> 12 px, <code>pill</code>, <code>circle</code></td></tr>
+    <tr><td>Type size <code>--sl-font-*</code></td><td><code>hero</code> 38, <code>display</code> 32, <code>h1</code> 24, <code>h2</code> 20, <code>h3</code> 18, <code>h4</code> 16, <code>body</code> 14, <code>small</code> 13, <code>micro</code> 12 px</td></tr>
+    <tr><td>Line height <code>--sl-line-*</code></td><td><code>tight</code> 1.2, <code>normal</code> 1.45, <code>loose</code> 1.6</td></tr>
+    <tr><td>Weight <code>--sl-weight-*</code></td><td><code>normal</code> 400, <code>medium</code> 500, <code>semibold</code> 600, <code>bold</code> 700</td></tr>
+    <tr><td>Control size <code>--sl-size-*</code></td><td><code>control</code> 34, <code>chip</code> 26, <code>tile</code> 46, <code>avatar</code> 34 px. Icons <code>icon-xs</code> to <code>icon-xl</code>: 16, 18, 24, 32, 48 px.</td></tr>
+    <tr><td>Layer <code>--sl-z-*</code></td><td><code>base</code> 0, <code>raised</code> 1, <code>overlay</code> 3, <code>dropdown</code> 30, <code>sticky</code> 40, <code>popover</code> 1000, <code>modal</code> 3000, <code>toast</code> 10000</td></tr>
+    <tr><td>Opacity <code>--sl-fade-*</code></td><td><code>subtle</code> 0.8, <code>muted</code> 0.55, <code>disabled</code> 0.45</td></tr>
+  </tbody>
+</table>
+<p>Shadows (<code>--sl-shadow-*</code>), gradients (<code>--sl-grad-*</code>) and the faces <code>--sl-face-mono</code> and <code>--sl-face-quote</code> follow the same rule: a role, never a value.</p>
+
+<h2>Motion</h2>
+<ul>
+  <li>Three durations carry every animation: <code>--sl-time-fast</code> 0.15 s, <code>--sl-time-base</code> 0.2 s and <code>--sl-time-slow</code> 0.35 s.</li>
+  <li>Each is multiplied by <code>--sl-time-scale</code>. It turns 0 when the system asks to reduce motion or <ui>Motion</ui> is off in the options of the panel.</li>
+  <li>An animation built on these tokens therefore stops by itself. A script asks <code>window.isMotionStill()</code> before it moves anything.</li>
+</ul>
+<p>See <a href="/custom-themes.html#modes-motion-seasons-and-sounds">Modes, motion, seasons and sounds</a>.</p>
+
+<h2>Values from PHP and scripts</h2>
+<p>A value that PHP or a script writes into the <code>style</code> of one element starts with <code>--sl-d-</code>, as <code>--sl-d-count</code> or <code>--sl-d-depth</code>. It is data of that element, not a token of the theme, and <code>theme.css</code> reads it there.</p>
+
+<h2>Change the look</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Copy aurora</h3>
+    <p>Make a theme of your own as <a href="/custom-themes.html#make-a-theme">Custom themes</a> shows. A change in aurora itself is lost with the next update.</p>
+  </li>
+  <li>
+    <h3>Change the values</h3>
+    <p>Edit the block <code>:root</code> of your <code>base.css</code>. Keep every name, and give every color both values in <code>light-dark()</code>.</p>
+  </li>
+  <li>
+    <h3>Check both modes</h3>
+    <p>Look at the site with the switch on light and on dark. Text must stay readable on every surface in both.</p>
+  </li>
+</ol>
+<p>A new token takes a role from the lists above. A value no ladder covers belongs to a component token of the component that needs it.</p>
+
+<h2>Read next</h2>
+<cards>
+  <card href="/custom-themes.html">Make a theme of your own from aurora.</card>
+  <card href="/look-and-branding.html">The logo, the name and the marks of the site.</card>
+  <card href="/accessibility.html">What aurora does for every reader.</card>
+  <card href="/templates.html">How a theme turns data into HTML.</card>
+</cards>

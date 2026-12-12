@@ -1,0 +1,53 @@
+<!--
+title: Accessibility
+nav: Accessibility
+head: SLAED CMS accessibility: what the aurora theme does
+description: What the aurora theme of SLAED CMS does for readers with a keyboard, a screen reader or less motion, and what it lacks.
+summary: Contrast, the keyboard, screen readers, motion and sound in aurora, and what it lacks.
+lead: Aurora is built for readers who use a keyboard, a screen reader or less motion. This page lists what it does and what it does not do yet.
+icon: keyboard
+keys: accessibility, wcag, contrast, keyboard navigation, focus, screen reader, aria, reduced motion, skip link, high contrast
+-->
+<h2>What aurora does</h2>
+<table>
+  <thead><tr><th>Area</th><th>What a reader gets</th></tr></thead>
+  <tbody>
+    <tr><td>Contrast</td><td>543 pairs of text and background on 17 pages and states of the site, in light and in dark, meet WCAG AA. That is 4.5 to 1, and 3 to 1 for large text.</td></tr>
+    <tr><td>Light and dark</td><td>The switch in the header picks light, dark or the setting of the system. Every color of the theme has both values.</td></tr>
+    <tr><td>Keyboard</td><td>Links and controls show a ring of 2 px in the brand color when the keyboard reaches them.</td></tr>
+    <tr><td>Windows</td><td>A window takes the focus to its first field and gives it back to the button that opened it. <kbd>Esc</kbd> closes it.</td></tr>
+    <tr><td>Screen readers</td><td>The page has the parts <code>header</code>, <code>nav</code>, <code>main</code> and <code>footer</code>, and <code>&lt;html&gt;</code> names the language. A notice is read out as it appears.</td></tr>
+    <tr><td>Forms</td><td>A field carries its label, and the hint under it is tied to the field.</td></tr>
+    <tr><td>Icons and pictures</td><td>An icon that only decorates is hidden from screen readers. A button with only an icon has a name. The logo and the marks carry their names as text.</td></tr>
+    <tr><td>Motion</td><td>With less motion asked in the system, the animations and the smooth scroll stop.</td></tr>
+    <tr><td>Sound</td><td>Sounds start only after the first click or key on the page. A user turns each kind off in the profile.</td></tr>
+    <tr><td>Captcha</td><td>ALTCHA asks no picture puzzle. The browser solves a small task by itself.</td></tr>
+  </tbody>
+</table>
+<p>An administrator also has <ui>Motion</ui> and <ui>Sound</ui> in <a href="/admin-guide.html#options">Options</a> of the panel. They hold for the panel and the site in that browser. The panel has the link «Skip to content».</p>
+
+<h2>What aurora does not do yet</h2>
+<ul>
+  <li>The header has no link «Skip to content». A keyboard reader passes the menu on every page to reach the text.</li>
+  <li>A guest cannot turn the sounds off. The switches are in the profile of a user.</li>
+  <li>Aurora has no rules of its own for the forced colors of Windows (high contrast mode). The browser sets the colors there.</li>
+</ul>
+
+<h2>Add the skip link in your theme</h2>
+<p>The main part of every layout of aurora is <code>&lt;main id="content"&gt;</code>. A theme of your own can link to it at the start of its header:</p>
+<sample lang="html"><a class="sl-visually-hidden" href="#content">Skip to content</a></sample>
+<p>The class <code>sl-visually-hidden</code> hides the link from the eye and keeps it for a screen reader. Add a rule that shows the link on focus. The site has no constant for this text, so write it in the language of your site.</p>
+
+<h2>Check your changes</h2>
+<ul>
+  <li>Walk the page with <kbd>Tab</kbd> alone. Every control must show the ring and answer <kbd>Enter</kbd> or <kbd>Space</kbd>.</li>
+  <li>Turn on less motion in the system and reload the page. Nothing may move.</li>
+  <li>Look at every new color in light and in dark. Text needs 4.5 to 1 against its background, large text 3 to 1.</li>
+</ul>
+
+<h2>Read next</h2>
+<cards>
+  <card href="/design-tokens.html">The colors and the ladders of aurora.</card>
+  <card href="/custom-themes.html">Make a theme of your own from aurora.</card>
+  <card href="/look-and-branding.html">The logo, the name and the marks of the site.</card>
+</cards>

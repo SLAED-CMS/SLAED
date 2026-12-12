@@ -29,7 +29,7 @@ return [
             'title' => 'Admin panel',
             'icon' => 'window-sidebar',
             'pages' => [
-                'admin-guide', 'configuration', 'site-builder', 'blocks', 'modules', 'categories', 'users', 'user-groups',
+                'admin-guide', 'configuration', 'site-builder', 'look-and-branding', 'blocks', 'modules', 'categories', 'users', 'user-groups',
                 'administrators', 'security', 'comments', 'ratings', 'favorites', 'additional-fields', 'language-editor',
                 'private-messages', 'mail', 'scheduler', 'database', 'logs', 'monitoring', 'statistics', 'file-manager',
             ],
@@ -43,8 +43,9 @@ return [
             'title' => 'Developers',
             'icon' => 'code-slash',
             'pages' => [
-                'architecture', 'creating-modules', 'page-rendering', 'templates', 'custom-themes', 'core-functions', 'database-api',
-                'template-api', 'template-reference', 'security-api', 'admin-api', 'content-types', 'rest-api', 'performance',
+                'architecture', 'creating-modules', 'page-rendering', 'templates', 'custom-themes', 'design-tokens', 'accessibility',
+                'core-functions', 'database-api', 'template-api', 'template-reference', 'security-api', 'admin-api', 'content-types',
+                'rest-api', 'performance',
             ],
         ],
         [

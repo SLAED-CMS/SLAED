@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" data-sprite="/assets/icons.svg?v=45412897">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS design tokens: colors, sizes and motion of aurora</title>
+<meta name="description" content="The design tokens of the aurora theme of SLAED CMS: colors for light and dark, the ladders of spacing, type, radius, layers and motion.">
+<link rel="canonical" href="https://slaed.info/design-tokens.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Documentation">
+<meta property="og:title" content="Design tokens">
+<meta property="og:description" content="The design tokens of the aurora theme of SLAED CMS: colors for light and dark, the ladders of spacing, type, radius, layers and motion.">
+<meta property="og:url" content="https://slaed.info/design-tokens.html">
+<meta property="og:image" content="https://slaed.info/assets/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Documentation">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=223dd8d4">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=f9f01db3" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Design tokens","description":"The design tokens of the aurora theme of SLAED CMS: colors for light and dark, the ladders of spacing, type, radius, layers and motion.","url":"https://slaed.info/design-tokens.html","inLanguage":"en","dateModified":"2026-12-12T19:22:49+01:00","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Developers","item":"https://slaed.info/architecture.html"},{"@type":"ListItem","position":3,"name":"Design tokens"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Skip to content</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Developers</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Documentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-rocket-takeoff"></use></svg>Get started</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Introduction</a></li>
+        <li><a href="/requirements.html">Requirements</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Web server setup</a></li>
+        <li><a href="/first-steps.html">First steps</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/features.html">Features</a></li>
+        <li><a href="/under-the-hood.html">Under the hood</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-window-sidebar"></use></svg>Admin panel</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel basics</a></li>
+        <li><a href="/configuration.html">Preferences</a></li>
+        <li><a href="/site-builder.html">Site builder</a></li>
+        <li><a href="/look-and-branding.html">Look and branding</a></li>
+        <li><a href="/blocks.html">Blocks</a></li>
+        <li><a href="/modules.html">Modules</a></li>
+        <li><a href="/categories.html">Categories</a></li>
+        <li><a href="/users.html">Users</a></li>
+        <li><a href="/user-groups.html">Groups and points</a></li>
+        <li><a href="/administrators.html">Administrators</a></li>
+        <li><a href="/security.html">Security</a></li>
+        <li><a href="/comments.html">Comments</a></li>
+        <li><a href="/ratings.html">Ratings</a></li>
+        <li><a href="/favorites.html">Favorites</a></li>
+        <li><a href="/additional-fields.html">Additional fields</a></li>
+        <li><a href="/language-editor.html">Language editor</a></li>
+        <li><a href="/private-messages.html">Private messages</a></li>
+        <li><a href="/mail.html">Mail and newsletters</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Database</a></li>
+        <li><a href="/logs.html">Logs</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistics</a></li>
+        <li><a href="/file-manager.html">File Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-collection"></use></svg>Content</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/ready-types.html">Ready types</a></li>
+        <li><a href="/content-extensions.html">Extensions</a></li>
+        <li><a href="/writing.html">Writing</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Polls</a></li>
+        <li><a href="/site-search.html">Site search</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-code-slash"></use></svg>Developers</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architecture</a></li>
+        <li><a href="/creating-modules.html">Creating modules</a></li>
+        <li><a href="/page-rendering.html">Page rendering</a></li>
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/custom-themes.html">Custom themes</a></li>
+        <li><a href="/design-tokens.html" aria-current="page">Design tokens</a></li>
+        <li><a href="/accessibility.html">Accessibility</a></li>
+        <li><a href="/core-functions.html">Core functions</a></li>
+        <li><a href="/database-api.html">Database API</a></li>
+        <li><a href="/template-api.html">Template API</a></li>
+        <li><a href="/template-reference.html">Template reference</a></li>
+        <li><a href="/security-api.html">Security API</a></li>
+        <li><a href="/admin-api.html">Admin API</a></li>
+        <li><a href="/content-types.html">Content types</a></li>
+        <li><a href="/rest-api.html">REST API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-info-circle"></use></svg>About</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="/">Docs</a></li>
+            <li><a href="/architecture.html">Developers</a></li>
+            <li aria-current="page">Design tokens</li>
+          </ol>
+        </nav>
+        <h1>Design tokens</h1>
+        <p class="sl-lead">Every color and size of aurora is a custom property in one block of base.css. A theme changes its look through these values and leaves the components as they are.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Developers</span></li>
+          <li><span class="sl-pill">4 min read</span></li>
+          <li><span class="sl-pill">Updated 12 Dec 2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="On this page" data-parts="8">
+        <details open>
+          <summary>On this page <span class="sl-toc-count">01 / 08</span></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#where-the-tokens-live" data-part="1">Where the tokens live</a>
+            </li>
+            <li><a href="#kinds-of-tokens" data-part="2">Kinds of tokens</a>
+            </li>
+            <li><a href="#colors-for-light-and-dark" data-part="3">Colors for light and dark</a>
+            </li>
+            <li><a href="#ladders" data-part="4">Ladders</a>
+            </li>
+            <li><a href="#motion" data-part="5">Motion</a>
+            </li>
+            <li><a href="#values-from-php-and-scripts" data-part="6">Values from PHP and scripts</a>
+            </li>
+            <li><a href="#change-the-look" data-part="7">Change the look</a>
+              <ol>
+                <li><a href="#copy-aurora" data-part="7">Copy aurora</a></li>
+                <li><a href="#change-the-values" data-part="7">Change the values</a></li>
+                <li><a href="#check-both-modes" data-part="7">Check both modes</a></li>
+              </ol>
+            </li>
+            <li><a href="#read-next" data-part="8">Read next</a>
+            </li>
+          </ol>
+        </details>
+      </nav>
+      <div class="sl-prose">
+<h2 id="where-the-tokens-live"><span>Where the tokens live</span><a class="sl-anchor" href="#where-the-tokens-live" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-link-45deg"></use></svg></a></h2>
+<p>The file <code>public/templates/aurora/assets/css/base.css</code> starts with the fonts and the block <code>:root</code>. The 467 custom properties of that block are the tokens. The line <code>/* --- end tokens --- */</code> closes it, and the reset and the styles of elements follow.</p>
+<ul>
+  <li><code>theme.css</code> holds the components and reads only tokens. <code>dock.css</code>, <code>presentation.css</code> and a few scripts of the core read them too. A new value of one token reaches every place that uses it.</li>
+  <li>A name starts with <code>--sl-</code>, then names the role: <code>--sl-text-muted</code>, <code>--sl-space-6</code>. It never names the value.</li>
+  <li>A theme of your own keeps every name and changes only the values.</li>
+</ul>
+
+<h2 id="kinds-of-tokens"><span>Kinds of tokens</span><a class="sl-anchor" href="#kinds-of-tokens" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table"><table>
+  <thead><tr><th>Kind</th><th>Form</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td>Semantic</td><td><code>--sl-text-muted</code>, <code>--sl-space-6</code></td><td>A role of color or a step of a ladder. Components read these.</td></tr>
+    <tr><td>Component</td><td><code>--sl-btn-height</code>, <code>--sl-modal-pad-x</code></td><td>A value of one component. It reads a semantic token where one fits and holds its own value where none does.</td></tr>
+    <tr><td>Set</td><td><code>--sl-season-winter</code>, <code>--sl-progress-1</code></td><td>Members with no order: the colors of the seasons and the five tones of the bars of a poll</td></tr>
+    <tr><td>Ramp</td><td><code>--sl-&lt;family&gt;-&lt;step&gt;</code></td><td>A step of a color scale, read only by semantic tokens. Aurora has no ramps: its colors sit in the semantic tokens.</td></tr>
+  </tbody>
+</table></div>
+<p>The last part of a component token is one of <code>bg</code>, <code>border</code>, <code>text</code>, <code>radius</code>, <code>height</code>, <code>width</code>, <code>min-width</code>, <code>max-width</code>, <code>min-height</code>, <code>max-height</code>, <code>pad-x</code>, <code>pad-y</code>, <code>gap</code>, <code>shadow</code>, <code>ring</code>, <code>dur</code>, <code>ease</code> or <code>mix</code>.</p>
+
+<h2 id="colors-for-light-and-dark"><span>Colors for light and dark</span><a class="sl-anchor" href="#colors-for-light-and-dark" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-link-45deg"></use></svg></a></h2>
+<p>The block <code>:root</code> declares <code>color-scheme: light dark</code>, and every color gives both values in <code>light-dark()</code>:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>css</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>--sl-bg: light-dark(#ffffff, #111827);
+--sl-text: light-dark(#222222, #e5e7eb);
+--sl-primary: light-dark(#30a2f6, #38a9de);</code></pre></div>
+<ul>
+  <li>The switch in the header of the site keeps <span class="sl-ui"><span>Light</span></span> or <span class="sl-ui"><span>Dark</span></span> in the cookie <code>mode</code>, and <span class="sl-ui"><span>System</span></span> removes it. The layout prints <code>light</code>, <code>dark</code> or <code>auto</code> as <code>data-theme</code> on <code>&lt;html&gt;</code>.</li>
+  <li><code>data-theme="light"</code> and <code>data-theme="dark"</code> fix the scheme. <code>auto</code> follows the operating system.</li>
+  <li>A name must hold in both modes. <code>--sl-surface-sunken</code> stays right in dark, a name with <code>light</code>, <code>dark</code>, <code>white</code> or <code>black</code> would not.</li>
+</ul>
+<div class="sl-table"><table>
+  <thead><tr><th>Role</th><th>Use</th></tr></thead>
+  <tbody>
+    <tr><td><code>bg</code>, <code>surface</code></td><td>The page, cards and panels, with <code>-subtle</code>, <code>-muted</code>, <code>-sunken</code> and <code>-inverse</code></td></tr>
+    <tr><td><code>text</code>, <code>border</code></td><td>Text and lines, from <code>-subtle</code> to <code>-strong</code></td></tr>
+    <tr><td><code>primary</code></td><td>The color of the brand: links, buttons, the current item</td></tr>
+    <tr><td><code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code>, <code>accent</code></td><td>The colors of states and messages</td></tr>
+    <tr><td><code>on-solid</code></td><td>Text on a solid fill. It is white in light and dark in dark.</td></tr>
+    <tr><td><code>scrim</code></td><td>The shade behind a window, from <code>-subtle</code> to <code>-strong</code></td></tr>
+    <tr><td><code>tint</code></td><td>A clear wash of the brand color over what lies behind: a selection, a drop target, a pointed row</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="ladders"><span>Ladders</span><a class="sl-anchor" href="#ladders" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-link-45deg"></use></svg></a></h2>
+<p>A size is a step of a ladder. A component takes the nearest step and never a value between two steps.</p>
+<div class="sl-table"><table>
+  <thead><tr><th>Ladder</th><th>Steps of aurora</th></tr></thead>
+  <tbody>
+    <tr><td>Spacing <code>--sl-space-1</code> to <code>-11</code></td><td>2, 4, 8, 10, 12, 16, 20, 24, 32, 40, 48 px. Steps 9 to 11 part the sections of a page.</td></tr>
+    <tr><td>Radius <code>--sl-radius-*</code></td><td><code>1</code> 4 px, <code>2</code> 8 px, <code>3</code> 12 px, <code>pill</code>, <code>circle</code></td></tr>
+    <tr><td>Type size <code>--sl-font-*</code></td><td><code>hero</code> 38, <code>display</code> 32, <code>h1</code> 24, <code>h2</code> 20, <code>h3</code> 18, <code>h4</code> 16, <code>body</code> 14, <code>small</code> 13, <code>micro</code> 12 px</td></tr>
+    <tr><td>Line height <code>--sl-line-*</code></td><td><code>tight</code> 1.2, <code>normal</code> 1.45, <code>loose</code> 1.6</td></tr>
+    <tr><td>Weight <code>--sl-weight-*</code></td><td><code>normal</code> 400, <code>medium</code> 500, <code>semibold</code> 600, <code>bold</code> 700</td></tr>
+    <tr><td>Control size <code>--sl-size-*</code></td><td><code>control</code> 34, <code>chip</code> 26, <code>tile</code> 46, <code>avatar</code> 34 px. Icons <code>icon-xs</code> to <code>icon-xl</code>: 16, 18, 24, 32, 48 px.</td></tr>
+    <tr><td>Layer <code>--sl-z-*</code></td><td><code>base</code> 0, <code>raised</code> 1, <code>overlay</code> 3, <code>dropdown</code> 30, <code>sticky</code> 40, <code>popover</code> 1000, <code>modal</code> 3000, <code>toast</code> 10000</td></tr>
+    <tr><td>Opacity <code>--sl-fade-*</code></td><td><code>subtle</code> 0.8, <code>muted</code> 0.55, <code>disabled</code> 0.45</td></tr>
+  </tbody>
+</table></div>
+<p>Shadows (<code>--sl-shadow-*</code>), gradients (<code>--sl-grad-*</code>) and the faces <code>--sl-face-mono</code> and <code>--sl-face-quote</code> follow the same rule: a role, never a value.</p>
+
+<h2 id="motion"><span>Motion</span><a class="sl-anchor" href="#motion" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li>Three durations carry every animation: <code>--sl-time-fast</code> 0.15 s, <code>--sl-time-base</code> 0.2 s and <code>--sl-time-slow</code> 0.35 s.</li>
+  <li>Each is multiplied by <code>--sl-time-scale</code>. It turns 0 when the system asks to reduce motion or <span class="sl-ui"><span>Motion</span></span> is off in the options of the panel.</li>
+  <li>An animation built on these tokens therefore stops by itself. A script asks <code>window.isMotionStill()</code> before it moves anything.</li>
+</ul>
+<p>See <a href="/custom-themes.html#modes-motion-seasons-and-sounds">Modes, motion, seasons and sounds</a>.</p>
+
+<h2 id="values-from-php-and-scripts"><span>Values from PHP and scripts</span><a class="sl-anchor" href="#values-from-php-and-scripts" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-link-45deg"></use></svg></a></h2>
+<p>A value that PHP or a script writes into the <code>style</code> of one element starts with <code>--sl-d-</code>, as <code>--sl-d-count</code> or <code>--sl-d-depth</code>. It is data of that element, not a token of the theme, and <code>theme.css</code> reads it there.</p>
+
+<h2 id="change-the-look"><span>Change the look</span><a class="sl-anchor" href="#change-the-look" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-link-45deg"></use></svg></a></h2>
+<ol class="sl-steps">
+  <li>
+    <h3 id="copy-aurora"><span>Copy aurora</span><a class="sl-anchor" href="#copy-aurora" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-link-45deg"></use></svg></a></h3>
+    <p>Make a theme of your own as <a href="/custom-themes.html#make-a-theme">Custom themes</a> shows. A change in aurora itself is lost with the next update.</p>
+  </li>
+  <li>
+    <h3 id="change-the-values"><span>Change the values</span><a class="sl-anchor" href="#change-the-values" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-link-45deg"></use></svg></a></h3>
+    <p>Edit the block <code>:root</code> of your <code>base.css</code>. Keep every name, and give every color both values in <code>light-dark()</code>.</p>
+  </li>
+  <li>
+    <h3 id="check-both-modes"><span>Check both modes</span><a class="sl-anchor" href="#check-both-modes" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-link-45deg"></use></svg></a></h3>
+    <p>Look at the site with the switch on light and on dark. Text must stay readable on every surface in both.</p>
+  </li>
+</ol>
+<p>A new token takes a role from the lists above. A value no ladder covers belongs to a component token of the component that needs it.</p>
+
+<h2 id="read-next"><span>Read next</span><a class="sl-anchor" href="#read-next" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-link-45deg"></use></svg></a></h2>
+<div class="sl-cards">
+  <a class="sl-card" href="/custom-themes.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-palette"></use></svg></span><span class="sl-card-title">Custom themes</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-arrow-right"></use></svg></span><span class="sl-card-text">Make a theme of your own from aurora.</span></a>
+  <a class="sl-card" href="/look-and-branding.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-circle-half"></use></svg></span><span class="sl-card-title">Look and branding</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-arrow-right"></use></svg></span><span class="sl-card-text">The logo, the name and the marks of the site.</span></a>
+  <a class="sl-card" href="/accessibility.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-keyboard"></use></svg></span><span class="sl-card-title">Accessibility</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-arrow-right"></use></svg></span><span class="sl-card-text">What aurora does for every reader.</span></a>
+  <a class="sl-card" href="/templates.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-file-earmark-code"></use></svg></span><span class="sl-card-title">Templates</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-arrow-right"></use></svg></span><span class="sl-card-text">How a theme turns data into HTML.</span></a>
+</div>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Previous and next page">
+          <a class="sl-card" href="/custom-themes.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-palette"></use></svg></span><span class="sl-card-title">Custom themes</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-arrow-left"></use></svg></span><span class="sl-card-text">Previous page</span></a>
+          <a class="sl-card" href="/accessibility.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-keyboard"></use></svg></span><span class="sl-card-title">Accessibility</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-arrow-right"></use></svg></span><span class="sl-card-text">Next page</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/design-tokens.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-pencil-square"></use></svg>Suggest an edit</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>A free, open source system for building websites and running them in the browser.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Open alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Official SLAED trademark in Germany">
+        <img src="/assets/img/flag-de.svg" alt="Official registration of the SLAED brand in Germany" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Sections">
+      <div>
+        <h2>Get started</h2>
+        <ul>
+          <li><a href="/requirements.html">Requirements</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Web server setup</a></li>
+          <li><a href="/first-steps.html">First steps</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Features</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Admin panel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel basics</a></li>
+          <li><a href="/configuration.html">Preferences</a></li>
+          <li><a href="/site-builder.html">Site builder</a></li>
+          <li><a href="/modules.html">Modules</a></li>
+          <li><a href="/users.html">Users</a></li>
+          <li><a href="/security.html">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Content</h2>
+        <ul>
+          <li><a href="/content.html">Content</a></li>
+          <li><a href="/writing.html">Writing</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Polls</a></li>
+          <li><a href="/site-search.html">Site search</a></li>
+          <li><a href="/feedback.html">Feedback</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Developers</h2>
+        <ul>
+          <li><a href="/architecture.html">Architecture</a></li>
+          <li><a href="/creating-modules.html">Creating modules</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Custom themes</a></li>
+          <li><a href="/core-functions.html">Core functions</a></li>
+          <li><a href="/rest-api.html">REST API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>About</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Security policy</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Built with</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Released under the MIT License.</p>
+      <p>Documentation for SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=c51f5100">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=45412897#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
+    data-fail="The search could not load. Check your connection and try again."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Results"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+    <span><kbd>Enter</kbd> Open</span>
+    <span><kbd>Esc</kbd> Close</span>
+    <a class="sl-search-more" href="/search.html">Search page</a>
+  </div>
+</dialog>
+</body>
+</html>

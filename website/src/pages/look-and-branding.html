@@ -1,0 +1,64 @@
+<!--
+title: Look and branding
+nav: Look and branding
+head: SLAED CMS site look: logo, name, marks and colors
+description: Change how a SLAED CMS site looks without code: the logo, the name, the favicon, the image for social networks, the marks and the colors.
+summary: The logo, the name, the favicon, the image for social networks, the parts of the theme and its colors.
+lead: Most of the look of a site is set in the panel. The colors, the fonts and the shape of the pages belong to the theme.
+icon: circle-half
+keys: site logo, favicon, site name, slogan, social image, og image, footer marks, theme parts, site colors, branding
+-->
+<h2>What you change where</h2>
+<table>
+  <thead><tr><th>What</th><th>Where</th></tr></thead>
+  <tbody>
+    <tr><td>The theme of the site</td><td><ui>Preferences › General</ui>, field <ui>Theme</ui>. With <ui>Allow changing the theme?</ui> on in <a href="/users.html#registration-sign-in-and-profile">Users</a> and two themes or more on the site, a user picks one in the profile.</td></tr>
+    <tr><td>The name and the logo</td><td><ui>Site name</ui> and <ui>Site logo file</ui> in <a href="/configuration.html#general">Preferences › General</a>, or the part <ui>Logo and tagline</ui> of the <a href="/site-builder.html">Site builder</a>. Both write the same settings.</td></tr>
+    <tr><td>The description</td><td><ui>Description</ui> in Preferences › General. The logo shows it in its tooltip.</td></tr>
+    <tr><td>The tagline</td><td>The part <ui>Logo and tagline</ui>. It stands in the header and in the footer.</td></tr>
+    <tr><td>The links of the top bar, the version badge, the band above the footer, the contacts, the marks and the side tabs</td><td>The tab <ui>Theme</ui> of the Site builder</td></tr>
+    <tr><td>The menus</td><td>The tab <ui>Menus</ui> of the Site builder</td></tr>
+    <tr><td>Colors, fonts and spacing</td><td>The theme itself. See <a href="#colors">Colors</a>.</td></tr>
+  </tbody>
+</table>
+
+<h2>The logo</h2>
+<ul>
+  <li>A logo is a file in the folder <code>images/logos/</code> of the theme. Aurora brings twelve: the mark and the wordmark of SLAED in several colors.</li>
+  <li>Upload your file into <code>public/templates/aurora/images/logos/</code> over FTP or SFTP. The <a href="/file-manager.html#theme-files">File Manager</a> shows the files of a theme but takes no uploads there.</li>
+  <li>Preferences lists GIF, PNG, JPG and SVG. The Site builder lists WebP too.</li>
+  <li>The site puts the width and the height of the file on the image, so the page does not jump while the logo loads.</li>
+  <li>The list shows the logos of the active theme. A theme of your own has its own folder <code>images/logos/</code>.</li>
+</ul>
+
+<h2>The favicon and the image for social networks</h2>
+<ul>
+  <li>The tab of the browser shows <code>images/favicon.svg</code> of the theme. Without that file the site names no icon.</li>
+  <li>A page shared in a social network shows its own picture. A page without one shows the logo of the site.</li>
+  <li>Social networks take no SVG. With an SVG logo the site gives them <code>images/share.png</code> of the theme instead.</li>
+</ul>
+
+<h2>Marks in the footer</h2>
+<p>The part <ui>Footer marks</ui> of the tab <ui>Theme</ui> fills a column of the footer.</p>
+<ul>
+  <li><ui>Column of marks</ui> shows the column, and <ui>Column title</ui> names it. <ui>Mark "Made in Germany"</ui> adds that mark.</li>
+  <li><ui>Marks</ui> holds up to six. A mark takes a <ui>Theme mark</ui> or an <ui>Image</ui> of your own, a <ui>Caption</ui> and an <ui>Address</ui>.</li>
+  <li>The theme marks of aurora are PHP, MySQL / MariaDB, HTML5, CSS3, JavaScript and htmx. Each is drawn in one color and shows its own colors under the pointer.</li>
+  <li>The files are in <code>images/tech/</code>: <code>php.svg</code> and <code>php-color.svg</code>, and so on.</li>
+</ul>
+
+<h2>Colors</h2>
+<p>The panel changes what the site says, not how the theme draws it. Colors, fonts and spacing are the tokens of the theme.</p>
+<ul>
+  <li>For colors of your own, copy aurora and change its tokens. See <a href="/design-tokens.html#change-the-look">Change the look</a>.</li>
+  <li>Every color of aurora has a light and a dark value. A visitor picks light, dark or the system setting with the switch in the header.</li>
+  <li>The header of aurora changes with the season. See <a href="/custom-themes.html#modes-motion-seasons-and-sounds">Modes, motion, seasons and sounds</a>.</li>
+</ul>
+
+<h2>Read next</h2>
+<cards>
+  <card href="/site-builder.html">Menus, parts of the theme and pages.</card>
+  <card href="/configuration.html">The settings of the whole site.</card>
+  <card href="/design-tokens.html">The colors and the ladders of aurora.</card>
+  <card href="/accessibility.html">What aurora does for every reader.</card>
+</cards>
