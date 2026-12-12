@@ -37,7 +37,7 @@ return [
         [
             'title' => 'Content',
             'icon' => 'collection',
-            'pages' => ['content', 'writing', 'forum', 'surveys', 'site-search', 'rss', 'sitemap', 'feedback'],
+            'pages' => ['content', 'ready-types', 'content-extensions', 'writing', 'forum', 'surveys', 'site-search', 'rss', 'sitemap', 'feedback'],
         ],
         [
             'title' => 'Developers',

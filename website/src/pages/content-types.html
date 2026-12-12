@@ -102,6 +102,31 @@ keys: custom content type, content model, node, type profile, json export, custo
   </tbody>
 </table>
 <p>The <ui>Display mode</ui> of a type picks a set of its own: <code>article</code>, <code>docs</code>, <code>faq</code>, <code>files</code>, <code>media</code>, <code>support</code> or <code>event</code>. A file in <code>partials/node/&lt;mode&gt;/</code> or <code>fragments/node/&lt;mode&gt;/</code> replaces the base file of the same name for that mode. A mode without the file uses the base file. <code>head.html</code> and <code>hints.html</code> are never replaced.</p>
+<h3>What a template gets</h3>
+<p>The card and the page of a material get the same keys about it:</p>
+<table>
+  <thead><tr><th>Key</th><th>Holds</th></tr></thead>
+  <tbody>
+    <tr><td><code>id</code>, <code>type</code>, <code>href</code></td><td>The number of the material, the name of its type and its address</td></tr>
+    <tr><td><code>title</code>, <code>intro</code>, <code>intro_html</code></td><td>The title, and the introduction as plain text and as HTML</td></tr>
+    <tr><td><code>body_html</code></td><td>The text as HTML, on the page only</td></tr>
+    <tr><td><code>author</code>, <code>ahref</code></td><td>The name of the author and the address of their profile. A guest author has no address.</td></tr>
+    <tr><td><code>ctitle</code>, <code>chref</code></td><td>The main category and its address</td></tr>
+    <tr><td><code>date</code>, <code>date_iso</code>, <code>mtime_iso</code></td><td>The publication date as text and in ISO form, and the last change in ISO form</td></tr>
+    <tr><td><code>views</code>, <code>comnum</code>, <code>rating</code>, <code>ratings</code></td><td>The views, the comments, the average score and the number of votes</td></tr>
+    <tr><td><code>fields</code></td><td>The filled extra fields, each with <code>label_text</code>, <code>value_text</code>, <code>value_html</code> and <code>value_href</code></td></tr>
+    <tr><td><code>assets</code></td><td>The resources by role, each with <code>href</code>, <code>name</code>, <code>title</code>, <code>mime</code>, <code>stext</code>, <code>width</code>, <code>height</code> and <code>islink</code></td></tr>
+    <tr><td><code>ext</code></td><td>The values of the extension, such as <code>ext.state_label</code> of a request or <code>ext.starts_text</code> of an event</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>is_date</code>, <code>is_author</code>, <code>is_category</code> and <code>is_views</code> follow <ui>Show in the list</ui> of the type.</li>
+  <li><code>is_docs</code>, <code>is_faq</code>, <code>is_files</code>, <code>is_media</code>, <code>is_support</code> and <code>is_event</code> name the display mode.</li>
+  <li>A card also gets <code>cover</code>, the address of its first picture, and <code>download</code>, the first file or link to offer.</li>
+  <li>The page also gets <code>fields_html</code>, <code>assets_html</code>, <code>files_html</code>, <code>rels_html</code>, <code>poll_html</code> and <code>tree_html</code> ready to print.</li>
+  <li>The buttons come ready too: <code>fav_html</code>, <code>rating_html</code> and <code>moder_html</code>, the menu of a moderator.</li>
+</ul>
+<p>A key that ends in <code>_html</code> holds HTML and prints with three braces. Every other key prints with two. <a href="/templates.html#output">Output</a></p>
 
 <h2>Materials in PHP</h2>
 <p>The block <code>node.php</code> and the section <ui>Latest materials</ui> of the site builder show the newest materials without code. A module that needs the same reads them through the core:</p>
@@ -121,6 +146,55 @@ foreach ($list as $node) {
 </ul>
 <p>A <code>$node</code> carries the stored values: <code>id</code>, <code>title</code>, <code>intro</code>, <code>pubdate</code>, <code>views</code> and the extra fields in <code>fields</code>. For a full read with filters, <code>getNodeReader()</code> returns the reader the module Node itself uses.</p>
 
+<h2>The list and search engines</h2>
+<h3>The address of a list</h3>
+<p>A list takes its filters from the query of its address, such as <code>/news?order=views&amp;dir=desc</code>:</p>
+<table>
+  <thead><tr><th>Key</th><th>Takes</th></tr></thead>
+  <tbody>
+    <tr><td><code>page</code></td><td>The number of the page</td></tr>
+    <tr><td><code>order</code></td><td><code>published</code>, or <code>updated</code>, <code>title</code>, <code>views</code> or <code>rating</code> when <ui>Allowed sorts</ui> has it</td></tr>
+    <tr><td><code>dir</code></td><td><code>asc</code> or <code>desc</code></td></tr>
+    <tr><td><code>let</code></td><td>One letter or digit, when the type has <ui>Letter index</ui></td></tr>
+    <tr><td><code>new</code>, <code>fav</code></td><td><code>1</code> for the materials since the last visit of a member, or for their favorites</td></tr>
+    <tr><td><code>archive</code></td><td><code>1</code> for past events, in a type with the extension <code>event</code> only</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>A value the list does not take answers 400, such as an unknown sort, a letter without the index or <code>archive</code> outside events.</li>
+  <li>A page past the last one answers 404, and so does a category the type lacks or the visitor may not open.</li>
+  <li>The sort and the direction the type has by default redirect with 301 to the address without them.</li>
+  <li>The list of a support desk answers 403 to a guest.</li>
+  <li>The view a visitor picks stays in the cookie <code>view-&lt;name&gt;</code> for a year.</li>
+</ul>
+<h3>What search engines get</h3>
+<table>
+  <thead><tr><th>Page</th><th>Robots</th><th>Canonical address</th></tr></thead>
+  <tbody>
+    <tr><td>A list or a category, any page of it</td><td><code>index, follow</code></td><td>The address of the type or the category with the page</td></tr>
+    <tr><td>The first page of the type the home page shows</td><td><code>index, follow</code></td><td>The root of the site</td></tr>
+    <tr><td>A list with <code>order</code>, <code>dir</code>, <code>let</code>, <code>new</code> or <code>fav</code></td><td><code>noindex, follow</code></td><td>None</td></tr>
+    <tr><td>A material</td><td><code>index, follow</code></td><td>The address of the material</td></tr>
+    <tr><td>Any page of a support desk</td><td><code>noindex, nofollow</code></td><td>None</td></tr>
+  </tbody>
+</table>
+<p><ui>Page kind for search engines</ui> on the tab <ui>Integrations</ui> sets the kind of the page of a material. A list is always a collection.</p>
+<table>
+  <thead><tr><th>Page kind</th><th>Schema.org</th><th>Open Graph</th></tr></thead>
+  <tbody>
+    <tr><td><code>website</code></td><td><code>WebPage</code></td><td><code>website</code></td></tr>
+    <tr><td><code>article</code></td><td><code>Article</code></td><td><code>article</code></td></tr>
+    <tr><td><code>news</code></td><td><code>NewsArticle</code></td><td><code>article</code></td></tr>
+    <tr><td>A list</td><td><code>CollectionPage</code></td><td><code>website</code></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>The description of a material is the first 160 characters of its introduction.</li>
+  <li>A list takes the description of its type. A category page has none.</li>
+  <li>The picture for social networks is the cover of the material, or the picture of the site when it has none.</li>
+  <li>The Open Graph tags need <ui>Enable Open Graph?</ui>, and the Schema.org data needs <ui>Enable Schema.org?</ui>. <a href="/configuration.html#markup">Markup</a></li>
+</ul>
+
 <h2>Extensions</h2>
 <p>Most behavior comes from settings and fields. Three types need code of their own, and the core has it as extensions:</p>
 <table>
@@ -131,4 +205,21 @@ foreach ($list as $node) {
     <tr><td><code>event</code></td><td>The start, the end and the place of an event, with upcoming events first</td></tr>
   </tbody>
 </table>
-<p>The list of extensions is fixed in the core. A type takes its extension when it is created, and a type with materials keeps it.</p>
+<p>How each works for the owner of a site is on <a href="/content-extensions.html">Extensions of content types</a>.</p>
+<h3>The contract</h3>
+<p>An extension is a class of the interface <code>NodeExtension</code> in <code>core/classes/node/extension.php</code>. It has ten methods:</p>
+<table>
+  <thead><tr><th>Method</th><th>Does</th></tr></thead>
+  <tbody>
+    <tr><td><code>filterNodeConfig()</code></td><td>Checks the settings the extension needs from its type and refuses a save that breaks them</td></tr>
+    <tr><td><code>filterNodeData()</code></td><td>Checks the values of the extension in a material before it is written</td></tr>
+    <tr><td><code>getNodeScope()</code></td><td>Narrows every read of the type, such as the own requests of a member</td></tr>
+    <tr><td><code>getNodeOrder()</code></td><td>Sets the order of the list, such as the nearest event first</td></tr>
+    <tr><td><code>checkNodeAction()</code></td><td>Forbids a comment, a vote, a favorite, a download or a report beyond the rules of the core. It never allows what the core refused.</td></tr>
+    <tr><td><code>updateNodeAction()</code></td><td>Follows an action that happened, such as a reply that changes the state of a request</td></tr>
+    <tr><td><code>addNodeData()</code>, <code>updateNodeData()</code>, <code>deleteNodeData()</code></td><td>Write and remove the rows of the extension in the transaction of the material</td></tr>
+    <tr><td><code>getNodeData()</code></td><td>Reads the data of the extension for a page of materials at once</td></tr>
+  </tbody>
+</table>
+<p>The list of extensions is closed. The map in <code>core/classes/node/ext/load.php</code> names the three, so a fourth one is a change of the core. An update of the system replaces that file. <a href="/upgrade.html">Update SLAED CMS</a></p>
+<p>The extension of a type changes only while the type is turned off and has no materials.</p>

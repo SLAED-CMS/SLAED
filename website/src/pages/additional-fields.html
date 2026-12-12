@@ -54,6 +54,26 @@ keys: custom fields, profile fields, extra fields, form fields, meta fields, fie
     <tr><td><ui>Link</ui></td><td>The number of characters, at most 2048</td></tr>
   </tbody>
 </table>
+<ul>
+  <li>The <ui>Upper limit</ui> of a text, an e-mail, a link or a list only lowers the limit of its type. It starts at 1, the lower limit at 0.</li>
+  <li>A whole number is from -9223372036854775808 to 9223372036854775807.</li>
+  <li>A decimal number holds up to 65 digits, the digits after the point among them.</li>
+  <li>The title of a field and the title of an option hold up to 255 characters each.</li>
+  <li>All values of one profile, topic or material take at most 1 MB together. Past it, the form refuses the largest value.</li>
+</ul>
+<h3>Messages of the form</h3>
+<p>The form shows the reason under the field it refuses:</p>
+<table>
+  <thead><tr><th>Message</th><th>When</th></tr></thead>
+  <tbody>
+    <tr><td><ui>This field must be filled in.</ui></td><td>A required field is empty.</td></tr>
+    <tr><td><ui>The value has the wrong format.</ui></td><td>The value is not a number, a date, an e-mail or a link of the right form.</td></tr>
+    <tr><td><ui>The value is not among the allowed options.</ui></td><td>The chosen option is not in the list or is turned off.</td></tr>
+    <tr><td><ui>The value is below the allowed minimum.</ui></td><td>The value or its length is below the lower limit.</td></tr>
+    <tr><td><ui>The value is above the allowed maximum.</ui></td><td>The value or its length is above the upper limit or the limit of its type.</td></tr>
+    <tr><td><ui>The value has the wrong structure.</ui></td><td>The form sent something other than a value, such as a list in a line.</td></tr>
+  </tbody>
+</table>
 
 <h2>Read an error</h2>
 <p>A refusal looks like <ui>The definitions were refused, first error: account: field1.options.max</ui>. Before the first colon stands the tab: <code>account</code>, <code>forum</code> or <code>node.</code> with the name of a content type. After it stand the key of the field and the part that is wrong:</p>

@@ -21,29 +21,7 @@ keys: content types, custom post types, news, pages, faq, file archive, document
 </table>
 
 <h2>The ready types</h2>
-<p>A new installation creates and turns on sixteen types:</p>
-<table>
-  <thead><tr><th>Type</th><th>For</th></tr></thead>
-  <tbody>
-    <tr><td><code>news</code></td><td>News, with polls</td></tr>
-    <tr><td><code>pages</code></td><td>Pages</td></tr>
-    <tr><td><code>faq</code></td><td>Questions and answers</td></tr>
-    <tr><td><code>help</code></td><td>A support desk</td></tr>
-    <tr><td><code>jokes</code></td><td>Short texts</td></tr>
-    <tr><td><code>content</code></td><td>Materials from outside sources</td></tr>
-    <tr><td><code>links</code></td><td>A catalogue of links</td></tr>
-    <tr><td><code>files</code></td><td>A file archive</td></tr>
-    <tr><td><code>media</code></td><td>A media library with a player</td></tr>
-    <tr><td><code>docs</code></td><td>Documentation with a tree of sections</td></tr>
-    <tr><td><code>album</code></td><td>Photo albums: a cover and a gallery of up to 100 photos</td></tr>
-    <tr><td><code>portfolio</code></td><td>Projects: client, year, link, services</td></tr>
-    <tr><td><code>board</code></td><td>Classified ads: price, city, contacts, shown for 30 days</td></tr>
-    <tr><td><code>reviews</code></td><td>Reviews with a rating from 1 to 5, guests too</td></tr>
-    <tr><td><code>events</code></td><td>Events: start, end and place, upcoming and archive</td></tr>
-    <tr><td><code>jobs</code></td><td>Vacancies: salary, city, contacts, shown for 30 days</td></tr>
-  </tbody>
-</table>
-<p>Each type has its own address, such as <code>/news</code> or <code>/files</code>.</p>
+<p>A new installation creates and turns on sixteen types, from news and files to events and a support desk. Each has its own address, such as <code>/news</code> or <code>/files</code>. <a href="/ready-types.html">Ready content types</a></p>
 
 <h2>The states of a material</h2>
 <table>
@@ -56,9 +34,55 @@ keys: content types, custom post types, news, pages, faq, file archive, document
     <tr><td><ui>In the trash</ui></td><td>Removed from every page. Its links and files are kept.</td></tr>
   </tbody>
 </table>
-<p>The menu of a material in the list changes its state: <ui>To drafts</ui>, <ui>Send to review</ui>, <ui>Publish</ui>, <ui>Disable</ui>, <ui>To the trash</ui>. A material comes back from the trash disabled, so nothing goes public again by itself.</p>
-<p>To send a material to review or publish it, fill its required fields and attach the required resources. A draft may stay incomplete.</p>
+<p>The menu of a material, in the panel and on the site, changes its state: <ui>To drafts</ui>, <ui>Send to review</ui>, <ui>Publish</ui>, <ui>Disable</ui>, <ui>To the trash</ui>. It offers only the moves of this table:</p>
+<table>
+  <thead><tr><th>From</th><th>To</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Draft</ui></td><td><ui>Waiting for review</ui>, <ui>Published</ui>, <ui>In the trash</ui></td></tr>
+    <tr><td><ui>Waiting for review</ui></td><td><ui>Draft</ui>, <ui>Published</ui>, <ui>In the trash</ui></td></tr>
+    <tr><td><ui>Published</ui></td><td><ui>Waiting for review</ui>, <ui>Disabled</ui>, <ui>In the trash</ui></td></tr>
+    <tr><td><ui>Disabled</ui></td><td><ui>Waiting for review</ui>, <ui>Published</ui>, <ui>In the trash</ui></td></tr>
+    <tr><td><ui>In the trash</ui></td><td><ui>Disabled</ui></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>A published or disabled material never goes back to drafts. Change it in place.</li>
+  <li>A material comes back from the trash disabled, so nothing goes public again by itself.</li>
+  <li>To send a material to review or publish it, fill its required fields and attach the required resources. A material whose end date has passed goes to neither.</li>
+  <li>A draft and a disabled material may stay incomplete.</li>
+</ul>
 <note kind="danger" title="Delete is final">Delete removes the material with its comments, favorites and files, and takes back the points for it. If you may need it again, put it in the trash.</note>
+
+<h2>From the form to the site</h2>
+<p>The form of the site never saves a draft. A material goes out <ui>Published</ui> at once when one of these holds:</p>
+<ul>
+  <li><ui>Review before publication</ui> is off for the type.</li>
+  <li>The author is in a group of <ui>Publish without review</ui>.</li>
+  <li>The author moderates the type.</li>
+</ul>
+<p>Otherwise it waits for review, and the message after sending says so.</p>
+<h3>Notices</h3>
+<table>
+  <thead><tr><th>Notice on the tab <ui>Submission</ui></th><th>Mail goes</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Notify moderators about new materials to review</ui></td><td>To every administrator with full access or the right of the type, when a material from the form waits for review</td></tr>
+    <tr><td><ui>Notify the author about the decision</ui></td><td>To the registered author, when a moderator decides a waiting material. The letter says it was published, with a link, or that it was not accepted.</td></tr>
+  </tbody>
+</table>
+<p>An administrator gets these letters while <ui>Receive mail and notifications?</ui> is <ui>Yes</ui> in their account. On a site with several languages, only the administrators of the language of the page or of all languages get them.</p>
+<h3>Points</h3>
+<p>A publication gives the author points. Approving a waiting material gives the moderator points, unless the material is their own. <a href="/user-groups.html#points">Points</a></p>
+<p>A material with a future date appears at that date by itself. Its points come through the scheduler job <code>nodepublish</code>, so they wait while the scheduler does not run.</p>
+<h3>Display period</h3>
+<p><ui>Display period, days</ui> on the tab <ui>Submission</ui> takes a material of an author off the site after that many days. It is from 0 to 3650, and 0 means no period. The ready types <code>board</code> and <code>jobs</code> use 30.</p>
+<ul>
+  <li>The end date is set when a material of an author is published, at once or after review, and only if it has none yet.</li>
+  <li>A material a moderator creates keeps the end date of its form.</li>
+  <li>In a type without <ui>Scheduled publication and expiry</ui>, an edit in the panel keeps the end date.</li>
+  <li>The author sees such materials in the cabinet under <ui>My materials</ui>, with the end date and <ui>Visible</ui> or <ui>Hidden</ui>.</li>
+  <li><ui>Extend</ui> sets the end again, the same number of days from now. For a publication still ahead the days count from its date.</li>
+  <li><ui>My materials</ui> shows in the cabinet while at least one such type is turned on.</li>
+</ul>
 
 <h2>Write a material</h2>
 <p>Open <ui>Add</ui>. The form opens for the first type you moderate, and <ui>Type</ui> in the head switches to another. Save it as <ui>Draft</ui>, <ui>Waiting for review</ui> or <ui>Published</ui>. Draft is the default.</p>
@@ -146,24 +170,27 @@ keys: content types, custom post types, news, pages, faq, file archive, document
 <p><ui>Clone</ui>, <ui>Export</ui> and <ui>Import</ui> move the definition of a type as a file <code>node-recipes.json</code>, without materials and files. An imported or cloned type is created turned off. A type is deleted only when it has no materials, categories and files.</p>
 
 <h2>Extensions</h2>
-<h3>Support desk</h3>
-<p>A type with the extension <code>support</code> is a closed desk of requests. A request is a material, the replies are comments, the categories are departments. Only the author and the moderators of the type see a request.</p>
-<p>The list of such a type opens as a queue. The <ui>Working card of the request</ui> sets the <ui>Assignee</ui>, the state and the priority. The states are <ui>Waiting</ui>, <ui>Answered</ui> and <ui>Closed</ui>. A reply of the author makes it Waiting, a reply of support makes it Answered.</p>
-<h3>Outside sources</h3>
-<p>A type with the extension <code>sync</code> takes the text of a material from an RSS or Atom feed. The form has <ui>Source of the text (RSS or Atom)</ui> and <ui>Check period, seconds</ui>, from 300 seconds to a year, or 0 for checks by hand only.</p>
-<p>The scheduler job <code>nodesync</code> reads due sources every 5 minutes. <ui>Check the source now</ui> reads one at once. If a source fails, the old text stays and the next try waits longer, up to a day.</p>
-<h3>Events</h3>
-<p>A type with the extension <code>event</code> shows events. Each has a <ui>Start</ui>, an end and a <ui>Place</ui>. The list shows upcoming events, the nearest first, and <ui>Archive</ui> shows past ones.</p>
+<p>An extension gives a type behavior that settings cannot. The field <ui>Extension</ui> of the tab <ui>General</ui> takes its key.</p>
+<table>
+  <thead><tr><th>Extension</th><th>Gives</th><th>Ready type</th></tr></thead>
+  <tbody>
+    <tr><td><code>support</code></td><td>A private desk of requests</td><td><code>help</code></td></tr>
+    <tr><td><code>sync</code></td><td>The text of a material from an RSS or Atom feed</td><td><code>content</code></td></tr>
+    <tr><td><code>event</code></td><td>Events with a start, an end and a place</td><td><code>events</code></td></tr>
+  </tbody>
+</table>
+<p>Their rules, mail and scheduler jobs have a page of their own. <a href="/content-extensions.html">Extensions of content types</a></p>
 
 <h2>Limits</h2>
 <p>The tab <ui>Preferences</ui> sets limits for all types:</p>
 <table>
-  <thead><tr><th>Limit</th><th>Default</th></tr></thead>
+  <thead><tr><th>Limit</th><th>Default</th><th>Meaning</th></tr></thead>
   <tbody>
-    <tr><td>Resources of one material</td><td>100</td></tr>
-    <tr><td>Materials per page, at most</td><td>100</td></tr>
-    <tr><td>Seconds between public submissions from one IP, 0 for none</td><td>60</td></tr>
-    <tr><td>Seconds after creation an author may quick-edit, 0 for never</td><td>600</td></tr>
+    <tr><td><ui>Resources of one material</ui></td><td>100</td><td>Resources of all roles together. No role may allow more.</td></tr>
+    <tr><td><ui>Materials per page, at most</ui></td><td>100</td><td>The largest page of a list in any type</td></tr>
+    <tr><td><ui>Materials per synchronisation pass</ui></td><td>500</td><td>How many materials go at once to comments, related materials and the sitemap. It is also the most extra categories and related materials of one material.</td></tr>
+    <tr><td><ui>Seconds between public submissions from one IP, 0 — no limit</ui></td><td>60</td><td>How often one address may send a material through the form of the site. Moderators of the type have no such limit.</td></tr>
+    <tr><td><ui>Seconds after creation in which the author may quick edit an own material, 0 — the author does not edit</ui></td><td>600</td><td>How long the author may quick-edit the introduction and the text on the site</td></tr>
   </tbody>
 </table>
 

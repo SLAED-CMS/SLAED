@@ -1,0 +1,117 @@
+<!--
+title: Ready content types
+nav: Ready types
+head: SLAED CMS ready content types: news, files, events and more
+description: The sixteen content types of a new SLAED CMS site: what each is for, how it shows, its fields, its files and who may submit.
+summary: The 16 types of a new installation: what each is for, how it shows, its fields, files and rules.
+lead: A new installation creates sixteen content types and turns them all on. Each is a ready section of the site and a profile to start a new type from.
+icon: stack
+keys: ready content types, content profiles, news, pages, faq, help desk, jokes, rss import, link catalogue, file archive, media library, documentation, photo gallery, portfolio, classifieds, reviews, events, jobs
+-->
+<p>The words type, material and resource are explained on <a href="/content.html">Content</a>. Every setting on this page lives on a tab of the type in the panel and can be changed there.</p>
+
+<h2>The sixteen types</h2>
+<table>
+  <thead><tr><th>Type</th><th>For</th><th>Display mode</th><th>Views of the list</th></tr></thead>
+  <tbody>
+    <tr><td><code>news</code></td><td>News, with polls</td><td><code>article</code></td><td><ui>Cards</ui>, <ui>Compact</ui>, <ui>Tiles</ui></td></tr>
+    <tr><td><code>pages</code></td><td>Pages</td><td><code>article</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>faq</code></td><td>Questions and answers</td><td><code>faq</code></td><td><ui>Accordion</ui>, <ui>List</ui></td></tr>
+    <tr><td><code>help</code></td><td>A support desk</td><td><code>support</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>jokes</code></td><td>Short texts</td><td><code>default</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>content</code></td><td>Materials from outside sources</td><td><code>article</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>links</code></td><td>A catalogue of links</td><td><code>default</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>files</code></td><td>A file archive</td><td><code>files</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>media</code></td><td>A media library with a player</td><td><code>media</code></td><td><ui>Tiles</ui></td></tr>
+    <tr><td><code>docs</code></td><td>Documentation with a tree of sections</td><td><code>docs</code></td><td><ui>List</ui>, <ui>Rail</ui></td></tr>
+    <tr><td><code>album</code></td><td>Photo albums</td><td><code>default</code></td><td><ui>Tiles</ui>, <ui>Cards</ui></td></tr>
+    <tr><td><code>portfolio</code></td><td>Projects</td><td><code>article</code></td><td><ui>Tiles</ui>, <ui>Cards</ui></td></tr>
+    <tr><td><code>board</code></td><td>Classified ads</td><td><code>default</code></td><td><ui>Cards</ui>, <ui>Compact</ui></td></tr>
+    <tr><td><code>reviews</code></td><td>Reviews with a score</td><td><code>default</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>events</code></td><td>Events with a start and a place</td><td><code>event</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>jobs</code></td><td>Vacancies</td><td><code>default</code></td><td><ui>Cards</ui>, <ui>Compact</ui></td></tr>
+  </tbody>
+</table>
+<p>Each type has its own address, such as <code>/news</code> or <code>/files</code>. A visitor switches the view when a type offers more than one. The display mode decides how a material looks. <a href="/content.html#the-tabs-of-a-type">The tabs of a type</a></p>
+
+<h2>What is turned on</h2>
+<p>The tab <ui>Features</ui> of the ready types:</p>
+<table>
+  <thead><tr><th>Types</th><th>Turned on</th></tr></thead>
+  <tbody>
+    <tr><td><code>news</code></td><td>Everything but <ui>Tree</ui></td></tr>
+    <tr><td><code>pages</code>, <code>faq</code>, <code>jokes</code>, <code>links</code>, <code>files</code>, <code>media</code>, <code>album</code></td><td>Everything but <ui>Polls</ui> and <ui>Tree</ui></td></tr>
+    <tr><td><code>content</code></td><td><ui>Categories</ui>, <ui>Comments</ui>, <ui>Rating</ui>, <ui>Favorites</ui>, <ui>Pinning</ui>, <ui>Scheduled publication and expiry</ui>, <ui>Related materials</ui></td></tr>
+    <tr><td><code>portfolio</code></td><td><ui>Categories</ui>, <ui>Favorites</ui>, <ui>Home page</ui>, <ui>Pinning</ui>, <ui>Scheduled publication and expiry</ui>, <ui>Related materials</ui></td></tr>
+    <tr><td><code>board</code>, <code>jobs</code></td><td><ui>Categories</ui>, <ui>Comments</ui>, <ui>Favorites</ui>, <ui>Pinning</ui>, <ui>Public submission</ui>, <ui>Review before publication</ui>, <ui>Scheduled publication and expiry</ui></td></tr>
+    <tr><td><code>events</code></td><td><ui>Categories</ui>, <ui>Comments</ui>, <ui>Favorites</ui>, <ui>Home page</ui>, <ui>Pinning</ui>, <ui>Public submission</ui>, <ui>Review before publication</ui></td></tr>
+    <tr><td><code>reviews</code></td><td><ui>Home page</ui>, <ui>Pinning</ui>, <ui>Public submission</ui>, <ui>Review before publication</ui></td></tr>
+    <tr><td><code>docs</code></td><td><ui>Categories</ui>, <ui>Favorites</ui>, <ui>Related materials</ui>, <ui>Tree</ui></td></tr>
+    <tr><td><code>help</code></td><td><ui>Categories</ui>, <ui>Comments</ui>, <ui>Public submission</ui></td></tr>
+  </tbody>
+</table>
+
+<h2>Who may submit</h2>
+<ul>
+  <li>Thirteen types take materials from the form of the site. <code>content</code>, <code>docs</code> and <code>portfolio</code> are filled in the panel only.</li>
+  <li><ui>Who may submit</ui> is <ui>Users</ui>, so any signed-in member. In <code>reviews</code> it is <ui>All</ui>, and a guest may write a review too.</li>
+  <li>All of them check a material before it goes public, except <code>help</code>. A request there is published at once, and only its author and the moderators see it.</li>
+  <li>Both notices of the tab <ui>Submission</ui> are on, except in <code>help</code>. The desk sends mail of its own.</li>
+  <li>In <code>board</code> and <code>jobs</code> a material of a member stays on the site for 30 days. The author extends it in the cabinet. <a href="/content.html#display-period">Display period</a></li>
+</ul>
+
+<h2>Files of a material</h2>
+<p>The tab <ui>Resources</ui> sets the roles of files and links. The allowed formats and sizes come from the upload rule of the type. <a href="/file-manager.html#upload-rules">Upload rules</a></p>
+<table>
+  <thead><tr><th>Types</th><th>Roles</th></tr></thead>
+  <tbody>
+    <tr><td><code>news</code>, <code>events</code></td><td><ui>Cover</ui>, one image. <ui>Gallery</ui>, up to 20 images.</td></tr>
+    <tr><td><code>album</code></td><td><ui>Cover</ui>, one image. <ui>Gallery</ui>, up to 100 images.</td></tr>
+    <tr><td><code>portfolio</code></td><td><ui>Cover</ui>, one image. <ui>Gallery</ui>, up to 30 images.</td></tr>
+    <tr><td><code>board</code></td><td><ui>Cover</ui>, one image. <ui>Gallery</ui>, up to 10 images.</td></tr>
+    <tr><td><code>jobs</code></td><td><ui>Cover</ui>, one image.</td></tr>
+    <tr><td><code>pages</code>, <code>faq</code></td><td><ui>Download</ui>, up to 10 files or links.</td></tr>
+    <tr><td><code>files</code></td><td><ui>Cover</ui>, one image. <ui>Download</ui>, from 1 to 10 files or links.</td></tr>
+    <tr><td><code>links</code></td><td><ui>Cover</ui>, one image. <ui>Link</ui>, exactly one address, which no other material of the type has.</td></tr>
+    <tr><td><code>media</code></td><td><ui>Poster</ui>, one image for the card and the player. <ui>Playback</ui>, from 1 to 10 audio or video files or links. <ui>Gallery</ui>, up to 30 images. <ui>Download</ui>, up to 10 files or links.</td></tr>
+    <tr><td><code>jokes</code>, <code>docs</code>, <code>help</code>, <code>reviews</code></td><td>None. Pictures and files go into the text through the editor.</td></tr>
+    <tr><td><code>content</code></td><td>None. The text comes from the source.</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>A role with a minimum is required: the file of <code>files</code>, the address of <code>links</code> and the source of <code>media</code>.</li>
+  <li>In <ui>Download</ui> and <ui>Link</ui> a visitor may report a broken file or link.</li>
+  <li>A member who is not a moderator adds an outside link only to a material that waits for review. A material that would go public at once is not saved with such a link.</li>
+</ul>
+
+<h2>Extra fields</h2>
+<p>Six types carry fields of their own. They live on the tab of the type in <a href="/additional-fields.html">Additional fields</a>.</p>
+<table>
+  <thead><tr><th>Type</th><th>Fields</th></tr></thead>
+  <tbody>
+    <tr><td><code>files</code></td><td><ui>Version</ui>, <ui>Link</ui></td></tr>
+    <tr><td><code>media</code></td><td><ui>Alternative title</ui>, <ui>Year</ui>, <ui>Director</ui>, <ui>Cast</ui>, <ui>Creator</ui>, <ui>Running time</ui>, <ui>Language</ui>, <ui>Note</ui>, <ui>Format</ui>, <ui>Quality</ui>, <ui>Size</ui>, <ui>Release</ui></td></tr>
+    <tr><td><code>portfolio</code></td><td><ui>Client</ui>, <ui>Year</ui>, <ui>Link</ui>, <ui>Services</ui></td></tr>
+    <tr><td><code>board</code></td><td><ui>Price</ui> with two decimals, <ui>City</ui>, <ui>Phone</ui>, <ui>E-Mail</ui></td></tr>
+    <tr><td><code>jobs</code></td><td><ui>Salary</ui>, <ui>City</ui>, <ui>Employment</ui>, <ui>E-Mail</ui>, <ui>Link</ui></td></tr>
+    <tr><td><code>reviews</code></td><td><ui>Score</ui>, a whole number from 1 to 5</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Only the score of a review is required. Every other field may stay empty.</li>
+  <li><ui>Employment</ui> is a list of <ui>Full-time</ui>, <ui>Part-time</ui> and <ui>Remote</ui>.</li>
+  <li>A field has no setting of its own for who sees it. The page of an ad or a vacancy shows the phone and the e-mail to whoever may read it.</li>
+</ul>
+
+<h2>Search and feeds</h2>
+<p>The tab <ui>Integrations</ui> puts a type into <ui>Search</ui>, <ui>RSS channels</ui>, <ui>Sitemap</ui> and <ui>Blocks</ui>. Fourteen types have all four. <code>docs</code> has no RSS channel, and <code>help</code> has none of the four, since its requests are private.</p>
+<p><ui>Page kind for search engines</ui> is <code>news</code> in <code>news</code>, <code>website</code> in <code>links</code> and <code>help</code>, and <code>article</code> in the rest. <a href="/content-types.html#the-list-and-search-engines">The list and search engines</a></p>
+
+<h2>Change, turn off or start anew</h2>
+<ul>
+  <li>Change a ready type on its tabs like a type of your own. Its name, the start of its address, never changes.</li>
+  <li><ui>Deactivate</ui> in the menu of a type on the tab <ui>Types</ui> takes it off the site. Its materials and settings stay.</li>
+  <li>A type is deleted only when it has no materials, categories and files.</li>
+  <li><ui>New type</ui> with a <ui>Profile</ui> in the head starts a new type from any of the sixteen. <a href="/content-types.html#profiles">Profiles</a></li>
+</ul>
+<p>The installer also gives categories to <code>news</code>, <code>files</code>, <code>docs</code> and <code>faq</code> and adds four news. <a href="/first-steps.html#keep-or-delete-the-sample-content">Keep or delete the sample content</a></p>

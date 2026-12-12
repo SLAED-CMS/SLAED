@@ -1,0 +1,109 @@
+<!--
+title: Extensions of content types
+nav: Extensions
+head: SLAED CMS support desk, RSS import and events
+description: Three extensions give a SLAED CMS content type its own behavior: a private support desk, materials from RSS or Atom feeds, and events.
+summary: The support desk, outside sources and events: what each adds, its rules, its mail and its jobs.
+lead: An extension gives a content type what settings and fields cannot. SLAED CMS has three of them, and the ready types help, content and events use them.
+icon: tools
+keys: support desk, helpdesk, support tickets, ticket system, rss import, atom feed, feed sync, events, event calendar, upcoming events, event archive
+-->
+<h2>Three extensions</h2>
+<table>
+  <thead><tr><th>Extension</th><th>Gives</th><th>Ready type</th></tr></thead>
+  <tbody>
+    <tr><td><code>support</code></td><td>A private desk of requests with states, priorities and an assignee</td><td><code>help</code></td></tr>
+    <tr><td><code>sync</code></td><td>The text of a material read from an RSS or Atom feed</td><td><code>content</code></td></tr>
+    <tr><td><code>event</code></td><td>A start, an end and a place, with upcoming events first and an archive</td><td><code>events</code></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>A type takes its extension in the field <ui>Extension</ui> of the tab <ui>General</ui>. The field holds the key or stays empty.</li>
+  <li>The extension changes only while the type is turned off and has no materials.</li>
+  <li>A type with an extension has no quick edits on the site.</li>
+  <li>Each extension demands some settings of its type. A save that breaks them is refused and names the setting.</li>
+  <li>The list of extensions is fixed in the core. <a href="/content-types.html#extensions">Content types for developers</a></li>
+</ul>
+
+<h2>Support desk</h2>
+<p>A type with <code>support</code> is a closed desk of requests. A request is a material, the replies are comments, and the categories are departments.</p>
+<h3>Who sees what</h3>
+<ul>
+  <li>A member sees only their own requests. A moderator of the type sees all of them.</li>
+  <li>A guest is refused, and no page of the desk goes to search engines.</li>
+  <li>The cabinet of a member links to every desk that is turned on.</li>
+</ul>
+<h3>States and priorities</h3>
+<table>
+  <thead><tr><th>On the site</th><th>In the panel</th><th>Means</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Waiting for support</ui></td><td><ui>Waiting</ui></td><td>A new request, or the author wrote last</td></tr>
+    <tr><td><ui>Waiting for the author</ui></td><td><ui>Answered</ui></td><td>Support wrote last</td></tr>
+    <tr><td><ui>Closed</ui></td><td><ui>Closed</ui></td><td>The request is done and takes no replies</td></tr>
+  </tbody>
+</table>
+<p>The priority is <ui>Low</ui>, <ui>Normal</ui>, <ui>High</ui> or <ui>Urgent</ui>. A new request starts with <ui>Normal</ui> and no assignee.</p>
+<h3>Work with requests</h3>
+<ul>
+  <li>The list of the type in the panel is the queue. The most urgent request comes first, then the one that has waited longest.</li>
+  <li>The <ui>Working card of the request</ui> sets the <ui>Assignee</ui>, the state and the priority. An assignee is an administrator with full access or the right of the type.</li>
+  <li>The author closes a request on its page with <ui>Close</ui> and opens it again with <ui>Reopen</ui>.</li>
+  <li>The bell of the panel counts the requests waiting for support. <a href="/admin-guide.html#the-bell-and-the-queues">The bell and the queues</a></li>
+</ul>
+<h3>Mail</h3>
+<p>The desk of the ready type <code>help</code> sends mail of its own. A letter holds the title of the request and a link to it, never the reply itself.</p>
+<table>
+  <thead><tr><th>Event</th><th>Mail goes to</th></tr></thead>
+  <tbody>
+    <tr><td>A new request</td><td>Every administrator with full access or the right of the type</td></tr>
+    <tr><td>A reply of the author</td><td>The assignee. While nobody is assigned, or the assignee gets no mail, every such administrator.</td></tr>
+    <tr><td>A reply of support</td><td>The author</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>An administrator gets these letters while <ui>Receive mail and notifications?</ui> is <ui>Yes</ui> in their account.</li>
+  <li>On a site with several languages, only the administrators of the language of the request or of all languages get them.</li>
+  <li>Nobody gets a letter about their own action. A change of the working card sends no mail.</li>
+</ul>
+<h3>Rules of a desk</h3>
+<ul>
+  <li><ui>Categories</ui>, <ui>Comments</ui> and <ui>Public submission</ui> are on, every other feature is off.</li>
+  <li>All four integrations are off, and no resource role is active.</li>
+  <li><ui>Who may submit</ui> is <ui>Users</ui> or chosen groups, never <ui>All</ui>.</li>
+  <li>The display mode is <code>support</code>, and only a desk takes it.</li>
+  <li>A new desk starts from the profile <code>help</code>, as a clone or from the export of a desk.</li>
+</ul>
+
+<h2>Outside sources</h2>
+<p>A type with <code>sync</code> takes the text of each material from an RSS or Atom feed. A moderator gives the material its source, so <ui>Public submission</ui> stays off.</p>
+<h3>The source of a material</h3>
+<ul>
+  <li>The form of a material in the panel has <ui>Source of the text (RSS or Atom)</ui> and <ui>Check period, seconds</ui> in place of the text.</li>
+  <li>The period is from 300 seconds to a year, 31536000 seconds. 0 means checks by hand only.</li>
+  <li>The text becomes the entries of the feed, each with its title, date, link and plain text.</li>
+  <li>A feed gives at most the <ui>Default maximum number</ui> of entries of <a href="/rss.html#preferences">RSS channels</a>, 50 after the installation.</li>
+  <li>The address passes the checks of an outside channel. It leads to a public server, and the feed comes within 2 MB, 10 seconds and 3 redirects.</li>
+  <li>Visitors never see the address of the source or its errors.</li>
+</ul>
+<h3>Checks</h3>
+<ul>
+  <li>The scheduler job <code>nodesync</code> checks due sources every 5 minutes, 10 of them per run. <a href="/scheduler.html">Scheduler</a></li>
+  <li><ui>Check the source now</ui> on the edit page of a material checks its source at once.</li>
+  <li>The site asks the feed whether it changed since the last answer. An unchanged feed leaves the material as it was.</li>
+  <li>A failed check keeps the old text. The next try waits 5 minutes and twice as long after each failure, up to a day.</li>
+  <li>The same page shows <ui>Next check</ui>, <ui>Last check</ui>, <ui>Last change of the text</ui>, <ui>Failures in a row</ui> and the last <ui>Error</ui>.</li>
+  <li>A visit of the site never reads a source. Only the job and the button do.</li>
+</ul>
+
+<h2>Events</h2>
+<p>A type with <code>event</code> lists events. The form of each has <ui>Start</ui>, <ui>End</ui> and <ui>Place</ui>.</p>
+<ul>
+  <li>The start is a date and a time. The end may stay empty, and when given it comes after the start.</li>
+  <li>The place holds up to 255 characters.</li>
+  <li>The list shows the upcoming events, the nearest first, grouped by the month of the start.</li>
+  <li>An event counts as upcoming until its end. One without an end counts until the end of its first day.</li>
+  <li><ui>Archive</ui> in the head of the list shows the past events, the latest first. It replaces the sort and the direction.</li>
+  <li>In the theme aurora the card shows the date of the start, the period and the place. A past event carries the mark of the archive.</li>
+  <li>Blocks and RSS take events like other materials, past ones too.</li>
+  <li>The display mode <code>event</code> belongs to this extension alone.</li>
+</ul>

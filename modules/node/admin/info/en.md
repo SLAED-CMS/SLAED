@@ -249,6 +249,8 @@ The cover of a card is the first image of the role `poster`, and if there is non
 
 A type has one role in the mode `link`. It has "External links" on, "Maximum" equal to 1, and "File extensions" and "Size limit, bytes" empty. One and the same address cannot be given to two materials of the type.
 
+A member who is not a moderator of the type adds an external link only to a material that goes to review. A material that would be published at once is not saved with such a link.
+
 **Integrations** — the switches "Search", "RSS channels", "Sitemap" and "Blocks". They set whether the materials take part in the search, RSS, the sitemap and the content block. **Page kind for search engines** is `website`, `article` or `news`. It sets how the page of a material is described for search engines and social networks.
 
 ---
