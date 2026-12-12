@@ -9,6 +9,7 @@
 
 const DOC_SRC = __DIR__.'/src';
 const DOC_OUT = __DIR__.'/en';
+const DOC_THEME = __DIR__.'/../public/templates';
 const DOC_ICONS = '/assets/icons.svg?v=@ICONS@';
 const DOC_PACE = 220;
 const DOC_KINDS = ['tip' => 'Tip', 'info' => 'Note', 'warn' => 'Warning', 'danger' => 'Important'];
@@ -136,6 +137,77 @@ function getBodyHtml(string $body, array $list): string {
     return (string)preg_replace_callback("#\x01(\\d+)\x01#", fn (array $hit): string => $keep[(int)$hit[1]], $body);
 }
 
+# Read what one template asks of its data by the grammar of core/classes/template.php: the keys it reads, the keys it prints raw and the templates it uses
+function getTemplateKeys(string $code): array {
+    $code = (string)preg_replace('/\{\#.*?\#\}/s', '', $code);
+    $path = '[_a-z][_a-z0-9]*(?:\.[_a-z][_a-z0-9]*)*';
+    $find = '/\{\{\{\s*('.$path.')\s*\}\}\}|(?<!\{)\{\{\s*('.$path.')\s*\}\}(?!\})|\{%\s*(?:if|elseif)\s+(.+?)\s*%\}|\{%\s*for\s+([_a-z][_a-z0-9]*)\s+in\s+('.$path.')\s*%\}'
+        .'|\{%\s*(?:extends|include|component)\s+\'([a-z0-9\/.-]+)\'(?:\s+with\s+([_a-z][_a-z0-9]*))?\s*%\}/';
+    $test = '/^(?:!|not\s+)?'.$path.'(?:\s+(?:and|or)\s+(?:!|not\s+)?'.$path.')*$/';
+    preg_match_all($find, $code, $hits, PREG_SET_ORDER | PREG_UNMATCHED_AS_NULL);
+    $loop = [];
+    $out = ['keys' => [], 'raw' => [], 'uses' => []];
+    $real = function (string $key) use (&$loop): string {
+        $bits = explode('.', $key);
+        $bits[0] = $loop[$bits[0]] ?? $bits[0];
+        return implode('.', $bits);
+    };
+    foreach ($hits as $hit) {
+        if ($hit[1] !== null) $out['raw'][] = $real($hit[1]);
+        elseif ($hit[2] !== null) $out['keys'][] = $real($hit[2]);
+        elseif ($hit[3] !== null && preg_match($test, $hit[3])) {
+            foreach (preg_split('/\s+(?:and|or)\s+/', $hit[3]) ?: [] as $one) $out['keys'][] = $real((string)preg_replace('/^(?:!|not\s+)/', '', $one));
+        } elseif ($hit[4] !== null) {
+            $loop[$hit[4]] = $real($hit[5]).'[]';
+            $out['keys'][] = $loop[$hit[4]];
+        } elseif ($hit[6] !== null) {
+            $name = (str_contains($hit[6], '/') || str_ends_with($hit[6], '.html')) ? $hit[6] : 'partials/'.$hit[6].'.html';
+            if (preg_match('#^(?:partials|fragments|layouts)/[a-z0-9-]+(?:/[a-z0-9-]+)*\.html$#', $name)) $out['uses'][] = $name;
+            if ($hit[7] !== null) $out['keys'][] = $real($hit[7]);
+        }
+    }
+    $all = array_unique([...$out['keys'], ...$out['raw']]);
+    $long = fn (string $key): bool => array_filter($all, fn (string $one): bool => str_starts_with($one, $key.'.') || str_starts_with($one, $key.'[]')) !== [];
+    $keys = array_unique(array_filter($out['keys'], fn (string $key): bool => !in_array($key, $out['raw'], true) && !$long($key)));
+    $raw = array_unique(array_filter($out['raw'], fn (string $key): bool => !$long($key)));
+    sort($keys);
+    sort($raw);
+    return ['keys' => $keys, 'raw' => $raw, 'uses' => array_values(array_unique($out['uses']))];
+}
+
+# Turn every tag <templates theme="aurora" folder="partials"> of a page source into the table of that folder, read from the theme at each build
+function getTemplateFill(string $body): array {
+    $out = ['tags' => [], 'parts' => [], 'time' => 0];
+    preg_match_all('#<templates theme="([a-z0-9-]+)" folder="(layouts|pages|partials|fragments|sections)">#', $body, $hits, PREG_SET_ORDER);
+    foreach ($hits as $hit) {
+        $base = DOC_THEME.'/'.$hit[1].'/';
+        $walk = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($base.$hit[2], FilesystemIterator::SKIP_DOTS));
+        $files = [];
+        foreach ($walk as $item) {
+            if ($item->getExtension() === 'html') $files[] = $hit[2].'/'.str_replace('\\', '/', $walk->getSubPathname());
+        }
+        sort($files);
+        if ($files === []) throw new RuntimeException('No templates in '.$base.$hit[2]);
+        $rows = [];
+        foreach ($files as $name) {
+            $info = getTemplateKeys((string)file_get_contents($base.$name));
+            $id = str_replace('/', '-', substr($name, 0, -5));
+            $cell = ['<code>'.getSafeText($name).'</code>'];
+            $text = [];
+            foreach (['keys' => 'Keys', 'raw' => 'Printed raw', 'uses' => 'Uses'] as $key => $label) {
+                if ($info[$key] === []) continue;
+                $cell[] = '<b>'.$label.'</b> '.implode(' ', array_map(fn (string $val): string => '<code>'.getSafeText($val).'</code>', $info[$key]));
+                $text[] = $label.': '.implode(', ', $info[$key]).'.';
+            }
+            $rows[] = '<tr id="'.$id.'"><td>'.implode('<br>', $cell).'</td></tr>';
+            $out['parts'][] = ['h' => $name, 'a' => $id, 'x' => implode(' ', $text)];
+            $out['time'] = max($out['time'], (int)filemtime($base.$name));
+        }
+        $out['tags'][$hit[0]] = "<div class=\"sl-table\"><table>\n<tbody>\n".implode("\n", $rows)."\n</tbody></table></div>";
+    }
+    return $out;
+}
+
 # Give every heading of the second and third level an address and a link to it, and collect the contents of the page
 function getHeadList(string $body): array {
     $toc = [];
@@ -248,6 +320,7 @@ function setSearchIndex(array $site, array $list): string {
         $pages[] = ['t' => $page['title'], 'u' => $page['url'], 'g' => $page['group'] !== '' ? $page['group'] : 'Docs', 'd' => $page['description']]
             + ['k' => trim($page['nav'].' '.($page['keys'] ?? ''))];
         array_push($parts, ...getPartList($page['body'], $nums[$slug]));
+        foreach ($page['more'] as $part) $parts[] = ['p' => $nums[$slug]] + $part;
     }
     $top = array_values(array_filter(array_map(fn (string $slug): int => $nums[$slug] ?? -1, $site['top']), fn (int $num): bool => $num >= 0));
     $json = json_encode(['pages' => $pages, 'parts' => $parts, 'top' => $top], DOC_JSON);
@@ -347,6 +420,7 @@ function setSiteBuild(): int {
     $site['js'] = '/assets/site.js?v='.getFileHash(DOC_OUT.'/assets/site.js');
     $list = getPageList($site);
     foreach ($list as $slug => $page) {
+        $fill = getTemplateFill($page['body']);
         $head = getHeadList(getBodyHtml($page['body'], $list));
         $text = getPlainText($head['body']);
         $page['body'] = $head['body'];
@@ -357,6 +431,9 @@ function setSiteBuild(): int {
         $page['canonical'] = $page['kind'] === 'lost' ? '' : $site['base'].$page['url'];
         $page['nav'] = $page['nav'] ?: $page['title'];
         $page['words'] = str_word_count($text);
+        $page['fill'] = $fill['tags'];
+        $page['more'] = $fill['parts'];
+        $page['time'] = max($page['time'], $fill['time']);
         $list[$slug] = $page;
     }
     $site['index'] = setSearchIndex($site, $list);
@@ -376,6 +453,7 @@ function setSiteBuild(): int {
         $page['pills'] = $page['kind'] === 'doc' && $page['robots'] === '' ? [$page['group'], $read, 'Updated '.date('j M Y', $page['time'])] : [];
         $page['edit'] = $page['kind'] === 'doc' && $page['robots'] === '' ? $site['edit'].$slug.'.html' : '';
         $page['ld'] = getJsonData($site, $page);
+        $page['body'] = strtr($page['body'], $page['fill']);
         $pages[$slug] = getLayoutHtml($site, $page);
     }
     $hash = setIconSprite($pages);

@@ -8,7 +8,7 @@ lead: A theme is a folder in public/templates/. The quickest way to a theme of y
 icon: palette
 keys: custom theme, theme development, css variables, design tokens, dark mode, light-dark, theme.json, site builder sections, theme hook
 -->
-<note kind="warn" title="Do not edit aurora itself">An update replaces the files of the themes <code>aurora</code> and <code>admin</code>. A theme in a folder of its own stays as it is.</note>
+<note kind="warn" title="Do not edit aurora itself">An update replaces the files of the themes <code>aurora</code> and <code>admin</code>. A theme in a folder of its own stays as it is. See <a href="#change-a-template-of-aurora">Change a template of aurora</a>.</note>
 
 <h2>Make a theme</h2>
 <ol class="sl-steps">
@@ -33,6 +33,24 @@ keys: custom theme, theme development, css variables, design tokens, dark mode, 
     <p>Choose the theme in <ui>Preferences › General</ui>, field <ui>Theme</ui>. Members can pick it in their profile when the section <a href="/users.html">Users</a> allows it.</p>
   </li>
 </ol>
+
+<h2>Change a template of aurora</h2>
+<p>An update writes the files of the new release over the files of aurora, also over a file you changed, and asks nothing. A change that should last goes into a theme of your own:</p>
+<ol class="sl-steps">
+  <li>
+    <h3>Make the copy</h3>
+    <p>Copy aurora as in <a href="#make-a-theme">Make a theme</a>. A theme cannot take a template from another theme, so the copy holds all of them.</p>
+  </li>
+  <li>
+    <h3>Change the template in the copy</h3>
+    <p>Edit the file in your folder, such as <code>public/templates/harbor/partials/site-header.html</code>. Keep the keys it reads: <a href="/template-reference.html">Template reference</a> lists them.</p>
+  </li>
+  <li>
+    <h3>Turn the copy on</h3>
+    <p>Choose it in <ui>Preferences › General</ui>, field <ui>Theme</ui>.</p>
+  </li>
+</ol>
+<p>Changed a file of aurora itself, and an update replaced it? The old file waits in the backup of that installation, in <code>storage/backup/update/&lt;from&gt;-&lt;to&gt;/files/public/templates/aurora/</code>, where the folder names the two versions. Copy it into your theme soon: the next installation deletes this backup. With <ui>Keep the backup of the last installation to go back</ui> off in <a href="/upgrade.html#settings-and-privacy">Settings and privacy</a>, there is no backup at all.</p>
 
 <h2>What a theme must have</h2>
 <p>The core accepts a folder as a theme only when it holds these files:</p>
@@ -104,6 +122,37 @@ function getThemeHeadVars(): array {
     ];
 }</sample>
 <p>The layout then prints <code>{{ season }}</code>. Keep the hook small: no <code>echo</code>, no writes to the database, no <code>setHead()</code> and no routing.</p>
+
+<h2>What the layout gets</h2>
+<p>The page template of the site and its layout get the same values. <a href="/page-rendering.html">Page rendering</a> shows where each comes from.</p>
+<table>
+  <thead><tr><th>Keys</th><th>What they hold</th></tr></thead>
+  <tbody>
+    <tr><td><code>meta</code>, <code>links</code>, <code>scripts</code></td><td>The tags of the head, the styles and links, the scripts. Printed raw.</td></tr>
+    <tr><td><code>lang</code>, <code>theme</code></td><td>The language of the page in two letters and the name of the theme</td></tr>
+    <tr><td><code>mode</code>, <code>mode_html</code></td><td>The color scheme, <code>light</code>, <code>dark</code> or <code>auto</code>, and its switch, printed raw</td></tr>
+    <tr><td><code>is_still</code></td><td>The visitor has turned motion off</td></tr>
+    <tr><td><code>sound_url</code></td><td>The address of the folder <code>sound/</code> of the theme</td></tr>
+    <tr><td><code>pm_poll</code>, <code>live_note</code></td><td>For a member, the address that counts new private messages and the seconds between two checks</td></tr>
+    <tr><td><code>sitename</code>, <code>slogan</code>, <code>homeurl</code>, <code>logo</code>, <code>logo_w</code>, <code>logo_h</code></td><td>The name, the slogan, the address and the logo of the site from <ui>Preferences</ui></td></tr>
+    <tr><td><code>login</code></td><td>The menu of a member, or the button and the form for a guest. Printed raw.</td></tr>
+    <tr><td><code>head_html</code></td><td>Markup for the head of the page. The core puts the login here too, and a theme may put its own.</td></tr>
+    <tr><td><code>head_cid</code>, <code>head_item</code></td><td>The number of the category of the page and the title of the page</td></tr>
+    <tr><td><code>parts</code>, <code>menus</code></td><td>The parts of the theme and the menus from the <a href="/site-builder.html">Site builder</a>, as arrays</td></tr>
+    <tr><td><code>is_build</code></td><td>The page is open in the Site builder</td></tr>
+    <tr><td><code>license</code></td><td>The license line. Printed raw.</td></tr>
+    <tr><td><code>home</code>, <code>account</code>, <code>forum</code>, <code>news</code>, <code>search</code> and 17 more</td><td>The names of the modules in the language of the visitor, for menus</td></tr>
+    <tr><td><code>content</code>, <code>blocks_left</code>, <code>blocks_right</code>, <code>blocks_down</code></td><td>The content of the page and the zones of blocks. Printed raw.</td></tr>
+    <tr><td><code>foot_html</code>, <code>debug_html</code>, <code>windows_html</code>, <code>dock_html</code>, <code>build_html</code></td><td>The footer, the debug panel, the windows, the floating menu of the administrator and the editor of the Site builder</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>The keys of <code>getThemeHeadVars()</code> replace those of the core or add new ones. So does a module that sets <code>$sitevars</code> after <code>setHead()</code>.</li>
+  <li>The content and the zones of blocks come later and win over both. <code>getThemeFootVars()</code> runs after them and may replace them too.</li>
+  <li>The keys of the last row come after both hooks. No theme replaces them.</li>
+  <li>Aurora adds <code>season</code>, <code>modul</code>, <code>faqtitle</code>, <code>preload</code> and <code>forumblock</code>, and puts the banner of the module into <code>head_html</code>.</li>
+</ul>
+<p>The page <code>pages/message.html</code> gets a smaller set: the head, the name and the logo of the site, <code>title</code> and <code>message_html</code>. Every key a template of aurora reads is in <a href="/template-reference.html">Template reference</a>.</p>
 
 <h2>Sections of the site builder</h2>
 <p>The <a href="/site-builder.html">site builder</a> places the sections a theme describes. Four kinds of files describe them, and a new theme copies all of them:</p>

@@ -1,0 +1,117 @@
+<!--
+title: Page rendering
+nav: Page rendering
+head: How SLAED CMS builds a page: module, layout and blocks
+description: How SLAED CMS builds a page: setHead(), the content of the module, the sections of the Site builder, the blocks and the layout.
+summary: setHead(), the content of the module, the sections, the zones of blocks, the page template and the layout.
+lead: Every page of the site takes the same path. The module prints only its content, and the core puts the head, the blocks and the frame of the theme around it.
+icon: layers
+keys: page rendering, sethead, setfoot, output buffer, layout, page template, block zones, site builder sections, theme hooks, deferred tasks
+-->
+<h2>The path of a page</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>The module opens the page</h3>
+    <p>The core picks the module of the address, as <a href="/architecture.html#the-path-of-a-request">Architecture</a> shows. The module calls <code>setHead()</code> with the title and the kind of the page.</p>
+  </li>
+  <li>
+    <h3>The core prepares the head</h3>
+    <p><code>setHead()</code> builds the tags of the head, the login, the menus and the parts of the theme. Then it starts a buffer that catches all the output of the module.</p>
+  </li>
+  <li>
+    <h3>The module prints its content</h3>
+    <p>Every <code>echo</code> of the module goes into the buffer. The module renders its markup through the theme with <a href="/template-api.html">Template API</a>.</p>
+  </li>
+  <li>
+    <h3>The core closes the page</h3>
+    <p><code>setFoot()</code> takes the buffer, adds the sections of the Site builder and the blocks, and renders the page template of the theme.</p>
+  </li>
+  <li>
+    <h3>The answer leaves first</h3>
+    <p>The page goes to the visitor. The statistics and the list of who is online are written after it. See <a href="/core-functions.html#work-after-the-answer">Work after the answer</a>.</p>
+  </li>
+</ol>
+
+<h2>What setHead() prepares</h2>
+<p>The values of the layout start here. The keys the module passes, such as the title, are on <a href="/core-functions.html#keys-of-sethead">Core functions</a>.</p>
+<ul>
+  <li><b>The head</b>: the title, the description, the canonical address, the tags for social networks and search engines, the RSS channels, the styles and the scripts.</li>
+  <li><b>The login</b>: the menu of a member, or the button and the form for a guest.</li>
+  <li><b>The theme</b>: the menus and the parts from the Site builder, the color scheme, the name, the slogan and the logo of the site.</li>
+  <li><b>Labels</b>: the names of the modules in the language of the visitor, for the menus of the theme.</li>
+</ul>
+<p>Then the core calls <code>getThemeHeadVars()</code> of the theme. A key it returns replaces the value of the core. A module may change a value through <code>$sitevars</code> after <code>setHead()</code>. The full list of keys is on <a href="/custom-themes.html#what-the-layout-gets">Custom themes</a>.</p>
+
+<h2>Sections of the Site builder</h2>
+<p>When the address has a page in the <a href="/site-builder.html">Site builder</a>, <code>setFoot()</code> puts the content of the module into the sections of that page.</p>
+<ul>
+  <li>The home page and a page of the builder of its own have one.</li>
+  <li>A module or a content type has one when the builder made a page for it. The sections show only on its addresses without <code>op</code>: the list, a category and the next pages of the list. A material and a form show none.</li>
+</ul>
+<p>Each section is rendered from <code>sections/&lt;type&gt;.html</code> with the values of its fields, inside the frame <code>fragments/section.html</code>. The section <ui>Module content</ui> takes the content of the module. Without it, the content follows the last section.</p>
+<ul>
+  <li>A section that is off, outside its dates, in another language or hidden from the visitor is skipped.</li>
+  <li>A section that prints nothing is left out with its frame.</li>
+  <li>A draft opened by its link starts with the notice <ui>Draft: this page is not published yet.</ui></li>
+</ul>
+
+<h2>The zones of blocks</h2>
+<p><code>setFoot()</code> prints the blocks into four zones. Two fields decide which zones a page shows:</p>
+<table>
+  <thead><tr><th>Field</th><th>Values</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Side blocks</ui></td><td><ui>Left and right</ui>, <ui>Left only</ui>, <ui>Right only</ui>, <ui>Off</ui></td></tr>
+    <tr><td><ui>Centre blocks</ui></td><td><ui>Top and bottom</ui>, <ui>Top only</ui>, <ui>Bottom only</ui>, <ui>Off</ui></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>A module keeps both fields in <a href="/modules.html#settings-of-a-module">Settings of a module</a>, a content type in its form. A page the builder made for a module uses the fields of the module.</li>
+  <li>The home page, the page 404 and a page of the builder of its own keep them in the <a href="/site-builder.html#settings-of-a-page">Settings of a page</a>.</li>
+  <li>A block shows in its zone only on the pages its list allows. See <a href="/blocks.html#where-a-block-shows">Where a block shows</a>.</li>
+</ul>
+<p>A block comes in the frame <code>fragments/block-all.html</code> with its title, its icon and its content. Then the zones become four keys of the layout:</p>
+<table>
+  <thead><tr><th>Key</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td><code>content</code></td><td>The message of the last action, the blocks of <ui>Center top</ui> and the content of the page, in this order</td></tr>
+    <tr><td><code>blocks_left</code></td><td>The blocks of <ui>Left</ui></td></tr>
+    <tr><td><code>blocks_right</code></td><td>The blocks of <ui>Right</ui></td></tr>
+    <tr><td><code>blocks_down</code></td><td>The blocks of <ui>Center bottom</ui></td></tr>
+  </tbody>
+</table>
+<p>The core then calls <code>getThemeFootVars()</code> of the theme, which may replace these keys too. Last come the footer, the debug panel, the windows, the floating menu of the administrator and the editor of the Site builder. No theme replaces those.</p>
+
+<h2>The page template and the layout</h2>
+<p><code>setFoot()</code> renders one template of <code>pages/</code>. The page names its layout in its first line:</p>
+<table>
+  <thead><tr><th>Page</th><th>When</th><th>Layout in aurora</th></tr></thead>
+  <tbody>
+    <tr><td><code>pages/home.html</code></td><td>The home page</td><td><code>layouts/home.html</code></td></tr>
+    <tr><td><code>pages/module.html</code></td><td>Every other page of the site</td><td><code>layouts/app.html</code></td></tr>
+    <tr><td><code>pages/message.html</code></td><td>A stop with a message: a ban, an error page, a failed connection to the database</td><td><code>layouts/bare.html</code></td></tr>
+  </tbody>
+</table>
+<sample lang="html">{% extends 'layouts/app.html' %}
+{% block content %}
+{{{ content }}}
+{% endblock %}</sample>
+<p>The layout places the zones: <code>blocks_left</code> and <code>blocks_right</code> in the side columns, <code>content</code> in <code>main</code> and <code>blocks_down</code> below it. Aurora keeps the head of the document and the header in <code>partials/site-header.html</code>, and the footer in <code>partials/site-footer.html</code>. Every layout includes both.</p>
+<ul>
+  <li>An error 404 shows the page 404 of the Site builder when it has a section. Every other error shows <code>pages/message.html</code>.</li>
+  <li>The panel renders <code>pages/admin.html</code> of the theme <code>admin</code>, and <code>pages/login.html</code> for the sign-in.</li>
+</ul>
+<p>The syntax of pages and layouts is on <a href="/templates.html#layouts-and-pages">Templates</a>.</p>
+
+<h2>Answers without the layout</h2>
+<ul>
+  <li>The key <code>go</code> answers calls of the browser, such as a comment or a rating, with a fragment or JSON. See <a href="/architecture.html#the-key-go">The key go</a>.</li>
+  <li>A list that reloads in place sends only the list and the title. See <a href="/performance.html#answers-in-parts">Answers in parts</a>.</li>
+</ul>
+
+<h2>Read next</h2>
+<cards>
+  <card href="/templates.html">The tags a template may use.</card>
+  <card href="/custom-themes.html">Make a theme and change what the layout gets.</card>
+  <card href="/template-reference.html">Every template of aurora and the keys it reads.</card>
+  <card href="/blocks.html">Kinds of blocks and where they show.</card>
+</cards>

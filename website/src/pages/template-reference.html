@@ -1,0 +1,40 @@
+<!--
+title: Template reference
+nav: Template reference
+head: SLAED CMS template reference: every template of aurora
+description: Every template of the aurora theme of SLAED CMS with the keys it reads, the keys it prints raw and the templates it uses.
+summary: Every template of aurora: the keys it reads, the keys it prints raw and the templates it uses.
+lead: The tables of this page are read from the files of aurora at each build of the documentation. They show what the templates of the release read.
+icon: journal-code
+keys: template reference, aurora templates, template keys, raw keys, layouts, pages, partials, fragments, sections, theme development
+-->
+<h2>How to read the tables</h2>
+<ul>
+  <li><b>Keys</b> are the values a template prints with two braces, checks in a condition or walks in a loop. A dot leads into an array, as in <code>parts.social</code>.</li>
+  <li><code>rows[].url</code> is a key of every row of the list <code>rows</code>, which the template walks with <code>{% for %}</code>.</li>
+  <li><b>Printed raw</b> are the keys a template prints with three braces. PHP fills them with markup it built. See <a href="/templates.html#raw-output">Raw output</a>.</li>
+  <li><b>Uses</b> are the layout a page names and the templates it includes.</li>
+  <li>A key that leads to a longer one is not repeated: <code>parts.social</code> stands for <code>parts</code> too. Language constants are not listed.</li>
+  <li><code>root</code> is the one key the engine gives every template. See <a href="/templates.html#output">Output</a>.</li>
+</ul>
+<p>PHP may pass a template more keys than it reads. How PHP passes them is on <a href="/template-api.html">Template API</a>, and what every layout gets is on <a href="/custom-themes.html#what-the-layout-gets">Custom themes</a>.</p>
+
+<h2>Layouts</h2>
+<p>The frames of pages. A page names its layout in its first line.</p>
+<templates theme="aurora" folder="layouts">
+
+<h2>Pages</h2>
+<p>The bodies of the pages that <code>setFoot()</code> and the stops of the core render. See <a href="/page-rendering.html">Page rendering</a>.</p>
+<templates theme="aurora" folder="pages">
+
+<h2>Partials</h2>
+<p>Larger parts. A module renders one with <code>getHtmlPart()</code>, or a template includes it.</p>
+<templates theme="aurora" folder="partials">
+
+<h2>Fragments</h2>
+<p>Small pieces. PHP renders one with <code>getHtmlFrag()</code>, or a template includes it.</p>
+<templates theme="aurora" folder="fragments">
+
+<h2>Sections</h2>
+<p>The templates of the sections of the Site builder. A section gets the values of its fields from <code>sections/&lt;type&gt;.json</code>. See <a href="/custom-themes.html#sections-of-the-site-builder">Sections of the site builder</a>.</p>
+<templates theme="aurora" folder="sections">

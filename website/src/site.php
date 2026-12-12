@@ -43,8 +43,8 @@ return [
             'title' => 'Developers',
             'icon' => 'code-slash',
             'pages' => [
-                'architecture', 'creating-modules', 'templates', 'custom-themes', 'core-functions', 'database-api',
-                'template-api', 'security-api', 'admin-api', 'content-types', 'rest-api', 'performance',
+                'architecture', 'creating-modules', 'page-rendering', 'templates', 'custom-themes', 'core-functions', 'database-api',
+                'template-api', 'template-reference', 'security-api', 'admin-api', 'content-types', 'rest-api', 'performance',
             ],
         ],
         [

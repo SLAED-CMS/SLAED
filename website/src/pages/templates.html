@@ -3,10 +3,10 @@ title: Templates
 nav: Templates
 head: SLAED CMS templates: the syntax of the template engine
 description: The template syntax of SLAED CMS: output and escaping, constants, conditions, loops, includes, layouts, components, free blocks and the limits of the engine.
-summary: Output, constants, conditions, loops, includes, layouts and the limits of the engine.
+summary: Output, raw keys, constants, conditions, loops, includes, layouts and common mistakes.
 lead: A theme is HTML with a small set of tags. The engine compiles every template to PHP once and escapes every value unless you ask for raw output.
 icon: file-earmark-code
-keys: template engine, template syntax, html escaping, layouts, partials, fragments, include, for loop, if condition, theme development
+keys: template engine, template syntax, html escaping, raw output, language constants, layouts, partials, fragments, include, for loop, if condition, common mistakes, theme development
 -->
 <h2>Kinds of templates</h2>
 <p>Every template is an HTML file in the folder of a theme. The folder says what it is for:</p>
@@ -20,7 +20,7 @@ keys: template engine, template syntax, html escaping, layouts, partials, fragme
     <tr><td><code>sections/</code></td><td>Sections of the site builder</td><td><code>getHtmlSection()</code></td></tr>
   </tbody>
 </table>
-<p>The calls from PHP are on <a href="/template-api.html">Template API</a>. How a theme is built as a whole is on <a href="/custom-themes.html">Custom themes</a>.</p>
+<p>The calls from PHP are on <a href="/template-api.html">Template API</a>, and the way they become a page on <a href="/page-rendering.html">Page rendering</a>. <a href="/template-reference.html">Template reference</a> lists every template of aurora with the keys it reads. How a theme is built as a whole is on <a href="/custom-themes.html">Custom themes</a>.</p>
 
 <h2>Output</h2>
 <table>
@@ -34,13 +34,34 @@ keys: template engine, template syntax, html escaping, layouts, partials, fragme
   </tbody>
 </table>
 <ul>
-  <li>A name is written in lower case: letters, digits and <code>_</code>.</li>
-  <li>A key that holds HTML ends in <code>_html</code>. Print such a key with three braces and every other key with two. The keys the core gives a layout hold HTML under short names and print with three braces too: <code>content</code>, <code>meta</code>, <code>links</code>, <code>scripts</code>, <code>blocks_left</code>, <code>blocks_right</code> and <code>blocks_down</code>.</li>
-  <li>A constant is 2 to 12 characters long, with the <code>_</code>. A constant that is not defined prints nothing.</li>
+  <li>A name is written in lower case: letters, digits and <code>_</code>. A name with a capital or a dash is no tag, and the page shows it as it is.</li>
   <li>An array or an object prints nothing. Objects never reach a template, so a template calls no method.</li>
   <li>Only <code>root</code> is in every template. Every other value comes from the PHP that renders the template.</li>
 </ul>
+
+<h3>Raw output</h3>
+<p>Two braces escape every value. Three braces print it as it is, so they are only for markup that PHP has built. The name does not switch escaping off: <code>{{ body_html }}</code> still shows the tags as text.</p>
+<table>
+  <thead><tr><th>Raw keys</th><th>What they hold</th></tr></thead>
+  <tbody>
+    <tr><td>Every key ending in <code>_html</code></td><td>Markup that PHP made with templates of the theme, the parser or a function of the core, every value inside it escaped</td></tr>
+    <tr><td><code>content</code>, <code>meta</code>, <code>links</code>, <code>scripts</code>, <code>blocks_left</code>, <code>blocks_right</code>, <code>blocks_down</code>, <code>login</code>, <code>license</code></td><td>What the core gives a layout: the content, the tags of the head, the zones of blocks, the login and the license line</td></tr>
+    <tr><td><code>input_attr</code>, <code>link_attr</code>, <code>form_attr</code> and a few more ending in <code>_attr</code></td><td>Several attributes in one value, such as <code>min="1" max="5"</code>. Not every key ending in <code>_attr</code> is raw: <code>name_attr</code> and <code>value_attr</code> take two braces.</td></tr>
+    <tr><td><code>text</code> of <code>fragments/alert.html</code>, <code>hidden</code>, <code>captcha</code> and the keys of the forum and the comments</td><td>Older keys that keep their short names</td></tr>
+  </tbody>
+</table>
+<p>A copy of aurora keeps the braces of every template as they are. A new key that holds markup ends in <code>_html</code>. Build a set of attributes only from your own values, and escape any text in it with <code>htmlspecialchars()</code>. <a href="/template-reference.html">Template reference</a> lists the raw keys of every template of aurora.</p>
 <note kind="danger" title="Three braces print code">A value with three braces reaches the page as it is. Print a text from a user, a title or an address only with two braces.</note>
+
+<h3>Constants</h3>
+<p><code>{{ _SAVE }}</code> prints a language constant in the language of the visitor, escaped.</p>
+<ul>
+  <li>The name is <code>_</code>, a capital letter and up to ten more capitals, digits or <code>_</code>: 2 to 12 characters in all. A longer name is no tag, so <code>{{ _LAYOUT_DRAFT }}</code> shows on the page as it is.</li>
+  <li>The engine asks <code>defined()</code> while the page shows. A constant that is not defined prints nothing and breaks nothing.</li>
+  <li>A template sees the constants of <code>lang/</code> on every page of the site. The constants of a module exist only on the pages of that module. A block, a layout or a shared fragment uses those of <code>lang/</code>. The panel adds <code>admin/lang/</code>.</li>
+  <li>A constant takes two braces only. <code>{{{ _SAVE }}}</code> stays on the page as it is, so a text with markup comes from PHP as a key ending in <code>_html</code>.</li>
+  <li>A constant cannot stand in a condition. PHP passes a flag instead.</li>
+</ul>
 
 <h2>Conditions</h2>
 <sample lang="html">{% if is_active %}
@@ -53,7 +74,8 @@ keys: template engine, template syntax, html escaping, layouts, partials, fragme
 <ul>
   <li>A condition asks whether a value is not empty. <code>0</code>, <code>"0"</code>, an empty text and an empty list count as false.</li>
   <li>Join conditions with <code>and</code> and <code>or</code>. Turn one around with <code>not</code> or <code>!</code>.</li>
-  <li>There are no comparisons such as <code>==</code> or <code>&gt;</code>. PHP passes a flag, such as <code>is_detail</code>, and the template asks for it.</li>
+  <li>There are no comparisons such as <code>==</code> or <code>&gt;</code> and no brackets. PHP passes a flag, such as <code>is_detail</code>, and the template asks for it.</li>
+  <li>A condition the engine cannot read breaks the whole template. See <a href="#common-mistakes">Common mistakes</a>.</li>
 </ul>
 
 <h2>Loops</h2>
@@ -63,6 +85,7 @@ keys: template engine, template syntax, html escaping, layouts, partials, fragme
   {% endfor %}
 </ul></sample>
 <p>A value that is not a list prints nothing. PHP passes the rows of a list as an array, and the template writes the markup of every row. PHP never glues the HTML of a list together.</p>
+<p>The name of the row stays after the loop with the last row in it. Pick a name the data of the template does not use.</p>
 
 <h2>Includes</h2>
 <table>
@@ -120,6 +143,26 @@ keys: template engine, template syntax, html escaping, layouts, partials, fragme
 <h2>Compiling</h2>
 <p>The engine compiles a template to PHP in <code>storage/cache/templates/&lt;theme&gt;/</code>. It compiles again when the template or the engine is newer than the compiled file, so a saved template works at once. There is no cache to clear.</p>
 <note kind="warn" title="A template is code">The engine does not filter PHP. A PHP tag in a template runs when the page shows. That is why only an administrator with full access edits the files of a theme.</note>
+
+<h2>Common mistakes</h2>
+<p>The engine leaves a tag it cannot read in the page as text. Most mistakes therefore show up on the page itself:</p>
+<table>
+  <thead><tr><th>Written</th><th>What happens</th><th>Write instead</th></tr></thead>
+  <tbody>
+    <tr><td><code>{{ userName }}</code>, <code>{{ my-key }}</code></td><td>The tag shows on the page.</td><td><code>{{ user_name }}</code></td></tr>
+    <tr><td>A constant of 13 characters or more</td><td>The tag shows on the page.</td><td>A shorter constant, or a key from PHP</td></tr>
+    <tr><td><code>{{{ _SAVE }}}</code></td><td>The tag shows on the page.</td><td><code>{{ _SAVE }}</code></td></tr>
+    <tr><td><code>{% include 'menu.html' %}</code></td><td>The tag shows on the page.</td><td><code>{% include 'menu' %}</code> or <code>{% include 'partials/menu.html' %}</code></td></tr>
+    <tr><td><code>{{ body_html }}</code></td><td>The page shows the tags of the markup as text.</td><td><code>{{{ body_html }}}</code></td></tr>
+    <tr><td><code>{{{ title }}}</code> for a text of a user</td><td>Code of a visitor runs on the page.</td><td><code>{{ title }}</code></td></tr>
+    <tr><td><code>{% if a == b %}</code>, <code>{% if (a or b) and c %}</code>, <code>{% if _SAVE %}</code></td><td>The whole template prints nothing.</td><td>A flag from PHP, such as <code>{% if is_same %}</code></td></tr>
+    <tr><td>Text above <code>{% extends %}</code></td><td>The page drops its layout and lands in the layout <code>setFoot()</code> picks.</td><td><code>extends</code> in the first line. Only a note may stand above it.</td></tr>
+    <tr><td>The keys <code>data</code>, <code>file</code>, <code>path</code>, <code>scope</code></td><td>They never reach the template.</td><td>Other names</td></tr>
+    <tr><td>The keys <code>real</code>, <code>lev</code>, <code>iscode</code></td><td>The template gets values of the engine instead.</td><td>Other names</td></tr>
+    <tr><td><code>{% for title in titles %}</code> in a template that prints <code>{{ title }}</code></td><td>After the loop, <code>title</code> holds the last row.</td><td><code>{% for one in titles %}</code></td></tr>
+  </tbody>
+</table>
+<p>A template that fails prints nothing and writes <code>[Template] Template render failed</code> with its name to <code>error_php.log</code>. With <ui>Developer Mode?</ui> on in <a href="/configuration.html">Configuration</a>, the page names the file and the error in its place.</p>
 
 <h2>What the engine does not do</h2>
 <ul>
