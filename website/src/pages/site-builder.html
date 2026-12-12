@@ -50,7 +50,7 @@ keys: page builder, visual editor, landing page, sections, menu editor, header, 
   <li>A module brings its own. <ui>Latest materials</ui> and <ui>Material</ui> come from the Content module, <ui>Showcase</ui> from the Presentation module.</li>
   <li><ui>Module content</ui> belongs to the core and stands first in <ui>Site content</ui>. A page holds it once.</li>
 </ul>
-<p>A theme of your own describes its sections as <a href="/custom-themes.html#sections-of-the-site-builder">Custom themes</a> shows. A module does it in its folder <code>sections/</code>, see <a href="/creating-modules.html#sections-of-the-site-builder">Creating modules</a>.</p>
+<p>A theme of your own describes its sections as <a href="/custom-themes.html#sections-of-the-site-builder">Custom themes</a> shows. A module does it in its folder <code>sections/</code>, see <a href="/creating-modules.html#sections-of-the-site-builder">Creating modules</a>. The data each template gets are in <a href="/builder-sections.html">Builder sections</a>.</p>
 <p>The settings of a section have three tabs:</p>
 <ul>
   <li><ui>Content</ui>: texts, links and lists, such as cards, steps or questions.</li>
@@ -101,6 +101,21 @@ keys: page builder, visual editor, landing page, sections, menu editor, header, 
 <p>The home page has no address of its own. Its description comes from <ui>Preferences</ui>.</p>
 <h3>Show the draft to someone</h3>
 <p>The button <ui>Preview link</ui> creates a link to the draft of the page. It works for 1, 7 or 30 days and needs no sign-in.</p>
+<h3>The page of a module</h3>
+<p>Choose a module or a content type in the list of pages. The builder opens a page with the section <ui>Module content</ui> of this module. Sections above and below it show at the address of the module after <ui>Publish</ui>.</p>
+<ul>
+  <li>The sections show only on the main page of the module, such as the list of a content type with its categories. A material, a form and the other pages of the module show without them.</li>
+  <li>The address, the description and the title for search engines stay those of the module. The settings of such a page have no fields for them.</li>
+  <li>The side and centre blocks of the page are the fields of the module in <ui>Modules</ui>. The link <ui>Module columns</ui> in the settings of the page opens them.</li>
+  <li>The records of the module are edited in its own section of the panel. The builder sets only the place of its answer and <ui>Display</ui>.</li>
+  <li>The home page and the page 404 never answer for a module. What the home page shows is told in <a href="/modules.html#the-module-of-the-home-page">The module of the home page</a>.</li>
+</ul>
+<h3>The page 404</h3>
+<p>The list of pages holds <ui>Page 404</ui> with the address <ui>Any address not found · 404</ui>. Every address the site does not find shows this page, and the answer keeps the code 404.</p>
+<ul>
+  <li>While the page has no section the visitor sees, the site shows its standard error message. A new site starts this way.</li>
+  <li>The page has no address, no description and no audience of its own. Its title, when set, becomes the title of the browser tab.</li>
+</ul>
 
 <h2>Menus and parts of the theme</h2>
 <p>The tab <ui>Menus</ui> holds the menus of the theme. A menu item has a title, <ui>Leads to</ui>, <ui>Who sees it</ui>, an icon and the switch for a new window. <ui>Add item</ui> puts a new item at the end. In aurora the main menu has two levels.</p>
@@ -123,6 +138,34 @@ keys: page builder, visual editor, landing page, sections, menu editor, header, 
 
 <h2>Move a layout to another site</h2>
 <p>The window <ui>Settings</ui> of the builder has <ui>Download file</ui> and <ui>Upload file</ui>. The file is JSON with the parts of the theme, the menus and the pages with their sections. An upload goes into the draft and can be undone. The file must be <code>.json</code> and up to 1 MB.</p>
+
+<h2>Recipes</h2>
+<h3>A cover above the list of materials</h3>
+<ol class="sl-steps">
+  <li><p>Choose the content type in the list of pages.</p></li>
+  <li><p>Add the section <ui>Cover</ui> and move it above <ui>Module content</ui> with <kbd>Alt</kbd> + <kbd>↑</kbd>.</p></li>
+  <li><p>Double-click its texts and write them in place. Then <ui>Publish</ui>.</p></li>
+</ol>
+<h3>A contact page</h3>
+<ol class="sl-steps">
+  <li><p>Press <ui>New page</ui> and choose <ui>Contacts</ui>.</p></li>
+  <li><p>In the tab <ui>Theme</ui> fill in <ui>Address</ui>, <ui>Phone</ui> and <ui>E-Mail</ui> of the part <ui>Contacts</ui>. The section <ui>Map and contacts</ui> shows them.</p></li>
+  <li><p>Write the <ui>Point on the map</ui> of the section as latitude and longitude, such as <code>52.5200, 13.4050</code>.</p></li>
+  <li><p>In the tab <ui>Menus</ui> add an item that <ui>Leads to</ui> the address of the page. Then <ui>Publish</ui>.</p></li>
+</ol>
+<h3>A notice for a few days</h3>
+<ol class="sl-steps">
+  <li><p>Add the section <ui>Call to action</ui> to the home page. Write its text, its <ui>Button</ui> and where it <ui>Leads to</ui>.</p></li>
+  <li><p>In the tab <ui>Display</ui> set <ui>Show from</ui> and <ui>Show until</ui>. For a call to register, set <ui>Who sees it</ui> to <ui>Guests only</ui>.</p></li>
+  <li><p><ui>Publish</ui>. The section comes and goes by its dates without another publication.</p></li>
+</ol>
+<h3>A page 404 with the search</h3>
+<ol class="sl-steps">
+  <li><p>In <a href="/blocks.html">Blocks</a> add a block with the <ui>Filename</ui> <code>search.php</code> and tick <ui>Free block</ui>.</p></li>
+  <li><p>Choose <ui>Page 404</ui> in the list of pages and add a <ui>Text</ui> that says the page is gone.</p></li>
+  <li><p>Add the section <ui>Site block</ui> and choose the new block in its field <ui>Block</ui>.</p></li>
+  <li><p>Add a <ui>Call to action</ui> that <ui>Leads to</ui> <code>/</code>. <ui>Publish</ui> and open an address that does not exist.</p></li>
+</ol>
 
 <h2>Keys</h2>
 <table>

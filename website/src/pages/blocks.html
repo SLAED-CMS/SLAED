@@ -55,6 +55,24 @@ keys: sidebar, widget, banner, advertising, rss block, free block, block tag, an
   <li><ui>All except the checked modules</ui> shows it everywhere except the ticked pages.</li>
   <li><ui>Free block</ui> takes it out of its position. It shows only through a tag.</li>
 </ul>
+<h3>The checks of a block</h3>
+<p>A block shows on a page only when every check holds:</p>
+<table>
+  <thead><tr><th>Check</th><th>Field</th><th>The block shows when</th></tr></thead>
+  <tbody>
+    <tr><td>On</td><td><ui>Enable?</ui></td><td>The block is on.</td></tr>
+    <tr><td>Language</td><td><b>Language</b></td><td>It is the language of the visitor or empty. Only a multilingual site has this field.</td></tr>
+    <tr><td>Zone</td><td><ui>Position</ui></td><td>The page shows this zone. The fields <ui>Side blocks</ui> and <ui>Centre blocks</ui> of the page decide it, see <a href="/page-rendering.html#the-zones-of-blocks">The zones of blocks</a>.</td></tr>
+    <tr><td>Pages</td><td><ui>Display the block in modules</ui></td><td>The page is ticked. <ui>In all modules</ui> lets every page through, <ui>Home page only</ui> only the home page.</td></tr>
+    <tr><td>Time</td><td><ui>Duration, in days</ui></td><td>The days have not run out. The first view after the last day switches the block off or deletes it, as <ui>After expiration</ui> says.</td></tr>
+    <tr><td>Audience</td><td><ui>Who can see this?</ui></td><td>The visitor is in the audience. <ui>Administrators only</ui> means administrators with full access, and they see every block.</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>A free block skips the zone and the pages, because its tag places it. See <a href="#free-blocks">Free blocks</a>.</li>
+  <li><ui>Administration</ui> stands first in its zone and shows only to administrators.</li>
+  <li><ui>User block</ui> shows the <ui>Own menu</ui> of a user who turned on <ui>Enable the personal menu?</ui> in the profile. Others see nothing there.</li>
+</ul>
 <note kind="tip" title="Banners and counters">An administrator with full access puts the code of a banner, an ad network or an analytics counter into <ui>Content</ui> inside <code>[usehtml]…[/usehtml]</code>. No file is needed.</note>
 
 <h2>An announcement on the home page</h2>
@@ -81,3 +99,4 @@ keys: sidebar, widget, banner, advertising, rss block, free block, block tag, an
 <sample lang="php">$content .= '<p>Hello from my block</p>';</sample>
 <note kind="danger" title="Never print with echo">Do not use <code>echo</code>, <code>print</code> or <code>printf</code> in a block. They break the layout of the page.</note>
 <p>The block of materials <code>node.php</code> can serve any number of blocks. In its form choose the content types and whether it shows the newest materials or those marked for the home page.</p>
+<p>The variables, the templates and the cache of a file block are in <a href="/block-development.html">Block development</a>.</p>

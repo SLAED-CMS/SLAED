@@ -1,0 +1,99 @@
+<!--
+title: Block development
+nav: Block development
+head: SLAED CMS block development: write a file block
+description: Write a file block for SLAED CMS: the PHP file in blocks/, its variables, the data, the template and the cache.
+summary: The file in blocks/, its variables, the data, the template and the cache of a file block.
+lead: A file block is a PHP file in the folder blocks/. The core runs it wherever the block shows and draws the frame with the title around its HTML.
+icon: ui-checks-grid
+keys: file block, custom block, php block, sidebar widget, block_file, blocks folder, block cache, block template
+-->
+<h2>The file</h2>
+<p>This is <code>blocks/search.php</code>, the search block of the system, without its header:</p>
+<sample lang="php"><?php
+if (!defined('BLOCK_FILE')) {
+    header('Location: ../index.php');
+    exit;
+}
+
+global $tpl;
+$bicon = 'search';
+$content = $tpl->getHtmlFrag('search-form', [
+    'is_block' => true,
+    'search_label' => _SEARCH,
+    'ok_label' => _OK,
+]);</sample>
+<ul>
+  <li>The check of <code>BLOCK_FILE</code> stops the file when something runs it outside the core.</li>
+  <li>The core includes the file inside a function. Name every global you need in <code>global</code>.</li>
+  <li>The block gives its HTML in <code>$content</code>. The core puts it into the frame <code>fragments/block-all.html</code> of the theme.</li>
+</ul>
+<p>The tab <ui>Create</ui> of <a href="/blocks.html#file-blocks">Blocks</a> writes such a file with its check. Or upload the file over SFTP. Then add a block with this <ui>Filename</ui> and choose its place.</p>
+
+<h2>What the file gets and gives</h2>
+<table>
+  <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>$content</code></td><td>The HTML of the block, empty at the start. <code>null</code> hides the block with its frame. An empty string shows the notice «This block has no content right now!».</td></tr>
+    <tr><td><code>$bicon</code></td><td>The icon in the head of the block, a name of Bootstrap Icons. <code>grid-3x3-gap</code> when empty.</td></tr>
+    <tr><td><code>$bhref</code></td><td>The address the title of the block leads to</td></tr>
+    <tr><td><code>$btitle</code></td><td>The title from the panel</td></tr>
+    <tr><td><code>$bid</code></td><td>The number of the block, the same as in <code>[block=N]</code></td></tr>
+    <tr><td><code>$side</code></td><td>The zone: <code>l</code>, <code>r</code>, <code>c</code> or <code>d</code>. A block printed by its tag gets <code>d</code>.</td></tr>
+    <tr><td><code>$param</code></td><td>The settings of the block of materials <code>node.php</code>. Empty for any other file.</td></tr>
+    <tr><td><code>$bmenu</code></td><td>The items of the gear an administrator sees. A block that draws its own gear takes them and sets <code>[]</code>.</td></tr>
+  </tbody>
+</table>
+
+<h2>Data</h2>
+<p>Read the database through <code>$db</code> with placeholders, never with a value glued into the SQL. See <a href="/database-api.html">Database API</a>.</p>
+<sample lang="php">global $db;
+$since = date('Y-m-d H:i:s', time() - 7 * 86400);
+[$num] = $db->getSqlRow($db->getSqlQuery('SELECT COUNT(id) FROM '.PREFIX_DB.'_users WHERE regdate > :since', ['since' => $since]));</sample>
+<ul>
+  <li>The constants of <code>lang/</code> are always loaded. A constant of a module needs <code>getLang('&lt;module&gt;')</code> first.</li>
+  <li>The rights of the visitor come from <code>is_user()</code> and <code>isAdmin()</code>. See <a href="/core-functions.html">Core functions</a>.</li>
+</ul>
+
+<h2>The template</h2>
+<p>Build the HTML with a template of the theme, never in PHP. <code>$tpl-&gt;getHtmlFrag('&lt;name&gt;', $data)</code> renders <code>fragments/&lt;name&gt;.html</code> of the active theme. Two braces print a value escaped, three print HTML as it is.</p>
+<ul>
+  <li>The fragments of aurora are listed with their keys in the <a href="/template-reference.html#fragments">Template reference</a>.</li>
+  <li>Markup of your own goes into a fragment of a theme of your own. An update replaces the files of aurora.</li>
+  <li>The frame prints <code>$content</code> as it is, so everything inside it must come from a template.</li>
+</ul>
+
+<h2>The cache</h2>
+<p>The core runs the file on every page that shows the block. Keep the work behind a slow query in the cache of files:</p>
+<sample lang="php">global $db, $tpl;
+$bicon = 'people';
+$file = Cache::getFile(['block', 'new-users'], 'html');
+if (Cache::isFresh($file, 600)) {
+    $content = Cache::getBody($file);
+} else {
+    $since = date('Y-m-d H:i:s', time() - 7 * 86400);
+    [$num] = $db->getSqlRow($db->getSqlQuery('SELECT COUNT(id) FROM '.PREFIX_DB.'_users WHERE regdate > :since', ['since' => $since]));
+    $content = $tpl->getHtmlFrag('field-value', ['label' => _USERS, 'value_text' => intval($num)]);
+    Cache::setBody($file, $content);
+}</sample>
+<ul>
+  <li>The block shows the number of users of the last seven days and asks the database once in ten minutes.</li>
+  <li>Put into the key whatever changes the HTML, such as the language or whether the visitor is signed in.</li>
+  <li>More on the cache in <a href="/core-functions.html#the-cache-of-files">The cache of files</a>.</li>
+</ul>
+
+<h2>Rules</h2>
+<ul>
+  <li>Print nothing with <code>echo</code>, <code>print</code> or <code>printf</code>. Output beside <code>$content</code> breaks the layout of the page.</li>
+  <li>Declare no function and no class in the file. A block that shows twice on a page would declare them twice. Put them into a module.</li>
+  <li>In a file of the kind HTML from the tab <ui>Create</ui>, PHP reads <code>$</code> before a letter as a variable. Write <code>\$</code> there.</li>
+  <li>Who sees the block and where is set in the panel, not in the file. See <a href="/blocks.html#the-checks-of-a-block">The checks of a block</a>.</li>
+</ul>
+
+<h2>Read next</h2>
+<cards>
+  <card href="/blocks.html">Place a block, choose its pages and its audience.</card>
+  <card href="/builder-sections.html">Sections of the Site builder for a theme or a module.</card>
+  <card href="/core-functions.html">The functions of the core a block calls.</card>
+  <card href="/templates.html">The syntax of templates.</card>
+</cards>

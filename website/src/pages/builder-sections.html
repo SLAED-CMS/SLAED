@@ -1,0 +1,118 @@
+<!--
+title: Builder sections
+nav: Builder sections
+head: SLAED CMS builder sections: types, data and templates
+description: A SLAED CMS Site builder section: its type, the data of its template, its frame and the frames that load on a click.
+summary: The types of sections, the data of their templates, the provider of a module and the frames that load on a click.
+lead: A section of the Site builder is a type with a description and a template. A module may add a provider of data. This page follows a section from its files to the HTML of the page.
+icon: hdd-stack
+keys: site builder section, page builder, section type, section template, json description, section provider, youtube nocookie, openstreetmap embed, click to load
+-->
+<h2>Where a type comes from</h2>
+<table>
+  <thead><tr><th>Folder</th><th>Files</th></tr></thead>
+  <tbody>
+    <tr><td><code>public/templates/&lt;theme&gt;/sections/</code></td><td><code>&lt;type&gt;.json</code>, the description, and <code>&lt;type&gt;.html</code>, the template</td></tr>
+    <tr><td><code>modules/&lt;name&gt;/sections/</code></td><td>The same two, and <code>&lt;type&gt;.php</code>, the provider of data</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>The library reads the active theme first, then the modules by their names. The first folder that describes a type owns it.</li>
+  <li>The template of the theme wins over the template of a module. A type without any template stays out of the page.</li>
+  <li>A name of a type starts with a small Latin letter, then letters, digits and hyphens, up to 40 characters. The name <code>module</code> belongs to the core: it is <ui>Module content</ui>.</li>
+  <li>Aurora describes 17 types. The Content module brings <code>feed</code> and <code>item</code>, the Presentation module <code>sites</code>.</li>
+</ul>
+<p>The keys of a description, such as <code>group</code>, <code>frame</code>, <code>fields</code> and <code>make</code>, are in <a href="/custom-themes.html#sections-of-the-site-builder">Custom themes</a>.</p>
+
+<h2>Fields</h2>
+<p>A field takes <code>key</code>, <code>label</code> and <code>type</code>. These keys are optional:</p>
+<table>
+  <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>tab</code></td><td><code>look</code> puts the field on the tab <ui>Look</ui>. Without it the field stands on <ui>Content</ui>.</td></tr>
+    <tr><td><code>show</code></td><td>The control: <code>switch</code> for a <code>bool</code>, <code>seg</code> for a <code>select</code> of a few values, <code>range</code> for an <code>int</code></td></tr>
+    <tr><td><code>options</code></td><td>The values of a <code>select</code> and their labels</td></tr>
+    <tr><td><code>min</code>, <code>max</code></td><td>The limits of an <code>int</code></td></tr>
+    <tr><td><code>when</code></td><td><code>["pic", "1"]</code> shows the field only while the field <code>pic</code> holds <code>1</code></td></tr>
+    <tr><td><code>for</code></td><td>On the address of a button, the key of its caption. The builder warns about a button that leads nowhere.</td></tr>
+    <tr><td><code>tel</code></td><td><code>true</code> on a phone number</td></tr>
+  </tbody>
+</table>
+<p>The labels are constants of the panel. A theme takes those of <code>admin/lang/</code>, and a module defines its own in <code>modules/&lt;name&gt;/admin/lang/</code>.</p>
+
+<h2>The data of a template</h2>
+<p>A field gives the template a key with its name. The value passes the check of its type, and a value that fails prints as absent. Some types give more:</p>
+<table>
+  <thead><tr><th>Type</th><th>Keys in the template</th></tr></thead>
+  <tbody>
+    <tr><td><code>markdown</code></td><td><code>&lt;key&gt;_html</code>, the text rendered from Markdown</td></tr>
+    <tr><td><code>code</code></td><td><code>&lt;key&gt;_html</code>, the code as it is</td></tr>
+    <tr><td><code>select</code></td><td><code>&lt;key&gt;</code>, and <code>&lt;key&gt;_&lt;value&gt;</code> set to true for the chosen value</td></tr>
+    <tr><td><code>url</code></td><td><code>&lt;key&gt;</code>, and <code>&lt;key&gt;_ext</code> for an address with <code>http://</code> or <code>https://</code></td></tr>
+    <tr><td><code>file</code></td><td><code>&lt;key&gt;</code>, the address of a picture from <code>uploads/</code></td></tr>
+    <tr><td><code>focus</code></td><td><code>&lt;key&gt;</code>, the point a crop of the picture keeps, <code>center</code> by default</td></tr>
+    <tr><td><code>video</code></td><td><code>&lt;key&gt;_frame</code> for a YouTube address, <code>&lt;key&gt;_file</code> for an MP4 or WebM file from <code>uploads/</code></td></tr>
+    <tr><td><code>point</code></td><td><code>&lt;key&gt;_frame</code>, a map of OpenStreetMap around the point</td></tr>
+    <tr><td><code>page</code></td><td><code>&lt;key&gt;_frame</code> and <code>&lt;key&gt;_host</code> for an address with <code>https://</code></td></tr>
+    <tr><td><code>nodetype</code></td><td><code>&lt;key&gt;</code>, a list of names of content types</td></tr>
+    <tr><td><code>noderef</code></td><td><code>&lt;key&gt;</code>, the number of a material</td></tr>
+    <tr><td><code>blockref</code></td><td><code>&lt;key&gt;</code>, the number of a block, and <code>&lt;key&gt;_html</code>, the block itself</td></tr>
+    <tr><td>Any field with <code>tel</code></td><td>Also <code>&lt;key&gt;_tel</code>, a link <code>tel:</code> of its digits</td></tr>
+  </tbody>
+</table>
+<p>Every template also gets these keys:</p>
+<table>
+  <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>items</code></td><td>The list of the description, each item with its fields, <code>order_num</code> as two digits and <code>is_first</code></td></tr>
+    <tr><td><code>parts</code></td><td>The values of the parts of the theme, such as the address or the phone of the contacts</td></tr>
+    <tr><td><code>is_build</code></td><td>True while the page is open in the builder</td></tr>
+    <tr><td><code>is_first</code></td><td>True for the first section at the top of a page. Its picture can load first.</td></tr>
+  </tbody>
+</table>
+
+<h2>The provider of a module</h2>
+<p>A section of a module can read data the fields do not hold, such as the newest materials. <code>sections/&lt;type&gt;.php</code> returns a function:</p>
+<sample lang="php"><?php
+if (!defined('FUNC_FILE')) die('Illegal file access');
+
+return static function (array $sec): array {
+    $limit = min(8, max(2, intval($sec['count'] ?? 4)));
+    return ['rows' => getEventRows($limit)];
+};</sample>
+<ul>
+  <li><code>$sec</code> holds the stored values of the section as they are. Check each one before use.</li>
+  <li>The keys it returns replace the keys of the fields with the same name.</li>
+  <li>The core reads the file once per request for its type. Here <code>getEventRows()</code> stands for a function of your module.</li>
+  <li>A theme has no provider. Its sections take only the values of their fields.</li>
+</ul>
+
+<h2>The frame</h2>
+<p>A section comes into the page in the frame <code>fragments/section.html</code> of the theme.</p>
+<ul>
+  <li>With <code>"frame": true</code> the frame draws a head with the number of the section, its icon, its title and its lead.</li>
+  <li>The <ui>Anchor</ui> becomes the <code>id</code> of the frame. <ui>On a phone</ui> and <ui>On a desktop</ui> hide it on one kind of screen.</li>
+  <li>A section whose template prints nothing gets no frame and no number.</li>
+  <li><ui>Module content</ui> has no frame on the site. The answer of the module stands as it is.</li>
+</ul>
+
+<h2>Frames that load on a click</h2>
+<p>The sections <ui>Video</ui>, <ui>Map and contacts</ui> and <ui>Embed</ui> show a picture or an icon and the button <ui>Show</ui> first. The frame of the outside server waits in a <code>&lt;template&gt;</code>:</p>
+<sample lang="html"><div class="sl-sec-load" data-sl-sec-load>
+  <button type="button" class="sl-but">{{ _SHOW }}</button>
+  <template><iframe src="{{ point_frame }}" title="{{ title }}"></iframe></template>
+</div></sample>
+<ul>
+  <li>Before the click the browser asks no outside server. YouTube opens in its privacy mode on <code>youtube-nocookie.com</code> and starts at once.</li>
+  <li>The choice is not stored, so the next visit asks for the click again.</li>
+  <li>A video file from <code>uploads/</code> plays from the site itself and needs no click.</li>
+  <li>The script of the core finds <code>data-sl-sec-load</code>, the button and the <code>&lt;template&gt;</code> as its direct children. A theme of your own keeps all three.</li>
+</ul>
+
+<h2>Read next</h2>
+<cards>
+  <card href="/site-builder.html">Place sections on pages in the panel.</card>
+  <card href="/custom-themes.html">The description of a section and a theme of your own.</card>
+  <card href="/creating-modules.html">A module of your own with its sections.</card>
+  <card href="/block-development.html">A file block for the zones of the theme.</card>
+</cards>
