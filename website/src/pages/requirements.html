@@ -23,7 +23,7 @@ keys: php version, mysql version, mariadb, extensions, hosting, system requireme
 <p>SLAED needs no Composer, no Node.js and no command line on the server. A release holds everything the site uses.</p>
 
 <h2>PHP 8.4</h2>
-<p>SLAED uses the language features of PHP 8.4. On an older version the installer stops at its second step. Most hosts let you choose the PHP version per site in their panel.</p>
+<p>SLAED uses the language features of PHP 8.4. On PHP 8.0 to 8.3 the installer stops at its second step. On PHP 7 it shows an error or an empty page. Most hosts let you choose the PHP version per site in their panel.</p>
 <h3>Required extensions</h3>
 <p>The installer does not go on while one of these is missing.</p>
 <table>
@@ -43,11 +43,11 @@ keys: php version, mysql version, mariadb, extensions, hosting, system requireme
   <tbody>
     <tr><td>Sodium</td><td>The site checks the signature of an update in pure PHP. It takes about a tenth of a second per check. On 32-bit PHP this check fails, and the site installs no update.</td></tr>
     <tr><td>Fileinfo</td><td>The upload check tells file types apart by its own rules.</td></tr>
-    <tr><td>Zip</td><td>ZIP archives and backups stay off. The installer shows a warning.</td></tr>
+    <tr><td>Zip</td><td>ZIP archives and backups stay off. Updates from the panel then need Phar and Zlib. The installer shows a warning.</td></tr>
     <tr><td>Zlib</td><td>GZ archives and backups stay off. The installer shows a warning.</td></tr>
   </tbody>
 </table>
-<p>Mail over SMTP with TLS uses OpenSSL. The Sendmail transport needs the PHP function <code>proc_open</code>.</p>
+<p>Mail over SMTP with TLS uses OpenSSL. Sign-in through Google or Microsoft needs it too. The Sendmail transport needs the PHP function <code>proc_open</code>.</p>
 <p>The check of updates, the self-check of the site and the scheduler tasks that call an address open it as a PHP stream. They need <code>allow_url_fopen</code> on, and OpenSSL for HTTPS.</p>
 
 <h2>Database</h2>

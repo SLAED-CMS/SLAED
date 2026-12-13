@@ -6,7 +6,7 @@ description: How SLAED CMS builds a page: setHead(), the content of the module, 
 summary: setHead(), the content of the module, the sections, the zones of blocks, the page template and the layout.
 lead: Every page of the site takes the same path. The module prints only its content, and the core puts the head, the blocks and the frame of the theme around it.
 icon: layers
-keys: page rendering, sethead, setfoot, output buffer, layout, page template, block zones, site builder sections, theme hooks, deferred tasks
+keys: page rendering, sethead, setfoot, output buffer, layout, layout variables, page template, block zones, site builder sections, theme hooks, deferred tasks
 -->
 <h2>The path of a page</h2>
 <ol class="sl-steps">
@@ -33,14 +33,8 @@ keys: page rendering, sethead, setfoot, output buffer, layout, page template, bl
 </ol>
 
 <h2>What setHead() prepares</h2>
-<p>The values of the layout start here. The keys the module passes, such as the title, are on <a href="/core-functions.html#keys-of-sethead">Core functions</a>.</p>
-<ul>
-  <li><b>The head</b>: the title, the description, the canonical address, the tags for social networks and search engines, the RSS channels, the styles and the scripts.</li>
-  <li><b>The login</b>: the menu of a member, or the button and the form for a guest.</li>
-  <li><b>The theme</b>: the menus and the parts from the Site builder, the color scheme, the name, the slogan and the logo of the site.</li>
-  <li><b>Labels</b>: the names of the modules in the language of the visitor, for the menus of the theme.</li>
-</ul>
-<p>Then the core calls <code>getThemeHeadVars()</code> of the theme. A key it returns replaces the value of the core. A module may change a value through <code>$sitevars</code> after <code>setHead()</code>. The full list of keys is on <a href="/custom-themes.html#what-the-layout-gets">Custom themes</a>.</p>
+<p>The values of the layout start here: the tags of the head, the login, the menus, the logo and the names of the modules. The keys the module passes, such as the title, are on <a href="/core-functions.html#keys-of-sethead">Core functions</a>.</p>
+<p>Then the core calls <code>getThemeHeadVars()</code> of the theme, the hook of <a href="/custom-themes.html#data-for-templates">Data for templates</a>. All keys are listed under <a href="#what-the-layout-gets">What the layout gets</a>.</p>
 
 <h2>Sections of the Site builder</h2>
 <p>When the address has a page in the <a href="/site-builder.html">Site builder</a>, <code>setFoot()</code> puts the content of the module into the sections of that page.</p>
@@ -95,12 +89,43 @@ keys: page rendering, sethead, setfoot, output buffer, layout, page template, bl
 {% block content %}
 {{{ content }}}
 {% endblock %}</sample>
-<p>The layout places the zones: <code>blocks_left</code> and <code>blocks_right</code> in the side columns, <code>content</code> in <code>main</code> and <code>blocks_down</code> below it. Aurora keeps the head of the document and the header in <code>partials/site-header.html</code>, and the footer in <code>partials/site-footer.html</code>. Every layout includes both.</p>
+<p>The layout places the zones: <code>blocks_left</code> and <code>blocks_right</code> in the side columns, <code>content</code> in <code>main</code> and <code>blocks_down</code> below it. Aurora keeps the head of the document and the header in <code>partials/site-header.html</code>, and the footer in <code>partials/site-footer.html</code>. The layouts <code>app</code> and <code>home</code> include both, <code>bare</code> includes neither.</p>
 <ul>
   <li>An error 404 shows the page 404 of the Site builder when it has a section. Every other error shows <code>pages/message.html</code>.</li>
   <li>The panel renders <code>pages/admin.html</code> of the theme <code>admin</code>, and <code>pages/login.html</code> for the sign-in.</li>
 </ul>
 <p>The syntax of pages and layouts is on <a href="/templates.html#layouts-and-pages">Templates</a>.</p>
+
+<h2>What the layout gets</h2>
+<p>The page template of the site and its layout get the same values:</p>
+<table>
+  <thead><tr><th>Keys</th><th>What they hold</th></tr></thead>
+  <tbody>
+    <tr><td><code>meta</code>, <code>links</code>, <code>scripts</code></td><td>The tags of the head, the styles and links, the scripts. Printed raw.</td></tr>
+    <tr><td><code>lang</code>, <code>theme</code></td><td>The language of the page in two letters and the name of the theme</td></tr>
+    <tr><td><code>mode</code>, <code>mode_html</code></td><td>The color scheme, <code>light</code>, <code>dark</code> or <code>auto</code>, and its switch, printed raw</td></tr>
+    <tr><td><code>is_still</code></td><td>The visitor has turned motion off</td></tr>
+    <tr><td><code>sound_url</code></td><td>The address of the folder <code>sound/</code> of the theme</td></tr>
+    <tr><td><code>pm_poll</code>, <code>live_note</code></td><td>For a member, the address that counts new private messages and the seconds between two checks</td></tr>
+    <tr><td><code>sitename</code>, <code>slogan</code>, <code>homeurl</code>, <code>logo</code>, <code>logo_w</code>, <code>logo_h</code></td><td>The name, the slogan, the address and the logo of the site from <ui>Preferences</ui></td></tr>
+    <tr><td><code>login</code></td><td>The menu of a member, or the button and the form for a guest. Printed raw.</td></tr>
+    <tr><td><code>head_html</code></td><td>Markup for the head of the page. The core puts the login here too, and a theme may put its own.</td></tr>
+    <tr><td><code>head_cid</code>, <code>head_item</code></td><td>The number of the category of the page and the title of the page</td></tr>
+    <tr><td><code>parts</code>, <code>menus</code></td><td>The parts of the theme and the menus from the <a href="/site-builder.html">Site builder</a>, as arrays</td></tr>
+    <tr><td><code>is_build</code></td><td>The page is open in the Site builder</td></tr>
+    <tr><td><code>license</code></td><td>The license line. Printed raw.</td></tr>
+    <tr><td><code>home</code>, <code>account</code>, <code>forum</code>, <code>news</code>, <code>search</code> and 17 more</td><td>The names of the modules in the language of the visitor, for menus</td></tr>
+    <tr><td><code>content</code>, <code>blocks_left</code>, <code>blocks_right</code>, <code>blocks_down</code></td><td>The content of the page and the <a href="#the-zones-of-blocks">zones of blocks</a>. Printed raw.</td></tr>
+    <tr><td><code>foot_html</code>, <code>debug_html</code>, <code>windows_html</code>, <code>dock_html</code>, <code>build_html</code></td><td>The footer, the debug panel, the windows, the floating menu of the administrator and the editor of the Site builder</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>The keys of <code>getThemeHeadVars()</code> replace those of the core or add new ones. So does a module that sets <code>$sitevars</code> after <code>setHead()</code>.</li>
+  <li>The content and the zones of blocks come later and win over both. <code>getThemeFootVars()</code> runs after them and may replace them too.</li>
+  <li>The keys of the last row come after both hooks. No theme replaces them.</li>
+  <li>Aurora adds <code>season</code>, <code>modul</code>, <code>faqtitle</code>, <code>preload</code> and <code>forumblock</code>, and puts the banner of the module into <code>head_html</code>.</li>
+</ul>
+<p>The page <code>pages/message.html</code> gets a smaller set: the head, the name and the logo of the site, <code>title</code> and <code>message_html</code>. Every key a template of aurora reads is in <a href="/template-reference.html">Template reference</a>.</p>
 
 <h2>Answers without the layout</h2>
 <ul>

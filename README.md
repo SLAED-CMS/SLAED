@@ -11,6 +11,7 @@
 With SLAED CMS you build a website and manage it in the browser, without programming.
 It suits a news site, a community with a forum or a company site.
 See it live: [slaed.net](https://slaed.net) runs on SLAED CMS 8.0.
+Read the documentation: [slaed.info](https://slaed.info).
 
 > [!IMPORTANT]
 > Version 8.0 «Phoenix» is in open alpha testing. Try it on a test site, not on a live one.
@@ -19,7 +20,7 @@ See it live: [slaed.net](https://slaed.net) runs on SLAED CMS 8.0.
 
 1. [Download the alpha](https://slaed.net/slaed-8.0.0.zip), a ZIP of about 68 MB
 2. Check that your hosting has PHP 8.4 or newer and MySQL 8.0.16+ or MariaDB 10.5.2+
-3. Install it as the guide says: [in English](INSTALL.md), [по-русски](INSTALL.ru.md)
+3. Install it as the guide says: [in English](INSTALL.md), [по-русски](INSTALL.ru.md), or [step by step](https://slaed.info/installation.html)
 
 Questions go to the [forum](https://slaed.net/forum) (RU) and to [GitHub Discussions](https://github.com/SLAED-CMS/SLAED/discussions) (EN).
 
@@ -378,6 +379,10 @@ release ships.
 ---
 
 ## Documentation
+
+The documentation is on **[slaed.info](https://slaed.info)**: installation, the admin panel, content, modules, themes and
+the REST API. Its sources are in [website/src/pages](website/src/pages). The files below describe the code for those who
+work on it.
 
 | Document | Description |
 |----------|-------------|

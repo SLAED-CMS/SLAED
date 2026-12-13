@@ -7,19 +7,21 @@ summary: The built-in analytics: visitors, sources, sessions, bots and the table
 lead: The section Statistics is web analytics built into the site. It shows how many people come, where from and how they read, with no outside script and no load on the database.
 icon: graph-up
 keys: web analytics, visitor statistics, traffic sources, referrers, bots, crawlers, ai bots, google analytics alternative, privacy friendly analytics
+access: full
 -->
-<p>The section is open only to an administrator with full access. It counts from the files of the counter in <code>storage/counter</code>. It keeps no log of single visitors, their IP addresses or what they searched for.</p>
+<p>The section counts from the files of the counter in <code>storage/counter/</code>. It keeps numbers, not a log of single visitors or of what they searched for. Two files hold the visitors of the running day, so that each counts once: <code>ips.log</code> their IP addresses and <code>user.log</code> the nicknames of signed-in users. The first visit of the next day deletes both. See <a href="/personal-data.html">Personal data</a>.</p>
 
 <h2>Choose a month</h2>
 <p>The page shows one month, the current one first. Choose another in three ways:</p>
 <ul>
-  <li>the list <ui>Show statistics for</ui> above the tabs;</li>
+  <li>the list <ui>Show statistics for</ui> under the tabs;</li>
   <li>the arrows <b>‹ ›</b> in the head of the cockpit;</li>
   <li>a click on a bar of <ui>Statistics archive</ui>.</li>
 </ul>
 <p>The browser button Back returns to the month before.</p>
 
 <h2>The cockpit</h2>
+<shot name="statistics" alt="The section Statistics: four gauges around the dial of the day, five figures below them, and the archive with a bar for each of three months">The cockpit and the archive of a test site. The numbers are samples.</shot>
 <p>Four gauges count the month:</p>
 <table>
   <thead><tr><th>Gauge</th><th>Share of</th></tr></thead>
@@ -46,6 +48,7 @@ keys: web analytics, visitor statistics, traffic sources, referrers, bots, crawl
 <p>The current month updates itself with the interval <a href="/configuration.html#lists-and-live-blocks">Live blocks of the panel</a>, 10 seconds by default. The mark in the head of a window pauses it.</p>
 
 <h2>The windows</h2>
+<shot name="statistics-traffic" alt="The window of the traffic with four counters and a bar for every day of the month, next to the lists of sources and countries">The traffic of a month with its sources and countries. The numbers are samples.</shot>
 <table>
   <thead><tr><th>Window</th><th>What it shows</th></tr></thead>
   <tbody>
@@ -69,6 +72,7 @@ keys: web analytics, visitor statistics, traffic sources, referrers, bots, crawl
   <tbody>
     <tr><td><ui>Unique</ui></td><td>Different IP addresses of the day, robots included</td></tr>
     <tr><td><ui>Hits</ui></td><td>All pages loaded</td></tr>
+    <tr><td><ui>Home</ui></td><td>Views of the home page</td></tr>
     <tr><td><ui>Referrers</ui></td><td>Visitors who came by a link from another site</td></tr>
     <tr><td><ui>Crawlers</ui></td><td>Robots of all kinds, each address once a day</td></tr>
     <tr><td><ui>Audience</ui></td><td>Visitors who came on their own: unique without referers and crawlers</td></tr>

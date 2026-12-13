@@ -140,6 +140,7 @@ foreach ($list as $node) {
 }</sample>
 <ul>
   <li><code>type</code> lists the names of types, or is empty for all types. <code>mode</code> is <code>last</code> for the newest, or <code>home</code> for the materials marked for the home page.</li>
+  <li><code>limit</code> is the number of materials. It never gives more than <ui>Materials per page</ui> of any type it reads.</li>
   <li>A type is read only when <ui>Blocks</ui> is on among its <ui>Integrations</ui>.</li>
   <li>The reader applies the rights of the visitor: unpublished materials, closed categories and other languages never come back.</li>
   <li>The second argument names the caller in the log, if the read fails.</li>
@@ -162,10 +163,11 @@ foreach ($list as $node) {
 </table>
 <ul>
   <li>A value the list does not take answers 400, such as an unknown sort, a letter without the index or <code>archive</code> outside events.</li>
+  <li>A type with the extension <code>event</code> answers 400 to <code>order</code> and <code>dir</code>. Its list always goes by the start of the events.</li>
   <li>A page past the last one answers 404, and so does a category the type lacks or the visitor may not open.</li>
   <li>The sort and the direction the type has by default redirect with 301 to the address without them.</li>
   <li>The list of a support desk answers 403 to a guest.</li>
-  <li>The view a visitor picks stays in the cookie <code>view-&lt;name&gt;</code> for a year.</li>
+  <li>The view a visitor picks stays in the cookie <code>slaed-view-&lt;name&gt;</code> for a year.</li>
 </ul>
 <h3>What search engines get</h3>
 <table>

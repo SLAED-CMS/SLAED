@@ -7,6 +7,7 @@ summary: A ladder of groups earned with points, special groups, ranks, colors an
 lead: Groups give users a rank and a color and can open modules and categories to some of them. Users climb a ladder of groups with points, or you put them into special groups.
 icon: award
 keys: user groups, ranks, reputation, points, karma, gamification, special group, moderators group, badges
+access: full
 -->
 <h2>Two kinds of groups</h2>
 <ul>
@@ -23,7 +24,6 @@ keys: user groups, ranks, reputation, points, karma, gamification, special group
   <li>a category, on its tab <ui>Access</ui>;</li>
   <li>a content type, with <ui>Who may submit</ui> and <ui>Publish without review</ui>.</li>
 </ul>
-<p>The section is open only to an administrator with full access.</p>
 
 <h2>The list of groups</h2>
 <p>The tab <ui>Home</ui> shows two lists: <ui>Points ladder</ui> by threshold and <ui>Special groups</ui> by size. Each row shows the threshold, the rank, the name in its color and a link to the members.</p>
@@ -54,10 +54,16 @@ keys: user groups, ranks, reputation, points, karma, gamification, special group
   <li><ui>Limit</ui>: how many rewards one user gets in the period.</li>
 </ul>
 <p>Period and limit go together: both 0 for no limit, or both above 0.</p>
+<p>These are the numbers after the installation. A limit counts for a period of one day:</p>
 <table>
-  <thead><tr><th>Actions that earn points</th></tr></thead>
+  <thead><tr><th>Action</th><th>Points</th><th>Limit</th></tr></thead>
   <tbody>
-    <tr><td>Publication of a material or a topic · Comment or reply · Counted view · Counted download · Counted visit of an external link · Vote in a poll · Adding to favorites · Message or request · Recommendation of the site · Registration · Counted login · Confirmed useful report · Completed moderator action</td></tr>
+    <tr><td><ui>Publication of a material or a topic</ui></td><td>10</td><td>10</td></tr>
+    <tr><td><ui>Comment or reply</ui></td><td>5</td><td>30</td></tr>
+    <tr><td><ui>Counted download</ui></td><td>3</td><td>20</td></tr>
+    <tr><td><ui>Vote in a poll</ui></td><td>3</td><td>10</td></tr>
+    <tr><td><ui>Confirmed useful report</ui></td><td>3</td><td>5</td></tr>
+    <tr><td><ui>Counted view</ui>, <ui>Counted visit of an external link</ui>, <ui>Adding to favorites</ui>, <ui>Message or request</ui>, <ui>Recommendation of the site</ui>, <ui>Registration</ui>, <ui>Counted login</ui>, <ui>Completed moderator action</ui></td><td>0</td><td>Set with the points</td></tr>
   </tbody>
 </table>
 <h3>When points come and go</h3>

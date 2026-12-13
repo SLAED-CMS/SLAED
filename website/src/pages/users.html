@@ -6,7 +6,7 @@ description: Manage user accounts in SLAED CMS: search and filter, add users, po
 summary: Accounts, registration, avatars, points, warnings and sign-in with Google or Microsoft.
 lead: The section Users keeps the accounts of the people of your site. It also sets the rules of registration, sign-in, profiles and avatars.
 icon: people
-keys: user management, members, registration, sign up, activation, avatar, points, warnings, ban, oauth, google login, microsoft login, delete inactive users
+keys: user management, members, registration, sign up, activation, forgot password, reset password, lost password, avatar, points, warnings, ban, oauth, google login, microsoft login, delete inactive users
 -->
 <h2>The list of users</h2>
 <p>The tab <ui>Home</ui> lists every registered user with the <ui>Nickname</ui>, the IP address, the e-mail and the date of registration. The icon <b>(i)</b> before a nickname shows more: the last visit, the special group, the site, the points.</p>
@@ -24,7 +24,7 @@ keys: user management, members, registration, sign up, activation, avatar, point
 <p>With a whole page marked, <ui>Mark all</ui> above the table marks every row of the current search. The action then runs in portions of 100 rows. <ui>Pause</ui> stops and resumes it.</p>
 <note kind="tip" title="Clean up abandoned accounts">Choose <ui>Undeliverable</ui> for the e-mail, more than 5 years for <ui>Last visit</ui> and no <ui>Contribution</ui>. Mark all rows and choose deleting.</note>
 <h3>What deleting removes</h3>
-<p>The account, its favorites, its sign-in links with other services, the address of its profile and its uploaded avatar. Comments stay on the site without the name of the author. Private messages leave the folders of the deleted user. The other side keeps them.</p>
+<p>The account, its favorites, its sign-in links with other services, the address of its profile and its uploaded avatar. Comments stay on the site without the name of the author. Private messages leave the folders of the deleted user. The other side keeps them. The full list is on <a href="/personal-data.html#when-you-delete-a-user">Personal data</a>.</p>
 <h3>Actions of a row</h3>
 <ul>
   <li><ui>Full editing</ui> opens the form of the user. The key <kbd>E</kbd> on a row does the same.</li>
@@ -90,6 +90,16 @@ keys: user management, members, registration, sign up, activation, avatar, point
 <p>An old avatar is deleted from the disk when a user uploads a new one, picks a ready one or is deleted.</p>
 <p>The number of rows on a page of the lists is set in <ui>Preferences</ui> of the site. <a href="/configuration.html#lists-and-live-blocks">Lists and live blocks</a></p>
 
+<h2>A forgotten password</h2>
+<p>Users reset their password themselves. The link <ui>Lost your password?</ui> on the sign-in form opens <ui>Password recovery</ui>. The user enters the e-mail of the account and gets a letter with a link. The link opens a form for a new password.</p>
+<ul>
+  <li>The link works for one to two hours. A new password ends it at once.</li>
+  <li>The site gives the same answer for every address, so nobody learns who has an account.</li>
+  <li>One e-mail gets at most 3 letters an hour. One IP address may ask 10 times an hour.</li>
+  <li>The letter goes through the queue of <a href="/mail.html#the-queue">Mail</a>. When it does not come, see <a href="/troubleshooting.html#mail">Mail and background jobs</a>.</li>
+</ul>
+<p>You can also set a password yourself. Open the user with <ui>Full editing</ui>, type the new password twice and send it with the letter of the window <ui>Notice</ui>.</p>
+
 <h2>Sign in with Google or Microsoft</h2>
 <p>Visitors can sign in and register with their Google or Microsoft account. The site never gets the password of the mail account. The buttons <ui>Sign in via</ui> show up on their own when at least one service is set up. Only an administrator with full access sets them up, in <ui>Security</ui> on the tab <b>OAuth</b>. <a href="/security.html">Security</a></p>
 <ul>
@@ -114,4 +124,4 @@ keys: user management, members, registration, sign up, activation, avatar, point
   <li>A signed-in member sees the window <ui>Your place</ui>: their place, their points and the points they need for the next group.</li>
 </ul>
 <p>The addresses <code>/users/rules</code> and <code>/users/stats</code> open the page with that window open.</p>
-<p>The ladder comes from <a href="/user-groups.html">User groups</a>. With <ui>Enable counting of user points?</ui> off, the page hides the points and the windows <ui>Rules</ui> and <ui>Your place</ui>. The ladder goes too. <ui>Group</ui> and the view <ui>Steps</ui> disappear, and <ui>Statistics</ui> counts only the special groups. Only a special group gives a member a rank and a color. A page holds as many members as <ui>Entries per page of the site</ui> in <a href="/configuration.html#lists-and-live-blocks">Configuration</a>.</p>
+<p>The ladder comes from <a href="/user-groups.html">User groups</a>. With <ui>Enable counting of user points?</ui> off, the page hides the points and the windows <ui>Rules</ui> and <ui>Your place</ui>. The ladder goes too. <ui>Group</ui> and the view <ui>Steps</ui> disappear, and <ui>Statistics</ui> counts only the special groups. Only a special group gives a member a rank and a color. A page holds as many members as <ui>Entries per page of the site</ui> in <a href="/configuration.html#lists-and-live-blocks">Preferences</a>.</p>

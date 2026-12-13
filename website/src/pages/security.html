@@ -7,6 +7,7 @@ summary: Bans, panel access by IP, a second password, OAuth keys, attack protect
 lead: The section Security bans visitors, locks the panel, keeps the keys of sign-in through Google and Microsoft and sets the protection against attacks and spam.
 icon: shield-lock
 keys: security settings, ban ip, block user, cidr, admin ip whitelist, http authentication, oauth setup, google client id, microsoft entra, captcha, altcha, brute force, rename admin.php
+access: full
 -->
 <h2>What works without settings</h2>
 <ul>
@@ -16,7 +17,7 @@ keys: security settings, ban ip, block user, cidr, admin ip whitelist, http auth
   <li><b>Request check.</b> A request with clear signs of an attack, such as <code>../</code>, <code>&lt;script</code> or <code>php://</code>, is stopped. Words like <code>SELECT</code> only leave a line in the attack log.</li>
   <li><b>Directory protection.</b> The job <code>selfcheck</code> checks every hour that only <code>public/</code> is open to the web. <a href="/web-server.html#check-the-result">Check the result</a></li>
 </ul>
-<p>The section has the tabs <ui>Blocking</ui>, <ui>Access</ui>, <b>OAuth</b> and <ui>Preferences</ui>. It is open only to an administrator with full access.</p>
+<p>The section has the tabs <ui>Blocking</ui>, <ui>Access</ui>, <b>OAuth</b> and <ui>Preferences</ui>.</p>
 
 <h2>Blocking</h2>
 <p>A ban closes the whole site to a visitor. They see <ui>You are not allowed to access the site!</ui>, the time left and the reason. The tab has two lists, <ui>IP addresses</ui> and <ui>Users</ui>, each with its form below.</p>
@@ -47,7 +48,7 @@ keys: security settings, ban ip, block user, cidr, admin ip whitelist, http auth
   <li>to remove the second lock, write <code>'login' => ''</code> and <code>'password' => ''</code>;</li>
   <li>to remove the IP lock, write <code>'admin_ip' => ''</code>.</li>
 </ul>
-<p>Then delete <code>config/local.php</code>. It is a compiled cache of the settings, and the site builds it again.</p>
+<p>Then <a href="/architecture.html#settings">delete <code>config/local.php</code></a>.</p>
 
 <h2>Sign-in with Google and Microsoft</h2>
 <p>The tab <b>OAuth</b> holds the switches and the keys. The keys are stored in <code>config/oauth.php</code> and never reach the logs.</p>
@@ -81,7 +82,7 @@ keys: security settings, ban ip, block user, cidr, admin ip whitelist, http auth
 <ul>
   <li><ui>PHP error messages</ui>: keep <ui>No</ui> on a live site. An error text reveals paths and the build of the site.</li>
   <li><ui>Name of the administration panel file</ui>: a new name for <code>admin.php</code> without <code>.php</code>. The site renames the file itself. Bots that scan for panels no longer find it.</li>
-  <li><ui>Administrator session idle limit, in minutes</ui>: 60 by default. Two minutes before the end the panel offers <ui>Extend the session</ui>.</li>
+  <li><ui>Administrator session idle limit, in minutes</ui>: 60 by default. When <code>session.gc_maxlifetime</code> of PHP is shorter, that time counts. In a default PHP it is 24 minutes. The hint under the field shows the limit in effect. Two minutes before the end the panel offers <ui>Extend the session</ui>.</li>
   <li><ui>Regenerate site secret key</ui>: a new master secret. All open forms stop working, so reload them.</li>
 </ul>
 <h3>Attack protection</h3>
@@ -104,5 +105,14 @@ keys: security settings, ban ip, block user, cidr, admin ip whitelist, http auth
     <tr><td><ui>Challenge lifetime (seconds)</ui></td><td>600 by default. A form open longer is sent again.</td></tr>
   </tbody>
 </table>
-<note kind="info" title="Content-Security-Policy">The captcha loads its worker from your own domain, so a strict policy like <code>default-src 'self'</code> needs nothing more. Only if your policy sets <code>worker-src</code>, add <code>'self'</code> to it.</note>
+<p>After 30 wrong solutions from one IP address the captcha refuses every solution from it. The block ends when the challenge lifetime has passed.</p>
 <p>The folder <code>storage/captcha</code> must be writable. The window <ui>Captcha</ui> warns when it is not.</p>
+
+<h2>Content-Security-Policy</h2>
+<p>The site sends no such header with its pages. You can add one in the web server. The pages use inline scripts and styles, so <code>default-src 'self'</code> alone breaks them. This policy fits the pages a guest sees:</p>
+<sample lang="text">default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:</sample>
+<ul>
+  <li>The captcha loads its worker from your own domain. Only if your policy sets <code>worker-src</code>, add <code>'self'</code> to it.</li>
+  <li>Videos, maps and pictures from other sites need the addresses of those sites in the policy.</li>
+  <li>Test the panel and its editor with the policy before you use it on a live site.</li>
+</ul>

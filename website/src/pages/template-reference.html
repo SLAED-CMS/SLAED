@@ -6,6 +6,7 @@ description: Every template of the aurora theme of SLAED CMS with the keys it re
 summary: Every template of aurora: the keys it reads, the keys it prints raw and the templates it uses.
 lead: The tables of this page are read from the files of aurora at each build of the documentation. They show what the templates of the release read.
 icon: journal-code
+rank: low
 keys: template reference, aurora templates, template keys, raw keys, layouts, pages, partials, fragments, sections, theme development
 -->
 <h2>How to read the tables</h2>
@@ -17,7 +18,7 @@ keys: template reference, aurora templates, template keys, raw keys, layouts, pa
   <li>A key that leads to a longer one is not repeated: <code>parts.social</code> stands for <code>parts</code> too. Language constants are not listed.</li>
   <li><code>root</code> is the one key the engine gives every template. See <a href="/templates.html#output">Output</a>.</li>
 </ul>
-<p>PHP may pass a template more keys than it reads. How PHP passes them is on <a href="/template-api.html">Template API</a>, and what every layout gets is on <a href="/custom-themes.html#what-the-layout-gets">Custom themes</a>.</p>
+<p>PHP may pass a template more keys than it reads. How PHP passes them is on <a href="/template-api.html">Template API</a>, and what every layout gets is on <a href="/page-rendering.html#what-the-layout-gets">Page rendering</a>.</p>
 
 <h2>Layouts</h2>
 <p>The frames of pages. A page names its layout in its first line.</p>

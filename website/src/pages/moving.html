@@ -1,0 +1,126 @@
+<!--
+title: Move or restore a site
+nav: Moving a site
+head: Move a SLAED CMS site to another server or domain
+description: Move a SLAED CMS site to a new server or domain: what to copy, which two files to change, how to make a test copy and how to restore a site.
+summary: What to copy, a new server, a new domain, a test copy, and a site restored from a backup.
+lead: A SLAED site is one folder and one database. Copy both, tell the site its new database and its new address, and it works again.
+icon: truck
+keys: migrate, migration, move site, transfer, change domain, new domain, new hosting, change host, clone, staging, test copy, restore site, backup of files, config/db.php, homeurl
+-->
+<h2>What a site consists of</h2>
+<table>
+  <thead><tr><th>Part</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td>The database</td><td>Accounts, materials, comments, the forum, blocks and messages</td></tr>
+    <tr><td><code>config/</code></td><td>The settings, the password of the database and the secret key of the site</td></tr>
+    <tr><td><code>uploads/</code></td><td>Every file that users and administrators uploaded</td></tr>
+    <tr><td><code>storage/</code></td><td>Backups of the database, logs, statistics, the draft and the history of the Site builder, and the GeoIP databases</td></tr>
+    <tr><td><code>public/</code></td><td>The panel under its own name, your themes, <code>.htaccess</code> and <code>robots.txt</code></td></tr>
+    <tr><td>The other folders</td><td>The code of the system, your own modules and blocks</td></tr>
+  </tbody>
+</table>
+<p>The simplest way is to copy the whole folder of the project. Only <code>storage/cache/</code> may stay behind, because the site builds it again.</p>
+<note kind="warn" title="The scheduler backs up the database only">The job <code>dbbackup</code> does not copy files. Copy the folder yourself or use the backups of your hosting.</note>
+
+<h2>Move to another server</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Prepare the new server</h3>
+    <p>Check the <a href="/requirements.html">requirements</a>, set the <a href="/web-server.html">document root</a> and create an empty database with the character set <code>utf8mb4</code>.</p>
+  </li>
+  <li>
+    <h3>Close the old site</h3>
+    <p>Turn on <ui>Close the site for maintenance?</ui> in <ui>Preferences › General</ui>. Nobody writes to the site while you copy it. The setting moves with the files, so the new site stays closed until you open it.</p>
+  </li>
+  <li>
+    <h3>Copy the database</h3>
+    <p>Export it with phpMyAdmin or on the command line. You can also press <ui>Run</ui> at the job <b>Database backup</b> in the <a href="/scheduler.html#database-backups">Scheduler</a> and take the file from <code>storage/backup/</code>.</p>
+    <sample lang="bash">
+# On the old server
+mysqldump --single-transaction --default-character-set=utf8mb4 -u USER -p DATABASE > site.sql
+
+# On the new server, into the empty database
+mysql --default-character-set=utf8mb4 -u USER -p DATABASE < site.sql
+    </sample>
+  </li>
+  <li>
+    <h3>Copy the files</h3>
+    <p>Take the whole folder of the project. Files such as <code>.htaccess</code> begin with a dot, and some FTP clients hide them. Turn on the view of hidden files first.</p>
+  </li>
+  <li>
+    <h3>Tell the site its new database</h3>
+    <p>Open <code>config/db.php</code> on the new server and change four lines. The prefix and the other lines stay as they are.</p>
+    <sample lang="php">
+'host' => 'localhost',
+'uname' => 'new_user',
+'pass' => 'new_password',
+'name' => 'new_database',
+    </sample>
+  </li>
+  <li>
+    <h3>Delete <code>config/local.php</code></h3>
+    <p>This file is a <a href="/architecture.html#settings">compiled copy of the settings</a> and still holds the old database. The site builds it again on the next request.</p>
+  </li>
+  <li>
+    <h3>Let PHP write</h3>
+    <p>PHP must be able to create files in <code>config/</code>, <code>storage/</code> and <code>uploads/</code>. See <a href="/web-server.html#permissions">Permissions</a>.</p>
+  </li>
+  <li>
+    <h3>Open the new site</h3>
+    <p>Point the domain at the new server. Its certificate must be there too when the site uses HTTPS. Sign in to the panel at the same address as before, look around and turn off <ui>Close the site for maintenance?</ui>.</p>
+  </li>
+</ol>
+<p>Then set up three things that do not move with the files:</p>
+<ul>
+  <li><b>Cron.</b> Add the <a href="/scheduler.html#set-up-a-real-cron">line of the scheduler</a> to the new server and remove it from the old one.</li>
+  <li><b>Mail.</b> Send a <a href="/mail.html#test-it">test letter</a>. A new server may send mail in another way.</li>
+  <li><b>Folder protection.</b> Open <code>/config/db.php</code> in the browser. You must see the page Not found. <a href="/web-server.html#check-the-result">Check the result</a></li>
+</ul>
+
+<h2 id="domain">Change the domain</h2>
+<p>The site knows its address from the field <ui>Site URL</ui> in <ui>Preferences › General</ui>. In the files it is the line <code>homeurl</code> of <code>config/global.php</code>. The address goes into letters, the sitemap and canonical links, and it decides which cookies a browser keeps.</p>
+<p>While the old domain still opens the site, change the field in the panel and save. Then open the site at the new domain and sign in again.</p>
+<p>When only the new domain opens the site, change the line on the server:</p>
+<sample lang="php">
+'homeurl' => 'https://new.example.com',
+</sample>
+<p>Write the address with its scheme and without a slash at the end. Then delete <code>config/local.php</code>.</p>
+<note kind="danger" title="Do not leave the old address">Members cannot stay signed in, because a browser refuses a cookie of another domain. With <code>https</code> in the address and a site opened over <code>http</code>, the panel forgets you too. With <ui>Single site domain (redirect www to main)?</ui> on, the site sends everyone to the old domain.</note>
+<h3>Texts that keep the old address</h3>
+<table>
+  <thead><tr><th>Where</th><th>What to change</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Mail › Transport</ui></td><td>The signature in <ui>Main mail template</ui></td></tr>
+    <tr><td><a href="/feedback.html">Feedback</a></td><td>The text <ui>Contact information</ui></td></tr>
+    <tr><td><ui>Site builder › Theme</ui></td><td>The field <ui>Site</ui> of the part <ui>Contacts</ui></td></tr>
+    <tr><td>Google and Microsoft</td><td>The <a href="/security.html#sign-in-with-google-and-microsoft">return address</a> of the sign-in in their consoles</td></tr>
+    <tr><td><code>robots.txt</code> and <code>sitemap.xml</code></td><td>Press <ui>Run</ui> at the job <b>Sitemap</b> of the scheduler. It writes the new address into both.</td></tr>
+    <tr><td>Materials and blocks</td><td>Links typed with the full old address</td></tr>
+  </tbody>
+</table>
+<h3>Keep the old domain alive</h3>
+<p>Let the old domain open the same site and turn on <ui>Single site domain (redirect www to main)?</ui> in <ui>Preferences › SEO</ui>. The site then answers every old address with a redirect 301 to the same page of the new domain. Search engines and bookmarks follow it.</p>
+
+<h2>Make a test copy</h2>
+<p>A copy is the safe place to try an update, a theme or a module. Give it an address, a folder and a database of its own. Copy the site as above and change <code>config/db.php</code> and <code>homeurl</code>.</p>
+<p>Then change two more lines before anybody opens the copy:</p>
+<ul>
+  <li><b>No letters.</b> In <code>config/scheduler.php</code> write <code>'active' => '0'</code> in the jobs <code>maildrain</code> and <code>newsletter</code>. Otherwise the copy sends the letters that wait in the queue of the real site.</li>
+  <li><b>No visitors.</b> In <code>config/global.php</code> write <code>'close' => '1'</code>. Visitors and search engines get the code 503, and you see the copy after you sign in to its panel.</li>
+</ul>
+<p>Delete <code>config/local.php</code> after the edits. The update service sees the copy as a site of its own, because its address differs.</p>
+
+<h2>Restore a site</h2>
+<table>
+  <thead><tr><th>What happened</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>An update failed</td><td><a href="/upgrade.html#rollback">Roll back</a>. The site does it by itself or with the rescue code.</td></tr>
+    <tr><td>Data was deleted by mistake</td><td>Load the last <a href="/scheduler.html#restore-a-backup">backup of the database</a>. Everything written after it is lost.</td></tr>
+    <tr><td>Files are damaged or gone</td><td>Unpack the archive of the same version and upload everything except <code>config/</code> and <code>public/robots.txt</code>. Then follow <a href="/upgrade.html#update-by-hand">Update by hand</a> for the file of the panel and the installer.</td></tr>
+    <tr><td>The whole server is gone</td><td>Copy your files and your database to a new server as described above.</td></tr>
+    <tr><td>The site was hacked</td><td><a href="/upgrade.html#compare-files">Compare the files</a> and delete foreign PHP files. Change the passwords of the administrators and of the database. Then use <ui>Regenerate site secret key</ui> in <ui>Security</ui>.</td></tr>
+  </tbody>
+</table>
+<p>The files and the database must be of the same version. With newer files the site answers 503 until you open the panel and press <ui>Apply database steps</ui>.</p>
+<p>Keep at least one copy of the database, <code>config/</code> and <code>uploads/</code> outside the server. A backup on the same disk is lost together with the site.</p>

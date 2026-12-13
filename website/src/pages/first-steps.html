@@ -14,11 +14,11 @@ keys: after install, admin panel address, sign in, login, site name, time zone, 
 <p>Open the address and enter your <ui>Nickname</ui> and <ui>Password</ui>. Then press <ui>Sign in</ui>.</p>
 <p>Administrators and users of the site are separate accounts. In the installer you could also create an account on the site with the same nickname and password. Then the same pair signs you in on the site too.</p>
 <h3>Lost the address of the panel?</h3>
-<p>Open the folder <code>public/</code> on the server with an FTP client or the file manager of your hosting. The panel is the PHP file next to <code>index.php</code> and <code>update.php</code>.</p>
+<p>Open the folder <code>public/</code> on the server with an FTP client or the file manager of your hosting. The panel is the PHP file next to <code>index.php</code>.</p>
 <p>After five failed attempts with one nickname the panel closes the login from your address for 15 minutes. It answers <ui>Too many failed attempts. Please try again in 15 minutes.</ui></p>
 
 <h2>Look around the panel</h2>
-<p>The home page of the panel shows the state of the site. The menu on the left has three groups:</p>
+<p>The home page of the panel shows the state of the site and a card for every section. Inside a section the same list stands in the menu on the left. It has three groups:</p>
 <ul>
   <li><ui>Administrator</ui> holds the system sections, such as <ui>Preferences</ui>, <ui>Site builder</ui> and <ui>Security</ui>.</li>
   <li><ui>Modules</ui> holds the modules of the site, such as the forum and the search.</li>
@@ -53,7 +53,7 @@ keys: after install, admin panel address, sign in, login, site name, time zone, 
 <ol class="sl-steps">
   <li><p>In the menu of the panel open <ui>Content types › News</ui>.</p></li>
   <li><p>Press <ui>Add</ui>.</p></li>
-  <li><p>Write a title, a short intro for the list and the full text. The editor has headings, lists, links and pictures.</p></li>
+  <li><p>Write a title, a short intro for the list and the full text. The text is Markdown: <code>**bold**</code>, <code>## Heading</code>, <code>- item</code>. You prefer buttons for this? Choose the editor TOAST UI in <ui>Options › Editor</ui>.</p></li>
   <li><p>Next to <ui>Save</ui>, choose the state <ui>Published</ui> and save. The default state is <ui>Draft</ui>, which only moderators see.</p></li>
 </ol>
 <p>Rubrics of the sections are in <ui>Categories</ui>. Rename the ready ones, delete them or add your own. <a href="/writing.html">How to format a text</a></p>
@@ -70,6 +70,7 @@ keys: after install, admin panel address, sign in, login, site name, time zone, 
 <p>Until the first backup of the database exists, the panel reminds you about it.</p>
 
 <h2>Keep or delete the sample content</h2>
+<shot name="site-home" alt="The home page of a new site: the header with the menu and the search, a list of news, and the side blocks with the languages and the navigation">The home page of a new site right after the installation.</shot>
 <p>The installer filled the site with content, so you can see how it works:</p>
 <ul>
   <li><a href="/ready-types.html">16 content types</a>, from news and files to a gallery and jobs;</li>

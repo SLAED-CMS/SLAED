@@ -115,75 +115,17 @@ switch ($op) {
 define('_NOTES', 'Notes');
 define('_NOTES_SHOW', 'Show the notes to guests?');</sample>
 <ul>
-  <li>A constant starts with <code>_</code>, is written in capitals and is 2 to 18 characters long.</li>
+  <li>A constant starts with <code>_</code> and is written in capitals. Keep it up to 18 characters long.</li>
   <li>The constants of a module start with its name, such as <code>_NOTES_</code>. Words such as <code>_YES</code>, <code>_NO</code> and <code>_SAVE</code> already exist in the core: use them.</li>
   <li>A template prints a constant of up to 12 characters, such as <code>{{ _NOTES }}</code>.</li>
+  <li>The owner of a site may change any text in the <a href="/language-editor.html">Language editor</a>.</li>
   <li>The menu names a new module by the constant <code>_</code> plus its folder in capitals, <code>_NOTES</code> here. Define it in both <code>lang/</code> and <code>admin/lang/</code>.</li>
 </ul>
 <note kind="warn" title="Ship all six languages">The site reads one file: the one of the language of the visitor, or the one of its default language when that file is missing. A constant the file does not define stops the page with an error. Ship <code>de</code>, <code>en</code>, <code>fr</code>, <code>pl</code>, <code>ru</code> and <code>uk</code>.</note>
 
 <h2>The section of the panel</h2>
-<p>The panel includes <code>modules/notes/admin/index.php</code> for an administrator with full access or with the rights to the module. This section saves one setting and shows the help:</p>
-<sample lang="php"><?php
-if (!defined('ADMIN_FILE') || !is_admin_modul('notes')) die('Illegal file access');
-
-function notes(): void {
-    global $afile, $conf, $tpl;
-    setHead();
-    $cont = getTplAdminTabs([
-        'ops' => ['name=notes', 'name=notes&op=info'],
-        'tabs' => [_PREFERENCES, _MANUAL],
-    ]);
-    $rows = [[
-        'label_html' => _NOTES_SHOW,
-        'label_id' => $labid = getFieldIds('', 'show')['label'],
-        'field_html' => getTplRadioGroup(['labelledby' => $labid,
-            'name' => 'show',
-            'value' => (string)($conf['notes']['show'] ?? '1'),
-            'options' => [
-                ['value' => '1', 'label' => _YES],
-                ['value' => '0', 'label' => _NO],
-            ],
-        ]),
-    ]];
-    $body = $tpl->getHtmlPart('form', [
-        'action_url' => $afile.'.php?name=notes&op=save',
-        'hidden' => [['nameattr' => 'token', 'valueattr' => getSiteToken('notes')]],
-        'content_html' => $tpl->getHtmlFrag('pane', ['icon' => 'sliders', 'title' => _GENPREF,
-            'content_html' => $tpl->getHtmlPart('div', ['rows' => $rows])]),
-        'submit_label' => _SAVE,
-    ]);
-    echo $cont.$tpl->getHtmlPart('box', ['content_html' => $body]);
-    setFoot();
-}
-
-function save(): void {
-    global $afile;
-    $warn = !checkAdminPost('notes');
-    if (!$warn) $warn = !setConfigFile('notes.php', ['show' => getVar('post', 'show', 'num', 0)]);
-    setRedirect($afile.'.php?name=notes', false, 302, $warn ? _ERROR : _SUCCSAVE, $warn);
-}
-
-function info(): void {
-    setTplAdminInfoPage([
-        'ops' => ['name=notes', 'name=notes&op=info'],
-        'tabs' => [_PREFERENCES, _MANUAL],
-    ]);
-}
-
-switch ($op) {
-    default: notes(); break;
-    case 'save': save(); break;
-    case 'info': info(); break;
-}</sample>
-<ul>
-  <li><code>getTplAdminTabs()</code> draws the tabs on top of the section.</li>
-  <li>The form carries a token of the scope <code>notes</code>. <code>checkAdminPost('notes')</code> accepts only a POST with that token and writes the action to the log of the panel.</li>
-  <li><code>setRedirect()</code> returns to the section and shows the message.</li>
-  <li><code>setTplAdminInfoPage()</code> shows <code>admin/info/&lt;code&gt;.md</code> in the language of the panel, and <code>admin/info/en.md</code> when that language has no file.</li>
-  <li>The menu of the module in the panel offers <ui>Help</ui>, which opens <code>op=info</code>. It offers <ui>Preferences</ui> only when <code>config/notes.php</code> exists and the section has the operation <code>config</code>.</li>
-</ul>
-<p>More helpers of the panel are on <a href="/admin-api.html">Admin API</a>.</p>
+<p>The panel includes <code>modules/notes/admin/index.php</code> for an administrator with full access or with the rights to the module. The file draws its tabs, lists and forms with the builders of the panel. <a href="/admin-api.html#a-small-section">A small section</a> with one setting, its save and its help is on Admin API, ready to copy.</p>
+<p>The menu of the module in the panel offers <ui>Help</ui>, which opens <code>op=info</code>. It offers <ui>Preferences</ui> only when <code>config/notes.php</code> exists and the section has the operation <code>config</code>.</p>
 
 <h2>Settings</h2>
 <p><code>setConfigFile('notes.php', $data)</code> writes <code>config/notes.php</code> and rebuilds the cache of the settings. The module reads them as <code>$conf['notes']</code>.</p>

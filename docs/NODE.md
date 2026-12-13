@@ -8,6 +8,9 @@ subsystems it uses: points (`Point`, [POINTS.md](POINTS.md)), rating (`Rating`, 
 extra fields (`Field`) and RSS/Atom loading (`Feed`) are independent global classes that serve Node and the
 remaining modules alike.
 
+The guide for owners of sites is https://slaed.info/content.html, the one for developers
+https://slaed.info/content-types.html.
+
 ## Goals and boundaries
 
 ### What Node provides

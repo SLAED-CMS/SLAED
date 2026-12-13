@@ -9,11 +9,72 @@ icon: window-stack
 keys: admin panel api, admin section, admin list, data table, bulk actions, undo delete, admin form, admin tabs, help page, php admin interface
 -->
 <h2>The frame of a section</h2>
-<p>The panel includes <code>modules/&lt;name&gt;/admin/index.php</code> for an administrator with full access or with the rights to the module. A whole small section is on <a href="/creating-modules.html#the-section-of-the-panel">Creating modules</a>.</p>
+<p>The panel includes <code>modules/&lt;name&gt;/admin/index.php</code> for an administrator with full access or with the rights to the module. The samples of this page belong to the module <code>notes</code> of <a href="/creating-modules.html">Creating modules</a>.</p>
 <ul>
   <li>Every function of the section starts with <code>setHead()</code> and ends with <code>setFoot()</code>.</li>
   <li>The file of the panel can be renamed, so a link inside the panel is built from <code>$afile</code>: <code>$afile.'.php?name=notes'</code>.</li>
   <li>When the first table of <code>sql/table.sql</code> does not exist yet, the panel shows a warning with the way to install it instead of the section.</li>
+</ul>
+
+<h2>A small section</h2>
+<p>This file is a whole section. It saves one setting and shows the help:</p>
+<sample lang="php"><?php
+if (!defined('ADMIN_FILE') || !is_admin_modul('notes')) die('Illegal file access');
+
+function notes(): void {
+    global $afile, $conf, $tpl;
+    setHead();
+    $cont = getTplAdminTabs([
+        'ops' => ['name=notes', 'name=notes&op=info'],
+        'tabs' => [_PREFERENCES, _MANUAL],
+    ]);
+    $rows = [[
+        'label_html' => _NOTES_SHOW,
+        'label_id' => $labid = getFieldIds('', 'show')['label'],
+        'field_html' => getTplRadioGroup(['labelledby' => $labid,
+            'name' => 'show',
+            'value' => (string)($conf['notes']['show'] ?? '1'),
+            'options' => [
+                ['value' => '1', 'label' => _YES],
+                ['value' => '0', 'label' => _NO],
+            ],
+        ]),
+    ]];
+    $body = $tpl->getHtmlPart('form', [
+        'action_url' => $afile.'.php?name=notes&op=save',
+        'hidden' => [['nameattr' => 'token', 'valueattr' => getSiteToken('notes')]],
+        'content_html' => $tpl->getHtmlFrag('pane', ['icon' => 'sliders', 'title' => _GENPREF,
+            'content_html' => $tpl->getHtmlPart('div', ['rows' => $rows])]),
+        'submit_label' => _SAVE,
+    ]);
+    echo $cont.$tpl->getHtmlPart('box', ['content_html' => $body]);
+    setFoot();
+}
+
+function save(): void {
+    global $afile;
+    $warn = !checkAdminPost('notes');
+    if (!$warn) $warn = !setConfigFile('notes.php', ['show' => getVar('post', 'show', 'num', 0)]);
+    setRedirect($afile.'.php?name=notes', false, 302, $warn ? _ERROR : _SUCCSAVE, $warn);
+}
+
+function info(): void {
+    setTplAdminInfoPage([
+        'ops' => ['name=notes', 'name=notes&op=info'],
+        'tabs' => [_PREFERENCES, _MANUAL],
+    ]);
+}
+
+switch ($op) {
+    default: notes(); break;
+    case 'save': save(); break;
+    case 'info': info(); break;
+}</sample>
+<ul>
+  <li>The first line stops a direct call and an administrator without the rights to the module.</li>
+  <li>The form carries a token of the scope <code>notes</code>. <code>checkAdminPost('notes')</code> accepts only a POST with that token and writes the action to the log of the panel.</li>
+  <li><code>setConfigFile()</code> saves the settings. See <a href="/creating-modules.html#settings">Settings</a>.</li>
+  <li><code>setRedirect()</code> returns to the section and shows the message.</li>
 </ul>
 
 <h2>Tabs</h2>
@@ -92,7 +153,7 @@ keys: admin panel api, admin section, admin list, data table, bulk actions, undo
     <tr><td><code>reset_url</code></td><td>For a filtered list: the empty state says that nothing was found and offers to reset the filter</td></tr>
   </tbody>
 </table>
-<p><code>getListLimit()</code> gives the rows on a page: the choice the administrator made under the list, or the number of <a href="/configuration.html#lists-and-live-blocks">Configuration</a>.</p>
+<p><code>getListLimit()</code> gives the rows on a page: the choice the administrator made under the list, or the number of <a href="/configuration.html#lists-and-live-blocks">Preferences</a>.</p>
 <h3>Keys of a cell</h3>
 <table>
   <thead><tr><th>Key</th><th>Shows</th></tr></thead>
@@ -150,7 +211,7 @@ keys: admin panel api, admin section, admin list, data table, bulk actions, undo
 
 <h2>Messages</h2>
 <ul>
-  <li>After an action, <code>setRedirect()</code> with a text shows it under the tabs. A fourth argument <code>true</code> shows it as a warning.</li>
+  <li>After an action, <code>setRedirect()</code> with a text shows it under the tabs. A fifth argument <code>true</code> shows it as a warning.</li>
   <li>A list of errors of a form shows above the form: <code>$tpl-&gt;getHtmlFrag('alert', ['is_warn' =&gt; true, 'messages' =&gt; $errors])</code>.</li>
 </ul>
 
@@ -159,5 +220,5 @@ keys: admin panel api, admin section, admin list, data table, bulk actions, undo
 <ul>
   <li>Write the help in English at least. A language without its own file shows the English help.</li>
   <li>The help describes the section as it is. The style is on <a href="/writing.html">Writing</a>.</li>
-  <li>With <ui>Enable the help page editor?</ui> on in <a href="/configuration.html#panel">Configuration</a>, an administrator with full access edits the help right on its tab. An edit of the English help shown for another language is saved as the file of that language, and <code>en.md</code> stays as it was.</li>
+  <li>With <ui>Enable the help page editor?</ui> on in <a href="/configuration.html#panel">Preferences</a>, an administrator with full access edits the help right on its tab. An edit of the English help shown for another language is saved as the file of that language, and <code>en.md</code> stays as it was.</li>
 </ul>

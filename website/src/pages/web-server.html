@@ -69,6 +69,7 @@ fastcgi_pass unix:/run/php/php8.4-fpm.sock;</sample>
   <li><p>Move the content of <code>public/</code> into <code>public_html</code> and delete the empty <code>public/</code>.</p></li>
 </ol>
 <p>Now <code>core/</code>, <code>config/</code>, <code>storage/</code> and <code>uploads/</code> lie beside <code>public_html</code>, never inside it. The entry files find the project as the parent of their own folder, so the folder may have any name.</p>
+<note kind="warn" title="The panel does not update public_html">An update from the panel writes into the folder <code>public/</code> of the project. The entry files and the themes in <code>public_html</code> stay old. On Apache or LiteSpeed take variant 2. Otherwise <a href="/upgrade.html#update-by-hand">update by hand</a> and put the content of <code>public/</code> into <code>public_html</code>.</note>
 
 <h2 id="permissions">Permissions</h2>
 <p>PHP creates files in three folders: <code>config/</code>, <code>storage/</code> and <code>uploads/</code>. It is not enough to make the files inside them writable. A release has no <code>config/db.php</code>, and every save of the settings replaces a file through a temporary one.</p>
@@ -84,5 +85,5 @@ chmod -R 775 config/ storage/ uploads/</sample>
 
 <h2>Check the result</h2>
 <p>Open your site in the browser and add <code>/config/db.php</code> to its address. You must see the page Not found, never a download or a blank page.</p>
-<p>The site checks this on its own too. The project and the folders <code>config/</code>, <code>storage/</code> and <code>uploads/</code> hold a file <code>check.txt</code> with random text. Once an hour the scheduler job <code>selfcheck</code> requests each of them over the web. When the server delivers one, the home page of the panel shows a warning with its address.</p>
+<p>The site checks this on its own too. The project and the folders <code>config/</code>, <code>storage/</code>, <code>uploads/</code> and <code>admin/info/</code> hold a file <code>check.txt</code> with random text. Once an hour the scheduler job <code>selfcheck</code> requests each of them over the web. When the server delivers one, the home page of the panel shows a warning with its address.</p>
 <p>The last result with its date is on the first tab of <ui>Security</ui>. <a href="/security.html">More about the security settings</a></p>

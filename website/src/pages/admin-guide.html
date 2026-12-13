@@ -9,10 +9,10 @@ icon: window-sidebar
 keys: admin panel, dashboard, backend, control panel, quick jump, ctrl k, keyboard shortcuts, floating menu, undo
 -->
 <h2>The header and the menu</h2>
-<p>The logo in the header leads to the home page of the panel. An administrator with full access also sees the links <ui>Home</ui>, <ui>Blocks</ui>, <ui>Modules</ui>, <ui>Categories</ui>, <ui>Site</ui>, <ui>Account</ui> and <ui>Sign out</ui>.</p>
-<p>The menu on the left lists every section you may open. It has three groups:</p>
+<p>The logo in the header leads to the home page of the panel. Every administrator sees the links <ui>Home</ui>, <ui>Site</ui>, <ui>Account</ui> and <ui>Sign out</ui>. An administrator with full access also sees <ui>Blocks</ui>, <ui>Modules</ui> and <ui>Categories</ui>.</p>
+<p>Inside a section, the menu on the left lists every section you may open. On the home page the same sections are cards. Both have three groups:</p>
 <ul>
-  <li><ui>Administrator</ui> holds the system sections.</li>
+  <li><ui>Administrator</ui> holds the system sections. Only an administrator with full access sees it.</li>
   <li><ui>Modules</ui> holds the modules of the site.</li>
   <li><ui>Content types</ui> holds the sections of the site with materials.</li>
 </ul>
@@ -30,7 +30,8 @@ keys: admin panel, dashboard, backend, control panel, quick jump, ctrl k, keyboa
 <p>The tab <ui>Help</ui> of a section explains its screens and settings in the language of the panel. A language without help of its own shows the English help.</p>
 
 <h2>Quick jump</h2>
-<p><kbd>Ctrl</kbd> + <kbd>K</kbd>, or <kbd>Cmd</kbd> + <kbd>K</kbd> on a Mac, opens the <ui>Quick jump</ui> on any screen. Type a part of a name, choose with the arrows and press <kbd>Enter</kbd>.</p>
+<p><kbd>Ctrl</kbd> + <kbd>K</kbd>, or <kbd>Cmd</kbd> + <kbd>K</kbd> on a Mac, opens the <ui>Quick jump</ui> on any screen. Type a part of a name or a few of its letters in their order, choose with the arrows and press <kbd>Enter</kbd>.</p>
+<shot name="quick-jump" alt="The window Quick jump with the letters mon typed. It lists the action Motion and the sections Administration, Monitoring and Documentation">The <ui>Quick jump</ui> finds actions and sections by a few letters.</shot>
 <ul>
   <li><b>Actions</b>: fold the menu, switch the theme or the motion, open the options or the help.</li>
   <li><b>Sections</b>: every section open to you.</li>
@@ -49,11 +50,13 @@ keys: admin panel, dashboard, backend, control panel, quick jump, ctrl k, keyboa
     <tr><td><ui>Floating menu</ui> and <ui>Menu on the site</ui></td><td>Whether the floating menu shows in the panel and on the site.</td></tr>
     <tr><td><ui>Menu position</ui></td><td>The edge of the screen for the floating menu.</td></tr>
     <tr><td><ui>Editor</ui></td><td>The text editor you use in the panel.</td></tr>
+    <tr><td><ui>Language</ui></td><td>The language of the panel and the site in this browser. It shows on a site with several languages.</td></tr>
   </tbody>
 </table>
-<p>The theme, the motion and the menus are stored in cookies of this browser. The editor is stored in your administrator account.</p>
+<p>The theme, the motion, the menus and the language are stored in cookies of this browser. The editor is stored in your administrator account.</p>
 
 <h2>The home page</h2>
+<shot name="panel-home" alt="The home page of the panel: the queues on the left, the system state with four rings and a lamp, and the cards of the sections below">The home page of the panel as an administrator with full access sees it.</shot>
 <p>Messages stand at the top: a new version of SLAED, notices of the update service and the <ui>Administrator notes</ui> that all administrators see.</p>
 <p>An administrator with full access sees the <ui>System state</ui> below them. Four rings show the processor load, the memory, the disk and the hits of OPcache. A lamp sums up sixteen checks:</p>
 <table>
@@ -103,7 +106,7 @@ keys: admin panel, dashboard, backend, control panel, quick jump, ctrl k, keyboa
 <p>Drag the menu by its handle to any place. From the keyboard, focus the handle and use the arrows. <kbd>Home</kbd> returns it to its edge.</p>
 
 <h2>The session</h2>
-<p>The session of an administrator ends after a time without actions. The time is set in <ui>Security › Preferences</ui>, 60 minutes by default.</p>
+<p>The session of an administrator ends after a time without actions. The time is set in <ui>Security › Preferences</ui>, 60 minutes by default. When <code>session.gc_maxlifetime</code> of PHP is shorter, that time counts. In a default PHP it is 24 minutes.</p>
 <p>Two minutes before the end, the window <ui>The session is ending</ui> appears with a countdown. <ui>Extend the session</ui> starts the time again. When you sign in again, the panel opens the same section.</p>
 <note kind="warn" title="Unsaved data is lost">When the session ends, the changes of an open form are lost.</note>
 

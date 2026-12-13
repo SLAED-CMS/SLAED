@@ -95,21 +95,14 @@ keys: custom theme, theme development, css variables, design tokens, dark mode, 
   --sl-bg: light-dark(#ffffff, #111827);
   --sl-surface: light-dark(#f8f9fb, #151d2b);
 }</sample>
-<ul>
-  <li>A color is written as <code>light-dark(light, dark)</code>. The switch of the color scheme of the site picks one of the two.</li>
-  <li><code>theme.css</code> holds the components and reads only tokens, so a new color or size is a change of one token.</li>
-  <li>Every <code>.css</code> file in <code>assets/css/</code> and every <code>.js</code> file in <code>assets/js/</code> is added to every page, after the files of <ui>Styles and scripts</ui> in <a href="/configuration.html">Configuration</a>.</li>
-</ul>
-<note kind="tip" title="See a change at once">The address of every style and script carries the version of its content. After you upload a changed file, save any setting in the panel, and the address changes. While you work on a theme, turn on <ui>Developer Mode?</ui> in Configuration.</note>
+<p>Change the values and keep the names. <a href="/design-tokens.html">Design tokens</a> lists the ladders of sizes and explains <a href="/design-tokens.html#colors-for-light-and-dark">light and dark</a> and <a href="/design-tokens.html#motion">motion</a>.</p>
+<p>Every <code>.css</code> file in <code>assets/css/</code> and every <code>.js</code> file in <code>assets/js/</code> is added to every page, after the files of <ui>Styles and scripts</ui> in <a href="/configuration.html">Preferences</a>.</p>
+<note kind="tip" title="See a change at once">The address of every style and script carries the version of its content. After you upload a changed file, save any setting in the panel, and the address changes. While you work on a theme, turn on <ui>Developer Mode?</ui> in Preferences.</note>
 
-<p>Every token of aurora with its ladders is on <a href="/design-tokens.html">Design tokens</a>.</p>
-
-<h2>Modes, motion, seasons and sounds</h2>
+<h2>Seasons and sounds</h2>
 <table>
   <thead><tr><th>Feature</th><th>How it works</th><th>What your theme does</th></tr></thead>
   <tbody>
-    <tr><td>Light and dark</td><td>The switch of the header keeps <ui>Light</ui> or <ui>Dark</ui> in the cookie <code>mode</code>, and <ui>System</ui> removes it. The layout prints <code>light</code>, <code>dark</code> or <code>auto</code> as <code>data-theme</code> on <code>&lt;html&gt;</code>.</td><td>Give every color both values in <code>light-dark()</code>.</td></tr>
-    <tr><td>Less motion</td><td>The system asks to reduce motion, or <ui>Motion</ui> is off in the options of the panel and <code>&lt;html&gt;</code> gets <code>data-sl-still</code>. Both set <code>--sl-time-scale</code> to 0.</td><td>Build every animation on <code>--sl-time-*</code>, and ask <code>window.isMotionStill()</code> in a script.</td></tr>
     <tr><td>Seasons</td><td>The hook of aurora puts <code>season</code> on <code>&lt;body&gt;</code>: <code>sl-newyear</code> from 23 December to 5 January, else <code>sl-winter</code> from December to February, then <code>sl-spring</code>, <code>sl-summer</code> and <code>sl-autumn</code> by three months.</td><td>Aurora paints the header with <code>images/seasons/</code> and the colors <code>--sl-season-*</code>. A theme whose hook gives no <code>season</code> has no seasons.</td></tr>
     <tr><td>Sounds</td><td>On an event the script <code>sound.js</code> of the core plays the file of that name from <code>sound/</code> of the theme.</td><td>Ship the seven files below, or leave the folder out for a silent theme.</td></tr>
   </tbody>
@@ -149,37 +142,7 @@ function getThemeHeadVars(): array {
     ];
 }</sample>
 <p>The layout then prints <code>{{ season }}</code>. Keep the hook small: no <code>echo</code>, no writes to the database, no <code>setHead()</code> and no routing.</p>
-
-<h2>What the layout gets</h2>
-<p>The page template of the site and its layout get the same values. <a href="/page-rendering.html">Page rendering</a> shows where each comes from.</p>
-<table>
-  <thead><tr><th>Keys</th><th>What they hold</th></tr></thead>
-  <tbody>
-    <tr><td><code>meta</code>, <code>links</code>, <code>scripts</code></td><td>The tags of the head, the styles and links, the scripts. Printed raw.</td></tr>
-    <tr><td><code>lang</code>, <code>theme</code></td><td>The language of the page in two letters and the name of the theme</td></tr>
-    <tr><td><code>mode</code>, <code>mode_html</code></td><td>The color scheme, <code>light</code>, <code>dark</code> or <code>auto</code>, and its switch, printed raw</td></tr>
-    <tr><td><code>is_still</code></td><td>The visitor has turned motion off</td></tr>
-    <tr><td><code>sound_url</code></td><td>The address of the folder <code>sound/</code> of the theme</td></tr>
-    <tr><td><code>pm_poll</code>, <code>live_note</code></td><td>For a member, the address that counts new private messages and the seconds between two checks</td></tr>
-    <tr><td><code>sitename</code>, <code>slogan</code>, <code>homeurl</code>, <code>logo</code>, <code>logo_w</code>, <code>logo_h</code></td><td>The name, the slogan, the address and the logo of the site from <ui>Preferences</ui></td></tr>
-    <tr><td><code>login</code></td><td>The menu of a member, or the button and the form for a guest. Printed raw.</td></tr>
-    <tr><td><code>head_html</code></td><td>Markup for the head of the page. The core puts the login here too, and a theme may put its own.</td></tr>
-    <tr><td><code>head_cid</code>, <code>head_item</code></td><td>The number of the category of the page and the title of the page</td></tr>
-    <tr><td><code>parts</code>, <code>menus</code></td><td>The parts of the theme and the menus from the <a href="/site-builder.html">Site builder</a>, as arrays</td></tr>
-    <tr><td><code>is_build</code></td><td>The page is open in the Site builder</td></tr>
-    <tr><td><code>license</code></td><td>The license line. Printed raw.</td></tr>
-    <tr><td><code>home</code>, <code>account</code>, <code>forum</code>, <code>news</code>, <code>search</code> and 17 more</td><td>The names of the modules in the language of the visitor, for menus</td></tr>
-    <tr><td><code>content</code>, <code>blocks_left</code>, <code>blocks_right</code>, <code>blocks_down</code></td><td>The content of the page and the zones of blocks. Printed raw.</td></tr>
-    <tr><td><code>foot_html</code>, <code>debug_html</code>, <code>windows_html</code>, <code>dock_html</code>, <code>build_html</code></td><td>The footer, the debug panel, the windows, the floating menu of the administrator and the editor of the Site builder</td></tr>
-  </tbody>
-</table>
-<ul>
-  <li>The keys of <code>getThemeHeadVars()</code> replace those of the core or add new ones. So does a module that sets <code>$sitevars</code> after <code>setHead()</code>.</li>
-  <li>The content and the zones of blocks come later and win over both. <code>getThemeFootVars()</code> runs after them and may replace them too.</li>
-  <li>The keys of the last row come after both hooks. No theme replaces them.</li>
-  <li>Aurora adds <code>season</code>, <code>modul</code>, <code>faqtitle</code>, <code>preload</code> and <code>forumblock</code>, and puts the banner of the module into <code>head_html</code>.</li>
-</ul>
-<p>The page <code>pages/message.html</code> gets a smaller set: the head, the name and the logo of the site, <code>title</code> and <code>message_html</code>. Every key a template of aurora reads is in <a href="/template-reference.html">Template reference</a>.</p>
+<p>The values the core gives every layout, and which of them a hook replaces, are on <a href="/page-rendering.html#what-the-layout-gets">Page rendering</a>.</p>
 
 <h2>Sections of the site builder</h2>
 <p>The <a href="/site-builder.html">site builder</a> places the sections a theme describes. Four kinds of files describe them, and a new theme copies all of them:</p>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" data-sprite="/assets/icons.svg?v=9cc50321">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move a SLAED CMS site to another server or domain</title>
+<meta name="description" content="Move a SLAED CMS site to a new server or domain: what to copy, which two files to change, how to make a test copy and how to restore a site.">
+<link rel="canonical" href="https://slaed.info/moving.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Documentation">
+<meta property="og:title" content="Move or restore a site">
+<meta property="og:description" content="Move a SLAED CMS site to a new server or domain: what to copy, which two files to change, how to make a test copy and how to restore a site.">
+<meta property="og:url" content="https://slaed.info/moving.html">
+<meta property="og:image" content="https://slaed.info/assets/img/social-start.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Documentation: Get started">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=be85992f">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=c8c929e8" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Move or restore a site","image":"https://slaed.info/assets/img/social-start.jpg","description":"Move a SLAED CMS site to a new server or domain: what to copy, which two files to change, how to make a test copy and how to restore a site.","url":"https://slaed.info/moving.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"dateModified":"2026-12-14","datePublished":"2026-12-14","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Moving a site"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Skip to content</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Get started</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Documentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-rocket-takeoff"></use></svg>Get started</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Introduction</a></li>
+        <li><a href="/requirements.html">Requirements</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Web server setup</a></li>
+        <li><a href="/first-steps.html">First steps</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html" aria-current="page">Moving a site</a></li>
+        <li><a href="/troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="/features.html">Features</a></li>
+        <li><a href="/under-the-hood.html">Under the hood</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-window-sidebar"></use></svg>Admin panel</p>
+      <p class="sl-nav-part">Site</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel basics</a></li>
+        <li><a href="/configuration.html">Preferences</a></li>
+        <li><a href="/site-builder.html">Site builder</a></li>
+        <li><a href="/look-and-branding.html">Look and branding</a></li>
+        <li><a href="/blocks.html">Blocks</a></li>
+        <li><a href="/modules.html">Modules</a></li>
+        <li><a href="/categories.html">Categories</a></li>
+        <li><a href="/additional-fields.html">Additional fields</a></li>
+        <li><a href="/language-editor.html">Language editor</a></li>
+      </ul>
+      <p class="sl-nav-part">People</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Users</a></li>
+        <li><a href="/user-groups.html">Groups and points</a></li>
+        <li><a href="/administrators.html">Administrators</a></li>
+        <li><a href="/personal-data.html">Personal data</a></li>
+        <li><a href="/comments.html">Comments</a></li>
+        <li><a href="/ratings.html">Ratings</a></li>
+        <li><a href="/favorites.html">Favorites</a></li>
+        <li><a href="/private-messages.html">Private messages</a></li>
+        <li><a href="/mail.html">Mail and newsletters</a></li>
+      </ul>
+      <p class="sl-nav-part">Maintenance</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Security</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Database</a></li>
+        <li><a href="/logs.html">Logs</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistics</a></li>
+        <li><a href="/file-manager.html">File Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-collection"></use></svg>Content</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Content</a></li>
+        <li><a href="/ready-types.html">Ready types</a></li>
+        <li><a href="/content-extensions.html">Extensions</a></li>
+        <li><a href="/writing.html">Writing</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Polls</a></li>
+        <li><a href="/site-search.html">Site search</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-code-slash"></use></svg>Developers</p>
+      <p class="sl-nav-part">Core</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architecture</a></li>
+        <li><a href="/core-functions.html">Core functions</a></li>
+        <li><a href="/database-api.html">Database API</a></li>
+        <li><a href="/security-api.html">Security API</a></li>
+        <li><a href="/rest-api.html">REST API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Modules</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Creating modules</a></li>
+        <li><a href="/admin-api.html">Admin API</a></li>
+        <li><a href="/block-development.html">Block development</a></li>
+        <li><a href="/content-types.html">Content types</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template API</a></li>
+        <li><a href="/template-reference.html">Template reference</a></li>
+        <li><a href="/page-rendering.html">Page rendering</a></li>
+        <li><a href="/custom-themes.html">Custom themes</a></li>
+        <li><a href="/builder-sections.html">Builder sections</a></li>
+        <li><a href="/design-tokens.html">Design tokens</a></li>
+        <li><a href="/accessibility.html">Accessibility</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-info-circle"></use></svg>About</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Security policy</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Privacy policy</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Color scheme">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href="/">Docs</a></li>
+            <li aria-current="page">Moving a site</li>
+          </ol>
+        </nav>
+        <h1>Move or restore a site</h1>
+        <p class="sl-lead">A SLAED site is one folder and one database. Copy both, tell the site its new database and its new address, and it works again.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Get started</span></li>
+          <li><span class="sl-pill">5 min read</span></li>
+          <li><span class="sl-pill">Updated 14 Dec 2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="On this page" data-parts="5">
+        <details open>
+          <summary>On this page <span class="sl-toc-count">01 / 05</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#what-a-site-consists-of" data-part="1">What a site consists of</a>
+            </li>
+            <li><a href="#move-to-another-server" data-part="2">Move to another server</a>
+              <ol>
+                <li><a href="#prepare-the-new-server" data-part="2">Prepare the new server</a></li>
+                <li><a href="#close-the-old-site" data-part="2">Close the old site</a></li>
+                <li><a href="#copy-the-database" data-part="2">Copy the database</a></li>
+                <li><a href="#copy-the-files" data-part="2">Copy the files</a></li>
+                <li><a href="#tell-the-site-its-new-database" data-part="2">Tell the site its new database</a></li>
+                <li><a href="#delete-config-local-php" data-part="2">Delete config/local.php</a></li>
+                <li><a href="#let-php-write" data-part="2">Let PHP write</a></li>
+                <li><a href="#open-the-new-site" data-part="2">Open the new site</a></li>
+              </ol>
+            </li>
+            <li><a href="#domain" data-part="3">Change the domain</a>
+              <ol>
+                <li><a href="#texts-that-keep-the-old-address" data-part="3">Texts that keep the old address</a></li>
+                <li><a href="#keep-the-old-domain-alive" data-part="3">Keep the old domain alive</a></li>
+              </ol>
+            </li>
+            <li><a href="#make-a-test-copy" data-part="4">Make a test copy</a>
+            </li>
+            <li><a href="#restore-a-site" data-part="5">Restore a site</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="what-a-site-consists-of"><span>What a site consists of</span><a class="sl-anchor" href="#what-a-site-consists-of" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="What a site consists of"><table>
+  <thead><tr><th>Part</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td>The database</td><td>Accounts, materials, comments, the forum, blocks and messages</td></tr>
+    <tr><td><code>config/</code></td><td>The settings, the password of the database and the secret key of the site</td></tr>
+    <tr><td><code>uploads/</code></td><td>Every file that users and administrators uploaded</td></tr>
+    <tr><td><code>storage/</code></td><td>Backups of the database, logs, statistics, the draft and the history of the Site builder, and the GeoIP databases</td></tr>
+    <tr><td><code>public/</code></td><td>The panel under its own name, your themes, <code>.htaccess</code> and <code>robots.txt</code></td></tr>
+    <tr><td>The other folders</td><td>The code of the system, your own modules and blocks</td></tr>
+  </tbody>
+</table></div>
+<p>The simplest way is to copy the whole folder of the project. Only <code>storage/cache/</code> may stay behind, because the site builds it again.</p>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">The scheduler backs up the database only</p><p>The job <code>dbbackup</code> does not copy files. Copy the folder yourself or use the backups of your hosting.</p></div></div>
+
+<h2 id="move-to-another-server"><span>Move to another server</span><a class="sl-anchor" href="#move-to-another-server" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<ol class="sl-steps">
+  <li>
+    <h3 id="prepare-the-new-server"><span>Prepare the new server</span><a class="sl-anchor" href="#prepare-the-new-server" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+    <p>Check the <a href="/requirements.html">requirements</a>, set the <a href="/web-server.html">document root</a> and create an empty database with the character set <code>utf8mb4</code>.</p>
+  </li>
+  <li>
+    <h3 id="close-the-old-site"><span>Close the old site</span><a class="sl-anchor" href="#close-the-old-site" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+    <p>Turn on <span class="sl-ui"><span>Close the site for maintenance?</span></span> in <span class="sl-ui"><span>Preferences</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-chevron-right"></use></svg><span>General</span></span>. Nobody writes to the site while you copy it. The setting moves with the files, so the new site stays closed until you open it.</p>
+  </li>
+  <li>
+    <h3 id="copy-the-database"><span>Copy the database</span><a class="sl-anchor" href="#copy-the-database" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+    <p>Export it with phpMyAdmin or on the command line. You can also press <span class="sl-ui"><span>Run</span></span> at the job <b>Database backup</b> in the <a href="/scheduler.html#database-backups">Scheduler</a> and take the file from <code>storage/backup/</code>.</p>
+    <div class="sl-code"><div class="sl-code-bar"><span>bash</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code># On the old server
+mysqldump --single-transaction --default-character-set=utf8mb4 -u USER -p DATABASE &gt; site.sql
+
+# On the new server, into the empty database
+mysql --default-character-set=utf8mb4 -u USER -p DATABASE &lt; site.sql</code></pre></div>
+  </li>
+  <li>
+    <h3 id="copy-the-files"><span>Copy the files</span><a class="sl-anchor" href="#copy-the-files" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+    <p>Take the whole folder of the project. Files such as <code>.htaccess</code> begin with a dot, and some FTP clients hide them. Turn on the view of hidden files first.</p>
+  </li>
+  <li>
+    <h3 id="tell-the-site-its-new-database"><span>Tell the site its new database</span><a class="sl-anchor" href="#tell-the-site-its-new-database" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+    <p>Open <code>config/db.php</code> on the new server and change four lines. The prefix and the other lines stay as they are.</p>
+    <div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>&#039;host&#039; =&gt; &#039;localhost&#039;,
+&#039;uname&#039; =&gt; &#039;new_user&#039;,
+&#039;pass&#039; =&gt; &#039;new_password&#039;,
+&#039;name&#039; =&gt; &#039;new_database&#039;,</code></pre></div>
+  </li>
+  <li>
+    <h3 id="delete-config-local-php"><span>Delete <code>config/local.php</code></span><a class="sl-anchor" href="#delete-config-local-php" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+    <p>This file is a <a href="/architecture.html#settings">compiled copy of the settings</a> and still holds the old database. The site builds it again on the next request.</p>
+  </li>
+  <li>
+    <h3 id="let-php-write"><span>Let PHP write</span><a class="sl-anchor" href="#let-php-write" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+    <p>PHP must be able to create files in <code>config/</code>, <code>storage/</code> and <code>uploads/</code>. See <a href="/web-server.html#permissions">Permissions</a>.</p>
+  </li>
+  <li>
+    <h3 id="open-the-new-site"><span>Open the new site</span><a class="sl-anchor" href="#open-the-new-site" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+    <p>Point the domain at the new server. Its certificate must be there too when the site uses HTTPS. Sign in to the panel at the same address as before, look around and turn off <span class="sl-ui"><span>Close the site for maintenance?</span></span>.</p>
+  </li>
+</ol>
+<p>Then set up three things that do not move with the files:</p>
+<ul>
+  <li><b>Cron.</b> Add the <a href="/scheduler.html#set-up-a-real-cron">line of the scheduler</a> to the new server and remove it from the old one.</li>
+  <li><b>Mail.</b> Send a <a href="/mail.html#test-it">test letter</a>. A new server may send mail in another way.</li>
+  <li><b>Folder protection.</b> Open <code>/config/db.php</code> in the browser. You must see the page Not found. <a href="/web-server.html#check-the-result">Check the result</a></li>
+</ul>
+
+<h2 id="domain"><span>Change the domain</span><a class="sl-anchor" href="#domain" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<p>The site knows its address from the field <span class="sl-ui"><span>Site URL</span></span> in <span class="sl-ui"><span>Preferences</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-chevron-right"></use></svg><span>General</span></span>. In the files it is the line <code>homeurl</code> of <code>config/global.php</code>. The address goes into letters, the sitemap and canonical links, and it decides which cookies a browser keeps.</p>
+<p>While the old domain still opens the site, change the field in the panel and save. Then open the site at the new domain and sign in again.</p>
+<p>When only the new domain opens the site, change the line on the server:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>&#039;homeurl&#039; =&gt; &#039;https://new.example.com&#039;,</code></pre></div>
+<p>Write the address with its scheme and without a slash at the end. Then delete <code>config/local.php</code>.</p>
+<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">Do not leave the old address</p><p>Members cannot stay signed in, because a browser refuses a cookie of another domain. With <code>https</code> in the address and a site opened over <code>http</code>, the panel forgets you too. With <span class="sl-ui"><span>Single site domain (redirect www to main)?</span></span> on, the site sends everyone to the old domain.</p></div></div>
+<h3 id="texts-that-keep-the-old-address"><span>Texts that keep the old address</span><a class="sl-anchor" href="#texts-that-keep-the-old-address" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+<div class="sl-table" data-name="Texts that keep the old address"><table>
+  <thead><tr><th>Where</th><th>What to change</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Mail</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-chevron-right"></use></svg><span>Transport</span></span></td><td>The signature in <span class="sl-ui"><span>Main mail template</span></span></td></tr>
+    <tr><td><a href="/feedback.html">Feedback</a></td><td>The text <span class="sl-ui"><span>Contact information</span></span></td></tr>
+    <tr><td><span class="sl-ui"><span>Site builder</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-chevron-right"></use></svg><span>Theme</span></span></td><td>The field <span class="sl-ui"><span>Site</span></span> of the part <span class="sl-ui"><span>Contacts</span></span></td></tr>
+    <tr><td>Google and Microsoft</td><td>The <a href="/security.html#sign-in-with-google-and-microsoft">return address</a> of the sign-in in their consoles</td></tr>
+    <tr><td><code>robots.txt</code> and <code>sitemap.xml</code></td><td>Press <span class="sl-ui"><span>Run</span></span> at the job <b>Sitemap</b> of the scheduler. It writes the new address into both.</td></tr>
+    <tr><td>Materials and blocks</td><td>Links typed with the full old address</td></tr>
+  </tbody>
+</table></div>
+<h3 id="keep-the-old-domain-alive"><span>Keep the old domain alive</span><a class="sl-anchor" href="#keep-the-old-domain-alive" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+<p>Let the old domain open the same site and turn on <span class="sl-ui"><span>Single site domain (redirect www to main)?</span></span> in <span class="sl-ui"><span>Preferences</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-chevron-right"></use></svg><span>SEO</span></span>. The site then answers every old address with a redirect 301 to the same page of the new domain. Search engines and bookmarks follow it.</p>
+
+<h2 id="make-a-test-copy"><span>Make a test copy</span><a class="sl-anchor" href="#make-a-test-copy" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<p>A copy is the safe place to try an update, a theme or a module. Give it an address, a folder and a database of its own. Copy the site as above and change <code>config/db.php</code> and <code>homeurl</code>.</p>
+<p>Then change two more lines before anybody opens the copy:</p>
+<ul>
+  <li><b>No letters.</b> In <code>config/scheduler.php</code> write <code>'active' => '0'</code> in the jobs <code>maildrain</code> and <code>newsletter</code>. Otherwise the copy sends the letters that wait in the queue of the real site.</li>
+  <li><b>No visitors.</b> In <code>config/global.php</code> write <code>'close' => '1'</code>. Visitors and search engines get the code 503, and you see the copy after you sign in to its panel.</li>
+</ul>
+<p>Delete <code>config/local.php</code> after the edits. The update service sees the copy as a site of its own, because its address differs.</p>
+
+<h2 id="restore-a-site"><span>Restore a site</span><a class="sl-anchor" href="#restore-a-site" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Restore a site"><table>
+  <thead><tr><th>What happened</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>An update failed</td><td><a href="/upgrade.html#rollback">Roll back</a>. The site does it by itself or with the rescue code.</td></tr>
+    <tr><td>Data was deleted by mistake</td><td>Load the last <a href="/scheduler.html#restore-a-backup">backup of the database</a>. Everything written after it is lost.</td></tr>
+    <tr><td>Files are damaged or gone</td><td>Unpack the archive of the same version and upload everything except <code>config/</code> and <code>public/robots.txt</code>. Then follow <a href="/upgrade.html#update-by-hand">Update by hand</a> for the file of the panel and the installer.</td></tr>
+    <tr><td>The whole server is gone</td><td>Copy your files and your database to a new server as described above.</td></tr>
+    <tr><td>The site was hacked</td><td><a href="/upgrade.html#compare-files">Compare the files</a> and delete foreign PHP files. Change the passwords of the administrators and of the database. Then use <span class="sl-ui"><span>Regenerate site secret key</span></span> in <span class="sl-ui"><span>Security</span></span>.</td></tr>
+  </tbody>
+</table></div>
+<p>The files and the database must be of the same version. With newer files the site answers 503 until you open the panel and press <span class="sl-ui"><span>Apply database steps</span></span>.</p>
+<p>Keep at least one copy of the database, <code>config/</code> and <code>uploads/</code> outside the server. A backup on the same disk is lost together with the site.</p>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Previous and next page">
+          <a class="sl-card" href="/upgrade.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-arrow-repeat"></use></svg></span><span class="sl-card-title">Updates</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-arrow-left"></use></svg></span><span class="sl-card-text">Previous page</span></a>
+          <a class="sl-card" href="/troubleshooting.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-life-preserver"></use></svg></span><span class="sl-card-title">Troubleshooting</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-arrow-right"></use></svg></span><span class="sl-card-text">Next page</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/moving.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-pencil-square"></use></svg>Suggest an edit</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>A free, open source system for building websites and running them in the browser.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Open alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Official SLAED trademark in Germany">
+        <img src="/assets/img/flag-de.svg" alt="Official registration of the SLAED brand in Germany" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Sections">
+      <div>
+        <h2>Get started</h2>
+        <ul>
+          <li><a href="/requirements.html">Requirements</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Web server setup</a></li>
+          <li><a href="/first-steps.html">First steps</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Features</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Admin panel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel basics</a></li>
+          <li><a href="/configuration.html">Preferences</a></li>
+          <li><a href="/site-builder.html">Site builder</a></li>
+          <li><a href="/modules.html">Modules</a></li>
+          <li><a href="/users.html">Users</a></li>
+          <li><a href="/security.html">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Content</h2>
+        <ul>
+          <li><a href="/content.html">Content</a></li>
+          <li><a href="/writing.html">Writing</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Polls</a></li>
+          <li><a href="/site-search.html">Site search</a></li>
+          <li><a href="/feedback.html">Feedback</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Developers</h2>
+        <ul>
+          <li><a href="/architecture.html">Architecture</a></li>
+          <li><a href="/creating-modules.html">Creating modules</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Custom themes</a></li>
+          <li><a href="/core-functions.html">Core functions</a></li>
+          <li><a href="/rest-api.html">REST API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>About</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Security policy</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Built with</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Released under the MIT License.</p>
+      <p>Documentation for SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9309e844">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
+    data-part="No page has all these words. These come closest."
+    data-fail="The search could not load. Check your connection and try again."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Results"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+    <span><kbd>Enter</kbd> Open</span>
+    <span><kbd>Esc</kbd> Close</span>
+    <a class="sl-search-more" href="/search.html">Search page</a>
+  </div>
+</dialog>
+</body>
+</html>

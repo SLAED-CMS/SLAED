@@ -6,11 +6,11 @@ description: Add administrators to the SLAED CMS panel, give each one only the s
 summary: Panel accounts with their own permissions, editor and language, and how signing in works.
 lead: Administrators are the people who work in the panel. Each one sees only the sections you allow, or everything with full access.
 icon: person-gear
-keys: admin accounts, editors, moderators, permissions, roles, full access, panel login, staff accounts
+keys: admin accounts, editors, moderators, permissions, roles, full access, panel login, staff accounts, forgot password, reset password, lost admin password, two-factor, 2fa
+access: full
 -->
 <h2>Administrators and users are apart</h2>
 <p>The accounts of the panel are kept apart from the users of the site. An administrator signs in with their own nickname and password and needs no account on the site. Registration on the site never gives rights in the panel.</p>
-<p>The section <ui>Administration</ui> is open only to an administrator with full access.</p>
 
 <h2>The list</h2>
 <p>The tab <ui>Home</ui> lists the administrators with their nickname, rank, e-mail, language and access. A shield shows the access:</p>
@@ -36,7 +36,6 @@ keys: admin accounts, editors, moderators, permissions, roles, full access, pane
     <tr><td><ui>Language</ui></td><td>On a multilingual site, the language of the notices. Each administrator chooses the language of the panel in <ui>Options</ui>.</td></tr>
   </tbody>
 </table>
-<note kind="info" title="No password recovery in the panel">The panel cannot send a new password by mail. An administrator with full access sets a new one in this form.</note>
 <h3>Send the sign-in details</h3>
 <p>Tick <ui>Send a notification to the user's E-Mail?</ui>. The field <ui>Message text</ui> opens with a ready letter. <code>[login]</code> becomes the nickname and <code>[pass]</code> the password.</p>
 <p>The letter has no address of the panel. Add it to the text yourself. When you edit an existing administrator, the letter goes only with a new password.</p>
@@ -56,10 +55,30 @@ keys: admin accounts, editors, moderators, permissions, roles, full access, pane
   <li><b>Attempts.</b> 5 wrong attempts with one nickname close the sign-in with it from that address. 30 wrong attempts with any nicknames close the whole sign-in from that address. The form answers <ui>Too many failed attempts. Please try again in 15 minutes.</ui></li>
   <li><b>Captcha.</b> It shows on the form by the setting <ui>Captcha at administrator login</ui> in <ui>Security</ui>.</li>
   <li><b>One address.</b> A session belongs to the address it started from. A sign-in from another address ends the open session.</li>
-  <li><b>Idle time.</b> A session without actions ends after <ui>Administrator session idle limit, in minutes</ui> in <ui>Security</ui>.</li>
+  <li><b>Idle time.</b> A session without actions ends after <ui>Administrator session idle limit, in minutes</ui> in <ui>Security</ui>. PHP may set <a href="/security.html#system">a shorter limit</a>.</li>
   <li><b>New nickname or password.</b> The administrator signs in again.</li>
+  <li><b>No two-factor sign-in.</b> SLAED has none. <ui>Security</ui> offers a <a href="/security.html#access-to-the-panel">second lock</a> with its own login and password, and a list of the addresses the panel opens from.</li>
 </ul>
 <p>While there are no administrators at all, the address of the panel shows the form <ui>Administration setup</ui>. It creates the first administrator with full access. <ui>Create a normal user?</ui> also creates a user of the site with the same nickname and password.</p>
+
+<h2>A forgotten password</h2>
+<p>The panel never sends a new password by mail. Another administrator with full access opens the account with <ui>Full editing</ui> and sets a new one.</p>
+<p>The only administrator writes it into the database:</p>
+<ol class="sl-steps">
+  <li>
+    <h3>Make a hash of the new password</h3>
+    <p>Run this line in a console with PHP, on the server or on your own computer:</p>
+    <sample lang="bash">php -r "echo password_hash('my-new-password', PASSWORD_BCRYPT), PHP_EOL;"</sample>
+  </li>
+  <li>
+    <h3>Put it into the table</h3>
+    <p>Open the table <code>_admins</code> in phpMyAdmin. Its name begins with the prefix of your site. Paste the hash, 60 characters from <code>$2y$</code> on, into the column <code>password</code> of your row.</p>
+  </li>
+  <li>
+    <h3>Sign in</h3>
+    <p>The nickname is in the column <code>name</code> of the same row. After too many failed attempts wait 15 minutes first.</p>
+  </li>
+</ol>
 
 <h2>Tell new administrators</h2>
 <ul>

@@ -7,11 +7,12 @@ summary: The state of the server on one page, the lamp with its checks, and the 
 lead: The section Monitoring shows the state of the server on one page: processor, memory, disk and network, PHP and the database, and security events. Look at it now and then, and a problem shows before it becomes a failure.
 icon: activity
 keys: server monitoring, server health, cpu load, memory usage, disk space, opcache, php extensions, uptime, health check
+access: full
 -->
-<p>The section is open only to an administrator with full access.</p>
 
 <h2>The lamp</h2>
 <p>The cockpit <ui>Server state</ui> on top has four rings: processor, memory, disk and OPcache hits. Point at a ring to see the details. In the middle stands a lamp with a pulse. Its number is the pages of the site and the panel per minute over the last hour.</p>
+<shot name="monitoring" alt="The section Monitoring: four rings around a green lamp, five figures below them, and the chart of the network, the processor and the memory">The cockpit and the window <ui>Traffic and load</ui> on a test server.</shot>
 <table>
   <thead><tr><th>Color</th><th>Meaning</th></tr></thead>
   <tbody>
@@ -54,7 +55,7 @@ keys: server monitoring, server health, cpu load, memory usage, disk space, opca
     <tr><td><ui>Server and PHP</ui></td><td>The system, the web server, HTTPS, the settings of PHP and OPcache</td></tr>
     <tr><td><ui>Software</ui></td><td>The versions of SLAED CMS, PHP, the database and the web server</td></tr>
     <tr><td><ui>OPcache</ui></td><td>Whether OPcache works, how many scripts it keeps and how often it finds them ready</td></tr>
-    <tr><td><ui>Database and request</ui></td><td>The server, the size, the connections and how much of the InnoDB buffer the database takes</td></tr>
+    <tr><td><ui>Database and request</ui></td><td>The server, the size, the connections and how much of the InnoDB buffer the database takes. Single tables are in <a href="/database.html">Database</a>.</td></tr>
     <tr><td><ui>Security</ui></td><td>The last 24 hours: failed panel logins, the last log event and database errors</td></tr>
     <tr><td><ui>Storage</ui></td><td>The size of uploads, backups, logs and cache, and the date of the last backup</td></tr>
     <tr><td><ui>Disk</ui></td><td>Used and free space, with <ui>Low on space</ui> under 10% free</td></tr>

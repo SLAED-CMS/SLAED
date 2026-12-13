@@ -24,6 +24,8 @@ keys: website speed, page speed, opcache, php performance, cache, browser cache,
   </li>
 </ol>
 
+<p>Mail, backups and the statistics never hold a page up. <a href="/under-the-hood.html#work-after-the-answer">Work after the answer</a></p>
+
 <h2>What one page does</h2>
 <p>A page of the site takes the same short path every time. This table counts the database queries of a guest page on a test copy of slaed.net, measured on December 11, 2026:</p>
 <table>
@@ -47,13 +49,13 @@ keys: website speed, page speed, opcache, php performance, cache, browser cache,
 <table>
   <thead><tr><th>Cache</th><th>What it saves</th></tr></thead>
   <tbody>
-    <tr><td>Settings</td><td>All files of <code>config/</code> compiled into <code>config/local.php</code>. A save in the panel builds it again.</td></tr>
+    <tr><td>Settings</td><td>All files of <code>config/</code> compiled into <a href="/architecture.html#settings"><code>config/local.php</code></a></td></tr>
     <tr><td>Templates</td><td>Every template compiled to PHP, in <code>storage/cache/templates/</code>. A template is compiled again after a change and after <code>cachegc</code> has removed its copy.</td></tr>
     <tr><td>Long texts</td><td>The ready HTML of a text of 2 KB or more, while <ui>Cache parsed content?</ui> is on</td></tr>
     <tr><td>Small data</td><td>Paths of categories, counts of materials, read RSS channels and a few others, in <code>storage/cache/data/</code></td></tr>
   </tbody>
 </table>
-<p>A cache follows its source by itself: a changed text or template makes the old copy unused. A file of <code>config/</code> edited by hand is the exception. It takes effect after a save of settings in the panel or after <code>config/local.php</code> is deleted. The job <code>cachegc</code> removes files not written for a day. The button <ui>Clear</ui> of <a href="/configuration.html#optimization">Configuration</a> empties the cache at once and leaves <code>config/local.php</code> as it is.</p>
+<p>A cache follows its source by itself: a changed text or template makes the old copy unused. Only a file of <code>config/</code> edited by hand waits until you <a href="/architecture.html#settings">delete <code>config/local.php</code></a>. The job <code>cachegc</code> removes files not written for a day. The button <ui>Clear</ui> of <a href="/configuration.html#optimization">Preferences</a> empties the cache at once and leaves <code>config/local.php</code> as it is.</p>
 <p>The pages themselves are never cached. Each visitor gets a fresh page with <code>Cache-Control: no-store</code>, so a proxy never hands the page of one visitor to another.</p>
 
 <h2>Static files</h2>
@@ -74,13 +76,6 @@ keys: website speed, page speed, opcache, php performance, cache, browser cache,
 </ul>
 <p>A file of a closed folder, such as an attachment of a material, goes through its module after a check of rights. A shared cache never keeps it.</p>
 
-<h2>Work that never slows a page</h2>
-<ul>
-  <li><b>Mail.</b> A letter goes into the queue, and the job <code>maildrain</code> sends it every five minutes.</li>
-  <li><b>Heavy jobs.</b> Backups, the check of files and the sitemap run in the scheduler, under locks.</li>
-  <li><b>Statistics.</b> The counts of a visit are written at the end of the request, after the page is printed. The session closes first, so the next click of the visitor does not wait.</li>
-</ul>
-
 <h2>Answers in parts</h2>
 <p>A filter, a sort or the next page of a list does not need the whole page again.</p>
 <ul>
@@ -94,7 +89,7 @@ keys: website speed, page speed, opcache, php performance, cache, browser cache,
 <h2>Measure first</h2>
 <p>Measure a page before you change anything, and measure it again after the change.</p>
 <ul>
-  <li><ui>Show the page generation speed?</ui> in <a href="/configuration.html#debugging">Configuration</a> adds the time of the page and the number of queries to the footer.</li>
+  <li><ui>Show the page generation speed?</ui> in <a href="/configuration.html#debugging">Preferences</a> adds the time of the page and the number of queries to the footer.</li>
   <li>The debug panel lists every query with its time and the data of the request. Show it only to administrators on a live site.</li>
   <li>Measure a cold and a warm load apart: the first visit fills the caches, the second one reads them.</li>
   <li>Measure the start page, a list, a material and a page with blocks on both sides.</li>

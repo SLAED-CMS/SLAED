@@ -218,6 +218,17 @@ kbd {
   transform: none;
 }
 
+/* The line a screen reader speaks and nobody sees */
+.sl-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .sl-wrap {
   width: 100%;
   max-width: var(--sl-layout-container);
@@ -245,6 +256,15 @@ kbd {
 .sl-pill-main {
   border-color: color-mix(in srgb, var(--sl-primary) 45%, var(--sl-border));
   background: var(--sl-tint);
+  color: var(--sl-primary-strong);
+}
+
+a.sl-pill {
+  text-decoration: none;
+}
+
+a.sl-pill:hover {
+  border-color: var(--sl-primary);
   color: var(--sl-primary-strong);
 }
 
@@ -375,25 +395,28 @@ kbd {
   height: 30px;
 }
 
-/* The wordmark of the dark scheme is the outline one of the footer: the gradient one reads too dark on a dark page */
-.sl-brand .sl-logo-night {
+/* A picture for each scheme: the page carries both and shows the one of its scheme, paper gets the day one.
+   The wordmark of the dark scheme is the outline one of the footer: the gradient one reads too dark on a dark page */
+:root .sl-night {
   display: none;
 }
 
-:root[data-theme="dark"] .sl-brand .sl-logo-day {
-  display: none;
-}
-
-:root[data-theme="dark"] .sl-brand .sl-logo-night {
-  display: block;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .sl-brand .sl-logo-day {
+@media screen {
+  :root[data-theme="dark"] .sl-day {
     display: none;
   }
 
-  :root:not([data-theme="light"]) .sl-brand .sl-logo-night {
+  :root[data-theme="dark"] .sl-night {
+    display: block;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sl-day {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .sl-night {
     display: block;
   }
 }
@@ -611,6 +634,20 @@ kbd {
 .sl-nav-title .sl-icon {
   color: var(--sl-primary-strong);
   font-size: var(--sl-font-small);
+}
+
+/* The name of a part stands on the same line as its pages, so a long group reads as one column with headings */
+.sl-nav-part {
+  margin: 0;
+  padding: var(--sl-space-5) var(--sl-space-5) var(--sl-space-2) calc(var(--sl-space-5) + 1px);
+  border-left: 1px solid var(--sl-border);
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-micro);
+  line-height: var(--sl-line-tight);
+}
+
+.sl-nav-title + .sl-nav-part {
+  padding-top: var(--sl-space-2);
 }
 
 .sl-nav-list {
@@ -1068,7 +1105,7 @@ h3:hover > .sl-anchor,
   border: 1px solid transparent;
   border-radius: var(--sl-radius-1);
   background: transparent;
-  color: var(--sl-text-muted);
+  color: var(--sl-success);
   font-family: var(--sl-face-mono);
   font-size: var(--sl-font-micro);
   text-transform: uppercase;
@@ -1077,11 +1114,6 @@ h3:hover > .sl-anchor,
 
 .sl-copy:hover {
   border-color: var(--sl-border-strong);
-  color: var(--sl-text-strong);
-}
-
-.sl-copy[data-done] {
-  color: var(--sl-success);
 }
 
 .sl-code pre {
@@ -1133,10 +1165,40 @@ h3:hover > .sl-anchor,
   overflow-wrap: normal;
 }
 
+/* A hyphen would still split it; the build marks such a name at the start of a cell */
+.sl-table .sl-name {
+  white-space: nowrap;
+}
+
 /* A table speaks one step below the text, so the code and the labels in it go one step down too */
 .sl-table :not(pre) > code,
 .sl-table .sl-ui span {
   font-size: var(--sl-font-micro);
+}
+
+/* A screenshot of the column width, a click opens the file at its full size */
+.sl-shot {
+  margin: 0 0 var(--sl-space-8);
+}
+
+.sl-shot a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--sl-border-strong);
+  border-radius: var(--sl-radius-3);
+  cursor: zoom-in;
+}
+
+.sl-shot img {
+  display: block;
+  width: 100%;
+}
+
+.sl-shot figcaption {
+  margin-top: var(--sl-space-3);
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-small);
+  line-height: var(--sl-line-normal);
 }
 
 /* Cards */
@@ -1276,7 +1338,20 @@ h3:hover > .sl-anchor,
 }
 
 .sl-toc-count {
+  margin-left: auto;
   color: var(--sl-primary-strong);
+}
+
+/* The arrow stands only where the contents fold */
+.sl-toc summary .sl-icon {
+  display: none;
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-small);
+  transition: transform var(--sl-time-base) var(--sl-ease-out);
+}
+
+.sl-toc details[open] summary .sl-icon {
+  transform: rotate(180deg);
 }
 
 .sl-toc-bar {
@@ -1495,6 +1570,10 @@ h3:hover > .sl-anchor,
 
 .sl-quick a:hover {
   border-color: var(--sl-primary);
+}
+
+.sl-cards + .sl-quick {
+  margin-top: var(--sl-space-7);
 }
 
 .sl-facts {
@@ -1726,6 +1805,12 @@ h3:hover > .sl-anchor,
   letter-spacing: normal;
   text-align: center;
   text-transform: none;
+}
+
+.sl-hits-part {
+  padding: 0 var(--sl-space-3);
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-small);
 }
 
 .sl-search-more {
@@ -2010,18 +2095,34 @@ h3:hover > .sl-anchor,
     grid-row: auto;
     max-height: none;
     margin-bottom: var(--sl-space-9);
-    padding: var(--sl-space-5) var(--sl-space-6);
+    overflow: hidden;
     border: 1px solid var(--sl-border);
     border-radius: var(--sl-radius-3);
     background: var(--sl-surface);
   }
 
+  /* The whole row of the frame opens the contents, 44 px high for a finger */
   .sl-toc summary {
+    min-height: 44px;
     margin: 0;
+    padding: 0 var(--sl-space-6);
   }
 
-  .sl-toc details[open] summary {
-    margin-bottom: var(--sl-space-4);
+  .sl-toc summary:focus-visible {
+    outline-offset: -4px;
+    border-radius: var(--sl-radius-3);
+  }
+
+  .sl-toc summary .sl-icon {
+    display: block;
+  }
+
+  .sl-toc-bar {
+    margin: 0 var(--sl-space-6) var(--sl-space-5);
+  }
+
+  .sl-toc details > ol {
+    padding: 0 var(--sl-space-6) var(--sl-space-6);
   }
 }
 
@@ -2175,7 +2276,7 @@ h3:hover > .sl-anchor,
   }
 
   .sl-band-home .sl-band-title {
-    font-size: var(--sl-font-h1);
+    font-size: var(--sl-font-h3);
   }
 
   .sl-lead,
@@ -2220,7 +2321,13 @@ h3:hover > .sl-anchor,
   }
 }
 
+/* Paper is white, so a page of the dark scheme prints in the light palette */
 @media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+  }
+
   .sl-top,
   .sl-band,
   .sl-side,

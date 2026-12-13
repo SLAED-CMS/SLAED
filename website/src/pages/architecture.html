@@ -69,7 +69,7 @@ keys: php cms architecture, front controller, request lifecycle, bootstrap, fold
   </li>
   <li>
     <h3>The module is chosen</h3>
-    <p><code>name</code> names the folder in <code>modules/</code>. Without it the home page runs. It shows the module of the home page of the layout. Without one it shows a random module of <ui>Home page module</ui> in <a href="/configuration.html#general">Configuration</a>, among those the visitor may open.</p>
+    <p><code>name</code> names the folder in <code>modules/</code>. Without it the home page runs. It shows the module of the home page of the layout. Without one it shows a random module of <ui>Home page module</ui> in <a href="/configuration.html#general">Preferences</a>, among those the visitor may open.</p>
   </li>
   <li>
     <h3>Access is checked</h3>
@@ -160,7 +160,7 @@ keys: php cms architecture, front controller, request lifecycle, bootstrap, fold
 
 <h2>Modules, blocks and the layout</h2>
 <ul>
-  <li><b>A module</b> is a folder in <code>modules/</code>. Its page is <code>index.php</code>, its section of the panel is <code>admin/index.php</code>. See <a href="/creating-modules.html">Creating modules</a>.</li>
+  <li><b>A module</b> is a folder in <code>modules/</code>. Its page is <code>index.php</code>, its section of the panel is <code>admin/index.php</code>. See <a href="/creating-modules.html">Creating modules</a> and <a href="/admin-api.html">Admin API</a>.</li>
   <li><b>A block</b> is a row of the table of blocks, sometimes with a file in <code>blocks/</code>. The core prints blocks in four zones: left, right, center and down, as <a href="/page-rendering.html#the-zones-of-blocks">The zones of blocks</a> shows. A free block is placed with <code>[block=42]</code> in a text or <code>{% freeblock 42 %}</code> in a template.</li>
   <li><b>The layout</b> is the file <code>config/layout.php</code>. It holds the pages of the site builder, their sections, the menus and the parts of the theme. The theme says which sections exist. See <a href="/custom-themes.html">Custom themes</a>.</li>
 </ul>

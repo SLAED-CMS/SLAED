@@ -11,7 +11,7 @@ keys: rest api, json api, api endpoint, api versioning, rate limit, cors, api er
 <h2>Addresses</h2>
 <p>Every action of the API has an address of three parts: the version, the service and the action.</p>
 <sample lang="text">GET https://example.com/api/v1/system/ping</sample>
-<sample lang="json">{"ok":true,"data":{},"meta":{"id":"…","ver":"v1","ms":1.2,"now":"…"}}</sample>
+<sample lang="json">{"ok":true,"data":{},"meta":{"id":"…","ver":"v1","ms":12,"now":1797193293256}}</sample>
 <p>Two actions of the service <code>system</code> come with every site:</p>
 <table>
   <thead><tr><th>Action</th><th>Answers</th></tr></thead>
@@ -23,8 +23,9 @@ keys: rest api, json api, api endpoint, api versioning, rate limit, cors, api er
 <p>Today the API serves public actions: data a guest may see on the site anyway. Actions for clients with a key are not part of the API yet, and an action that needs a key answers 401.</p>
 
 <h2>Replies</h2>
-<p>Every reply is a JSON envelope. <code>meta</code> carries the id of the request, the version, the time of the work in milliseconds and the time of the server.</p>
-<sample lang="json">{"ok":false,"error":{"code":"no_route","message":"Not found","details":{}},"meta":{"id":"…","ver":"v1","ms":0.4,"now":"…"}}</sample>
+<p>Every reply is a JSON envelope. <code>meta</code> carries the id of the request, the version, the time of the work and the time of the server. <code>ms</code> is in milliseconds, <code>now</code> is the Unix time in milliseconds.</p>
+<p>The header <code>X-Request-Id</code> of the reply repeats the id. A client may send its own id in the same header, 8 to 32 letters, digits and hyphens. The reply and the log of the site then carry that id.</p>
+<sample lang="json">{"ok":false,"error":{"code":"no_route","message":"Not found","details":{}},"meta":{"id":"…","ver":"v1","ms":9,"now":1797193293256}}</sample>
 <table>
   <thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead>
   <tbody>
@@ -44,7 +45,7 @@ keys: rest api, json api, api endpoint, api versioning, rate limit, cors, api er
 <p>The <code>message</code> is short English. A client shows its own text by the <code>code</code>.</p>
 
 <h2>Settings</h2>
-<p>The API has no section in the panel. Its switches live in <code>config/api.php</code>. After an edit, delete <code>config/local.php</code>, the compiled cache of the settings.</p>
+<p>The API has no section in the panel. Its switches live in <code>config/api.php</code>. After an edit, <a href="/architecture.html#settings">delete <code>config/local.php</code></a>.</p>
 <table>
   <thead><tr><th>Key</th><th>After the installation</th><th>Meaning</th></tr></thead>
   <tbody>
@@ -84,6 +85,7 @@ return [
     <tr><td><code>call</code></td><td>The function that answers</td></tr>
     <tr><td><code>auth</code></td><td><code>public</code> for an action without a key. Only a <code>GET</code> action may be public, and only for data the site shows to guests.</td></tr>
     <tr><td><code>params</code></td><td>The parameters: a type, its limit and <code>def</code> for an optional one</td></tr>
+    <tr><td><code>ver</code></td><td>The versions the action answers in, such as <code>[1, 2]</code>. Without the key it is <code>[1]</code>.</td></tr>
     <tr><td><code>cache</code></td><td>Seconds a browser or a proxy may keep the reply</td></tr>
     <tr><td><code>size</code></td><td>The largest body in bytes, when the default does not fit</td></tr>
     <tr><td><code>reply</code></td><td><code>file</code> to send a stored file instead of JSON</td></tr>
@@ -135,5 +137,5 @@ function getNotesApiItem(array $in, ApiClient $cli): array {
 <h2>Versions</h2>
 <ul>
   <li>An action of <code>v1</code> keeps its fields and parameters. A new field or an optional parameter may be added.</li>
-  <li>A change that would break a client becomes a new action of <code>v2</code> beside the old one.</li>
+  <li>A change that would break a client becomes a new action with a name of its own and <code>'ver' =&gt; [2]</code>. It answers under <code>/api/v2/</code>, and the old one stays under <code>/api/v1/</code>.</li>
 </ul>

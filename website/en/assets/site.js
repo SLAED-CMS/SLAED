@@ -33,21 +33,21 @@
   const menu = document.querySelector('.sl-menu');
   const side = document.getElementById('sl-side');
   const setDrawer = (open) => {
+    const back = !open && side && side.contains(document.activeElement);
     root.classList.toggle('sl-drawer', open);
     if (!menu) return;
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? menu.dataset.close : menu.dataset.open);
     menu.querySelector('use').setAttribute('href', sprite + (open ? '#i-x-lg' : '#i-list'));
+    document.querySelectorAll('.sl-skip, .sl-band, main, .sl-foot').forEach((part) => { part.inert = open; });
     if (open && side) (side.querySelector('[aria-current="page"]') || side.querySelector('a')).focus();
+    else if (back) menu.focus();
   };
   if (menu && side) {
     menu.addEventListener('click', () => setDrawer(!root.classList.contains('sl-drawer')));
     document.querySelector('.sl-scrim').addEventListener('click', () => setDrawer(false));
     document.addEventListener('keydown', (evt) => {
-      if (evt.key === 'Escape' && root.classList.contains('sl-drawer')) {
-        setDrawer(false);
-        menu.focus();
-      }
+      if (evt.key === 'Escape' && root.classList.contains('sl-drawer')) setDrawer(false);
     });
     matchMedia('(min-width: 981px)').addEventListener('change', (query) => { if (query.matches) setDrawer(false); });
     const here = side.querySelector('[aria-current="page"]');
@@ -102,19 +102,35 @@
     setSpy();
   }
 
-  /* Copy buttons of the code samples */
+  /* A table wider than the page becomes a region with a name, so the keyboard reaches it and scrolls it */
+  const tables = Array.from(document.querySelectorAll('.sl-table'));
+  const setTables = () => tables.forEach((box) => {
+    const wide = box.scrollWidth > box.clientWidth;
+    if (wide === box.hasAttribute('tabindex')) return;
+    const list = { tabindex: '0', role: 'region', 'aria-label': 'Table: ' + box.dataset.name };
+    Object.keys(list).forEach((key) => { if (wide) box.setAttribute(key, list[key]); else box.removeAttribute(key); });
+  });
+  if (tables.length) {
+    addEventListener('resize', setTables, { passive: true });
+    setTables();
+  }
+
+  /* Copy buttons of the code samples; the line of the page with the role status tells a screen reader that the text is copied */
+  const live = document.querySelector('.sl-live');
   document.addEventListener('click', (evt) => {
     const btn = evt.target.closest('.sl-copy');
     if (!btn) return;
     const code = btn.closest('.sl-code').querySelector('pre').textContent;
     const label = btn.querySelector('span');
+    const word = btn.dataset.done;
     const setDone = () => {
       const was = label.textContent;
-      btn.setAttribute('data-done', '');
-      label.textContent = btn.dataset.done;
+      if (was === word) return;
+      label.textContent = word;
+      live.textContent = word;
       setTimeout(() => {
-        btn.removeAttribute('data-done');
         label.textContent = was;
+        live.textContent = '';
       }, 1600);
     };
     if (navigator.clipboard && window.isSecureContext) {
@@ -144,19 +160,25 @@
   const more = dialog ? dialog.querySelector('.sl-search-more') : null;
   let store = null;
   let load = null;
+  const skip = new Set('a an and are be can do does for from how i in is it me my not of on or our the this to we what when where which why will with you your'.split(' '));
+  const getLow = (text) => text.toLowerCase().replace(/\bemail/g, 'e-mail');
   const getIndex = () => {
     if (store) return Promise.resolve(store);
     if (!load) {
       load = fetch(dialog.dataset.index).then((res) => res.json()).then((data) => {
-        data.pages.forEach((page) => { page.low = (page.t + ' ' + page.k + ' ' + page.d).toLowerCase(); page.tl = page.t.toLowerCase(); });
-        data.parts.forEach((part) => { part.hl = part.h.toLowerCase(); part.xl = part.x.toLowerCase(); });
+        data.pages.forEach((page) => { page.low = getLow([page.t, page.k, page.d, page.x].join(' ')); page.tl = getLow(page.t); });
+        data.parts.forEach((part) => { part.low = getLow(part.h + ' ' + part.x); part.tl = getLow(part.h); });
         store = data;
         return data;
       });
     }
     return load;
   };
-  const getTerms = (query) => query.toLowerCase().split(/[^a-z0-9.#_\-+]+/i).filter((term) => term.length > 0);
+  const getTerms = (query) => {
+    const all = Array.from(new Set(getLow(query).split(/[^a-z0-9.#_\-+]+/).filter((term) => term.length > 0)));
+    const some = all.filter((term) => !skip.has(term));
+    return some.length ? some : all;
+  };
   const getMark = (text, terms) => {
     const html = getSafe(text);
     if (!terms.length) return html;
@@ -175,36 +197,53 @@
     const cut = text.slice(from < 0 ? 0 : from + 1);
     return '…' + (cut.length > 170 ? cut.slice(0, 170) + '…' : cut);
   };
-  const getRank = (hay, title, terms) => {
+  /* 2 for a word that starts with the term, 1 for the term inside a word; a term of up to three letters counts only from the start of a word */
+  const getFind = (hay, term) => {
+    for (let at = hay.indexOf(term); at >= 0; at = hay.indexOf(term, at + 1)) {
+      if (at === 0 || /[^a-z0-9]/.test(hay[at - 1])) return 2;
+    }
+    return term.length > 3 && hay.includes(term) ? 1 : 0;
+  };
+  const getRank = (item, terms) => {
+    let count = 0;
     let rank = 0;
     for (const term of terms) {
-      const at = hay.indexOf(term);
-      if (at < 0) return 0;
-      const word = at === 0 || /[^a-z0-9]/.test(hay[at - 1]);
-      rank += word ? 3 : 1;
-      if (title.includes(term)) rank += title.startsWith(term) ? 14 : 9;
+      const find = getFind(item.low, term);
+      if (!find) continue;
+      count++;
+      rank += find === 2 ? 3 : 1;
+      const name = getFind(item.tl, term);
+      if (name) rank += item.tl.startsWith(term) ? 14 : name === 2 ? 9 : 4;
     }
-    return rank;
+    return { count, rank };
   };
+  /* The answers with the most words of the query, the generated reference of the templates after every other page unless the query names one template */
   const getHits = (data, query, limit) => {
     const terms = getTerms(query);
-    if (!terms.length) return [];
+    const text = getLow(query).trim();
     const hits = [];
     data.pages.forEach((page, i) => {
-      const rank = getRank(page.low, page.tl, terms);
-      if (rank) hits.push({ rank: rank + (page.tl === query.toLowerCase().trim() ? 30 : 4), url: page.u, title: page.t, path: page.g, text: page.d, icon: 'file-earmark-text', page: i });
+      const { count, rank } = getRank(page, terms);
+      if (!count) return;
+      const more = page.tl === text ? 30 : 4;
+      hits.push({ count, rank: rank + more, last: page.r || 0, url: page.u, title: page.t, path: page.g, text: getCut(page.d, terms), icon: 'file-earmark-text', page: i });
     });
     data.parts.forEach((part) => {
       const page = data.pages[part.p];
-      const rank = getRank(part.hl + ' ' + part.xl, part.hl, terms);
-      if (rank) hits.push({ rank, url: page.u + '#' + part.a, title: part.h, path: page.g + ' › ' + page.t, text: getCut(part.x, terms), icon: 'hash', page: part.p });
+      const { count, rank } = getRank(part, terms);
+      if (!count) return;
+      const same = part.tl === text;
+      const path = page.g + ' › ' + page.t;
+      const cut = getCut(part.x, terms);
+      hits.push({ count, rank: rank + (same ? 30 : 0), last: same ? 0 : page.r || 0, url: page.u + '#' + part.a, title: part.h, path, text: cut, icon: 'hash', page: part.p });
     });
-    hits.sort((a, b) => b.rank - a.rank);
+    const best = Math.max(0, ...hits.map((hit) => hit.count));
     const seen = {};
-    return hits.filter((hit) => {
+    const list = hits.filter((hit) => hit.count === best).sort((a, b) => a.last - b.last || b.rank - a.rank).filter((hit) => {
       seen[hit.page] = (seen[hit.page] || 0) + 1;
       return seen[hit.page] <= 3;
     }).slice(0, limit).map((hit) => Object.assign(hit, { terms }));
+    return { list, note: list.length === 0 ? 'none' : best < terms.length ? 'part' : '' };
   };
   const getHit = (hit, id) => '<a class="sl-hit" href="' + getSafe(hit.url) + '"' + (id ? ' id="' + id + '" role="option" aria-selected="false"' : '') + '>'
     + getIcon(hit.icon) + '<span class="sl-hit-body"><span class="sl-hit-title">' + getMark(hit.title, hit.terms) + '</span>'
@@ -231,9 +270,9 @@
         board.innerHTML = top.map((hit, i) => getHit(hit, 'sl-hit-' + i)).join('');
       } else {
         const hits = getHits(data, query, 24);
-        note.textContent = hits.length ? '' : note.dataset.none.replace('%s', query);
-        note.className = 'sl-hits-note' + (hits.length ? '' : ' sl-hits-none');
-        board.innerHTML = hits.map((hit, i) => getHit(hit, 'sl-hit-' + i)).join('');
+        note.textContent = hits.note ? note.dataset[hits.note].replace('%s', query) : '';
+        note.className = 'sl-hits-note' + (hits.note === 'none' ? ' sl-hits-none' : hits.note ? ' sl-hits-part' : '');
+        board.innerHTML = hits.list.map((hit, i) => getHit(hit, 'sl-hit-' + i)).join('');
       }
       field.removeAttribute('aria-activedescendant');
       if (query) setPick(0);
@@ -291,7 +330,8 @@
     if (query) {
       getIndex().then((data) => {
         const hits = getHits(data, query, 60);
-        found.innerHTML = hits.length ? hits.map((hit) => '<li>' + getHit(hit, '') + '</li>').join('') : '<li class="sl-hits-none">' + getSafe(note.dataset.none.replace('%s', query)) + '</li>';
+        const text = hits.note ? getSafe(note.dataset[hits.note].replace('%s', query)) : '';
+        found.innerHTML = (text ? '<li class="sl-hits-' + hits.note + '">' + text + '</li>' : '') + hits.list.map((hit) => '<li>' + getHit(hit, '') + '</li>').join('');
         document.title = query + ' · ' + document.title;
       });
     }

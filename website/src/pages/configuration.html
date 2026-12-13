@@ -4,9 +4,10 @@ nav: Preferences
 head: SLAED CMS Preferences: site, SEO, language and cache
 description: Preferences of SLAED CMS: the name and address of the site, SEO and redirects, languages and GeoIP, censorship, replacements, cache and editors.
 summary: The name and address of the site, SEO, redirects, languages, censorship, replacements, cache and editors.
-lead: Preferences holds the general settings of the site and the panel. The section is open only to an administrator with full access.
+lead: Preferences holds the general settings of the site and the panel: the name and the address, search engines, languages, the cache and the editors.
 icon: gear
-keys: configuration, settings, site name, site url, time zone, maintenance mode, https redirect, www redirect, open graph, schema.org, multilingual, geoip, cache, editor
+keys: configuration, settings, site name, site url, time zone, timezone, maintenance mode, https redirect, www redirect, open graph, schema.org, multilingual, geoip, cache, editor
+access: full
 -->
 <h2>How the section works</h2>
 <p>The settings are spread over tabs: <ui>General</ui>, <ui>SEO</ui>, <ui>Localization</ui>, <ui>Censorship</ui> and <ui>Optimization</ui>. One <ui>Save</ui> button at the bottom saves all of them. <ui>Replacements</ui> is a separate page with its own form.</p>
@@ -23,7 +24,7 @@ keys: configuration, settings, site name, site url, time zone, maintenance mode,
   <thead><tr><th>Field</th><th>What it sets</th></tr></thead>
   <tbody>
     <tr><td><ui>Site name</ui></td><td>The name of the site. Required, up to 255 characters.</td></tr>
-    <tr><td><ui>Site URL</ui></td><td>The full address with the scheme, such as <code>https://example.com</code>.</td></tr>
+    <tr><td><ui>Site URL</ui></td><td>The full address with the scheme, such as <code>https://example.com</code>. Before you change it, read <a href="/moving.html#domain">Change the domain</a>.</td></tr>
     <tr><td><ui>Description</ui></td><td>A short line about the site. Required. The title of the home page shows it when it is not longer than 60 characters. The RSS feed shows it too.</td></tr>
     <tr><td><ui>Administrator E-Mail</ui></td><td>The sender of the mail of the site. Security notices arrive at it.</td></tr>
     <tr><td><ui>Home page module</ui></td><td>What the home page shows. With several marked, it shows a random one of those open to the visitor.</td></tr>
@@ -100,7 +101,7 @@ keys: configuration, settings, site name, site url, time zone, maintenance mode,
 <h3>Language</h3>
 <ul>
   <li><ui>Default language</ui> is the main language.</li>
-  <li><ui>Enable multilingual features?</ui> lets visitors switch the language. A material with a language set shows only in that language.</li>
+  <li><ui>Enable multilingual features?</ui> lets visitors switch the language. A material with a language set shows only in that language. The texts of the interface change in the <a href="/language-editor.html">Language editor</a>.</li>
   <li><ui>Show flags instead of a drop-down list?</ui></li>
   <li>The automatic language sends a first-time visitor to the language of their country. It needs the country detection below. Search bots are never redirected.</li>
 </ul>
@@ -108,9 +109,9 @@ keys: configuration, settings, site name, site url, time zone, maintenance mode,
 <p>The site finds the country of a visitor in local MaxMind databases in <code>storage/geoip/</code>. It sends no requests to other servers.</p>
 <ul>
   <li><ui>Detect visitor country by IP?</ui> is the main switch. Flags in the lists, the automatic language and the countries in Statistics depend on it.</li>
-  <li><ui>Anonymize IP before storage?</ui> stores a one-way hash instead of the address. It helps with the GDPR.</li>
   <li>A test IP shows what the databases know about an address.</li>
 </ul>
+<p>The site stores full IP addresses, and no setting of GeoIP hides or shortens them. They are kept in the logs and with accounts, sessions, sign-ins, materials, comments, forum posts, private messages, poll votes and ratings of guests.</p>
 
 <h2>Censorship</h2>
 <p>Replaces forbidden words in the texts of visitors and users. The texts of administrators stay as they are.</p>
@@ -124,7 +125,7 @@ keys: configuration, settings, site name, site url, time zone, maintenance mode,
 <h2>Replacements</h2>
 <p>Rules that turn a word in a text into another text or HTML when the page is shown, for example into a link. Each content type has its own rules, up to 50. They apply to the texts of the type, its comments and its text fields.</p>
 <ul>
-  <li><b>Word</b> is what to find. A dot means any character.</li>
+  <li><b>Word</b> is what to find. A dot means any character. The word keeps only letters, digits, spaces and the signs <code>% &amp; / . : ; _ - =</code>. Saving drops the others.</li>
   <li><b>Content</b> is the text or HTML to put in its place. Never leave it empty.</li>
 </ul>
 <p>The sign <code>|</code> separates the rules, so it is refused in both fields. Rules run from top to bottom, and each rule sees the result of the one before it.</p>
@@ -145,7 +146,7 @@ keys: configuration, settings, site name, site url, time zone, maintenance mode,
 <p>Open the tab <ui>Recovery</ui> and press <ui>Restore configuration</ui>. The site either returns the files to their state before the operation or completes it. When it cannot decide, the tab names the reason. Then check the files in <code>storage/backup/config</code> by hand.</p>
 
 <h2 id="editors">Content editors</h2>
-<p>The editor of users is set in <ui>General</ui>. Each administrator chooses an editor in their profile in <ui>Administration</ui> or in <ui>Options</ui> of the panel. The choice works in every module.</p>
+<p>The editor of users is set in <ui>General</ui>. Each administrator chooses an editor in their profile in <ui>Administration</ui> or in <ui>Options</ui> of the panel. The choice works in every module. After the installation users write in TOAST UI and administrators in Plain Plus.</p>
 <table>
   <thead><tr><th>Editor</th><th>Who</th><th>Stores</th></tr></thead>
   <tbody>

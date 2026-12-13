@@ -1,6 +1,7 @@
 # Parser System Documentation
 
-This document describes the `Parser` class, the unified content processing and sanitization engine.
+This document describes the `Parser` class, the unified content processing and sanitization engine. How to write a text
+with it is on https://slaed.info/writing.html.
 
 ## Architecture Overview
 

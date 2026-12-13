@@ -28,10 +28,10 @@
 <?php if ($page['canonical'] !== ''): ?>
 <meta property="og:url" content="<?= getSafeText($page['canonical']) ?>">
 <?php endif ?>
-<meta property="og:image" content="<?= getSafeText($site['base'].$site['social']) ?>">
+<meta property="og:image" content="<?= getSafeText($site['base'].$page['social']) ?>">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="<?= getSafeText($site['name']) ?>">
+<meta property="og:image:alt" content="<?= getSafeText($site['name'].($page['group'] !== '' ? ': '.$page['group'] : '')) ?>">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@slaed_cms">
@@ -53,8 +53,8 @@
     <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
       aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><?= getIconHtml('list') ?></button>
     <a class="sl-brand" href="/">
-      <img class="sl-logo-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
-      <img class="sl-logo-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
     </a>
     <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
       <?= getIconHtml('search') ?><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
@@ -77,11 +77,16 @@
 <?php foreach ($page['nav'] as $group): ?>
     <div class="sl-nav-group">
       <p class="sl-nav-title"><?= getIconHtml($group['icon']) ?><?= getSafeText($group['title']) ?></p>
+<?php foreach ($group['parts'] as $part): ?>
+<?php if ($part['title'] !== ''): ?>
+      <p class="sl-nav-part"><?= getSafeText($part['title']) ?></p>
+<?php endif ?>
       <ul class="sl-nav-list">
-<?php foreach ($group['items'] as $item): ?>
+<?php foreach ($part['items'] as $item): ?>
         <li><a href="<?= getSafeText($item['url']) ?>"<?= $item['here'] ? ' aria-current="page"' : '' ?>><?= getSafeText($item['label']) ?></a></li>
 <?php endforeach ?>
       </ul>
+<?php endforeach ?>
     </div>
 <?php endforeach ?>
     <div class="sl-side-more">
@@ -113,13 +118,16 @@
 <?php foreach ($page['pills'] as $num => $item): ?>
           <li><span class="sl-pill<?= $num === 0 ? ' sl-pill-main' : '' ?>"><?= getSafeText($item) ?></span></li>
 <?php endforeach ?>
+<?php if (($page['access'] ?? '') === 'full'): ?>
+          <li><a class="sl-pill" href="/administrators.html#permissions" title="The section is open to an administrator with full access">Full access only</a></li>
+<?php endif ?>
         </ul>
 <?php endif ?>
       </header>
 <?php if ($page['toc'] !== []): ?>
       <nav class="sl-toc" aria-label="On this page" data-parts="<?= count($page['toc']) ?>">
         <details open>
-          <summary>On this page <span class="sl-toc-count">01 / <?= sprintf('%02d', count($page['toc'])) ?></span></summary>
+          <summary>On this page <span class="sl-toc-count">01 / <?= sprintf('%02d', count($page['toc'])) ?></span><?= getIconHtml('chevron-down') ?></summary>
           <div class="sl-toc-bar"><i></i></div>
           <ol>
 <?php foreach ($page['toc'] as $num => $item): ?>
@@ -135,6 +143,7 @@
 <?php endforeach ?>
           </ol>
         </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
       </nav>
 <?php endif ?>
       <div class="sl-prose">
@@ -221,6 +230,7 @@
     </div>
   </div>
 </footer>
+<p class="sl-live" role="status"></p>
 <dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="<?= getSafeText($site['index']) ?>">
   <div class="sl-search-bar">
     <?= getIconHtml('search') ?>
@@ -229,6 +239,7 @@
     <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><?= getIconHtml('x-lg') ?></button></form>
   </div>
   <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
+    data-part="No page has all these words. These come closest."
     data-fail="The search could not load. Check your connection and try again."></p>
   <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Results"></div>
   <div class="sl-search-foot">

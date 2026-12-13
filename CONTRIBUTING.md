@@ -409,6 +409,9 @@ For new PHP files:
 
 ### Public Docs
 
+The site [slaed.info](https://slaed.info) is built from `website/src/pages/` with `php website/build.php`. Each of its pages has
+the link "Suggest an edit", which opens the source of that page.
+
 When updating public documentation:
 
 - prefer code-backed claims

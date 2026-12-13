@@ -1,6 +1,7 @@
 # Template System Documentation
 
-This document describes the current template reality in the repository.
+This document describes the current template reality in the repository. The guide for authors of themes is
+https://slaed.info/templates.html.
 
 ## Current State
 The active file-backed template runtime in the current repository is `Template` in `core/classes/template.php`.

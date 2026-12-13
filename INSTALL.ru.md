@@ -36,6 +36,12 @@
 `setup.php`. В конце установщик удаляет файл `setup.php` и свою папку `setup/`. Ссылки на панель с сайта нет, поэтому
 сохраните её адрес.
 
+Документация на английском: https://slaed.info
+
+- установка по шагам: https://slaed.info/installation.html
+- Apache и nginx: https://slaed.info/web-server.html
+- что делать, когда что-то не работает: https://slaed.info/troubleshooting.html
+
 Подробнее на https://slaed.net и в репозитории https://github.com/SLAED-CMS/SLAED.
 
 Вопросы задавайте на форуме https://slaed.net/forum.

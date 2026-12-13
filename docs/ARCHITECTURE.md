@@ -2,7 +2,8 @@
 
 This document is the current architecture map for this repository. It describes
 confirmed runtime structure and points to topic-specific documents instead of
-duplicating their details.
+duplicating their details. The guide for authors of modules and themes is
+https://slaed.info/architecture.html.
 
 ## Scope
 

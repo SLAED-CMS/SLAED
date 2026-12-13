@@ -129,10 +129,11 @@ $ids  = getVar('post', 'ids[]', 'num');</sample>
     <tr><td><code>$mod</code></td><td>The module of the text. Its attached files are read from the folder of that module.</td></tr>
     <tr><td><code>$hoff</code></td><td>Moves the headings down: with <code>1</code>, a heading <code>#</code> becomes <code>h2</code></td></tr>
     <tr><td><code>$fmt</code></td><td>Empty for Markdown. <code>breaks</code> turns every line break into a new line, <code>plain</code> reads the text without Markdown.</td></tr>
-    <tr><td><code>$trust</code></td><td><code>true</code> only for a text an administrator with full access wrote. The tags <code>[usehtml]</code> and <code>[usephp]</code> work then.</td></tr>
+    <tr><td><code>$own</code></td><td>The owner of the attached files as a place and an id, such as <code>['node', 12]</code>. A module of your own leaves it empty.</td></tr>
+    <tr><td><code>$trust</code></td><td><code>true</code> only for a text an administrator with full access wrote. The tags <code>[usehtml]</code> and <code>[usephp]</code> work then. Pass it by name: <code>trust: true</code>.</td></tr>
   </tbody>
 </table>
-<p>While <ui>Cache parsed content?</ui> is on in <a href="/configuration.html#optimization">Configuration</a>, a text of 2 KB or more is kept as a ready result for a day, so the next page with it costs almost nothing. The syntax for writers is on <a href="/writing.html">Writing</a>.</p>
+<p>While <ui>Cache parsed content?</ui> is on in <a href="/configuration.html#optimization">Preferences</a>, a text of 2 KB or more is kept as a ready result for a day, so the next page with it costs almost nothing. The syntax for writers is on <a href="/writing.html">Writing</a>.</p>
 
 <h2>Mail</h2>
 <p>A letter goes into the queue, and the scheduler sends it. The page does not wait for the mail server.</p>

@@ -47,7 +47,7 @@ keys: lightweight cms, fast php cms, low server load, page generation time, data
 
 <h2>Ready before the request</h2>
 <ul>
-  <li><b>One file of settings.</b> All files of <code>config/</code> are compiled into <code>config/local.php</code>. It also keeps what would cost time on every page. That is the versions of styles and scripts, the files of each theme, the size of the logo and the data for search engines.</li>
+  <li><b>One file of settings.</b> All files of <code>config/</code> are compiled into one, and a page reads only that file. It also keeps ready values that would cost time on every page. <a href="/architecture.html#settings">Settings</a></li>
   <li><b>Templates in PHP.</b> Each template is compiled to PHP once. OPcache then keeps it in memory together with the code of the core.</li>
   <li><b>Code on demand.</b> A module loads its texts only when it runs. The classes of content types load only when a page uses one.</li>
   <li><b>Blocks in one query.</b> One query reads the blocks of all zones of the page. A block hidden on the page reads none of its data.</li>
@@ -60,7 +60,7 @@ keys: lightweight cms, fast php cms, low server load, page generation time, data
   <li><b>Statistics and who is online</b> are written after the page is sent. The session closes before that, so the next click does not wait.</li>
   <li><b>Mail</b> goes into a queue. The job <code>maildrain</code> sends it every five minutes.</li>
   <li><b>Backups, the check of files and the site map</b> run as jobs of the scheduler, each under its own lock.</li>
-  <li><b>Without a cron</b> the visits run the jobs. When a job is due, the page sends one extra request after it has loaded. This happens at most every 15 seconds and never while a real cron works.</li>
+  <li><b>Without a cron</b> the visits run the jobs. When a job is due, the page sends one extra request after it has loaded. This happens at most once a minute and never while a real cron works.</li>
   <li><b>A time budget.</b> One run starts no new job after 60% of the time limit of PHP. The rest waits for the next run.</li>
 </ul>
 
@@ -82,17 +82,15 @@ keys: lightweight cms, fast php cms, low server load, page generation time, data
   <li>Each release is signed with Ed25519 on the computer of the project owner, never on a server. A site installs only a release whose signature it has checked.</li>
   <li>Two keys guard the chain. The primary key signs releases. The recovery key only replaces keys, so a lost primary key does not end the updates.</li>
   <li>Without the PHP extension sodium, the site checks the signature in pure PHP.</li>
-  <li>A failed step rolls the files, the settings and the database back. When an installation breaks off and the panel does not open, <code>?rescue</code> with the rollback code finishes it or rolls it back.</li>
+  <li>A failed step rolls the files, the settings and the database back. When an installation breaks off and the panel does not open, <code>?rescue</code> with the rescue code finishes it or rolls it back.</li>
 </ul>
 <p><a href="/upgrade.html#release-keys">Release keys and their fingerprints</a></p>
 
 <h2>It checks itself</h2>
 <ul>
   <li>Every hour the job <code>selfcheck</code> puts a random mark into <code>config/</code>, <code>storage/</code>, <code>uploads/</code>, <code>admin/info/</code> and the folder of the project. Then it asks for each mark over the web. A mark that comes back means an open folder, and the panel shows it in red.</li>
-  <li>The line in the footer can show the time and the queries of each page. The statistics keep them by hour and by day.</li>
-  <li><ui>Monitoring</ui> turns its lamp yellow when a page takes longer than 0.5 s on average in an hour. It does the same when OPcache is off or its hits fall under 80%.</li>
+  <li>The site measures every page it builds. The numbers show in the footer, in the statistics and in the lamp of <ui>Monitoring</ui>. <a href="/performance.html#watch-the-live-site">Watch the live site</a></li>
 </ul>
-<p><a href="/performance.html#watch-the-live-site">Watch the live site</a></p>
 
 <h2>Read next</h2>
 <cards>

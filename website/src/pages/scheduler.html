@@ -7,6 +7,7 @@ summary: The background jobs, real cron or pseudo-cron, your own jobs, and datab
 lead: The scheduler runs the background work of the site: it delivers mail, builds the sitemap, backs up the database and checks the files. It runs from a real cron of the server or from the visits of your visitors.
 icon: clock-history
 keys: cron, cron job, crontab, pseudo cron, background jobs, scheduled tasks, database backup, mysqldump, restore backup, file integrity scan
+access: full
 -->
 <h2>Real cron or pseudo-cron</h2>
 <table>
@@ -22,7 +23,7 @@ keys: cron, cron job, crontab, pseudo cron, background jobs, scheduled tasks, da
   <li>
     <h3>Create a key</h3>
     <p>Open <code>config/scheduler.php</code> and write a long random string into <code>token</code>. Until it is set, cron calls are refused.</p>
-    <p>Then delete <code>config/local.php</code>. It is a compiled cache of the settings, and the site builds it again with your key.</p>
+    <p>Then <a href="/architecture.html#settings">delete <code>config/local.php</code></a>, so the site reads your key.</p>
   </li>
   <li>
     <h3>Add the line to crontab</h3>
@@ -87,9 +88,9 @@ keys: cron, cron job, crontab, pseudo cron, background jobs, scheduled tasks, da
 <h2>Database backups</h2>
 <p>Turn backups on in the form of the job <b>Database backup</b> with <ui>Back up the database automatically?</ui>. <ui>Backup age limit, in days</ui> sets when an old backup turns the signal <ui>Backup</ui> yellow, 7 days by default.</p>
 <p>Each run copies the chosen tables into one file in <code>storage/backup</code>, outside <code>public/</code>. It reads them in one transaction, so the copy shows one moment. It then unpacks the archive and compares it with the original before keeping it.</p>
-<note kind="warn" title="Backups are kept forever by default">Set <code>keep</code> in <code>config/scheduler.php</code>, for example to <code>7</code>, to keep only the last seven copies. Then delete <code>config/local.php</code>, so the site reads the file again.</note>
+<note kind="warn" title="Backups are kept forever by default">Set <code>keep</code> in <code>config/scheduler.php</code>, for example to <code>7</code>, to keep only the last seven copies.</note>
 <h3>Settings in the file</h3>
-<p>The section <code>jobs › dbbackup › settings</code> of <code>config/scheduler.php</code> holds the settings below. After an edit, delete <code>config/local.php</code>, the compiled cache of the settings.</p>
+<p>The section <code>jobs › dbbackup › settings</code> of <code>config/scheduler.php</code> holds the settings below. After an edit, <a href="/architecture.html#settings">delete <code>config/local.php</code></a>.</p>
 <table>
   <thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead>
   <tbody>
@@ -104,4 +105,5 @@ keys: cron, cron job, crontab, pseudo cron, background jobs, scheduled tasks, da
 <p>Unpack the archive and load the file with the usual client, best into an empty database:</p>
 <sample lang="bash">unzip slaed_2026-08-03_13-41-10_a4312a12.sql.zip
 mysql -u USER -p DATABASE < dump.sql</sample>
+<p>The site checks, repairs and empties single tables in <a href="/database.html">Database</a>. How to bring back a whole site is on <a href="/moving.html#restore-a-site">Moving a site</a>.</p>
 <note kind="tip" title="Restore once to be sure">A backup is good only when it was restored at least once. Try it one time into a separate database.</note>

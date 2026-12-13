@@ -23,34 +23,50 @@ return [
         [
             'title' => 'Get started',
             'icon' => 'rocket-takeoff',
-            'pages' => ['index', 'requirements', 'installation', 'web-server', 'first-steps', 'upgrade', 'features', 'under-the-hood'],
+            'social' => '/assets/img/social-start.jpg',
+            'pages' => [
+                'index', 'requirements', 'installation', 'web-server', 'first-steps', 'upgrade', 'moving', 'troubleshooting', 'features',
+                'under-the-hood',
+            ],
         ],
         [
             'title' => 'Admin panel',
             'icon' => 'window-sidebar',
-            'pages' => [
-                'admin-guide', 'configuration', 'site-builder', 'look-and-branding', 'blocks', 'modules', 'categories', 'users', 'user-groups',
-                'administrators', 'security', 'comments', 'ratings', 'favorites', 'additional-fields', 'language-editor',
-                'private-messages', 'mail', 'scheduler', 'database', 'logs', 'monitoring', 'statistics', 'file-manager',
+            'social' => '/assets/img/social-panel.jpg',
+            'parts' => [
+                'Site' => [
+                    'admin-guide', 'configuration', 'site-builder', 'look-and-branding', 'blocks', 'modules', 'categories', 'additional-fields',
+                    'language-editor',
+                ],
+                'People' => [
+                    'users', 'user-groups', 'administrators', 'personal-data', 'comments', 'ratings', 'favorites', 'private-messages', 'mail',
+                ],
+                'Maintenance' => ['security', 'scheduler', 'database', 'logs', 'monitoring', 'statistics', 'file-manager'],
             ],
         ],
         [
             'title' => 'Content',
             'icon' => 'collection',
+            'social' => '/assets/img/social-content.jpg',
             'pages' => ['content', 'ready-types', 'content-extensions', 'writing', 'forum', 'surveys', 'site-search', 'rss', 'sitemap', 'feedback'],
         ],
         [
             'title' => 'Developers',
             'icon' => 'code-slash',
-            'pages' => [
-                'architecture', 'creating-modules', 'block-development', 'page-rendering', 'templates', 'custom-themes', 'builder-sections',
-                'design-tokens', 'accessibility', 'core-functions', 'database-api', 'template-api', 'template-reference', 'security-api',
-                'admin-api', 'content-types', 'rest-api', 'performance',
+            'social' => '/assets/img/social-code.jpg',
+            'parts' => [
+                'Core' => ['architecture', 'core-functions', 'database-api', 'security-api', 'rest-api', 'performance'],
+                'Modules' => ['creating-modules', 'admin-api', 'block-development', 'content-types'],
+                'Themes' => [
+                    'templates', 'template-api', 'template-reference', 'page-rendering', 'custom-themes', 'builder-sections', 'design-tokens',
+                    'accessibility',
+                ],
             ],
         ],
         [
             'title' => 'About',
             'icon' => 'info-circle',
+            'social' => '/assets/img/social-about.jpg',
             'pages' => ['support', 'security-policy', 'eduard-laas', 'privacy-policy'],
         ],
     ],

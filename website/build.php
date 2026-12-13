@@ -38,13 +38,38 @@ function getBootText(): string {
     return trim((string)preg_replace('#\s*\n\s*#', ' ', $text));
 }
 
+# Read when git first and last committed every page source and every template of the themes; a file changed since then keeps its own time
+function getDateList(): array {
+    $out = [];
+    $time = 0;
+    $root = dirname(__DIR__);
+    $read = fn (string $task): array => explode("\n", trim((string)shell_exec('git -C '.escapeshellarg($root).' '.$task.' -- website/src/pages public/templates')));
+    foreach ($read('log --format=@%ct --name-only --no-renames') as $line) {
+        if (str_starts_with($line, '@')) $time = (int)substr($line, 1);
+        elseif ($line !== '') $out[$line] = ['last' => $out[$line]['last'] ?? $time, 'first' => $time];
+    }
+    foreach ($read('status --porcelain --untracked-files=all') as $line) {
+        $name = (string)preg_replace('#^\s*\S+\s+#', '', $line);
+        if ($name === '' || !is_file($root.'/'.$name)) continue;
+        $out[$name] = ['last' => time(), 'first' => $out[$name]['first'] ?? time()];
+    }
+    return $out;
+}
+
+# Return the dates of one file of the project, its own time when git knows nothing of it
+function getFileDate(string $name, array $dates): array {
+    $time = (int)filemtime(dirname(__DIR__).'/'.$name);
+    return $dates[$name] ?? ['last' => $time, 'first' => $time];
+}
+
 # Read a page source: the front matter of its leading comment and the body below it
-function getPageSource(string $slug): array {
+function getPageSource(string $slug, array $dates): array {
     $file = DOC_SRC.'/pages/'.$slug.'.html';
     if (!is_file($file)) throw new RuntimeException('No page source '.$file);
     $text = str_replace("\r\n", "\n", (string)file_get_contents($file));
     if (!preg_match('#^<!--\n(.*?)\n-->\n#s', $text, $hit)) throw new RuntimeException('No front matter in '.$file);
-    $page = ['slug' => $slug, 'time' => (int)filemtime($file), 'body' => substr($text, strlen($hit[0]))];
+    $date = getFileDate('website/src/pages/'.$slug.'.html', $dates);
+    $page = ['slug' => $slug, 'time' => $date['last'], 'born' => $date['first'], 'body' => substr($text, strlen($hit[0]))];
     foreach (explode("\n", $hit[1]) as $line) {
         if (preg_match('#^([a-z]+):\s*(.*)$#', $line, $part)) $page[$part[1]] = trim($part[2]);
     }
@@ -54,16 +79,22 @@ function getPageSource(string $slug): array {
     return $page;
 }
 
+# Return the pages of a navigation group in their order, through its parts when it has them
+function getGroupPages(array $group): array {
+    return $group['pages'] ?? array_merge(...array_values($group['parts']));
+}
+
 # Collect every page in the order of the navigation, with its group, its address and its file
-function getPageList(array $site): array {
+function getPageList(array $site, array $dates): array {
     $list = [];
-    $more = array_map(fn (string $slug): array => ['slug' => $slug, 'group' => ''], $site['extra']);
+    $more = array_map(fn (string $slug): array => ['slug' => $slug, 'group' => '', 'social' => $site['social']], $site['extra']);
     foreach ($site['groups'] as $group) {
-        foreach ($group['pages'] as $slug) $more[] = ['slug' => $slug, 'group' => $group['title']];
+        foreach (getGroupPages($group) as $slug) $more[] = ['slug' => $slug, 'group' => $group['title'], 'social' => $group['social']];
     }
     foreach ($more as $item) {
-        $page = getPageSource($item['slug']);
+        $page = getPageSource($item['slug'], $dates);
         $page['group'] = $item['group'];
+        $page['social'] = $item['slug'] === 'index' ? $site['social'] : $item['social'];
         $page['kind'] = $item['slug'] === 'index' ? 'home' : ($item['slug'] === '404' ? 'lost' : 'doc');
         $page['url'] = $item['slug'] === 'index' ? '/' : '/'.$item['slug'].'.html';
         $page['file'] = $item['slug'].'.html';
@@ -111,22 +142,51 @@ function getCardHtml(string $url, string $icon, string $title, string $text, arr
     return '<a class="sl-card" href="'.getSafeText($url).'"'.$attr.'>'.$html.'</a>';
 }
 
+# Return the links to the pages of a group that have no card on the page with the tag
+function getRestHtml(string $title, string $body, array $list, array $site): string {
+    $group = array_column($site['groups'], null, 'title')[$title] ?? throw new RuntimeException('Unknown group '.$title);
+    $html = '';
+    foreach (getGroupPages($group) as $slug) {
+        $url = $list[$slug]['url'];
+        if ($url !== '/' && !str_contains($body, '<card href="'.$url.'"')) $html .= '<li><a href="'.$url.'">'.getSafeText($list[$slug]['nav']).'</a></li>';
+    }
+    return '<ul class="sl-quick" aria-label="More pages: '.getSafeText($title).'"><li>More pages:</li>'.$html.'</ul>';
+}
+
 # Return the markup of a code sample: its language, a copy button and the escaped code
 function getSampleHtml(string $code, string $lang): string {
     $copy = '<button class="sl-copy" type="button" data-done="Copied">'.getIconHtml('clipboard').'<span>Copy</span></button>';
     $bar = '<div class="sl-code-bar"><span>'.getSafeText($lang !== '' ? $lang : 'text').'</span>'.$copy.'</div>';
-    return '<div class="sl-code">'.$bar.'<pre tabindex="0"><code>'.getSafeText($code).'</code></pre></div>';
+    return '<div class="sl-code">'.$bar.'<pre tabindex="0"><code>'.getSafeText(rtrim($code)).'</code></pre></div>';
 }
 
-# Turn the short tags of a page source into the markup of the site: samples, icons, menu paths, notes, cards and tables
-function getBodyHtml(string $body, array $list): string {
+# Return the markup of a screenshot: its day and its night picture at half their size, each a link to the file, and the caption; one without a night file shows in both schemes
+function getShotHtml(string $name, string $alt, string $text): string {
+    $base = '/assets/img/shots/'.$name;
+    $pair = is_file(DOC_OUT.$base.'-night.webp');
+    $body = '';
+    foreach ($pair ? ['', '-night'] : [''] as $tail) {
+        $file = DOC_OUT.$base.$tail.'.webp';
+        [$width, $height] = is_file($file) ? getimagesize($file) : [0, 0];
+        $url = $base.$tail.'.webp'.(is_file($file) ? '?v='.getFileHash($file) : '');
+        $size = ' width="'.intdiv($width, 2).'" height="'.intdiv($height, 2).'"';
+        $class = $pair ? ' class="'.($tail === '' ? 'sl-day' : 'sl-night').'"' : '';
+        $body .= '<a'.$class.' href="'.$url.'"><img src="'.$url.'"'.$size.' alt="'.getSafeText($alt).'" loading="lazy"></a>';
+    }
+    return '<figure class="sl-shot">'.$body.'<figcaption>'.$text.'</figcaption></figure>';
+}
+
+# Turn the short tags of a page source into the markup of the site: samples, icons, menu paths, screenshots, notes, cards and tables
+function getBodyHtml(string $body, array $list, array $site): string {
     $keep = [];
+    $body = (string)preg_replace_callback('#<rest group="([^"]+)">#', fn (array $hit): string => getRestHtml($hit[1], $body, $list, $site), $body);
     $body = (string)preg_replace_callback('#<sample(?: lang="([a-z0-9+-]*)")?>\n?(.*?)\n?</sample>#s', function (array $hit) use (&$keep): string {
         $keep[] = getSampleHtml($hit[2], $hit[1]);
         return "\x01".(count($keep) - 1)."\x01";
     }, $body);
     $body = (string)preg_replace_callback('#<ico ([a-z0-9-]+)>#', fn (array $hit): string => getIconHtml($hit[1]), $body);
     $body = (string)preg_replace_callback('#<ui>(.*?)</ui>#s', fn (array $hit): string => getPathHtml($hit[1]), $body);
+    $body = (string)preg_replace_callback('#<shot name="([a-z0-9-]+)" alt="([^"]+)">(.*?)</shot>#s', fn (array $hit): string => getShotHtml($hit[1], $hit[2], $hit[3]), $body);
     $body = (string)preg_replace_callback('#<note(?: kind="([a-z]+)")?(?: title="([^"]*)")?>\s*(.*?)\s*</note>#s', function (array $hit): string {
         return getNoteHtml($hit[3], $hit[1] !== '' ? $hit[1] : 'info', $hit[2]);
     }, $body);
@@ -134,6 +194,7 @@ function getBodyHtml(string $body, array $list): string {
         return getCardHtml($hit[1], $hit[2], $hit[3], $hit[4], $list);
     }, $body);
     $body = str_replace(['<cards>', '</cards>', '<table>', '</table>'], ['<div class="sl-cards">', '</div>', '<div class="sl-table"><table>', '</table></div>'], $body);
+    $body = (string)preg_replace('#<td><code>([^\s<]*-[^\s<]*)</code>#', '<td><code class="sl-name">$1</code>', $body);
     return (string)preg_replace_callback("#\x01(\\d+)\x01#", fn (array $hit): string => $keep[(int)$hit[1]], $body);
 }
 
@@ -185,7 +246,7 @@ function getIgnoreList(): array {
 }
 
 # Turn every tag <templates theme="aurora" folder="partials"> of a page source into the table of that folder, read from the theme at each build
-function getTemplateFill(string $body): array {
+function getTemplateFill(string $body, array $dates): array {
     $out = ['tags' => [], 'parts' => [], 'time' => 0];
     $skip = getIgnoreList();
     preg_match_all('#<templates theme="([a-z0-9-]+)" folder="(layouts|pages|partials|fragments|sections)">#', $body, $hits, PREG_SET_ORDER);
@@ -214,9 +275,9 @@ function getTemplateFill(string $body): array {
             }
             $rows[] = '<tr id="'.$id.'"><td>'.implode('<br>', $cell).'</td></tr>';
             $out['parts'][] = ['h' => $name, 'a' => $id, 'x' => implode(' ', $text)];
-            $out['time'] = max($out['time'], (int)filemtime($base.$name));
+            $out['time'] = max($out['time'], getFileDate('public/templates/'.$hit[1].'/'.$name, $dates)['last']);
         }
-        $out['tags'][$hit[0]] = "<div class=\"sl-table\"><table>\n<tbody>\n".implode("\n", $rows)."\n</tbody></table></div>";
+        $out['tags'][$hit[0]] = '<div class="sl-table" data-name="'.$hit[2]."\"><table>\n<tbody>\n".implode("\n", $rows)."\n</tbody></table></div>";
     }
     return $out;
 }
@@ -239,32 +300,46 @@ function getHeadList(string $body): array {
     return ['body' => $body, 'toc' => $toc];
 }
 
+# Name every table after its section, the next ones of one section with a number; the script turns a table wider than the page into a region the keyboard scrolls
+function getTableHtml(string $body, string $name): string {
+    $num = 0;
+    return (string)preg_replace_callback('#<h[23] id="[^"]+">(.*?)</h[23]>|<div class="sl-table">#s', function (array $hit) use (&$name, &$num): string {
+        if (!isset($hit[1])) return '<div class="sl-table" data-name="'.getSafeText($name.(++$num > 1 ? ', '.$num : '')).'">';
+        $name = getPlainText($hit[1]);
+        $num = 0;
+        return $hit[0];
+    }, $body);
+}
+
 # Return the readable text of a piece of markup, without tags and with single spaces
 function getPlainText(string $html): string {
     $text = (string)preg_replace('#<(svg|script|style)\b.*?</\1>#s', ' ', $html);
-    $text = (string)preg_replace('#</?(?:p|li|h[1-6]|div|td|th|tr|pre|dt|dd|ul|ol|table|br)\b[^>]*>#i', ' ', $text);
+    $text = (string)preg_replace('#</?(?:p|li|h[1-6]|div|td|th|tr|pre|dt|dd|ul|ol|table|figcaption|br)\b[^>]*>#i', ' ', $text);
     $text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
     return trim((string)preg_replace('#\s+#u', ' ', $text));
 }
 
-# Split the body of a page into its sections for the search index: the heading, its address and its text
+# Split the body of a page for the search index: the text before the first heading, then every section with its heading, its address and its text
 function getPartList(string $body, int $num): array {
     $list = [];
-    $bits = preg_split('#(<h[23] id="[^"]+">.*?</h[23]>)#s', $body, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [];
+    $bits = preg_split('#(<h[23] id="[^"]+">.*?</h[23]>)#s', $body, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [''];
     for ($key = 1; $key < count($bits); $key += 2) {
         preg_match('#<h[23] id="([^"]+)">(.*?)</h[23]>#s', $bits[$key], $hit);
-        $text = mb_substr(getPlainText($bits[$key + 1] ?? ''), 0, 1500);
-        $list[] = ['p' => $num, 'h' => getPlainText($hit[2]), 'a' => $hit[1], 'x' => $text];
+        $list[] = ['p' => $num, 'h' => getPlainText($hit[2]), 'a' => $hit[1], 'x' => getPlainText($bits[$key + 1] ?? '')];
     }
-    return $list;
+    return ['intro' => getPlainText($bits[0]), 'parts' => $list];
 }
 
-# Return the navigation: every group with its pages, the open page marked
+# Return the navigation: every group with its parts and their pages, the open page marked
 function getNavList(array $site, array $list, string $slug): array {
     $nav = [];
     foreach ($site['groups'] as $group) {
-        $items = array_map(fn (string $item): array => ['url' => $list[$item]['url'], 'label' => $list[$item]['nav'], 'here' => $item === $slug], $group['pages']);
-        $nav[] = ['title' => $group['title'], 'icon' => $group['icon'], 'items' => $items];
+        $parts = [];
+        foreach ($group['parts'] ?? ['' => $group['pages']] as $title => $pages) {
+            $items = array_map(fn (string $item): array => ['url' => $list[$item]['url'], 'label' => $list[$item]['nav'], 'here' => $item === $slug], $pages);
+            $parts[] = ['title' => $title, 'items' => $items];
+        }
+        $nav[] = ['title' => $group['title'], 'icon' => $group['icon'], 'parts' => $parts];
     }
     return $nav;
 }
@@ -283,13 +358,14 @@ function getFootList(array $site, array $list): array {
 function getCrumbList(array $site, array $list, array $page): array {
     $crumbs = [['url' => '/', 'label' => 'Docs']];
     foreach ($site['groups'] as $group) {
-        if ($group['title'] === $page['group'] && $group['pages'][0] !== 'index') $crumbs[] = ['url' => $list[$group['pages'][0]]['url'], 'label' => $group['title']];
+        $first = getGroupPages($group)[0];
+        if ($group['title'] === $page['group'] && $first !== 'index') $crumbs[] = ['url' => $list[$first]['url'], 'label' => $group['title']];
     }
     $crumbs[] = ['url' => '', 'label' => $page['nav']];
     return $crumbs;
 }
 
-# Return the structured data of a page: the article and its breadcrumbs, the site and the software on the home page
+# Return the structured data of a page: the article or the profile and its breadcrumbs, the site and the software on the home page
 function getJsonData(array $site, array $page): array {
     $org = ['@type' => 'Organization', 'name' => 'SLAED', 'url' => 'https://slaed.net/', 'logo' => $site['base'].'/assets/img/mark.svg'];
     $soft = ['@type' => 'SoftwareApplication', 'name' => 'SLAED CMS', 'applicationCategory' => 'WebApplication', 'operatingSystem' => 'Any'];
@@ -301,11 +377,17 @@ function getJsonData(array $site, array $page): array {
         $need = 'PHP 8.4 or newer, MySQL 8.0.16 or newer or MariaDB 10.5.2 or newer';
         $data[] = ['@context' => 'https://schema.org'] + $soft + ['downloadUrl' => $site['zip'], 'offers' => $offer, 'softwareRequirements' => $need, 'author' => $org];
     } elseif ($page['kind'] === 'doc' && $page['robots'] === '') {
-        $about = ($page['type'] ?? '') === 'person' ? ['@type' => 'Person', 'name' => $page['title'], 'url' => 'https://slaed.net/'] : $soft;
         $part = ['@type' => 'WebSite', 'name' => $site['name'], 'url' => $site['base'].'/'];
-        $data[] = ['@context' => 'https://schema.org', '@type' => 'TechArticle', 'headline' => $page['title'], 'description' => $page['description']]
-            + ['url' => $page['canonical'], 'inLanguage' => 'en', 'dateModified' => date('c', $page['time']), 'author' => $org, 'publisher' => $org]
-            + ['isPartOf' => $part, 'about' => $about];
+        $born = date('Y-m-d', $page['born']);
+        $last = date('Y-m-d', $page['time']);
+        $base = ['description' => $page['description'], 'url' => $page['canonical'], 'inLanguage' => 'en', 'isPartOf' => $part, 'dateModified' => $last];
+        if (($page['type'] ?? '') === 'person') {
+            $who = ['@type' => 'Person', 'name' => $page['title'], 'url' => $page['canonical'], 'description' => $page['summary'], 'affiliation' => $org];
+            $data[] = ['@context' => 'https://schema.org', '@type' => 'ProfilePage', 'name' => $page['title'], 'dateCreated' => $born, 'mainEntity' => $who] + $base;
+        } else {
+            $data[] = ['@context' => 'https://schema.org', '@type' => 'TechArticle', 'headline' => $page['title'], 'image' => $site['base'].$page['social']] + $base
+                + ['datePublished' => $born, 'author' => $org, 'publisher' => $org, 'about' => $soft];
+        }
         $items = [];
         foreach ($page['crumbs'] as $num => $item) {
             $items[] = ['@type' => 'ListItem', 'position' => $num + 1, 'name' => $item['label']] + ($item['url'] !== '' ? ['item' => $site['base'].$item['url']] : []);
@@ -330,9 +412,10 @@ function setSearchIndex(array $site, array $list): string {
     foreach ($list as $slug => $page) {
         if ($page['robots'] !== '') continue;
         $nums[$slug] = count($pages);
+        $text = getPartList($page['body'], $nums[$slug]);
         $pages[] = ['t' => $page['title'], 'u' => $page['url'], 'g' => $page['group'] !== '' ? $page['group'] : 'Docs', 'd' => $page['description']]
-            + ['k' => trim($page['nav'].' '.($page['keys'] ?? ''))];
-        array_push($parts, ...getPartList($page['body'], $nums[$slug]));
+            + ['k' => trim($page['nav'].' '.($page['keys'] ?? '')), 'x' => trim(getPlainText($page['lead']).' '.$text['intro'])] + (isset($page['rank']) ? ['r' => 1] : []);
+        if ($page['kind'] !== 'home') array_push($parts, ...$text['parts']);
         foreach ($page['more'] as $part) $parts[] = ['p' => $nums[$slug]] + $part;
     }
     $top = array_values(array_filter(array_map(fn (string $slug): int => $nums[$slug] ?? -1, $site['top']), fn (int $num): bool => $num >= 0));
@@ -431,12 +514,13 @@ function setSiteBuild(): int {
     $site += ['year' => date('Y'), 'boot' => getBootText()];
     $site['css'] = '/assets/site.css?v='.getFileHash(DOC_OUT.'/assets/site.css');
     $site['js'] = '/assets/site.js?v='.getFileHash(DOC_OUT.'/assets/site.js');
-    $list = getPageList($site);
+    $dates = getDateList();
+    $list = getPageList($site, $dates);
     foreach ($list as $slug => $page) {
-        $fill = getTemplateFill($page['body']);
-        $head = getHeadList(getBodyHtml($page['body'], $list));
+        $fill = getTemplateFill($page['body'], $dates);
+        $head = getHeadList(getBodyHtml($page['body'], $list, $site));
         $text = getPlainText($head['body']);
-        $page['body'] = $head['body'];
+        $page['body'] = getTableHtml($head['body'], $page['title']);
         $page['toc'] = $page['kind'] === 'doc' && count($head['toc']) > 1 ? $head['toc'] : [];
         $page['head'] ??= $page['title'].' · '.$site['short'];
         $page['lead'] ??= '';
@@ -452,7 +536,7 @@ function setSiteBuild(): int {
     $site['index'] = setSearchIndex($site, $list);
     $site['foot'] = getFootList($site, $list);
     $flow = [];
-    foreach ($site['groups'] as $group) array_push($flow, ...$group['pages']);
+    foreach ($site['groups'] as $group) array_push($flow, ...getGroupPages($group));
     $pages = [];
     foreach ($list as $slug => $page) {
         $at = array_search($slug, $flow, true);

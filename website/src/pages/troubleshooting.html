@@ -1,0 +1,72 @@
+<!--
+title: Troubleshooting
+nav: Troubleshooting
+head: SLAED CMS troubleshooting: errors and how to fix them
+description: Fix common problems of a SLAED CMS site: 404 on every page, a blank page, error 500 or 503, a lost password, letters that do not arrive, old styles.
+summary: What you see, why it happens and what to do: errors, sign-in, mail, background jobs, styles and uploads.
+lead: Find what you see in the left column. The middle says why it happens, and the right says what to do.
+icon: life-preserver
+keys: error, not working, broken, blank page, white screen, error 500, error 503, error 404, email not sent, emails not received, forgot password, reset password, cannot sign in, locked out, lost panel address, css not updating, images not loading
+-->
+<h2>The site does not open</h2>
+<table>
+  <thead><tr><th>What you see</th><th>Why</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>The home page opens, every other page answers 404</td><td>The server does not send the addresses of the site to <code>index.php</code>.</td><td>Turn on <code>mod_rewrite</code> on Apache or take the <a href="/web-server.html#nginx">block for nginx</a>.</td></tr>
+    <tr><td>A blank page or the code 500 without a text</td><td>PHP stopped. Often the domain runs a PHP older than 8.4.</td><td>Check the PHP version of the domain in the panel of your hosting. Then read the error log of PHP there.</td></tr>
+    <tr><td>A page <ui>Error 500</ui></td><td>The site stopped at an error or cannot reach its database.</td><td>Read the last lines of <code>error_sql.log</code>, <code>error_site.log</code> and <code>error_php.log</code> in <code>storage/logs/</code>. After a new password of the database change <code>config/db.php</code> and delete <code>config/local.php</code>.</td></tr>
+    <tr><td>A message that the site is closed, code 503</td><td><ui>Close the site for maintenance?</ui> is on.</td><td>Sign in to the panel and turn it off in <ui>Preferences › General</ui>.</td></tr>
+    <tr><td>A plain page with the code 503</td><td>An update is running or has stopped. Or the files are newer than the database.</td><td>Wait two minutes. Then open the site with <a href="/upgrade.html#the-browser-closed-in-the-middle"><code>?rescue</code></a>. After an upload by hand open the panel and press <a href="/upgrade.html#update-by-hand"><ui>Apply database steps</ui></a>.</td></tr>
+    <tr><td>The browser lands on another domain</td><td><ui>Site URL</ui> still holds the old address, and the redirect to one domain is on.</td><td><a href="/moving.html#domain">Change the address</a> in <code>config/global.php</code>.</td></tr>
+    <tr><td><ui>You are not allowed to access the site!</ui></td><td>Your address or your account is banned. The automatic ban lasts a day.</td><td>Open the panel from another network, such as your phone, and delete the ban in <a href="/security.html#blocking">Security</a>. Then delete the cookies of the site in your browser.</td></tr>
+  </tbody>
+</table>
+
+<h2>Signing in</h2>
+<table>
+  <thead><tr><th>What you see</th><th>Why</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>You forgot the address of the panel</td><td>The installer gave the file of the panel a random name.</td><td>Look into <code>public/</code> on the server. The panel is the PHP file next to <code>index.php</code>.</td></tr>
+    <tr><td><ui>Too many failed attempts. Please try again in 15 minutes.</ui></td><td>Five wrong passwords with one name, or thirty with any names, from your address.</td><td>Wait 15 minutes. To open it at once, delete the files in <code>storage/captcha/</code> on the server.</td></tr>
+    <tr><td>A user forgot the password</td><td>The site keeps only a hash and cannot show the password.</td><td>The link <ui>Lost your password?</ui> on the sign-in form sends a letter. <a href="/users.html#a-forgotten-password">A forgotten password</a></td></tr>
+    <tr><td>An administrator forgot the password</td><td>The panel sends no passwords by mail.</td><td>Another administrator with full access sets a new one. The only administrator <a href="/administrators.html#a-forgotten-password">changes it in the database</a>.</td></tr>
+    <tr><td>The panel asks for a second password you do not know, or opens from no address</td><td>The second lock or the list of allowed addresses is on.</td><td><a href="/security.html#if-you-are-locked-out">Remove the lock</a> in <code>config/security.php</code>.</td></tr>
+    <tr><td>You sign in and are asked to sign in again</td><td>The browser refuses the cookie. The address of the site is on <code>https</code> and you opened <code>http</code>, or it names another domain.</td><td>Open the site at the address from <ui>Site URL</ui>, or <a href="/moving.html#domain">correct that address</a>.</td></tr>
+    <tr><td>The panel signs you out too early</td><td>PHP keeps a session for a shorter time than the panel.</td><td>Raise <a href="/security.html#system"><code>session.gc_maxlifetime</code></a>.</td></tr>
+    <tr><td><ui>Security token mismatch!</ui></td><td>The form was open longer than the session.</td><td>Reload the page and send the form again.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="mail">Mail and background jobs</h2>
+<table>
+  <thead><tr><th>What you see</th><th>Why</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Letters do not arrive and stand as <ui>Queued</ui> in <ui>Mail › Queue</ui></td><td>The scheduler does not run.</td><td>Set up <a href="/scheduler.html#set-up-a-real-cron">a real cron</a> and check that the job <code>maildrain</code> is on.</td></tr>
+    <tr><td>Letters stand as <ui>Failed</ui></td><td>The mail server refused them.</td><td>Correct the <a href="/mail.html#transport">transport</a> and send a test letter.</td></tr>
+    <tr><td>Letters stand as <ui>Accepted by the transport</ui>, but nobody got them</td><td>The mail provider put them into spam or dropped them.</td><td>Send through the SMTP server of your domain. Ask your hosting about the records SPF and DKIM.</td></tr>
+    <tr><td>One user gets no letters</td><td>The address bounced before.</td><td>Look for it in <a href="/mail.html#bounces"><ui>Mail › Bounces</ui></a> and press <ui>Restore</ui>.</td></tr>
+    <tr><td>No backup, an old sitemap, no check of updates</td><td>No cron calls the site, and nobody visits it.</td><td>Set up <a href="/scheduler.html#set-up-a-real-cron">a real cron</a>.</td></tr>
+    <tr><td>The call of cron answers <code>denied</code></td><td>The key is missing or wrong, or the call is not a POST.</td><td>Compare the line with <a href="/scheduler.html#set-up-a-real-cron">the sample</a> and the key in <code>config/scheduler.php</code>.</td></tr>
+  </tbody>
+</table>
+
+<h2>The look and the files</h2>
+<table>
+  <thead><tr><th>What you see</th><th>Why</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>A style or a script you uploaded does not show</td><td>The browser keeps the old file until its address changes.</td><td>Press <ui>Save</ui> in <ui>Preferences</ui> or delete <code>config/local.php</code>. While you work on a theme, turn on <ui>Developer Mode?</ui>.</td></tr>
+    <tr><td>A setting you changed in a file does nothing</td><td>The site reads a compiled copy of the settings.</td><td>Delete <a href="/architecture.html#settings"><code>config/local.php</code></a>.</td></tr>
+    <tr><td>Uploaded pictures answer 404 on nginx</td><td>The folder <code>uploads/</code> lies outside <code>public/</code>, so the site serves it.</td><td>Take the rule for <code>/uploads/</code> from <a href="/web-server.html#nginx"><code>nginx.conf.example</code></a>.</td></tr>
+    <tr><td>A file is refused at the upload</td><td>It exceeds a limit of the site or of PHP, or its type is not allowed.</td><td>Compare the <a href="/file-manager.html">upload rules</a> with the window <ui>Limits</ui> in <ui>Monitoring</ui>.</td></tr>
+    <tr><td>PHP may not write to a folder</td><td>The files belong to another account than the one PHP runs under.</td><td>Correct the <a href="/web-server.html#permissions">permissions</a>.</td></tr>
+    <tr><td>The site is slow</td><td>OPcache is off, or a block waits for another site.</td><td>Follow <a href="/performance.html">Performance</a> and measure before you change.</td></tr>
+  </tbody>
+</table>
+
+<h2>Find the reason yourself</h2>
+<ol>
+  <li>Open the home page of the panel. The lamp <ui>System state</ui> lists sixteen checks, and each line leads to the place where you fix it.</li>
+  <li>Open <a href="/logs.html">Logs</a> and read the newest lines. When the panel does not open, read the same files in <code>storage/logs/</code> on the server.</li>
+  <li>Press <ui>Compare files</ui> in <a href="/upgrade.html#compare-files">Updates</a>. It lists the files of the system that changed or are missing.</li>
+  <li>Still no answer? <a href="/support.html">Ask for help</a> and send the version, the steps and the line of the log.</li>
+</ol>

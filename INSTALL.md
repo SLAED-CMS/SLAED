@@ -36,6 +36,12 @@ Run the installer right after the upload. Until it has finished, whoever opens `
 the end the installer deletes the file `setup.php` and its folder `setup/`. The site has no link to the panel, so keep
 its address.
 
+The documentation is on https://slaed.info:
+
+- the installer step by step: https://slaed.info/installation.html
+- Apache and nginx: https://slaed.info/web-server.html
+- what to do when something does not work: https://slaed.info/troubleshooting.html
+
 More on https://slaed.net and in the repository https://github.com/SLAED-CMS/SLAED.
 
 Ask your questions in GitHub Discussions: https://github.com/SLAED-CMS/SLAED/discussions.

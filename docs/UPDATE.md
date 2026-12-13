@@ -3,7 +3,8 @@
 A site learns of a new release by itself, downloads it, verifies its signature and installs it at the click of
 its administrator; `slaed.net` serves the releases, keeps a minimal statistic and gives the owner the desk of releases.
 This document is for whoever releases SLAED or works on the updater. The administrator of a site reads the help of the
-panel instead: `admin/info/update/ru.md` for the page "Обновления", `modules/master/admin/info/ru.md` for the master.
+panel instead: `admin/info/update/ru.md` for the page "Обновления", `modules/master/admin/info/ru.md` for the master, or
+https://slaed.info/upgrade.html.
 
 ## Table of Contents
 

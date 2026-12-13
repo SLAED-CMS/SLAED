@@ -7,11 +7,12 @@ summary: SMTP and other transports, the mail queue, newsletters with a test batc
 lead: Every letter of the site goes through one queue: activations, password links, notices and newsletters. The section Mail sets the transport, sends newsletters and tracks the addresses that bounce.
 icon: envelope-paper
 keys: smtp settings, email delivery, newsletter, mailing list, mail queue, bounce handling, unsubscribe, sendmail, starttls, return-path, pop3
+access: full
 -->
 <h2>How the site sends mail</h2>
 <p>The site never sends a letter while a page loads. Every letter goes into a queue, and the scheduler job <code>maildrain</code> delivers it. A slow mail server never makes a visitor wait.</p>
 <note kind="warn" title="Two jobs must run">With <code>maildrain</code> off, letters pile up in the queue. With <code>newsletter</code> off, a newsletter stays in <ui>Preparing</ui>. The section warns about both. <a href="/scheduler.html">Scheduler</a></note>
-<p>The section has the tabs <ui>Home</ui>, <ui>Add</ui>, <ui>Queue</ui>, <ui>Bounces</ui>, <ui>Transport</ui> and <ui>Preferences</ui>. It is open only to an administrator with full access.</p>
+<p>The section has the tabs <ui>Home</ui>, <ui>Add</ui>, <ui>Queue</ui>, <ui>Bounces</ui>, <ui>Transport</ui> and <ui>Preferences</ui>.</p>
 
 <h2>Transport</h2>
 <p>Set the transport first, then send a test letter.</p>

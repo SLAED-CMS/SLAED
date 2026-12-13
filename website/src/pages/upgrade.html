@@ -3,13 +3,14 @@ title: Update SLAED CMS
 nav: Updates
 head: How to update SLAED CMS from the admin panel
 description: Update SLAED CMS from the admin panel: find a new version, download it, run a test installation, install it and roll back when something goes wrong.
-summary: Find, download and install a new version from the panel, with a backup and a rollback code.
+summary: Find, download and install a new version from the panel, with a backup and a rescue code.
 lead: SLAED updates itself from the admin panel. It checks the signature of every release, backs up your site first and can roll everything back.
 icon: arrow-repeat
-keys: update, upgrade, new version, release, rollback, rescue, backup, signature, beta channel, stable channel, release keys, key fingerprint, sha256 checksum
+keys: update, upgrade, new version, release, rollback, rescue, backup, signature, beta channel, stable channel, release keys, key fingerprint
+access: full
 -->
 <h2>How a new version reaches your site</h2>
-<p>Once a day your site asks the update service at <code>slaed.net</code> for a new version. When there is one, the home page of the panel shows <ui>Version … of SLAED CMS is available.</ui> The link <ui>Release notes</ui> in the banner opens the description of the release on GitHub.</p>
+<p>Once a day your site asks the update service at <code>slaed.net</code> for a new version. When there is one, the home page of the panel shows <ui>Version … of SLAED CMS is available.</ui> The link <ui>Release notes</ui> in the banner opens the description of the release.</p>
 <note kind="danger" title="A red banner means a security fix">Such a release closes vulnerabilities. Install it as soon as you can.</note>
 <p>Every release and every answer of the service is signed with the release key of SLAED. The signature is made on the computer of the project owner, not on the server. Even a hacked <code>slaed.net</code> cannot give your site a foreign release.</p>
 <h3>Channels</h3>
@@ -20,12 +21,13 @@ keys: update, upgrade, new version, release, rollback, rescue, backup, signature
 <p>A new release reaches sites step by step. Another site may see it a day before yours. This is not an error.</p>
 
 <h2>Update in five steps</h2>
-<p>Everything happens in <ui>Updates</ui>. The section is open only to an administrator with full access.</p>
+<p>Everything happens in <ui>Updates</ui>.</p>
+<shot name="updates" alt="The section Updates: the version, the channel, the last check, the version found, and the buttons Compare files and Find updates"><ui>Updates</ui> on a new site, before the first search.</shot>
 <ol class="sl-steps">
   <li><h3>Find the release</h3><p>Press <ui>Find updates</ui>. The row <ui>Version found</ui> shows the new version.</p></li>
   <li><h3>Download it</h3><p>Press <ui>Download</ui>. The site downloads the archive from <code>slaed.net</code>, checks it and unpacks it. On slow hosting the button turns into <ui>Continue download</ui>. Press it until the page says the version is downloaded, checked and unpacked.</p></li>
   <li><h3>Run a test installation</h3><p>Press <ui>Test installation</ui>. It changes nothing. It shows which files change, which steps the database takes and how much space is needed.</p></li>
-  <li><h3>Install it</h3><p>Press <ui>Install</ui>. The page shows a <b>rollback code</b> of five groups of four characters. Write it down. The page shows it only once.</p></li>
+  <li><h3>Install it</h3><p>Press <ui>Install</ui>. The page shows a <ui>Rescue code</ui> of five groups of four characters. Write it down. The page shows it only once.</p></li>
   <li><h3>Start the installation</h3><p>Press <ui>Start the installation</ui>. The site closes for visitors, installs the release and opens again. It usually takes from a few seconds to two minutes.</p></li>
 </ol>
 <p>At the end the site checks itself. The row <ui>Last installation</ui> shows one of three answers:</p>
@@ -35,14 +37,15 @@ keys: update, upgrade, new version, release, rollback, rescue, backup, signature
   <li><ui>No self-check</ui>. Some hosting does not let a site request itself. Open your site in a new tab and look at it. Then press <ui>All is well</ui> or <ui>Go back to the previous version</ui>.</li>
 </ul>
 <h3>Upload the archive yourself</h3>
-<p>You can also download the archive yourself, for example from the release page on GitHub. Then send it with the form <ui>Upload archive</ui>. The form appears after <ui>Find updates</ui> has found a release.</p>
+<p>You can also download the archive yourself from <code>slaed.net</code>. Then send it with the form <ui>Upload archive</ui>. The form appears after <ui>Find updates</ui> has found a release.</p>
 <p>The site accepts the file only when it matches the archive the update service offers right now, byte for byte. A large archive may exceed the upload limits of your hosting. Then use <ui>Download</ui>.</p>
 
 <h2>Before you install</h2>
 <ul>
   <li><b>Your own edits.</b> After the download, the page lists the files of the system you changed on the site. The release replaces them, and your edits are lost. Move them elsewhere first. The installation starts only with the box <ui>Overwrite the files changed on this site</ui> ticked.</li>
-  <li><b>Free space.</b> The window <ui>Install</ui> says how much space the installation needs and how much is free. When space is short, the button stays off and says how much to free.</li>
+  <li><b>Free space.</b> The window <ui>Install</ui> says how much space the installation needs and how much is free. When space is short, the button stays off and says how much to free. When the host hides the free space, check it yourself and tick <ui>The free space is checked by hand</ui>.</li>
   <li><b>Settings are safe.</b> The files in <code>config/</code> and <code>public/robots.txt</code> belong to your site. A release never replaces them. It only adds new options.</li>
+  <li><b>A site in <code>public_html</code>.</b> In <a href="/web-server.html#variant-3-the-root-is-fixed-and-its-parent-folder-is-yours">variant 3</a> of shared hosting the content of <code>public/</code> lies in <code>public_html</code>. The panel does not update that folder. <a href="#update-by-hand">Update by hand</a> instead.</li>
 </ul>
 <note kind="info" title="Language files and themes">A release replaces the language files and the themes <code>admin</code> and <code>aurora</code> as a whole, without asking. This includes edits made in the Language editor or in the file manager. The old files stay in the backup of the installation.</note>
 
@@ -57,13 +60,13 @@ keys: update, upgrade, new version, release, rollback, rescue, backup, signature
   <li>The site clears its caches and opens again.</li>
 </ol>
 <h3>The browser closed in the middle</h3>
-<p>The installation waits at its last step, and the site stays closed. Open the address of your site with <code>?rescue</code> at the end, for example <code>https://example.com/?rescue</code>. Enter the rollback code. The arrow continues the installation. The circular arrow rolls it back.</p>
+<p>The installation waits at its last step, and the site stays closed. Open the address of your site with <code>?rescue</code> at the end, for example <code>https://example.com/?rescue</code>. Enter the rescue code. The arrow continues the installation. The circular arrow rolls it back.</p>
 
 <h2 id="rollback">Roll back</h2>
 <p>A rollback returns the files, the settings in <code>config/</code> and the database to their state before the installation.</p>
 <ul>
   <li><b>On its own.</b> When a step of the installation fails, the site rolls back by itself. The row <ui>Last rollback</ui> shows the step and the reason.</li>
-  <li><b>With the rollback code.</b> When the panel does not open, go to <code>https://example.com/?rescue</code> and enter the code. Dashes, spaces and letter case do not matter.</li>
+  <li><b>With the rescue code.</b> When the panel does not open, go to <code>https://example.com/?rescue</code> and enter the code. Dashes, spaces and letter case do not matter.</li>
   <li><b>Without the code.</b> Lost the code? Put an empty file <code>storage/update/client/rescue.now</code> on the server with FTP and open any page of the site. Access to FTP proves that you own the site, so the rollback starts at once.</li>
 </ul>
 <p>After a successful installation, the button <ui>Go back to the previous version</ui> returns the version that stood before it. It works while the backup of the installation is kept.</p>
@@ -118,22 +121,13 @@ keys: update, upgrade, new version, release, rollback, rescue, backup, signature
   <li><b>The private keys</b> are never on a server or in the repository. The project owner keeps them.</li>
   <li><b>Without the extension sodium</b> the site checks the signatures in pure PHP. This works on 64-bit PHP only.</li>
 </ul>
-<h3>Check an archive by hand</h3>
-<p>The release page on GitHub lists each archive with its SHA-256. Compute the SHA-256 of your copy and compare the two:</p>
-<table>
-  <thead><tr><th>System</th><th>Command</th></tr></thead>
-  <tbody>
-    <tr><td>Windows</td><td><code>Get-FileHash slaed-8.0.0.zip</code> in PowerShell</td></tr>
-    <tr><td>macOS</td><td><code>shasum -a 256 slaed-8.0.0.zip</code></td></tr>
-    <tr><td>Linux</td><td><code>sha256sum slaed-8.0.0.zip</code></td></tr>
-  </tbody>
-</table>
-<p>That list is only as safe as the GitHub account of the project. The signed check is the form <ui>Upload archive</ui> of the panel, which takes only the archive the signed release names. The archives <ui>Source code</ui> that GitHub adds are the sources for developers, not a release.</p>
+<h3>Check an archive</h3>
+<p>The form <ui>Upload archive</ui> of the panel does the signed check. It takes only the archive the signed release names. The ZIP that GitHub offers under its button <b>Code</b> holds the sources for developers, not a release.</p>
 
 <h2>Update by hand</h2>
-<p>You can also upload the files of a new version with FTP. This is the fallback path: only the panel checks the signature of an archive. Take the full archive only from the release page on GitHub or from <code>slaed.net</code>, and <a href="#check-an-archive-by-hand">check its SHA-256</a>.</p>
+<p>You can also upload the files of a new version with FTP. This is the fallback path: only the panel checks the signature of an archive. Take the full archive only from <code>slaed.net</code>.</p>
 <ul>
-  <li>Never upload the folder <code>config/</code>. It holds the settings of your site.</li>
+  <li>Never upload the folder <code>config/</code>. It holds the settings of your site. New settings of the release do not get into your files this way, and the site uses their default values.</li>
   <li>Never upload <code>public/robots.txt</code>. It belongs to your site.</li>
   <li>Upload <code>public/admin.php</code> under the name of your panel file. Otherwise a second entry to the panel appears under a name everyone knows.</li>
   <li>Delete <code>public/setup.php</code> and the folder <code>setup/</code> after the upload.</li>

@@ -37,13 +37,7 @@ keys: features, overview, capabilities, what can slaed do, cms comparison
 <p>The address of a material comes from its title when you publish it. When you change it later, the old address keeps leading to the page.</p>
 
 <h2>Light on the server</h2>
-<p>A guest page of slaed.net takes the server 19 to 45 ms and 15 to 27 database queries. In November 2026 the average page took 42 ms, with robots and the panel counted.</p>
-<ul>
-  <li>The settings come from one compiled file, and OPcache keeps the compiled templates.</li>
-  <li>Statistics, mail and backups run after the answer or in the scheduler.</li>
-  <li>The captcha, the statistics and the country of an address need no outside service.</li>
-</ul>
-<p><a href="/under-the-hood.html">SLAED under the hood</a></p>
+<p>A guest page of slaed.net takes the server 19 to 45 ms and 15 to 27 database queries. Statistics, mail and backups run after the answer or in the scheduler, so no visitor waits for them. <a href="/under-the-hood.html">Under the hood</a></p>
 
 <h2>Updates from the panel</h2>
 <p>The panel finds, downloads and installs releases. Each release is signed, and the site checks the signature before it uses a single file.</p>
@@ -91,15 +85,16 @@ keys: features, overview, capabilities, what can slaed do, cms comparison
   <li>The site checks every hour that nothing outside <code>public/</code> is open to the web.</li>
   <li>Too many failed logins close the login for 15 minutes.</li>
 </ul>
-<p><a href="/security.html">Security settings</a></p>
+<p><a href="/security.html">Security settings</a>, <a href="/personal-data.html">Personal data and cookies</a></p>
 
 <h2>Community</h2>
 <ul>
-  <li><b>Points</b> reward users for their actions. Groups by points form a ladder that users climb on their own.</li>
-  <li><b>Ratings</b> from 1 to 5 with their own rules.</li>
-  <li><b>Additional fields</b> add your own fields to the forms of the site without code.</li>
-  <li><b>Favorites</b> let users bookmark materials and forum topics.</li>
-  <li>A <b>forum</b>, <b>polls</b>, <b>private messages</b> and <b>comments</b>.</li>
+  <li><a href="/user-groups.html">Points</a> reward users for their actions. Groups by points form a ladder that users climb on their own.</li>
+  <li><a href="/ratings.html">Ratings</a> from 1 to 5 have their own rules in each place.</li>
+  <li><a href="/additional-fields.html">Additional fields</a> add your own fields to the forms of the site without code.</li>
+  <li><a href="/favorites.html">Favorites</a> let users bookmark materials and forum topics.</li>
+  <li><a href="/comments.html">Comments</a> under materials and polls have threads, a queue for moderators and limits against spam.</li>
+  <li>The <a href="/forum.html">forum</a>, <a href="/surveys.html">polls</a> and <a href="/private-messages.html">private messages</a> come with the system.</li>
 </ul>
 
 <h2>Languages</h2>

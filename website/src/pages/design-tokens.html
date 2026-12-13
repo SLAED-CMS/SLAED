@@ -34,7 +34,7 @@ keys: design tokens, css custom properties, light-dark, dark mode, spacing scale
 --sl-text: light-dark(#222222, #e5e7eb);
 --sl-primary: light-dark(#30a2f6, #38a9de);</sample>
 <ul>
-  <li>The switch in the header of the site keeps <ui>Light</ui> or <ui>Dark</ui> in the cookie <code>mode</code>, and <ui>System</ui> removes it. The layout prints <code>light</code>, <code>dark</code> or <code>auto</code> as <code>data-theme</code> on <code>&lt;html&gt;</code>.</li>
+  <li>The switch in the header of the site keeps <ui>Light</ui> or <ui>Dark</ui> in the cookie <code>slaed-mode</code>, and <ui>System</ui> removes it. <code>slaed</code> is the <ui>Cookie name for users</ui> of <a href="/configuration.html#sessions-and-cookies">Preferences</a>. The layout prints <code>light</code>, <code>dark</code> or <code>auto</code> as <code>data-theme</code> on <code>&lt;html&gt;</code>.</li>
   <li><code>data-theme="light"</code> and <code>data-theme="dark"</code> fix the scheme. <code>auto</code> follows the operating system.</li>
   <li>A name must hold in both modes. <code>--sl-surface-sunken</code> stays right in dark, a name with <code>light</code>, <code>dark</code>, <code>white</code> or <code>black</code> would not.</li>
 </ul>
@@ -71,10 +71,10 @@ keys: design tokens, css custom properties, light-dark, dark mode, spacing scale
 <h2>Motion</h2>
 <ul>
   <li>Three durations carry every animation: <code>--sl-time-fast</code> 0.15 s, <code>--sl-time-base</code> 0.2 s and <code>--sl-time-slow</code> 0.35 s.</li>
-  <li>Each is multiplied by <code>--sl-time-scale</code>. It turns 0 when the system asks to reduce motion or <ui>Motion</ui> is off in the options of the panel.</li>
+  <li>Each is multiplied by <code>--sl-time-scale</code>. It turns 0 when the system asks to reduce motion. It does the same when <ui>Motion</ui> is off in the options of the panel and <code>&lt;html&gt;</code> carries <code>data-sl-still</code>.</li>
   <li>An animation built on these tokens therefore stops by itself. A script asks <code>window.isMotionStill()</code> before it moves anything.</li>
 </ul>
-<p>See <a href="/custom-themes.html#modes-motion-seasons-and-sounds">Modes, motion, seasons and sounds</a>.</p>
+<p>The seasons of the header and the sounds are on <a href="/custom-themes.html#seasons-and-sounds">Custom themes</a>.</p>
 
 <h2>Values from PHP and scripts</h2>
 <p>A value that PHP or a script writes into the <code>style</code> of one element starts with <code>--sl-d-</code>, as <code>--sl-d-count</code> or <code>--sl-d-depth</code>. It is data of that element, not a token of the theme, and <code>theme.css</code> reads it there.</p>
