@@ -1,12 +1,21 @@
-# SLAED CMS 8.0
+<p align="center">
+  <a href="https://slaed.net">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="public/templates/aurora/images/logos/slaed-logo-wordmark-outline-blue.svg">
+      <img src="public/templates/aurora/images/logos/slaed-logo-wordmark-gradient-blue.svg" height="96" alt="SLAED CMS">
+    </picture>
+  </a>
+</p>
 
-[![PHP Version](https://img.shields.io/badge/PHP-8.4%2B-slateblue.svg)](https://www.php.net/)
-[![MariaDB](https://img.shields.io/badge/MariaDB-10.5.2%2B-1F305F.svg)](https://mariadb.org/)
-[![MySQL](https://img.shields.io/badge/MySQL-8.0.16%2B-00758F.svg)](https://www.mysql.com/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-![Status](https://img.shields.io/badge/Status-Alpha-orange.svg)
+<h3 align="center">A free system for building websites. Developed since 2005.</h3>
 
-**A free system for building websites. Developed since 2005.**
+<p align="center">
+  <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-8.4%2B-slateblue.svg" alt="PHP Version"></a>
+  <a href="https://mariadb.org/"><img src="https://img.shields.io/badge/MariaDB-10.5.2%2B-1F305F.svg" alt="MariaDB"></a>
+  <a href="https://www.mysql.com/"><img src="https://img.shields.io/badge/MySQL-8.0.16%2B-00758F.svg" alt="MySQL"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
+  <img src="https://img.shields.io/badge/Status-Alpha-orange.svg" alt="Status">
+</p>
 
 With SLAED CMS you build a website and manage it in the browser, without programming.
 It suits a news site, a community with a forum or a company site.
