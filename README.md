@@ -2,7 +2,7 @@
   <a href="https://slaed.net">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="public/templates/aurora/images/logos/slaed-logo-wordmark-outline-blue.svg">
-      <img src="public/templates/aurora/images/logos/slaed-logo-wordmark-gradient-blue.svg" height="96" alt="SLAED CMS">
+      <img src="public/templates/aurora/images/logos/slaed-logo-wordmark-gradient-blue.svg" width="628" alt="SLAED CMS">
     </picture>
   </a>
 </p>
