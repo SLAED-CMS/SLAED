@@ -17,6 +17,14 @@
   <img src="https://img.shields.io/badge/Status-Alpha-orange.svg" alt="Status">
 </p>
 
+<p align="center">
+  <a href="https://slaed.net">Website</a> ·
+  <a href="https://slaed.info">Documentation</a> ·
+  <a href="https://slaed.net/slaed-8.0.0.zip">Download</a> ·
+  <a href="https://slaed.net/forum">Forum</a> ·
+  <a href="https://github.com/SLAED-CMS/SLAED/discussions">Discussions</a>
+</p>
+
 With SLAED CMS you build a website and manage it in the browser, without programming.
 It suits a news site, a community with a forum or a company site.
 See it live: [slaed.net](https://slaed.net) runs on SLAED CMS 8.0.
@@ -24,6 +32,17 @@ Read the documentation: [slaed.info](https://slaed.info).
 
 > [!IMPORTANT]
 > Version 8.0 «Phoenix» is in open alpha testing. Try it on a test site, not on a live one.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="website/en/assets/img/shots/site-home-night.webp">
+    <img src="website/en/assets/img/shots/site-home.webp" width="49%" alt="The home page of a new SLAED CMS site">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="website/en/assets/img/shots/panel-home-night.webp">
+    <img src="website/en/assets/img/shots/panel-home.webp" width="49%" alt="The home page of the SLAED CMS admin panel">
+  </picture>
+</p>
 
 ## Try It
 

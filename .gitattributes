@@ -38,6 +38,17 @@
 *.bz2 binary
 *.pdf binary
 
+# The language bar of GitHub counts the code of the project: bundled third-party libraries and the built docs site stay out of it
+/public/plugins/altcha/** linguist-vendored
+/public/plugins/editors/ckeditor/** linguist-vendored
+/public/plugins/editors/codemirror/** linguist-vendored
+/public/plugins/editors/tinymce/** linguist-vendored
+/public/plugins/editors/toastui/** linguist-vendored
+/public/plugins/highlightjs/** linguist-vendored
+/public/plugins/htmx/** linguist-vendored
+/public/plugins/tablesort/** linguist-vendored
+/website/en/** linguist-generated
+
 # Kept in the repository and on the stand, never in a release archive (docs/UPDATE.md)
 /public/update.php export-ignore
 /storage/update/sql export-ignore
