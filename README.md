@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="https://slaed.net">Website</a> ·
+  <a href="https://demo.slaed.info">Demo</a> ·
   <a href="https://slaed.info">Documentation</a> ·
   <a href="https://slaed.net/slaed-8.0.0.zip">Download</a> ·
   <a href="https://slaed.net/forum">Forum</a> ·
@@ -28,6 +29,7 @@
 With SLAED CMS you build a website and manage it in the browser, without programming.
 It suits a news site, a community with a forum or a company site.
 See it live: [slaed.net](https://slaed.net) runs on SLAED CMS 8.0.
+Try the panel without installing: [demo.slaed.info](https://demo.slaed.info), login `demo`, password `demo`, reset every hour.
 Read the documentation: [slaed.info](https://slaed.info).
 
 > [!IMPORTANT]
@@ -45,6 +47,11 @@ Read the documentation: [slaed.info](https://slaed.info).
 </p>
 
 ## Try It
+
+The fastest way is the [public demo](https://demo.slaed.info): open its [admin panel](https://demo.slaed.info/admin.php) and sign in with the login `demo` and the password `demo`.
+The demo goes back to a clean copy every hour, so what you change there does not stay.
+
+To install it on your own hosting:
 
 1. [Download the alpha](https://slaed.net/slaed-8.0.0.zip), a ZIP of about 68 MB
 2. Check that your hosting has PHP 8.4 or newer and MySQL 8.0.16+ or MariaDB 10.5.2+
