@@ -266,8 +266,8 @@
             "sha256": "bf831d633c0036c0f8b9ae8834249989d4880e476101e3200497b9e1cc74b00f"
         },
         "vendor/base.css": {
-            "bytes": 37455,
-            "sha256": "14dd48f69f05812636b3114bf5200b085e00fcc76f797c5c25baf73a8219adc9"
+            "bytes": 37449,
+            "sha256": "f9c167f346dc5fe10bdb4459df61e11a1750e42c5ceccb40e28b96af0acaf871"
         },
         "vendor/fonts/bootstrap-icons.woff2": {
             "bytes": 134044,

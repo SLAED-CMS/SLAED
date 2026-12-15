@@ -11021,7 +11021,7 @@ body[data-sl-pointer] .sl-admin-login-card:has(.sl-setup)::after {
   padding: 0;
   border: 0;
   background: var(--sl-scrim);
-  color: var(--sl-on-solid);
+  color: var(--sl-solid-text);
   font-size: var(--sl-size-icon-sm);
   opacity: 0;
   cursor: pointer;
@@ -12054,7 +12054,7 @@ button.sl-fm-thumb:hover .bi-zoom-in {
 .sl-fm-win .sl-fm-zoom {
   align-items: center;
   background: var(--sl-scrim);
-  color: var(--sl-on-solid);
+  color: var(--sl-solid-text);
   display: flex;
   font-size: var(--sl-size-icon-sm);
   inset: 0;

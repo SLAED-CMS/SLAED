@@ -42,8 +42,9 @@
   /* Text on a solid brand fill: white in light, dark in dark, where the ramp reverses and the fill is the bright one */
   --sl-on-solid: light-dark(#ffffff, #0b1220);
   --sl-scrim-subtle: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
-  --sl-scrim: color-mix(in srgb, var(--sl-text-strong) 34%, transparent);
-  --sl-scrim-strong: color-mix(in srgb, var(--sl-text-strong) 58%, transparent);
+  /* A scrim darkens what lies behind it in both schemes, so what stands on it reads --sl-solid-text, white in both */
+  --sl-scrim: light-dark(rgba(17, 24, 39, 0.34), rgba(0, 0, 0, 0.62));
+  --sl-scrim-strong: light-dark(rgba(17, 24, 39, 0.58), rgba(0, 0, 0, 0.76));
   /* A translucent wash of the brand colour: a selection, a drop target, a pointed row, over whatever is behind it */
   --sl-tint: color-mix(in srgb, var(--sl-primary) 10%, transparent);
   --sl-tint-strong: color-mix(in srgb, var(--sl-primary) 24%, transparent);

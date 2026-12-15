@@ -619,8 +619,8 @@
   --sl-sep-height: 16px;
   --sl-scrim-subtle: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
   --sl-scrim-muted: light-dark(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.55));
-  --sl-scrim: color-mix(in srgb, var(--sl-text-strong) 34%, transparent);
-  --sl-scrim-strong: color-mix(in srgb, var(--sl-text-strong) 58%, transparent);
+  --sl-scrim: light-dark(rgba(34, 51, 69, 0.34), rgba(0, 0, 0, 0.62));
+  --sl-scrim-strong: light-dark(rgba(34, 51, 69, 0.58), rgba(0, 0, 0, 0.76));
   --sl-tint: color-mix(in srgb, var(--sl-primary) 10%, transparent);
   --sl-tint-strong: color-mix(in srgb, var(--sl-primary) 24%, transparent);
 

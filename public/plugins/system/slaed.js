@@ -1155,12 +1155,12 @@
     }
 
     // Open a float under the middle of its host, from its edge by data-sl-float-align end or start, upwards by data-sl-float-up where it fits; the theme reads the coordinates
-    function placeFloat(node) {
+    function placeFloat(node, refit) {
         var panel = getFloatPanel(node);
         if (!panel) return;
 
         node.removeAttribute('data-sl-float-shut');
-        if (node.slFloatClose) {
+        if (node.slFloatClose && !refit) {
             window.clearTimeout(node.slFloatClose);
             node.slFloatClose = null;
         }
@@ -1206,9 +1206,10 @@
         });
     }
 
+    // Follow scroll and resize with every open float without cancelling a pending close, which would hold a hint open once the pointer has left
     function refitFloating() {
         var list = document.querySelectorAll('.sl-float.sl-is-open');
-        for (var i = 0; i < list.length; i++) placeFloat(list[i]);
+        for (var i = 0; i < list.length; i++) placeFloat(list[i], true);
     }
 
     // Wire hover/focus float opening; closing waits for a grace delay and for focus to leave, so the cursor can cross the gap into the panel and typing inside never closes it

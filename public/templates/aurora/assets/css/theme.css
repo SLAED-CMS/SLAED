@@ -2399,7 +2399,7 @@ button.sl-but-mini:hover,
   border-radius: var(--sl-radius-circle);
   font-size: var(--sl-size-icon-md);
   line-height: 1;
-  color: var(--sl-on-solid);
+  color: var(--sl-solid-text);
   background: var(--sl-scrim);
   transition: transform var(--sl-time-base) var(--sl-ease-out);
 }
@@ -13129,7 +13129,7 @@ dialog.sl-modal[data-sl-window].sl-is-full .sl-modal-act-move { display: none; }
 .sl-fm-win .sl-fm-zoom {
   align-items: center;
   background: var(--sl-scrim);
-  color: var(--sl-on-solid);
+  color: var(--sl-solid-text);
   display: flex;
   font-size: var(--sl-size-icon-sm);
   inset: 0;
