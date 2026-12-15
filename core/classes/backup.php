@@ -278,7 +278,7 @@ class Backup {
         return $miss;
     }
 
-    # Exports the selected scope into staging, verifies it, publishes it, and only then applies retention and cleanup
+    # Reads the definitions before the snapshot opens, so a schema change anywhere up to the end of the dump fails the run, then stages, verifies and publishes the export
     private function addBackupRun(): array {
         $pdo = $this->getLink();
         if ($pdo->inTransaction()) throw new RuntimeException('Backup refuses to run inside a caller-owned transaction');
@@ -288,14 +288,14 @@ class Backup {
         try {
             $pdo->setAttribute(Pdo\Mysql::ATTR_USE_BUFFERED_QUERY, false);
             $this->setExportState();
-            $this->getSqlRun('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
-            $this->getSqlRun('START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY');
-            $open = true;
             $tabs = $this->getScopeTables();
             $this->checkForeignKeys($tabs);
             $this->checkScopeObjects($tabs);
             $meta = $this->getScopeMeta($tabs);
             $mark = $this->getTablePrint($meta);
+            $this->getSqlRun('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
+            $this->getSqlRun('START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY');
+            $open = true;
             $dump = $this->addDumpFile($meta);
             $drift = $mark !== $this->getTablePrint($this->getScopeMeta($tabs));
             if ($drift) throw new RuntimeException('Backup aborted: the schema of the selected scope changed during the export');

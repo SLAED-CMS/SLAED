@@ -165,15 +165,31 @@ final class BackupIntegrationTest extends TestCase
         $this->assertTrue($data['ddl'], 'An added column did not change the fingerprint');
     }
 
-    # An ALTER issued by another process during a real export cannot corrupt the artifact: the snapshot holds and the dump carries the schema as it was
+    # An ALTER issued by another process while the export reads the table waits for the export: the dump carries the schema as it was, and the ALTER runs after it
     #[Test]
     public function aConcurrentAlterCannotReachTheArtifact(): void
     {
         $race = $this->getProbe('drift')['race'];
-        $this->assertTrue($race['altered'], 'The competing process never altered the table, so this scenario proved nothing');
-        $this->assertGreaterThan(65000, $race['rows'], 'The export was too small to overlap the competing DDL');
+        $this->assertTrue($race['hooked'], 'The export never read the bulk table, so the competing ALTER was never sent');
+        $this->assertTrue($race['waited'], 'The competing ALTER did not wait for the export, so this scenario proved nothing');
+        $this->assertSame('success', $race['status'], $race['message']);
         $this->assertTrue($race['snapshot'], 'The artifact carries a column that was added after the export began');
+        $this->assertTrue($race['altered'], 'The competing ALTER never ran after the export');
         $this->assertSame([], $race['stage']);
+    }
+
+    # An ALTER right after the snapshot opened, before the export read any table, fails the run and publishes nothing, because the definitions were read before the snapshot
+    #[Test]
+    public function anAlterAfterTheSnapshotFailsTheRun(): void
+    {
+        $gap = $this->getProbe('drift')['gap'];
+        $this->assertTrue($gap['hooked'], 'The competing ALTER was never sent after the snapshot opened');
+        $this->assertTrue($gap['altered'], 'The competing ALTER did not change the table');
+        $this->assertSame('failed', $gap['status'], 'An ALTER after the snapshot reached a published artifact');
+        $this->assertStringContainsString('changed during the export', $gap['message']);
+        $this->assertFalse($gap['carries'], 'The artifact carries the column of an ALTER after the snapshot');
+        $this->assertSame([], $gap['files'], 'A run with a changed schema still published an artifact');
+        $this->assertSame([], $gap['stage']);
     }
 
     # A failure inside the export publishes nothing, removes staging, closes the transaction and restores the session

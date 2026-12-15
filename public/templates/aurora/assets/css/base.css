@@ -246,7 +246,7 @@
   --sl-feedback-bg: linear-gradient(to right, var(--sl-info-subtle) 0%, var(--sl-info-muted) 100%);
   --sl-idea-bg: linear-gradient(to right, var(--sl-success-subtle) 0%, var(--sl-success-muted) 100%);
 
-  /* Colour: washes and veils; a tint lies over what is behind it, a scrim hides it, and the editor package reads the base */
+  /* Colour: washes and veils; a tint lies over what is behind it, a scrim hides it */
   /* The bar between lower menu items survives only on the widest step, where the menu is one row that cannot wrap */
   --sl-sep-height: 16px;
   --sl-scrim-subtle: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));

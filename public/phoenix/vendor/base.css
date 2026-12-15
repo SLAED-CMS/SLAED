@@ -612,7 +612,7 @@
 
   /* Colour: the washes and veils. A tint lies over what is behind it,
  a scrim hides it. The two lighter steps are
-     the veils the theme's own shadows and darkened discs are drawn in; the base is the one the editor package reads */
+     the veils the theme's own shadows and darkened discs are drawn in */
   /* The bar between two items of the lower menu. It survives only on the widest step, where that menu is a
      single row and the bar can never be pushed to the start of a wrapped line; below it the block is a grid and
      the icons do the separating. */

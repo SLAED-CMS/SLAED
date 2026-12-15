@@ -246,34 +246,134 @@ function getProbeDrift(): array {
     $GLOBALS['pdb']->getSqlQuery('ALTER TABLE `p_keyed` ADD COLUMN `extra` INT NULL');
     $alter = getProbeCall($back, 'getTablePrint', [getProbeCall($back, 'getScopeMeta', [$tabs])]);
     $out = ['dml' => $mark === $write, 'ddl' => $mark !== $alter];
+    addProbeBulk();
+    $out['gap'] = getProbeGap();
     $out['race'] = getProbeRace();
     $out['clean'] = deleteProbeSchema();
     return $out;
 }
 
-# Run one export against a table large enough to take time while a second process alters it, and report whether the race actually happened
-function getProbeRace(): array {
+# A link that runs a pending action right after the first statement holding its marker, so a competing ALTER lands at an exact point of an export
+final class ProbeLink extends PDO {
+    public string $mark = '';
+    public ?Closure $then = null;
+
+    # Open the link with the statement class that reports every prepared execution back to it
+    public function __construct(string $dsn, string $user, string $pass) {
+        parent::__construct($dsn, $user, $pass, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false]);
+        $this->setAttribute(PDO::ATTR_STATEMENT_CLASS, [ProbeStatement::class, [$this]]);
+    }
+
+    # Run a statement without parameters, then the pending action when the statement holds the marker
+    public function query(string $query, ?int $fetchMode = null, mixed ...$fetchModeArgs): PDOStatement|false {
+        $stmt = ($fetchMode === null) ? parent::query($query) : parent::query($query, $fetchMode, ...$fetchModeArgs);
+        $this->checkProbeHook($query);
+        return $stmt;
+    }
+
+    # Run the pending action once, after the first statement that holds the marker
+    public function checkProbeHook(string $query): void {
+        if (!$this->then || $this->mark === '' || !str_contains($query, $this->mark)) return;
+        $then = $this->then;
+        $this->then = null;
+        $then();
+    }
+}
+
+# A statement of the probe link, which hands its text to the link after every prepared execution
+final class ProbeStatement extends PDOStatement {
+    # Keep the link the statement reports to; PDO refuses a statement class with a public constructor
+    protected function __construct(private ProbeLink $link) {
+    }
+
+    # Execute the statement, then let the link run its pending action
+    public function execute(?array $params = null): bool {
+        $done = parent::execute($params);
+        $this->link->checkProbeHook($this->queryString);
+        return $done;
+    }
+}
+
+# Create the table the two races alter, with more rows than one read of the export takes
+function addProbeBulk(): void {
     $pdo = $GLOBALS['pdb']->sqlconnid;
     $pdo->exec('CREATE TABLE `p_bulk` (`id` INT UNSIGNED NOT NULL AUTO_INCREMENT, `txt` VARCHAR(190) NOT NULL, PRIMARY KEY (`id`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
     $pdo->exec('INSERT INTO `p_bulk` (`txt`) VALUES (\''.str_repeat('x', 180).'\')');
-    for ($i = 0; $i < 16; $i++) $pdo->exec('INSERT INTO `p_bulk` (`txt`) SELECT `txt` FROM `p_bulk`');
+    for ($i = 0; $i < 10; $i++) $pdo->exec('INSERT INTO `p_bulk` (`txt`) SELECT `txt` FROM `p_bulk`');
+}
+
+# Run one export of the facade through a probe link that fires the action after the first statement holding the marker, then give the facade its own link back
+function getHookedExport(string $mark, Closure $then): array {
+    $link = new ProbeLink('mysql:host='.$GLOBALS['phost'].';dbname='.$GLOBALS['pname'].';charset=utf8mb4', $GLOBALS['puser'], $GLOBALS['ppass']);
+    $link->mark = $mark;
+    $link->then = $then;
+    $own = $GLOBALS['pdb']->sqlconnid;
+    $GLOBALS['pdb']->sqlconnid = $link;
+    try {
+        $res = getProbeBackup(['compress' => 'none'])->addDatabaseBackup();
+    } finally {
+        $GLOBALS['pdb']->sqlconnid = $own;
+    }
+    return $res + ['hooked' => $link->then === null];
+}
+
+# Read the definition of the bulk table from the artifact of a run, or '' when the run published none
+function getProbeBulkDef(array $res): string {
+    $path = $res['extra']['backup_path'] ?? '';
+    $text = is_file($path) ? (string)file_get_contents($path) : '';
+    return preg_match('/CREATE TABLE `p_bulk`.*?;/s', $text, $mat) ? $mat[0] : '';
+}
+
+# Report whether the bulk table has the named column, which proves that the competing ALTER ran
+function isProbeColumn(string $name): bool {
+    $sql = 'SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = \'p_bulk\' AND COLUMN_NAME = ?';
+    $stmt = $GLOBALS['pdb']->sqlconnid->prepare($sql);
+    $stmt->execute([$name]);
+    return (int)$stmt->fetchColumn() === 1;
+}
+
+# An ALTER that lands right after the snapshot opened, before the export read any table, must fail the run and publish nothing
+function getProbeGap(): array {
+    $res = getHookedExport('START TRANSACTION', static function (): void {
+        getProbeRoot()->exec('ALTER TABLE `'.$GLOBALS['pname'].'`.`p_bulk` ADD COLUMN `gap` INT NULL');
+    });
+    return ['hooked' => $res['hooked'], 'altered' => isProbeColumn('gap'), 'status' => $res['status'], 'message' => $res['message'], 'files' => getProbeFiles(),
+        'stage' => getProbeStage(), 'carries' => str_contains(getProbeBulkDef($res), '`gap`')];
+}
+
+# Wait until the competing ALTER stands behind the metadata lock of the export, which proves the two overlapped
+function isProbeWaiting(): bool {
+    $stmt = getProbeRoot()->prepare('SELECT COUNT(*) FROM information_schema.PROCESSLIST WHERE DB = ? AND STATE = \'Waiting for table metadata lock\'');
+    $end = microtime(true) + 10;
+    do {
+        $stmt->execute([$GLOBALS['pname']]);
+        if ((int)$stmt->fetchColumn() > 0) return true;
+        usleep(5000);
+    } while (microtime(true) < $end);
+    return false;
+}
+
+# A second process sends an ALTER once the export reads the bulk table, and the export goes on only when that ALTER waits for it, so the race always overlaps
+function getProbeRace(): array {
     $file = LOGS_DIR.'/alter.php';
-    $code = '<?php usleep(250000); $p = new PDO('.var_export('mysql:host='.$GLOBALS['phost'].';dbname='.$GLOBALS['pname'], true).', '.var_export($GLOBALS['puser'],
-        true).', '.var_export($GLOBALS['ppass'], true).'); $p->exec(\'ALTER TABLE `p_bulk` ADD COLUMN `late` INT NULL\');';
+    $code = '<?php $p = new PDO('.var_export('mysql:host='.$GLOBALS['phost'].';dbname='.$GLOBALS['pname'], true).', '.var_export($GLOBALS['puser'], true).', '
+        .var_export($GLOBALS['ppass'], true).'); $p->exec(\'ALTER TABLE `p_bulk` ADD COLUMN `late` INT NULL\');';
     file_put_contents($file, $code);
-    $proc = proc_open(escapeshellarg(PHP_BINARY).' '.escapeshellarg($file), [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipe);
-    $res = getProbeBackup(['compress' => 'none'])->addDatabaseBackup();
+    $proc = null;
+    $pipe = [];
+    $wait = false;
+    $res = getHookedExport('FROM `p_bulk`', static function () use ($file, &$proc, &$pipe, &$wait): void {
+        $proc = proc_open(escapeshellarg(PHP_BINARY).' '.escapeshellarg($file), [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipe);
+        $wait = isProbeWaiting();
+    });
     if (is_resource($proc)) {
         foreach ($pipe as $one) fclose($one);
         proc_close($proc);
     }
     unlink($file);
-    $late = $pdo->query('SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = \'p_bulk\' AND COLUMN_NAME = \'late\'')->fetchColumn();
-    $path = $res['extra']['backup_path'] ?? '';
-    $text = is_file($path) ? (string)file_get_contents($path) : '';
-    $mark = preg_match('/CREATE TABLE `p_bulk`.*?;/s', $text, $mat) ? $mat[0] : '';
-    return ['altered' => (int)$late === 1, 'status' => $res['status'], 'message' => $res['message'], 'stage' => getProbeStage(),
-        'snapshot' => $mark !== '' && !str_contains($mark, '`late`'), 'rows' => $res['extra']['row_count'] ?? 0];
+    $def = getProbeBulkDef($res);
+    return ['hooked' => $res['hooked'], 'waited' => $wait, 'altered' => isProbeColumn('late'), 'status' => $res['status'], 'message' => $res['message'],
+        'stage' => getProbeStage(), 'snapshot' => $def !== '' && !str_contains($def, '`late`')];
 }
 
 # A failure inside the export must roll back, restore the session and remove staging, and it must never publish anything
