@@ -17,13 +17,15 @@ final class ApiLimit {
         return inet_ntop(substr($pack, 0, 8).str_repeat("\0", 8)).'/64';
     }
 
-    # Take one token of the bucket $key under its lock: 0 lets the request pass, more is the seconds until a token is back; a bucket that cannot be kept lets it pass
+    # Take one token of the bucket $key under its lock: 0 lets the request pass, more is the seconds until a token is back; a bucket that cannot be kept lets it pass and logs it
     public static function getWait(string $key, int $rate, int $burst): int {
         if ($rate < 1 || $burst < 1) return 0;
         $file = Cache::getFile(['api', 'limit', $key], 'json');
-        if (!Cache::setDirPath(dirname($file))) return 0;
-        $hand = fopen($file, 'c+');
-        if ($hand === false) return 0;
+        $hand = Cache::setDirPath(dirname($file)) ? fopen($file, 'c+') : false;
+        if ($hand === false) {
+            if (class_exists('Logger', false)) Logger::addFile('error', 'Limit bucket cannot be kept', ['path' => $file]);
+            return 0;
+        }
         flock($hand, LOCK_EX);
         $now = microtime(true);
         $data = json_decode((string)stream_get_contents($hand), true);

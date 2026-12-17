@@ -174,13 +174,28 @@ class CaptchaStore {
         return true;
     }
 
-    # Increment a rolling counter within a time window and return the current count
+    # The address a counter is kept under: an IPv6 client counts by its /64, as one host owns a whole prefix
+    public static function getIpKey(): string {
+        require_once __DIR__.'/api/limit.php';
+        return ApiLimit::getIpKey(getIp());
+    }
+
+    # Log once a request that the store cannot be written, as every limit it holds is off meanwhile; the answer is the count of a store that keeps nothing
+    private static function addFail(): int {
+        static $done = false;
+        if (!$done && class_exists('Logger', false)) Logger::addFile('error', 'Counter store cannot be written', ['path' => CAPTCHA_DIR]);
+        $done = true;
+        return 0;
+    }
+
+    # Increment a rolling counter within a time window and return the current count; a store that cannot be written counts nothing and says so in the log
     public static function increment(string $key, int $window): int {
-        if (!self::ensureDir()) return 0;
+        if (!self::ensureDir()) return self::addFail();
+        self::maybeCleanup();
         $file = self::counterFile($key);
         $now = time();
         $handle = fopen($file, 'c+');
-        if ($handle === false) return 0;
+        if ($handle === false) return self::addFail();
         $count = 0;
         if (flock($handle, LOCK_EX)) {
             $body = stream_get_contents($handle);
@@ -238,7 +253,7 @@ class CaptchaStore {
         return true;
     }
 
-    # Occasionally sweep expired replay markers to keep the store small
+    # Occasionally sweep expired replay markers and counters to keep the store small; a new marker and a counted request both give it its chance
     private static function maybeCleanup(): void {
         if (random_int(1, 100) !== 1) return;
         $now = time();
@@ -311,7 +326,7 @@ class Captcha {
         if (self::honeypotTripped()) return true;
         if (!self::timeTokenValid()) return true;
         $blocked = self::provider()->check($act);
-        if ($blocked) self::increment('rl:'.getIp(), self::ttl());
+        if ($blocked) self::increment('rl:'.CaptchaStore::getIpKey(), self::ttl());
         return $blocked;
     }
 
@@ -322,25 +337,26 @@ class Captcha {
 
     # Record a failed login for the given scope (user|admin); the streak feeds the "after failed attempts" mode, the other two the limit
     public static function registerLoginFailure(string $scope, string $name = ''): void {
-        self::increment('lf:'.$scope.':'.getIp(), self::loginWindow());
-        self::increment('lp:'.$scope.':'.getIp().':'.strtolower($name), self::loginWindow());
-        self::increment('li:'.$scope.':'.getIp(), self::loginWindow());
+        self::increment('lf:'.$scope.':'.CaptchaStore::getIpKey(), self::loginWindow());
+        self::increment('lp:'.$scope.':'.CaptchaStore::getIpKey().':'.strtolower($name), self::loginWindow());
+        self::increment('li:'.$scope.':'.CaptchaStore::getIpKey(), self::loginWindow());
     }
 
     # Clear the failure streak and the count of this name after a successful login; the count of the address stays, or a login to the own account would reset a guessing run
     public static function clearLoginFailures(string $scope, string $name = ''): void {
-        CaptchaStore::clear('lf:'.$scope.':'.getIp());
-        CaptchaStore::clear('lp:'.$scope.':'.getIp().':'.strtolower($name));
+        CaptchaStore::clear('lf:'.$scope.':'.CaptchaStore::getIpKey());
+        CaptchaStore::clear('lp:'.$scope.':'.CaptchaStore::getIpKey().':'.strtolower($name));
     }
 
     # Report whether this address has used up its attempts, on one name or on all; no count across addresses, as it would let any guest lock a member out of the account
     public static function isLoginLimited(string $scope, string $name): bool {
-        return CaptchaStore::counter('lp:'.$scope.':'.getIp().':'.strtolower($name)) >= 5 || CaptchaStore::counter('li:'.$scope.':'.getIp()) >= 30;
+        $ipk = CaptchaStore::getIpKey();
+        return CaptchaStore::counter('lp:'.$scope.':'.$ipk.':'.strtolower($name)) >= 5 || CaptchaStore::counter('li:'.$scope.':'.$ipk) >= 30;
     }
 
     # Current failure count for a scope
     private static function loginFailures(string $scope): int {
-        return CaptchaStore::counter('lf:'.$scope.':'.getIp());
+        return CaptchaStore::counter('lf:'.$scope.':'.CaptchaStore::getIpKey());
     }
 
     # Report whether the hidden honeypot field was filled by a bot
@@ -362,7 +378,7 @@ class Captcha {
 
     # Report whether the current IP exceeded the failed-solution rate limit
     private static function rateLimited(): bool {
-        return CaptchaStore::counter('rl:'.getIp()) >= self::rateMax();
+        return CaptchaStore::counter('rl:'.CaptchaStore::getIpKey()) >= self::rateMax();
     }
 
     # Bump a rolling counter for the given key within a time window

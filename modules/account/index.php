@@ -700,6 +700,7 @@ function profil(): void {
         'has_rss' => ($conf['rss']['use'] ?? 0) == 1,
         'rss_head' => ['icon' => getIconName('rss'), 'title' => _RSS],
         'rss_action' => getSeoUrl(['name' => $conf['name'], 'op' => 'rss']),
+        'rss_token' => ['name_attr' => 'token', 'value_attr' => getSiteToken('account')],
         'rss_select_label' => _SELECTASITE,
         'rss_options' => (($conf['rss']['use'] ?? 0) == 1) ? rss_select() : [],
         'rss_url_label' => _ORTYPEURL,
@@ -709,11 +710,11 @@ function profil(): void {
     setFoot();
 }
 
-# Answer the feed a member asked for in the cabinet; an empty or malformed address is refused as a feed that could not be read, never answered with nothing
+# Answer the feed a member asked for in the cabinet; a post without the token of the form or with a malformed address is refused as a feed that could not be read
 function rssfeed(): void {
     global $conf;
     if (!is_user() || ($conf['rss']['use'] ?? 0) != 1) exit;
-    $url = getVar('req', 'url', 'url', '');
+    $url = checkSitePost('account') ? getVar('post', 'url', 'url', '') : '';
     echo getRssView($url);
     exit;
 }
@@ -1065,7 +1066,7 @@ function passmail(): void {
         setRedirect(getSeoUrl(['name' => $conf['name']]), false, 302, _ACCOUNT_PASSDONE);
     }
     $row = $db->getSqlRow($db->getSqlQuery('SELECT name, email, password FROM '.PREFIX_DB.'_users WHERE email = :email', ['email' => $email]));
-    $fresh = CaptchaStore::increment('pi:'.getIp(), 3600) <= 10;
+    $fresh = CaptchaStore::increment('pi:'.CaptchaStore::getIpKey(), 3600) <= 10;
     if ($row && $fresh && CaptchaStore::increment('pm:'.strtolower($email), 3600) <= 3) {
         [$nick, $mail, $pass] = $row;
         $url = getPublicUrl(['name' => $conf['name'], 'op' => 'passlost', 'code' => getPassCode($email, (string)$pass), 'email' => rawurlencode($email)]);

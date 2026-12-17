@@ -3472,6 +3472,7 @@ function getRouteNumbers(string $html, string $op): array {
 }
 
 # The feed page over real requests: a guest reads the feeds of the settings alone, a member a typed address too, and nobody without the token of the form
+# The cabinet of a member reads a feed the same way: by a post with the token of its form, never by an address of a link
 # Each number is the count of outcomes kept so far; the hosts lie under .invalid, so a fetch that was let through keeps its refusal and one that was stopped keeps nothing
 function getRouteFeeds(string $work): array {
     $data = require $work.'/config/rss.php';
@@ -3491,6 +3492,14 @@ function getRouteFeeds(string $work): array {
     $out['kept'] = [$was, $read('', 'https://feed.example.invalid/typed.xml', true), $read('', 'https://feed.example.invalid/listed.xml', false),
         $read('', 'https://feed.example.invalid/listed.xml', true), $read('anna', 'https://feed.example.invalid/member.xml', false),
         $read('anna', 'https://feed.example.invalid/member.xml', true)];
+    $cab = 'index.php?name=account&op=rss';
+    $tok = getRouteToken(getRouteReply('anna', 'GET', 'index.php?name=account')['body'], 'sl-cab-rss-form');
+    getRouteReply('anna', 'GET', $cab.'&url='.rawurlencode('https://feed.example.invalid/link.xml'));
+    $out['cab'] = [strlen($tok), $kept()];
+    getRouteReply('anna', 'POST', $cab, ['url' => 'https://feed.example.invalid/bare.xml']);
+    $out['cab'][] = $kept();
+    getRouteReply('anna', 'POST', $cab, ['url' => 'https://feed.example.invalid/cab.xml', 'token' => $tok]);
+    $out['cab'][] = $kept();
     return $out;
 }
 

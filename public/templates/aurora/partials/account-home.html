@@ -85,6 +85,7 @@
       <div class="sl-pane-body">
         {% if rss_options %}
         <form class="sl-cab-rss-form" method="post" action="{{ rss_action }}" hx-post="{{ rss_action }}" hx-target="#repcabrss" hx-swap="innerHTML" hx-push-url="false">
+          {% include 'fragments/hidden.html' with rss_token %}
           <select class="sl-field" name="url" title="{{ rss_select_label }}" aria-label="{{ rss_select_label }}">
             {% for item in rss_options %}
             {% include 'fragments/select-option.html' with item %}
@@ -94,6 +95,7 @@
         </form>
         {% endif %}
         <form class="sl-cab-rss-form" method="post" action="{{ rss_action }}" hx-post="{{ rss_action }}" hx-target="#repcabrss" hx-swap="innerHTML" hx-push-url="false">
+          {% include 'fragments/hidden.html' with rss_token %}
           <input class="sl-field" type="text" name="url" maxlength="200" placeholder="{{ rss_url_label }}" title="{{ rss_url_label }}" aria-label="{{ rss_url_label }}">
           <button class="sl-but" type="submit"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ ok_label }}</button>
         </form>

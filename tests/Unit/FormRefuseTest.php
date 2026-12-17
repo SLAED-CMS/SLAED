@@ -60,6 +60,7 @@ final class FormRefuseTest extends TestCase
         $run = $this->getRun()['feeds'];
         $this->assertSame([false, true], $run['field'], 'the field of a typed address is shown to a guest, or hidden from a member');
         $this->assertSame([0, 0, 0, 1, 1, 2], $run['kept']);
+        $this->assertSame([64, 2, 2, 3], $run['cab'], 'the cabinet read a feed for a link or for a post without the token, or refused its own form');
     }
 
     # A form the probe did not find would pass with no field, so the count of the forms and of their number fields is held too

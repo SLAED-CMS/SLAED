@@ -1118,7 +1118,7 @@ function send(): void {
         $stop = array_merge($stop, $flds['stop']);
         $wait = intval($conf['forum']['send'] ?? 30);
         $fresh = !$stop && !$id && $wait > 0 && getVar('post', 'posttype', 'var') == 'save';
-        $hits = $fresh ? [CaptchaStore::increment('fi:'.$ip, $wait), $postid ? CaptchaStore::increment('fu:'.$postid, $wait) : 0] : [0];
+        $hits = $fresh ? [CaptchaStore::increment('fi:'.CaptchaStore::getIpKey(), $wait), $postid ? CaptchaStore::increment('fu:'.$postid, $wait) : 0] : [0];
         if (max($hits) > 1) $stop[] = sprintf(_CERROR5, $wait);
         if (!$stop && getVar('post', 'posttype', 'var') == 'save') {
             $fstatus = $place['status'];

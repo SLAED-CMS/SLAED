@@ -229,7 +229,7 @@ final class RequestWatchTest extends TestCase
             $this->assertStringNotContainsString("checkSiteToken(getVar('post', 'token'", $code, $name.' checks a body token by hand');
             $this->assertStringNotContainsString('checkForumPost', $code, $name.' keeps a token check of its own');
         }
-        $writes = ['forum' => 3, 'contact' => 1, 'recommend' => 1, 'account' => 10, 'node' => 3, 'users' => 1];
+        $writes = ['forum' => 3, 'contact' => 1, 'recommend' => 1, 'account' => 11, 'node' => 3, 'users' => 1];
         foreach ($writes as $name => $num) {
             $code = (string)file_get_contents($root.'/modules/'.$name.'/index.php');
             $this->assertSame($num, substr_count($code, "checkSitePost('".$name."')"), $name.' does not check each write in its own scope');
@@ -257,5 +257,15 @@ final class RequestWatchTest extends TestCase
     public function loginLimitIsPerAddressAndName(): void
     {
         $this->assertSame([false, true, false, false, true, false, true], $this->getProbe()['limit']);
+    }
+
+    # Two hosts of one IPv6 /64 share a count and another /64 does not; a counted request sweeps what expired; a store or a bucket that cannot be written counts nothing and logs it
+    #[Test]
+    public function aCounterIsKeptPerNetSweptAndLoggedWhenLost(): void
+    {
+        $run = $this->getProbe();
+        $this->assertSame([true, false], $run['net'], 'A second host of the /64 got a count of its own, or another /64 shared it');
+        $this->assertSame([false, true], $run['sweep'], 'An expired counter outlived three thousand counted requests');
+        $this->assertSame([[0, 0, 0], ['Counter store cannot be written', 'Limit bucket cannot be kept']], $run['fail'], 'A lost store is not logged once for the request');
     }
 }

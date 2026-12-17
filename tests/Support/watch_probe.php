@@ -273,6 +273,33 @@ try {
     for ($i = 0; $i < 30; $i++) Captcha::registerLoginFailure('admin', 'name'.$i);
     Captcha::clearLoginFailures('admin', 'name0');
     $pdone['data']['limit'][] = Captcha::isLoginLimited('admin', 'fresh');
+    $_SERVER['REMOTE_ADDR'] = '2001:db8:1:2::1';
+    for ($i = 0; $i < 5; $i++) Captcha::registerLoginFailure('user', 'vera');
+    $_SERVER['REMOTE_ADDR'] = '2001:db8:1:2:aaaa::9';
+    $pdone['data']['net'] = [Captcha::isLoginLimited('user', 'vera')];
+    $_SERVER['REMOTE_ADDR'] = '2001:db8:1:3::1';
+    $pdone['data']['net'][] = Captcha::isLoginLimited('user', 'vera');
+    $pold = CAPTCHA_DIR.'/'.hash('sha256', 'expired').'.json';
+    file_put_contents($pold, json_encode(['count' => 9, 'reset' => time() - 60]));
+    for ($i = 0; $i < 3000 && is_file($pold); $i++) CaptchaStore::increment('sweep', 60);
+    $pdone['data']['sweep'] = [is_file($pold), CaptchaStore::counter('sweep') > 0];
+    if (!class_exists('Logger', false)) {
+        class Logger {
+            public static array $rows = [];
+
+            public static function addFile(string $levl, string $mesg, array $ctx = []): bool {
+                self::$rows[] = $mesg;
+                return true;
+            }
+        }
+    }
+    $pheld = Cache::getFile(['api', 'limit', 'held'], 'json');
+    mkdir(CAPTCHA_DIR.'/'.hash('sha256', 'held').'.json');
+    mkdir($pheld, 0777, true);
+    set_error_handler(static fn(): bool => true);
+    $pdone['data']['fail'] = [[CaptchaStore::increment('held', 60), CaptchaStore::increment('held', 60), ApiLimit::getWait('held', 6, 3)]];
+    restore_error_handler();
+    $pdone['data']['fail'][] = Logger::$rows;
 } catch (Throwable $err) {
     $pdone['error'] = get_class($err).': '.$err->getMessage().' @ '.basename($err->getFile()).':'.$err->getLine();
 }

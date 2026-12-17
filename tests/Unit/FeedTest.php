@@ -476,7 +476,7 @@ class FeedTest extends TestCase
         $this->assertSame([], $left, 'The old reader is still called');
         $this->assertSame(1, substr_count(self::getCode('core/admin.php'), ": getRssBody(\$new['url']);"), 'The one writer of a block row does not fetch through Feed');
         $this->assertSame(0, substr_count(self::getCode('admin/modules/blocks.php'), 'getRssBody('), 'A block form fetches a feed of its own');
-        $this->assertStringContainsString("\$url = getVar('req', 'url', 'url', '');", self::getCode('modules/account/index.php'));
+        $this->assertStringContainsString("\$url = checkSitePost('account') ? getVar('post', 'url', 'url', '') : '';", self::getCode('modules/account/index.php'));
         $this->assertStringContainsString('    echo getRssView($url);', self::getCode('modules/account/index.php'), 'The cabinet refuses an empty address by a check of its own');
         $rss = self::getCode('modules/rss/index.php');
         $view = "if (\$conf['rss']['use'] == 1 && getVar('post', 'send', 'num') == 1) echo getRssView(\$pass ? \$url : '');";
