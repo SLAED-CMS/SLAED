@@ -61,6 +61,11 @@ final class CacheContractTest extends TestCase
                     self::$rows[] = $mesg;
                     return true;
                 }
+
+                public static function __callStatic(string $name, array $args): bool
+                {
+                    return true;
+                }
             }), 'Logger');
         }
         $dir = sys_get_temp_dir().'/slaed-body-'.bin2hex(random_bytes(4));

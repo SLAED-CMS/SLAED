@@ -104,7 +104,7 @@ return [
                 'sort' => 20,
             ],
             'field3' => [
-                'title' => 'Ваше мыло',
+                'title' => 'Ваш E-Mail',
                 'intro' => '',
                 'type' => 'text',
                 'default' => 'email@domain.net',
