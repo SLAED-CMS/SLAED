@@ -259,6 +259,29 @@ final class RequestWatchTest extends TestCase
         $this->assertSame([false, true, false, false, true, false, true], $this->getProbe()['limit']);
     }
 
+    # No counter of the tree is keyed by the full address: a key written through CaptchaStore::getIpKey() and read by getIp() misses the count of an IPv6 client
+    #[Test]
+    public function noCounterIsKeyedByTheFullAddress(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $dirs = new \AppendIterator();
+        foreach (['core', 'admin', 'modules', 'setup', 'public'] as $dir) {
+            $dirs->append(new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root.'/'.$dir, \FilesystemIterator::SKIP_DOTS)));
+        }
+        $bad = [];
+        $seen = 0;
+        foreach ($dirs as $file) {
+            if ($file->getExtension() !== 'php') continue;
+            foreach (file($file->getPathname()) ?: [] as $num => $line) {
+                if (!preg_match('#(CaptchaStore::|self::)(increment|counter|clear)\(#', $line)) continue;
+                $seen++;
+                if (preg_match('#\bgetIp\(\)|\$u?ip\b#', $line)) $bad[] = str_replace('\\', '/', substr($file->getPathname(), strlen($root) + 1)).':'.($num + 1);
+            }
+        }
+        $this->assertGreaterThan(15, $seen, 'The scan no longer finds the counters of the tree');
+        $this->assertSame([], $bad, 'A counter is keyed by the full address of the visitor');
+    }
+
     # Two hosts of one IPv6 /64 share a count and another /64 does not; a counted request sweeps what expired; a store or a bucket that cannot be written counts nothing and logs it
     #[Test]
     public function aCounterIsKeptPerNetSweptAndLoggedWhenLost(): void

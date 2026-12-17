@@ -39,7 +39,8 @@ function checkUpdateLogin(): void {
     global $db, $afile, $conf;
     $name = htmlspecialchars(trim(substr(getVar('post', 'name', 'raw', ''), 0, 25)));
     $pwd = str_replace("\0", '', getVar('post', 'pwd', 'raw', ''));
-    $good = checkSiteToken(getVar('post', 'token', 'text'), 'update') && CaptchaStore::counter('lf:admin:'.getIp()) < 10 && !Captcha::isLoginLimited('admin', $name);
+    $calm = CaptchaStore::counter('lf:admin:'.CaptchaStore::getIpKey()) < 10 && !Captcha::isLoginLimited('admin', $name);
+    $good = checkSiteToken(getVar('post', 'token', 'text'), 'update') && $calm;
     $sql = 'SELECT id, name, password, editor, super FROM '.PREFIX_DB.'_admins WHERE name = :name';
     $res = ($good && $name !== '' && $pwd !== '') ? $db->getSqlQuery($sql, ['name' => $name]) : false;
     $row = $res ? ($db->getSqlRow($res) ?: []) : [];
