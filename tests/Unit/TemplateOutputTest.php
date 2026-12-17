@@ -63,4 +63,23 @@ final class TemplateOutputTest extends TestCase
         $want = "<div>\n    <ul>\n      <li>a</li>\n    </ul>\n    <pre>x\n  y</pre>\n    <textarea>p\nq</textarea>\n    <input value=\"r\ns\">\n</div>\n";
         $this->assertSame($want, self::getTemplate()->getText($code, ['body_html' => $body, 'none_html' => '']));
     }
+
+    # A compiled file returns a function, and its output is what the bare code printed: the first line end stays and a source may end inside a PHP tag
+    #[Test]
+    public function aWrappedSourcePrintsWhatItPrintedBare(): void
+    {
+        $tpl = self::getTemplate();
+        $this->assertSame("\n<p>a</p>\n", $tpl->getText("\n<p>{{ text }}</p>\n", ['text' => 'a']));
+        $this->assertSame("\r\n<p>a</p>", $tpl->getText("\r\n<p>{{ text }}</p>", ['text' => 'a']));
+        $this->assertSame('<b>3', $tpl->getText('<b><?php echo 1 + 2; # sum', []));
+        $this->assertSame('<i>a</i>', $tpl->getText('<i>{{ text }}</i><?php return; ?><u>never</u>', ['text' => 'a']));
+    }
+
+    # The names the engine keeps for itself are no variables of a template, and every other key of the data is one
+    #[Test]
+    public function theNamesOfTheEngineStayItsOwn(): void
+    {
+        $data = ['data' => 'd', 'file' => 'f', 'path' => 'p', 'scope' => 's', 'real' => 'r', 'view' => 'v', 'lev' => 'l'];
+        $this->assertSame('[][][][][r][v][l]', self::getTemplate()->getText('[{{ data }}][{{ file }}][{{ path }}][{{ scope }}][{{ real }}][{{ view }}][{{ lev }}]', $data));
+    }
 }

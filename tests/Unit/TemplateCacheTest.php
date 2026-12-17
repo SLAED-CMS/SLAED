@@ -64,4 +64,21 @@ final class TemplateCacheTest extends TestCase
         $this->assertSame("<b>two</b>\n", $html);
         $this->assertNotSame([], glob(self::$dir.'/cache/*.php') ?: [], 'The template was not compiled again');
     }
+
+    # A compiled file is loaded once for a request and the function it returned answers every later render, whatever happens to the file meanwhile
+    #[Test]
+    public function aCompiledFileIsLoadedOnce(): void
+    {
+        $tpl = self::getTemplate();
+        $this->assertSame("<b>one</b>\n", $tpl->getProbe(['text' => 'one']));
+        $files = glob(self::$dir.'/cache/*.php') ?: [];
+        $this->assertNotSame([], $files);
+        foreach ($files as $file) file_put_contents($file, '<?php return 1;');
+        try {
+            $html = $tpl->getProbe(['text' => 'two']);
+        } finally {
+            foreach ($files as $file) unlink($file);
+        }
+        $this->assertSame("<b>two</b>\n", $html, 'The second render loaded the compiled file again');
+    }
 }

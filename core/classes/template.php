@@ -13,6 +13,7 @@ class Template {
     protected string $cache = '';
     protected array $fresh = [];
     protected array $rpath = [];
+    protected array $views = [];
     protected array $blocks = [];
     protected array $slots = [];
     protected array $stack = [];
@@ -142,7 +143,7 @@ class Template {
     protected function getHtml(string $type, string $name, array $data = [], string $dir = ''): string {
         $file = $this->getFile($type, $name, $dir);
         if ($file !== '' && isset($this->fresh[$file]) && is_file($this->fresh[$file])) return $this->getView($this->fresh[$file], $data, false, $type, $name);
-        if ($file !== '' && isset($this->fresh[$file])) unset($this->rpath[$this->fresh[$file]], $this->fresh[$file]);
+        if ($file !== '' && isset($this->fresh[$file])) unset($this->views[$this->fresh[$file]], $this->rpath[$this->fresh[$file]], $this->fresh[$file]);
         if (!$file || !$this->checkFile($file, $dir)) {
             $this->reportTemplateError($type, $name, 'Template file not found');
             return $this->getTemplateDebugComment($type, $name, 'template file not found');
@@ -159,13 +160,25 @@ class Template {
             $code = $stale() ? $this->getCode($type, $name, $dir) : null;
             $temp = $cache.'.'.bin2hex(random_bytes(6)).'.tmp';
             $done = $code === null
-                || ($code !== '' && file_put_contents($temp, $this->filterBreak($this->filterCode($code))) !== false && (rename($temp, $cache) || is_file($cache)));
+                || ($code !== '' && file_put_contents($temp, $this->getViewCode($this->filterCode($code))) !== false && (rename($temp, $cache) || is_file($cache)));
             if (is_file($temp)) unlink($temp);
             if ($lock !== false) fclose($lock);
             if (!$done) return '';
         }
         $this->fresh[$file] = $cache;
         return $this->getView($cache, $data, false, $type, $name);
+    }
+
+    # Wrap compiled code into the function its file returns, so a request loads the file once and calls it for every render; the output stays what the bare code printed
+    protected function getViewCode(string $code): string {
+        $code = $this->filterBreak($code);
+        $lead = preg_match('/^\r?\n/', $code, $hit) ? $hit[0] : '';
+        $open = false;
+        foreach (token_get_all($code) as $tok) {
+            if (is_array($tok) && in_array($tok[0], [T_OPEN_TAG, T_OPEN_TAG_WITH_ECHO, T_CLOSE_TAG], true)) $open = $tok[0] !== T_CLOSE_TAG;
+        }
+        $head = '<?php return function(array $data): void { extract($data, EXTR_SKIP); unset($data, $file, $path, $scope); ?>';
+        return $head.$lead.$code.($open ? "\n};" : '<?php };');
     }
 
     # Render compiled PHP from a cache file or inline source through one shared path; inline source is stored by its hash through a temporary file, a rename and compile.lock
@@ -176,13 +189,13 @@ class Template {
         if ($iscode) {
             if ($file === '') return '';
             if (!is_dir($this->cache) && !mkdir($this->cache, 0777, true) && !is_dir($this->cache)) return '';
-            $path = $this->cache.'/inline-'.sha1($this->theme.'|'.(self::$mtime ??= (filemtime(__FILE__) ?: 0)).'|'.$file).'.php';
+            $path = $this->cache.'/inline-'.sha1($this->theme.'|view|'.(self::$mtime ??= (filemtime(__FILE__) ?: 0)).'|'.$file).'.php';
             if (!is_file($path)) {
                 $lock = fopen($this->cache.'/compile.lock', 'c');
                 if ($lock !== false) flock($lock, LOCK_EX);
                 clearstatcache(true, $path);
                 $temp = $path.'.'.bin2hex(random_bytes(6)).'.tmp';
-                if (!is_file($path) && file_put_contents($temp, $this->filterBreak($file)) !== false) rename($temp, $path);
+                if (!is_file($path) && file_put_contents($temp, $this->getViewCode($file)) !== false) rename($temp, $path);
                 if (is_file($temp)) unlink($temp);
                 if ($lock !== false) fclose($lock);
             }
@@ -195,11 +208,12 @@ class Template {
         if (!ob_start()) return '';
         if (!$iscode) $this->stack[] = $real;
         try {
-            extract($data, EXTR_SKIP);
-            $scope = $this->getScope(get_defined_vars());
-            unset($data, $file, $path, $scope);
-            $res = include $real;
-            if ($res === false) return '';
+            $view = $this->views[$path] ??= include $real;
+            if (!$view instanceof Closure) {
+                unset($this->views[$path]);
+                return '';
+            }
+            $view($data);
             $html = ob_get_clean();
             return ($html !== false) ? $html : '';
         } catch (Throwable $err) {
@@ -340,11 +354,11 @@ class Template {
         return self::$devMode;
     }
 
-    # Build a deterministic compiled cache file path for future steps
+    # Build a deterministic compiled cache file path; the mark of the format keeps a file compiled as plain code from being taken for one that returns a function
     protected function getCache(string $file): string {
         $path = realpath($file) ?: str_replace('\\', '/', $file);
         $time = is_file($file) ? (filemtime($file) ?: 0) : 0;
-        $hash = sha1($this->theme.'|'.$path.'|'.$time);
+        $hash = sha1($this->theme.'|'.$path.'|'.$time.'|view');
         return $this->cache.'/'.$hash.'.php';
     }
 

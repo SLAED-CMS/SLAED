@@ -287,6 +287,36 @@ namespace Tests\Unit {
             $this->assertSame(94, substr_count($long, '<ul'), 'Three chains under one outer list are 32 lists and twice 31, each line a new item of the outer one');
         }
 
+        # A quote, a callout, a rule and a task box are rendered by the theme once and repeated by the parser: a text of thousands of them costs a handful of fragment renders
+        #[Test]
+        public function checkRepeatedElementsRenderOnce(): void
+        {
+            $real = $GLOBALS['tpl'];
+            $spy = new class($real) {
+                public int $hits = 0;
+
+                public function __construct(private object $real)
+                {
+                }
+
+                public function getHtmlFrag(string $name, array $data = []): string
+                {
+                    $this->hits++;
+                    return $this->real->getHtmlFrag($name, $data);
+                }
+            };
+            $src = str_repeat(str_repeat('> ', 32)."x\n\n", 100).str_repeat("> [!NOTE]\n> x\n\n", 100).str_repeat("---\n\n", 100).str_repeat("- [ ] x\n- [x] y\n", 100);
+            $GLOBALS['tpl'] = $spy;
+            try {
+                $out = self::$p->filterDoc($src, true, '');
+            } finally {
+                $GLOBALS['tpl'] = $real;
+            }
+            $seen = array_map(static fn(string $mark): int => substr_count($out, $mark), ['<blockquote', 'sl-alert-info', '<hr', 'type="checkbox"']);
+            $this->assertSame([3200, 100, 100, 200], $seen);
+            $this->assertLessThan(20, $spy->hits, 'Every quote, rule or task box of a text is a render of its theme fragment again');
+        }
+
         #[Test]
         public function checkParserImageFallback(): void
         {

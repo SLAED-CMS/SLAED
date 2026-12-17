@@ -376,7 +376,7 @@ class Parser {
 
     # Render the blockquote fragment through the theme template; a quote, a spoiler and a callout are one element with three faces and the theme owns all three
     private function getQuoteHtml(array $data): string {
-        return $this->getPartHtml('blockquote', $data);
+        return implode((string)($data['content_html'] ?? ''), $this->getPartPair($data, 'blockquote'));
     }
 
     # Render one parser element through the theme fragment; a template composes its own line endings and the parser composes elements, so what comes back is trimmed
@@ -1187,7 +1187,7 @@ class Parser {
                     'content_html' => $this->getInlineHtml($tree),
                 ]);
             case 'rule':
-                return $this->getPartHtml('parser-block', ['is_rule' => true]);
+                return $this->getPartTag(['is_rule' => true], 'parser-block');
             case 'code':
                 $lang = preg_split('/\s+/', $node->info ?? '')[0] ?? '';
                 return $this->getCodeHtml(str_ends_with($node->lit, "\n") ? substr($node->lit, 0, -1) : $node->lit, $lang);
@@ -1240,7 +1240,7 @@ class Parser {
         $first = $item->kids[0] ?? null;
         $box = '';
         if ($first && $first->type === 'paragraph' && preg_match('/^\[([ xX])\](?=[ \t\n])[ \t]*/', $first->text, $m)) {
-            $box = $this->getPartHtml('checkbox', ['input_attr' => 'disabled'.($m[1] === ' ' ? '' : ' checked')]).' ';
+            $box = $this->getPartTag(['input_attr' => 'disabled'.($m[1] === ' ' ? '' : ' checked')], 'checkbox').' ';
             $first->text = substr($first->text, strlen($m[0]));
         }
         $out = '';

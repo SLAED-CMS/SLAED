@@ -470,7 +470,9 @@ A page is opened at a path such as `/news/internet`, so a relative address in it
 - A template compiles to PHP in `storage/cache/templates/<theme>/`, rebuilt when its source or `core/classes/template.php` is newer than the cached file, so a saved file needs no clearing of a cache.
 - A name in a tag is `[_a-z][_a-z0-9]*`, dots between its parts; a constant takes `{{ _NAME }}` up to 12 characters.
 - Objects and resources in the data of a render become `null` (`Template::setData()`): a template calls no method.
-- The source is not filtered for PHP: an opening PHP tag in a template runs when the page shows. An edit of a theme file is an edit of code, which is why the panel gives it to the super administrator alone.
+- A compiled file returns a function. A request loads the file once and calls the function for every render of that template, so a fragment drawn a thousand times costs one file read.
+- The names `data`, `file`, `path` and `scope` belong to the engine: a key of that name in the data of a render is no variable of the template.
+- The source is not filtered for PHP: an opening PHP tag in a template runs when the page shows. An edit of a theme file is an edit of code, which is why the panel gives it to the super administrator alone. Such PHP runs inside the function of the template: a `use` import or a `const` statement does not parse there.
 - A template that includes itself renders empty on the repeat instead of recursing.
 
 ## Editing A Theme From The Panel

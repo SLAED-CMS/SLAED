@@ -108,11 +108,12 @@ once and read back on every later request. It is gated by the `cache` setting
 
 The active engine (`core/classes/template.php`) compiles templates to PHP on
 disk (`storage/cache/templates/<theme>/`) with a stable content key and
-request-local memoization (`$fresh`, `$rpath`). On a warm cache a template
-render performs no template source reads and no re-compilation of template
-content (a cheap name-validation `preg_match` per call remains) — roughly ten
-stat-class calls on the first render of a file, then a plain `include` for
-repeats. String-sourced
+request-local memoization (`$fresh`, `$rpath`, `$views`). On a warm cache a
+template render performs no template source reads and no re-compilation of
+template content (a cheap name-validation `preg_match` per call remains) —
+roughly ten stat-class calls and one `include` on the first render of a file.
+The compiled file returns a function, and every repeat is a call of it, about
+a microsecond where an `include` costs about 0.1 ms on Windows. String-sourced
 fragments (bodies of `{% block %}` / `{% slot %}`) are compiled to
 content-addressed `inline-*.php` files; superseded ones are swept by the
 scheduler `cachegc` task (`addCacheGcTask()` runs `Cache::deleteStale`
