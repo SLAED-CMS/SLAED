@@ -1071,7 +1071,7 @@ function pmoder(int|string $status, int $subh): string {
     return $tpl->getHtmlFrag('select', ['name_attr' => 'status', 'options' => $opts, 'select_attr' => 'title="'._CHECKOP.'"']);
 }
 
-# A named post or topic brings its own category and topic through getForumPlace(), so neither the rights nor the counters can be pointed at another category
+# A named post or topic brings its own category and topic through getForumPlace(); a new post waits out the interval of its address and member, a topic mails its author hourly
 function send(): void {
     global $db, $user, $conf, $stop, $tpl, $mailer, $pnt;
     if (!checkSitePost('forum')) setRedirect(getSeoUrl(['name' => $conf['name']]), false, 302, _TOKENMISS, true);
@@ -1116,6 +1116,10 @@ function send(): void {
         if ($room = checkEditorTextRoom($hometext, 'forum.body')) $stop[] = $room;
         if ($file = checkForumNames($hometext, (string)$bold, $place['topic'])) $stop[] = $file;
         $stop = array_merge($stop, $flds['stop']);
+        $wait = intval($conf['forum']['send'] ?? 30);
+        $fresh = !$stop && !$id && $wait > 0 && getVar('post', 'posttype', 'var') == 'save';
+        $hits = $fresh ? [CaptchaStore::increment('fi:'.$ip, $wait), $postid ? CaptchaStore::increment('fu:'.$postid, $wait) : 0] : [0];
+        if (max($hits) > 1) $stop[] = sprintf(_CERROR5, $wait);
         if (!$stop && getVar('post', 'posttype', 'var') == 'save') {
             $fstatus = $place['status'];
             if ($id) {
@@ -1189,7 +1193,7 @@ function send(): void {
                             [$muid] = $db->getSqlRow($db->getSqlQuery('SELECT uid FROM '.PREFIX_DB.'_forum WHERE id = :pid', ['pid' => $pid]));
                             if ($postid != $muid) {
                                 [$mail, $fsmail] = $db->getSqlRow($db->getSqlQuery('SELECT email, fsmail FROM '.PREFIX_DB.'_users WHERE id = :muid', ['muid' => $muid]));
-                                if ($mail && $fsmail) {
+                                if ($mail && $fsmail && CaptchaStore::increment('fm:'.$pid, 3600) <= 1) {
                                     $froute = (new Route($db))->getRouteList('topic', [$pid])[$pid] ?? null;
                                     $finurl = getPublicUrl(['name' => 'forum', 'op' => 'view', 'id' => $pid, 'route' => $froute]).'#'.$lpid;
                                     $link = $tpl->getHtmlFrag('link', ['href' => $finurl, 'title' => $finurl, 'label' => $finurl]);

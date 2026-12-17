@@ -906,14 +906,21 @@ function getProbeVotingView(): array {
 
 # Show the feed page of one address from a stored outcome, then again after that outcome aged past its 900 seconds, and once for an address outside the form of Feed
 # The host lies under .invalid, so a fetch that reaches the resolver fails: the entry can only come from the store, and the refusal that follows is stored in its place
+# The bucket of the address starts full: a stored outcome and an address outside the form take no token, a fetch takes one, and an empty bucket refuses without a fetch or a file
 function getProbeRssView(): array {
     global $conf;
     require_once BASE_DIR.'/core/classes/feed.php';
     $url = 'https://Feed.Example.invalid/News/RSS.xml';
     $file = Cache::getFile(['rssview', Feed::getFeedUrl($url)['url'], $conf['rss']['max'] ?? ''], 'json');
     $dir = dirname($file);
+    require_once BASE_DIR.'/core/classes/api/limit.php';
+    $key = 'rss|'.hash_hmac('sha256', ApiLimit::getIpKey(getIp()), getSecret('rss-flood'));
+    $pail = Cache::getFile(['api', 'limit', $key], 'json');
+    $left = static fn(): ?float => is_file($pail) ? (float)json_decode((string)file_get_contents($pail), true)['n'] : null;
+    if (is_file($pail)) unlink($pail);
     Cache::setBody($file, (string)json_encode(['body' => "## Stored entry\n"]));
     $out = ['stored' => str_contains(getRssView(htmlspecialchars($url)), 'Stored entry')];
+    $out['pail'] = ['hit' => $left()];
     touch($file, time() - 901);
     $page = getRssView(htmlspecialchars($url));
     $out['aged'] = str_contains($page, 'Stored entry');
@@ -924,6 +931,15 @@ function getProbeRssView(): array {
     $out['badpage'] = str_contains(getRssView('ftp://feed.example.com/rss'), _RSS_PROBLEM);
     $out['badfiles'] = count(glob($dir.'/*') ?: []) - $count;
     $out['empty'] = str_contains(getRssView(''), _RSS_PROBLEM);
+    $out['pail']['miss'] = $left();
+    for ($i = 0; $i < 4 && ApiLimit::getWait($key, 6, 3) === 0; $i++);
+    $next = 'https://feed.example.invalid/limit.xml';
+    $nfile = Cache::getFile(['rssview', Feed::getFeedUrl($next)['url'], $conf['rss']['max'] ?? ''], 'json');
+    if (is_file($nfile)) unlink($nfile);
+    $out['pail']['dry'] = [str_contains(getRssView($next), _RSS_PROBLEM), is_file($nfile)];
+    Cache::setBody($file, (string)json_encode(['body' => "## Stored entry\n"]));
+    $out['pail']['kept'] = str_contains(getRssView(htmlspecialchars($url)), 'Stored entry');
+    unlink($pail);
     $conf['rss']['rss'] = 'Local|index.php?name=rss&op=feed|1||Plain|https://feed.example.com/rss.xml|1||Query|https://feed.example.com/rss?a=1&b=2|1||';
     foreach (rss_select() as $one) {
         $_POST['url'] = $one['value_attr'];

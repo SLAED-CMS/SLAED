@@ -147,7 +147,7 @@ function getHttpReply(string $jar, string $url, array|string|null $post = null, 
 function setAdminSession(string $jar, string $name, string $pass): bool {
     if (is_file($jar)) unlink($jar);
     getHttpReply($jar, '/admin.php');
-    getHttpReply($jar, '/admin.php', ['op' => 'check_admin', 'name' => $name, 'pwd' => $pass]);
+    getHttpReply($jar, '/admin.php', ['op' => 'check_admin', 'name' => $name, 'pwd' => $pass, 'token' => getScopeToken($jar, 'check_admin')]);
     return str_contains(getHttpReply($jar, '/admin.php?name=uploads')['body'], 'slfmbody');
 }
 

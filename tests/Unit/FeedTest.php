@@ -318,6 +318,17 @@ class FeedTest extends TestCase
         $this->assertTrue($data['empty'], 'An empty address is answered with nothing instead of the refusal of a feed');
     }
 
+    # A stored outcome and a refused address cost nothing, a fetch costs one of the three tokens, and an address with none left is refused without a fetch or a file
+    #[Test]
+    public function aFetchOfTheFeedPageTakesATokenOfTheAddress(): void
+    {
+        $pail = $this->getViewProbe()['pail'];
+        $this->assertNull($pail['hit'], 'A stored outcome took a token');
+        $this->assertEqualsWithDelta(2.0, $pail['miss'], 0.5, 'One fetch, a refused address and an empty one did not take one token of three');
+        $this->assertSame([true, false], $pail['dry'], 'An address past its limit was fetched, or its refusal was kept for 900 seconds');
+        $this->assertTrue($pail['kept'], 'A stored outcome is not shown to an address past its limit');
+    }
+
     # The site picked on the feed page stays the one marked option of its select, a path of the site and an address with & included
     #[Test]
     public function theFeedPageMarksThePickedSite(): void
@@ -468,8 +479,11 @@ class FeedTest extends TestCase
         $this->assertStringContainsString("\$url = getVar('req', 'url', 'url', '');", self::getCode('modules/account/index.php'));
         $this->assertStringContainsString('    echo getRssView($url);', self::getCode('modules/account/index.php'), 'The cabinet refuses an empty address by a check of its own');
         $rss = self::getCode('modules/rss/index.php');
-        $view = "if (\$conf['rss']['use'] == 1 && getVar('post', 'send', 'num') == 1) echo getRssView(\$url);";
+        $view = "if (\$conf['rss']['use'] == 1 && getVar('post', 'send', 'num') == 1) echo getRssView(\$pass ? \$url : '');";
         $this->assertStringContainsString($view, $rss, 'The feed page stays silent on a sent empty address');
+        $pass = "\$pass = checkSitePost('rss') && (is_user() || array_filter(\$opts, fn(array \$v): bool => \$v['is_selected']) !== []);";
+        $this->assertStringContainsString($pass, $rss, 'The feed page fetches without its token, or a guest reads an address outside the list of the settings');
+        $this->assertStringContainsString('if (is_user()) $forms .= $tpl->getHtmlPart(', $rss, 'A guest is shown the field of a typed address');
         $this->assertSame(2, substr_count($rss, "'name' => 'send', 'val' => '1'"), 'A feed form of the page is not told from the form of the code');
         $core = self::getCode('core/system.php');
         $this->assertStringContainsString('$content = getRssBody($url) ?? $content;', $core, 'A failed refresh keeps the stored body');

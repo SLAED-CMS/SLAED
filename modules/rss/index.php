@@ -66,26 +66,28 @@ function info(): void {
         'fields' => $fields,
         'submit' => $tpl->getHtmlFrag('form-submit', ['button_type' => 'submit', 'op' => 'info', 'label' => _RSS_INFO_CODE, 'icon_name' => 'code-slash']),
     ]);
+    $opts = ($conf['rss']['use'] == 1) ? rss_select() : [];
     if ($conf['rss']['use'] == 1) {
         $link = ($url) ? $url : 'http://';
+        $tok = $tpl->getHtmlFrag('hidden', ['name_attr' => 'token', 'value_attr' => getSiteToken('rss')]);
         $forms .= $tpl->getHtmlPart('form-add', [
             'action' => getSeoUrl(['name' => $conf['name']]),
             'method' => 'post',
             'form_name' => 'post',
             'no_enctype' => true,
-            'fields' => $tpl->getHtmlFrag('form-field-row', [
+            'fields' => $tok.$tpl->getHtmlFrag('form-field-row', [
                 'label_for' => 'f-url-pick',
                 'label' => _SELECTASITE,
-                'field_html' => $tpl->getHtmlFrag('select', ['name_attr' => 'url', 'selectid' => 'f-url-pick', 'options' => rss_select()]),
+                'field_html' => $tpl->getHtmlFrag('select', ['name_attr' => 'url', 'selectid' => 'f-url-pick', 'options' => $opts]),
             ]),
             'submit' => $tpl->getHtmlFrag('form-submit', ['button_type' => 'submit', 'name' => 'send', 'val' => '1', 'label' => _OK]),
         ]);
-        $forms .= $tpl->getHtmlPart('form-add', [
+        if (is_user()) $forms .= $tpl->getHtmlPart('form-add', [
             'action' => getSeoUrl(['name' => $conf['name']]),
             'method' => 'post',
             'form_name' => 'post',
             'no_enctype' => true,
-            'fields' => $tpl->getHtmlFrag('form-field-row', [
+            'fields' => $tok.$tpl->getHtmlFrag('form-field-row', [
                 'label_for' => 'f-url',
                 'label' => _ORTYPEURL,
                 'field_html' => $tpl->getHtmlFrag('input', [
@@ -96,7 +98,8 @@ function info(): void {
         ]);
     }
     echo $tpl->getHtmlFrag('pane', ['icon' => getIconName('rss'), 'title' => _RSS, 'hint' => _RSS, 'level' => 1, 'content_html' => $forms]);
-    if ($conf['rss']['use'] == 1 && getVar('post', 'send', 'num') == 1) echo getRssView($url);
+    $pass = checkSitePost('rss') && (is_user() || array_filter($opts, fn(array $v): bool => $v['is_selected']) !== []);
+    if ($conf['rss']['use'] == 1 && getVar('post', 'send', 'num') == 1) echo getRssView($pass ? $url : '');
     setFoot();
 }
 

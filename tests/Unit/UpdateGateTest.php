@@ -62,8 +62,15 @@ final class UpdateGateTest extends TestCase
         $this->assertSame('login', $run['closed']['guest']['op'], 'A visitor without a session did not get the login of the light mode');
         $this->assertSame('login', $run['wrong']['op'], 'A wrong password passed');
         $this->assertTrue($run['wrong']['error'], 'A wrong password named no refusal');
-        $this->assertSame(303, $run['login']['code'], 'The right password did not log in');
+        $this->assertSame(303, $run['login']['code'], 'The right password did not log in after five posts without a token, which must not count as attempts');
         $this->assertSame('steps', $run['steps']['op'], 'The login did not lead to the steps');
+    }
+
+    # The light mode stands behind the address list of the panel as the panel does: an address outside security.admin_ip gets the refusal and no login card
+    #[Test]
+    public function theLightModeKeepsTheAddressList(): void
+    {
+        $this->assertSame([403, ''], $this->getRun()['fence'], 'An address outside the list reached the login of the light mode');
     }
 
     # A failed step stops the run with the site closed and the versions before it marked; the repeat runs the rest, marks the code without a step file and opens everything
@@ -89,7 +96,8 @@ final class UpdateGateTest extends TestCase
         $this->assertSame(['local' => false, 'cache' => false], $run['done']['clean'], 'The light mode left the configuration or a page of the old code cached');
         $this->assertSame([200, 200], [$run['done']['site'], $run['done']['api']], 'The site did not open after the steps');
         $this->assertFalse($run['done']['panel']['card'], 'The panel stayed in its light mode');
-        $this->assertSame(['Login refused', 'Login accepted', 'update steps', 'update steps'], $run['log'], 'The light mode left its logins or steps out of admin.log');
+        $want = array_merge(array_fill(0, 6, 'Login refused'), ['Login accepted', 'update steps', 'update steps']);
+        $this->assertSame($want, $run['log'], 'The light mode left its logins or steps out of admin.log');
         $this->assertSame($run['done']['backup'], $run['again']['backup'], 'A repeated click after the steps made a second backup');
         $this->assertSame($run['done']['marks'], $run['again']['marks'], 'A repeated click changed the marks');
     }

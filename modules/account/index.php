@@ -1095,7 +1095,7 @@ function login(): void {
     global $db, $conf, $stop;
     $block = !checkSitePost('account');
     if ($block) $stop[] = _ERROR;
-    if (checkCaptcha('login')) [$stop[], $block] = [_SECCODEINCOR, true];
+    elseif (checkCaptcha('login')) [$stop[], $block] = [_SECCODEINCOR, true];
     $uname = htmlspecialchars(trim(substr(getVar('post', 'user_name', 'text'), 0, 25)));
     $upass = getPassInput('user_password');
     if (!$uname || $upass === '') $stop[] = _LOGININCOR;
@@ -1115,7 +1115,7 @@ function login(): void {
         setUserLogin((int)$uid, (string)$nick, (string)$pass, (int)$blockon, (string)$theme);
         setRedirect(getBackUrl() ?: getSeoUrl(['name' => $conf['name']]));
     } else {
-        Captcha::registerLoginFailure('user', $uname);
+        if (!$block) Captcha::registerLoginFailure('user', $uname);
         addLoginLog(($nick === $uname) ? intval($uid) : 0, false, $block ? 'blocked' : 'password', $uname);
         account();
     }

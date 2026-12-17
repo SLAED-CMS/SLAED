@@ -202,14 +202,14 @@ function setProbeFound(string $site, string $home): void {
     file_put_contents($dir.'/state.json', json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 }
 
-# One site of a run: the pristine copy with its address, the package in its stage/ with the database step $step, a fresh database and the built-in server on it
+# One site of a run: the pristine copy with its address and no home module, the package in its stage/ with the step $step, a fresh database and the built-in server on it
 # A delta leaves core/apply.php out of the package with the installed one intact, and the site changes core/version.php after the package was unpacked
 function setProbeSite(string $work, string $base, int $port, string $step, bool $huge, bool $delta = false): PDO {
     $site = $work.'/site';
     deleteProbeTree($site);
     addProbeCopy($work.'/pristine', $site);
     $data = require $site.'/config/global.php';
-    setProbeConf($site.'/config/global.php', array_replace($data, ['homeurl' => 'http://127.0.0.1:'.$port]));
+    setProbeConf($site.'/config/global.php', array_replace($data, ['homeurl' => 'http://127.0.0.1:'.$port, 'module' => '']));
     $stage = $site.'/storage/update/client/stage/'.AVER;
     addProbeCopy($work.'/package', $stage);
     mkdir($stage.'/storage/update/step', 0755, true);
@@ -354,8 +354,9 @@ function getProbeConf(string $name): array {
 
 # Log in to the panel of the site copy as its super-administrator and return the token of the updates from the overview
 function getProbeLogin(): array {
-    getProbeReply('GET', 'admin.php');
-    $login = getProbeReply('POST', 'admin.php', ['op' => 'check_admin', 'name' => 'root', 'pwd' => APASS]);
+    $form = getProbeReply('GET', 'admin.php')['body'];
+    $ltok = preg_match('#name="op"\s+value="check_admin".*?name="token"\s+value="([a-f0-9]{64})"#s', $form, $hit) === 1 ? $hit[1] : '';
+    $login = getProbeReply('POST', 'admin.php', ['op' => 'check_admin', 'name' => 'root', 'pwd' => APASS, 'token' => $ltok]);
     $page = getProbeReply('GET', 'admin.php?name=update');
     $tok = preg_match('#name="op"\s+value="test".*?name="token"\s+value="([a-f0-9]{64})"#s', $page['body'], $hit) === 1 ? $hit[1] : '';
     return ['login' => $login['code'], 'code' => $page['code'], 'token' => $tok, 'box' => str_contains($page['body'], 'op=install'), 'body' => $page['body']];

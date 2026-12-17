@@ -126,6 +126,17 @@ final class AdminLogTest extends TestCase
             'the login itself and a refused password of the link form are no events of oauth.log');
     }
 
+    # Neither login counts a post without its token: the right password alone opens nothing, and five such posts leave the address its attempts on that name
+    #[Test]
+    public function aPostWithoutTokenIsNoAttempt(): void
+    {
+        $run = $this->getRun()['forged'];
+        $this->assertSame([true, true], $run['tokens'], 'a login form lost its token');
+        $this->assertSame(200, $run['bare'], 'the panel login took the right password without a token');
+        $this->assertSame(303, $run['panel'], 'five posts without a token locked the address out of the panel login');
+        $this->assertSame(303, $run['site'], 'five posts without a token locked the address out of the site login');
+    }
+
     # admin.log opens as a table of its actions newest first: who, object and result in words, an unknown operation by its name, the logins only on their filter
     #[Test]
     public function theActionLogReadsAsTable(): void

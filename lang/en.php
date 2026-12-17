@@ -730,6 +730,7 @@ define('_SELECTASITE','Read the information');
 define('_SEND','Send');
 define('_SENDEREMAIL','Sender\'s E-Mail');
 define('_SENDERNAME','Sender name');
+define('_SENDLIMIT','Too many messages. Please try again later.');
 define('_SENDMES','Send a private message');
 define('_SEROR1','You have not specified your answer!');
 define('_SEROR2','Your vote was not accepted! You have already voted in this poll.');

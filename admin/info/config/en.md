@@ -16,7 +16,7 @@ The settings are split into 5 tabs by meaning, and the common button "Save" at t
 * "Check the value of the field "…"" — the site name or the site logo was not accepted.
 * "The field "…" takes a number from … to …." — a number outside the limits. The limits are gathered in the table at the end of the help.
 * "Invalid SEO template" with an explanation — an error in the Open Graph or Schema.org template. The rules of the templates are described in part 2.
-* "An error occurred while writing the file!" — the server could not write `config/global.php`. Check the write permissions. If the file has the wrong permissions, the section shows a warning at the top with the needed CHMOD value.
+* "An error occurred while writing the file!" — the server could not write `config/global.php`. Check the write permissions. If PHP cannot write the file, the section shows a warning at the top.
 * "A configuration operation was interrupted. New configuration saves are refused until it is restored." — run the restore first. It is described below in the part "Restoring the configuration".
 
 ---

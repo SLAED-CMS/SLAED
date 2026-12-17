@@ -730,6 +730,7 @@ define('_SELECTASITE','Przeczytaj informacje');
 define('_SEND','Wyślij');
 define('_SENDEREMAIL','E-Mail nadawcy');
 define('_SENDERNAME','Nazwa nadawcy');
+define('_SENDLIMIT','Zbyt wiele wiadomości. Spróbuj ponownie później.');
 define('_SENDMES','Wyślij prywatną wiadomość');
 define('_SEROR1','Nie podałeś swojego wariantu odpowiedzi!');
 define('_SEROR2','Twój głos nie został przyjęty! Już głosowałeś w tej ankiecie.');

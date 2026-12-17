@@ -1792,7 +1792,7 @@ Parser in safe mode.
 |---|---|
 | `getRssBody(string $url): ?string` | Markdown for `_blocks.content`; `null` on failure or above the `TEXT` column (65535 bytes) |
 | `getRssBlock(int $bid): void` | a stale block fetches and stores its body, a failure keeps the old one, both move `time`; rendered by `filterContent()` in safe mode |
-| `getRssView(string $url): string` | feed page of the account and rss modules; an empty address is refused without a fetch; each outcome (refusals too) is kept 900 seconds in the data cache keyed by the canonical URL and `rss.max`; an address outside the Feed form is neither fetched nor kept; rendered by `filterDoc()` without the parser cache |
+| `getRssView(string $url): string` | feed page of the account and rss modules; an empty address is refused without a fetch; each outcome (refusals too) is kept 900 seconds in the data cache keyed by the canonical URL and `rss.max`; an address outside the Feed form is neither fetched nor kept; a fetch past the cache takes a token of the bucket of the visitor's address (`ApiLimit`, 6 a minute, 3 at once), and with none left the page is refused without a fetch or a kept outcome; the rss module calls it only with the token of its form, and for a guest only with a feed of the settings; rendered by `filterDoc()` without the parser cache |
 | `NodeSync` | fetches outside transactions, keeps the previous body and validators on failure |
 
 The three functions live in `core/system.php`.

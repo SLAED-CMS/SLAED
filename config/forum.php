@@ -19,6 +19,7 @@ return [
         'qreply' => '1',
         'recycle' => '98',
         'rows' => '',
+        'send' => '30',
         'sort' => '1',
         'span' => '',
         'web' => '1',

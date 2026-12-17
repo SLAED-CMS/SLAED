@@ -169,6 +169,9 @@ function addRouteConfig(string $work, string $base, int $port): void {
     $data = require BASE_DIR.'/config/comments.php';
     $data['comments'] = array_replace($data['comments'], ['send' => '0', 'anonpost' => '1', 'edit' => '600']);
     setRouteFile($work.'/config/comments.php', $data);
+    $data = require BASE_DIR.'/config/forum.php';
+    $data['forum']['send'] = '0';
+    setRouteFile($work.'/config/forum.php', $data);
     $data = require BASE_DIR.'/config/uploads.php';
     $rate = require BASE_DIR.'/config/ratings.php';
     foreach (['news', 'docs', 'off', 'help'] as $name) {
@@ -2618,6 +2621,34 @@ function getRouteForum(PDO $pdo, string $work): array {
     $lost = array_map(fn(string $tail): array => $form('', $tail), ['cat=7', 'pid=741', 'id=741']);
     $out['forms'] = [array_column($lost, 'code'), array_map(fn(array $one): bool => str_contains($one['body'], 'Sealed shelf'), $lost), $form('anna', 'cat=7')['code'],
         str_contains($form('anna', 'cat=7')['body'], 'Sealed shelf'), $form('', 'cat=6')['code']];
+    $out['pace'] = getRoutePace($pdo, $work);
+    return $out;
+}
+
+# The pace of the forum over real requests: a second reply inside the interval is refused with its text kept, an edit never waits, and a topic mails its author once an hour
+# Each answer is the status, the replies of the topic and the letters to its author so far; the third reply is sent with the interval off
+function getRoutePace(PDO $pdo, string $work): array {
+    $pre = RPREF.'_';
+    $conf = require $work.'/config/forum.php';
+    $set = static function (string $wait) use ($conf, $work): void {
+        $conf['forum'] = array_replace($conf['forum'], ['send' => $wait, 'addmail' => '1']);
+        setRouteFile($work.'/config/forum.php', $conf);
+        if (is_file($work.'/config/local.php')) unlink($work.'/config/local.php');
+    };
+    $one = fn(string $sql): mixed => $pdo->query($sql)->fetchColumn();
+    $tok = getRouteToken(getRouteReply('anna', 'GET', 'index.php?name=forum&op=add&cat=6&pid=701')['body'], 'send');
+    $send = function (string $text, string $id = '0') use ($tok, $one, $pre): array {
+        $res = getRouteReply('anna', 'POST', 'index.php?name=forum', ['op' => 'send', 'token' => $tok, 'cat' => '6', 'pid' => $id ? '0' : '701', 'fid' => $id, 'id' => $id,
+            'subject' => 'Late topic', 'hometext' => $text, 'posttype' => 'save'], [], false);
+        return [$res['code'], (int)$one('SELECT COUNT(*) FROM '.$pre.'forum WHERE pid = 701 AND uid = 2'), (int)$one('SELECT COUNT(*) FROM '.$pre.'mail WHERE kind = \'forum\''),
+            str_contains($res['body'], 'составляет 30 секунд') && str_contains($res['body'], $text)];
+    };
+    $set('30');
+    $out = ['first' => $send('Pace one'), 'second' => $send('Pace two')];
+    $rid = (string)$one('SELECT MAX(id) FROM '.$pre.'forum WHERE pid = 701 AND uid = 2');
+    $out['edit'] = [$send('Pace one edited', $rid)[0], $one('SELECT body FROM '.$pre.'forum WHERE id = '.(int)$rid)];
+    $set('0');
+    $out['third'] = $send('Pace three');
     return $out;
 }
 
@@ -3173,8 +3204,9 @@ function getRouteJournal(PDO $pdo, string $work): array {
     $pre = RPREF.'_';
     $count = fn(string $name): int => count(getRouteLines($name));
     $out = [];
-    $gate = getRouteReply('gate', 'POST', 'admin.php', ['op' => 'check_admin', 'name' => 'docsman', 'pwd' => 'wrong-pass']);
-    $open = getRouteReply('gate', 'POST', 'admin.php', ['op' => 'check_admin', 'name' => 'docsman', 'pwd' => 'docs-pass-1']);
+    $gtok = getRouteToken(getRouteReply('gate', 'GET', 'admin.php')['body'], 'check_admin');
+    $gate = getRouteReply('gate', 'POST', 'admin.php', ['op' => 'check_admin', 'name' => 'docsman', 'pwd' => 'wrong-pass', 'token' => $gtok]);
+    $open = getRouteReply('gate', 'POST', 'admin.php', ['op' => 'check_admin', 'name' => 'docsman', 'pwd' => 'docs-pass-1', 'token' => $gtok]);
     $out['panellogin'] = [$gate['code'], $open['code'], getRouteLines('admin')];
     $mark = $count('admin');
     $tok = getRouteToken(getRouteReply('root', 'GET', 'admin.php?name=voting&op=add')['body'], 'save');
@@ -3230,7 +3262,22 @@ function getRouteJournal(PDO $pdo, string $work): array {
         'linked' => (int)$pdo->query('SELECT COUNT(*) FROM '.$pre.'user_oauth WHERE uid = 4 AND provider = \'google\'')->fetchColumn(),
         'user' => getRouteLines('user'), 'since' => $mark, 'events' => getRouteLines('oauth')];
     $out['read'] = getRouteJournalView($work);
+    $out['forged'] = getRouteForged();
     return $out;
+}
+
+# Posts without a token against both logins, as a foreign page sends them from the browser of a visitor: none logs in and none counts as an attempt of the address
+function getRouteForged(): array {
+    $atok = getRouteToken(getRouteReply('forge', 'GET', 'admin.php')['body'], 'check_admin');
+    $utok = getRouteToken(getRouteReply('forgeu', 'GET', 'index.php?name=account')['body'], 'user_password');
+    $bare = getRouteReply('forge', 'POST', 'admin.php', ['op' => 'check_admin', 'name' => 'docsman', 'pwd' => 'docs-pass-1'])['code'];
+    for ($i = 0; $i < 5; $i++) {
+        getRouteReply('forge', 'POST', 'admin.php', ['op' => 'check_admin', 'name' => 'docsman', 'pwd' => 'wrong-pass']);
+        getRouteReply('forgeu', 'POST', 'index.php?name=account', ['op' => 'login', 'user_name' => 'clara', 'user_password' => 'wrong-pass']);
+    }
+    $panel = getRouteReply('forge', 'POST', 'admin.php', ['op' => 'check_admin', 'name' => 'docsman', 'pwd' => 'docs-pass-1', 'token' => $atok])['code'];
+    $site = getRouteReply('forgeu', 'POST', 'index.php?name=account', ['op' => 'login', 'user_name' => 'clara', 'user_password' => 'clara-pass-1', 'token' => $utok])['code'];
+    return ['tokens' => [$atok !== '', $utok !== ''], 'bare' => $bare, 'panel' => $panel, 'site' => $site];
 }
 
 # The table of the journals on the logs screen over real requests: the filters, the pager, a foreign line skipped and the link of a module for a super-admin alone
@@ -3424,6 +3471,44 @@ function getRouteNumbers(string $html, string $op): array {
     return [];
 }
 
+# The feed page over real requests: a guest reads the feeds of the settings alone, a member a typed address too, and nobody without the token of the form
+# Each number is the count of outcomes kept so far; the hosts lie under .invalid, so a fetch that was let through keeps its refusal and one that was stopped keeps nothing
+function getRouteFeeds(string $work): array {
+    $data = require $work.'/config/rss.php';
+    $data['rss'] = array_replace($data['rss'], ['use' => '1', 'rss' => 'Listed|https://feed.example.invalid/listed.xml|1||']);
+    setRouteFile($work.'/config/rss.php', $data);
+    if (is_file($work.'/config/local.php')) unlink($work.'/config/local.php');
+    $kept = static fn(): int => count(array_filter(glob($work.'/cache/data/*.json') ?: [], static fn(string $v): bool => file_get_contents($v) === '{"body":""}'));
+    $read = static function (string $who, string $url, bool $sign) use ($kept): int {
+        $page = getRouteReply($who, 'GET', 'index.php?name=rss')['body'];
+        $post = ['send' => '1', 'url' => $url] + ($sign ? ['token' => getRouteToken($page, 'f-url-pick')] : []);
+        getRouteReply($who, 'POST', 'index.php?name=rss', $post);
+        return $kept();
+    };
+    $was = $kept();
+    $out = ['field' => [str_contains(getRouteReply('', 'GET', 'index.php?name=rss')['body'], 'id="f-url"'),
+        str_contains(getRouteReply('anna', 'GET', 'index.php?name=rss')['body'], 'id="f-url"')]];
+    $out['kept'] = [$was, $read('', 'https://feed.example.invalid/typed.xml', true), $read('', 'https://feed.example.invalid/listed.xml', false),
+        $read('', 'https://feed.example.invalid/listed.xml', true), $read('anna', 'https://feed.example.invalid/member.xml', false),
+        $read('anna', 'https://feed.example.invalid/member.xml', true)];
+    return $out;
+}
+
+# The recommendation form over real requests: the fourth letter to one address in a day and the eleventh from one sender in an hour are refused and queue nothing
+function getRouteLimit(PDO $pdo): array {
+    $mails = static fn(): int => (int)$pdo->query('SELECT COUNT(*) FROM '.RPREF.'_mail WHERE kind = \'recommend\'')->fetchColumn();
+    $send = static function (string $mail): bool {
+        $page = getRouteReply('anna', 'GET', 'index.php?name=recommend')['body'];
+        $key = preg_match('#name="([a-f0-9]{32})"#', $page, $hit) ? $hit[1] : 'nokey';
+        $post = ['token' => getRouteToken($page, 'name="femail"'), 'op' => 'send', $key => 'Anna', 'semail' => 'anna@example.com', 'fname' => 'Friend', 'femail' => $mail];
+        return str_contains(getRouteReply('anna', 'POST', 'index.php?name=recommend', $post, [], false)['body'], 'Слишком много сообщений');
+    };
+    $out = ['same' => [], 'wide' => []];
+    for ($i = 0; $i < 4; $i++) $out['same'][] = $send('one@example.com');
+    for ($i = 0; $i < 7; $i++) $out['wide'][] = $send('friend'.$i.'@example.com');
+    return $out + ['mails' => $mails(), 'prio' => $pdo->query('SELECT DISTINCT prio FROM '.RPREF.'_mail WHERE kind = \'recommend\'')->fetchAll(PDO::FETCH_COLUMN)];
+}
+
 # The refusals over real requests: a contact message past the room of a text, every number field of the settings forms, and the status of the pages setExit() prints
 function getRouteRefuse(PDO $pdo, string $work): array {
     global $rport;
@@ -3437,6 +3522,7 @@ function getRouteRefuse(PDO $pdo, string $work): array {
         return [$one['code'], $mails() - $was, str_contains($one['body'], 'Текст длиннее, чем вмещает это поле'), str_contains($one['body'], substr($text, 0, 200))];
     };
     $out = ['contact' => ['over' => $send(str_repeat('a', 65536)), 'wide' => $send(str_repeat('я', 32768)), 'fit' => $send(str_repeat('я', 32767).'a')]];
+    $out['recommend'] = getRouteLimit($pdo);
     $hash = static function () use ($work): string {
         $sum = '';
         foreach (glob($work.'/config/*.php') ?: [] as $file) if (basename($file) !== 'local.php') $sum .= basename($file).sha1_file($file);
@@ -3497,6 +3583,7 @@ function getRouteRefuse(PDO $pdo, string $work): array {
         [$post('config', ['pager_rows' => '20']), str_contains($text('global'), "'rows' => '20'")],
         [$post('account', ['amaxsize' => '2,5']), str_contains($text('users'), "'amaxsize' => '2621440'")],
         [$post('comments', ['rows' => '']), str_contains($text('comments'), "'rows' => ''")]];
+    $out['feeds'] = getRouteFeeds($work);
     $conf = require $work.'/config/global.php';
     $name = $conf['user_c'].'-'.(require $work.'/config/security.php')['security']['blocker_cookie'];
     $page = static fn(array $one, string $word): array => [$one['code'], str_contains($one['body'], $word)];
@@ -3934,11 +4021,21 @@ function getRouteGate(PDO $pdo, string $work): array {
     };
     $table = static fn(): int => intval($pdo->query('SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = '
         .$pdo->quote(RPREF.'_probe_step'))->fetchColumn());
-    $out = ['closed' => ['site' => $look(getRouteReply('', 'GET', '')), 'news' => $look(getRouteReply('', 'GET', 'news')),
+    $sec = require $work.'/config/security.php';
+    $swap = static function (array $data) use ($work): void {
+        setRouteFile($work.'/config/security.php', $data);
+        if (is_file($work.'/config/local.php')) unlink($work.'/config/local.php');
+    };
+    $swap(['security' => ['admin_ip' => '203.0.113.9'] + $sec['security']]);
+    $fence = getRouteReply('', 'GET', 'admin.php');
+    $swap($sec);
+    $out = ['fence' => [$fence['code'], getRouteField($fence['body'], 'op')]];
+    $out += ['closed' => ['site' => $look(getRouteReply('', 'GET', '')), 'news' => $look(getRouteReply('', 'GET', 'news')),
         'api' => $look(getRouteReply('', 'GET', 'api/v1/system/ping')), 'cron' => $look(getRouteReply('', 'GET', 'index.php?go=3&op=scheduler')), 'setup' => $setup(),
         'root' => $look(getRouteReply('root', 'GET', 'admin.php')), 'module' => $look(getRouteReply('root', 'GET', 'admin.php?name=update')),
         'guest' => $look(getRouteReply('keeper', 'GET', 'admin.php'))]];
     $token = getRouteToken($out['closed']['guest']['body'], 'login');
+    for ($i = 0; $i < 5; $i++) getRouteReply('keeper', 'POST', 'admin.php', ['op' => 'login', 'name' => 'keeper', 'pwd' => 'wrong-pass']);
     $out['wrong'] = $look(getRouteReply('keeper', 'POST', 'admin.php', ['op' => 'login', 'token' => $token, 'name' => 'keeper', 'pwd' => 'wrong-pass']));
     $out['login'] = getRouteReply('keeper', 'POST', 'admin.php', ['op' => 'login', 'token' => $token, 'name' => 'keeper', 'pwd' => 'keeper-pass-1']);
     $out['steps'] = $look(getRouteReply('keeper', 'GET', 'admin.php'));

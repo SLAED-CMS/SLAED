@@ -274,11 +274,12 @@ function addAdminAccount(): void {
     }
 }
 
-# Authorize one login; a stored hash that matches only the old cut, trimmed and escaped form still opens, so no working login is lost, and an md5 one is renewed
+# Authorize one login; the old cut, trimmed and escaped form of a hash still opens and an md5 one is renewed; only a checked name and password count as an attempt
 function checkAdminLogin(): void {
     global $db, $afile, $conf, $stop;
-    $block = checkCaptcha('adminlogin');
-    if ($block) $stop = _SECCODEINCOR;
+    $block = !checkSiteToken(getVar('post', 'token', 'text'), 'check_admin');
+    if ($block) $stop = _TOKENMISS;
+    elseif (checkCaptcha('adminlogin')) [$stop, $block] = [_SECCODEINCOR, true];
     $name = htmlspecialchars(trim(substr($_POST['name'] ?? '', 0, 25)));
     $pwd = str_replace("\0", '', getVar('post', 'pwd', 'raw', ''));
     $old = htmlspecialchars(trim(substr($pwd, 0, 25)));
@@ -316,7 +317,7 @@ function checkAdminLogin(): void {
         addLoginLog($lid, true, 'ok', $name);
         setRedirect(getBackUrl() ?: $afile.'.php');
     } else {
-        Captcha::registerLoginFailure('admin', $name);
+        if (!$block) Captcha::registerLoginFailure('admin', $name);
         addLoginLog($lid, true, $block ? 'blocked' : 'password', $name);
         getAdminLoginForm();
     }
@@ -417,6 +418,7 @@ function getAdminLoginForm(): void {
             'route' => $afile,
             'rows' => $rows,
             'hidden' => ['name_attr' => 'op', 'value_attr' => 'check_admin'],
+            'token' => ['name_attr' => 'token', 'value_attr' => getSiteToken('check_admin')],
             'back' => ['name_attr' => 'back', 'value_attr' => getBackUrl()],
             'submit' => ['button_type' => 'submit', 'submit_label' => _LOGIN, 'icon_name' => 'box-arrow-in-right'],
         ]);

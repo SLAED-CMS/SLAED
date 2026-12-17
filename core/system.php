@@ -2561,40 +2561,21 @@ function setCategories(string $mod, int $cur = 0, array $nums = [], int $total =
         'name' => _ALLMATERIALS, 'icon_name' => 'collection', 'count' => $total, 'count_title' => _ALLMATERIALS, 'description' => '', 'subs' => []]).$cont;
 }
 
-# Load configuration file or directory and return chmod warning if needed
+# The warning of a settings page when PHP cannot write the file or directory it saves
 function checkPerms(string $fp): string {
     global $tpl;
-    $perm = is_dir($fp) ? 777 : 666;
-    $info = checkFileChmod($fp, $perm);
+    $info = checkFileChmod($fp);
     return ($info !== '') ? $tpl->getHtmlFrag('alert', ['text' => $info, 'meta' => '', 'type' => 'warn', 'is_warn' => true]) : '';
 }
 
-# Check file chmod permission and try to fix it (Linux only)
-function checkFileChmod(string $dir, int $chm): string {
-    $out = '';
-    if (file_exists($dir) && $chm > 0) {
-        $per=substr(decoct(fileperms($dir)), -3);
-        if (php_uname('s') === 'Linux' && $per != $chm) {
-            $tdir = CONFIG_DIR.'/chmod.php';
-            $mode = octdec((string)$chm);
-            $uid = function_exists('posix_geteuid') ? (int)posix_geteuid() : -1;
-            if (file_put_contents($tdir, '') !== false) {
-                $own = (int)fileowner($tdir);
-                $can = ($uid > -1) ? ($own === $uid) : is_writable($tdir);
-                if ($can && is_writable($tdir)) chmod($tdir, $mode);
-                $tper = substr(decoct(fileperms($tdir)), -3);
-                if ($tper == $chm) {
-                    $down = (int)fileowner($dir);
-                    $cdir = ($uid > -1) ? ($down === $uid) : is_writable($dir);
-                    if ($cdir && is_writable($dir)) chmod($dir, $mode);
-                    $per = substr(decoct(fileperms($dir)),-3);
-                }
-                unlink($tdir);
-            }
-        }
-        $out = ($per != $chm) ? $dir.' '._ERRORPERM.' CHMOD - '.$chm : '';
+# Return the warning of a path PHP cannot write; a path PHP owns gets the bits of its owner back first, and nothing opens to the group or to others
+function checkFileChmod(string $path): string {
+    if (!file_exists($path)) return '';
+    if (!is_writable($path) && function_exists('posix_geteuid') && fileowner($path) === posix_geteuid()) {
+        chmod($path, (fileperms($path) & 07777) | (is_dir($path) ? 0700 : 0600));
+        clearstatcache(true, $path);
     }
-    return $out;
+    return is_writable($path) ? '' : $path.' '._ERRORPERM;
 }
 
 # Return the text of one config file with one value per line however long, as it is stored data; the output is deterministic, so a resave is byte for byte
@@ -5310,10 +5291,11 @@ function getRssBlock(int $bid): void {
         'dial_html' => $menu ? $tpl->getHtmlFrag('dial', ['dial_title' => _EDITOR, 'dial' => $menu]) : '']);
 }
 
-# Render the feed page of one address, an empty one refused like a feed that failed; the visitor's address goes through filterDoc(), outcomes cached 900 s
+# Render the feed page of one address; an outcome is cached 900 s, and a fetch past the cache takes a token of the visitor's address, 6 a minute and 3 at once, or is refused unkept
 function getRssView(string $url): string {
     global $conf, $tpl, $prs;
-    if ($url === '') return $tpl->getHtmlFrag('alert', ['text' => _RSS_PROBLEM, 'meta' => '', 'type' => 'warn', 'is_warn' => true]);
+    $fail = ['text' => _RSS_PROBLEM, 'meta' => '', 'type' => 'warn', 'is_warn' => true];
+    if ($url === '') return $tpl->getHtmlFrag('alert', $fail);
     require_once BASE_DIR.'/core/classes/feed.php';
     $url = getDecodedText($url);
     $norm = Feed::getFeedUrl($url);
@@ -5321,11 +5303,14 @@ function getRssView(string $url): string {
     $keep = ($file !== '' && Cache::isFresh($file, 900)) ? json_decode(Cache::getBody($file), true) : null;
     $body = (is_array($keep) && is_string($keep['body'] ?? null)) ? $keep['body'] : null;
     if ($body === null) {
+        require_once BASE_DIR.'/core/classes/api/limit.php';
+        $key = 'rss|'.hash_hmac('sha256', ApiLimit::getIpKey(getIp()), getSecret('rss-flood'));
+        if ($norm && ApiLimit::getWait($key, 6, 3) > 0) return $tpl->getHtmlFrag('alert', $fail);
         $res = (new Feed($conf['rss'] ?? []))->getFeedContent($url);
         $body = $res['ok'] ? $res['body'] : '';
         if ($file !== '') Cache::setBody($file, (string)json_encode(['body' => $body], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     }
-    if ($body === '') return $tpl->getHtmlFrag('alert', ['text' => _RSS_PROBLEM, 'meta' => '', 'type' => 'warn', 'is_warn' => true]);
+    if ($body === '') return $tpl->getHtmlFrag('alert', $fail);
     $host = parse_url($url, PHP_URL_HOST) ?: $url;
     $link = $tpl->getHtmlFrag('link', ['href' => $url, 'title' => _RSS_FROM.': '.$host, 'label' => $host, 'is_blank' => true]);
     return $tpl->getHtmlFrag('title', ['is_level_two' => true, 'title_html' => _RSS_FROM.': '.$link]).$prs->filterDoc($body, true, '', 1);

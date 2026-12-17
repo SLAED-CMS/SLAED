@@ -278,7 +278,7 @@ define('_EDFILEU','Dateien im Editorfenster: Benutzer');
 define('_EDITORUSER','Benutzer-Editor');
 define('_EINFOPHP','Verwenden Sie die übliche PHP-Syntax ohne das öffnende Tag <b>&lt;?php</b> und das schließende Tag <b>?&gt;</b>. Das System fügt sie selbst hinzu. Fehlerhafter Code kann den Betrieb des Systems stören, daher sollten nur erfahrene Benutzer diese Funktion verwenden.');
 define('_EROBSTD','Standard');
-define('_ERRORPERM','hat keine Schreibrechte auf dem Server.<br>Setzen Sie die nötigen Rechte');
+define('_ERRORPERM','hat keine Schreibrechte auf dem Server.<br>Geben Sie dem Benutzer, unter dem PHP läuft, das Schreibrecht.');
 define('_ERRORS','Fehler');
 define('_ERROR_SUBCAT','Für das Modul %1$s wurde keine Kategorie gefunden. Um in diesem Bereich zu arbeiten, legen Sie mindestens eine Hauptkategorie an.');
 define('_EXECUTE','Aktion ausführen');

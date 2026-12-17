@@ -278,7 +278,7 @@ define('_EDFILEU','Files in the editor window: user');
 define('_EDITORUSER','User editor');
 define('_EINFOPHP','Use standard PHP syntax without the opening <b>&lt;?php</b> and closing <b>?&gt;</b> tags. The system adds them itself. Wrong code can break the system, so only experienced users should use this function.');
 define('_EROBSTD','Standard');
-define('_ERRORPERM','has no write permission on the server.<br>Set the required permissions');
+define('_ERRORPERM','has no write permission on the server.<br>Give the user PHP runs as the right to write it.');
 define('_ERRORS','Errors');
 define('_ERROR_SUBCAT','No category was found for the module %1$s. Create at least one main category to work in this section.');
 define('_EXECUTE','Perform action');

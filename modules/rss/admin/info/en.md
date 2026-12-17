@@ -59,13 +59,13 @@ Four settings stand in the window "General". The button **Save** stands under th
 * **Default maximum number** — the largest number of entries in the channel of the site. A larger number in the address shrinks to it. The field "Number" has as many items, and the site reads as many entries from a foreign channel. The channel of the site serves no more entries than the list limit of the content type allows.
 * The minimum cannot be greater than the maximum, and the form does not save such a pair.
 * **Show channels on the site pages?** — "Yes" adds to the `<head>` of every page a link to the channel of the site and links to all standard channels. Browsers and reader programs read them. The channel of the site comes from the open section, and if the section has no channel, from the module of the home page.
-* **Enable viewing of RSS channels?** — "Yes" shows the choice "Read the information" and the field "RSS/XML link" on the page "RSS channels" and in the account of a user. With "No" the page keeps only the form that builds the address of the channel of the site.
+* **Enable viewing of RSS channels?** — "Yes" shows the choice "Read the information" and the field "RSS/XML link" on the page "RSS channels" and in the account of a user. A guest sees only the choice on the page. With "No" the page keeps only the form that builds the address of the channel of the site.
 
 ---
 
 ## 4. Reading channels on the site
 
-The visitor chooses a channel in the list "Read the information" or types an address into the field "RSS/XML link" and presses "OK". The page shows the line "Information from the site" with the address of the source and the entries of the channel. An entry has a title, a date, a link and a text without formatting.
+The visitor chooses a channel in the list "Read the information" and presses "OK". A member of the site can also type an address of their own into the field "RSS/XML link", and a guest is not shown this field. The page shows the line "Information from the site" with the address of the source and the entries of the channel. An entry has a title, a date, a link and a text without formatting.
 
 The site itself reads the channel, so the address passes checks:
 
@@ -76,6 +76,8 @@ The site itself reads the channel, so the address passes checks:
 The limits of size, time and redirects lie in the file `config/rss.php` under the keys `bytes`, `timeout` and `redirects`. The form of settings does not have them.
 
 If the channel could not be read, the page answers "There is a problem with headers!" The site keeps the result of reading for 15 minutes, a success and a failure alike. So a fixed channel shows on the page with a delay.
+
+From one address of a visitor the site reads no more than 3 new channels in a row and no more than 6 a minute. Past that the page answers with the same message and does not read the channel. A channel read in the last 15 minutes does not count.
 
 ---
 

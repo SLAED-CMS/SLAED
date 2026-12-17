@@ -278,7 +278,7 @@ define('_EDFILEU','Plików w oknie edytora: użytkownik');
 define('_EDITORUSER','Edytor użytkownika');
 define('_EINFOPHP','Używaj standardowej składni PHP bez otwierającego znacznika <b>&lt;?php</b> i zamykającego <b>?&gt;</b>. System dodaje je sam. Nieprawidłowy kod może uszkodzić system, dlatego z tej funkcji powinni korzystać tylko doświadczeni użytkownicy.');
 define('_EROBSTD','Standard');
-define('_ERRORPERM','nie ma odpowiednich uprawnień do zapisu na serwerze.<br>Ustaw wymagane uprawnienia');
+define('_ERRORPERM','nie ma odpowiednich uprawnień do zapisu na serwerze.<br>Nadaj prawo zapisu użytkownikowi, jako który działa PHP.');
 define('_ERRORS','Błędy');
 define('_ERROR_SUBCAT','Nie znaleziono żadnej kategorii dla modułu %1$s. Aby pracować w tym dziale, utwórz co najmniej jedną kategorię główną.');
 define('_EXECUTE','Wykonać operację');

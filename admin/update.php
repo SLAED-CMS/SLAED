@@ -44,7 +44,7 @@ function checkUpdateLogin(): void {
     $res = ($good && $name !== '' && $pwd !== '') ? $db->getSqlQuery($sql, ['name' => $name]) : false;
     $row = $res ? ($db->getSqlRow($res) ?: []) : [];
     if (($row[1] ?? '') !== $name || intval($row[4] ?? 0) !== 1 || !checkPassHash($pwd, (string)($row[2] ?? ''))) {
-        Captcha::registerLoginFailure('admin', $name);
+        if ($good) Captcha::registerLoginFailure('admin', $name);
         addUpdateLogin((isset($row[1]) && $row[1] === $name) ? intval($row[0]) : 0, $good ? 'password' : 'blocked', $name);
         setUpdateLogin(_LOGININCOR);
         return;
@@ -139,6 +139,7 @@ function addUpdateSteps(): void {
 }
 
 getLang('admin');
+checkAccess();
 $tpl = new Template('admin');
 $uop = getVar('post', 'op', 'var', '');
 if ($uop === 'login') checkUpdateLogin();

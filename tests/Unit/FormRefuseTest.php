@@ -42,13 +42,33 @@ final class FormRefuseTest extends TestCase
         $this->assertSame([200, 1, false, false], $run['fit'], 'a message of 65535 bytes was not queued');
     }
 
+    # The recommendation queues three letters to one address in a day and ten from one sender in an hour, below the mails of an account; the next one is refused in words
+    #[Test]
+    public function aRecommendationPastItsLimitIsRefused(): void
+    {
+        $run = $this->getRun()['recommend'];
+        $this->assertSame([false, false, false, true], $run['same'], 'the fourth letter to one address was queued, or an earlier one refused');
+        $this->assertSame([false, false, false, false, false, false, true], $run['wide'], 'the eleventh letter of one sender was queued, or an earlier one refused');
+        $this->assertSame(9, $run['mails'], 'a refused letter reached the queue');
+        $this->assertEquals([4], $run['prio'], 'a recommendation is queued at the priority of the mails of an account');
+    }
+
+    # The numbers are the outcomes kept after each request: a typed address of a guest and a post without the token fetch nothing, a listed feed and a member's address do
+    #[Test]
+    public function theFeedPageReadsForAGuestTheListedFeedsAlone(): void
+    {
+        $run = $this->getRun()['feeds'];
+        $this->assertSame([false, true], $run['field'], 'the field of a typed address is shown to a guest, or hidden from a member');
+        $this->assertSame([0, 0, 0, 1, 1, 2], $run['kept']);
+    }
+
     # A form the probe did not find would pass with no field, so the count of the forms and of their number fields is held too
     #[Test]
     public function aNumberFieldOfASettingsFormRefusesATextAMinusAndALongNumber(): void
     {
         $forms = $this->getRun()['forms'];
         $this->assertCount(19, $forms);
-        $this->assertSame(87, array_sum(array_map(static fn(array $v): int => count($v['nums']), $forms)), 'the settings forms carry another set of number fields');
+        $this->assertSame(88, array_sum(array_map(static fn(array $v): int => count($v['nums']), $forms)), 'the settings forms carry another set of number fields');
         foreach ($forms as $key => $one) {
             $this->assertNotSame([], $one['nums'], 'the form '.$key.' showed no number field');
             $this->assertSame([], $one['lost'], 'the form '.$key.' stored a value that is no number of its field');

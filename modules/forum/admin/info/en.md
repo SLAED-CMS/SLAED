@@ -67,10 +67,11 @@ The window "Posting":
 | Parameter | Description |
 |---|---|
 | **Works when the matching rights are set in the categories.** | This is how the choice for messages of guests is labeled. "With moderator review" hides a message of a guest until it is checked, "Without moderator review" publishes it at once. The choice works in forums where guests have the right "May create" or "May reply" |
+| **Minimum interval between posts, in seconds** | The pause between two new topics or replies from one IP address and from one member. It is 30 seconds in the shipment. Before it is over the form answers "The minimum interval between messages is 30 seconds." and stays open with the typed text. An edit of a message does not wait for the pause. Zero removes the limit |
 | **Allow the publication, editing and deleting of messages and topics on the forum?** | The setting turned off closes publishing, editing and deleting, and with them the actions of a moderator on topics. Quick editing is then closed for everyone, moderators included. The form of a new topic or a reply answers "Posting on the forum is disabled!" |
 | **Enable the quick reply form?** | Show or hide the reply field right under the list of messages of a topic |
 | **Show the date of the last edit for messages?** | Show everyone the mark of the time of the last edit of a message. Moderators always see it |
-| **Notify topic authors about new messages?** | The author of a topic gets an e-mail about each reply of someone else in it, if "Receive notifications of new messages in my forum topics?" is on in their profile |
+| **Notify topic authors about new messages?** | The author of a topic gets an e-mail about a reply of someone else in it, if "Receive notifications of new messages in my forum topics?" is on in their profile. One topic sends no more than one letter an hour |
 
 The window "User buttons" sets the menu items at the author of a message:
 
@@ -157,18 +158,19 @@ Forum moderators are appointed in three steps:
 * **The quick reply form.** It stands under the messages for those who may reply in the topic. A guest gives "Your name" in it.
 * **Rating.** A topic is rated at its first message.
 * **The IP of the author.** Only a moderator sees it at a message.
-* **Refusals of the form.** "The title/name field is left empty!", "The text field is left empty!", "You have entered a word that is too long!" and "You have not entered your name!". The form stays open with the typed text.
+* **Refusals of the form.** "The title/name field is left empty!", "The text field is left empty!", "You have entered a word that is too long!" and "You have not entered your name!". A new topic or reply before the pause is over is refused with "The minimum interval between messages is … seconds.". The form stays open with the typed text.
 
 ---
 
 ## Limits of number fields
 
-A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field gets the default value. In the fields "Number of topics per page" and "Minimum number of messages in a popular topic" it is 10. In the field "Maximum number of characters in a word" it is 0. An empty field of the forum's own pager or a zero in it takes the common number from "Preferences".
+A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field gets the default value. In the fields "Number of topics per page" and "Minimum number of messages in a popular topic" it is 10. In the field "Maximum number of characters in a word" it is 0. In the field "Minimum interval between posts, in seconds" it is 30. An empty field of the forum's own pager or a zero in it takes the common number from "Preferences".
 
 | Field | From | To |
 | --- | --- | --- |
 | Number of topics per page | 1 | 1000 |
 | Minimum number of messages in a popular topic | 1 | 100000 |
 | Maximum number of characters in a word | 0 | 1000 |
+| Minimum interval between posts, in seconds | 0 | 86400 |
 | Entries per page of the site | 0 | 100 |
 | Page numbers in the pager of the site | 0 | 20 |

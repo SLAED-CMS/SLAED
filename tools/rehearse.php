@@ -162,8 +162,9 @@ function addSiteSetup(string $base, int $home): string {
 
 # Log in to the panel as the administrator of the installation
 function addPanelLogin(): string {
-    getSiteReply('GET', RPANEL.'.php');
-    getSiteReply('POST', RPANEL.'.php', ['op' => 'check_admin', 'name' => 'rehearse', 'pwd' => RPASS]);
+    $form = getSiteReply('GET', RPANEL.'.php')['body'];
+    $tok = (preg_match('#name="op"\s+value="check_admin".*?name="token"\s+value="([a-f0-9]{64})"#s', $form, $hit) === 1) ? $hit[1] : '';
+    getSiteReply('POST', RPANEL.'.php', ['op' => 'check_admin', 'name' => 'rehearse', 'pwd' => RPASS, 'token' => $tok]);
     $page = getSiteReply('GET', RPANEL.'.php?name=update');
     return ($page['code'] === 200 && getPageToken($page) !== '') ? '' : 'the panel did not open the updates after the login: '.$page['code'].' '.getPageText($page);
 }

@@ -174,6 +174,20 @@ function config(): void {
             'field_html' => $tpl->getHtmlFrag('select', ['name_attr' => 'anonpost', 'selectid' => 'f-anonpost', 'is_config' => true, 'options' => $anonopts]),
         ],
         [
+            'label_for' => 'f-send',
+            'label_html' => _CSEND,
+            'hint_html' => _CONFINES,
+            'hint_id' => $hntid = getFieldIds('f-send')['hint'],
+            'field_html' => $tpl->getHtmlFrag('input', [
+                'describedby' => $hntid,
+                'itype' => 'number',
+                'name_attr' => 'send',
+                'input_id' => 'f-send',
+                'value_attr' => (string)($conf['forum']['send'] ?? 30),
+                'is_config' => true,
+            ]),
+        ],
+        [
             'label_html' => _FO_7,
             'label_id' => $labid = getFieldIds('', 'add')['label'],
             'field_html' => getTplRadioGroup(['labelledby' => $labid, 'name' => 'add', 'value' => (string)($conf['forum']['add'] ?? 0), 'options' => $yesno]),
@@ -229,7 +243,7 @@ function configsave(): void {
     global $afile;
     $iswarn = !checkAdminPost('forum');
     $text = $iswarn ? _TOKENMISS : _SUCCSAVE;
-    $note = $iswarn ? '' : checkNumPost(['listnum' => [_FO_1, 1, 1000], 'pop' => [_FO_2, 1, 100000], 'letter' => [_COMLETTER, 0, 1000]], true);
+    $note = $iswarn ? '' : checkNumPost(['listnum' => [_FO_1, 1, 1000], 'pop' => [_FO_2, 1, 100000], 'letter' => [_COMLETTER, 0, 1000], 'send' => [_CSEND, 0, 86400]], true);
     if ($note !== '') [$iswarn, $text] = [true, $note];
     if (!$iswarn) {
         $cont = [
@@ -241,6 +255,7 @@ function configsave(): void {
             'recycle' => getVar('post', 'recycle', 'num', 0),
             'sort' => getVar('post', 'sort', 'num', 1),
             'anonpost' => getVar('post', 'anonpost', 'num', 0),
+            'send' => getVar('post', 'send', 'num', 30),
             'add' => getVar('post', 'add', 'num', 0),
             'qreply' => getVar('post', 'qreply', 'num', 0),
             'ledit' => getVar('post', 'ledit', 'num', 0),

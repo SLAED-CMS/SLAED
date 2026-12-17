@@ -81,6 +81,7 @@ function send(): void {
     checkemail($semail);
     checkemail($femail);
     if (checkCaptcha('contact')) $stop[] = _SECCODEINCOR;
+    if (!$stop && (CaptchaStore::increment('ri:'.getIp(), 3600) > 10 || CaptchaStore::increment('rm:'.strtolower($femail), 86400) > 3)) $stop[] = _SENDLIMIT;
     if (!$stop) {
         $subject = $conf['sitename'].' - '._INTSITE;
         $siteLink = $tpl->getHtmlFrag('link', ['href' => $conf['homeurl'], 'title' => $conf['sitename'], 'label' => $conf['homeurl'], 'is_blank' => true]);
@@ -92,7 +93,7 @@ function send(): void {
                 ['label' => _SITEURL, 'value_html' => $siteLink],
             ],
         ]);
-        $mailer->addQueue(['kind' => 'recommend', 'email' => $femail, 'title' => $subject, 'body' => $message, 'sender' => $semail, 'prio' => 3]);
+        $mailer->addQueue(['kind' => 'recommend', 'email' => $femail, 'title' => $subject, 'body' => $message, 'sender' => $semail, 'prio' => 4]);
         if (is_user()) $pnt->addEvent('recommend', 'recommend', 'req:'.bin2hex(random_bytes(16)), intval($user[0]));
         setHead(['title' => _RECOMMTITLE]);
         $meta = $tpl->getHtmlFrag('meta-refresh', ['url' => getSeoUrl(['name' => $conf['name']]), 'secs' => 10]);

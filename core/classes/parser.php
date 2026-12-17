@@ -55,6 +55,8 @@ class Parser {
     private const HTMLEND = [1 => '/<\/(?:script|pre|style|textarea)>/i', 2 => '/-->/', 3 => '/\?>/', 4 => '/>/', 5 => '/\]\]>/'];
     private const AUTOLINK = '/(?<![^\s*_~(])www\.|(?<![a-zA-Z])(?i:https?|ftp):\/\//';
     private const TABLEROW = '/^\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$/';
+    # How deep quotes and list items nest; a marker past it stays text, as every open container costs each later line a match and the page its markup
+    private const DEEPMAX = 32;
     public static bool $freeoff = false;
     # Off the disk check of a local image address, for the conformance test that compares the parse alone
     public static bool $fileoff = false;
@@ -692,7 +694,7 @@ class Parser {
     # A new block node; the fields a type needs beyond these are added by the start that opens it
     private function getBlockNode(string $type): object {
         return (object)['type' => $type, 'kids' => [], 'parent' => null, 'open' => true, 'text' => '', 'map' => [], 'base' => 0, 'lblank' => false, 'refd' => false,
-            'line' => $this->lnum];
+            'line' => $this->lnum, 'deep' => 0];
     }
 
     # Add one source line to the open blocks: match the open containers, open new blocks, then hand the rest of the line to a leaf, a lazy paragraph or a new paragraph
@@ -807,7 +809,8 @@ class Parser {
         $chr = $rest[0] ?? '';
         $ind = $this->indent >= 4;
         $lazy = !$this->closed && !$this->blank && $this->tip->type === 'paragraph';
-        if (!$ind && $chr === '>') {
+        $full = $node->deep >= self::DEEPMAX;
+        if (!$ind && !$full && $chr === '>') {
             $this->setNonspaceOffset();
             $this->setLineOffset(1, false);
             if (in_array($line[$this->off] ?? '', [' ', "\t"], true)) $this->setLineOffset(1, true);
@@ -866,7 +869,7 @@ class Parser {
             $this->setLineOffset(strlen($line) - $this->off, false);
             return 2;
         }
-        if ((!$ind || $node->type === 'list') && ($data = $this->getListMarker($node)) !== null) {
+        if (!$full && (!$ind || $node->type === 'list') && ($data = $this->getListMarker($node)) !== null) {
             $this->setUnmatchedClosed();
             $tip = $this->tip;
             if ($tip->type !== 'list' || $tip->ltype !== $data['ltype'] || $tip->delim !== $data['delim'] || $tip->bullet !== $data['bullet']) {
@@ -1043,6 +1046,7 @@ class Parser {
         while (!$this->checkBlockContain($this->tip, $type)) $this->setBlockFinal($this->tip);
         $node = $this->getBlockNode($type);
         $node->parent = $this->tip;
+        $node->deep = $this->tip->deep + (int)in_array($type, ['blockquote', 'item'], true);
         $this->tip->kids[] = $node;
         $this->tip = $node;
         return $node;

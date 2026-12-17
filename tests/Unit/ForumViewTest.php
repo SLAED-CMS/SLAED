@@ -75,6 +75,23 @@ final class ForumViewTest extends TestCase
         $this->assertSame([303, ['2026-01-06 11:11:00', 'Text of 752 moved']], $this->getRun()['moved']);
     }
 
+    # A reply is stored and mails the author of the topic; the next one inside the 30 seconds is refused in words with its text kept, while an edit of the first never waits
+    #[Test]
+    public function aSecondReplyInsideTheIntervalIsRefused(): void
+    {
+        $run = $this->getRun()['pace'];
+        $this->assertSame([303, 1, 1, false], $run['first'], 'the first reply was not stored, or the author of the topic got no letter');
+        $this->assertSame([200, 1, 1, true], $run['second'], 'a reply inside the interval was stored, or the form lost its text');
+        $this->assertSame([303, 'Pace one edited'], $run['edit'], 'an edit waited for the interval of a new post');
+    }
+
+    # With the interval off the next reply is stored at once, and the topic that mailed its author within the hour sends no second letter
+    #[Test]
+    public function aTopicMailsItsAuthorOnceAnHour(): void
+    {
+        $this->assertSame([303, 2, 1, false], $this->getRun()['pace']['third']);
+    }
+
     # A category closed to a guest answers 403 and its page carries the name nowhere, while a member reads it
     #[Test]
     public function aClosedCategoryAnswers403WithoutItsName(): void

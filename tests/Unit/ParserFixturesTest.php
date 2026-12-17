@@ -270,6 +270,25 @@ namespace Tests\Unit {
             $this->assertStringContainsString('<h4 id="подраздел">Подраздел</h4>', $setext);
         }
 
+        # Quotes and list items nest to the bound of the parser and no deeper: a marker past it stays the text its author typed, a sibling of the deepest item is still an item
+        #[Test]
+        public function checkBlockNestingStopsAtItsBound(): void
+        {
+            $count = static fn(string $html): array => [substr_count($html, '<blockquote'), substr_count($html, '<ul'), substr_count($html, '<li')];
+            $this->assertSame([32, 0, 0], $count(self::$p->filterDoc(str_repeat('>', 32).' x', true, '')));
+            $deep = self::$p->filterDoc(str_repeat('>', 34).' x', true, '');
+            $this->assertSame([32, 0, 0], $count($deep));
+            $this->assertStringContainsString('&gt;&gt; x', $deep, 'The markers past the bound are not the text of the innermost quote');
+            $this->assertSame([0, 32, 32], $count(self::$p->filterDoc(str_repeat('- ', 32).'x', true, '')));
+            $list = self::$p->filterDoc(str_repeat('- ', 34)."x\n".str_repeat('  ', 31).'- y', true, '');
+            $this->assertSame([0, 32, 33], $count($list), 'The deepest list lost its second item or nested past the bound');
+            $this->assertStringContainsString('- - x', $list);
+            $start = microtime(true);
+            $long = self::$p->filterDoc(implode("\n", array_fill(0, 3, str_repeat('- ', 10000).'x')), true, '');
+            $this->assertLessThan(2.0, microtime(true) - $start, 'A chain of ten thousand markers is parsed at the cost of its depth again');
+            $this->assertSame(94, substr_count($long, '<ul'), 'Three chains under one outer list are 32 lists and twice 31, each line a new item of the outer one');
+        }
+
         #[Test]
         public function checkParserImageFallback(): void
         {
