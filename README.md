@@ -15,6 +15,7 @@
   <a href="https://www.mysql.com/"><img src="https://img.shields.io/badge/MySQL-8.0.16%2B-00758F.svg" alt="MySQL"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
   <img src="https://img.shields.io/badge/Status-Alpha-orange.svg" alt="Status">
+  <a href="https://github.com/SLAED-CMS/SLAED/actions/workflows/ci.yml"><img src="https://github.com/SLAED-CMS/SLAED/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a>
 </p>
 
 <p align="center">
