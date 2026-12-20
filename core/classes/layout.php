@@ -42,6 +42,9 @@ final class Layout {
     # The name of a Bootstrap icon, the icon contract every theme ships
     public const ICON = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/D';
 
+    # The name of a picture in images/logos/ of the theme; no slash, so the value never leaves that folder
+    public const LOGO = '/^[A-Za-z0-9][A-Za-z0-9_-]*\.(?:gif|png|jpe?g|svg|webp)$/D';
+
     # The anchor of a section, the id a link to its place on the page names
     public const ANCHOR = '/^[A-Za-z][A-Za-z0-9_-]{0,63}$/D';
 
@@ -430,6 +433,7 @@ final class Layout {
                 'file' => is_string($val) ? $this->getFileUrl($val) : '',
                 'focus' => in_array($val, self::FOCUS, true) ? $val : 'center',
                 'icon' => (is_string($val) && preg_match(self::ICON, $val) === 1) ? $val : '',
+                'logo' => (is_string($val) && preg_match(self::LOGO, $val) === 1) ? $val : '',
                 'tone' => in_array($val, self::TONES, true) ? $val : '',
                 'nodetype' => is_array($val) ? array_values(array_unique(array_filter($val, static fn($v): bool => is_string($v) && preg_match(self::NAME, $v) === 1))) : [],
                 'noderef', 'blockref' => (is_int($val) || (is_string($val) && ctype_digit($val))) ? intval($val) : 0,

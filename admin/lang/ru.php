@@ -442,6 +442,7 @@ define('_LAYOUT_HTML_INFO','Разметка как есть, только дл�
 define('_LAYOUT_BRAND','Логотип и строка');
 define('_LAYOUT_BRAND_INFO','Название и логотип сайта — настройки «Конфигураций», правка здесь пишет их же. Строка под логотипом стоит в шапке и в подвале.');
 define('_LAYOUT_TAGLINE','Строка под логотипом');
+define('_LAYOUT_FOOTLOGO','Логотип подвала');
 define('_LAYOUT_PANE','Плашка версии');
 define('_LAYOUT_PANE_INFO','Плашка стоит в шапке и в полосе перед подвалом.');
 define('_LAYOUT_SHOWN','Показывать');

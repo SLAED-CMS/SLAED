@@ -1329,7 +1329,9 @@ cuts off no file uploaded under it.
 editor window the preview address only for a managed name, the one kind the
 preview answers. A file of a closed folder under any other name is listed for a
 moderator without an address, a thumb, the preview and the download; it can still
-be inserted, and the saved text serves it.
+be inserted, and the saved text serves it. A place that stores outside the folder
+of its module, as `users.avatar` does, is public, so `getEditorFileJson()` gives
+its rows the direct address.
 
 **Addresses.** The parser takes a file context `['<owner>', <target>]` and asks
 `FileAccess::getFileUrl()` for the address of every `[attach]`

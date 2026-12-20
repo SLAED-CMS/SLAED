@@ -442,6 +442,7 @@ define('_LAYOUT_HTML_INFO','Markup unverändert, nur für Administratoren.');
 define('_LAYOUT_BRAND','Logo und Zeile');
 define('_LAYOUT_BRAND_INFO','Name und Logo der Website sind Einstellungen von „Einstellungen“, eine Änderung hier schreibt sie dort. Die Zeile unter dem Logo steht in der Kopfzeile und in der Fußzeile.');
 define('_LAYOUT_TAGLINE','Zeile unter dem Logo');
+define('_LAYOUT_FOOTLOGO','Logo der Fußzeile');
 define('_LAYOUT_PANE','Versionshinweis');
 define('_LAYOUT_PANE_INFO','Der Hinweis steht in der Kopfzeile und im Band über der Fußzeile.');
 define('_LAYOUT_SHOWN','Anzeigen');

@@ -1238,6 +1238,8 @@
         var one = data || {};
         var done = mode === '';
         var box;
+        var face;
+        var pict;
         if (!getField(id)) return false;
         if (file) file.value = '';
         if (path) path.value = '';
@@ -1261,6 +1263,15 @@
         // The name may be cut to the width of its row, so its title carries it whole
         if (name) name.textContent = name.title = (done && mode) ? getFieldText({ mode: mode, data: one }) : '';
         if (chip) chip.hidden = !(done && mode);
+        // A row that names a picture shows the pick in it before the form is saved, and the picture takes its own address back once the row carries nothing
+        face = doc.getElementById(getField(id).getAttribute('data-sl-face') || '');
+        pict = face ? (face.tagName === 'IMG' ? face : face.querySelector('img')) : null;
+        if (pict) {
+            if (pict.slWas === undefined) pict.slWas = pict.getAttribute('src');
+            if (pict.slBlob) win.URL.revokeObjectURL(pict.slBlob);
+            pict.slBlob = (done && mode === 'file' && win.URL) ? win.URL.createObjectURL(one) : '';
+            pict.setAttribute('src', pict.slBlob || ((done && mode === 'path' && one.url) ? one.url : pict.slWas));
+        }
         // The carrier that landed, or the path once all three are cleared, tells its form of the change, as a form that saves on change has nothing else to hear
         box = ({ file: file, path: path, url: link })[mode] || path || file || link;
         if (done && box) box.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1373,6 +1384,16 @@
             room.pick = el.checked ? room.view.map(function(one) { return one.path; }) : [];
             setPicks(id);
         }
+    });
+
+    // A picture swapped under a row that names it is a later choice of its own, so the pick the row still carried goes and the form sends the one picture in sight
+    doc.addEventListener('htmx:afterSwap', function(ev) {
+        var spot = ev.target ? ev.target.id : '';
+        if (!spot) return;
+        fields.forEach(function(node, id) {
+            var chip = getFieldPart(id, 'chip');
+            if (node.getAttribute('data-sl-face') === spot && chip && !chip.hidden) deleteFieldPick(id);
+        });
     });
 
     doc.addEventListener('input', function(ev) {

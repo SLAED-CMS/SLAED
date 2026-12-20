@@ -23,12 +23,16 @@
     <footer id="footbox">
       <div class="sl-wrp sl-grid-1-4">
         <section class="sl-grid" aria-label="{{ sitename }}">
+          {% if parts.footlogo or parts.tagline %}
           <div class="sl-upper-wordmark" title="{% if slogan %}{{ sitename }} - {{ slogan }}{% else %}{{ sitename }}{% endif %}">
-            <img class="sl-upper-wordmark-img" src="{{ root }}templates/{{ theme }}/images/logos/slaed-logo-wordmark-outline-blue.svg" alt="{{ sitename }}" title="{% if slogan %}{{ sitename }} - {{ slogan }}{% else %}{{ sitename }}{% endif %}" width="355" height="110">
+            {% if parts.footlogo %}
+            <img class="sl-upper-wordmark-img" src="{{ root }}templates/{{ theme }}/images/logos/{{ parts.footlogo }}" alt="{{ sitename }}" title="{% if slogan %}{{ sitename }} - {{ slogan }}{% else %}{{ sitename }}{% endif %}"{% if foot_w %} width="{{ foot_w }}" height="{{ foot_h }}"{% endif %}{% if is_build %} data-sl-pick="part:brand"{% endif %}>
+            {% endif %}
             {% if parts.tagline %}
             <span class="sl-upper-tagline sl-font"{% if is_build %} data-sl-pick="part:brand" data-sl-text="tagline" data-sl-lines{% endif %}>{{ parts.tagline }}</span>
             {% endif %}
           </div>
+          {% endif %}
           {{{ foot_html }}}
           {% if parts.madein %}
           <div class="sl-thd sl-madein sl-madein-brand"{% if is_build %} data-sl-pick="part:marks"{% endif %} title="{{ _MADEIN_TIP }}">

@@ -43,6 +43,11 @@ final class EditorWindowTest extends TestCase
         $this->assertStringContainsString('getUploadFileArea(', $body, 'The listing route builds no file context, so it walks the directory beside the one layer that may');
         $this->assertStringContainsString("\$area->getFileList('')", $body, 'The listing route scans the directory itself instead of asking the file layer for it');
         $this->assertStringNotContainsString('scandir(', $body, 'The listing route reads the filesystem directly again beside the layer that owns it');
+        $this->assertStringContainsString(
+            "(\$rul['store'] === getUploadFolder(\$mod)) ? \$mod : ''",
+            $body,
+            'The listing gives a public place the route of the closed owner of its module, so the window of the avatars draws addresses that answer 404'
+        );
         $row = $this->getBody('core/system.php', 'getEditorFileData');
         foreach (['$one[\'capabilities\']', '$one[\'kind\']', '$one[\'mtime\']', '$one[\'thumbnail\']'] as $key) {
             $this->assertStringContainsString($key, $row, 'The row of the window is built without '.$key.', so one field of the descriptor is invented beside it');

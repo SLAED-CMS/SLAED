@@ -356,9 +356,12 @@ function setLayoutZone(array &$dft, array $blks, string $zone, array $ids): void
 
 # Check one value of a field: a type of Field by Field itself, a kind of the builder here; the answer is the error code or empty, and the canonical value
 function getLayoutValue(array $one, mixed $raw): array {
+    global $conf;
     $key = (string)$one['key'];
     $type = (string)$one['type'];
     $text = is_string($raw) ? trim($raw) : '';
+    $room = 'templates/'.($conf['theme'] ?? '').'/images/logos/';
+    $logo = str_starts_with($text, $room) ? substr($text, strlen($room)) : $text;
     if (in_array($type, ['text', 'textarea', 'select', 'bool', 'int', 'date', 'email', 'url'], true)) {
         $rule = Layout::getFieldRule($key, $type, $one);
         $fld = new Field();
@@ -374,6 +377,7 @@ function getLayoutValue(array $one, mixed $raw): array {
         'file' => $text === '' || (preg_match('#^[a-z0-9][a-z0-9_-]*(?:/[A-Za-z0-9][A-Za-z0-9_.-]*)+$#D', $text) === 1 && !str_contains($text, '..')),
         'focus' => in_array($text, Layout::FOCUS, true),
         'icon' => $text === '' || preg_match(Layout::ICON, $text) === 1,
+        'logo' => $text === '' || (preg_match(Layout::LOGO, $logo) === 1 && is_file(PUBLIC_DIR.'/'.$room.$logo)),
         'tone' => $text === '' || in_array($text, Layout::TONES, true),
         'anchor' => $text === '' || preg_match(Layout::ANCHOR, $text) === 1,
         'slug' => $text === '' || filterSlug($text) !== '',
@@ -386,6 +390,7 @@ function getLayoutValue(array $one, mixed $raw): array {
     if (!$good) return ['format', null];
     if ($type === 'markdown' || $type === 'code') return ['', str_replace(["\r\n", "\r"], "\n", $raw)];
     if ($type === 'choice') return ['', (string)$raw];
+    if ($type === 'logo') return ['', $logo];
     if ($type === 'nodetype') return ['', array_values(array_unique(array_filter($raw, static fn(string $v): bool => $v !== '')))];
     if ($type === 'noderef' || $type === 'blockref') return ['', intval($raw)];
     return ['', ($type === 'slug') ? filterSlug($text) : $text];
@@ -590,7 +595,7 @@ function getLayoutFile(string $up, mixed $raw, string $now): array {
 
 # The rows of the inspector for a list of fields: a type of Field drawn by Field, a kind of the builder by the canon; a field the site has carries its way back, shown while unlike
 function getLayoutRows(array $list, array $vals, string $base, string $tab = '', ?array $live = null, array $addrs = [], array $blks = []): array {
-    global $tpl;
+    global $tpl, $conf;
     $rows = [];
     $fld = new Field();
     $pre = (preg_match('/^item\[([0-9]{1,3})\]$/D', $base, $hit) === 1) ? $hit[1].'-' : '';
@@ -668,6 +673,16 @@ function getLayoutRows(array $list, array $vals, string $base, string $tab = '',
             $row['field_html'] = $tpl->getHtmlPart('icon-picker', ['name_attr' => $name, 'value_attr' => is_string($val) ? $val : '', 'label_text' => $label,
                 'placeholder_text' => $label, 'button_label' => _LAYOUT_PICK]);
             unset($row['label_for']);
+        } elseif ($type === 'logo') {
+            $now = is_string($val) ? $val : '';
+            $path = 'templates/'.($conf['theme'] ?? '').'/images/logos/';
+            $picks = [['value_attr' => '', 'label_text' => _NO, 'is_selected' => $now === '']];
+            foreach (scandir(PUBLIC_DIR.'/'.$path) ?: [] as $file) {
+                if (preg_match(Layout::LOGO, $file) === 1) $picks[] = ['value_attr' => $path.$file, 'label_text' => $file, 'is_selected' => $file === $now];
+            }
+            $row['field_html'] = $tpl->getHtmlFrag('select', ['name_attr' => $name, 'selectid' => $fid, 'options' => $picks, 'imgtar' => $fid.'-img'])
+                .$tpl->getHtmlFrag('image-preview', ['src_attr' => ($now !== '') ? HOME_PATH.$path.$now : '', 'image_id' => $fid.'-img', 'alt_text' => $label,
+                    'title_text' => $label, 'is_popup' => false, 'is_blank' => true]);
         } elseif ($type === 'url' && $addrs !== []) {
             $now = is_string($val) ? $val : '';
             $seen = false;

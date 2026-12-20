@@ -160,6 +160,9 @@ try {
             'file' => $check(['type' => 'file'], 'presentation/../config/db.php'),
             'markdown' => $check(['type' => 'markdown'], "A\r\nB"),
             'kind' => $check(['type' => 'unknown'], 'x'),
+            'nologo' => $check(['type' => 'logo'], ''),
+            'badlogo' => $check(['type' => 'logo'], 'templates/aurora/images/logos/absent.svg'),
+            'outlogo' => $check(['type' => 'logo'], '../../../config/db.php'),
             'nodetype' => $check(['type' => 'nodetype'], ['news', '', 'docs', 'news']),
             'badtype' => $check(['type' => 'nodetype'], ['News']),
             'noderef' => $check(['type' => 'noderef'], '3944'),
@@ -173,6 +176,9 @@ try {
         $pform[] = ['key' => 'lead', 'label' => 'L', 'type' => 'text'];
         setLayoutValues($pform, ['title' => 'New', 'href' => 'no address'], $vals, $bad);
         $pdone['data']['set'] = ['vals' => $vals, 'bad' => $bad];
+        $conf['theme'] = 'aurora';
+        $pdone['data']['logo'] = $check(['type' => 'logo'], 'templates/aurora/images/logos/slaed-logo-wordmark-outline-mono.svg');
+        $pdone['data']['dirlogo'] = $check(['type' => 'logo'], 'images/slaed-logo-wordmark-outline-mono.svg');
     } elseif ($pmode === 'sec') {
         $lay = Layout::getLayoutData($site);
         $types = ['hero' => ['title' => 'Hero', 'one' => false, 'frag' => true, 'desc' => ['make' => ['title' => '_LAYOUT_PROBE', 'items' => [['text' => '_LAYOUT_PROBE']]]]],

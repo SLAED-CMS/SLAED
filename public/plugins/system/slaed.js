@@ -662,7 +662,10 @@
         document.addEventListener('change', function (event) {
             var select = event.target && event.target.closest ? event.target.closest('[data-sl-image-replace]') : null;
             var picture = select ? document.getElementById(select.getAttribute('data-sl-image-replace') || '') : null;
-            if (picture) picture.setAttribute('src', select.value || '');
+            if (!picture) return;
+            // A choice of no picture hides the picture, as an empty address would draw a broken one
+            picture.hidden = !select.value;
+            if (select.value) picture.setAttribute('src', select.value);
         });
     }
 

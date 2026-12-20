@@ -442,6 +442,7 @@ define('_LAYOUT_HTML_INFO','Znaczniki bez zmian, tylko dla administratorów.');
 define('_LAYOUT_BRAND','Logo i hasło');
 define('_LAYOUT_BRAND_INFO','Nazwa i logo witryny to ustawienia „Konfiguracji”, zmiana tutaj zapisuje je tam. Hasło pod logo stoi w nagłówku i w stopce.');
 define('_LAYOUT_TAGLINE','Hasło pod logo');
+define('_LAYOUT_FOOTLOGO','Logo stopki');
 define('_LAYOUT_PANE','Plakietka wersji');
 define('_LAYOUT_PANE_INFO','Plakietka stoi w nagłówku i w pasie nad stopką.');
 define('_LAYOUT_SHOWN','Pokazuj');

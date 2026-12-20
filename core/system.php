@@ -95,6 +95,7 @@ function getConfig(bool $fresh = false): array {
                 'font' => getIconFont($tname),
             ];
             $conf['derived']['logo'][$tname] = getImageBox($tdir.'/images/logos/'.($conf['site_logo'] ?? ''));
+            $conf['derived']['footlogo'][$tname] = getImageBox($tdir.'/images/logos/'.(string)($conf['layout']['theme']['footlogo'] ?? ''));
         }
         if (!empty($conf['graph'])) $conf['derived']['graph'] = getSeoGraph((string)$conf['graph'], []);
         if (!empty($conf['schema'])) {
@@ -2069,6 +2070,9 @@ function setHead(array $seo = []): void {
         $parts = $layout->getThemeData($prs);
         foreach (array_keys($layout->getThemePlaces()['menus']) as $key) $menus[$key] = $layout->getMenu((string)$key);
     }
+    $flogo = (string)($parts['footlogo'] ?? '');
+    $fbox = ($flogo === ($conf['layout']['theme']['footlogo'] ?? '')) ? ($conf['derived']['footlogo'][$theme] ?? null) : null;
+    [$foot_w, $foot_h] = $fbox ?? getImageBox(PUBLIC_DIR.'/templates/'.$theme.'/images/logos/'.$flogo);
     $sitevars = [
         'theme' => getTheme(),
         'mode' => getThemeMode(),
@@ -2082,6 +2086,8 @@ function setHead(array $seo = []): void {
         'logo' => $conf['site_logo'] ?? '',
         'logo_w' => $logo_w ?: '',
         'logo_h' => $logo_h ?: '',
+        'foot_w' => $foot_w ?: '',
+        'foot_h' => $foot_h ?: '',
         'homeurl' => $conf['homeurl'] ?? '',
         'slogan' => $conf['slogan'] ?? '',
         'parts' => $parts,
@@ -5105,7 +5111,7 @@ function addEditorUpload(): void {
     getEditorJson(['ok' => $out !== [], 'files' => $out, 'errors' => $bad, 'error' => $out ? '' : ($bad[0] ?? _ERROR_DOWN)]);
 }
 
-# List stored files for the editor file panel; the owner segment is alphanumeric, so it is compared as a string, as an integer cast would match every guest
+# List stored files for the editor file panel; the owner is compared as a string, as a cast would match every guest, and a place outside the folder of its module is public
 function getEditorFileJson(): void {
     $rul = getEditorRouteRule();
     $mod = (string)$rul['mod'];
@@ -5113,13 +5119,14 @@ function getEditorFileJson(): void {
     $all = checkUploadModer($mod);
     $tok = getEditorFileOwner($mod);
     $lim = $all ? $rul['moderfiles'] : (is_user() ? $rul['userfiles'] : $rul['guestfiles']);
+    $own = ($rul['store'] === getUploadFolder($mod)) ? $mod : '';
     $row = [];
     $used = 0;
     foreach ($area->getFileList('') as $one) {
         if ($one['kind'] === 'dir') continue;
         $used += $one['size'];
         if (!$all && ($tok === null || FileManager::getFileOwner($one['name']) !== $tok)) continue;
-        $row[] = getEditorFileData($one, $all, $mod);
+        $row[] = getEditorFileData($one, $all, $own);
     }
     usort($row, static fn(array $one, array $two): int => $two['time'] <=> $one['time']);
     if ($lim > 0) $row = array_slice($row, 0, $lim);

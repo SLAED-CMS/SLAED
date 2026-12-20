@@ -14,6 +14,7 @@ return [
         'theme' => [
             'tagline' => 'Все великое
 просто',
+            'footlogo' => 'slaed-logo-wordmark-outline-blue.svg',
             'paneon' => true,
             'panecap' => 'Актуальная версия',
             'panever' => '8.0.0',

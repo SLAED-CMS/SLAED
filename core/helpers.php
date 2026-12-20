@@ -1184,6 +1184,7 @@ function getFileManagerField(array $opt): string {
         'box_id' => $eid.'-box',
         'input_id' => $eid,
         'editor_id' => $eid,
+        'face_id' => (string)($opt['face'] ?? ''),
         'open_label' => _EUPLOAD,
         'clear_label' => _DELETE,
         'file_name' => (string)($opt['name'] ?? ''),

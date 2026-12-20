@@ -73,11 +73,12 @@ final class LayoutDraftTest extends TestCase
     {
         $data = $this->getProbe('value');
         $good = ['text' => 'Hello', 'url' => '/about', 'select' => 'three', 'bool' => false, 'int' => 7, 'choice' => '3', 'empty' => '', 'focus' => 'left top', 'tone' => 'accent',
-            'slug' => 'o-kompanii', 'markdown' => "A\nB"];
+            'slug' => 'o-kompanii', 'markdown' => "A\nB", 'nologo' => '', 'logo' => 'slaed-logo-wordmark-outline-mono.svg'];
         foreach ($good as $key => $val) $this->assertSame(['', $val], $data[$key], $key.' was not taken');
         $bad = ['textmax' => 'max', 'badurl' => 'format', 'badselect' => 'choice', 'bigint' => 'max', 'badchoice' => 'format', 'badfocus' => 'format', 'icon' => 'format',
-            'anchor' => 'format', 'file' => 'format', 'kind' => 'format', 'badtype' => 'format', 'badref' => 'format'];
+            'anchor' => 'format', 'file' => 'format', 'kind' => 'format', 'badtype' => 'format', 'badref' => 'format', 'badlogo' => 'format', 'outlogo' => 'format'];
         foreach ($bad as $key => $code) $this->assertSame([$code, null], $data[$key], $key.' was not refused');
+        $this->assertSame(['format', null], $data['dirlogo'], 'A logo that exists in the theme was taken under the name of another folder');
         $refs = ['nodetype' => ['news', 'docs'], 'noderef' => 3944, 'noref' => 0, 'intref' => 15];
         foreach ($refs as $key => $val) $this->assertSame(['', $val], $data[$key], $key.' was not taken');
         $this->assertSame(['vals' => ['title' => 'New', 'href' => '/old'], 'bad' => ['Link']], $data['set']);

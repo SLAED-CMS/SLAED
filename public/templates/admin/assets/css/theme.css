@@ -11575,6 +11575,11 @@ button.sl-fm-thumb:hover .bi-zoom-in {
   box-shadow: var(--sl-shadow-focus);
 }
 
+/* A door that names a picture shows its pick there, so its chip is the cross alone */
+.sl-file-door[data-sl-face] > .sl-chip > :not([data-sl-act="clear"]) {
+  display: none;
+}
+
 /* The add control standing apart from its group, named by its id, is a green plus before the label of its row: the glyph of the info tip in the colour of adding */
 [data-sl-repeat-add]:not([data-sl-repeat-add=""]) {
   display: inline-flex;

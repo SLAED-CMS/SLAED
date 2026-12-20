@@ -442,6 +442,7 @@ define('_LAYOUT_HTML_INFO','Розмітка як є, лише для адмін
 define('_LAYOUT_BRAND','Логотип і рядок');
 define('_LAYOUT_BRAND_INFO','Назва й логотип сайту — налаштування «Конфігурацій», правка тут пише їх туди ж. Рядок під логотипом стоїть у шапці та в підвалі.');
 define('_LAYOUT_TAGLINE','Рядок під логотипом');
+define('_LAYOUT_FOOTLOGO','Логотип підвалу');
 define('_LAYOUT_PANE','Плашка версії');
 define('_LAYOUT_PANE_INFO','Плашка стоїть у шапці та в смузі перед підвалом.');
 define('_LAYOUT_SHOWN','Показувати');

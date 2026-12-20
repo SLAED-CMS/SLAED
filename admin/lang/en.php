@@ -442,6 +442,7 @@ define('_LAYOUT_HTML_INFO','Markup as it is, for administrators only.');
 define('_LAYOUT_BRAND','Logo and tagline');
 define('_LAYOUT_BRAND_INFO','The name and the logo of the site are settings of "Preferences", and an edit here writes them there. The tagline stands in the header and in the footer.');
 define('_LAYOUT_TAGLINE','Tagline');
+define('_LAYOUT_FOOTLOGO','Footer logo');
 define('_LAYOUT_PANE','Version badge');
 define('_LAYOUT_PANE_INFO','The badge stands in the header and in the band above the footer.');
 define('_LAYOUT_SHOWN','Show');

@@ -683,13 +683,17 @@ final class LayoutTest extends TestCase
     public function theThemePartsAreCheckedByTheirPlaces(): void
     {
         $theme = [
-            'tagline' => "One\nTwo", 'paneon' => '1', 'panehref' => 'javascript:alert(1)', 'email' => 'not mail', 'web' => 'https://example.org/', 'other' => 'Lost',
+            'tagline' => "One\nTwo", 'footlogo' => 'own-mark.svg', 'paneon' => '1', 'panehref' => 'javascript:alert(1)', 'email' => 'not mail', 'web' => 'https://example.org/',
+            'other' => 'Lost',
             'social' => [['icon' => 'github', 'title' => 'Hub', 'url' => 'https://github.com/x'], ['icon' => 'bad icon', 'title' => 'Own', 'url' => '/recommend'], 'broken'],
             'marks' => array_fill(0, 8, ['img' => 'presentation/brand/tech/php.png', 'title' => 'PHP']),
             'tabs' => [['title' => 'Ideas', 'href' => '/forum'], ['title' => 'Mail', 'href' => '/contact'], ['title' => 'Third', 'href' => '/x']],
         ];
         $parts = (new Layout($this->getLayout(['theme' => $theme]), 'aurora', false, false, '', self::$mods))->getThemeData($this->getParser());
         $this->assertSame("One\nTwo", $parts['tagline']);
+        $this->assertSame('own-mark.svg', $parts['footlogo']);
+        $path = (new Layout($this->getLayout(['theme' => ['footlogo' => '../logos/own-mark.svg']]), 'aurora', false, false, '', self::$mods))->getThemeData($this->getParser());
+        $this->assertSame('', $path['footlogo'], 'A logo with a path in its name reached the page');
         $this->assertTrue($parts['paneon']);
         $this->assertSame(['', '', 'https://example.org/', true], [$parts['panehref'], $parts['email'], $parts['web'], $parts['web_ext']]);
         $this->assertArrayNotHasKey('other', $parts);

@@ -7,7 +7,8 @@
             "where": "_LAYOUT_AT_HEAD",
             "conf": ["sitename", "site_logo"],
             "fields": [
-                {"key": "tagline", "label": "_LAYOUT_TAGLINE", "type": "textarea"}
+                {"key": "tagline", "label": "_LAYOUT_TAGLINE", "type": "textarea"},
+                {"key": "footlogo", "label": "_LAYOUT_FOOTLOGO", "type": "logo"}
             ]
         },
         "pane": {

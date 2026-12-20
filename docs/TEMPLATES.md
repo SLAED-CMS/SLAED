@@ -1637,6 +1637,7 @@ empty ("Кнопка «…» никуда не ведёт"). Aurora ties `href` 
 | `file` | the file field over `layout.attach` | the address of a path below `uploads/`, in a public folder only |
 | `focus` | the grid of nine | one of `Layout::FOCUS`, `center` by default |
 | `icon`, `tone` | the icon window; the swatches of `Layout::TONES` | the name, or empty |
+| `logo` | a list of the pictures in `images/logos/` of the theme with the chosen one beside it, "Нет" first | the file name by `Layout::LOGO`, or empty; a save takes only a file that folder holds |
 | `video` | an address of YouTube or a film of the uploads | `<key>_frame` (the privacy mode of YouTube), `<key>_file` |
 | `page` | an address of `https` | `<key>_frame`, `<key>_host` |
 | `point` | one field, the latitude and the longitude: "52.35, 8.23" | `<key>_frame`, the map of OpenStreetMap |
@@ -1670,9 +1671,10 @@ by its fields, as the values of a section.
 - `parts`: each `title`, `note`, `icon`, `where` (the place the structure of the screen groups it by) and `fields` as
   in a description; optionally `items` with its `key`, the name of its list in `theme`, and `conf`, the keys of
   `config/global.php` the part edits as "Конфигурации" does. Aurora declares `brand` (its `conf` is `sitename` and
-  `site_logo`, its field `tagline`), `pane`, `social`, `line`, `contacts`, `marks` and `tabs`. A mark of aurora is a
-  link (`url`) around a picture: `logo` picks one of the theme's marks in `images/tech/`, `<logo>.svg` in mono with
-  `<logo>-color.svg` over it, shown on hover and keyboard focus; without a `logo` the uploaded `img` stands alone.
+  `site_logo`, its fields `tagline` and `footlogo`, the picture of the footer, which an empty value leaves out),
+  `pane`, `social`, `line`, `contacts`, `marks` and `tabs`. A mark of aurora is a link (`url`) around a picture:
+  `logo` picks one of the theme's marks in `images/tech/`, `<logo>.svg` in mono with `<logo>-color.svg` over it,
+  shown on hover and keyboard focus; without a `logo` the uploaded `img` stands alone.
 - `menus`: each `title`, `where`, `depth` and `icons`; aurora declares `main` two levels deep and `foot` one.
 - `zones`: the zones of blocks `l`, `r`, `c`, `d` with their `title` and `icon`, the Bootstrap icon of the zone in the
   tree of the screen (`layout-sidebar` without it); the tree sets them under one head "Блоки".

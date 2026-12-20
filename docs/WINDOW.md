@@ -252,6 +252,7 @@ hidden carriers. The runtime reads these names and nothing else does:
 | the box | `data-sl-field="url"` | the hidden text field carrying an address |
 | the box | `data-sl-field="chip"` | the chip; hidden while nothing is picked |
 | the box | `data-sl-field="name"` | the text inside it — name and weight |
+| the box | `data-sl-face="<id>"` | optional, from the option `face`: the picture, or the element around it, that shows a picked file or stored picture before the save and its own address again after the cross; the chip of such a row is the cross alone, the theme hides its name; the avatar of the profile names it |
 
 **An ordinary form sends its file itself.** `getFormFileField()` in `core/helpers.php` prints the same fragment
 `fragments/file-field.html` with `is_form`: the door carries `data-sl-file-form` and no `data-editor`, so the runtime of

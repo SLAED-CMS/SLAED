@@ -442,6 +442,7 @@ define('_LAYOUT_HTML_INFO','Balisage tel quel, réservé aux administrateurs.');
 define('_LAYOUT_BRAND','Logo et accroche');
 define('_LAYOUT_BRAND_INFO','Le nom et le logo du site sont des réglages de « Configuration », une modification ici les y écrit. L\'accroche figure dans l\'en-tête et dans le pied de page.');
 define('_LAYOUT_TAGLINE','Accroche sous le logo');
+define('_LAYOUT_FOOTLOGO','Logo du pied de page');
 define('_LAYOUT_PANE','Badge de version');
 define('_LAYOUT_PANE_INFO','Le badge figure dans l\'en-tête et dans la bande au-dessus du pied de page.');
 define('_LAYOUT_SHOWN','Afficher');
