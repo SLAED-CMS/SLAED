@@ -31,7 +31,7 @@ With SLAED CMS you build a website and manage it in the browser, without program
 It suits a news site, a community with a forum or a company site.
 See it live: [slaed.net](https://slaed.net) runs on SLAED CMS 8.0.
 Try the panel without installing: [demo.slaed.info](https://demo.slaed.info), login `demo`, password `demo`, reset every hour.
-Read the documentation: [slaed.info](https://slaed.info).
+Read the documentation: [slaed.info](https://slaed.info) in English, [slaed.de](https://slaed.de) in German.
 
 > [!IMPORTANT]
 > Version 8.0 «Phoenix» is in open alpha testing. Try it on a test site, not on a live one.
