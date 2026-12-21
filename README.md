@@ -419,9 +419,10 @@ release ships.
 
 ## Documentation
 
-The documentation is on **[slaed.info](https://slaed.info)**: installation, the admin panel, content, modules, themes and
-the REST API. Its sources are in [website/src/pages](website/src/pages). The files below describe the code for those who
-work on it.
+The documentation is on **[slaed.info](https://slaed.info)** in English and on **[slaed.de](https://slaed.de)** in German:
+installation, the admin panel, content, modules, themes and the REST API. Its sources are in
+[website/src/pages](website/src/pages) and [website/src/de/pages](website/src/de/pages). The files below describe the code
+for those who work on it.
 
 | Document | Description |
 |----------|-------------|
