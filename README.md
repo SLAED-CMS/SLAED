@@ -58,6 +58,9 @@ To install it on your own hosting:
 2. Check that your hosting has PHP 8.4 or newer and MySQL 8.0.16+ or MariaDB 10.5.2+
 3. Install it as the guide says: [in English](INSTALL.md), [по-русски](INSTALL.ru.md), or [step by step](https://slaed.info/installation.html)
 
+Already have a website? The [migration tool](https://github.com/SLAED-CMS/slaed-migration) moves it to SLAED CMS 8 from 14 platforms, among them WordPress, Joomla, Drupal and DataLife Engine.
+One PHP script guides you through the transfer in the browser.
+
 Questions go to the [forum](https://slaed.net/forum) (RU) and to [GitHub Discussions](https://github.com/SLAED-CMS/SLAED/discussions) (EN).
 
 ---
