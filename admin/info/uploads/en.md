@@ -99,7 +99,7 @@ There are two ways to upload: choose files on your computer (dropping them on th
 
 Files go to the server in a queue, one by one, with a progress bar. The refusal of one file does not stop the others and names the cause in the words of the server. The button "Cancel the upload" in the header of the queue breaks off the current transfer and removes the remaining files.
 
-A file downloaded by a link is checked exactly like one chosen on the computer. The extension comes from the address where the chain of redirects ended. The content is parsed by the rules of part 7. Only after a success the file gets a name and appears in the catalogue. Any refusal removes the partial download and leaves nothing in the directory.
+A file downloaded by a link is checked exactly like one chosen on the computer. The site downloads it with the agent `SLAED/<version> (Upload)`. The extension comes from the address where the chain of redirects ended. The content is parsed by the rules of part 7. Only after a success the file gets a name and appears in the catalogue. Any refusal removes the partial download and leaves nothing in the directory.
 
 An accepted file is saved under a new name, and the name from your computer does not stay. The new name is made of the name of the module or content type, a hyphen and ten random characters. The extension does not change.
 

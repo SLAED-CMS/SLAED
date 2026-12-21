@@ -1261,6 +1261,7 @@ class Upload {
         $opts = [
             CURLOPT_URL => $norm['url'],
             CURLOPT_HTTPGET => true,
+            CURLOPT_USERAGENT => SL_AGENT.' (Upload)',
             CURLOPT_FOLLOWLOCATION => false,
             CURLOPT_MAXREDIRS => 0,
             CURLOPT_PROTOCOLS_STR => 'http,https',

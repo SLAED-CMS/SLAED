@@ -513,9 +513,10 @@ An installation never starts by itself.
    renaming and the previous one goes into the backup; then `stage/` and `run/` are deleted, `apply.lock` removed, the
    result written. The backup stays until the next installation.
 9. **Self-check** at the first opening of "Обновления" after the installation: the site asks itself for `/` and
-   `/api/v1/system/ping`. A 5xx or no answer — "Сайт не отвечает" and the offer "Вернуть предыдущую версию"; the
-   version is not rolled back by itself, the administrator decides. A host that does not let the site reach itself —
-   the page asks to open the site and press "Всё в порядке" or "Вернуть предыдущую версию".
+   `/api/v1/system/ping` under the agent `SLAED/<version> (Self-check)`, which the counter and "Наблюдение" leave out.
+   A 5xx or no answer — "Сайт не отвечает" and the offer "Вернуть предыдущую версию"; the version is not rolled back
+   by itself, the administrator decides. A host that does not let the site reach itself — the page asks to open the
+   site and press "Всё в порядке" or "Вернуть предыдущую версию".
 
 **"Пробная установка"** runs the pre-check of step 1 over the unpacked `stage/` and shows which files are replaced,
 added and deleted, which were changed on the site, which options of `config/` are added, which steps run and how much
@@ -713,8 +714,9 @@ on the host.
 - A broken slaed.net can only hold back or switch between what is already signed. A broken GitHub account touches only
   people who download an archive by hand: "Загрузить архив" holds it against the signed manifest, and the manual path by
   FTP is the site owner's responsibility. Two-factor login on both is mandatory.
-- The external requests of a client go to `slaed.net` only, HTTPS only, without redirects, the answer limited in size
-  (`Update::getRemoteLink()`, `Update::LIMIT`). GitHub is for people: the release page and the manual download for "Загрузить архив".
+- The external requests of a client go to `slaed.net` only, HTTPS only, without redirects, under the agent
+  `SLAED/<version> (Update)`, the answer limited in size (`Update::getRemoteLink()`, `Update::LIMIT`). GitHub is for
+  people: the release page and the manual download for "Загрузить архив".
 - Panel actions pass `checkAdminPost()`; installation, rollback, pause and channel moves are written into `admin.log`.
 - A release with test factory keys is impossible: `release.php publish` refuses it.
 

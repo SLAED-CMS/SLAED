@@ -153,7 +153,7 @@ The tab **Types** shows a table with the columns "No.", "Address", "Title", "Vie
 > [!WARNING]
 > If the document root of the server points to the whole project and the server gives the files of `uploads/` itself, the type does not turn on. Point the root to `public/`. On nginx each address `/uploads/` must get into `index.php` (`location ^~ /uploads/`).
 
-The additional fields, the upload and rating rules of a type are changed on the common screens **Additional fields**, **File Manager** and **Rating**.
+The additional fields, the upload and rating rules of a type are changed on the common screens **Additional fields**, **File Manager** and **Ratings**.
 
 ### Type settings
 
@@ -305,7 +305,7 @@ The author can close their request and open it again. A closed request takes no 
 
 ### External sources (`sync`)
 
-For a type with the extension `sync` the text of a material comes from an RSS or Atom feed. In the form of a material the fields **Source of the text (RSS or Atom)** and **Check period, seconds** stand in place of the text. The period is set from 300 seconds (5 minutes) to 31536000 (a year), and 0 means a manual check only. In a new material the field holds 3600, that is an hour. Only a moderator sets the source, so public submission is off for such a type.
+For a type with the extension `sync` the text of a material comes from an RSS or Atom feed. In the form of a material the fields **Source of the text (RSS or Atom)** and **Check period, seconds** stand in place of the text. The period is set from 300 seconds (5 minutes) to 31536000 (a year), and 0 means a manual check only. In a new material the field holds 3600, that is an hour. Only a moderator sets the source, so public submission is off for such a type. The site requests the feed with the agent `SLAED/<version> (Feed)`.
 
 * The background job `nodesync` of the scheduler checks the sources every 5 minutes. In one run it takes only the sources whose time has come. The setting "Items per run" of this job in the section "Scheduler" limits their number, from 1 to 50. The job skips the sources of a type that is off and of materials in the trash.
 * The button **Check the source now** stands under the edit form of the material, in the source block, and checks it at once. The panel answers "The text has been updated from the source.", "The source has not changed." or "The source was not checked: the material changed meanwhile or is in the trash." If the source could not be read, the answer is "The source could not be read (…), the previous text is kept."

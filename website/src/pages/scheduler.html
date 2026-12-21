@@ -36,6 +36,7 @@ access: full
   </li>
 </ol>
 <p>One call runs every due job, one after another by priority. A long call stops starting new jobs, and the rest run with the next call.</p>
+<p>A call of cron counts neither in the statistics nor among the visitors online, because the scheduler answers before the site counts a visit. The hint of a job shows its last run and the trigger <code>cron</code>.</p>
 
 <h2>The list of jobs</h2>
 <p>The table shows each job with its next <ui>Launch</ui>, its <ui>Priority</ui> and its <ui>Execution</ui>:</p>
@@ -71,7 +72,7 @@ access: full
 <p>Your own job calls an address of your choice on a schedule. Open <ui>Add</ui>:</p>
 <ul>
   <li><ui>Job key</ui>: small Latin letters, up to 32, such as <code>myreport</code>.</li>
-  <li><ui>Target URL</ui>: the address to call with GET. A relative address starts with <code>/</code>. An answer of 400 or more, or none within 15 seconds, is an error.</li>
+  <li><ui>Target URL</ui>: the address to call with GET. A relative address starts with <code>/</code>. An answer of 400 or more, or none within 15 seconds, is an error. The request carries the agent <code>SLAED/&lt;version&gt; (Scheduler)</code>, and a SLAED site does not count it.</li>
   <li><ui>Schedule</ui>: five fields of cron, <code>minute hour day month weekday</code>.</li>
   <li><ui>Priority</ui>: a number no other job uses. Smaller runs first.</li>
   <li><ui>Allow manual start</ui>: shows <ui>Run</ui> in the menu.</li>

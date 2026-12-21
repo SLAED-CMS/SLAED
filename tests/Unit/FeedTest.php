@@ -13,6 +13,7 @@ use ReflectionClass;
 use ReflectionMethod;
 use RuntimeException;
 
+require_once dirname(__DIR__, 2).'/core/version.php';
 require_once dirname(__DIR__, 2).'/core/classes/feed.php';
 
 # The shared Feed class turns RSS 2.0, RSS 1.0 and Atom into the canonical Markdown byte for byte over a transport that needs no network

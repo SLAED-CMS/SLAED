@@ -727,6 +727,7 @@ namespace Tests\Unit {
         #[Test]
         public function checkFeedDocumentRendersAsLiteralTextInBothModes(): void
         {
+            require_once BASE_DIR.'/core/version.php';
             require_once BASE_DIR.'/core/classes/feed.php';
             $title = '[hide]H[/hide] [attach=a.pdf align=left title=A] [url=javascript:alert(1)]u[/url] **s** ~~d~~ ==m== *01 [block=1] [usephp]echo 1;[/usephp] `c` # h';
             $desc = '<p>&lt;script&gt;alert(1)&lt;/script&gt; [quote]q[/quote] | a | b |</p><p>- item</p><p>1. item</p><p>&gt; quote</p><p>    code</p>';

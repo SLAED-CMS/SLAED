@@ -56,7 +56,7 @@ final class Feed {
                 $left = ($stop - hrtime(true)) / 1000000000;
                 if ($left <= 0) return $this->getFeedFail('timeout', $code);
                 if ($addr === '') return $this->getFeedFail('address', $code);
-                $head = ['User-Agent' => 'SLAED Feed', 'Accept' => 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9'];
+                $head = ['User-Agent' => SL_AGENT.' (Feed)', 'Accept' => 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9'];
                 if ($hop === 0 && $etag !== '') $head['If-None-Match'] = $etag;
                 if ($hop === 0 && $modified !== '') $head['If-Modified-Since'] = $modified;
                 $res = $this->getFeedReply('get', ['url' => $norm['url'], 'headers' => $head, 'timeout' => $left, 'bytes' => $lim['bytes'], 'ip' => $addr]);

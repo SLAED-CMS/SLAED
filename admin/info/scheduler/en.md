@@ -99,7 +99,7 @@ The tab **Add** creates a custom job. The item **Edit** in the menu opens the sa
 * **Job key** — a unique name of lowercase Latin letters, such as `mycustomtask`, up to 32 characters. For an existing job the field is locked.
 * **Title** — the name of the job in the table, up to 100 characters.
 * **Type** — `Custom` or `System`. It is shown but not chosen. A new job is always custom.
-* **Target URL** — *only for custom jobs.* An address of up to 255 characters, which the scheduler requests with the method GET, waiting up to 15 seconds. A relative address counts from the home address of the site. An answer with the code 400 and above, as well as no answer, counts as an error.
+* **Target URL** — *only for custom jobs.* An address of up to 255 characters, which the scheduler requests with the method GET, waiting up to 15 seconds. A relative address counts from the home address of the site. An answer with the code 400 and above, as well as no answer, counts as an error. The request goes with the agent `SLAED/<version> (Scheduler)`, and a SLAED site does not count it.
 * **System** — *only for system jobs.* The handler in the engine. It cannot be changed.
 * **Schedule** — the Cron format: `minute hour day month weekday`.
   * `0 2 * * *` — every day at 02:00;
@@ -179,6 +179,8 @@ The receiving point answers in the JSON format. The field `status` says how the 
 | `done` | the jobs ran, and the field `jobs` lists each with its result |
 
 A call with the parameter `job` answers with the result of one job: `success`, `failed`, `disabled`, `idle`, or `locked` if another process already runs this job. While an update is being installed, the job does not start, and its result is `paused`.
+
+A call of Cron reaches neither the statistics nor "Observation", because the receiving point answers before the site counts a visit. The hint of a job shows its work, with the last run and the trigger `cron`.
 
 > [!IMPORTANT]
 > A call by a link (GET) with the key in the address does not work: the key must come with the method POST. The crontab must hold the line exactly in the form given.

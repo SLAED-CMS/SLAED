@@ -6,7 +6,7 @@ description: Das Document Root auf public/ richten, Apache, LiteSpeed oder nginx
 summary: Das Document Root, Apache, nginx, drei Varianten für Shared Hosting und die Rechte von drei Ordnern.
 lead: Nur der Ordner public/ von SLAED darf aus dem Web erreichbar sein. Diese Seite zeigt, wie Sie das auf Ihrem eigenen Server und beim Shared Hosting einrichten.
 icon: server
-keys: document root, stammverzeichnis, ordner public, apache, litespeed, nginx, htaccess, mod_rewrite, shared hosting, webhosting, cpanel, public_html, chmod, chown, schreibrechte, dateirechte
+keys: document root, stammverzeichnis, ordner public, apache, litespeed, nginx, htaccess, mod_rewrite, shared hosting, webhosting, cpanel, public_html, chmod, chown, schreibrechte, dateirechte, standardserver, default server, 444
 -->
 <h2>Nur public/ ist im Web offen</h2>
 <p>Eine Version von SLAED hat mehrere Ordner. Der Browser darf nur einen davon erreichen, <code>public/</code>. Er enthält die Einstiegsdateien, die Themes und die Plugins.</p>
@@ -45,6 +45,16 @@ fastcgi_pass unix:/run/php/php8.4-fpm.sock;</sample>
 <p>Den Rest erledigt der Block. Er leitet jede Adresse an <code>index.php</code>, liefert <code>/uploads/</code> über die Website aus und sperrt die Dateien der Themes. Ist PHP nicht erreichbar, zeigen die Fehler 502 und 504 die statische Seite <code>error.html</code>.</p>
 <p>Prüfen Sie die Datei und laden Sie nginx neu:</p>
 <sample lang="bash">nginx -t && nginx -s reload</sample>
+<h3 id="default-server">Der Standardserver</h3>
+<p>Eine Anfrage an die blanke IP-Adresse des Servers oder an einen Namen, den keine seiner Websites trägt, geht an den Standardserver. Scanner im Netz senden solche Anfragen den ganzen Tag. Ohne eigenen Standardserver beantwortet nginx sie mit der ersten Website seiner Konfiguration, und die Statistik von SLAED zählt sie als Besuche. Ein eigener Block schließt sie ab:</p>
+<sample lang="nginx">server {
+    listen 80 default_server;
+    listen 443 ssl default_server;
+    ssl_reject_handshake on;
+    server_name _;
+    return 444;
+}</sample>
+<p>Der Code 444 lässt nginx die Verbindung ohne Antwort schließen. Schicken Sie solche Anfragen nicht mit einer Weiterleitung auf Ihre Website, denn dann zählt die Website sie ebenfalls. Die Zeile <code>ssl_reject_handshake</code> braucht nginx 1.19.4 oder neuer. Hören Ihre Websites auch auf IPv6, ergänzen Sie dieselben <code>listen</code>-Zeilen mit <code>[::]:80</code> und <code>[::]:443</code>. Bei Apache beantwortet der erste <code>VirtualHost</code> eines Ports solche Anfragen. Legen Sie dort einen Host an, der jede Anfrage mit 403 beantwortet.</p>
 <h3>Ein anderer Webserver</h3>
 <p>IIS, Caddy und andere Server brauchen eine Regel, die Sie von Hand schreiben. Jeder Pfad, der keine Datei und kein Ordner ist, geht an <code>index.php</code>.</p>
 <p>Ohne diese Regel öffnet sich die Startseite, und jede andere Seite zeigt den 404-Fehler des Servers. Jede Seite von SLAED hat eine lesbare Adresse, etwa <code>/news/</code>, und keine Einstellung schaltet sie ab.</p>

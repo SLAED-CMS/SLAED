@@ -6,7 +6,7 @@ description: Point the document root at public/, set up Apache, LiteSpeed or ngi
 summary: The document root, Apache, nginx, three variants for shared hosting and the permissions of three folders.
 lead: Only the folder public/ of SLAED may be reachable from the web. This page shows how to set that up on your own server and on shared hosting.
 icon: server
-keys: document root, public folder, apache, litespeed, nginx, htaccess, mod_rewrite, shared hosting, cpanel, public_html, chmod, chown, permissions
+keys: document root, public folder, apache, litespeed, nginx, htaccess, mod_rewrite, shared hosting, cpanel, public_html, chmod, chown, permissions, default server, 444
 -->
 <h2>Only public/ is open to the web</h2>
 <p>A release of SLAED has several folders. The browser may reach one of them, <code>public/</code>. It holds the entry files, the themes and the plugins.</p>
@@ -45,6 +45,16 @@ fastcgi_pass unix:/run/php/php8.4-fpm.sock;</sample>
 <p>The block does the rest. It sends every address to <code>index.php</code>, serves <code>/uploads/</code> through the site and closes the theme files. When PHP is down, the errors 502 and 504 show the static page <code>error.html</code>.</p>
 <p>Check the file and reload nginx:</p>
 <sample lang="bash">nginx -t && nginx -s reload</sample>
+<h3 id="default-server">The default server</h3>
+<p>A request to the bare IP address of the server or to a name that none of its sites has goes to the default server. Scanners of the net send such requests all day. Without a default server of its own, nginx answers them with the first site of its configuration, and the statistics of SLAED count them as visits. A block of its own closes them:</p>
+<sample lang="nginx">server {
+    listen 80 default_server;
+    listen 443 ssl default_server;
+    ssl_reject_handshake on;
+    server_name _;
+    return 444;
+}</sample>
+<p>The code 444 makes nginx close the connection without an answer. Do not send such requests on to your site with a redirect, because the site counts them then too. The line <code>ssl_reject_handshake</code> needs nginx 1.19.4 or newer. If your sites listen on IPv6 as well, add the same <code>listen</code> lines with <code>[::]:80</code> and <code>[::]:443</code>. On Apache the first <code>VirtualHost</code> of a port answers such requests. Put a host there that answers every request with 403.</p>
 <h3>Another web server</h3>
 <p>IIS, Caddy and other servers need one rule written by hand. Every path that is not a file or a folder goes to <code>index.php</code>.</p>
 <p>Without this rule the start page opens, and every other page shows the 404 of the server. Every page of SLAED has a readable address, such as <code>/news/</code>, and no setting turns them off.</p>

@@ -93,7 +93,7 @@ keys: systemanforderungen, voraussetzungen, php version, mysql version, mariadb,
   <tbody>
     <tr><td>64-Bit-PHP oder die Erweiterung sodium</td><td>Fehlt beides, installiert die Website kein Update. Siehe <a href="#suggested-extensions">Empfohlene Erweiterungen</a>.</td></tr>
     <tr><td>OPcache eingeschaltet</td><td>Ohne OPcache kompiliert jede Seite den Code des Kerns neu. Siehe <a href="/performance.html#three-steps-first">Performance</a>.</td></tr>
-    <tr><td>Ausgehende Verbindungen über HTTPS</td><td>Die Update-Prüfung spricht mit <code>slaed.net</code>. Der Selbsttest und der Abschluss eines Updates rufen die Website selbst auf.</td></tr>
+    <tr><td>Ausgehende Verbindungen über HTTPS</td><td>Die Update-Prüfung spricht mit <code>slaed.net</code>. Der Selbsttest und der Abschluss eines Updates rufen die Website selbst auf. Jede Anfrage des Systems trägt den Agenten <code>SLAED/&lt;version&gt;</code> mit ihrem Zweck, etwa <code>SLAED/8.0.0 (Update)</code>.</td></tr>
     <tr><td><code>allow_url_fopen</code> eingeschaltet</td><td>Diese Anfragen öffnen die Adresse als PHP-Stream.</td></tr>
     <tr><td>Cron-Jobs</td><td>Ein Cron-Job ruft den Scheduler jede Minute auf, damit das nicht die Besuche erledigen müssen. Siehe <a href="/scheduler.html#set-up-a-real-cron">Scheduler</a>.</td></tr>
   </tbody>

@@ -1253,12 +1253,39 @@ if ($mode === 'statscookie') {
     $out['dressed'] = getVisitBot();
     $_SERVER['HTTP_ACCEPT_LANGUAGE'] = 'ru';
     $out['browser'] = getVisitBot();
+    $_SERVER['HTTPS'] = 'on';
+    unset($_SERVER['HTTP_SEC_FETCH_MODE']);
+    $out['fetch'] = [];
+    foreach ([
+        'chrome' => $chrome,
+        'firefox' => 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0',
+        'safari' => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15',
+        'oldsafari' => 'Mozilla/5.0 (iPhone; CPU iPhone OS 15_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.6 Mobile/15E148 Safari/604.1',
+        'oldchrome' => 'Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36',
+    ] as $key => $one) {
+        putenv('HTTP_USER_AGENT='.$one);
+        $out['fetch'][$key] = getVisitBot()['name'];
+    }
+    putenv('HTTP_USER_AGENT='.$chrome);
+    $_SERVER['HTTP_SEC_FETCH_MODE'] = 'navigate';
+    $out['fetch']['sent'] = getVisitBot()['name'];
+    unset($_SERVER['HTTP_SEC_FETCH_MODE'], $_SERVER['HTTPS']);
+    $out['fetch']['http'] = getVisitBot()['name'];
+    $_SERVER['HTTPS'] = 'on';
+    $_SERVER['HTTP_SEC_FETCH_MODE'] = 'navigate';
+    $out['own'] = [isOwnAgent(SL_AGENT.' (Scheduler)'), isOwnAgent('SLAED/6.3.0'), isOwnAgent($chrome), isOwnAgent('curl/8.5.0')];
     putenv('HTTP_HOST=slaed.test');
     $out['referers'] = [];
     foreach (['https://www.google.com/search?q=slaed.test', 'https://slaed.test/news', 'https://www.slaed.test/', 'https://forum.slaed.test/', 'https://notslaed.test/'] as $one) {
         putenv('HTTP_REFERER='.$one);
         $out['referers'][] = getReferer() !== '';
     }
+    putenv('HTTP_HOST=192.0.2.10');
+    foreach (['https://www.google.com/', 'http://192.0.2.10/news', 'http://46.4.78.209/'] as $one) {
+        putenv('HTTP_REFERER='.$one);
+        $out['referers'][] = getReferer() !== '';
+    }
+    putenv('HTTP_HOST=slaed.test');
     putenv('HTTP_REFERER');
     $out['types'] = array_map(static fn(string $ua): string => getBotInfo($ua)['type'], [
         'Mozilla/5.0 (compatible; GPTBot/1.2)', 'Mozilla/5.0 (compatible; Googlebot/2.1)', 'Mozilla/5.0 (compatible; AhrefsBot/7.0)',
@@ -1284,7 +1311,10 @@ if ($mode === 'statscookie') {
         'chatgpt' => 'https://chatgpt.com/',
         'gemini' => 'https://gemini.google.com/app',
     ]);
-    $out['hosts'] = array_map('getRefHost', ['https://www.google.com/', 'https://m.baidu.com/s?wd=a', 'www.bing.com', 'http://google.com, http://x', 'https://a|b.com/', '']);
+    $out['hosts'] = array_map('getRefHost', [
+        'https://www.google.com/', 'https://m.baidu.com/s?wd=a', 'www.bing.com', 'http://google.com, http://x', 'https://a|b.com/', '',
+        'http://46.4.78.209/', 'https://[2001:db8::1]/', 'https://xn--80aswg.xn--p1ai/',
+    ]);
     $out['pages'] = array_map('getRefPage', [
         '/', '/index.php', '/news/one?utm_source=a&gclid=b', '/index.php?name=files&op=view&id=12&word=wap', '/a|b', '/a,b', '/a:b', '/'.str_repeat('a', 100),
     ]);

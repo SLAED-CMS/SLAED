@@ -1728,8 +1728,9 @@ public function getFeedContent(string $url, string $etag = '', string $modified 
 public static function getFeedUrl(string $url): array
 ```
 
-- The constructor takes the loaded `$conf['rss']` and an optional trusted transport; `null` selects the built-in
-  cURL transport. A transport is never read from configuration or the request.
+- The constructor takes the loaded `$conf['rss']` and an optional trusted transport; `null` selects the built-in cURL
+  transport. A transport is never read from configuration or the request. The built-in one sends the agent
+  `SLAED/<version> (Feed)`.
 - `getFeedContent()` returns exactly `ok`, `changed`, `code`, `body`, `etag`, `modified`, `error`. 304 gives
   `ok = true`, `changed = false`, no body; validators are returned only in checked form. A refusal has `ok` and
   `changed` `false`, empty body and validators, the last response code (`0` if none) and one safe `error` code:

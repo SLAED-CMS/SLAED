@@ -6,7 +6,7 @@ description: Die eingebaute Webanalyse von SLAED CMS lesen: Besucher, Quellen, L
 summary: Die eingebaute Analyse: Besucher, Quellen, Sitzungen, Bots und die Tagestabelle, und wie Sie die Listen anpassen.
 lead: Der Bereich Statistik ist eine in die Website eingebaute Webanalyse. Er zeigt, wie viele Menschen kommen, woher und wie sie lesen, ohne fremdes Skript und ohne Last für die Datenbank.
 icon: graph-up
-keys: webanalyse, besucherstatistik, zugriffsquellen, referrer, bots, crawler, ki bots, google analytics alternative, datenschutzfreundliche analyse
+keys: webanalyse, besucherstatistik, zugriffsquellen, referrer, bots, crawler, ki bots, bot-erkennung, google analytics alternative, datenschutzfreundliche analyse
 access: full
 -->
 <p>Der Bereich zählt aus den Dateien des Zählers in <code>storage/counter/</code>. Er speichert Zahlen, kein Protokoll einzelner Besucher oder ihrer Suchbegriffe. Zwei Dateien halten die Besucher des laufenden Tages fest, damit jeder nur einmal zählt: <code>ips.log</code> ihre IP-Adressen und <code>user.log</code> die Benutzernamen angemeldeter Benutzer. Der erste Besuch des nächsten Tages löscht beide. Siehe <a href="/personal-data.html">Personenbezogene Daten</a>.</p>
@@ -54,8 +54,8 @@ access: full
   <tbody>
     <tr><td><ui>Statistics archive</ui></td><td>Alle Monate als Balken, eindeutige Besucher pro Tag im Schnitt</td></tr>
     <tr><td>Zugriffe</td><td><ui>Unique</ui>, <ui>Hits</ui>, die Startseite und <ui>Audience</ui>, verglichen mit denselben Tagen des Vormonats</td></tr>
-    <tr><td>Quellen</td><td><ui>Direct</ui>, <ui>Search</ui>, <ui>Social media</ui>, <ui>AI</ui> und <ui>Sites</ui>, einmal pro Sitzung gezählt</td></tr>
-    <tr><td>Länder, Browser, Systeme, Geräte</td><td>Anteile der Besuche. Die Ländernamen brauchen die PHP-Erweiterung <code>intl</code>.</td></tr>
+    <tr><td>Quellen</td><td><ui>Direct</ui>, <ui>Search</ui>, <ui>Social media</ui>, <ui>AI</ui> und <ui>Sites</ui>, einmal pro Sitzung gezählt. Ein Link von einer IP-Adresse statt eines Website-Namens zählt als <ui>Direct</ui>.</td></tr>
+    <tr><td>Länder, Browser, Systeme, Geräte</td><td>Anteile der Besuche. Die Ländernamen brauchen die PHP-Erweiterung <code>intl</code>. Bots zählen in keinem Land, und bei Browsern und Systemen stehen sie als <ui>Bot</ui>.</td></tr>
     <tr><td><ui>Hits by hour</ui></td><td><ui>24h</ui> für einen Tag nach Stunden, 7 oder 30 Tage nach Tagen</td></tr>
     <tr><td><ui>Week by hour</ui></td><td>Die durchschnittlichen Besuche jeder Stunde an jedem Wochentag</td></tr>
     <tr><td><ui>Sessions</ui></td><td><ui>New</ui> und wiederkehrende Besucher, Seiten pro Sitzung und ihre Dauer</td></tr>
@@ -64,6 +64,14 @@ access: full
   </tbody>
 </table>
 <p>Tracking-Parameter wie <code>utm_*</code> und <code>gclid</code> werden aus der Adresse einer Landingpage entfernt, damit eine Seite nur einmal zählt. Ein wiederkehrender Besucher ist ein Browser mit dem Cookie des Zählers aus einer früheren Sitzung. Der Browser behält es ein Jahr lang.</p>
+
+<h2>Wie ein Bot erkannt wird</h2>
+<p>Ein Besuch zählt als Bot, wenn sein User-Agent zu einem Eintrag der Bot-Listen passt oder ein Wort wie <code>bot</code>, <code>crawl</code>, <code>spider</code> oder <code>curl</code> enthält. Zwei weitere Merkmale erkennen ein Skript, das sich den Agenten eines Browsers borgt:</p>
+<ul>
+  <li><code>No Accept-Language</code> ist ein Besuch ohne den Header <code>Accept-Language</code>, den ein Browser fast immer sendet.</li>
+  <li><code>No Sec-Fetch</code> ist ein Besuch über HTTPS, dessen Agent Chrome 80, Firefox 90, Safari 16.4 oder neuer nennt, aber ohne den Header <code>Sec-Fetch-Mode</code>. Diese Browser senden ihn mit jeder Anfrage über HTTPS.</li>
+</ul>
+<p>Die Anfragen des Systems selbst tragen den Agenten <code>SLAED/&lt;version&gt; (&lt;purpose&gt;)</code>, etwa <code>SLAED/8.0.0 (Self-check)</code>. Eine Website zählt keine davon, weder in der Statistik noch bei den Besuchern online. Auch die Aufrufe des Schedulers per Cron zählen nicht.</p>
 
 <h2>Die Tagestabelle</h2>
 <p>Unter den Fenstern steht eine Tabelle mit den Tagen des Monats. Die erste Zeile ist die Summe. Klicken Sie auf einen Spaltenkopf, um zu sortieren.</p>

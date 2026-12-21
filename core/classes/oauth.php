@@ -52,7 +52,7 @@ class Oauth {
     # Performs a hardened curl request to a provider endpoint: TLS verify, no redirects, 10s timeout, 64 KB body cap, JSON content type check
     public static function getHttp(string $url, array $post = [], string $auth = ''): array {
         $curl = curl_init($url);
-        $head = ['Accept: application/json'];
+        $head = ['User-Agent: '.SL_AGENT.' (OAuth)', 'Accept: application/json'];
         if ($auth !== '') $head[] = 'Authorization: Bearer '.$auth;
         $body = '';
         $over = false;

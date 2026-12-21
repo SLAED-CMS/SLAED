@@ -1694,7 +1694,10 @@ runtime of every request carries.
   `public/admin.php` goes to the light mode `UPDATE_FILE` (`admin/update.php`). Both calls stay first in every
   entry of every version.
 - **The version.** `core/version.php` holds `SL_VERSION` and `SL_CODENAME`; the gate reads it without the core, and
-  `core/system.php` builds `$conf['version']` from both.
+  `core/system.php` builds `$conf['version']` from both. `SL_AGENT` there is `SLAED/<version>`, the start of the agent
+  of every request the CMS sends, with its purpose in brackets after it: `SLAED/8.0.0 (Scheduler)`, `(Update)`,
+  `(Self-check)`, `(Feed)`, `(Changelog)`, `(OAuth)`, `(Upload)`. A test holds to it every file that sends a request by
+  cURL or an HTTP stream, and every line that sets an agent.
 - **The scheduler** starts no job while `apply.lock` lies (`addSchedulerRun()`).
 - **The class `Update`** (`core/classes/update.php`) loads only where it is used — the job `updatecheck`, the
   panel ("Обновления", the banner, the warning of "Тема оформления"), `setup.php`, the light mode, the executor and the
@@ -1777,7 +1780,13 @@ the requests behind it. The help of the panel is `admin/info/panel/ru.md`, opene
 - **The robots stand in a dictionary by type.** `$conf['statistic']['bots']` holds `mask => name` under `ai`, `search`,
   `seo`, `social`, `other`, so `Update::getConfigMerge` adds the new robots of a release at the price of bringing back a
   deleted one; the hosts are lists. The source `ai` is checked first, or `gemini.google.com` would be a search. A visit
-  without `Accept-Language` counts as the robot `No Accept-Language`, a rule still unproved on the figures of production.
+  without `Accept-Language` counts as the robot `No Accept-Language`. One over HTTPS whose agent names Chrome 80,
+  Firefox 90, Safari 16.4 or newer counts as `No Sec-Fetch` when it misses `Sec-Fetch-Mode`, which these browsers send
+  with every request there and with none over HTTP, while a script that borrows their agent mostly sends none
+  (`checkFetchMode()`). A robot counts in no country. An IP address in a referer is no site of the lists and the counter
+  (`getRefHost()`), while `getReferer()` still tells the own site by the address it is opened by. `setHead()` writes
+  neither a session nor the counter for a request of the CMS itself (`isOwnAgent()`, any agent that starts with
+  `SLAED/`).
 - **The sections stand by their use, and some stay apart on purpose.** Writing is one, and the entry stays where an
   administrator looks for it, so the files of the blocks and the XSL keep their screens and write through
   `FileManager::setFileBody()`. Not merged: "Рейтинги" and "Группы" (`core/classes/rating.php` reads neither points nor

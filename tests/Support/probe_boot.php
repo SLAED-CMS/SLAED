@@ -36,3 +36,5 @@ $_SERVER['REQUEST_METHOD'] = 'GET';
 $_SERVER['REMOTE_ADDR'] = '127.0.0.1';
 $_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) probe';
 $_SERVER['HTTPS'] = 'on';
+# A browser sends Sec-Fetch-Mode with every request over HTTPS, and getVisitBot() names the agent of a recent browser without it a robot
+$_SERVER['HTTP_SEC_FETCH_MODE'] = 'navigate';

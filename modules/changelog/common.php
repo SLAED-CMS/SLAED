@@ -475,7 +475,7 @@ function chlogGhUrl(string $owner, string $repo, array $filters, int $perpage, i
 
 function chlogGhRequest(string $url, string $token, string $etag, string &$error): array {
     $headers = [
-        'User-Agent: SLAED-CMS-Changelog',
+        'User-Agent: '.SL_AGENT.' (Changelog)',
         'Accept: application/vnd.github.v3+json'
     ];
     if ($token !== '') $headers[] = 'Authorization: token '.$token;

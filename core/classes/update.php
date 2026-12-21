@@ -264,7 +264,7 @@ final class Update {
 
     # One GET to the master: HTTPS only, no redirect followed, the peer verified, from byte $from when it is above 0; its status, its open stream or null, its headers
     public static function getRemoteLink(string $path, array $query, int $from = 0): array {
-        $head = 'User-Agent: SLAED/'.SL_VERSION."\r\nAccept: application/json, application/zip\r\n".(($from > 0) ? 'Range: bytes='.$from."-\r\n" : '');
+        $head = 'User-Agent: '.SL_AGENT." (Update)\r\nAccept: application/json, application/zip\r\n".(($from > 0) ? 'Range: bytes='.$from."-\r\n" : '');
         $ctx = stream_context_create(['http' => ['method' => 'GET', 'timeout' => 15, 'follow_location' => 0, 'ignore_errors' => true, 'header' => $head],
             'ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
         set_error_handler(static fn(): bool => true);
@@ -1026,7 +1026,7 @@ final class Update {
     public static function getSelfCheck(string $home, ?callable $fetch = null): array {
         $fetch ??= static function (string $url): int {
             $ctx = stream_context_create(['http' => ['method' => 'GET', 'timeout' => 5, 'follow_location' => 0, 'ignore_errors' => true,
-                'header' => 'User-Agent: SLAED/'.SL_VERSION." self-check\r\n"]]);
+                'header' => 'User-Agent: '.SL_AGENT." (Self-check)\r\n"]]);
             set_error_handler(static fn(): bool => true);
             $link = fopen($url, 'rb', false, $ctx);
             restore_error_handler();

@@ -214,6 +214,7 @@
               <ol>
                 <li><a href="#apache-and-litespeed" data-part="2">Apache und LiteSpeed</a></li>
                 <li><a href="#nginx" data-part="2">nginx</a></li>
+                <li><a href="#default-server" data-part="2">Der Standardserver</a></li>
                 <li><a href="#another-web-server" data-part="2">Ein anderer Webserver</a></li>
               </ol>
             </li>
@@ -270,6 +271,16 @@ fastcgi_pass unix:/run/php/php8.4-fpm.sock;</code></pre></div>
 <p>Den Rest erledigt der Block. Er leitet jede Adresse an <code>index.php</code>, liefert <code>/uploads/</code> über die Website aus und sperrt die Dateien der Themes. Ist PHP nicht erreichbar, zeigen die Fehler 502 und 504 die statische Seite <code>error.html</code>.</p>
 <p>Prüfen Sie die Datei und laden Sie nginx neu:</p>
 <div class="sl-code"><div class="sl-code-bar"><span>bash</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>nginx -t &amp;&amp; nginx -s reload</code></pre></div>
+<h3 id="default-server"><span>Der Standardserver</span><a class="sl-anchor" href="#default-server" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Eine Anfrage an die blanke IP-Adresse des Servers oder an einen Namen, den keine seiner Websites trägt, geht an den Standardserver. Scanner im Netz senden solche Anfragen den ganzen Tag. Ohne eigenen Standardserver beantwortet nginx sie mit der ersten Website seiner Konfiguration, und die Statistik von SLAED zählt sie als Besuche. Ein eigener Block schließt sie ab:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>nginx</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>server {
+    listen 80 default_server;
+    listen 443 ssl default_server;
+    ssl_reject_handshake on;
+    server_name _;
+    return 444;
+}</code></pre></div>
+<p>Der Code 444 lässt nginx die Verbindung ohne Antwort schließen. Schicken Sie solche Anfragen nicht mit einer Weiterleitung auf Ihre Website, denn dann zählt die Website sie ebenfalls. Die Zeile <code>ssl_reject_handshake</code> braucht nginx 1.19.4 oder neuer. Hören Ihre Websites auch auf IPv6, ergänzen Sie dieselben <code>listen</code>-Zeilen mit <code>[::]:80</code> und <code>[::]:443</code>. Bei Apache beantwortet der erste <code>VirtualHost</code> eines Ports solche Anfragen. Legen Sie dort einen Host an, der jede Anfrage mit 403 beantwortet.</p>
 <h3 id="another-web-server"><span>Ein anderer Webserver</span><a class="sl-anchor" href="#another-web-server" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <p>IIS, Caddy und andere Server brauchen eine Regel, die Sie von Hand schreiben. Jeder Pfad, der keine Datei und kein Ordner ist, geht an <code>index.php</code>.</p>
 <p>Ohne diese Regel öffnet sich die Startseite, und jede andere Seite zeigt den 404-Fehler des Servers. Jede Seite von SLAED hat eine lesbare Adresse, etwa <code>/news/</code>, und keine Einstellung schaltet sie ab.</p>
@@ -467,7 +478,7 @@ chmod -R 775 config/ storage/ uploads/</code></pre></div>
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=b64a714f">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

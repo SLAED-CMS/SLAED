@@ -93,7 +93,7 @@ keys: php version, mysql version, mariadb, extensions, hosting, system requireme
   <tbody>
     <tr><td>64-bit PHP, or the extension sodium</td><td>Without both the site installs no update. See <a href="#suggested-extensions">Suggested extensions</a>.</td></tr>
     <tr><td>OPcache on</td><td>Without it every page compiles the code of the core again. See <a href="/performance.html#three-steps-first">Performance</a>.</td></tr>
-    <tr><td>Outgoing connections over HTTPS</td><td>The check of updates talks to <code>slaed.net</code>. The self-check and the end of an update request the site itself.</td></tr>
+    <tr><td>Outgoing connections over HTTPS</td><td>The check of updates talks to <code>slaed.net</code>. The self-check and the end of an update request the site itself. Every request of the system carries the agent <code>SLAED/&lt;version&gt;</code> with its purpose, such as <code>SLAED/8.0.0 (Update)</code>.</td></tr>
     <tr><td><code>allow_url_fopen</code> on</td><td>These requests open the address as a PHP stream.</td></tr>
     <tr><td>Cron jobs</td><td>A cron job calls the scheduler every minute, so the visits do not have to. See <a href="/scheduler.html#set-up-a-real-cron">Scheduler</a>.</td></tr>
   </tbody>

@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=6b4a7d23" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Web server setup","image":"https://slaed.info/assets/img/social-start.jpg","description":"Point the document root at public/, set up Apache, LiteSpeed or nginx, choose a variant for shared hosting and give PHP the right to write.","url":"https://slaed.info/web-server.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"dateModified":"2026-12-14","datePublished":"2026-12-10","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Web server setup","image":"https://slaed.info/assets/img/social-start.jpg","description":"Point the document root at public/, set up Apache, LiteSpeed or nginx, choose a variant for shared hosting and give PHP the right to write.","url":"https://slaed.info/web-server.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"dateModified":"2026-12-21","datePublished":"2026-12-10","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Web server setup"}]}</script>
 </head>
 <body>
@@ -199,8 +199,8 @@
         <p class="sl-lead">Only the folder public/ of SLAED may be reachable from the web. This page shows how to set that up on your own server and on shared hosting.</p>
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Get started</span></li>
-          <li><span class="sl-pill">4 min read</span></li>
-          <li><span class="sl-pill">Updated 14 Dec 2026</span></li>
+          <li><span class="sl-pill">5 min read</span></li>
+          <li><span class="sl-pill">Updated 21 Dec 2026</span></li>
         </ul>
       </header>
       <nav class="sl-toc" aria-label="On this page" data-parts="5">
@@ -214,6 +214,7 @@
               <ol>
                 <li><a href="#apache-and-litespeed" data-part="2">Apache and LiteSpeed</a></li>
                 <li><a href="#nginx" data-part="2">nginx</a></li>
+                <li><a href="#default-server" data-part="2">The default server</a></li>
                 <li><a href="#another-web-server" data-part="2">Another web server</a></li>
               </ol>
             </li>
@@ -270,6 +271,16 @@ fastcgi_pass unix:/run/php/php8.4-fpm.sock;</code></pre></div>
 <p>The block does the rest. It sends every address to <code>index.php</code>, serves <code>/uploads/</code> through the site and closes the theme files. When PHP is down, the errors 502 and 504 show the static page <code>error.html</code>.</p>
 <p>Check the file and reload nginx:</p>
 <div class="sl-code"><div class="sl-code-bar"><span>bash</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>nginx -t &amp;&amp; nginx -s reload</code></pre></div>
+<h3 id="default-server"><span>The default server</span><a class="sl-anchor" href="#default-server" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>A request to the bare IP address of the server or to a name that none of its sites has goes to the default server. Scanners of the net send such requests all day. Without a default server of its own, nginx answers them with the first site of its configuration, and the statistics of SLAED count them as visits. A block of its own closes them:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>nginx</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>server {
+    listen 80 default_server;
+    listen 443 ssl default_server;
+    ssl_reject_handshake on;
+    server_name _;
+    return 444;
+}</code></pre></div>
+<p>The code 444 makes nginx close the connection without an answer. Do not send such requests on to your site with a redirect, because the site counts them then too. The line <code>ssl_reject_handshake</code> needs nginx 1.19.4 or newer. If your sites listen on IPv6 as well, add the same <code>listen</code> lines with <code>[::]:80</code> and <code>[::]:443</code>. On Apache the first <code>VirtualHost</code> of a port answers such requests. Put a host there that answers every request with 403.</p>
 <h3 id="another-web-server"><span>Another web server</span><a class="sl-anchor" href="#another-web-server" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <p>IIS, Caddy and other servers need one rule written by hand. Every path that is not a file or a folder goes to <code>index.php</code>.</p>
 <p>Without this rule the start page opens, and every other page shows the 404 of the server. Every page of SLAED has a readable address, such as <code>/news/</code>, and no setting turns them off.</p>
@@ -467,7 +478,7 @@ chmod -R 775 config/ storage/ uploads/</code></pre></div>
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=d1a7aa78">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=4d59ee8a">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

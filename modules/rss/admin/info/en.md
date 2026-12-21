@@ -74,7 +74,7 @@ The site itself reads the channel, so the address passes checks:
 * The address leads to a public server, and addresses of an internal network are refused.
 * The answer weighs no more than 2 MB, comes within 10 seconds and passes no more than 3 redirects.
 
-The limits of size, time and redirects lie in the file `config/rss.php` under the keys `bytes`, `timeout` and `redirects`. The form of settings does not have them.
+The request of a channel goes with the agent `SLAED/<version> (Feed)`. The limits of size, time and redirects lie in the file `config/rss.php` under the keys `bytes`, `timeout` and `redirects`. The form of settings does not have them.
 
 If the channel could not be read, the page answers "There is a problem with headers!" The site keeps the result of reading for 15 minutes, a success and a failure alike. So a fixed channel shows on the page with a delay.
 

@@ -685,12 +685,12 @@ function addAdminLog(): bool {
     return Logger::addAdmin('info', $data['modul'].' '.$data['op'], $data);
 }
 
-# The external referer or nothing; the own site is told by the domain, as a search for its name carries that name in the query of a foreign address
+# The external referer or nothing; the own site is told by its host, a domain or an IP address, as a search for its name carries that name in the query of a foreign address
 function getReferer(): string {
     $referer = filterText(getenv('HTTP_REFERER'));
     if (empty($referer) || preg_match('#^(unknown|bookmark)#i', $referer)) return '';
-    $home = getRefHost(getHost());
-    $host = getRefHost($referer);
+    $home = getRefHost(getHost(), true);
+    $host = getRefHost($referer, true);
     return ($home !== '' && $host !== $home && !str_ends_with($host, '.'.$home)) ? $referer : '';
 }
 

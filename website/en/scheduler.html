@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=6b4a7d23" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Scheduler and backups","image":"https://slaed.info/assets/img/social-panel.jpg","description":"Run the background jobs of SLAED CMS: mail, newsletters, sitemap, backups and checks. Set up a real cron or the built-in pseudo-cron and restore a backup.","url":"https://slaed.info/scheduler.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"dateModified":"2026-12-14","datePublished":"2026-12-10","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Scheduler and backups","image":"https://slaed.info/assets/img/social-panel.jpg","description":"Run the background jobs of SLAED CMS: mail, newsletters, sitemap, backups and checks. Set up a real cron or the built-in pseudo-cron and restore a backup.","url":"https://slaed.info/scheduler.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"dateModified":"2026-12-21","datePublished":"2026-12-10","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Scheduler"}]}</script>
 </head>
 <body>
@@ -201,7 +201,7 @@
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Admin panel</span></li>
           <li><span class="sl-pill">4 min read</span></li>
-          <li><span class="sl-pill">Updated 14 Dec 2026</span></li>
+          <li><span class="sl-pill">Updated 21 Dec 2026</span></li>
           <li><a class="sl-pill" href="/administrators.html#permissions" title="The section is open to an administrator with full access">Full access only</a></li>
         </ul>
       </header>
@@ -263,6 +263,7 @@
   </li>
 </ol>
 <p>One call runs every due job, one after another by priority. A long call stops starting new jobs, and the rest run with the next call.</p>
+<p>A call of cron counts neither in the statistics nor among the visitors online, because the scheduler answers before the site counts a visit. The hint of a job shows its last run and the trigger <code>cron</code>.</p>
 
 <h2 id="the-list-of-jobs"><span>The list of jobs</span><a class="sl-anchor" href="#the-list-of-jobs" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>The table shows each job with its next <span class="sl-ui"><span>Launch</span></span>, its <span class="sl-ui"><span>Priority</span></span> and its <span class="sl-ui"><span>Execution</span></span>:</p>
@@ -298,7 +299,7 @@
 <p>Your own job calls an address of your choice on a schedule. Open <span class="sl-ui"><span>Add</span></span>:</p>
 <ul>
   <li><span class="sl-ui"><span>Job key</span></span>: small Latin letters, up to 32, such as <code>myreport</code>.</li>
-  <li><span class="sl-ui"><span>Target URL</span></span>: the address to call with GET. A relative address starts with <code>/</code>. An answer of 400 or more, or none within 15 seconds, is an error.</li>
+  <li><span class="sl-ui"><span>Target URL</span></span>: the address to call with GET. A relative address starts with <code>/</code>. An answer of 400 or more, or none within 15 seconds, is an error. The request carries the agent <code>SLAED/&lt;version&gt; (Scheduler)</code>, and a SLAED site does not count it.</li>
   <li><span class="sl-ui"><span>Schedule</span></span>: five fields of cron, <code>minute hour day month weekday</code>.</li>
   <li><span class="sl-ui"><span>Priority</span></span>: a number no other job uses. Smaller runs first.</li>
   <li><span class="sl-ui"><span>Allow manual start</span></span>: shows <span class="sl-ui"><span>Run</span></span> in the menu.</li>
@@ -489,7 +490,7 @@ mysql -u USER -p DATABASE &lt; dump.sql</code></pre></div>
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=d1a7aa78">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=4d59ee8a">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

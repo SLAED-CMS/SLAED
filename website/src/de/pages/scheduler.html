@@ -36,6 +36,7 @@ access: full
   </li>
 </ol>
 <p>Ein Aufruf führt alle fälligen Jobs nacheinander nach Priorität aus. Dauert ein Aufruf lange, startet er keine neuen Jobs mehr. Der Rest läuft mit dem nächsten Aufruf.</p>
+<p>Ein Aufruf per Cron zählt weder in der Statistik noch bei den Besuchern online, denn der Scheduler antwortet, bevor die Website einen Besuch zählt. Der Hinweis eines Jobs zeigt seinen letzten Lauf und den Auslöser <code>cron</code>.</p>
 
 <h2>Die Liste der Jobs</h2>
 <p>Die Tabelle zeigt jeden Job mit dem nächsten <ui>Launch</ui>, seiner <ui>Priority</ui> und seiner <ui>Execution</ui>:</p>
@@ -71,7 +72,7 @@ access: full
 <p>Ein eigener Job ruft nach Zeitplan eine Adresse Ihrer Wahl auf. Öffnen Sie <ui>Add</ui>:</p>
 <ul>
   <li><ui>Job key</ui>: lateinische Kleinbuchstaben, höchstens 32, etwa <code>myreport</code>.</li>
-  <li><ui>Target URL</ui>: die Adresse, die per GET aufgerufen wird. Eine relative Adresse beginnt mit <code>/</code>. Eine Antwort ab 400 oder keine Antwort innerhalb von 15 Sekunden gilt als Fehler.</li>
+  <li><ui>Target URL</ui>: die Adresse, die per GET aufgerufen wird. Eine relative Adresse beginnt mit <code>/</code>. Eine Antwort ab 400 oder keine Antwort innerhalb von 15 Sekunden gilt als Fehler. Die Anfrage trägt den Agenten <code>SLAED/&lt;version&gt; (Scheduler)</code>, und eine SLAED-Website zählt sie nicht.</li>
   <li><ui>Schedule</ui>: fünf Cron-Felder, <code>minute hour day month weekday</code>.</li>
   <li><ui>Priority</ui>: eine Zahl, die kein anderer Job verwendet. Der Job mit der kleineren Zahl läuft zuerst.</li>
   <li><ui>Allow manual start</ui>: zeigt <ui>Run</ui> im Menü.</li>

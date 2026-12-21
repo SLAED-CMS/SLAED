@@ -519,7 +519,7 @@ function addSchedulerTrigger(): array {
 
 # Fetches a remote scheduler target through a safe GET request and captures transport errors
 function getSchedulerFetch(string $url): array {
-    $head = "User-Agent: SLAED Scheduler\r\nAccept: application/json, text/plain, */*\r\n";
+    $head = 'User-Agent: '.SL_AGENT." (Scheduler)\r\nAccept: application/json, text/plain, */*\r\n";
     $opts = [
         'http' => [
             'method' => 'GET',
@@ -1124,10 +1124,10 @@ function getSessionDurationBucket(int $secs): string {
     return '15m+';
 }
 
-# The host of a referer as the lists and the counter read it, without www. and m.; none for what a counter field could not hold, as a client sends whatever it likes
-function getRefHost(string $ref): string {
+# The host of a referer for the lists and the counter, without www. and m. and never what a field could not hold; an IP address only with $addr, as no zone starts with a digit
+function getRefHost(string $ref, bool $addr = false): string {
     $host = preg_replace('#^(www|m)\.#', '', strtolower((string)parse_url(str_contains($ref, '://') ? $ref : '//'.$ref, PHP_URL_HOST)));
-    return preg_match('#^[a-z0-9-]+(\.[a-z0-9-]+)+$#D', $host) ? $host : '';
+    return preg_match($addr ? '#^[a-z0-9-]+(\.[a-z0-9-]+)+$#D' : '#^([a-z0-9-]+\.)+[a-z][a-z0-9-]*$#D', $host) ? $host : '';
 }
 
 # Whether a host is on a list of the settings: an entry with a dot is the end of the domain, one without is a whole part of it, so google is google.fr and t.co is not microsoft.com
@@ -1273,7 +1273,7 @@ function updateStatsTrack(string $request, int $guest, array $state): void {
     $spath = COUNTER_DIR.'/';
     $slog = $spath.'statistic.log';
     $info = getAgentInfo(getAgent(), $guest);
-    $cc = ($state['country'] !== '') ? $state['country'] : (class_exists('Geoip') ? Geoip::getCountry(getIp()) : '');
+    $cc = ($guest === 1) ? '' : (($state['country'] !== '') ? $state['country'] : (class_exists('Geoip') ? Geoip::getCountry(getIp()) : ''));
     $sess = $state['sess'];
     $safeOpen = static function(string $file, string $mode) {
         set_error_handler(static function(): bool {
@@ -1807,7 +1807,7 @@ function setHead(array $seo = []): void {
     $name = $name ?? '';
     $ctime = time();
     $request = $_SERVER['REQUEST_URI'] ?? getenv('REQUEST_URI') ?: '';
-    if (!$kept) {
+    if (!$kept && !isOwnAgent(getAgent())) {
         $kept = true;
         $guest = $conf['session'] ? updateSessionTrack($ctime, $request, $name)['guest'] : ((getVisitBot()['name'] !== '') ? 1 : 0);
         if ($conf['statistic']['stat']) {
@@ -5401,11 +5401,27 @@ function getBotInfo(string $ua): array {
     return $seen[$ua] = ['name' => $is ? substr($hit[0], 0, 25) : '', 'type' => $is ? 'other' : ''];
 }
 
-# The robot of this request: its agent, else no language asked for, as a browser always asks and a script dressed as one rarely does; getBotInfo() alone judges a stored agent
+# The robot of this request: its agent, else a browser that asks for no language or misses Sec-Fetch-Mode, as a script dressed as one does; getBotInfo() alone judges a stored agent
 function getVisitBot(): array {
-    $info = getBotInfo(getAgent());
-    if ($info['name'] !== '' || !empty($_SERVER['HTTP_ACCEPT_LANGUAGE']) || getenv('HTTP_ACCEPT_LANGUAGE')) return $info;
-    return ['name' => 'No Accept-Language', 'type' => 'other'];
+    $ua = getAgent();
+    $info = getBotInfo($ua);
+    if ($info['name'] !== '') return $info;
+    if (empty($_SERVER['HTTP_ACCEPT_LANGUAGE']) && !getenv('HTTP_ACCEPT_LANGUAGE')) return ['name' => 'No Accept-Language', 'type' => 'other'];
+    return checkFetchMode($ua) ? $info : ['name' => 'No Sec-Fetch', 'type' => 'other'];
+}
+
+# Whether the request carries the Sec-Fetch-Mode its agent promises: Chrome 80, Firefox 90 and Safari 16.4 on send it with every request over HTTPS, and over HTTP none does
+function checkFetchMode(string $ua): bool {
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    if (!$https || !empty($_SERVER['HTTP_SEC_FETCH_MODE']) || getenv('HTTP_SEC_FETCH_MODE')) return true;
+    if (preg_match('#Chrome/(\d+)#', $ua, $hit)) return $hit[1] < 80;
+    if (preg_match('#Firefox/(\d+)#', $ua, $hit)) return $hit[1] < 90;
+    return !preg_match('#Version/(\d+)\.(\d+).*Safari/#', $ua, $hit) || $hit[1] * 100 + $hit[2] < 1604;
+}
+
+# Whether a request is one the CMS sends itself, by the start of SL_AGENT in any version; setHead() writes no session and no counter for it
+function isOwnAgent(string $ua): bool {
+    return str_starts_with($ua, 'SLAED/');
 }
 
 # The password proof of the member cookie: a keyed hash of the stored hash, so a read of the database alone forges no login and a new password still ends every old cookie

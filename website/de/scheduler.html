@@ -200,7 +200,7 @@
         <p class="sl-lead">Der Scheduler erledigt die Hintergrundarbeit der Website: Er stellt E-Mails zu, baut die Sitemap, sichert die Datenbank und prüft die Dateien. Er läuft über einen echten Cron des Servers oder über die Besuche Ihrer Besucher.</p>
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Adminpanel</span></li>
-          <li><span class="sl-pill">4 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">5 Min. Lesezeit</span></li>
           <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
           <li><a class="sl-pill" href="/administrators.html#permissions" title="Der Bereich steht einem Administrator mit vollem Zugriff offen">Nur mit vollem Zugriff</a></li>
         </ul>
@@ -263,6 +263,7 @@
   </li>
 </ol>
 <p>Ein Aufruf führt alle fälligen Jobs nacheinander nach Priorität aus. Dauert ein Aufruf lange, startet er keine neuen Jobs mehr. Der Rest läuft mit dem nächsten Aufruf.</p>
+<p>Ein Aufruf per Cron zählt weder in der Statistik noch bei den Besuchern online, denn der Scheduler antwortet, bevor die Website einen Besuch zählt. Der Hinweis eines Jobs zeigt seinen letzten Lauf und den Auslöser <code>cron</code>.</p>
 
 <h2 id="the-list-of-jobs"><span>Die Liste der Jobs</span><a class="sl-anchor" href="#the-list-of-jobs" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>Die Tabelle zeigt jeden Job mit dem nächsten <span class="sl-ui"><span>Start</span></span>, seiner <span class="sl-ui"><span>Priorität</span></span> und seiner <span class="sl-ui"><span>Ausführung</span></span>:</p>
@@ -298,7 +299,7 @@
 <p>Ein eigener Job ruft nach Zeitplan eine Adresse Ihrer Wahl auf. Öffnen Sie <span class="sl-ui"><span>Hinzufügen</span></span>:</p>
 <ul>
   <li><span class="sl-ui"><span>Job-Schlüssel</span></span>: lateinische Kleinbuchstaben, höchstens 32, etwa <code>myreport</code>.</li>
-  <li><span class="sl-ui"><span>Ziel-URL</span></span>: die Adresse, die per GET aufgerufen wird. Eine relative Adresse beginnt mit <code>/</code>. Eine Antwort ab 400 oder keine Antwort innerhalb von 15 Sekunden gilt als Fehler.</li>
+  <li><span class="sl-ui"><span>Ziel-URL</span></span>: die Adresse, die per GET aufgerufen wird. Eine relative Adresse beginnt mit <code>/</code>. Eine Antwort ab 400 oder keine Antwort innerhalb von 15 Sekunden gilt als Fehler. Die Anfrage trägt den Agenten <code>SLAED/&lt;version&gt; (Scheduler)</code>, und eine SLAED-Website zählt sie nicht.</li>
   <li><span class="sl-ui"><span>Zeitplan</span></span>: fünf Cron-Felder, <code>minute hour day month weekday</code>.</li>
   <li><span class="sl-ui"><span>Priorität</span></span>: eine Zahl, die kein anderer Job verwendet. Der Job mit der kleineren Zahl läuft zuerst.</li>
   <li><span class="sl-ui"><span>Manuellen Start erlauben</span></span>: zeigt <span class="sl-ui"><span>Starten</span></span> im Menü.</li>
@@ -489,7 +490,7 @@ mysql -u USER -p DATABASE &lt; dump.sql</code></pre></div>
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=b64a714f">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

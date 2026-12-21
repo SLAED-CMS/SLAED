@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=6b4a7d23" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Statistics","image":"https://slaed.info/assets/img/social-panel.jpg","description":"Read the built-in web analytics of SLAED CMS: visitors, traffic sources, countries, devices, sessions, bots and the load of every day, without outside scripts.","url":"https://slaed.info/statistics.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"dateModified":"2026-12-14","datePublished":"2026-12-10","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Statistics","image":"https://slaed.info/assets/img/social-panel.jpg","description":"Read the built-in web analytics of SLAED CMS: visitors, traffic sources, countries, devices, sessions, bots and the load of every day, without outside scripts.","url":"https://slaed.info/statistics.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"dateModified":"2026-12-21","datePublished":"2026-12-10","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Statistics"}]}</script>
 </head>
 <body>
@@ -201,13 +201,13 @@
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Admin panel</span></li>
           <li><span class="sl-pill">4 min read</span></li>
-          <li><span class="sl-pill">Updated 14 Dec 2026</span></li>
+          <li><span class="sl-pill">Updated 21 Dec 2026</span></li>
           <li><a class="sl-pill" href="/administrators.html#permissions" title="The section is open to an administrator with full access">Full access only</a></li>
         </ul>
       </header>
-      <nav class="sl-toc" aria-label="On this page" data-parts="5">
+      <nav class="sl-toc" aria-label="On this page" data-parts="6">
         <details open>
-          <summary>On this page <span class="sl-toc-count">01 / 05</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <summary>On this page <span class="sl-toc-count">01 / 06</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
           <div class="sl-toc-bar"><i></i></div>
           <ol>
             <li><a href="#choose-a-month" data-part="1">Choose a month</a>
@@ -219,9 +219,11 @@
             </li>
             <li><a href="#the-windows" data-part="3">The windows</a>
             </li>
-            <li><a href="#the-table-of-days" data-part="4">The table of days</a>
+            <li><a href="#how-a-bot-is-told" data-part="4">How a bot is told</a>
             </li>
-            <li><a href="#preferences" data-part="5">Preferences</a>
+            <li><a href="#the-table-of-days" data-part="5">The table of days</a>
+            </li>
+            <li><a href="#preferences" data-part="6">Preferences</a>
             </li>
           </ol>
         </details>
@@ -273,8 +275,8 @@
   <tbody>
     <tr><td><span class="sl-ui"><span>Statistics archive</span></span></td><td>All months as bars, unique visitors per day on average</td></tr>
     <tr><td>Traffic</td><td><span class="sl-ui"><span>Unique</span></span>, <span class="sl-ui"><span>Hits</span></span>, the home page and <span class="sl-ui"><span>Audience</span></span>, against the same days of the month before</td></tr>
-    <tr><td>Sources</td><td><span class="sl-ui"><span>Direct</span></span>, <span class="sl-ui"><span>Search</span></span>, <span class="sl-ui"><span>Social media</span></span>, <span class="sl-ui"><span>AI</span></span> and <span class="sl-ui"><span>Sites</span></span>, counted once per session</td></tr>
-    <tr><td>Countries, browsers, systems, devices</td><td>Shares of visits. The country names need the PHP extension <code>intl</code>.</td></tr>
+    <tr><td>Sources</td><td><span class="sl-ui"><span>Direct</span></span>, <span class="sl-ui"><span>Search</span></span>, <span class="sl-ui"><span>Social media</span></span>, <span class="sl-ui"><span>AI</span></span> and <span class="sl-ui"><span>Sites</span></span>, counted once per session. A link from an IP address in place of a site name counts as <span class="sl-ui"><span>Direct</span></span>.</td></tr>
+    <tr><td>Countries, browsers, systems, devices</td><td>Shares of visits. The country names need the PHP extension <code>intl</code>. Bots count in no country, and in browsers and systems they stand as <span class="sl-ui"><span>Bot</span></span>.</td></tr>
     <tr><td><span class="sl-ui"><span>Hits by hour</span></span></td><td><span class="sl-ui"><span>24h</span></span> for one day by hour, 7 or 30 days by day</td></tr>
     <tr><td><span class="sl-ui"><span>Week by hour</span></span></td><td>The average visits of each hour of each weekday</td></tr>
     <tr><td><span class="sl-ui"><span>Sessions</span></span></td><td><span class="sl-ui"><span>New</span></span> and returning visitors, pages per session and its length</td></tr>
@@ -283,6 +285,14 @@
   </tbody>
 </table></div>
 <p>Tracking marks such as <code>utm_*</code> and <code>gclid</code> are cut from the address of a landing page, so one page counts once. A returning visitor is a browser with the cookie of the counter from an earlier session. It keeps it for a year.</p>
+
+<h2 id="how-a-bot-is-told"><span>How a bot is told</span><a class="sl-anchor" href="#how-a-bot-is-told" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>A visit counts as a bot when its user agent matches an entry of the bot lists or holds a word such as <code>bot</code>, <code>crawl</code>, <code>spider</code> or <code>curl</code>. Two more marks catch a script that borrows the agent of a browser:</p>
+<ul>
+  <li><code>No Accept-Language</code> is a visit without the header <code>Accept-Language</code>, which a browser sends almost always.</li>
+  <li><code>No Sec-Fetch</code> is a visit over HTTPS whose agent names Chrome 80, Firefox 90, Safari 16.4 or newer, but without the header <code>Sec-Fetch-Mode</code>. These browsers send it with every request over HTTPS.</li>
+</ul>
+<p>The requests of the system itself carry the agent <code>SLAED/&lt;version&gt; (&lt;purpose&gt;)</code>, such as <code>SLAED/8.0.0 (Self-check)</code>. A site counts none of them, neither in the statistics nor among the visitors online. The calls of the scheduler by cron do not count either.</p>
 
 <h2 id="the-table-of-days"><span>The table of days</span><a class="sl-anchor" href="#the-table-of-days" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>Under the windows stands a table of the days of the month. The first line is the total. Click a column head to sort.</p>
@@ -463,7 +473,7 @@
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=d1a7aa78">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=4d59ee8a">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

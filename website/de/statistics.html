@@ -200,14 +200,14 @@
         <p class="sl-lead">Der Bereich Statistik ist eine in die Website eingebaute Webanalyse. Er zeigt, wie viele Menschen kommen, woher und wie sie lesen, ohne fremdes Skript und ohne Last für die Datenbank.</p>
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Adminpanel</span></li>
-          <li><span class="sl-pill">3 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">4 Min. Lesezeit</span></li>
           <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
           <li><a class="sl-pill" href="/administrators.html#permissions" title="Der Bereich steht einem Administrator mit vollem Zugriff offen">Nur mit vollem Zugriff</a></li>
         </ul>
       </header>
-      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="5">
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="6">
         <details open>
-          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 05</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 06</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
           <div class="sl-toc-bar"><i></i></div>
           <ol>
             <li><a href="#choose-a-month" data-part="1">Einen Monat wählen</a>
@@ -219,9 +219,11 @@
             </li>
             <li><a href="#the-windows" data-part="3">Die Fenster</a>
             </li>
-            <li><a href="#the-table-of-days" data-part="4">Die Tagestabelle</a>
+            <li><a href="#how-a-bot-is-told" data-part="4">Wie ein Bot erkannt wird</a>
             </li>
-            <li><a href="#preferences" data-part="5">Einstellungen</a>
+            <li><a href="#the-table-of-days" data-part="5">Die Tagestabelle</a>
+            </li>
+            <li><a href="#preferences" data-part="6">Einstellungen</a>
             </li>
           </ol>
         </details>
@@ -273,8 +275,8 @@
   <tbody>
     <tr><td><span class="sl-ui"><span>Statistikarchiv</span></span></td><td>Alle Monate als Balken, eindeutige Besucher pro Tag im Schnitt</td></tr>
     <tr><td>Zugriffe</td><td><span class="sl-ui"><span>Einzigartige</span></span>, <span class="sl-ui"><span>Zugriffe</span></span>, die Startseite und <span class="sl-ui"><span>Publikum</span></span>, verglichen mit denselben Tagen des Vormonats</td></tr>
-    <tr><td>Quellen</td><td><span class="sl-ui"><span>Direkt</span></span>, <span class="sl-ui"><span>Suche</span></span>, <span class="sl-ui"><span>Soziale Netze</span></span>, <span class="sl-ui"><span>KI</span></span> und <span class="sl-ui"><span>Websites</span></span>, einmal pro Sitzung gezählt</td></tr>
-    <tr><td>Länder, Browser, Systeme, Geräte</td><td>Anteile der Besuche. Die Ländernamen brauchen die PHP-Erweiterung <code>intl</code>.</td></tr>
+    <tr><td>Quellen</td><td><span class="sl-ui"><span>Direkt</span></span>, <span class="sl-ui"><span>Suche</span></span>, <span class="sl-ui"><span>Soziale Netze</span></span>, <span class="sl-ui"><span>KI</span></span> und <span class="sl-ui"><span>Websites</span></span>, einmal pro Sitzung gezählt. Ein Link von einer IP-Adresse statt eines Website-Namens zählt als <span class="sl-ui"><span>Direkt</span></span>.</td></tr>
+    <tr><td>Länder, Browser, Systeme, Geräte</td><td>Anteile der Besuche. Die Ländernamen brauchen die PHP-Erweiterung <code>intl</code>. Bots zählen in keinem Land, und bei Browsern und Systemen stehen sie als <span class="sl-ui"><span>Bot</span></span>.</td></tr>
     <tr><td><span class="sl-ui"><span>Aufrufe nach Stunden</span></span></td><td><span class="sl-ui"><span>24 Std.</span></span> für einen Tag nach Stunden, 7 oder 30 Tage nach Tagen</td></tr>
     <tr><td><span class="sl-ui"><span>Woche nach Stunden</span></span></td><td>Die durchschnittlichen Besuche jeder Stunde an jedem Wochentag</td></tr>
     <tr><td><span class="sl-ui"><span>Sitzungen</span></span></td><td><span class="sl-ui"><span>Neu</span></span> und wiederkehrende Besucher, Seiten pro Sitzung und ihre Dauer</td></tr>
@@ -283,6 +285,14 @@
   </tbody>
 </table></div>
 <p>Tracking-Parameter wie <code>utm_*</code> und <code>gclid</code> werden aus der Adresse einer Landingpage entfernt, damit eine Seite nur einmal zählt. Ein wiederkehrender Besucher ist ein Browser mit dem Cookie des Zählers aus einer früheren Sitzung. Der Browser behält es ein Jahr lang.</p>
+
+<h2 id="how-a-bot-is-told"><span>Wie ein Bot erkannt wird</span><a class="sl-anchor" href="#how-a-bot-is-told" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Ein Besuch zählt als Bot, wenn sein User-Agent zu einem Eintrag der Bot-Listen passt oder ein Wort wie <code>bot</code>, <code>crawl</code>, <code>spider</code> oder <code>curl</code> enthält. Zwei weitere Merkmale erkennen ein Skript, das sich den Agenten eines Browsers borgt:</p>
+<ul>
+  <li><code>No Accept-Language</code> ist ein Besuch ohne den Header <code>Accept-Language</code>, den ein Browser fast immer sendet.</li>
+  <li><code>No Sec-Fetch</code> ist ein Besuch über HTTPS, dessen Agent Chrome 80, Firefox 90, Safari 16.4 oder neuer nennt, aber ohne den Header <code>Sec-Fetch-Mode</code>. Diese Browser senden ihn mit jeder Anfrage über HTTPS.</li>
+</ul>
+<p>Die Anfragen des Systems selbst tragen den Agenten <code>SLAED/&lt;version&gt; (&lt;purpose&gt;)</code>, etwa <code>SLAED/8.0.0 (Self-check)</code>. Eine Website zählt keine davon, weder in der Statistik noch bei den Besuchern online. Auch die Aufrufe des Schedulers per Cron zählen nicht.</p>
 
 <h2 id="the-table-of-days"><span>Die Tagestabelle</span><a class="sl-anchor" href="#the-table-of-days" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>Unter den Fenstern steht eine Tabelle mit den Tagen des Monats. Die erste Zeile ist die Summe. Klicken Sie auf einen Spaltenkopf, um zu sortieren.</p>
@@ -463,7 +473,7 @@
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=b64a714f">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

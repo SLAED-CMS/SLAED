@@ -118,6 +118,7 @@ final class StatsContractTest extends TestCase
         $this->assertIsArray(json_decode($out, true), 'Probe did not return JSON: '.$out);
         $part = $this->getFields();
         $this->assertSame('7', $part[2], 'every hit must be counted');
+        $this->assertSame('DE:4', $part[11], 'a robot counts in no country, the three hits of robots stay out');
         $this->assertSame('search:1,direct:1', $part[12], 'a source is counted by the first hit of a session only');
         $this->assertSame(['1', '1'], [$part[4], $part[5]], 'a robot with a referer is a crawler only, so the audience takes it off once');
         $this->assertSame('google.com:1', $part[20], 'the host of an entry from another site');
@@ -154,8 +155,34 @@ final class StatsContractTest extends TestCase
         $this->assertSame(['ai', 'search', 'seo', 'social', 'other', ''], $data['types']);
         $this->assertSame(['name' => 'No Accept-Language', 'type' => 'other'], $data['dressed'], 'A script dressed as a browser asks for no language');
         $this->assertSame(['name' => '', 'type' => ''], $data['browser']);
-        $this->assertSame([true, false, false, false, true], $data['referers'], 'The own site is told by the domain, not by its name in a foreign query');
+        $this->assertSame([
+            'chrome' => 'No Sec-Fetch', 'firefox' => 'No Sec-Fetch', 'safari' => 'No Sec-Fetch', 'oldsafari' => '', 'oldchrome' => '', 'sent' => '', 'http' => '',
+        ], $data['fetch'], 'Over HTTPS a browser of recent years sends Sec-Fetch-Mode, an older one and any over HTTP need not');
+        $this->assertSame([true, true, false, false], $data['own'], 'A request of the CMS itself is told by SLAED/ of any version');
+        $this->assertSame([true, false, false, false, true, true, false, true], $data['referers'], 'The own site is told by its host, not by its name in a foreign query');
         $this->assertSame([], $data['strays'], 'A mask of the settings is answered by a mask of another type');
+    }
+
+    # Every request the CMS sends signs with SL_AGENT, which isOwnAgent() reads: a file that opens one by cURL or an HTTP stream names it, and so does every line that sets an agent
+    #[Test]
+    public function everyRequestOfTheCmsCarriesItsAgent(): void
+    {
+        $root = str_replace('\\', '/', dirname(__DIR__, 2));
+        $bad = [];
+        foreach (['admin', 'blocks', 'core', 'modules', 'public', 'setup'] as $dir) {
+            if (!is_dir($root.'/'.$dir)) continue;
+            foreach (getTreeFiles($root.'/'.$dir) as $file) {
+                $path = str_replace('\\', '/', $file->getPathname());
+                if (!str_ends_with($path, '.php') || str_contains($path, '/lang/')) continue;
+                $name = substr($path, strlen($root) + 1);
+                $body = (string)file_get_contents($path);
+                if (preg_match("#\bcurl_init\(|'http'\s*=>#", $body) && !str_contains($body, 'SL_AGENT')) $bad[] = $name;
+                foreach (explode("\n", $body) as $num => $line) {
+                    if (preg_match('#User-Agent|CURLOPT_USERAGENT#', $line) && !str_contains($line, 'SL_AGENT')) $bad[] = $name.':'.($num + 1);
+                }
+            }
+        }
+        $this->assertSame([], $bad, 'A request goes without SL_AGENT, so the site it asks counts it as a visit');
     }
 
     # The lists match whole parts of a domain or its end, never a piece of a word, and a host the counter could not hold counts as direct
@@ -167,7 +194,7 @@ final class StatsContractTest extends TestCase
             'none' => 'direct', 'france' => 'search', 'china' => 'search', 'ya' => 'search', 'bare' => 'search', 'maya' => 'referrer', 'micro' => 'referrer',
             'tco' => 'social', 'mobile' => 'social', 'broken' => 'direct', 'chatgpt' => 'ai', 'gemini' => 'ai',
         ], $data['cats']);
-        $this->assertSame(['google.com', 'baidu.com', 'bing.com', '', '', ''], $data['hosts']);
+        $this->assertSame(['google.com', 'baidu.com', 'bing.com', '', '', '', '', '', 'xn--80aswg.xn--p1ai'], $data['hosts'], 'An IP address is no site, a zone of letters is');
     }
 
     # A page loses its marks of an ad and of a highlighted word, and what would break the line of the counter becomes the overflow

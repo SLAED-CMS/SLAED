@@ -174,7 +174,7 @@ The installation goes by steps, each a separate short request, so the time limit
 6. **The new core in the light mode.** A copy of `config/` goes into the backup of the installation, and then the database steps of the new version run. After them the new options are added to the files `config/`.
 7. **Cleanup.** The compiled settings cache `config/local.php` and the cache of pages and resources are deleted. Opcache is reset.
 8. **The site opens.** The new `core/rescue.php` takes its place, the unpacked package and the service files of the installation are deleted, and `apply.lock` is removed.
-9. **Self-check.** The page **Updates** requests the home page of the site and `/api/v1/system/ping`. The chip of the row **Last installation** shows one of three answers. "The site answers" means all is well. With "The site does not answer (code …)" go back to the previous version (part 6) and write to support. "No self-check" means that the site could not reach itself, because some hostings do not let a site request itself. Then open the site in a new tab, look at it and press **All is well** or **Go back to the previous version**. The version is not rolled back by itself, and the decision is yours.
+9. **Self-check.** The page **Updates** requests the home page of the site and `/api/v1/system/ping`. The requests go with the agent `SLAED/<version> (Self-check)`, so the statistics and "Observation" do not count them. The chip of the row **Last installation** shows one of three answers. "The site answers" means all is well. With "The site does not answer (code …)" go back to the previous version (part 6) and write to support. "No self-check" means that the site could not reach itself, because some hostings do not let a site request itself. Then open the site in a new tab, look at it and press **All is well** or **Go back to the previous version**. The version is not rolled back by itself, and the decision is yours.
 
 Usually the installation takes from a few seconds to a couple of minutes. The backup of a large database takes the longest.
 
@@ -274,7 +274,7 @@ The settings stand on the tab **Preferences**, in the window **General**. Each h
 * the domain of the site, if it is not turned off
 * once, the version and the step of a failed installation
 
-The master does not write the IP into its database, and the web server log of slaed.net for the update service is kept without the query string. Downloading an archive passes to the master only the version number and the kind of archive (full or delta). The site reports nothing else to the master: neither hidden notices, nor content, nor users.
+Requests to the master go with the agent `SLAED/<version> (Update)`. The master does not write the IP into its database, and the web server log of slaed.net for the update service is kept without the query string. Downloading an archive passes to the master only the version number and the kind of archive (full or delta). The site reports nothing else to the master: neither hidden notices, nor content, nor users.
 
 The settings are kept in `config/update.php`, in the group `check`, next to the marks of the data updates. The state of the check is in `storage/update/client/`.
 

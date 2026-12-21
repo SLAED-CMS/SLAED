@@ -6,7 +6,7 @@ description: Read the built-in web analytics of SLAED CMS: visitors, traffic sou
 summary: The built-in analytics: visitors, sources, sessions, bots and the table of days, and how to tune the lists.
 lead: The section Statistics is web analytics built into the site. It shows how many people come, where from and how they read, with no outside script and no load on the database.
 icon: graph-up
-keys: web analytics, visitor statistics, traffic sources, referrers, bots, crawlers, ai bots, google analytics alternative, privacy friendly analytics
+keys: web analytics, visitor statistics, traffic sources, referrers, bots, crawlers, ai bots, bot detection, google analytics alternative, privacy friendly analytics
 access: full
 -->
 <p>The section counts from the files of the counter in <code>storage/counter/</code>. It keeps numbers, not a log of single visitors or of what they searched for. Two files hold the visitors of the running day, so that each counts once: <code>ips.log</code> their IP addresses and <code>user.log</code> the nicknames of signed-in users. The first visit of the next day deletes both. See <a href="/personal-data.html">Personal data</a>.</p>
@@ -54,8 +54,8 @@ access: full
   <tbody>
     <tr><td><ui>Statistics archive</ui></td><td>All months as bars, unique visitors per day on average</td></tr>
     <tr><td>Traffic</td><td><ui>Unique</ui>, <ui>Hits</ui>, the home page and <ui>Audience</ui>, against the same days of the month before</td></tr>
-    <tr><td>Sources</td><td><ui>Direct</ui>, <ui>Search</ui>, <ui>Social media</ui>, <ui>AI</ui> and <ui>Sites</ui>, counted once per session</td></tr>
-    <tr><td>Countries, browsers, systems, devices</td><td>Shares of visits. The country names need the PHP extension <code>intl</code>.</td></tr>
+    <tr><td>Sources</td><td><ui>Direct</ui>, <ui>Search</ui>, <ui>Social media</ui>, <ui>AI</ui> and <ui>Sites</ui>, counted once per session. A link from an IP address in place of a site name counts as <ui>Direct</ui>.</td></tr>
+    <tr><td>Countries, browsers, systems, devices</td><td>Shares of visits. The country names need the PHP extension <code>intl</code>. Bots count in no country, and in browsers and systems they stand as <ui>Bot</ui>.</td></tr>
     <tr><td><ui>Hits by hour</ui></td><td><ui>24h</ui> for one day by hour, 7 or 30 days by day</td></tr>
     <tr><td><ui>Week by hour</ui></td><td>The average visits of each hour of each weekday</td></tr>
     <tr><td><ui>Sessions</ui></td><td><ui>New</ui> and returning visitors, pages per session and its length</td></tr>
@@ -64,6 +64,14 @@ access: full
   </tbody>
 </table>
 <p>Tracking marks such as <code>utm_*</code> and <code>gclid</code> are cut from the address of a landing page, so one page counts once. A returning visitor is a browser with the cookie of the counter from an earlier session. It keeps it for a year.</p>
+
+<h2>How a bot is told</h2>
+<p>A visit counts as a bot when its user agent matches an entry of the bot lists or holds a word such as <code>bot</code>, <code>crawl</code>, <code>spider</code> or <code>curl</code>. Two more marks catch a script that borrows the agent of a browser:</p>
+<ul>
+  <li><code>No Accept-Language</code> is a visit without the header <code>Accept-Language</code>, which a browser sends almost always.</li>
+  <li><code>No Sec-Fetch</code> is a visit over HTTPS whose agent names Chrome 80, Firefox 90, Safari 16.4 or newer, but without the header <code>Sec-Fetch-Mode</code>. These browsers send it with every request over HTTPS.</li>
+</ul>
+<p>The requests of the system itself carry the agent <code>SLAED/&lt;version&gt; (&lt;purpose&gt;)</code>, such as <code>SLAED/8.0.0 (Self-check)</code>. A site counts none of them, neither in the statistics nor among the visitors online. The calls of the scheduler by cron do not count either.</p>
 
 <h2>The table of days</h2>
 <p>Under the windows stands a table of the days of the month. The first line is the total. Click a column head to sort.</p>

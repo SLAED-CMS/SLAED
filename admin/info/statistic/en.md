@@ -36,7 +36,7 @@ The window holds four tiles: **Unique**, **Hits**, **Home** and **Audience**. Th
 
 ### Sources, countries, browsers, systems, devices
 
-Bars show the share and the number of visits. The windows "Countries" and "Browsers" show up to six rows, and the rest is gathered in the row "Others". **Sources** are counted once per session, by its first visit, and moves inside the site do not change them. There are five sources: "Direct", "Search", "Social media", "AI" and "Sites". "Direct" is a visit without a link from another site. The name of a country depends on the PHP extension `intl`. Without it the country code shows. If a row says "No info", the counter wrote no such data for this month.
+Bars show the share and the number of visits. Visits of bots do not count in "Countries", and in "Browsers" and "Systems" they are gathered in the row "Bot". The windows "Countries" and "Browsers" show up to six rows, and the rest is gathered in the row "Others". **Sources** are counted once per session, by its first visit, and moves inside the site do not change them. There are five sources: "Direct", "Search", "Social media", "AI" and "Sites". "Direct" is a visit without a link from another site. The name of a country depends on the PHP extension `intl`. Without it the country code shows. If a row says "No info", the counter wrote no such data for this month.
 
 ### Hits by hour
 
@@ -52,13 +52,13 @@ New and returning visitors, the depth of viewing and the length of a session. Ea
 
 ### Landing pages and where visitors come from
 
-Session starts by a link from other sites are counted here. **Where visitors come from** — the sites the visitors came from, and their sum equals the sum of search, social media, AI services and sites in "Sources". **Landing pages** — the pages they came to. The ad and word highlighting marks (`utm_*`, `gclid`, `word` and the like) in the address are ignored, so one page counts once.
+Session starts by a link from other sites are counted here. **Where visitors come from** — the sites the visitors came from, and their sum equals the sum of search, social media, AI services and sites in "Sources". An IP address in place of a site name counts as no site, and such a visit goes to "Direct". **Landing pages** — the pages they came to. The ad and word highlighting marks (`utm_*`, `gclid`, `word` and the like) in the address are ignored, so one page counts once.
 
 A day keeps 10 sites and 20 pages. A new address pushes out the rarest one, and the pushed one goes into the row "Others", so a burst of random addresses does not take the place of frequent ones. Each of the two windows shows up to ten rows for the month, and the rest is gathered in "Others" too. The section has no log of separate visitors, their IP or the text of their queries.
 
 ### Bots
 
-The strip at the top splits the visits of bots into the types **AI**, **Search**, **SEO**, **Social media** (link previews) and **Others**. The bots themselves follow by name, up to ten rows for the month. Every visit counts, and a day keeps 20 names by the same rule of pushing out. A bot outside the lists counts in the type "Others" under the name from its user agent, so the share of AI does not include unknown bots. A visit without the header `Accept-Language` counts as a script and shows as `No Accept-Language`, because a browser sends this header almost always. The section only counts bots and does not forbid them anything. Bans are set in `robots.txt`.
+The strip at the top splits the visits of bots into the types **AI**, **Search**, **SEO**, **Social media** (link previews) and **Others**. The bots themselves follow by name, up to ten rows for the month. Every visit counts, and a day keeps 20 names by the same rule of pushing out. A bot outside the lists counts in the type "Others" under the name from its user agent, so the share of AI does not include unknown bots. A visit without the header `Accept-Language` counts as a script and shows as `No Accept-Language`, because a browser sends this header almost always. A visit over HTTPS with the agent of Chrome 80, Firefox 90, Safari 16.4 or newer but without the header `Sec-Fetch-Mode` shows as `No Sec-Fetch`. These browsers send it with every request over HTTPS, and a script under their name usually does not. Requests of the system itself with the agent `SLAED/`, such as its self-check, reach neither the statistics nor "Observation". The section only counts bots and does not forbid them anything. Bans are set in `robots.txt`.
 
 ### The table of days
 
