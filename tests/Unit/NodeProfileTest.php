@@ -258,7 +258,7 @@ final class NodeProfileTest extends TestCase
         $this->assertSame([2, false], $run['notice']);
     }
 
-    # A Russian installation keeps the texts the release ships: the menus with their links, the words and links of the theme, the note of the panel and the fields
+    # A Russian installation keeps the shipped texts: the menus but for an item with an outside link, the words and links of the theme, the panel note and the fields
     # The mail and the contact page sign with the name, the address and the mail of the site, and every link of the menus, the tabs and the version plate opens for a guest
     #[Test]
     #[Group('release')]
@@ -266,7 +266,9 @@ final class NodeProfileTest extends TestCase
     {
         $run = $this->getRuns()['setup'];
         $seed = $run['seed'];
-        foreach (['menu', 'theme', 'admininfo', 'fields'] as $key) $this->assertSame($seed['ship'][$key], $seed['now'][$key], 'The Russian installation changed the shipped '.$key);
+        $ship = $seed['ship'];
+        $ship['menu'] = array_filter($ship['menu'], fn(array $v): bool => !preg_match('#^(https?:)?//#i', $v[1]));
+        foreach (['menu', 'theme', 'admininfo', 'fields'] as $key) $this->assertSame($ship[$key], $seed['now'][$key], 'The Russian installation changed the shipped '.$key);
         $sign = "\n\nProbe site\n".$run['guard']."\nprobe@probe.test";
         $this->assertSame(str_replace("\n\nSLAED CMS - Support\nhttps://slaed.net\nsupport@slaed.net", $sign, $seed['ship']['mtemp']), $seed['now']['mtemp']);
         $this->assertSame('**Наши координаты**'.$sign, $seed['now']['contact']);
