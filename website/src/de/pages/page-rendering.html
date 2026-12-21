@@ -1,0 +1,142 @@
+<!--
+title: Seitenaufbau
+nav: Seitenaufbau
+head: Wie SLAED CMS eine Seite baut: Modul, Layout und Blöcke
+description: Wie SLAED CMS eine Seite aufbaut: setHead(), der Inhalt des Moduls, die Abschnitte des Website-Baukastens, die Blöcke und das Layout.
+summary: setHead(), der Inhalt des Moduls, die Abschnitte, die Blockzonen, das Seiten-Template und das Layout.
+lead: Jede Seite der Website nimmt denselben Weg. Das Modul gibt nur seinen Inhalt aus, und der Kern legt den Kopfbereich, die Blöcke und den Rahmen des Themes darum.
+icon: layers
+keys: seitenaufbau, seiten-rendering, sethead, setfoot, ausgabepuffer, output buffer, layout, layout-variablen, seiten-template, blockzonen, abschnitte website-baukasten, theme-hooks, verzögerte aufgaben
+-->
+<h2>Der Weg einer Seite</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Das Modul öffnet die Seite</h3>
+    <p>Der Kern wählt das Modul der Adresse, wie <a href="/architecture.html#the-path-of-a-request">Architektur</a> zeigt. Das Modul ruft <code>setHead()</code> mit dem Titel und der Art der Seite auf.</p>
+  </li>
+  <li>
+    <h3>Der Kern bereitet den Kopfbereich vor</h3>
+    <p><code>setHead()</code> baut die Tags des Kopfbereichs, die Anmeldung, die Menüs und die Teile des Themes. Dann startet die Funktion einen Puffer, der die gesamte Ausgabe des Moduls auffängt.</p>
+  </li>
+  <li>
+    <h3>Das Modul gibt seinen Inhalt aus</h3>
+    <p>Jedes <code>echo</code> des Moduls landet im Puffer. Das Modul rendert sein Markup über das Theme mit der <a href="/template-api.html">Template-API</a>.</p>
+  </li>
+  <li>
+    <h3>Der Kern schließt die Seite</h3>
+    <p><code>setFoot()</code> nimmt den Puffer, fügt die Abschnitte des Website-Baukastens und die Blöcke hinzu und rendert das Seiten-Template des Themes.</p>
+  </li>
+  <li>
+    <h3>Zuerst geht die Antwort hinaus</h3>
+    <p>Die Seite geht an den Besucher. Die Statistik und die Liste, wer online ist, werden erst danach geschrieben. Siehe <a href="/core-functions.html#work-after-the-answer">Arbeit nach der Antwort</a>.</p>
+  </li>
+</ol>
+
+<h2>Was setHead() vorbereitet</h2>
+<p>Hier beginnen die Werte des Layouts: die Tags des Kopfbereichs, die Anmeldung, die Menüs, das Logo und die Namen der Module. Die Schlüssel, die das Modul übergibt, etwa den Titel, finden Sie unter <a href="/core-functions.html#keys-of-sethead">Kernfunktionen</a>.</p>
+<p>Dann ruft der Kern <code>getThemeHeadVars()</code> des Themes auf, den Hook aus <a href="/custom-themes.html#data-for-templates">Daten für Templates</a>. Alle Schlüssel stehen unter <a href="#what-the-layout-gets">Was das Layout bekommt</a>.</p>
+
+<h2>Abschnitte des Website-Baukastens</h2>
+<p>Hat die Adresse eine Seite im <a href="/site-builder.html">Website-Baukasten</a>, setzt <code>setFoot()</code> den Inhalt des Moduls in die Abschnitte dieser Seite.</p>
+<ul>
+  <li>Die Startseite und jede eigenständige Seite des Baukastens haben eine.</li>
+  <li>Ein Modul oder ein Inhaltstyp hat eine, wenn der Baukasten eine Seite dafür angelegt hat. Die Abschnitte erscheinen nur auf seinen Adressen ohne <code>op</code>: der Liste, einer Kategorie und den Folgeseiten der Liste. Ein Beitrag und ein Formular zeigen keine.</li>
+</ul>
+<p>Jeder Abschnitt wird aus <code>sections/&lt;type&gt;.html</code> mit den Werten seiner Felder gerendert, im Rahmen <code>fragments/section.html</code>. Der Abschnitt <ui>Module content</ui> nimmt den Inhalt des Moduls auf. Fehlt er, folgt der Inhalt auf den letzten Abschnitt.</p>
+<ul>
+  <li>Ein Abschnitt, der ausgeschaltet ist, außerhalb seines Zeitraums liegt, eine andere Sprache hat oder vor dem Besucher verborgen ist, wird übersprungen.</li>
+  <li>Ein Abschnitt, der nichts ausgibt, entfällt samt Rahmen.</li>
+  <li>Ein Entwurf, der über seinen Link geöffnet wird, beginnt mit dem Hinweis <ui>Draft: this page is not published yet.</ui></li>
+</ul>
+
+<h2>Die Blockzonen</h2>
+<p><code>setFoot()</code> gibt die Blöcke in vier Zonen aus. Zwei Felder entscheiden, welche Zonen eine Seite zeigt:</p>
+<table>
+  <thead><tr><th>Feld</th><th>Werte</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Side blocks</ui></td><td><ui>Left and right</ui>, <ui>Left only</ui>, <ui>Right only</ui>, <ui>Off</ui></td></tr>
+    <tr><td><ui>Centre blocks</ui></td><td><ui>Top and bottom</ui>, <ui>Top only</ui>, <ui>Bottom only</ui>, <ui>Off</ui></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Ein Modul hat beide Felder in den <a href="/modules.html#settings-of-a-module">Einstellungen eines Moduls</a>, ein Inhaltstyp in seinem Formular. Eine Seite, die der Baukasten für ein Modul angelegt hat, nutzt die Felder des Moduls.</li>
+  <li>Die Startseite, die Seite 404 und jede eigenständige Seite des Baukastens haben sie in den <a href="/site-builder.html#settings-of-a-page">Einstellungen einer Seite</a>.</li>
+  <li>Ein Block erscheint in seiner Zone nur auf den Seiten, die seine Liste erlaubt. Siehe <a href="/blocks.html#where-a-block-shows">Wo ein Block erscheint</a>.</li>
+</ul>
+<p>Ein Block kommt im Rahmen <code>fragments/block-all.html</code> mit seinem Titel, seinem Icon und seinem Inhalt. Dann werden die Zonen zu vier Schlüsseln des Layouts:</p>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Was er enthält</th></tr></thead>
+  <tbody>
+    <tr><td><code>content</code></td><td>Die Meldung der letzten Aktion, die Blöcke von <ui>Center top</ui> und der Inhalt der Seite, in dieser Reihenfolge</td></tr>
+    <tr><td><code>blocks_left</code></td><td>Die Blöcke von <ui>Left</ui></td></tr>
+    <tr><td><code>blocks_right</code></td><td>Die Blöcke von <ui>Right</ui></td></tr>
+    <tr><td><code>blocks_down</code></td><td>Die Blöcke von <ui>Center bottom</ui></td></tr>
+  </tbody>
+</table>
+<p>Dann ruft der Kern <code>getThemeFootVars()</code> des Themes auf. Diese Funktion darf auch die genannten Schlüssel ersetzen. Zuletzt kommen die Fußzeile, das Debug-Panel, die Fenster, das schwebende Menü des Administrators und der Editor des Website-Baukastens. Diese ersetzt kein Theme.</p>
+
+<h2>Das Seiten-Template und das Layout</h2>
+<p><code>setFoot()</code> rendert ein Template aus <code>pages/</code>. Die Seite nennt ihr Layout in ihrer ersten Zeile:</p>
+<table>
+  <thead><tr><th>Seite</th><th>Wann</th><th>Layout in aurora</th></tr></thead>
+  <tbody>
+    <tr><td><code>pages/home.html</code></td><td>Die Startseite</td><td><code>layouts/home.html</code></td></tr>
+    <tr><td><code>pages/module.html</code></td><td>Jede andere Seite der Website</td><td><code>layouts/app.html</code></td></tr>
+    <tr><td><code>pages/message.html</code></td><td>Ein Abbruch mit Meldung: eine Sperre, eine Fehlerseite, eine fehlgeschlagene Verbindung zur Datenbank</td><td><code>layouts/bare.html</code></td></tr>
+  </tbody>
+</table>
+<sample lang="html">{% extends 'layouts/app.html' %}
+{% block content %}
+{{{ content }}}
+{% endblock %}</sample>
+<p>Das Layout platziert die Zonen: <code>blocks_left</code> und <code>blocks_right</code> in den Seitenspalten, <code>content</code> in <code>main</code> und <code>blocks_down</code> darunter. Aurora hält den Kopf des Dokuments und die Kopfzeile in <code>partials/site-header.html</code>, die Fußzeile in <code>partials/site-footer.html</code>. Die Layouts <code>app</code> und <code>home</code> binden beide ein, <code>bare</code> keines von beiden.</p>
+<ul>
+  <li>Ein Fehler 404 zeigt die Seite 404 des Website-Baukastens, wenn sie einen Abschnitt hat. Jeder andere Fehler zeigt <code>pages/message.html</code>.</li>
+  <li>Das Panel rendert <code>pages/admin.html</code> des Themes <code>admin</code> und für die Anmeldung <code>pages/login.html</code>.</li>
+</ul>
+<p>Die Syntax von Seiten und Layouts steht unter <a href="/templates.html#layouts-and-pages">Templates</a>.</p>
+
+<h2>Was das Layout bekommt</h2>
+<p>Das Seiten-Template der Website und sein Layout bekommen dieselben Werte:</p>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Was sie enthalten</th></tr></thead>
+  <tbody>
+    <tr><td><code>meta</code>, <code>links</code>, <code>scripts</code></td><td>Die Tags des Kopfbereichs, die Styles und Links, die Skripte. Roh ausgegeben.</td></tr>
+    <tr><td><code>lang</code>, <code>theme</code></td><td>Die Sprache der Seite in zwei Buchstaben und der Name des Themes</td></tr>
+    <tr><td><code>mode</code>, <code>mode_html</code></td><td>Das Farbschema, <code>light</code>, <code>dark</code> oder <code>auto</code>, und sein Umschalter, roh ausgegeben</td></tr>
+    <tr><td><code>is_still</code></td><td>Der Besucher hat Bewegungen ausgeschaltet</td></tr>
+    <tr><td><code>sound_url</code></td><td>Die Adresse des Ordners <code>sound/</code> des Themes</td></tr>
+    <tr><td><code>pm_poll</code>, <code>live_note</code></td><td>Für ein Mitglied die Adresse, die neue private Nachrichten zählt, und die Sekunden zwischen zwei Prüfungen</td></tr>
+    <tr><td><code>sitename</code>, <code>slogan</code>, <code>homeurl</code>, <code>logo</code>, <code>logo_w</code>, <code>logo_h</code></td><td>Name, Slogan, Adresse und Logo der Website aus <ui>Preferences</ui></td></tr>
+    <tr><td><code>login</code></td><td>Das Menü eines Mitglieds oder die Schaltfläche und das Formular für einen Gast. Roh ausgegeben.</td></tr>
+    <tr><td><code>head_html</code></td><td>Markup für den Kopfbereich der Seite. Der Kern setzt hier auch die Anmeldung ein, und ein Theme kann eigenes Markup hinzufügen.</td></tr>
+    <tr><td><code>head_cid</code>, <code>head_item</code></td><td>Die Nummer der Kategorie der Seite und der Titel der Seite</td></tr>
+    <tr><td><code>parts</code>, <code>menus</code></td><td>Die Teile des Themes und die Menüs aus dem <a href="/site-builder.html">Website-Baukasten</a>, als Arrays</td></tr>
+    <tr><td><code>is_build</code></td><td>Die Seite ist im Website-Baukasten geöffnet</td></tr>
+    <tr><td><code>license</code></td><td>Die Lizenzzeile. Roh ausgegeben.</td></tr>
+    <tr><td><code>home</code>, <code>account</code>, <code>forum</code>, <code>news</code>, <code>search</code> und 17 weitere</td><td>Die Namen der Module in der Sprache des Besuchers, für Menüs</td></tr>
+    <tr><td><code>content</code>, <code>blocks_left</code>, <code>blocks_right</code>, <code>blocks_down</code></td><td>Der Inhalt der Seite und die <a href="#the-zones-of-blocks">Blockzonen</a>. Roh ausgegeben.</td></tr>
+    <tr><td><code>foot_html</code>, <code>debug_html</code>, <code>windows_html</code>, <code>dock_html</code>, <code>build_html</code></td><td>Die Fußzeile, das Debug-Panel, die Fenster, das schwebende Menü des Administrators und der Editor des Website-Baukastens</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Die Schlüssel von <code>getThemeHeadVars()</code> ersetzen die des Kerns oder fügen neue hinzu. Dasselbe tut ein Modul, das <code>$sitevars</code> nach <code>setHead()</code> setzt.</li>
+  <li>Der Inhalt und die Blockzonen kommen später und haben Vorrang vor beiden. <code>getThemeFootVars()</code> läuft danach und darf auch sie ersetzen.</li>
+  <li>Die Schlüssel der letzten Zeile kommen nach beiden Hooks. Kein Theme ersetzt sie.</li>
+  <li>Aurora ergänzt <code>season</code>, <code>modul</code>, <code>faqtitle</code>, <code>preload</code> und <code>forumblock</code> und setzt das Banner des Moduls in <code>head_html</code>.</li>
+</ul>
+<p>Die Seite <code>pages/message.html</code> bekommt einen kleineren Satz: den Kopfbereich, den Namen und das Logo der Website, <code>title</code> und <code>message_html</code>. Jeden Schlüssel, den ein Template von aurora liest, finden Sie in der <a href="/template-reference.html">Template-Referenz</a>.</p>
+
+<h2>Antworten ohne Layout</h2>
+<ul>
+  <li>Der Schlüssel <code>go</code> beantwortet Aufrufe des Browsers, etwa einen Kommentar oder eine Bewertung, mit einem Fragment oder JSON. Siehe <a href="/architecture.html#the-key-go">Der Schlüssel go</a>.</li>
+  <li>Eine Liste, die sich an Ort und Stelle neu lädt, sendet nur die Liste und den Titel. Siehe <a href="/performance.html#answers-in-parts">Antworten in Teilen</a>.</li>
+</ul>
+
+<h2>Weiterlesen</h2>
+<cards>
+  <card href="/templates.html">Die Tags, die ein Template verwenden darf.</card>
+  <card href="/custom-themes.html">Ein Theme erstellen und ändern, was das Layout bekommt.</card>
+  <card href="/template-reference.html">Jedes Template von aurora und die Schlüssel, die es liest.</card>
+  <card href="/blocks.html">Arten von Blöcken und wo sie erscheinen.</card>
+</cards>

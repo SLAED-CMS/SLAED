@@ -1,15 +1,17 @@
 # Forum
 
-The section **Forum** joins two levels of administration: the strategic settings are in the control panel, and the day-to-day moderation (of topics and messages) is right in the public interface of the forum.
+In the panel the section **Forum** holds three things: the list of forums, the recount of their counters and the settings. Topics and messages are moderated not here but right on the pages of the forum on the site.
 
 ---
 
 ## 1. Structure and access rights
 
 ### Creating forums (sections)
+
 The sections of the forum (forums and subforums) are created in the section **Categories** of the block "Administrator". The hierarchy is set there too: for example, "Web development" → the subforum "CSS and layout".
 
 ### Setting the access rights
+
 The rights for each forum category are set there too, in the section "Categories". Each forum has seven rights:
 * **May look** — see the forum and the list of its topics.
 * **May read** — open topics.
@@ -29,19 +31,19 @@ The list of all forums with the number of topics, replies and the state of each,
 
 ### Synchronization
 
-The tab **Synchronization** does not open a separate page: it at once compares the stored numbers with what really exists, fixes the differences and returns to the home tab with the result. Two things are checked:
+The tab **Synchronization** does not open a separate page. It at once compares the stored numbers with what really exists, fixes the differences and returns to the home tab with the result. Two things are checked:
 
 * **the totals of sections** — how many topics and replies each forum has, nested ones included, and which message is the last. The first message of a topic counts as the topic, not as a reply;
 * **the number of replies of a topic** — it is stored together with the topic and shown in the list.
 
-It is needed after mass deletions, moves of topics and restoring from a backup, that is where entries change past the usual forms of the forum.
+Run it after restoring from a backup and after edits of the database past the forum. Run it too whenever the numbers of topics and messages in the list of forums raise doubt.
 
 > [!NOTE]
 > Synchronization **does not rewrite everything**: it counts first and writes only what differs. If the forum is in order, it says so and makes no write to the database. If something was fixed, it shows how many sections and how many topics.
 >
 > The answer for a forum in order is "Forum totals agree with its topics and messages." The answer after a fix is "Repaired. Forums: …, topics: …." with the numbers of what was fixed.
 
-A difference should not appear by itself: a new topic, a reply, a move and a deletion change the totals of a section by the same count, and the number of replies of a topic is counted anew, not shifted by one.
+A difference should not appear by itself. The usual actions (a new topic, a reply, a move and a deletion) recount the totals themselves.
 
 ---
 
@@ -71,7 +73,7 @@ The window "Posting":
 | **Allow the publication, editing and deleting of messages and topics on the forum?** | The setting turned off closes publishing, editing and deleting, and with them the actions of a moderator on topics. Quick editing is then closed for everyone, moderators included. The form of a new topic or a reply answers "Posting on the forum is disabled!" |
 | **Enable the quick reply form?** | Show or hide the reply field right under the list of messages of a topic |
 | **Show the date of the last edit for messages?** | Show everyone the mark of the time of the last edit of a message. Moderators always see it |
-| **Notify topic authors about new messages?** | The author of a topic gets an e-mail about a reply of someone else in it, if "Receive notifications of new messages in my forum topics?" is on in their profile. One topic sends no more than one letter an hour |
+| **Notify topic authors about new messages?** | The author of a topic gets an e-mail about a reply of someone else in it, if "Receive notifications of new messages in my forum topics?" is on in their profile. One topic sends no more than one letter an hour. About a reply that waits for review the letter goes after its approval |
 
 The window "User buttons" sets the menu items at the author of a message:
 
@@ -94,8 +96,9 @@ The button "Save" writes the settings and answers "Changes were saved successful
 All moderation is done in the **public interface** of the forum (not in the administration panel).
 
 ### Moderating topics
+
 Under the list of topics a moderator has a row of actions with the counter "Marked", the list "Action" and the button "OK". The moderator marks one or more topics, chooses an action and presses "OK". The same row stands under an open topic and acts on it alone. The actions of the list:
-* **Close for review** — the topic is hidden from users and visible only to moderators.
+* **Close for review** — the topic is hidden from users. Only the moderators of this forum see it.
 * **Fully close** — it shows in the list but is closed for reading and replies.
 * **Open read-only** — users can read but not reply.
 * **Open for reading and posting** — the usual state of a topic.
@@ -106,16 +109,18 @@ Under the list of topics a moderator has a row of actions with the counter "Mark
 
 An action runs only on the topics of the forum in which the list is open. With the setting "Allow the publication, editing and deleting of messages and topics on the forum?" off, the row of actions changes nothing.
 
-The list of topics goes by state. Announcements and important ones stand on top, and those closed for review at the end, on the last pages. The sign before the name of a topic shows its state, and the labels of the signs stand under the list.
+The list of topics goes by state, and within a state by the time of the last message. Announcements stand on top, then the important topics, then the usual open topics. Below come the read-only and the fully closed topics, and those closed for review stand at the very end, on the last pages. The sign before the name of a topic shows its state, and the labels of the signs stand under the list.
 
 ### Review and delayed publication
-A message of a guest with the choice "With moderator review" is seen only by moderators, with the mark "The message is closed and awaits review". The form of a new topic or a reply shows the guest the warning "Your message will be published only after the administrator checks and approves it." To publish the message, open its "Full editing" and change the value in the field "Moderator actions":
+
+A message of a guest with the choice "With moderator review" is seen only by moderators, with the mark "The message is closed and awaits review". A topic and a reply of a member are hidden until the review in the same way, if "Have a moderator check the user's messages?" is on for this member in the section "Users", in the form "Full editing". The form shows this member the same warning. The form of a new topic or a reply shows the guest the warning "Your message will be published only after the administrator checks and approves it." To publish the message, open its "Full editing" and change the value in the field "Moderator actions":
 * for a reply, "Open" in place of "Close"
 * for a topic, one of the open states from the list above
 
 In the same form the moderator sees the field "Publication date". A topic with a date in the future is hidden from users until this time, and the moderator sees it in the list with the sign "Scheduled topic".
 
 ### Moderating messages
+
 Next to each message a moderator sees an icon menu with these functions:
 * **Quick editing** — editing the text of a message right on the topic page (see below).
 * **Full editing** — the full editing form.
@@ -124,6 +129,7 @@ Next to each message a moderator sees an icon menu with these functions:
 An author with an account sees the same menu at their own messages. The editing items come from the right "May edit", while the topic is open. The deleting item comes from the right "May delete", and the state of the topic does not affect it.
 
 ### Quick editing
+
 The text of the message turns into an editor in the same place. **Save** (or Ctrl+Enter) writes the text and shows the result without a reload. **Back** (or Esc) returns the former view without a request to the server, and if the text is already changed, it asks for a confirmation first.
 
 Who can edit:
@@ -134,7 +140,7 @@ What is checked on saving:
 * The setting **Allow the publication, editing and deleting of messages and topics on the forum?** must be on, and this concerns moderators too.
 * The limit **Maximum number of characters in a word** and the allowed size of the text.
 * Attached files. A new file name in the tag `[attach=…]` is taken if the author uploaded the file themselves, if a moderator of the forum writes, or if the file already stands in the messages of this topic.
-* The right and the state of the topic are checked **anew at the moment of writing**: if the topic was closed or the message was moved to a section without the right to edit while the author was editing the text, the saving is refused.
+* The right and the state of the topic are checked **anew at the moment of writing**. If the topic was closed or the message was moved to a section without the right to edit while the author was editing the text, the saving is refused.
 
 > [!NOTE]
 > If someone else changed the message in the meantime, saving writes nothing and asks whether to replace the new text with yours. A refusal for any reason shows as a popup message, and the editor and the typed text stay in place. Saving the same text again changes nothing.
@@ -150,9 +156,12 @@ Forum moderators are appointed in three steps:
 2. Add the users you need to the group.
 3. In the section **Categories**, for the forums you need, give this group in the fields of the moderation rights.
 
+> [!NOTE]
+> A member of such a group becomes a moderator of these forums. This member gets the row of actions and the menu of messages. The member sees topics and messages closed for review and topics with a publication date in the future. The member approves them and replies in a topic open only for reading. The same right holds outside the pages of the forum. The site search finds fully closed topics for this member, and the block of recent topics shows the hidden ones. The member can also rate such a topic and add it to the favorites. An administrator with full access and an administrator with the right to the section "Forum" moderate all forums.
+
 ---
 
-## The topic page
+## 6. The topic page
 
 * **The menu of the author of a message.** The item "Reply quoting this message" opens the reply form with a quote. The item "Reply privately" puts the name of the author into the quick reply form and is visible when that form is on. The other items are set by the window "User buttons".
 * **The quick reply form.** It stands under the messages for those who may reply in the topic. A guest gives "Your name" in it.
@@ -172,5 +181,5 @@ A number field of the settings takes only a number within its limits. The form d
 | Minimum number of messages in a popular topic | 1 | 100000 |
 | Maximum number of characters in a word | 0 | 1000 |
 | Minimum interval between posts, in seconds | 0 | 86400 |
-| Entries per page of the site | 0 | 100 |
-| Page numbers in the pager of the site | 0 | 20 |
+| Entries per page of the site | 1 | 100 |
+| Page numbers in the pager of the site | 1 | 20 |

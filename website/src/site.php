@@ -8,7 +8,10 @@
 return [
     'name' => 'SLAED CMS Documentation',
     'short' => 'SLAED CMS Docs',
-    'base' => 'https://slaed.info',
+    'langs' => [
+        'en' => ['base' => 'https://slaed.info', 'locale' => 'en_US', 'name' => 'English'],
+        'de' => ['base' => 'https://slaed.de', 'locale' => 'de_DE', 'name' => 'Deutsch'],
+    ],
     'version' => '8.0.0',
     'code' => 'Phoenix',
     'stage' => 'Open alpha',
@@ -81,7 +84,11 @@ return [
         ],
         [
             'title' => 'About',
-            'links' => [['label' => 'slaed.net', 'url' => 'https://slaed.net/'], 'support', 'security-policy', 'eduard-laas', 'privacy-policy'],
+            'links' => [
+                ['label' => 'slaed.net', 'url' => 'https://slaed.net/'],
+                ['label' => 'Demo', 'url' => 'https://demo.slaed.info/'],
+                'support', 'security-policy', 'eduard-laas', 'privacy-policy',
+            ],
         ],
     ],
     'community' => [

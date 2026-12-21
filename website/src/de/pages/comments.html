@@ -1,0 +1,85 @@
+<!--
+title: Kommentare
+nav: Kommentare
+head: SLAED CMS Kommentare: Moderation, Antworten und Spamschutz
+description: Moderieren Sie Kommentare in SLAED CMS: Warteschlange, Antwort-Threads, schnelle Bearbeitung auf der Website und Grenzen gegen Spam, Links und Gäste.
+summary: Liste und Warteschlange der Kommentare, Moderation auf der Website, Threads, Bearbeitung und die Grenzen gegen Spam.
+lead: Besucher kommentieren Beiträge, Umfragen und Profile. Der Bereich „Kommentare“ listet jeden Kommentar, enthält die Moderationswarteschlange und legt die Regeln gegen Spam fest.
+icon: chat-left-text
+keys: Kommentarmoderation, Kommentare moderieren, Vormoderation, Spamschutz, verschachtelte Kommentare, Antworten, Gastkommentare, Links in Kommentaren, Flood-Schutz
+access: full
+-->
+<h2>Wo Kommentare funktionieren</h2>
+<p>Kommentare gibt es unter Beiträgen von Inhaltstypen mit eingeschalteten Kommentaren, unter Umfragen und in Benutzerprofilen.</p>
+<p>Ein Kommentar wird so gespeichert, wie der Autor ihn geschrieben hat: in Markdown. Die Website wandelt ihn erst bei der Anzeige in HTML um, deshalb ändert ein Wechsel des Editors nie alte Kommentare.</p>
+
+<h2>Die Liste</h2>
+<p>Der Reiter <ui>Home</ui> listet die veröffentlichten Kommentare: Textanfang, Modul, Autor, Datum und Status. Filtern Sie nach <ui>Module</ui> oder suchen Sie nach Nummer, Text, Autor, Modul oder IP-Adresse.</p>
+<h3>Aktionen eines Kommentars</h3>
+<ul>
+  <li><ui>Detailed view</ui> öffnet die Seite des Beitrags an der Stelle dieses Kommentars.</li>
+  <li><ui>Reply on the site</ui> öffnet dieselbe Seite mit dem Antwortformular.</li>
+  <li><ui>Full editing</ui> bearbeitet den Text. Die Grenzen für Autoren gelten hier nicht.</li>
+  <li><ui>All comments of the author</ui> und <ui>All comments from this IP</ui> grenzen die Liste ein. Das hilft, Spam aus einer Quelle zu entfernen.</li>
+  <li><ui>Deactivate</ui> und Löschen.</li>
+</ul>
+<p>Eine Aktion wird nach 10 Sekunden wirksam, und <ui>Undo</ui> macht sie rückgängig. Markieren Sie mehrere Zeilen für eine gemeinsame Aktion, oder wählen Sie <ui>Mark all</ui> für jeden Kommentar des Filters.</p>
+<h3>Ansichten und Tasten</h3>
+<p>Vier Schaltflächen über der Tabelle wechseln die Ansicht: <ui>Standard</ui>, <ui>Full</ui>, <ui>Compact</ui> und <ui>Cards</ui>. Die Wahl gilt für alle Listen des Panels.</p>
+<table>
+  <thead><tr><th>Taste</th><th>Aktion</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>J</kbd>, <kbd>K</kbd></td><td>Nächste und vorherige Zeile</td></tr>
+    <tr><td><kbd>X</kbd></td><td>Zeile markieren</td></tr>
+    <tr><td><kbd>E</kbd></td><td>Zeile bearbeiten</td></tr>
+    <tr><td><kbd>/</kbd></td><td>In der Liste suchen</td></tr>
+    <tr><td><kbd>←</kbd>, <kbd>→</kbd></td><td>Vorherige und nächste Seite</td></tr>
+  </tbody>
+</table>
+<p>Dieselben Listen, Ansichten und Tasten funktionieren in jedem Bereich des Panels. <a href="/admin-guide.html#lists">Grundlagen des Panels</a></p>
+
+<h2>Moderation</h2>
+<p>Der Reiter <ui>Moderation</ui> enthält die Kommentare, die auf eine Prüfung warten. Ein Kommentar landet dort, wenn:</p>
+<ul>
+  <li>die Kommentare des Beitrags auf <ui>With moderator review</ui> stehen;</li>
+  <li>ein Gast ihn geschrieben hat und Gäste <ui>With moderator review</ui> schreiben;</li>
+  <li>für seinen Autor im Konto die Prüfung durch einen Moderator eingeschaltet ist.</li>
+</ul>
+<p>Kommentare von Administratoren des Moduls erscheinen sofort. Ein Moderator sieht wartende Kommentare auf der Website blass. Andere Besucher sehen sie gar nicht.</p>
+<h3>Auf der Website moderieren</h3>
+<p>Administratoren und Moderatoren eines Moduls handeln direkt auf der Seite des Beitrags. Das Menü eines Kommentars enthält <ui>Quick editing</ui>, <ui>Close for review</ui> zum Zurückschicken in die Warteschlange, <ui>Activate</ui> und das Löschen. Nur dieser Kommentar ändert sich, und die Seite behält ihre Position.</p>
+<note kind="info" title="Löschen erhält den Thread">Ein gelöschter Kommentar mit Antworten bleibt als Platzhalter mit dem Vermerk „gelöscht“ stehen, damit der Thread darunter erhalten bleibt. Der Platzhalter verschwindet, wenn auch seine Antworten gelöscht sind.</note>
+
+<h2>Antworten und Threads</h2>
+<ul>
+  <li><ui>Reply</ui> bindet das Formular an einen Kommentar. Ein zweiter Klick löst die Bindung.</li>
+  <li>Antworten stehen eingerückt unter ihrem Kommentar, bis zu 20 Ebenen tief.</li>
+  <li><ui>Replies shown under one comment</ui> legt fest, wie viele auf einmal erscheinen. Die übrigen verbergen sich unter <ui>Show replies</ui>.</li>
+  <li>Die Seitenzahlen zählen nur Kommentare der obersten Ebene, Antworten kommen mit ihrem Kommentar.</li>
+</ul>
+<h3>Schnelle Bearbeitung</h3>
+<p><ui>Quick editing</ui> verwandelt den Text an Ort und Stelle in einen Editor. <kbd>Strg</kbd> + <kbd>Enter</kbd> speichert, <kbd>Esc</kbd> bricht ab. Der Vermerk <ui>Edited</ui> zeigt die Zeit der Änderung.</p>
+<ul>
+  <li>Ein Moderator des Moduls bearbeitet jeden Kommentar jederzeit.</li>
+  <li>Ein Autor mit Konto bearbeitet seinen eigenen Kommentar standardmäßig bis 10 Minuten nach dem Absenden. Gäste können nicht bearbeiten.</li>
+</ul>
+
+<h2>Einstellungen</h2>
+<table>
+  <thead><tr><th>Einstellung</th><th>Was sie bewirkt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Entries per page of the site</ui></td><td>Kommentare der obersten Ebene auf einer Seite. Leer übernimmt die Zahl der Website.</td></tr>
+    <tr><td><ui>Sorting</ui></td><td><ui>Ascending</ui> stellt alte Kommentare an den Anfang, <ui>Descending</ui> neue.</td></tr>
+    <tr><td><ui>Allow guests to post?</ui></td><td>Aus, <ui>With moderator review</ui> oder <ui>Without moderator review</ui>.</td></tr>
+    <tr><td><ui>Maximum number of characters in a word</ui></td><td>Das längste erlaubte Wort, standardmäßig 100. 0 hebt die Grenze auf.</td></tr>
+    <tr><td><ui>Time a user may edit a message, in minutes</ui></td><td>Wie lange ein Autor bearbeiten darf, standardmäßig 10. 0 verbietet es.</td></tr>
+    <tr><td><ui>Minimum interval between posts, in seconds</ui></td><td>Flood-Schutz nach IP-Adresse, standardmäßig 30.</td></tr>
+    <tr><td><ui>Ban on posting links</ui></td><td>Nein, <ui>Guests only</ui> oder <ui>All users</ui>.</td></tr>
+    <tr><td><ui>Notify administrators of new submissions?</ui></td><td>Eine E-Mail an die Administratoren des Moduls. Der Scheduler versendet sie.</td></tr>
+  </tbody>
+</table>
+<p>Drei weitere Schalter fügen dem Menü eines Kommentars Links zur privaten Nachricht, zum Profil und zur Website des Autors hinzu. Die Grenzen für Wörter und Links gelten nie für Administratoren des Moduls.</p>
+
+<h2>Kommentarzähler</h2>
+<p>Jeder Beitrag speichert die Zahl seiner Kommentare für Karten und Chips. Die Zahl wird nach jedem neuen, verborgenen oder gelöschten Kommentar neu gezählt, so korrigiert sich eine falsche Zahl von selbst.</p>
+<p>Eine Umfrage, die seit dem Fehler niemand kommentiert hat, behält die falsche Zahl. Die Liste warnt dann, dass die Zähler abweichen. <ui>Repair counters</ui> korrigiert die Zahlen und löscht nichts.</p>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS Administratoren: Konten und Zugriffsrechte</title>
+<meta name="description" content="Fügen Sie dem Panel von SLAED CMS Administratoren hinzu, geben Sie jedem nur die nötigen Bereiche, wählen Sie den Editor und senden Sie die Anmeldedaten.">
+<link rel="canonical" href="https://slaed.de/administrators.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/administrators.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/administrators.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/administrators.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Administratoren">
+<meta property="og:description" content="Fügen Sie dem Panel von SLAED CMS Administratoren hinzu, geben Sie jedem nur die nötigen Bereiche, wählen Sie den Editor und senden Sie die Anmeldedaten.">
+<meta property="og:url" content="https://slaed.de/administrators.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-panel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Adminpanel">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Administratoren","image":"https://slaed.de/assets/img/social-panel.jpg","description":"Fügen Sie dem Panel von SLAED CMS Administratoren hinzu, geben Sie jedem nur die nötigen Bereiche, wählen Sie den Editor und senden Sie die Anmeldedaten.","url":"https://slaed.de/administrators.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Adminpanel","item":"https://slaed.de/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Administratoren"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/administrators.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Adminpanel</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html" aria-current="page">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/administrators.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li><a href="/admin-guide.html">Adminpanel</a></li>
+            <li aria-current="page">Administratoren</li>
+          </ol>
+        </nav>
+        <h1>Administratoren</h1>
+        <p class="sl-lead">Administratoren sind die Personen, die im Panel arbeiten. Jeder sieht nur die Bereiche, die Sie freigeben, oder mit vollem Zugriff alles.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Adminpanel</span></li>
+          <li><span class="sl-pill">4 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+          <li><a class="sl-pill" href="/administrators.html#permissions" title="Der Bereich steht einem Administrator mit vollem Zugriff offen">Nur mit vollem Zugriff</a></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="7">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 07</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#administrators-and-users-are-apart" data-part="1">Administratoren und Benutzer sind getrennt</a>
+            </li>
+            <li><a href="#the-list" data-part="2">Die Liste</a>
+            </li>
+            <li><a href="#add-an-administrator" data-part="3">Einen Administrator hinzufügen</a>
+              <ol>
+                <li><a href="#send-the-sign-in-details" data-part="3">Die Anmeldedaten senden</a></li>
+              </ol>
+            </li>
+            <li><a href="#permissions" data-part="4">Zugriffsrechte</a>
+            </li>
+            <li><a href="#signing-in" data-part="5">Anmeldung</a>
+            </li>
+            <li><a href="#a-forgotten-password" data-part="6">Ein vergessenes Passwort</a>
+              <ol>
+                <li><a href="#make-a-hash-of-the-new-password" data-part="6">Einen Hash des neuen Passworts erzeugen</a></li>
+                <li><a href="#put-it-into-the-table" data-part="6">Den Hash in die Tabelle eintragen</a></li>
+                <li><a href="#sign-in" data-part="6">Anmelden</a></li>
+              </ol>
+            </li>
+            <li><a href="#tell-new-administrators" data-part="7">Neue Administratoren informieren</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="administrators-and-users-are-apart"><span>Administratoren und Benutzer sind getrennt</span><a class="sl-anchor" href="#administrators-and-users-are-apart" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Konten des Panels sind von den Benutzern der Website getrennt. Ein Administrator meldet sich mit eigenem Nickname und Passwort an und braucht kein Konto auf der Website. Eine Registrierung auf der Website gibt nie Rechte im Panel.</p>
+
+<h2 id="the-list"><span>Die Liste</span><a class="sl-anchor" href="#the-list" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Reiter <span class="sl-ui"><span>Home</span></span> listet die Administratoren mit Nickname, Rang, E-Mail, Sprache und Zugriff. Ein Schild zeigt den Zugriff:</p>
+<ul>
+  <li>lila: <span class="sl-ui"><span>Voller Zugriff</span></span>;</li>
+  <li>grün: mindestens ein Zugriffsrecht;</li>
+  <li>grau: keine Zugriffsrechte.</li>
+</ul>
+<p>Das Menü <b>…</b> enthält <span class="sl-ui"><span>Volle Bearbeitung</span></span> und das Löschen. Ihr eigenes Konto können Sie nicht löschen. Den letzten Administrator mit vollem Zugriff können Sie weder löschen noch herabstufen.</p>
+
+<h2 id="add-an-administrator"><span>Einen Administrator hinzufügen</span><a class="sl-anchor" href="#add-an-administrator" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Öffnen Sie den Reiter <span class="sl-ui"><span>Hinzufügen</span></span>.</p>
+<div class="sl-table" data-name="Einen Administrator hinzufügen"><table>
+  <thead><tr><th>Feld</th><th>Was es festlegt</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Nickname</span></span></td><td>Der Name für die Anmeldung, bis zu 25 Zeichen. Nach einigen Buchstaben schlägt das Feld Nicknames von Benutzern der Website vor.</td></tr>
+    <tr><td><span class="sl-ui"><span>Rang</span></span></td><td>Eine Rolle, etwa Redakteur oder Kommentarmoderator, bis zu 50 Zeichen.</td></tr>
+    <tr><td>E-Mail</td><td>Pflichtfeld und eindeutig. Hier kommen die Benachrichtigungen und die E-Mail mit den Anmeldedaten an.</td></tr>
+    <tr><td><span class="sl-ui"><span>Link</span></span></td><td>Eine persönliche Website oder ein Blog.</td></tr>
+    <tr><td><span class="sl-ui"><span>Passwort</span></span>, <span class="sl-ui"><span>Passwort wiederholen</span></span></td><td>Mindestens so lang wie das Minimum in <span class="sl-ui"><span>Benutzer</span></span>. Lassen Sie beim Bearbeiten beide Felder leer, um das Passwort zu behalten.</td></tr>
+    <tr><td><span class="sl-ui"><span>E-Mails und Benachrichtigungen erhalten?</span></span></td><td>E-Mails über neue Beiträge und Kommentare. Mit vollem Zugriff zu allen Modulen, sonst zu den erlaubten.</td></tr>
+    <tr><td><span class="sl-ui"><span>Editor</span></span></td><td>Der Editor, in dem dieser Administrator schreibt. <a href="/configuration.html#editors">Editoren</a></td></tr>
+    <tr><td><span class="sl-ui"><span>Sprache</span></span></td><td>Auf einer mehrsprachigen Website die Sprache der Benachrichtigungen. Die Sprache des Panels wählt jeder Administrator selbst in <span class="sl-ui"><span>Optionen</span></span>.</td></tr>
+  </tbody>
+</table></div>
+<h3 id="send-the-sign-in-details"><span>Die Anmeldedaten senden</span><a class="sl-anchor" href="#send-the-sign-in-details" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Setzen Sie das Häkchen bei <span class="sl-ui"><span>Mitteilung auf E-Mail des Benutzers absenden?</span></span>. Das Feld <span class="sl-ui"><span>Text der Mitteilung</span></span> öffnet sich mit einer fertigen E-Mail. <code>[login]</code> wird zum Nickname und <code>[pass]</code> zum Passwort.</p>
+<p>Die E-Mail enthält keine Adresse des Panels. Fügen Sie sie selbst in den Text ein. Wenn Sie einen bestehenden Administrator bearbeiten, geht die E-Mail nur mit einem neuen Passwort hinaus.</p>
+
+<h2 id="permissions"><span>Zugriffsrechte</span><a class="sl-anchor" href="#permissions" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Liste <span class="sl-ui"><span>Zugriffsrechte</span></span> enthält jedes Modul, das einen Bereich im Panel hat. Markieren Sie die Module, mit denen die Person arbeitet. Die Startseite und das Menü des Panels zeigen ihr nur ihre Bereiche.</p>
+<ul>
+  <li>Die Rechte für Inhalte stehen am Ende. <span class="sl-ui"><span>Node-Typen und ihre Einstellungen</span></span> öffnet den ganzen Bereich. Das Häkchen eines Typs öffnet nur dessen Beiträge.</li>
+  <li>Systembereiche wie Gruppen, Administratoren, Sicherheit und Protokolle sind nur mit vollem Zugriff offen.</li>
+  <li><span class="sl-ui"><span>Voller Zugriff</span></span> öffnet jeden Bereich des Panels, die Häkchen der Module spielen dann keine Rolle.</li>
+</ul>
+<div class="sl-note" data-kind="tip"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-lightbulb"></use></svg><div class="sl-note-body"><p class="sl-note-title">Einen Administrator vorübergehend sperren</p><p>Entfernen Sie alle Häkchen und <span class="sl-ui"><span>Voller Zugriff</span></span>. Die Person kann sich weiterhin anmelden, sieht aber keinen Bereich. Um auch die Anmeldung zu sperren, setzen Sie ein neues Passwort oder löschen Sie das Konto.</p></div></div>
+
+<h2 id="signing-in"><span>Anmeldung</span><a class="sl-anchor" href="#signing-in" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Ein Administrator öffnet die Adresse des Panels, gibt <span class="sl-ui"><span>Nickname</span></span> und <span class="sl-ui"><span>Passwort</span></span> ein und klickt auf <span class="sl-ui"><span>Anmelden</span></span>.</p>
+<ul>
+  <li><b>Versuche.</b> Nach 5 Fehlversuchen mit einem Nickname ist die Anmeldung mit ihm von dieser Adresse aus gesperrt. Nach 30 Fehlversuchen mit beliebigen Nicknames ist jede Anmeldung von dieser Adresse aus gesperrt. Das Formular antwortet <span class="sl-ui"><span>Zu viele Fehlversuche. Bitte versuchen Sie es in 15 Minuten erneut.</span></span></li>
+  <li><b>Captcha.</b> Es erscheint im Formular je nach der Einstellung <span class="sl-ui"><span>Captcha beim Administrator-Login</span></span> in <span class="sl-ui"><span>Sicherheit</span></span>.</li>
+  <li><b>Eine Adresse.</b> Eine Sitzung gehört zu der Adresse, von der aus sie begonnen hat. Eine Anmeldung von einer anderen Adresse beendet die offene Sitzung.</li>
+  <li><b>Leerlauf.</b> Eine Sitzung ohne Aktionen endet nach <span class="sl-ui"><span>Leerlaufgrenze der Administratorsitzung, in Minuten</span></span> in <span class="sl-ui"><span>Sicherheit</span></span>. PHP kann <a href="/security.html#system">ein kürzeres Limit</a> setzen.</li>
+  <li><b>Neuer Nickname oder neues Passwort.</b> Der Administrator meldet sich erneut an.</li>
+  <li><b>Keine Zwei-Faktor-Anmeldung.</b> SLAED hat keine. <span class="sl-ui"><span>Sicherheit</span></span> bietet eine <a href="/security.html#access-to-the-panel">zweite Sperre</a> mit eigenem Login und Passwort sowie eine Liste der Adressen, von denen aus sich das Panel öffnen lässt.</li>
+</ul>
+<p>Solange es gar keine Administratoren gibt, zeigt die Adresse des Panels das Formular <span class="sl-ui"><span>Einrichtung der Administration</span></span>. Es legt den ersten Administrator mit vollem Zugriff an. <span class="sl-ui"><span>Benutzer anlegen?</span></span> legt zusätzlich einen Benutzer der Website mit demselben Nickname und Passwort an.</p>
+
+<h2 id="a-forgotten-password"><span>Ein vergessenes Passwort</span><a class="sl-anchor" href="#a-forgotten-password" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Das Panel schickt nie ein neues Passwort per Mail. Ein anderer Administrator mit vollem Zugriff öffnet das Konto mit <span class="sl-ui"><span>Volle Bearbeitung</span></span> und setzt ein neues.</p>
+<p>Gibt es nur einen Administrator, schreibt er das Passwort selbst in die Datenbank:</p>
+<ol class="sl-steps">
+  <li>
+    <h3 id="make-a-hash-of-the-new-password"><span>Einen Hash des neuen Passworts erzeugen</span><a class="sl-anchor" href="#make-a-hash-of-the-new-password" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p>Führen Sie diese Zeile in einer Konsole mit PHP aus, auf dem Server oder auf Ihrem eigenen Computer:</p>
+    <div class="sl-code"><div class="sl-code-bar"><span>bash</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>php -r &quot;echo password_hash(&#039;my-new-password&#039;, PASSWORD_BCRYPT), PHP_EOL;&quot;</code></pre></div>
+  </li>
+  <li>
+    <h3 id="put-it-into-the-table"><span>Den Hash in die Tabelle eintragen</span><a class="sl-anchor" href="#put-it-into-the-table" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p>Öffnen Sie die Tabelle <code>_admins</code> in phpMyAdmin. Ihr Name beginnt mit dem Präfix Ihrer Website. Fügen Sie den Hash, 60 Zeichen ab <code>$2y$</code>, in die Spalte <code>password</code> Ihrer Zeile ein.</p>
+  </li>
+  <li>
+    <h3 id="sign-in"><span>Anmelden</span><a class="sl-anchor" href="#sign-in" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p>Den Nickname finden Sie in der Spalte <code>name</code> derselben Zeile. Nach zu vielen Fehlversuchen warten Sie zuerst 15 Minuten.</p>
+  </li>
+</ol>
+
+<h2 id="tell-new-administrators"><span>Neue Administratoren informieren</span><a class="sl-anchor" href="#tell-new-administrators" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li><b>Zusätzlicher Login.</b> <span class="sl-ui"><span>Sicherheit</span></span> kann vor dem Formular des Panels einen zusätzlichen Login und ein Passwort abfragen. Geben Sie beides jedem neuen Administrator.</li>
+  <li><b>Adresse des Panels.</b> <span class="sl-ui"><span>Sicherheit</span></span> kann die Datei des Panels umbenennen, zum Beispiel <code>admin.php</code> in <code>office.php</code>. Die alte Adresse funktioniert dann nicht mehr. Teilen Sie die neue Adresse jedem persönlich mit.</li>
+</ul>
+<p><a href="/security.html">Sicherheit</a></p>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/user-groups.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-award"></use></svg></span><span class="sl-card-title">Gruppen und Punkte</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/personal-data.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-fingerprint"></use></svg></span><span class="sl-card-title">Personenbezogene Daten</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/administrators.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

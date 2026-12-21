@@ -5,8 +5,6 @@
 # Website: slaed.net
 
 return [
-    'adesc' => '1',
-    'admcol' => '6',
     'admin_c' => 'panel',
     'admin_logo' => 'slaed-logo-wordmark-gradient-blue.svg',
     'adminfo' => '1',
@@ -25,7 +23,6 @@ return [
     'db_t' => '1',
     'defis' => '-',
     'dev_mode' => '0',
-    'dletter' => '160',
     'editor' => [
         'user' => 'toastui',
         'code' => 'codemirror',

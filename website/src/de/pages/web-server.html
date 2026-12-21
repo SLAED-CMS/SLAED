@@ -1,0 +1,89 @@
+<!--
+title: Webserver einrichten
+nav: Webserver einrichten
+head: Apache, nginx und Shared Hosting für SLAED CMS
+description: Das Document Root auf public/ richten, Apache, LiteSpeed oder nginx einrichten, eine Variante für Shared Hosting wählen und PHP Schreibrechte geben.
+summary: Das Document Root, Apache, nginx, drei Varianten für Shared Hosting und die Rechte von drei Ordnern.
+lead: Nur der Ordner public/ von SLAED darf aus dem Web erreichbar sein. Diese Seite zeigt, wie Sie das auf Ihrem eigenen Server und beim Shared Hosting einrichten.
+icon: server
+keys: document root, stammverzeichnis, ordner public, apache, litespeed, nginx, htaccess, mod_rewrite, shared hosting, webhosting, cpanel, public_html, chmod, chown, schreibrechte, dateirechte
+-->
+<h2>Nur public/ ist im Web offen</h2>
+<p>Eine Version von SLAED hat mehrere Ordner. Der Browser darf nur einen davon erreichen, <code>public/</code>. Er enthält die Einstiegsdateien, die Themes und die Plugins.</p>
+<p>Alles andere bleibt außerhalb:</p>
+<table>
+  <thead><tr><th>Ordner</th><th>Was er enthält</th></tr></thead>
+  <tbody>
+    <tr><td><code>core/</code>, <code>admin/</code>, <code>modules/</code></td><td>Den Code des Systems</td></tr>
+    <tr><td><code>config/</code></td><td>Die Einstellungen und das Passwort der Datenbank</td></tr>
+    <tr><td><code>storage/</code></td><td>Den Cache, die Protokolle und die Backups der Datenbank</td></tr>
+    <tr><td><code>uploads/</code></td><td>Jede Datei, die Benutzer und Administratoren hochladen</td></tr>
+    <tr><td><code>setup/</code></td><td>Den Installer. Er löscht sich am Ende selbst.</td></tr>
+  </tbody>
+</table>
+<p>Hochgeladene Bilder öffnen sich trotzdem im Browser. Die Website liefert sie selbst unter <code>/uploads/…</code> aus und prüft jede Anfrage. Private Dateien, etwa Anhänge privater Nachrichten, öffnen sich nur für diejenigen, die sie sehen dürfen.</p>
+<note kind="danger" title="Öffnen Sie bei nginx nie das ganze Projekt">nginx und IIS lesen keine <code>.htaccess</code>. Zeigt das Document Root auf das ganze Projekt, liefern sie die Protokolle, die Backups und die privaten Uploads an jeden aus. Auf einem solchen Server ist nur das Document Root auf <code>public/</code> sicher.</note>
+
+<h2>Document Root auf public/</h2>
+<p>Das ist die empfohlene Einrichtung für jeden Server. Richten Sie das Document Root (Stammverzeichnis der Website) Ihrer Domain auf den Ordner <code>public</code> im Projekt, zum Beispiel <code>/var/www/slaed/public</code>.</p>
+<h3>Apache und LiteSpeed</h3>
+<p>Die Datei <code>public/.htaccess</code> enthält alle Regeln. Der Server braucht zwei Dinge:</p>
+<ul>
+  <li>Das Modul <code>mod_rewrite</code> ist eingeschaltet.</li>
+  <li>Die Website erlaubt <code>.htaccess</code>-Dateien mit <code>AllowOverride All</code>.</li>
+</ul>
+<h3 id="nginx">nginx</h3>
+<p>nginx liest keine <code>.htaccess</code>. Die Version enthält die Datei <code>nginx.conf.example</code> mit einem fertigen <code>server</code>-Block. Kopieren Sie ihn in die Konfiguration Ihrer Website und ändern Sie drei Zeilen:</p>
+<sample lang="nginx">server_name example.com;
+root /var/www/slaed/public;
+fastcgi_pass unix:/run/php/php8.4-fpm.sock;</sample>
+<ul>
+  <li><code>server_name</code> ist Ihre Domain.</li>
+  <li><code>root</code> ist der Ordner <code>public</code> Ihres Projekts.</li>
+  <li><code>fastcgi_pass</code> ist der Socket oder die Adresse von PHP-FPM 8.4 auf Ihrem Server.</li>
+</ul>
+<p>Den Rest erledigt der Block. Er leitet jede Adresse an <code>index.php</code>, liefert <code>/uploads/</code> über die Website aus und sperrt die Dateien der Themes. Ist PHP nicht erreichbar, zeigen die Fehler 502 und 504 die statische Seite <code>error.html</code>.</p>
+<p>Prüfen Sie die Datei und laden Sie nginx neu:</p>
+<sample lang="bash">nginx -t && nginx -s reload</sample>
+<h3>Ein anderer Webserver</h3>
+<p>IIS, Caddy und andere Server brauchen eine Regel, die Sie von Hand schreiben. Jeder Pfad, der keine Datei und kein Ordner ist, geht an <code>index.php</code>.</p>
+<p>Ohne diese Regel öffnet sich die Startseite, und jede andere Seite zeigt den 404-Fehler des Servers. Jede Seite von SLAED hat eine lesbare Adresse, etwa <code>/news/</code>, und keine Einstellung schaltet sie ab.</p>
+
+<h2 id="shared-hosting">Shared Hosting</h2>
+<p>Beim Shared Hosting können Sie die Serverkonfiguration oft nicht bearbeiten. Nehmen Sie die erste Variante, die Ihr Hosting erlaubt.</p>
+<h3>Variante 1. Sie können das Document Root wählen</h3>
+<p>Die meisten Hosting-Panels erlauben das, zum Beispiel cPanel für Addon-Domains und Subdomains, Plesk und ISPmanager.</p>
+<ol class="sl-steps">
+  <li><p>Laden Sie das Projekt in einen eigenen Ordner hoch, zum Beispiel <code>slaed/</code>.</p></li>
+  <li><p>Setzen Sie im Hosting-Panel das Document Root der Domain auf <code>slaed/public</code>.</p></li>
+</ol>
+<p>Das ist dieselbe sichere Einrichtung wie auf Ihrem eigenen Server.</p>
+<h3>Variante 2. Das Document Root ist fest, und der Server ist Apache oder LiteSpeed</h3>
+<p>Das Document Root ist ein Ordner, den Sie nicht ändern können, etwa <code>public_html</code> oder <code>www</code>. Laden Sie das ganze Projekt dort hinein.</p>
+<p>Die Datei <code>.htaccess</code> auf der obersten Ebene des Projekts leitet jede Anfrage nach <code>public/</code> weiter. Eine Adresse wie <code>/config/db.php</code> antwortet mit der Seite „Nicht gefunden“.</p>
+<p>Ohne <code>mod_rewrite</code> lehnt diese Datei jede Anfrage ab. Die Website öffnet sich nicht, aber auch nichts Privates. Der Installer zeigt diese Variante als Warnung in der Zeile <ui>Document root</ui>.</p>
+<h3>Variante 3. Das Document Root ist fest, und sein übergeordneter Ordner gehört Ihnen</h3>
+<p>Das ist die klassische cPanel-Struktur <code>/home/&lt;user&gt;/public_html</code>.</p>
+<ol class="sl-steps">
+  <li><p>Laden Sie das Projekt in Ihren Home-Ordner hoch, den übergeordneten Ordner von <code>public_html</code>.</p></li>
+  <li><p>Verschieben Sie den Inhalt von <code>public/</code> nach <code>public_html</code> und löschen Sie den leeren Ordner <code>public/</code>.</p></li>
+</ol>
+<p>Jetzt liegen <code>core/</code>, <code>config/</code>, <code>storage/</code> und <code>uploads/</code> neben <code>public_html</code>, nie darin. Die Einstiegsdateien finden das Projekt im übergeordneten Ordner ihres eigenen Ordners, deshalb darf dieser Ordner beliebig heißen.</p>
+<note kind="warn" title="Das Panel aktualisiert public_html nicht">Ein Update aus dem Panel schreibt in den Ordner <code>public/</code> des Projekts. Die Einstiegsdateien und die Themes in <code>public_html</code> bleiben alt. Nehmen Sie bei Apache oder LiteSpeed Variante 2. Andernfalls <a href="/upgrade.html#update-by-hand">aktualisieren Sie von Hand</a> und legen den Inhalt von <code>public/</code> in <code>public_html</code>.</note>
+
+<h2 id="permissions">Zugriffsrechte</h2>
+<p>PHP legt Dateien in drei Ordnern an: <code>config/</code>, <code>storage/</code> und <code>uploads/</code>. Es reicht nicht, die Dateien darin beschreibbar zu machen. Eine Version enthält keine <code>config/db.php</code>, und jedes Speichern der Einstellungen ersetzt eine Datei über eine temporäre Datei.</p>
+<p>Bei den meisten Shared-Hosting-Angeboten läuft PHP unter Ihrem eigenen Konto. Dann muss sich nichts ändern.</p>
+<p>Die Dateien wurden vielleicht unter einem anderen Konto hochgeladen als dem, unter dem PHP läuft. Dann nennt der Installer das Konto von PHP in einer fehlgeschlagenen Zeile seines Schritts <ui>Server</ui>. Machen Sie dieses Konto zum Eigentümer der Ordner, oder geben Sie ihrer Gruppe Schreibrechte:</p>
+<sample lang="bash"># Make the account of PHP the owner
+chown -R <php-account> config/ storage/ uploads/
+
+# Or, when that account is in the group of the folders
+chmod -R 775 config/ storage/ uploads/</sample>
+<p>Der Dateimanager eines Hosting-Panels kann das meist auch ohne Kommandozeile.</p>
+<note kind="warn" title="777 vermeiden">Nutzen Sie <code>777</code> nur, wenn der Hoster keinen anderen Weg lässt. Damit darf jedes Konto auf dem Server in diese Ordner schreiben.</note>
+
+<h2>Das Ergebnis prüfen</h2>
+<p>Öffnen Sie Ihre Website im Browser und hängen Sie <code>/config/db.php</code> an ihre Adresse an. Sie müssen die Seite „Nicht gefunden“ sehen, nie einen Download oder eine leere Seite.</p>
+<p>Die Website prüft das auch selbst. Das Projekt und die Ordner <code>config/</code>, <code>storage/</code>, <code>uploads/</code> und <code>admin/info/</code> enthalten eine Datei <code>check.txt</code> mit zufälligem Text. Einmal pro Stunde ruft der Scheduler-Job <code>selfcheck</code> jede davon über das Web ab. Liefert der Server eine davon aus, zeigt die Startseite des Panels eine Warnung mit ihrer Adresse.</p>
+<p>Das letzte Ergebnis mit Datum steht auf dem ersten Reiter von <ui>Security</ui>. <a href="/security.html">Mehr über die Sicherheitseinstellungen</a></p>

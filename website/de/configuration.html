@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS Einstellungen: Website, SEO, Sprache und Cache</title>
+<meta name="description" content="Einstellungen von SLAED CMS: Name und Adresse der Website, SEO und Weiterleitungen, Sprachen und GeoIP, Zensur, Ersetzungen, Cache und Editoren.">
+<link rel="canonical" href="https://slaed.de/configuration.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/configuration.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/configuration.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/configuration.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Einstellungen">
+<meta property="og:description" content="Einstellungen von SLAED CMS: Name und Adresse der Website, SEO und Weiterleitungen, Sprachen und GeoIP, Zensur, Ersetzungen, Cache und Editoren.">
+<meta property="og:url" content="https://slaed.de/configuration.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-panel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Adminpanel">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Einstellungen","image":"https://slaed.de/assets/img/social-panel.jpg","description":"Einstellungen von SLAED CMS: Name und Adresse der Website, SEO und Weiterleitungen, Sprachen und GeoIP, Zensur, Ersetzungen, Cache und Editoren.","url":"https://slaed.de/configuration.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Adminpanel","item":"https://slaed.de/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Einstellungen"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/configuration.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Adminpanel</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html" aria-current="page">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/configuration.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li><a href="/admin-guide.html">Adminpanel</a></li>
+            <li aria-current="page">Einstellungen</li>
+          </ol>
+        </nav>
+        <h1>Einstellungen</h1>
+        <p class="sl-lead">Der Bereich Einstellungen enthält die Grundkonfiguration der Website und des Panels: Name und Adresse, Suchmaschinen, Sprachen, Cache und Editoren.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Adminpanel</span></li>
+          <li><span class="sl-pill">7 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+          <li><a class="sl-pill" href="/administrators.html#permissions" title="Der Bereich steht einem Administrator mit vollem Zugriff offen">Nur mit vollem Zugriff</a></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="9">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 09</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#how-the-section-works" data-part="1">So funktioniert der Bereich</a>
+            </li>
+            <li><a href="#general" data-part="2">Allgemein</a>
+              <ol>
+                <li><a href="#site" data-part="2">Website</a></li>
+                <li><a href="#appearance" data-part="2">Erscheinungsbild</a></li>
+                <li><a href="#sessions-and-cookies" data-part="2">Sitzungen und Cookies</a></li>
+                <li><a href="#lists-and-live-blocks" data-part="2">Listen und Live-Blöcke</a></li>
+                <li><a href="#panel" data-part="2">Panel</a></li>
+                <li><a href="#debugging" data-part="2">Debugging</a></li>
+              </ol>
+            </li>
+            <li><a href="#seo" data-part="3">SEO</a>
+              <ol>
+                <li><a href="#titles-and-description" data-part="3">Titel und Beschreibung</a></li>
+                <li><a href="#redirects" data-part="3">Weiterleitungen</a></li>
+                <li><a href="#markup" data-part="3">Auszeichnung</a></li>
+              </ol>
+            </li>
+            <li><a href="#localization" data-part="4">Lokalisierung</a>
+              <ol>
+                <li><a href="#language" data-part="4">Sprache</a></li>
+                <li><a href="#geoip" data-part="4">GeoIP</a></li>
+              </ol>
+            </li>
+            <li><a href="#censorship" data-part="5">Zensur</a>
+            </li>
+            <li><a href="#replacements" data-part="6">Ersetzungen</a>
+            </li>
+            <li><a href="#optimization" data-part="7">Optimierung</a>
+            </li>
+            <li><a href="#recovery" data-part="8">Wiederherstellung</a>
+            </li>
+            <li><a href="#editors" data-part="9">Inhaltseditoren</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="how-the-section-works"><span>So funktioniert der Bereich</span><a class="sl-anchor" href="#how-the-section-works" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Einstellungen verteilen sich auf Reiter: <span class="sl-ui"><span>Generelle</span></span>, <span class="sl-ui"><span>SEO</span></span>, <span class="sl-ui"><span>Lokalisierung</span></span>, <span class="sl-ui"><span>Zensur</span></span> und <span class="sl-ui"><span>Optimierung</span></span>. Eine einzige Schaltfläche <span class="sl-ui"><span>Speichern</span></span> unten speichert alle. <span class="sl-ui"><span>Ersetzungen</span></span> ist eine eigene Seite mit eigenem Formular.</p>
+<ul>
+  <li><b>Eine Einstellung finden.</b> Das Feld <span class="sl-ui"><span>Einstellung finden</span></span> in der Kopfzeile durchsucht die Namen aller Felder. Ein Treffer öffnet seinen Reiter und setzt den Cursor in das Feld. Die Taste <kbd>/</kbd> springt in das Suchfeld.</li>
+  <li><b>Prüfungen.</b> Ein falscher Wert verhindert das Speichern. Eine Übersicht oben verlinkt jedes falsche Feld, auch auf anderen Reitern. Ein Punkt markiert einen Reiter mit Änderungen.</li>
+  <li><b>Die Rückmeldung.</b> Nach erfolgreichem Speichern erscheint <span class="sl-ui"><span>Die Änderungen wurden erfolgreich gespeichert.</span></span>, und derselbe Reiter öffnet sich.</li>
+</ul>
+<p>Die Einstellungen für ausgehende E-Mails stehen unter <span class="sl-ui"><span>Mail</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-right"></use></svg><span>Transport</span></span>. <a href="/mail.html">Mail-Einstellungen</a></p>
+
+<h2 id="general"><span>Allgemein</span><a class="sl-anchor" href="#general" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<h3 id="site"><span>Website</span><a class="sl-anchor" href="#site" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<div class="sl-table" data-name="Website"><table>
+  <thead><tr><th>Feld</th><th>Was es festlegt</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Name der Webseite</span></span></td><td>Der Name der Website. Pflichtfeld, bis zu 255 Zeichen.</td></tr>
+    <tr><td><span class="sl-ui"><span>URL der Seite</span></span></td><td>Die vollständige Adresse mit Schema, etwa <code>https://example.com</code>. Lesen Sie vor einer Änderung <a href="/moving.html#domain">Domain wechseln</a>.</td></tr>
+    <tr><td><span class="sl-ui"><span>Beschreibung</span></span></td><td>Eine kurze Zeile über die Website. Pflichtfeld. Der Titel der Startseite zeigt sie, wenn sie höchstens 60 Zeichen lang ist. Auch der RSS-Feed zeigt sie.</td></tr>
+    <tr><td><span class="sl-ui"><span>E-Mail des Administrators</span></span></td><td>Der Absender der E-Mails der Website. Sicherheitshinweise gehen an diese Adresse.</td></tr>
+    <tr><td><span class="sl-ui"><span>Modul auf der Hauptseite</span></span></td><td>Was die Startseite zeigt. Sind mehrere markiert, zeigt sie zufällig eines davon, das dem Besucher offensteht.</td></tr>
+    <tr><td><span class="sl-ui"><span>Globale Systemzeit</span></span></td><td>Die Zeitzone. Website und Panel zeigen Datum und Uhrzeit in dieser Zone.</td></tr>
+    <tr><td><span class="sl-ui"><span>Website für Wartungsarbeiten schließen?</span></span></td><td>Der Wartungsmodus. Besucher sehen eine Meldung und den Code 503. Ein angemeldeter Administrator sieht die Website wie gewohnt.</td></tr>
+  </tbody>
+</table></div>
+<h3 id="appearance"><span>Erscheinungsbild</span><a class="sl-anchor" href="#appearance" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><span class="sl-ui"><span>Seiten Design</span></span> ist das Theme der Website aus dem Ordner <code>public/templates/</code>.</li>
+  <li>Das Logo der Website ist eine Datei aus dem Ordner <code>images/logos/</code> des Themes.</li>
+  <li><span class="sl-ui"><span>Benutzer-Editor</span></span> ist der Texteditor für Besucher und Benutzer. Jeder Administrator wählt einen eigenen Editor. <a href="#editors">Editoren</a></li>
+  <li><span class="sl-ui"><span>Syntax Code Hervorhebung</span></span> legt fest, wie Codeblöcke in Texten eingefärbt werden.</li>
+</ul>
+<h3 id="sessions-and-cookies"><span>Sitzungen und Cookies</span><a class="sl-anchor" href="#sessions-and-cookies" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Hier stehen die Namen der Cookies für Benutzer und der Sitzungen für Administratoren. Dazu kommen die Lebensdauer des Anmelde-Cookies in Tagen und die Zeit, in der ein Besucher als online gilt. Ist <span class="sl-ui"><span>Sitzungen der Besucher aktivieren?</span></span> eingeschaltet, zählt der Benutzerblock die Besucher online.</p>
+<h3 id="lists-and-live-blocks"><span>Listen und Live-Blöcke</span><a class="sl-anchor" href="#lists-and-live-blocks" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Vier Zahlen bestimmen die Seiten aller Listen:</p>
+<ul>
+  <li>Zeilen auf einer Seite der Website, Standard 15;</li>
+  <li>Seitenzahlen in der Seitennavigation der Website, Standard 8;</li>
+  <li>Zeilen auf einer Seite des Panels, Standard 50;</li>
+  <li>Seitenzahlen in der Seitennavigation des Panels, Standard 10.</li>
+</ul>
+<p>Ein Modul oder ein Inhaltstyp kann für die Website eine eigene Zahl von Zeilen festlegen. Drei Intervalle bestimmen, wie oft sich die Live-Teile aktualisieren:</p>
+<div class="sl-table" data-name="Listen und Live-Blöcke"><table>
+  <thead><tr><th>Intervall</th><th>Standard</th><th>Was sich aktualisiert</th></tr></thead>
+  <tbody>
+    <tr><td>Live-Blöcke der Website</td><td>10 s</td><td>Die Blöcke für Benutzer und Umfragen. 0 schaltet die Aktualisierung ab.</td></tr>
+    <tr><td>Live-Blöcke des Panels</td><td>10 s</td><td><span class="sl-ui"><span>Systemzustand</span></span> auf der Startseite, Monitoring und Statistik.</td></tr>
+    <tr><td>Benachrichtigungen</td><td>60 s</td><td>Die Glocke, die Warteschlangen und der Zähler der privaten Nachrichten.</td></tr>
+  </tbody>
+</table></div>
+<h3 id="panel"><span>Panel</span><a class="sl-anchor" href="#panel" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><span class="sl-ui"><span>Notizen des Administrators</span></span> ist ein Notizblock, den alle Administratoren auf der Startseite des Panels sehen.</li>
+  <li>Ein Link zu einem Dienst, der IP-Adressen prüft. Jede IP in den Listen wird zu einem Link auf diesen Dienst.</li>
+  <li>Ist <span class="sl-ui"><span>Editor für die Hilfeseiten aktivieren?</span></span> eingeschaltet, bearbeitet ein Administrator mit vollem Zugriff die Hilfe eines Bereichs auf dessen Reiter <span class="sl-ui"><span>Hilfe</span></span>.</li>
+</ul>
+<h3 id="debugging"><span>Debugging</span><a class="sl-anchor" href="#debugging" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li>Das Debug-Panel zeigt die Leistung, die Daten der Anfrage und die Datenbankabfragen. Wählen Sie, wer es sieht: alle Besucher oder nur Administratoren.</li>
+  <li><span class="sl-ui"><span>Geschwindigkeit der Seitengenerierung anzeigen?</span></span> ergänzt in der Fußzeile die Zeit der Seite und die Zahl der Abfragen.</li>
+  <li><span class="sl-ui"><span>Entwicklermodus?</span></span> macht jede Änderung an einem Stil oder Skript sofort sichtbar. Lassen Sie ihn auf einer Live-Website ausgeschaltet.</li>
+</ul>
+
+<h2 id="seo"><span>SEO</span><a class="sl-anchor" href="#seo" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<h3 id="titles-and-description"><span>Titel und Beschreibung</span><a class="sl-anchor" href="#titles-and-description" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><span class="sl-ui"><span>Trennzeichen zwischen Namen und Überschriften</span></span>, etwa <code>-</code> oder <code>|</code>.</li>
+  <li><span class="sl-ui"><span>Lange Titel verwenden?</span></span> Eingeschaltet enthält der Titel einer Seite den Beitrag, die Kategorie, das Modul und den Namen der Website. Ausgeschaltet nur den Namen der Seite.</li>
+</ul>
+<p>Lesbare Adressen und kanonische Links brauchen keine Einstellungen. Jede Seite hat eine Adresse, und jede andere Form davon antwortet mit einer Weiterleitung 301. Seiten einer Suche antworten mit <code>noindex, follow</code>.</p>
+<h3 id="redirects"><span>Weiterleitungen</span><a class="sl-anchor" href="#redirects" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><span class="sl-ui"><span>Immer HTTPS verwenden (von http umleiten)?</span></span> leitet jede Anfrage über <code>http</code> auf <code>https</code> um. Die Option versteht den Header <code>X-Forwarded-Proto</code> eines Proxys.</li>
+  <li><span class="sl-ui"><span>Einheitliche Domain (www auf Haupt umleiten)?</span></span> leitet jeden anderen Host auf den Host aus <span class="sl-ui"><span>URL der Seite</span></span> um, zum Beispiel <code>www.example.com</code> auf <code>example.com</code>.</li>
+</ul>
+<p>Beide Weiterleitungen erledigt die Website selbst. Sie brauchen keine Regeln in <code>.htaccess</code> oder nginx. Nach der Installation sind beide ausgeschaltet.</p>
+<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">HTTPS erst einschalten, wenn es funktioniert</p><p>Ohne funktionierendes Zertifikat öffnen sich Website und Panel nicht mehr. Jede Anfrage geht dann an <code>https</code>.</p></div></div>
+<h3 id="markup"><span>Auszeichnung</span><a class="sl-anchor" href="#markup" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><span class="sl-ui"><span>Open Graph aktivieren?</span></span> ergänzt die Tags für Vorschaukarten in sozialen Netzwerken: Name der Website, Sprache, Titel, Beschreibung, Bild, Typ und Adresse.</li>
+  <li><span class="sl-ui"><span>Open Graph Vorlage</span></span> ergänzt eigene Tags <code>&lt;meta property="og:…"&gt;</code> oder ersetzt Standard-Tags.</li>
+  <li><span class="sl-ui"><span>Schema.org aktivieren?</span></span> ergänzt strukturierte Daten für Suchmaschinen: die Seite, auf der Startseite die Website und den Pfad zur Seite.</li>
+  <li>Das Schema.org-Template ergänzt eigene Objekte in Blöcken <code>&lt;script type="application/ld+json"&gt;</code>.</li>
+</ul>
+<p>Beide Templates nehmen Platzhalter wie <code>[site]</code>, <code>[title]</code>, <code>[desc]</code>, <code>[img]</code> und <code>[url]</code> an. Die vollständige Liste steht unter jedem Feld. Ein Template mit unbekanntem Platzhalter wird nicht gespeichert.</p>
+
+<h2 id="localization"><span>Lokalisierung</span><a class="sl-anchor" href="#localization" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<h3 id="language"><span>Sprache</span><a class="sl-anchor" href="#language" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><span class="sl-ui"><span>Standardsprache</span></span> ist die Hauptsprache.</li>
+  <li><span class="sl-ui"><span>Mehrsprachigkeit aktivieren?</span></span> lässt Besucher die Sprache wechseln. Ein Beitrag mit festgelegter Sprache erscheint nur in dieser Sprache. Die Texte der Oberfläche ändern Sie im <a href="/language-editor.html">Spracheditor</a>.</li>
+  <li><span class="sl-ui"><span>Flaggen statt Auswahlliste anzeigen?</span></span></li>
+  <li>Die automatische Sprachwahl schickt einen Erstbesucher in die Sprache seines Landes. Sie braucht die Ländererkennung weiter unten. Suchbots werden nie umgeleitet.</li>
+</ul>
+<h3 id="geoip"><span>GeoIP</span><a class="sl-anchor" href="#geoip" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Die Website ermittelt das Land eines Besuchers aus lokalen MaxMind-Datenbanken in <code>storage/geoip/</code>. Sie sendet keine Anfragen an andere Server.</p>
+<ul>
+  <li><span class="sl-ui"><span>Land des Besuchers per IP erkennen?</span></span> ist der Hauptschalter. Davon hängen die Flaggen in den Listen, die automatische Sprachwahl und die Länder in der Statistik ab.</li>
+  <li>Eine Test-IP zeigt, was die Datenbanken über eine Adresse wissen.</li>
+</ul>
+<p>Die Website speichert vollständige IP-Adressen, und keine Einstellung von GeoIP verbirgt oder kürzt sie. Sie liegen in den Protokollen und bei Konten, Sitzungen, Anmeldungen, Beiträgen, Kommentaren, Forennachrichten, privaten Nachrichten, Umfragestimmen und Bewertungen von Gästen.</p>
+
+<h2 id="censorship"><span>Zensur</span><a class="sl-anchor" href="#censorship" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Zensur ersetzt verbotene Wörter in den Texten von Besuchern und Benutzern. Texte von Administratoren bleiben unverändert.</p>
+<ul>
+  <li><span class="sl-ui"><span>Zensurmodus</span></span> schaltet den Filter ein oder aus.</li>
+  <li>Die Ersetzung, etwa <code>***</code>, bis zu 10 Zeichen.</li>
+  <li><span class="sl-ui"><span>Verbotene Wörter</span></span>, durch Kommas ohne Leerzeichen getrennt.</li>
+</ul>
+<p>Ein Wort wird auch innerhalb anderer Wörter ersetzt. Lateinische Buchstaben passen unabhängig von Groß- und Kleinschreibung. Kyrillische Buchstaben passen nur in derselben Schreibung, tragen Sie also beide Formen ein.</p>
+
+<h2 id="replacements"><span>Ersetzungen</span><a class="sl-anchor" href="#replacements" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Regeln, die beim Anzeigen der Seite ein Wort im Text durch einen anderen Text oder HTML ersetzen, zum Beispiel durch einen Link. Jeder Inhaltstyp hat eigene Regeln, bis zu 50. Sie gelten für die Texte des Typs, seine Kommentare und seine Textfelder.</p>
+<ul>
+  <li><b>Wort</b> ist das, was gesucht wird. Ein Punkt steht für ein beliebiges Zeichen. Das Wort behält nur Buchstaben, Ziffern, Leerzeichen und die Zeichen <code>% &amp; / . : ; _ - =</code>. Alle anderen entfernt das Speichern.</li>
+  <li><b>Inhalt</b> ist der Text oder das HTML, das an seine Stelle tritt. Lassen Sie ihn nie leer.</li>
+</ul>
+<p>Das Zeichen <code>|</code> trennt die Regeln und wird deshalb in beiden Feldern abgelehnt. Die Regeln laufen von oben nach unten, und jede Regel sieht das Ergebnis der vorherigen.</p>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Regeln fügen HTML ohne Prüfung ein</p><p>Deshalb ist die Seite nur für einen Administrator mit vollem Zugriff offen. Eine Regel greift auch innerhalb anderer Wörter: <code>paid</code> ersetzt einen Teil von <code>unpaid</code>.</p></div></div>
+
+<h2 id="optimization"><span>Optimierung</span><a class="sl-anchor" href="#optimization" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Das Fenster <span class="sl-ui"><span>Cache</span></span> zeigt, wie viele Dateien der Cache enthält und wie groß sie sind.</p>
+<ul>
+  <li><span class="sl-ui"><span>Geparste Inhalte zwischenspeichern?</span></span> speichert das fertige HTML langer Texte. Ändern sich Text oder Einstellungen, wird die alte Kopie von selbst nicht mehr verwendet.</li>
+  <li><span class="sl-ui"><span>Leeren</span></span> löscht alle Dateien des Caches auf einmal. Die Website erstellt sie bei den nächsten Anfragen neu. Speichern Sie vorher Ihre Änderungen im Formular.</li>
+  <li>Der Scheduler-Job <code>cachegc</code> löscht Cache-Dateien, die älter als einen Tag sind, standardmäßig um 03:45 Uhr.</li>
+</ul>
+<p>Das Fenster <span class="sl-ui"><span>Stile und Skripte</span></span> listet die Stile und Skripte der Website, durch Kommas getrennt. <code>[theme]</code> steht für das aktuelle Theme.</p>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Kommas statt Zeilenumbrüchen</p><p>Ein Zeilenumbruch statt eines Kommas verbindet zwei Einträge zu einem. Ein Eintrag ohne passende Datei wird ohne Warnung übersprungen.</p></div></div>
+
+<h2 id="recovery"><span>Wiederherstellung</span><a class="sl-anchor" href="#recovery" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Einstellungen werden in mehreren Schritten gespeichert. Bricht ein Speichervorgang ab, warnt der Bereich: <span class="sl-ui"><span>Ein Konfigurationsvorgang wurde unterbrochen. Neue Konfigurationsspeicherungen werden bis zur Wiederherstellung abgelehnt.</span></span> Bis dahin speichert kein Formular mit Einstellungen.</p>
+<p>Öffnen Sie den Reiter <span class="sl-ui"><span>Wiederherstellung</span></span> und klicken Sie auf <span class="sl-ui"><span>Konfiguration wiederherstellen</span></span>. Die Website setzt die Dateien entweder auf den Stand vor dem Vorgang zurück oder schließt ihn ab. Kann sie das nicht entscheiden, nennt der Reiter den Grund. Prüfen Sie dann die Dateien in <code>storage/backup/config</code> von Hand.</p>
+
+<h2 id="editors"><span>Inhaltseditoren</span><a class="sl-anchor" href="#editors" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Den Editor der Benutzer legen Sie unter <span class="sl-ui"><span>Generelle</span></span> fest. Jeder Administrator wählt einen Editor in seinem Profil unter <span class="sl-ui"><span>Administration</span></span> oder in den <span class="sl-ui"><span>Optionen</span></span> des Panels. Die Wahl gilt in jedem Modul. Nach der Installation schreiben Benutzer in TOAST UI und Administratoren in Plain Plus.</p>
+<div class="sl-table" data-name="Inhaltseditoren"><table>
+  <thead><tr><th>Editor</th><th>Wer</th><th>Speichert</th></tr></thead>
+  <tbody>
+    <tr><td>Plain Plus</td><td>Benutzer und Administratoren</td><td>Markdown. HTML erscheint als Text.</td></tr>
+    <tr><td>TOAST UI</td><td>Benutzer und Administratoren</td><td>Markdown, geschrieben im Markdown-Modus oder im visuellen Modus</td></tr>
+    <tr><td>CodeMirror</td><td>Benutzer und Administratoren</td><td>Markdown mit Hervorhebung und Suche</td></tr>
+    <tr><td>TinyMCE</td><td>Nur Administratoren</td><td>Fertiges HTML</td></tr>
+    <tr><td>CKEditor</td><td>Nur Administratoren</td><td>Fertiges HTML</td></tr>
+  </tbody>
+</table></div>
+<p>Ein Wechsel des Editors betrifft nur neue Speichervorgänge. Gespeicherte Texte erscheinen weiterhin korrekt, denn jeder Text läuft durch denselben Parser. Die Schnellbearbeitung auf den Seiten der Website nutzt immer den Editor der Benutzer. <a href="/writing.html">Schreiben mit Markdown</a></p>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/admin-guide.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg></span><span class="sl-card-title">Panel-Grundlagen</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/site-builder.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-bricks"></use></svg></span><span class="sl-card-title">Website-Baukasten</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/configuration.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

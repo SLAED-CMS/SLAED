@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS Module: Bereiche einschalten, Zugriff festlegen</title>
+<meta name="description" content="Module einer Website mit SLAED CMS verwalten: ein- und ausschalten, Zugriff festlegen, Blöcke und Icons wählen, ein Modul aus einem Ordner installieren.">
+<link rel="canonical" href="https://slaed.de/modules.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/modules.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/modules.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/modules.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Module">
+<meta property="og:description" content="Module einer Website mit SLAED CMS verwalten: ein- und ausschalten, Zugriff festlegen, Blöcke und Icons wählen, ein Modul aus einem Ordner installieren.">
+<meta property="og:url" content="https://slaed.de/modules.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-panel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Adminpanel">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Module","image":"https://slaed.de/assets/img/social-panel.jpg","description":"Module einer Website mit SLAED CMS verwalten: ein- und ausschalten, Zugriff festlegen, Blöcke und Icons wählen, ein Modul aus einem Ordner installieren.","url":"https://slaed.de/modules.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Adminpanel","item":"https://slaed.de/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Module"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/modules.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Adminpanel</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html" aria-current="page">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/modules.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li><a href="/admin-guide.html">Adminpanel</a></li>
+            <li aria-current="page">Module</li>
+          </ol>
+        </nav>
+        <h1>Module</h1>
+        <p class="sl-lead">Ein Modul ist ein Teil der Website, etwa das Forum, die Suche oder das Kontaktformular. Der Bereich Module schaltet sie ein und aus und bestimmt, wer sie öffnen darf.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Adminpanel</span></li>
+          <li><span class="sl-pill">6 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+          <li><a class="sl-pill" href="/administrators.html#permissions" title="Der Bereich steht einem Administrator mit vollem Zugriff offen">Nur mit vollem Zugriff</a></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="6">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 06</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#the-list-of-modules" data-part="1">Die Liste der Module</a>
+            </li>
+            <li><a href="#install-a-module" data-part="2">Modul installieren</a>
+              <ol>
+                <li><a href="#tables-of-a-module" data-part="2">Tabellen eines Moduls</a></li>
+              </ol>
+            </li>
+            <li><a href="#settings-of-a-module" data-part="3">Einstellungen eines Moduls</a>
+            </li>
+            <li><a href="#what-a-visitor-sees" data-part="4">Was ein Besucher sieht</a>
+            </li>
+            <li><a href="#the-module-of-the-home-page" data-part="5">Das Modul der Startseite</a>
+            </li>
+            <li><a href="#modules-of-a-release" data-part="6">Mitgelieferte Module</a>
+              <ol>
+                <li><a href="#recommend" data-part="6">Seite empfehlen</a></li>
+                <li><a href="#presentation" data-part="6">Präsentation</a></li>
+              </ol>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="the-list-of-modules"><span>Die Liste der Module</span><a class="sl-anchor" href="#the-list-of-modules" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Reiter „Home“ listet alle Module der Website. Der Filter <span class="sl-ui"><span>Typ</span></span> zeigt <span class="sl-ui"><span>Alle</span></span>, nur die Module der Website oder nur die Bereiche des Panels.</p>
+<div class="sl-table" data-name="Die Liste der Module"><table>
+  <thead><tr><th>Spalte</th><th>Was sie zeigt</th></tr></thead>
+  <tbody>
+    <tr><td>Name</td><td>Der Titel des Moduls mit einem Icon seiner Art.</td></tr>
+    <tr><td>Modul</td><td>Der Systemname, also der Name seines Ordners.</td></tr>
+    <tr><td>Zugriff</td><td>Wer das Modul sieht: <span class="sl-ui"><span>Alle Besucher</span></span>, <span class="sl-ui"><span>Nur angemeldete Benutzer</span></span> oder <span class="sl-ui"><span>Nur Administratoren</span></span>.</td></tr>
+    <tr><td>Gruppe</td><td>Die Benutzergruppe, für die das Modul offen ist, falls es eine gibt.</td></tr>
+    <tr><td><span class="sl-ui"><span>Status</span></span></td><td>Ein oder aus.</td></tr>
+  </tbody>
+</table></div>
+<p>Das Menü <b>…</b> einer Zeile schaltet ein Modul ein oder aus. Die Änderung wirkt nach 10 Sekunden, und <span class="sl-ui"><span>Rückgängig</span></span> nimmt sie zurück. Derselbe Schalter steht im Menü jedes Bereichs im Panel.</p>
+<p>Ein ausgeschalteter Bereich des Panels verschwindet von der Startseite des Panels, aus dem Seitenmenü, dem schwebenden Menü und dem Schnellzugriff. Ein Administrator mit vollem Zugriff öffnet ihn weiterhin über seine Adresse und schaltet ihn in dieser Liste wieder ein. Der Bereich <span class="sl-ui"><span>Module</span></span> hat keinen Schalter.</p>
+
+<h2 id="install-a-module"><span>Modul installieren</span><a class="sl-anchor" href="#install-a-module" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Kopieren Sie den Ordner des Moduls auf dem Server nach <code>modules/</code>. Öffnen Sie dann <span class="sl-ui"><span>Module</span></span>. Der Bereich findet den neuen Ordner und meldet <span class="sl-ui"><span>Neue Module gefunden</span></span>.</p>
+<ul>
+  <li>Ein Modul der Website wird ausgeschaltet hinzugefügt. Schalten Sie es ein, wenn es bereit ist.</li>
+  <li>Ein Bereich des Panels wird eingeschaltet hinzugefügt.</li>
+  <li>Ein Ordner, der auf dem Server fehlt, verschwindet mit seinen Einstellungen aus der Liste: <span class="sl-ui"><span>Module gelöscht</span></span>.</li>
+  <li><span class="sl-ui"><span>Doppelte Module gefunden</span></span> bedeutet, dass ein Bereich des Panels und ein Modul denselben Namen haben. Benennen Sie eines davon um.</li>
+</ul>
+<h3 id="tables-of-a-module"><span>Tabellen eines Moduls</span><a class="sl-anchor" href="#tables-of-a-module" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Viele Module speichern ihre Daten in eigenen Tabellen. Drei Aktionen im Menü <b>…</b> verwalten sie:</p>
+<ul>
+  <li><span class="sl-ui"><span>Datenbanktabellen installieren</span></span> legt die Tabellen an. Die Aktion erscheint, solange das Modul keine Tabellen hat.</li>
+  <li><span class="sl-ui"><span>Datenbanktabellen löschen</span></span> löscht die Tabellen mit allen Daten. Das lässt sich nicht rückgängig machen.</li>
+  <li><span class="sl-ui"><span>Datenbanktabellen aktualisieren</span></span> aktualisiert ihre Struktur, wenn das Modul <code>sql/update.sql</code> mitbringt.</li>
+</ul>
+<p>Jede Aktion fragt zuerst nach und meldet dann jede Tabelle mit <code>OK</code> oder einem Fehler. Solange die Tabellen fehlen, zeigt der Bereich des Moduls im Panel nur einen Hinweis, sie zu installieren.</p>
+
+<h2 id="settings-of-a-module"><span>Einstellungen eines Moduls</span><a class="sl-anchor" href="#settings-of-a-module" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Öffnen Sie das Menü <b>…</b> eines Moduls und wählen Sie <span class="sl-ui"><span>Volle Bearbeitung</span></span>.</p>
+<div class="sl-table" data-name="Einstellungen eines Moduls"><table>
+  <thead><tr><th>Feld</th><th>Was es festlegt</th></tr></thead>
+  <tbody>
+    <tr><td>Sprache</td><td>Die Sprachkonstante des Titels, etwa <code>_NEWS</code>. Menü und Navigation zeigen ihren Text.</td></tr>
+    <tr><td><span class="sl-ui"><span>Icon</span></span></td><td>Ein Icon aus Bootstrap Icons. <span class="sl-ui"><span>Icon auswählen</span></span> öffnet ein Fenster mit Suche.</td></tr>
+    <tr><td><span class="sl-ui"><span>Status</span></span></td><td>Ein oder aus. Die Adresse eines ausgeschalteten Moduls antwortet Besuchern mit 404. Administratoren mit Rechten darauf öffnen es weiterhin.</td></tr>
+    <tr><td><span class="sl-ui"><span>Wer kann es anschauen?</span></span></td><td>Alle Besucher, nur Benutzer oder nur Administratoren. Ein Gast sieht anstelle eines Moduls für Benutzer eine Einladung zur Registrierung.</td></tr>
+    <tr><td><span class="sl-ui"><span>Benutzergruppe</span></span></td><td>Beschränkt ein Modul für Benutzer auf eine einzige Gruppe. Eine Sondergruppe lässt ihre Mitglieder ein, eine Gruppe nach Punkten jeden Benutzer mit mindestens ihren Punkten und mehr als 0.</td></tr>
+    <tr><td><span class="sl-ui"><span>Seitenblöcke</span></span>, <span class="sl-ui"><span>Mittlere Blöcke</span></span></td><td>Welche Blöcke die Seiten des Moduls zeigen, zum Beispiel <span class="sl-ui"><span>Links und rechts</span></span> oder keine.</td></tr>
+    <tr><td><span class="sl-ui"><span>Im Modulblock sichtbar?</span></span></td><td>Ob der Modulblock der Website auf das Modul verlinkt.</td></tr>
+  </tbody>
+</table></div>
+<p>Klicken Sie auf <span class="sl-ui"><span>Speichern</span></span>. Die Liste öffnet sich wieder mit demselben Filter.</p>
+<div class="sl-note" data-kind="info"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Wo die Einstellungen liegen</p><p>Die Liste der Module und ihre Einstellungen liegen in der Datei <code>config/modules.php</code>, nicht in der Datenbank. PHP muss diese Datei schreiben können.</p></div></div>
+
+<h2 id="what-a-visitor-sees"><span>Was ein Besucher sieht</span><a class="sl-anchor" href="#what-a-visitor-sees" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Was ein Besucher sieht"><table>
+  <thead><tr><th>Fall</th><th>Antwort</th></tr></thead>
+  <tbody>
+    <tr><td>Das Modul ist ausgeschaltet</td><td>404</td></tr>
+    <tr><td><span class="sl-ui"><span>Nur Administratoren</span></span></td><td>403 mit <span class="sl-ui"><span>Es tut uns leid, aber dieser Bereich ist unseren Administratoren vorbehalten.</span></span></td></tr>
+    <tr><td><span class="sl-ui"><span>Nur angemeldete Benutzer</span></span>, ein Gast</td><td>403 mit einer Einladung zur Registrierung und Anmeldung</td></tr>
+    <tr><td><span class="sl-ui"><span>Nur angemeldete Benutzer</span></span>, ein Benutzer außerhalb der Gruppe</td><td>403 mit dem Namen der Gruppe, für die das Modul offen ist</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Eine Seite mit 403 trägt den Titel <span class="sl-ui"><span>Zugriff verweigert</span></span>.</li>
+  <li>Ein Administrator mit vollem Zugriff oder mit Rechten auf das Modul öffnet es in jedem Fall.</li>
+  <li>Der Modulblock verlinkt ein Modul für Benutzer auch für Gäste. Ein Modul für Administratoren erscheint dort nur für sie.</li>
+</ul>
+
+<h2 id="the-module-of-the-home-page"><span>Das Modul der Startseite</span><a class="sl-anchor" href="#the-module-of-the-home-page" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Startseite zeigt ein Modul oder einen Inhaltstyp. Wählen Sie ihn unter <span class="sl-ui"><span>Modul auf der Hauptseite</span></span> in den <a href="/configuration.html#general">Einstellungen</a>.</p>
+<ul>
+  <li>Sind mehrere gewählt, zeigt jeder Besuch zufällig eines davon, und zwar unter denen, die der Besucher öffnen darf.</li>
+  <li>Darf der Besucher keines davon öffnen, antwortet das erste wie unter seiner eigenen Adresse. Ein ausgeschaltetes Modul ergibt 404, ein für den Besucher gesperrtes Modul 403.</li>
+</ul>
+<p>Im <a href="/site-builder.html">Website-Baukasten</a> enthält die Startseite den Abschnitt <span class="sl-ui"><span>Inhalt des Moduls</span></span>. Sein Feld <span class="sl-ui"><span>Modul</span></span> bestimmt, was dort steht:</p>
+<ul>
+  <li><span class="sl-ui"><span>Home</span></span> übernimmt das Modul aus <span class="sl-ui"><span>Modul auf der Hauptseite</span></span>.</li>
+  <li>Ein Modul oder ein Inhaltstyp aus der Liste steht stattdessen dort.</li>
+  <li>Ohne diesen Abschnitt zeigt die Startseite nur ihre übrigen Abschnitte.</li>
+</ul>
+
+<h2 id="modules-of-a-release"><span>Mitgelieferte Module</span><a class="sl-anchor" href="#modules-of-a-release" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Eine neue Website hat elf Module. Alle sind eingeschaltet und für alle Besucher offen, außer <span class="sl-ui"><span>Seite empfehlen</span></span>, das für registrierte Benutzer gedacht ist.</p>
+<div class="sl-table" data-name="Mitgelieferte Module"><table>
+  <thead><tr><th>Modul</th><th>Adresse</th><th>Blöcke</th><th>Was es tut</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/content.html">Inhalte</a>, <code>node</code></td><td>Jeder Inhaltstyp hat seine eigene, etwa <code>/news</code></td><td><code>node.php</code></td><td>Alle Inhaltstypen: Nachrichten, Seiten, Dateien, eine Galerie und mehr.</td></tr>
+    <tr><td><a href="/forum.html">Forum</a>, <code>forum</code></td><td><code>/forum</code></td><td><code>forum.php</code>, <code>center_forum.php</code></td><td>Ein Forum mit Themen, Beiträgen und Zugriffsrechten.</td></tr>
+    <tr><td><a href="/users.html">Benutzer</a>, <code>account</code></td><td><code>/account</code>, Profile unter <code>/users/</code></td><td><code>login.php</code>, <code>user_info.php</code></td><td>Registrierung, Anmeldung, Profile und das Konto eines Benutzers mit seinen <a href="/private-messages.html">privaten Nachrichten</a>.</td></tr>
+    <tr><td><a href="/site-search.html">Suche</a>, <code>search</code></td><td><code>/search</code></td><td><code>search.php</code></td><td>Die Suche der Website.</td></tr>
+    <tr><td><a href="/surveys.html">Umfragen</a>, <code>voting</code></td><td><code>/voting</code></td><td><code>voting.php</code></td><td>Umfragen auf einer eigenen Seite oder bei Beiträgen.</td></tr>
+    <tr><td><a href="/feedback.html">Kontaktaufnahme</a>, <code>contact</code></td><td><code>/contact</code></td><td>—</td><td>Ein Kontaktformular, das E-Mails an die Administration sendet.</td></tr>
+    <tr><td><a href="/rss.html">RSS-Kanäle</a>, <code>rss</code></td><td><code>/rss</code></td><td>—</td><td>Die RSS-Feeds der Website.</td></tr>
+    <tr><td><a href="/sitemap.html">Sitemap</a>, <code>sitemap</code></td><td><code>/sitemap</code></td><td>—</td><td>Die Datei <code>sitemap.xml</code> und die Seite der Sitemap.</td></tr>
+    <tr><td><a href="/users.html#top-users">Top-Benutzer</a>, <code>users</code></td><td><code>/users</code></td><td>—</td><td>Die Benutzer, geordnet nach ihren Punkten.</td></tr>
+    <tr><td><a href="#recommend">Seite empfehlen</a>, <code>recommend</code></td><td><code>/recommend</code></td><td>—</td><td>Ein Formular, um die Website einem Freund zu empfehlen.</td></tr>
+    <tr><td><a href="#presentation">Präsentation</a>, <code>presentation</code></td><td><code>/presentation</code></td><td><code>img.php</code></td><td>Eine Seite, die Ihren Besuchern SLAED CMS vorstellt.</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Die Spalte Modul der Liste zeigt den Namen des Ordners, etwa <code>account</code>.</li>
+  <li>Die Blöcke sind Dateien in <code>blocks/</code>. Platzieren Sie sie unter <a href="/blocks.html">Blöcke</a> auf Seiten.</li>
+  <li>Die Suche der Website findet das Forum, die Umfragen und die Inhaltstypen mit eingeschalteter Suche.</li>
+  <li>Top-Benutzer, Seite empfehlen und Präsentation haben keinen Bereich im Panel. Ihre Einstellungen sind ihre Zeile in dieser Liste und die gemeinsamen Einstellungen unten.</li>
+</ul>
+
+<h3 id="recommend"><span>Seite empfehlen</span><a class="sl-anchor" href="#recommend" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Das Formular <code>/recommend</code> sendet einem Freund eine E-Mail mit dem Namen und der Adresse der Website.</p>
+<ul>
+  <li>Ein Gast sieht den Link im Modulblock und auf der Seite des Moduls eine Einladung zur Registrierung.</li>
+  <li>Das Formular fragt nach <span class="sl-ui"><span>Ihr Name</span></span>, <span class="sl-ui"><span>Ihre E-Mail</span></span>, <span class="sl-ui"><span>Name des Freundes</span></span> und <span class="sl-ui"><span>E-Mail des Freundes</span></span>. Bei einem Benutzer sind die ersten beiden Felder schon ausgefüllt.</li>
+  <li>Die E-Mail läuft über die Warteschlange von <a href="/mail.html">Mail</a>. Die Antwort des Freundes geht an den Absender.</li>
+  <li>Ein Benutzer erhält für <b>Empfehlung der Website</b> die Punkte, die auf dem Reiter <a href="/user-groups.html#points">Punkte</a> stehen.</li>
+  <li>Ist das Formular für alle Besucher offen, verlangt es von Gästen das Captcha, solange <span class="sl-ui"><span>Kontakt- und Empfehlungsformulare schützen</span></span> unter <a href="/security.html#captcha">Sicherheit</a> eingeschaltet ist.</li>
+</ul>
+
+<h3 id="presentation"><span>Präsentation</span><a class="sl-anchor" href="#presentation" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Die Seite <code>/presentation</code> stellt Ihren Besuchern SLAED CMS in zwölf Szenen vor: Module, Geschwindigkeit, Schutz, Geschichte, damit gebaute Websites und mehr. Schalten Sie das Modul in der Liste aus, wenn Ihre Besucher es nicht brauchen.</p>
+<p>Viele Zahlen sind Live-Daten Ihrer Website:</p>
+<ul>
+  <li>die Besucher online und die Besuche von heute, solange <span class="sl-ui"><span>Statistik aktivieren?</span></span> unter <a href="/statistics.html">Statistik</a> eingeschaltet ist;</li>
+  <li>die Zeit, die Abfragen und der Speicher der Seite selbst;</li>
+  <li>die Versionen von PHP, der Datenbank und SLAED CMS;</li>
+  <li>die Benutzer, Kategorien, Blöcke, Beiträge und Module der Website.</li>
+</ul>
+<p>Die Szenen, die Abläufe und die Verhältnisse sind eine Vorführung, und einige davon sagen das auf der Seite. Das Diagramm über 30 Tage zeichnet die Tage vor der ersten Zählung Ihrer Website. Die Kurve der Stunden mischt Ihre Besuche mit einem typischen Tag.</p>
+<p>Auf Ihrer Website meldet die Szene <span class="sl-ui"><span>Entwicklung</span></span>, dass der Verlauf der Commits nicht verfügbar ist.</p>
+<p>Die Galerie der Websites, das Markenarchiv, die Grundsätze und die Rezensionen stammen aus <code>config/presentation.php</code> und dem Ordner <code>uploads/presentation/</code>. Bearbeiten Sie sie dort. Die Rezensionen sind auf Russisch.</p>
+<p>Der Abschnitt <span class="sl-ui"><span>Referenzen</span></span> des <a href="/site-builder.html">Website-Baukastens</a> setzt die Galerie auf eine beliebige Seite. Die Blockdatei <code>img.php</code> zeigt ihre Bilder.</p>
+
+<p>Möchten Sie ein eigenes Modul schreiben? <a href="/creating-modules.html">Module erstellen</a></p>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/blocks.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-grid-1x2"></use></svg></span><span class="sl-card-title">Blöcke</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/categories.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-folder2"></use></svg></span><span class="sl-card-title">Kategorien</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/modules.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

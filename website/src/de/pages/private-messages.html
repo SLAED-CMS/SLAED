@@ -1,0 +1,50 @@
+<!--
+title: Private Nachrichten
+nav: Private Nachrichten
+head: SLAED CMS: private Nachrichten zwischen Benutzern
+description: Mit privaten Nachrichten schreiben sich Benutzer einer Website mit SLAED CMS. Legen Sie Limits und Regeln fest und sehen Sie jede Nachricht im Panel.
+summary: Nachrichten zwischen Benutzern: Ordner und ihre Limits, Regeln für das Senden, Benachrichtigungen und die Liste im Panel.
+lead: Benutzer der Website schreiben sich private Nachrichten. Jeder Benutzer hat in seinem Profil einen Posteingang, gesendete und gespeicherte Nachrichten. Das Panel zeigt alle Nachrichten und legt die Regeln fest.
+icon: envelope
+keys: private Nachrichten, PN, pm, Direktnachrichten, Posteingang, Benutzerpost, Nachrichtensystem, Postfach Limit
+access: full
+-->
+<h2>Was Benutzer sehen</h2>
+<p>Die Seite <ui>Private messages</ui> im Profil eines Benutzers hat oben vier Kacheln: <ui>Inbox</ui>, <ui>Outgoing</ui>, <ui>Saved</ui> und <ui>Write</ui>. Ein Ring an jedem Ordner zeigt, wie voll er ist, etwa „240 von 250“. Ein Ordner ohne Limit zeigt <ui>No limit</ui>.</p>
+<ul>
+  <li><b>Zwei Spalten.</b> Links die Liste, rechts die geöffnete Nachricht. Auf dem Smartphone wechseln sich die Spalten ab, mit <ui>Back to the list</ui>.</li>
+  <li><b>Suche und Filter.</b> Suche nach Betreff, Text und Autor sowie Chips für ungelesen, gelesen, die letzte Woche und älter als einen Monat.</li>
+  <li><b>Fokus.</b> Solange es ungelesene Nachrichten gibt, enthält <ui>Focus</ui> über dem Posteingang die letzten sechs davon mit ihren Aktionen.</li>
+  <li><b>Viele auf einmal.</b> Haken Sie Nachrichten an und markieren Sie sie als gelesen oder ungelesen, speichern oder löschen Sie sie.</li>
+</ul>
+<p>Das Empfängerfeld schlägt beim Tippen Namen vor. Die Karte des Empfängers zeigt, ob sein Posteingang Platz hat, fast voll oder voll ist. Eine Antwort beginnt ihren Betreff mit <code>Reply: </code>, eine Weiterleitung mit <code>Forwarded: </code>.</p>
+<p>Ein Link wie <code>/account/privat/123</code> öffnet eine einzelne Nachricht. Die Benachrichtigung per E-Mail enthält diesen Link. Niemand sonst kann die Nachricht darüber öffnen.</p>
+
+<h2>Die Liste im Panel</h2>
+<p>Der Bereich <ui>Private messages</ui> listet jede Nachricht der Website, die neueste zuerst. Das Symbol <b>(i)</b> vor einem Betreff zeigt den ganzen Text, seinen Status und die IP-Adresse des Absenders.</p>
+<table>
+  <thead><tr><th>Status</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Unread message</ui></td><td>Zugestellt, noch nicht geöffnet</td></tr>
+    <tr><td><ui>Read message</ui></td><td>Der Empfänger hat sie geöffnet</td></tr>
+    <tr><td><ui>Saved message</ui></td><td>Der Empfänger hat sie nach <ui>Saved</ui> verschoben</td></tr>
+    <tr><td><ui>Deleted by recipient</ui>, <ui>Deleted by sender</ui></td><td>Eine Seite hat sie entfernt, die andere hat sie noch</td></tr>
+  </tbody>
+</table>
+<p>Filtern Sie nach Status, oder suchen Sie nach Nummer, Betreff, Absender, Empfänger oder IP-Adresse.</p>
+<note kind="danger" title="Löschen im Panel entfernt eine Nachricht für beide Seiten">Ein Benutzer, der eine Nachricht löscht, verbirgt sie nur für sich selbst. Das Panel löscht sie für Absender und Empfänger aus der Datenbank.</note>
+
+<h2>Einstellungen</h2>
+<table>
+  <thead><tr><th>Einstellung</th><th>Was sie bewirkt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Enable private messages?</ui></td><td>Der Hauptschalter. Mit <ui>No</ui> verschwindet das Nachrichtensystem der Website überall, samt ihren Schaltflächen in Profilen, Kommentaren und im Forum.</td></tr>
+    <tr><td><ui>Maximum number of incoming messages</ui></td><td>Standardmäßig 250. Ein voller Posteingang nimmt keine neuen Nachrichten an. Der Absender erhält eine Ablehnung, der Inhaber einen Hinweis zum Aufräumen.</td></tr>
+    <tr><td><ui>Maximum number of saved messages</ui></td><td>Standardmäßig 250.</td></tr>
+    <tr><td>Das längste Wort</td><td>Standardmäßig 100 Zeichen. Eine Nachricht mit einem längeren Wort wird abgelehnt.</td></tr>
+    <tr><td>Die Pause zwischen Nachrichten</td><td>Standardmäßig 60 Sekunden, pro Absender.</td></tr>
+    <tr><td><ui>Forbid sending messages to yourself?</ui></td><td>Lehnt Nachrichten an das eigene Benutzerkonto ab.</td></tr>
+    <tr><td><ui>Notify users about new messages?</ui></td><td>Eine E-Mail zu jeder neuen Nachricht. Nur Benutzer, die <ui>Receive notifications of new private messages?</ui> in ihrem Profil eingeschaltet haben, erhalten sie.</td></tr>
+  </tbody>
+</table>
+<p>Eine 0 in einem Limit bedeutet: gar kein Limit. Die Seitennavigation der Nachrichten zeigt standardmäßig 5 Seitenzahlen, weil die Spalte schmal ist.</p>

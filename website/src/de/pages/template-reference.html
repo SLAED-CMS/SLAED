@@ -1,0 +1,41 @@
+<!--
+title: Template-Referenz
+nav: Template-Referenz
+head: SLAED CMS Template-Referenz: alle Templates von aurora
+description: Jedes Template des Themes aurora von SLAED CMS mit den Schlüsseln, die es liest, den Schlüsseln, die es roh ausgibt, und den Templates, die es nutzt.
+summary: Jedes Template von aurora: die Schlüssel, die es liest, die Schlüssel, die es roh ausgibt, und die Templates, die es nutzt.
+lead: Die Tabellen dieser Seite werden bei jedem Build der Dokumentation aus den Dateien von aurora gelesen. Sie zeigen, was die Templates der Version lesen.
+icon: journal-code
+rank: low
+keys: template referenz, template reference, aurora templates, template schlüssel, rohe schlüssel, raw keys, layouts, pages, partials, fragmente, sections, abschnitte, theme entwicklung
+-->
+<h2>So lesen Sie die Tabellen</h2>
+<ul>
+  <li><b>Schlüssel</b> sind die Werte, die ein Template mit zwei geschweiften Klammern ausgibt, in einer Bedingung prüft oder in einer Schleife durchläuft. Ein Punkt führt in ein Array, wie in <code>parts.social</code>.</li>
+  <li><code>rows[].url</code> ist ein Schlüssel jeder Zeile der Liste <code>rows</code>, die das Template mit <code>{% for %}</code> durchläuft.</li>
+  <li><b>Roh ausgegeben</b> sind die Schlüssel, die ein Template mit drei geschweiften Klammern ausgibt. PHP füllt sie mit Markup, das es selbst gebaut hat. Siehe <a href="/templates.html#raw-output">Rohe Ausgabe</a>.</li>
+  <li><b>Verwendet</b> sind das Layout, das eine Seite nennt, und die Templates, die sie einbindet.</li>
+  <li>Ein Schlüssel, der zu einem längeren führt, wird nicht wiederholt: <code>parts.social</code> steht auch für <code>parts</code>. Sprachkonstanten sind nicht aufgeführt.</li>
+  <li><code>root</code> ist der einzige Schlüssel, den die Engine jedem Template gibt. Siehe <a href="/templates.html#output">Ausgabe</a>.</li>
+</ul>
+<p>PHP kann einem Template mehr Schlüssel übergeben, als es liest. Wie PHP sie übergibt, steht unter <a href="/template-api.html">Template-API</a>, und was jedes Layout bekommt, unter <a href="/page-rendering.html#what-the-layout-gets">Seitenaufbau</a>.</p>
+
+<h2>Layouts</h2>
+<p>Die Rahmen der Seiten. Eine Seite nennt ihr Layout in ihrer ersten Zeile.</p>
+<templates theme="aurora" folder="layouts">
+
+<h2>Seiten</h2>
+<p>Die Hauptteile der Seiten, die <code>setFoot()</code> und die Abbrüche des Kerns rendern. Siehe <a href="/page-rendering.html">Seitenaufbau</a>.</p>
+<templates theme="aurora" folder="pages">
+
+<h2>Partials</h2>
+<p>Größere Teile. Ein Modul rendert ein Partial mit <code>getHtmlPart()</code>, oder ein Template bindet es ein.</p>
+<templates theme="aurora" folder="partials">
+
+<h2>Fragmente</h2>
+<p>Kleine Stücke. PHP rendert ein Fragment mit <code>getHtmlFrag()</code>, oder ein Template bindet es ein.</p>
+<templates theme="aurora" folder="fragments">
+
+<h2>Abschnitte</h2>
+<p>Die Templates der Abschnitte des Website-Baukastens. Ein Abschnitt erhält die Werte seiner Felder aus <code>sections/&lt;type&gt;.json</code>. Siehe <a href="/custom-themes.html#sections-of-the-site-builder">Abschnitte des Website-Baukastens</a>.</p>
+<templates theme="aurora" folder="sections">

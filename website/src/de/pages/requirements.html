@@ -1,0 +1,100 @@
+<!--
+title: Systemanforderungen
+nav: Anforderungen
+head: Systemanforderungen von SLAED CMS 8.0: PHP, MySQL, Webserver
+description: Was ein Server für SLAED CMS 8.0 braucht: PHP 8.4 mit fünf Erweiterungen, MySQL 8.0.16+ oder MariaDB 10.5.2+, Apache, LiteSpeed oder nginx.
+summary: PHP 8.4, MySQL oder MariaDB, ein Webserver mit lesbaren Adressen und drei Ordner, in die PHP schreiben kann.
+lead: SLAED läuft auf gewöhnlichem Hosting. Prüfen Sie die Liste unten, bevor Sie es herunterladen. Das meiste prüft der Installer in seinem zweiten Schritt noch einmal.
+icon: clipboard
+keys: systemanforderungen, voraussetzungen, php version, mysql version, mariadb, php-erweiterungen, hosting, webserver
+-->
+<h2>Auf einen Blick</h2>
+<table>
+  <thead><tr><th>Bestandteil</th><th>Was SLAED braucht</th></tr></thead>
+  <tbody>
+    <tr><td>PHP</td><td>8.4 oder neuer</td></tr>
+    <tr><td>PHP-Erweiterungen</td><td>PDO MySQL, JSON, mbstring, GD und cURL</td></tr>
+    <tr><td>Datenbank</td><td>MySQL 8.0.16+ oder MariaDB 10.5.2+ mit InnoDB</td></tr>
+    <tr><td>Kodierung</td><td>utf8mb4 mit der Kollation <code>utf8mb4_unicode_520_ci</code></td></tr>
+    <tr><td>Webserver</td><td>Apache oder LiteSpeed mit <code>mod_rewrite</code> oder nginx</td></tr>
+    <tr><td>Ordner</td><td>PHP kann Dateien in <code>config/</code>, <code>storage/</code> und <code>uploads/</code> anlegen</td></tr>
+  </tbody>
+</table>
+<p>SLAED braucht auf dem Server weder Composer noch Node.js noch eine Kommandozeile. Das Archiv einer Version enthält alles, was die Website nutzt.</p>
+
+<h2>PHP 8.4</h2>
+<p>SLAED nutzt die Sprachmittel von PHP 8.4. Unter PHP 8.0 bis 8.3 stoppt der Installer bei seinem zweiten Schritt. Unter PHP 7 zeigt er einen Fehler oder eine leere Seite. Bei den meisten Hostern wählen Sie die PHP-Version pro Website in der Verwaltung.</p>
+<h3>Erforderliche Erweiterungen</h3>
+<p>Der Installer geht nicht weiter, solange eine davon fehlt.</p>
+<table>
+  <thead><tr><th>Erweiterung</th><th>Wofür die Website sie nutzt</th></tr></thead>
+  <tbody>
+    <tr><td>PDO MySQL</td><td>Zugriff auf die Datenbank</td></tr>
+    <tr><td>JSON</td><td>Konfiguration und Antworten</td></tr>
+    <tr><td>mbstring</td><td>Zeichenketten in UTF-8</td></tr>
+    <tr><td>GD</td><td>Bilder und Vorschaubilder</td></tr>
+    <tr><td>cURL</td><td>Upload einer Datei über ihre Adresse, RSS-Kanäle anderer Websites und Anmeldung über OAuth</td></tr>
+  </tbody>
+</table>
+<h3>Empfohlene Erweiterungen</h3>
+<p>Die Website funktioniert ohne sie. Jede davon macht einen Teil der Website schneller oder strenger.</p>
+<table>
+  <thead><tr><th>Erweiterung</th><th>Ohne sie</th></tr></thead>
+  <tbody>
+    <tr><td>Sodium</td><td>Die Website prüft die Signatur eines Updates in reinem PHP. Das dauert etwa eine Zehntelsekunde pro Prüfung. Unter 32-Bit-PHP schlägt diese Prüfung fehl, und die Website installiert kein Update.</td></tr>
+    <tr><td>Fileinfo</td><td>Die Upload-Prüfung unterscheidet Dateitypen nach eigenen Regeln.</td></tr>
+    <tr><td>Zip</td><td>ZIP-Archive und ZIP-Backups bleiben ausgeschaltet. Updates aus dem Panel brauchen dann Phar und Zlib. Der Installer zeigt eine Warnung.</td></tr>
+    <tr><td>Zlib</td><td>GZ-Archive und GZ-Backups bleiben ausgeschaltet. Der Installer zeigt eine Warnung.</td></tr>
+  </tbody>
+</table>
+<p>E-Mails über SMTP mit TLS nutzen OpenSSL. Die Anmeldung über Google oder Microsoft braucht es ebenfalls. Der Transport Sendmail braucht die PHP-Funktion <code>proc_open</code>.</p>
+<p>Die Update-Prüfung, der Selbsttest der Website und die Scheduler-Jobs, die eine Adresse aufrufen, öffnen sie als PHP-Stream. Sie brauchen eingeschaltetes <code>allow_url_fopen</code> und für HTTPS OpenSSL.</p>
+
+<h2>Datenbank</h2>
+<p>SLAED arbeitet mit MySQL 8.0.16 oder neuer und mit MariaDB 10.5.2 oder neuer. Die Tabellen nutzen InnoDB.</p>
+<p>Ältere Versionen können das Schema nicht ausführen. Es setzt <code>CHECK</code>-Constraints und das Umbenennen von Spalten voraus, die es erst seit diesen Versionen gibt.</p>
+<note kind="tip" title="Wählen Sie eine unterstützte Version">MySQL 8.0, MariaDB 10.5 und MariaDB 10.6 bekommen von ihren Herstellern keine Updates mehr. Nehmen Sie MySQL 8.4 oder MariaDB 10.11 und neuer, wenn Ihr Hoster sie anbietet.</note>
+<p>Der Installer schreibt die Kollation <code>utf8mb4_unicode_520_ci</code>. Sie ist die neueste Kollation, die sowohl MySQL als auch MariaDB kennen.</p>
+<p>Sie brauchen eine leere Datenbank und einen Benutzer mit vollen Rechten darauf. Der Installer legt die Tabellen selbst an. <a href="/installation.html#create-an-empty-database">So legen Sie die Datenbank an</a></p>
+
+<h2>Webserver</h2>
+<p>Jede Seite von SLAED hat eine lesbare Adresse, etwa <code>/news/</code>. Der Webserver muss solche Adressen an <code>index.php</code> weiterleiten. Das lässt sich nicht abschalten.</p>
+<ul>
+  <li><b>Apache oder LiteSpeed.</b> Die mitgelieferten <code>.htaccess</code>-Dateien erledigen das. Der Server braucht <code>mod_rewrite</code> und <code>AllowOverride All</code>.</li>
+  <li><b>nginx.</b> Kopieren Sie den Block <code>server</code> aus <code>nginx.conf.example</code> und ändern Sie drei Zeilen.</li>
+  <li><b>Ein anderer Server.</b> IIS oder Caddy braucht eine eigene Regel. Sie leitet jeden Pfad, der keine Datei und kein Ordner ist, an <code>index.php</code> weiter.</li>
+</ul>
+<p>Die Einrichtung jedes Servers beschreibt die Seite <a href="/web-server.html">Webserver einrichten</a>.</p>
+
+<h2>Ordner, in die PHP schreibt</h2>
+<p>Die Website legt Dateien in drei Ordnern des Projekts an:</p>
+<ul>
+  <li><code>config/</code> enthält die Einstellungen. Der Installer schreibt hier die Verbindung zur Datenbank hinein.</li>
+  <li><code>storage/</code> enthält den Cache, die Protokolle, die Backups und die heruntergeladenen Updates.</li>
+  <li><code>uploads/</code> enthält die Dateien, die Benutzer und Administratoren hochladen.</li>
+</ul>
+<p>Das Konto, unter dem PHP läuft, muss diese Ordner besitzen oder eine Gruppe mit ihrem Besitzer teilen. <a href="/web-server.html#permissions">So setzen Sie die Zugriffsrechte</a></p>
+
+<h2>Was der Installer prüft</h2>
+<p>Der zweite Schritt des Installers, <ui>Server</ui>, zeigt eine Zeile pro Prüfung:</p>
+<ul>
+  <li>Die PHP-Version mit dem Hinweis <ui>Required: 8.4 or newer</ui>.</li>
+  <li>Die fünf erforderlichen Erweiterungen sowie Zip und Zlib mit einer Warnung.</li>
+  <li>Die drei Ordner mit <ui>Writing allowed</ui> oder dem Grund, warum PHP dort nicht schreiben kann.</li>
+  <li>Die Adresse, unter der die Website antwortet, mit HTTP oder HTTPS.</li>
+  <li><ui>Document root</ui>: <code>public/</code> oder das ganze Projekt.</li>
+</ul>
+<p>Eine fehlgeschlagene Prüfung stoppt den Installer. Bei einer Warnung geht die Installation weiter. <a href="/installation.html#server">Der Schritt Server im Detail</a></p>
+
+<h2>Fragen Sie Ihren Hoster</h2>
+<p>Diese Punkte prüft der Installer nicht. Fragen Sie Ihren Hoster danach, bevor Sie einen Tarif wählen.</p>
+<table>
+  <thead><tr><th>Was Sie erfragen</th><th>Warum</th></tr></thead>
+  <tbody>
+    <tr><td>64-Bit-PHP oder die Erweiterung sodium</td><td>Fehlt beides, installiert die Website kein Update. Siehe <a href="#suggested-extensions">Empfohlene Erweiterungen</a>.</td></tr>
+    <tr><td>OPcache eingeschaltet</td><td>Ohne OPcache kompiliert jede Seite den Code des Kerns neu. Siehe <a href="/performance.html#three-steps-first">Performance</a>.</td></tr>
+    <tr><td>Ausgehende Verbindungen über HTTPS</td><td>Die Update-Prüfung spricht mit <code>slaed.net</code>. Der Selbsttest und der Abschluss eines Updates rufen die Website selbst auf.</td></tr>
+    <tr><td><code>allow_url_fopen</code> eingeschaltet</td><td>Diese Anfragen öffnen die Adresse als PHP-Stream.</td></tr>
+    <tr><td>Cron-Jobs</td><td>Ein Cron-Job ruft den Scheduler jede Minute auf, damit das nicht die Besuche erledigen müssen. Siehe <a href="/scheduler.html#set-up-a-real-cron">Scheduler</a>.</td></tr>
+  </tbody>
+</table>

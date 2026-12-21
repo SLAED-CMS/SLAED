@@ -69,7 +69,7 @@ final class FormRefuseTest extends TestCase
     {
         $forms = $this->getRun()['forms'];
         $this->assertCount(19, $forms);
-        $this->assertSame(88, array_sum(array_map(static fn(array $v): int => count($v['nums']), $forms)), 'the settings forms carry another set of number fields');
+        $this->assertSame(86, array_sum(array_map(static fn(array $v): int => count($v['nums']), $forms)), 'the settings forms carry another set of number fields');
         foreach ($forms as $key => $one) {
             $this->assertNotSame([], $one['nums'], 'the form '.$key.' showed no number field');
             $this->assertSame([], $one['lost'], 'the form '.$key.' stored a value that is no number of its field');

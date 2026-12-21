@@ -23,6 +23,11 @@ class Mail {
     private const BOUNCELEN = 1048576;
     private const BOUNCENUM = 50;
     private const RATEKEY = 'mailrate';
+    public const STOPS = [
+        'from' => 'the relay refused the sender of this mailing',
+        'gone' => 'the audience of this mailing can no longer be resolved',
+        'rate' => 'the hard failure rate of this mailing crossed the configured limit',
+    ];
     private const DEADCODE = ['5.1.1' => 'user', '5.1.2' => 'host', '5.1.10' => 'host', '5.2.1' => 'off'];
     private const DEADTEXT = [
         'off' => '/\binactiv(?:e|ity)\b|\bdisabled\b|\bterminated\b|\bfrozen\b/i',
@@ -236,7 +241,7 @@ class Mail {
         }
         $this->setResult($id, false, $this->error, $scope !== 'temp');
         if ($scope === 'rcpt') $this->addDeadMail((string)$row['email'], $this->error);
-        if ($scope === 'campaign' && (string)$row['kind'] === 'newsletter') $this->setCampAbort(intval($row['ref']), 'the relay refused the sender of this mailing');
+        if ($scope === 'campaign' && (string)$row['kind'] === 'newsletter') $this->setCampAbort(intval($row['ref']), self::STOPS['from']);
         $this->setCampResult($row, false, $scope);
         return 'fail';
     }
@@ -277,7 +282,7 @@ class Mail {
             if (intval($one['status']) === 2 && (string)$one['phase'] === 'rcpt') $num++;
         }
         if (($num * 100 / $win) < $bad) return;
-        $this->setCampAbort($ref, 'the hard failure rate of this mailing crossed the configured limit');
+        $this->setCampAbort($ref, self::STOPS['rate']);
     }
 
     # Hold back everything a mailing has not sent yet, the sample included, and say why; the rows stay held and only a release decides what runs again
@@ -291,10 +296,10 @@ class Mail {
         return true;
     }
 
-    # Release the audience a held or aborted mailing still holds; a release that frees nothing finishes the mailing, as suppression can leave nothing beyond the sample
+    # Release every letter a held or aborted mailing still holds, the unsent rest of an aborted sample too; a release that frees nothing finishes the mailing
     public function setCampFree(int $ref): bool {
         if ($ref < 1 || !$this->db instanceof Database) return false;
-        $sql = 'UPDATE '.PREFIX_DB.'_mail SET hold = 0, ntime = UNIX_TIMESTAMP() WHERE kind = \'newsletter\' AND ref = :id AND camp = 2 AND status = 0';
+        $sql = 'UPDATE '.PREFIX_DB.'_mail SET hold = 0, ntime = UNIX_TIMESTAMP() WHERE kind = \'newsletter\' AND ref = :id AND camp > 0 AND status = 0';
         $this->db->getSqlQuery($sql, ['id' => $ref]);
         $sql = ($this->getCampLeft($ref) > 0)
             ? 'UPDATE '.PREFIX_DB.'_newsletter SET status = 5, note = \'\' WHERE id = :id AND status IN (4, 7)'

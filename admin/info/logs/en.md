@@ -16,7 +16,7 @@ Each row of the table is one log file. Log archives are not in the table.
   * **Download** — gets the whole file. Today's date stands at the start of the file name.
   * **Deleting an object** — erases the file. The row disappears at once, and the action reaches the server after 10 seconds. Until then the button "Undo" in the notice cancels it.
 
-The system creates a deleted log anew with the first new entry.
+The system creates a deleted log anew with the first new entry. After the deletion the panel answers "The object was deleted successfully." The answer "Error" means that at least one file could not be deleted. It is already gone, or the server has no right to write to `storage/logs/`.
 
 **Marked rows.** The checkbox at the end of a row, or the key X on the row under the cursor (J and K move the cursor), marks a row. The checkbox in the header marks the whole page. Below the table stand "Selected: N", the choice of an action and "OK". The action reaches the server after 10 seconds, and until then the button "Undo" in the notice cancels it. There is one action, **Delete**, and it erases the marked log files.
 
@@ -57,7 +57,7 @@ The action log shows the time, the level, the administrator, the module, the act
 * **Module** — the changes of one section of the panel.
 * **Status** — "Done", "Refused" (the handler returned an error) or "Unfinished" (the form was shown again, and there was no answer). For sign-ins it is their result.
 
-An action is written in one place, at the check of the token of a form, so every section of the panel writes it, a new one too. The object is the number of the entry, and for a mass action the first number and the count of the others. The title and the old values are not kept. Changes outside the panel (a quick edit on the site, the API connector, scheduler jobs, installation and updates) do not get here.
+All sections of the panel keep the log, the sections of modules installed later too. The object is the number of the entry, and for a mass action the first number and the count of the others. The title and the old values are not kept. Changes outside the panel (a quick edit on the site, the API connector, scheduler jobs, installation and updates) do not get here.
 
 There is one log for the whole panel. The filter **Module** picks the actions of one section. Only an administrator with full access sees the logs.
 
@@ -99,7 +99,7 @@ The settings are kept in `config/security.php`.
 
 The logs of file errors, file operations, OAuth and database changes are always kept and have no switch.
 
-The button "Save" writes the settings, and the panel answers "Changes were saved successfully." If the form is out of date, the panel answers "Security token mismatch!" Open the tab again and repeat. If the file of settings could not be written, the panel answers "An error occurred while writing the file!" Check the permissions of `config/security.php`. A line above the form warns about wrong permissions of this file too. The answer "A configuration operation was interrupted. New configuration saves are refused until it is restored." means that the interrupted write must be restored. The same warning in the section "Preferences" gives the link to restore it.
+The button "Save" writes the settings, and the panel answers "Changes were saved successfully." If the form is out of date, the panel answers "Security token mismatch!" Open the tab again and repeat. If the file of settings could not be written, the panel answers "An error occurred while writing the file!" Check the permissions of `config/security.php`. A line above the form warns about wrong permissions of this file too. The answer "A configuration operation was interrupted. New configuration saves are refused until it is restored." means that the interrupted write must be restored. Open the section "Preferences" and follow the link "Restore configuration" in the same warning.
 
 What is not here: letters about attacks are set in the section "Security", and the modified files log in the form of the job `filescan` of the section "Scheduler". The table of the login journal cannot be turned off.
 

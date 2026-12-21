@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-sprite="/assets/icons.svg?v=9cc50321">
+<html lang="en" data-table="Table" data-sprite="/assets/icons.svg?v=332e301b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SLAED CMS template API: render parts, fragments and pages</title>
 <meta name="description" content="Render the markup of a SLAED CMS module through the theme: the methods of $tpl, names and data of templates, the layout, the pager and shared pieces.">
 <link rel="canonical" href="https://slaed.info/template-api.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/template-api.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/template-api.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/template-api.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
@@ -24,9 +27,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=be85992f">
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
-<script src="/assets/site.js?v=c8c929e8" defer></script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Template API","image":"https://slaed.info/assets/img/social-code.jpg","description":"Render the markup of a SLAED CMS module through the theme: the methods of $tpl, names and data of templates, the layout, the pager and shared pieces.","url":"https://slaed.info/template-api.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"dateModified":"2026-12-14","datePublished":"2026-12-10","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Developers","item":"https://slaed.info/architecture.html"},{"@type":"ListItem","position":3,"name":"Template API"}]}</script>
 </head>
@@ -35,23 +38,24 @@
 <header class="sl-top">
   <div class="sl-wrap">
     <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
-      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-list"></use></svg></button>
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
     <a class="sl-brand" href="/">
       <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
       <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
     </a>
     <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
-      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
     </button>
     <div class="sl-tools">
       <div class="sl-seg" role="group" aria-label="Color scheme">
-        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-sun"></use></svg></button>
-        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-circle-half"></use></svg></button>
-        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-moon-stars"></use></svg></button>
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
       </div>
+      <a class="sl-act sl-lang" href="https://slaed.de/template-api.html" lang="de" hreflang="de" title="Deutsch">DE</a>
       <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
-        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-github"></use></svg>      </a>
-      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-download"></use></svg>Download</a>
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
     </div>
   </div>
 </header>
@@ -64,7 +68,7 @@
 <div class="sl-page">
   <nav class="sl-side" id="sl-side" aria-label="Documentation">
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-rocket-takeoff"></use></svg>Get started</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Get started</p>
       <ul class="sl-nav-list">
         <li><a href="/">Introduction</a></li>
         <li><a href="/requirements.html">Requirements</a></li>
@@ -79,7 +83,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-window-sidebar"></use></svg>Admin panel</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Admin panel</p>
       <p class="sl-nav-part">Site</p>
       <ul class="sl-nav-list">
         <li><a href="/admin-guide.html">Panel basics</a></li>
@@ -116,7 +120,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-collection"></use></svg>Content</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Content</p>
       <ul class="sl-nav-list">
         <li><a href="/content.html">Content</a></li>
         <li><a href="/ready-types.html">Ready types</a></li>
@@ -131,7 +135,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-code-slash"></use></svg>Developers</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Developers</p>
       <p class="sl-nav-part">Core</p>
       <ul class="sl-nav-list">
         <li><a href="/architecture.html">Architecture</a></li>
@@ -161,7 +165,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-info-circle"></use></svg>About</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>About</p>
       <ul class="sl-nav-list">
         <li><a href="/support.html">Support</a></li>
         <li><a href="/security-policy.html">Security policy</a></li>
@@ -171,13 +175,14 @@
     </div>
     <div class="sl-side-more">
       <div class="sl-seg" role="group" aria-label="Color scheme">
-        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-sun"></use></svg></button>
-        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-circle-half"></use></svg></button>
-        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-moon-stars"></use></svg></button>
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
       </div>
+      <a class="sl-act sl-lang" href="https://slaed.de/template-api.html" lang="de" hreflang="de" title="Deutsch">DE</a>
       <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
-        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-github"></use></svg>      </a>
-      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-download"></use></svg>Download</a>
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
     </div>
   </nav>
   <div class="sl-scrim"></div>
@@ -201,7 +206,7 @@
       </header>
       <nav class="sl-toc" aria-label="On this page" data-parts="6">
         <details open>
-          <summary>On this page <span class="sl-toc-count">01 / 06</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-chevron-down"></use></svg></summary>
+          <summary>On this page <span class="sl-toc-count">01 / 06</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
           <div class="sl-toc-bar"><i></i></div>
           <ol>
             <li><a href="#the-object-tpl" data-part="1">The object $tpl</a>
@@ -221,7 +226,7 @@
         <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
       </nav>
       <div class="sl-prose">
-<h2 id="the-object-tpl"><span>The object $tpl</span><a class="sl-anchor" href="#the-object-tpl" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="the-object-tpl"><span>The object $tpl</span><a class="sl-anchor" href="#the-object-tpl" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>The global <code>$tpl</code> renders the templates of the active theme. It reads them from <code>public/templates/&lt;theme&gt;/</code> and keeps the compiled copies in <code>storage/cache/templates/&lt;theme&gt;/</code>.</p>
 <div class="sl-table" data-name="The object $tpl"><table>
   <thead><tr><th>Method</th><th>Renders</th></tr></thead>
@@ -233,7 +238,7 @@
     <tr><td><code>checkTemplateFile(string $kind, string $name)</code></td><td>Nothing. It answers whether the theme has the file, such as <code>checkTemplateFile('partials', 'notes')</code>.</td></tr>
   </tbody>
 </table></div>
-<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>function notes(): void {
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>function notes(): void {
     global $tpl;
     setHead([&#039;title&#039; =&gt; _NOTES]);
     echo $tpl-&gt;getHtmlPart(&#039;notes&#039;, [&#039;title&#039; =&gt; _NOTES, &#039;rows&#039; =&gt; getNotesRows()]);
@@ -241,7 +246,7 @@
 }</code></pre></div>
 <p>The whole module around this sample is on <a href="/creating-modules.html">Creating modules</a>. The syntax inside the files is on <a href="/templates.html">Templates</a>.</p>
 
-<h2 id="names"><span>Names</span><a class="sl-anchor" href="#names" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="names"><span>Names</span><a class="sl-anchor" href="#names" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <ul>
   <li>A name has small Latin letters, digits and <code>-</code>: <code>notes</code>, <code>notes-view</code>.</li>
   <li>A <code>/</code> reaches a subfolder: <code>notes/row</code> reads <code>partials/notes/row.html</code>.</li>
@@ -249,21 +254,21 @@
 </ul>
 <p>A wrong name or a missing file returns an empty string. The line <code>[Template]</code> with the theme and the name goes to <code>error_php.log</code>. With <span class="sl-ui"><span>Developer Mode?</span></span> on, a warning shows in place of the missing part.</p>
 
-<h2 id="data"><span>Data</span><a class="sl-anchor" href="#data" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="data"><span>Data</span><a class="sl-anchor" href="#data" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <ul>
   <li>Keys are small Latin letters, digits and <code>_</code>, as the template reads them: <code>{{ title }}</code>.</li>
   <li>A value is a string, a number, <code>true</code> or <code>false</code>, or an array. An object arrives as nothing.</li>
   <li><code>{{ key }}</code> escapes the value. A key that holds ready markup ends in <code>_html</code> and is printed as <code>{{{ key_html }}}</code>.</li>
   <li>Pass a list as an array and let the template walk it with <code>{% for %}</code>. Do not glue HTML in PHP.</li>
 </ul>
-<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$rows = [];
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$rows = [];
 while ([$id, $title] = $db-&gt;getSqlRow($result)) {
     $rows[] = [&#039;url&#039; =&gt; getSeoUrl([&#039;name&#039; =&gt; &#039;notes&#039;, &#039;id&#039; =&gt; (int)$id]), &#039;title&#039; =&gt; $title];
 }
 echo $tpl-&gt;getHtmlPart(&#039;notes&#039;, [&#039;rows&#039; =&gt; $rows, &#039;pager_html&#039; =&gt; getTplPager([&#039;count&#039; =&gt; $total, &#039;limit&#039; =&gt; $limit, &#039;mod&#039; =&gt; &#039;notes&#039;])]);</code></pre></div>
-<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">Raw output trusts you</p><p>The template prints a <code>_html</code> value as it is. Put there only markup that <code>$tpl</code>, the parser or a function of the core has made, never a text from a visitor.</p></div></div>
+<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">Raw output trusts you</p><p>The template prints a <code>_html</code> value as it is. Put there only markup that <code>$tpl</code>, the parser or a function of the core has made, never a text from a visitor.</p></div></div>
 
-<h2 id="values-for-the-layout"><span>Values for the layout</span><a class="sl-anchor" href="#values-for-the-layout" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="values-for-the-layout"><span>Values for the layout</span><a class="sl-anchor" href="#values-for-the-layout" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p><code>setFoot()</code> puts the output of the module into the layout of the theme. Two globals change what the layout gets:</p>
 <div class="sl-table" data-name="Values for the layout"><table>
   <thead><tr><th>Global</th><th>Use</th></tr></thead>
@@ -272,12 +277,12 @@ echo $tpl-&gt;getHtmlPart(&#039;notes&#039;, [&#039;rows&#039; =&gt; $rows, &#03
     <tr><td><code>$sitepage</code></td><td>The name of the page template in <code>pages/</code>: <code>home</code> on the home page, <code>module</code> on every other page.</td></tr>
   </tbody>
 </table></div>
-<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>global $sitevars;
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>global $sitevars;
 setHead([&#039;title&#039; =&gt; _NOTES]);
 $sitevars[&#039;has_own_title&#039;] = true;</code></pre></div>
 <p>On the home page, aurora prints the name of the site as the heading. With <code>has_own_title</code> it leaves that heading out, because the module prints its own.</p>
 
-<h2 id="the-pager"><span>The pager</span><a class="sl-anchor" href="#the-pager" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="the-pager"><span>The pager</span><a class="sl-anchor" href="#the-pager" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p><code>getTplPager()</code> builds the page numbers of a list. It reads the current page from <code>?page=</code> and returns an empty string when the list fits on one page.</p>
 <div class="sl-table" data-name="The pager"><table>
   <thead><tr><th>Key</th><th>Meaning</th></tr></thead>
@@ -293,11 +298,11 @@ $sitevars[&#039;has_own_title&#039;] = true;</code></pre></div>
   <li><code>getPageRows($conf['notes'] ?? [])</code> gives the rows on a page: the number the module saves under <code>rows</code>, or the one of <a href="/configuration.html#lists-and-live-blocks">Preferences</a>.</li>
   <li>A page number past the last page answers 404 by itself. The module does not check it.</li>
 </ul>
-<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$limit = getPageRows($conf[&#039;notes&#039;] ?? []);
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Copied"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Copy</span></button></div><pre tabindex="0"><code>$limit = getPageRows($conf[&#039;notes&#039;] ?? []);
 $page = getVar(&#039;get&#039;, &#039;page&#039;, &#039;num&#039;, 1);
 $result = $db-&gt;getSqlQuery(&#039;SELECT id, title FROM &#039;.PREFIX_DB.&#039;_notes ORDER BY id DESC LIMIT :off, :lim&#039;, [&#039;off&#039; =&gt; ($page - 1) * $limit, &#039;lim&#039; =&gt; $limit]);</code></pre></div>
 
-<h2 id="shared-pieces"><span>Shared pieces</span><a class="sl-anchor" href="#shared-pieces" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="shared-pieces"><span>Shared pieces</span><a class="sl-anchor" href="#shared-pieces" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>A module uses the pieces of the theme instead of its own markup. Then a new theme changes them for every module at once.</p>
 <div class="sl-table" data-name="Shared pieces"><table>
   <thead><tr><th>Piece</th><th>Use</th></tr></thead>
@@ -313,12 +318,12 @@ $result = $db-&gt;getSqlQuery(&#039;SELECT id, title FROM &#039;.PREFIX_DB.&#039
       </div>
       <footer class="sl-doc-foot">
         <nav class="sl-pager" aria-label="Previous and next page">
-          <a class="sl-card" href="/templates.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-file-earmark-code"></use></svg></span><span class="sl-card-title">Templates</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-arrow-left"></use></svg></span><span class="sl-card-text">Previous page</span></a>
-          <a class="sl-card" href="/template-reference.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-journal-code"></use></svg></span><span class="sl-card-title">Template reference</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-arrow-right"></use></svg></span><span class="sl-card-text">Next page</span></a>
+          <a class="sl-card" href="/templates.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-file-earmark-code"></use></svg></span><span class="sl-card-title">Templates</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Previous page</span></a>
+          <a class="sl-card" href="/template-reference.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-journal-code"></use></svg></span><span class="sl-card-title">Template reference</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Next page</span></a>
         </nav>
         <div class="sl-help">
           <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
-          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/template-api.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-pencil-square"></use></svg>Suggest an edit</a>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/template-api.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Suggest an edit</a>
         </div>
       </footer>
     </article>
@@ -338,19 +343,19 @@ $result = $db-&gt;getSqlQuery(&#039;SELECT id, title FROM &#039;.PREFIX_DB.&#039
       <ul class="sl-foot-social">
         <li>
           <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
-            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-github"></use></svg>          </a>
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
         </li>
         <li>
           <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
-            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-chat-dots"></use></svg>          </a>
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
         </li>
         <li>
           <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
-            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-youtube"></use></svg>          </a>
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
         </li>
         <li>
           <a href="https://x.com/slaed_cms" aria-label="X" title="X">
-            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-twitter-x"></use></svg>          </a>
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
         </li>
       </ul>
       <div class="sl-madein" title="Official SLAED trademark in Germany">
@@ -407,6 +412,7 @@ $result = $db-&gt;getSqlQuery(&#039;SELECT id, title FROM &#039;.PREFIX_DB.&#039
         <h2>About</h2>
         <ul>
           <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
           <li><a href="/support.html">Support</a></li>
           <li><a href="/security-policy.html">Security policy</a></li>
           <li><a href="/eduard-laas.html">Eduard Laas</a></li>
@@ -464,11 +470,11 @@ $result = $db-&gt;getSqlQuery(&#039;SELECT id, title FROM &#039;.PREFIX_DB.&#039
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9309e844">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=d1a7aa78">
   <div class="sl-search-bar">
-    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
-    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-x-lg"></use></svg></button></form>
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
   </div>
   <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
     data-part="No page has all these words. These come closest."

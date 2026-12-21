@@ -18,4 +18,4 @@ define('_FORUM_POST','Publikowanie');
 define('_SYNCH','Synchronizacja');
 define('_SYNCHOK','Sumy forum zgadzają się z jego tematami i wiadomościami.');
 define('_SYNCHFIX','Naprawiono. Fora: %d, tematy: %d.');
-define('_SYNCHINF','Karta Synchronizacja przelicza tematy i posty wszystkich forów i wyznacza ostatnie wiadomości. Uruchom ją po usunięciu lub przeniesieniu tematów lub postów.');
+define('_SYNCHINF','Karta Synchronizacja przelicza tematy i posty wszystkich forów i wyznacza ostatnie wiadomości. Przeniesienie i usunięcie same przeliczają sumy. Uruchom ją, gdy liczby na liście forów różnią się od tematów, na przykład po przywróceniu z kopii zapasowej.');

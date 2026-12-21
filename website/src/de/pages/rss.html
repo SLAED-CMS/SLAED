@@ -1,0 +1,52 @@
+<!--
+title: RSS-Kanäle
+nav: RSS
+head: RSS in SLAED CMS: Feeds der Inhaltstypen und externe Kanäle
+description: Teilen Sie die Neuigkeiten einer Website mit SLAED CMS per RSS: der Feed jedes Inhaltstyps, Feed-Adressen nach Kategorie und Anzahl, ein Leser externer Kanäle.
+summary: Der Feed jedes Inhaltstyps, seine Adressparameter und der Leser externer Kanäle.
+lead: Mit RSS verfolgen Leser und andere Websites Ihre Neuigkeiten. Jeder Inhaltstyp kann einen eigenen Feed haben, und Besucher können auf Ihrer Website die Kanäle anderer Websites lesen.
+icon: rss
+keys: rss, rss feed, atom, newsfeed, feedreader, syndikation, rss adresse
+-->
+<h2>Die Feeds der Website</h2>
+<p>Der Feed der Website liegt unter <code>index.php?go=rss</code>. Jeder Inhaltstyp hat einen eigenen Feed, wenn <b>RSS</b> auf seinem Reiter <a href="/content.html#the-tabs-of-a-type">Integrationen</a> markiert ist.</p>
+<table>
+  <thead><tr><th>Parameter</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>name</code></td><td>Der Inhaltstyp, etwa <code>news</code></td></tr>
+    <tr><td><code>cat</code></td><td>Die Nummer einer Kategorie, nur für ihre Beiträge</td></tr>
+    <tr><td><code>num</code></td><td>Wie viele Einträge der Feed enthält</td></tr>
+  </tbody>
+</table>
+<sample lang="text">https://example.com/index.php?go=rss&name=news&cat=3&num=20</sample>
+<p>Ohne <code>name</code> liefert die Adresse den Feed des ersten Moduls, das unter <ui>Home page module</ui> in den <a href="/configuration.html#general">Einstellungen</a> markiert ist. Hat dieses Modul keinen Feed, liefert sie den Feed des ersten Inhaltstyps, der einen hat. Ein Typ ohne Feed oder eine geschlossene Kategorie antwortet mit 404.</p>
+<p>Besucher erstellen eine solche Adresse auf der Seite <ui>RSS channels</ui> der Website. Sie wählen <ui>Section</ui>, die Kategorien und <ui>Number</ui> und klicken auf <ui>Get the link</ui>.</p>
+
+<h2>Kanäle in der Liste</h2>
+<p>Der Reiter <ui>Home</ui> enthält eine Liste von bis zu 50 Kanälen. Jeder hat einen Namen, eine Adresse und eine <ui>Use</ui>:</p>
+<ul>
+  <li><ui>Standard channel</ui> ist ein Feed Ihrer Website. Er wird im <code>&lt;head&gt;</code> der Seiten angekündigt, damit Browser und Feedreader ihn finden.</li>
+  <li><ui>Third-party channel</ui> ist ein Feed einer anderen Website, nur zum Lesen.</li>
+</ul>
+<p>Das <b>+</b> im Kopf des letzten Kanals fügt den nächsten hinzu. Um einen gespeicherten Kanal zu löschen, leeren Sie Name und Adresse und speichern Sie.</p>
+
+<h2>Externe Kanäle lesen</h2>
+<p>Auf der Seite <ui>RSS channels</ui> und im Benutzerbereich wählen Besucher unter <ui>Read the information</ui> einen Kanal oder fügen eine Adresse ein. Die Seite zeigt die Einträge des Kanals: Titel, Datum, Link und reinen Text.</p>
+<p>Die Website liest den Kanal selbst. Deshalb muss die Adresse Prüfungen bestehen:</p>
+<ul>
+  <li><code>http://</code> oder <code>https://</code> auf dem üblichen Port, 80 oder 443;</li>
+  <li>ein öffentlicher Server, nie eine Adresse eines internen Netzes;</li>
+  <li>höchstens 2 MB, innerhalb von 10 Sekunden und 3 Weiterleitungen.</li>
+</ul>
+<p>Die Website behält ein Ergebnis 15 Minuten lang, ob gut oder schlecht. Ein reparierter Kanal erscheint deshalb etwas später.</p>
+
+<h2>Einstellungen</h2>
+<table>
+  <thead><tr><th>Einstellung</th><th>Nach der Installation</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Default minimum number</ui>: Einträge in einem Feed ohne <code>num</code></td><td>10</td></tr>
+    <tr><td><ui>Default maximum number</ui>: die höchste Zahl von Einträgen, die ein Feed liefert</td><td>50</td></tr>
+    <tr><td><ui>Show channels on the site pages?</ui>: Links zu den Feeds im <code>&lt;head&gt;</code> jeder Seite</td><td>Ja</td></tr>
+    <tr><td><ui>Enable viewing of RSS channels?</ui>: der Kanalleser auf der Website</td><td>Ja</td></tr>
+  </tbody>
+</table>

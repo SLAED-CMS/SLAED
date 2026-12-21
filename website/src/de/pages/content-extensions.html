@@ -1,0 +1,108 @@
+<!--
+title: Erweiterungen der Inhaltstypen
+nav: Erweiterungen
+head: SLAED CMS Support-Desk, RSS-Import und Veranstaltungen
+description: Drei Erweiterungen geben einem Inhaltstyp von SLAED CMS eigenes Verhalten: einen privaten Support-Desk, Beiträge aus RSS- oder Atom-Feeds, Veranstaltungen.
+summary: Support-Desk, externe Quellen und Veranstaltungen: was jede Erweiterung hinzufügt, ihre Regeln, ihre E-Mails und ihre Jobs.
+lead: Eine Erweiterung gibt einem Inhaltstyp, was Einstellungen und Felder nicht leisten. SLAED CMS hat drei davon, und die vorgefertigten Typen help, content und events nutzen sie.
+icon: tools
+keys: Support-Desk, Helpdesk, Support-Tickets, Ticketsystem, Anfragen, rss import, RSS-Import, atom feed, Feed-Synchronisierung, Veranstaltungen, Veranstaltungskalender, Termine, kommende Veranstaltungen, Veranstaltungsarchiv
+-->
+<h2>Drei Erweiterungen</h2>
+<table>
+  <thead><tr><th>Erweiterung</th><th>Bietet</th><th>Vorgefertigter Typ</th></tr></thead>
+  <tbody>
+    <tr><td><code>support</code></td><td>Einen privaten Desk für Anfragen mit Status, Priorität und zuständiger Person</td><td><code>help</code></td></tr>
+    <tr><td><code>sync</code></td><td>Den Text eines Beitrags, gelesen aus einem RSS- oder Atom-Feed</td><td><code>content</code></td></tr>
+    <tr><td><code>event</code></td><td>Beginn, Ende und Ort, mit den kommenden Veranstaltungen zuerst und einem Archiv</td><td><code>events</code></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Ein Typ erhält seine Erweiterung im Feld <ui>Extension</ui> des Reiters <ui>General</ui>. Das Feld enthält den Schlüssel oder bleibt leer.</li>
+  <li>Die Erweiterung lässt sich nur ändern, solange der Typ ausgeschaltet ist und keine Beiträge hat.</li>
+  <li>Ein Typ mit Erweiterung hat keine schnelle Bearbeitung auf der Website.</li>
+  <li>Jede Erweiterung verlangt bestimmte Einstellungen ihres Typs. Ein Speichern, das sie verletzt, wird abgelehnt und nennt die Einstellung.</li>
+  <li>Die Liste der Erweiterungen ist im Kern festgelegt. <a href="/content-types.html#extensions">Inhaltstypen für Entwickler</a></li>
+</ul>
+
+<h2>Support-Desk</h2>
+<p>Ein Typ mit <code>support</code> ist ein geschlossener Desk für Anfragen. Eine Anfrage ist ein Beitrag, die Antworten sind Kommentare, und die Kategorien sind Abteilungen.</p>
+<h3>Wer was sieht</h3>
+<ul>
+  <li>Ein Mitglied sieht nur seine eigenen Anfragen. Ein Moderator des Typs sieht alle.</li>
+  <li>Ein Gast wird abgewiesen, und keine Seite des Desks gelangt zu Suchmaschinen.</li>
+  <li>Der Benutzerbereich eines Mitglieds verlinkt auf jeden eingeschalteten Desk.</li>
+</ul>
+<h3>Status und Prioritäten</h3>
+<table>
+  <thead><tr><th>Auf der Website</th><th>Im Panel</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Waiting for support</ui></td><td><ui>Waiting</ui></td><td>Eine neue Anfrage, oder der Autor hat zuletzt geschrieben</td></tr>
+    <tr><td><ui>Waiting for the author</ui></td><td><ui>Answered</ui></td><td>Der Support hat zuletzt geschrieben</td></tr>
+    <tr><td><ui>Closed</ui></td><td><ui>Closed</ui></td><td>Die Anfrage ist erledigt und nimmt keine Antworten an</td></tr>
+  </tbody>
+</table>
+<p>Die Priorität ist <ui>Low</ui>, <ui>Normal</ui>, <ui>High</ui> oder <ui>Urgent</ui>. Eine neue Anfrage beginnt mit <ui>Normal</ui> und ohne zuständige Person.</p>
+<h3>Mit Anfragen arbeiten</h3>
+<ul>
+  <li>Die Liste des Typs im Panel ist die Warteschlange. Die dringendste Anfrage steht oben, danach die, die am längsten wartet.</li>
+  <li>Auf der <ui>Working card of the request</ui> stellen Sie das Feld <ui>Assignee</ui>, den Status und die Priorität ein. Zuständig sein kann ein Administrator mit vollem Zugriff oder mit dem Recht für den Typ.</li>
+  <li>Der Autor schließt eine Anfrage auf ihrer Seite mit <ui>Close</ui> und öffnet sie mit <ui>Reopen</ui> wieder.</li>
+  <li>Die Glocke des Panels zählt die Anfragen, die auf den Support warten. <a href="/admin-guide.html#the-bell-and-the-queues">Die Glocke und die Warteschlangen</a></li>
+</ul>
+<h3>E-Mails</h3>
+<p>Der Desk des vorgefertigten Typs <code>help</code> verschickt eigene E-Mails. Eine E-Mail enthält den Titel der Anfrage und einen Link darauf, nie die Antwort selbst.</p>
+<table>
+  <thead><tr><th>Ereignis</th><th>E-Mail geht an</th></tr></thead>
+  <tbody>
+    <tr><td>Eine neue Anfrage</td><td>Jeden Administrator mit vollem Zugriff oder mit dem Recht für den Typ</td></tr>
+    <tr><td>Eine Antwort des Autors</td><td>Die zuständige Person. Solange niemand zuständig ist oder die zuständige Person keine E-Mails erhält: jeden solchen Administrator.</td></tr>
+    <tr><td>Eine Antwort des Supports</td><td>Den Autor</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Auch über diese E-Mails entscheiden Konto und Sprache eines Administrators, wie unter <a href="/content.html#notices">Benachrichtigungen</a> beschrieben. Hier zählt die Sprache der Anfrage.</li>
+  <li>Niemand erhält eine E-Mail über seine eigene Aktion. Eine Änderung der Arbeitskarte verschickt keine E-Mail.</li>
+</ul>
+<h3>Regeln eines Desks</h3>
+<ul>
+  <li><ui>Categories</ui>, <ui>Comments</ui> und <ui>Public submission</ui> sind eingeschaltet, jede andere Funktion ist aus.</li>
+  <li>Alle vier Integrationen sind aus, und keine Ressourcenrolle ist aktiv.</li>
+  <li><ui>Who may submit</ui> steht auf <ui>Users</ui> oder auf ausgewählten Gruppen, nie auf <ui>All</ui>.</li>
+  <li>Der Darstellungsmodus ist <code>support</code>, und nur ein Desk nimmt ihn an.</li>
+  <li>Ein neuer Desk entsteht aus dem Profil <code>help</code>, als Klon oder aus dem Export eines Desks.</li>
+</ul>
+
+<h2>Externe Quellen</h2>
+<p>Ein Typ mit <code>sync</code> übernimmt den Text jedes Beitrags aus einem RSS- oder Atom-Feed. Die Quelle eines Beitrags legt ein Moderator fest, deshalb bleibt <ui>Public submission</ui> aus.</p>
+<h3>Die Quelle eines Beitrags</h3>
+<ul>
+  <li>Das Formular eines Beitrags im Panel hat statt des Textes die Felder <ui>Source of the text (RSS or Atom)</ui> und <ui>Check period, seconds</ui>.</li>
+  <li>Der Zeitraum liegt zwischen 300 Sekunden und einem Jahr, 31536000 Sekunden. 0 bedeutet: nur Prüfungen von Hand.</li>
+  <li>Der Text besteht aus den Einträgen des Feeds, jeder mit Titel, Datum, Link und reinem Text.</li>
+  <li>Ein Feed liefert höchstens so viele Einträge, wie <ui>Default maximum number</ui> der <a href="/rss.html#preferences">RSS-Kanäle</a> angibt, nach der Installation 50.</li>
+  <li>Die Adresse durchläuft die Prüfungen eines externen Kanals. Sie führt zu einem öffentlichen Server, und der Feed kommt innerhalb von 2 MB, 10 Sekunden und 3 Weiterleitungen.</li>
+  <li>Besucher sehen nie die Adresse der Quelle oder ihre Fehler.</li>
+</ul>
+<h3>Prüfungen</h3>
+<ul>
+  <li>Der Scheduler-Job <code>nodesync</code> prüft fällige Quellen alle 5 Minuten, 10 pro Durchlauf. <a href="/scheduler.html">Scheduler</a></li>
+  <li><ui>Check the source now</ui> auf der Bearbeitungsseite eines Beitrags prüft seine Quelle sofort.</li>
+  <li>Die Website fragt den Feed, ob er sich seit der letzten Antwort geändert hat. Ein unveränderter Feed lässt den Beitrag, wie er war.</li>
+  <li>Eine fehlgeschlagene Prüfung behält den alten Text. Der nächste Versuch wartet 5 Minuten und nach jedem Fehler doppelt so lange, bis zu einem Tag.</li>
+  <li>Dieselbe Seite zeigt <ui>Next check</ui>, <ui>Last check</ui>, <ui>Last change of the text</ui>, <ui>Failures in a row</ui> und den letzten <ui>Error</ui>.</li>
+  <li>Ein Besuch der Website liest nie eine Quelle. Das tun nur der Job und die Schaltfläche.</li>
+</ul>
+
+<h2>Veranstaltungen</h2>
+<p>Ein Typ mit <code>event</code> listet Veranstaltungen. Das Formular jeder Veranstaltung hat <ui>Start</ui>, <ui>End</ui> und <ui>Place</ui>.</p>
+<ul>
+  <li>Der Beginn ist ein Datum mit Uhrzeit. Das Ende darf leer bleiben und liegt, wenn angegeben, nach dem Beginn.</li>
+  <li>Der Ort fasst bis zu 255 Zeichen.</li>
+  <li>Die Liste zeigt die kommenden Veranstaltungen, die nächste zuerst, gruppiert nach dem Monat des Beginns.</li>
+  <li>Eine Veranstaltung gilt bis zu ihrem Ende als kommend. Eine ohne Ende gilt bis zum Ende ihres ersten Tages.</li>
+  <li><ui>Archive</ui> im Kopf der Liste zeigt die vergangenen Veranstaltungen, die jüngste zuerst. Es ersetzt Sortierung und Richtung.</li>
+  <li>Im Theme aurora zeigt die Karte das Datum des Beginns, den Zeitraum und den Ort. Eine vergangene Veranstaltung trägt das Zeichen des Archivs.</li>
+  <li>Blöcke und RSS übernehmen Veranstaltungen wie andere Beiträge, auch vergangene.</li>
+  <li>Der Darstellungsmodus <code>event</code> gehört allein zu dieser Erweiterung.</li>
+</ul>

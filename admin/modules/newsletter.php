@@ -8,7 +8,7 @@ if (!defined('ADMIN_FILE') || !isAdmin(true)) die('Illegal file access');
 
 # Resolve one campaign state to the word an operator reads for it, in the vocabulary the queue uses everywhere else
 function getCampState(int $stat): string {
-    $map = [0 => _DRAFT, 1 => _PREPARING, 2 => _QUEUED, 3 => _NLSTCANAR, 4 => _NLSTHELD, 5 => _NLSTRUN, 6 => _NLSTDONE, 7 => _NLSTSTOP];
+    $map = [0 => _DRAFT, 1 => _PREPARING, 3 => _NLSTCANAR, 4 => _NLSTHELD, 5 => _NLSTRUN, 6 => _NLSTDONE, 7 => _NLSTSTOP];
     return $map[$stat] ?? _DRAFT;
 }
 
@@ -91,10 +91,10 @@ function getCampActions(array $camp, int $left): array {
     return $acts;
 }
 
-# The filter of the campaigns as the request carries it: one of the eight states getCampState() names and a part of the title, and the query that keeps it
+# The filter of the campaigns as the request carries it: one of the states getCampState() names and a part of the title, and the query that keeps it
 function getCampFilter(string $src = 'get'): array {
     $status = trim(getVar($src, 'status', 'raw', ''));
-    if (!in_array($status, ['0', '1', '2', '3', '4', '5', '6', '7'], true)) $status = '';
+    if (!in_array($status, ['0', '1', '3', '4', '5', '6', '7'], true)) $status = '';
     $chng = trim(getVar($src, 'chng'));
     $cond = [];
     $pars = [];
@@ -115,7 +115,7 @@ function getCampFilter(string $src = 'get'): array {
 function getCampSearch(array $flt): string {
     global $afile, $tpl;
     $stats = [['value_attr' => '', 'label_text' => _ALL, 'is_selected' => $flt['status'] === '']];
-    for ($i = 0; $i <= 7; $i++) $stats[] = ['value_attr' => (string)$i, 'label_text' => getCampState($i), 'is_selected' => $flt['status'] === (string)$i];
+    foreach ([0, 1, 3, 4, 5, 6, 7] as $i) $stats[] = ['value_attr' => (string)$i, 'label_text' => getCampState($i), 'is_selected' => $flt['status'] === (string)$i];
     return $tpl->getHtmlFrag('list-filter', [
         'action_url' => $afile.'.php',
         'label' => _SEARCH,
@@ -144,10 +144,16 @@ function newsletter(): void {
         $cst = intval($camp['status']);
         $rate = ($num > 0) ? round(intval($camp['fails']) * 100 / $num, 1) : 0;
         $span = ($camp['endtime'] > $camp['time']) ? strtotime((string)$camp['endtime']) - strtotime((string)$camp['time']) : 0;
+        $why = match (array_search((string)$camp['note'], Mail::STOPS, true)) {
+            'from' => _NLWHYFROM,
+            'gone' => _NLWHYGONE,
+            'rate' => _NLWHYRATE,
+            default => (string)$camp['note'],
+        };
         $list[] = ['name' => (string)$camp['title'], 'details' => [
             ['label' => _DATE, 'value' => format_time((string)$camp['time'], _TIMESTRING)],
             ['label' => _TIMENL, 'value' => getDuration($span)],
-            ['label' => _NLNOTE, 'value' => (string)$camp['note']],
+            ['label' => _NLNOTE, 'value' => $why],
         ], 'drop' => (($left[$id] ?? 0) < 1) ? getTplPostAction($keep + ['op' => 'delete', 'id[]' => $id], 'trash', _ONDELETE) : [], 'cells' => [
             ['is_col_id' => true, 'has_content_text' => true, 'content_text' => $id],
             ['is_truncate' => true, 'title_text' => (string)$camp['title'],
@@ -158,7 +164,7 @@ function newsletter(): void {
                 : ['has_content_text' => true, 'content_text' => $camp['total'].' / '.$camp['expect']]),
             ['class_name' => 'sl-col-sent', 'is_col_count' => true, 'has_content_text' => true, 'content_text' => $camp['send']],
             ['is_col_count' => true, 'has_content_text' => true, 'content_text' => $camp['fails'].' ('.$rate.'%)'],
-            ['is_col_status' => true, 'stat' => ['text' => getCampState($cst), 'is_on' => $cst === 6, 'is_wait' => in_array($cst, [1, 2, 3, 4, 5], true)]],
+            ['is_col_status' => true, 'stat' => ['text' => getCampState($cst), 'is_on' => $cst === 6, 'is_wait' => in_array($cst, [1, 3, 4, 5], true)]],
             ['is_col_actions' => true, 'dial' => getCampActions($camp, $left[$id] ?? 0)],
         ]];
     }

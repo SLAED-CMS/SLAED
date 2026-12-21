@@ -1,0 +1,52 @@
+<!--
+title: Spracheditor
+nav: Spracheditor
+head: SLAED CMS Spracheditor: die Oberfläche übersetzen
+description: Die Texte der Oberfläche von SLAED CMS im Panel übersetzen: Sprachkonstanten der Website und des Panels bearbeiten, neue anlegen, maschinell übersetzen.
+summary: Texte der Website und des Panels übersetzen und bearbeiten, Konstanten anlegen, maschinell übersetzen.
+lead: Jede Schaltfläche, Meldung und Beschriftung von SLAED CMS ist eine Sprachkonstante. Der Spracheditor ändert und übersetzt sie im Browser, ohne dass Sie PHP-Dateien bearbeiten.
+icon: translate
+keys: übersetzung, lokalisierung, sprachdateien, sprachkonstanten, mehrsprachige oberfläche, adminpanel übersetzen, mymemory
+access: full
+-->
+<h2>Sechs Sprachen ab Werk</h2>
+<p>SLAED CMS spricht Englisch, Deutsch, Französisch, Polnisch, Russisch und Ukrainisch. Website und Panel nutzen dieselben Sprachdateien.</p>
+<note kind="info" title="Inhalte in mehreren Sprachen">Der Editor übersetzt nur die Oberfläche. Für Beiträge in einer anderen Sprache schalten Sie unter <ui>Preferences</ui> die mehrsprachige Website ein. Legen Sie dann eine Kategorie an, wählen Sie ihre <ui>Language</ui> und fügen Sie ihr die Beiträge hinzu. <a href="/configuration.html#localization">Lokalisierung</a></note>
+
+<h2>Die Liste</h2>
+<p>Der Reiter <ui>Home</ui> listet den Kern, genannt <ui>System</ui>, und jedes Modul mit einer eigenen Seite auf der Website. Das Menü <b>…</b> einer Zeile bietet bis zu zwei Arten von <ui>Full editing</ui>:</p>
+<ul>
+  <li>die Texte im Panel des Moduls, bei <ui>System</ui> die des ganzen Panels;</li>
+  <li>die Texte, die Besucher der Website sehen, bei <ui>System</ui> die allgemeinen Texte der Website.</li>
+</ul>
+<p>Fehlt eine Aktion, hat das Modul keine solchen Texte.</p>
+
+<h2>Übersetzen</h2>
+<p>Der Editor zeigt die Konstanten alphabetisch, Seite für Seite. Jede Konstante hat ihren Namen und ein Feld pro Sprache.</p>
+<ul>
+  <li><ui>Language constant</ui> ist der Name, den der Code nutzt, etwa <code>_ACCESS</code>.</li>
+  <li>Die Schaltfläche <b>OK</b> neben einer Sprache holt beim Dienst MyMemory eine Übersetzung aus der Ausgangssprache. Ihr Browser sendet den Text dorthin. In die Dateien gelangt die Übersetzung erst nach <ui>Save</ui>.</li>
+  <li><ui>Save</ui> schreibt die Seite in alle Sprachdateien des Moduls.</li>
+</ul>
+<note kind="warn" title="Speichern Sie, bevor Sie umblättern">Ein Wechsel auf eine andere Seite der Konstanten speichert die Felder nicht.</note>
+<p>Ein leeres Feld löscht nie eine Übersetzung. Die Datei behält den Text, und das Formular weist darauf hin. Ein Zeilenumbruch in einem Wert wird entfernt, denn eine Konstante ist eine einzige Zeile.</p>
+<h3>Eine Konstante hinzufügen</h3>
+<p>Öffnen Sie die letzte Seite der Konstanten. Leere Felder für neue Konstanten stehen hinter der letzten. Schreiben Sie einen Namen aus lateinischen Buchstaben, Ziffern und <code>_</code>, meist mit <code>_</code> am Anfang, etwa <code>_MYTEXT</code>. Füllen Sie die Texte aus und klicken Sie auf <ui>Save</ui>.</p>
+<p>Ein geänderter Name schreibt eine neue Konstante, die alte bleibt in den Dateien. Konstanten lassen sich hier nicht löschen.</p>
+
+<h2>Einstellungen</h2>
+<ul>
+  <li><ui>API key</ui>: Ihr Schlüssel für MyMemory. Die Schaltfläche <b>OK</b> funktioniert auch ohne ihn. Wie viel MyMemory pro Tag kostenlos übersetzt, entscheidet der Dienst.</li>
+  <li><ui>Language to translate from</ui>: die Ausgangssprache der maschinellen Übersetzung.</li>
+  <li><ui>Number of new fields for language constants</ui>: leere Felder auf der letzten Seite, standardmäßig 5.</li>
+  <li><ui>Constants per page</ui>: standardmäßig 100. Mehr kann die Grenzen des Servers für ein einzelnes Formular überschreiten.</li>
+</ul>
+
+<h2>Updates ersetzen Sprachdateien</h2>
+<p>Ein Update ersetzt die Sprachdateien des Kerns, des Panels und der Module einer Version vollständig. So gelangen korrigierte Übersetzungen auf Ihre Website.</p>
+<ul>
+  <li>Ihre Änderungen an diesen Dateien gehen bei einem Update verloren. Das Backup der Installation bewahrt die alten Dateien, solange es existiert. So können Sie Ihre Änderungen zurückkopieren.</li>
+  <li><ui>Compare files</ui> auf der Seite der Updates zeigt eine bearbeitete Sprachdatei als geändert. Das ist so vorgesehen.</li>
+  <li>Ein Update ändert die Sprachdateien Ihrer eigenen Module nie.</li>
+</ul>
+<p>Eine gelbe Warnung im Editor erinnert Sie daran. <a href="/upgrade.html">Updates</a></p>

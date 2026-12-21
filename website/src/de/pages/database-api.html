@@ -1,0 +1,92 @@
+<!--
+title: Datenbank-API
+nav: Datenbank-API
+head: SLAED CMS Datenbank-API: Platzhalter und Transaktionen
+description: Datenbankzugriff in einem Modul von SLAED CMS: Abfragen mit Platzhaltern, Zeilen lesen, Fehler, Transaktionen und das Tabellenpräfix, mit Beispielen.
+summary: Abfragen mit Platzhaltern, Zeilen lesen, Fehler, Transaktionen und das Präfix der Tabellen.
+lead: Der Kern öffnet pro Anfrage eine Verbindung und stellt sie als $db bereit. Jeder Wert erreicht die Datenbank als Platzhalter, nie im Text der Abfrage.
+icon: table
+keys: pdo, prepared statements, sql injection, platzhalter, mysql, mariadb, transaktionen, savepoint, getsqlquery, getsqlrow, tabellenpräfix, datenbank api
+-->
+<h2>Die Verbindung</h2>
+<p>Die globale Variable <code>$db</code> ist ein Objekt der Klasse <code>Database</code> auf Basis von PDO. Sie verbindet sich mit den Einstellungen aus <code>config/db.php</code> und nutzt echte Prepared Statements des Servers.</p>
+<p>Jede Tabelle trägt das Präfix der Website. In PHP ist das die Konstante <code>PREFIX_DB</code>:</p>
+<sample lang="php">global $db;
+$result = $db->getSqlQuery('SELECT id, title FROM '.PREFIX_DB.'_notes WHERE id = :id', ['id' => $id]);</sample>
+
+<h2>Abfragen</h2>
+<p><code>getSqlQuery(string $query, array $params = [])</code> führt eine Abfrage aus und gibt das Ergebnis oder <code>false</code> zurück.</p>
+<sample lang="php">// Named placeholders
+$db->getSqlQuery('UPDATE '.PREFIX_DB.'_notes SET title = :title WHERE id = :id', ['title' => $title, 'id' => $id]);
+
+// Positional placeholders
+$db->getSqlQuery('DELETE FROM '.PREFIX_DB.'_notes WHERE id = ?', [$id]);</sample>
+<ul>
+  <li>Verwenden Sie einen benannten Platzhalter nur einmal pro Abfrage. Um einen Wert zweimal zu vergleichen, geben Sie ihm zwei Namen, etwa <code>:worda</code> und <code>:wordb</code>.</li>
+  <li>Ein Platzhalter funktioniert auch in <code>LIMIT</code>: <code>LIMIT :lim</code>.</li>
+  <li>Der Name einer Tabelle oder Spalte kann kein Platzhalter sein. Wählen Sie ihn aus einer festen Liste in Ihrem Code, nie aus der Anfrage.</li>
+  <li>Maskieren Sie für <code>LIKE</code> die Zeichen <code>%</code> und <code>_</code> im Wert und nennen Sie das Escape-Zeichen. Ein Beispiel steht unter <a href="/site-search.html#make-a-module-searchable">Website-Suche</a>.</li>
+</ul>
+<note kind="danger" title="Nie einen Wert in SQL einfügen">Ein Wert von einem Besucher, aus einer Einstellung oder aus einer anderen Tabelle gehört in das Array der Parameter. Wer ihn in den Text der Abfrage einfügt, öffnet die Website für SQL-Injection.</note>
+
+<h2>Zeilen lesen</h2>
+<table>
+  <thead><tr><th>Methode</th><th>Rückgabe</th></tr></thead>
+  <tbody>
+    <tr><td><code>getSqlRow($result)</code></td><td>Die nächste Zeile mit nummerierten und benannten Schlüsseln oder <code>null</code> nach der letzten Zeile</td></tr>
+    <tr><td><code>getSqlRows($result)</code></td><td>Alle Zeilen als Array</td></tr>
+    <tr><td><code>getSqlField('title', 0, $result)</code></td><td>Ein Feld einer Zeile, standardmäßig aus der ersten Zeile</td></tr>
+    <tr><td><code>getSqlAffected()</code></td><td>Die Zahl der Zeilen, die das letzte <code>INSERT</code>, <code>UPDATE</code> oder <code>DELETE</code> geändert hat</td></tr>
+    <tr><td><code>getSqlLastId()</code></td><td>Die id der zuletzt eingefügten Zeile</td></tr>
+  </tbody>
+</table>
+<p>Lesen Sie eine Liste in einer Schleife. Die Schleife endet bei <code>null</code>:</p>
+<sample lang="php">$result = $db->getSqlQuery('SELECT id, title FROM '.PREFIX_DB.'_notes ORDER BY id DESC LIMIT :lim', ['lim' => 20]);
+while ([$id, $title] = $db->getSqlRow($result)) {
+    $rows[] = ['id' => (int)$id, 'title' => $title];
+}</sample>
+<p>Eine einzelne Zeile lesen Sie über die Namen:</p>
+<sample lang="php">$row = $db->getSqlRow($db->getSqlQuery('SELECT title, body FROM '.PREFIX_DB.'_notes WHERE id = :id', ['id' => $id]));
+if (!$row) setError(404);
+$title = $row['title'];</sample>
+<p>Wandeln Sie eine id mit <code>(int)</code> um, bevor Sie sie als Zahl verwenden.</p>
+
+<h2>Fehler</h2>
+<p>Eine fehlgeschlagene Abfrage gibt <code>false</code> zurück und wirft keine Ausnahme. Solange <ui>Enable error log?</ui> unter <a href="/logs.html#which-logs-are-kept">Protokolle</a> eingeschaltet ist, landen Abfrage und Fehler in <code>error_sql.log</code>.</p>
+<ul>
+  <li><code>getSqlError()</code> gibt <code>sqlstate</code>, <code>code</code> und <code>message</code> des letzten Fehlers zurück. Lesen Sie ihn direkt nach dem <code>false</code>.</li>
+  <li><code>getSqlTwin()</code> nennt den eindeutigen Schlüssel, der ein Duplikat abgewiesen hat (Fehler 1062), oder gibt einen leeren String zurück.</li>
+</ul>
+<sample lang="php">if (!$db->getSqlQuery('INSERT INTO '.PREFIX_DB.'_notes (title, body, time) VALUES (:title, :body, NOW())', ['title' => $title, 'body' => $body])) {
+    $twin = $db->getSqlTwin();
+    return $twin === 'title' ? _NOTES_TAKEN : _ERROR;
+}
+$id = (int)$db->getSqlLastId();</sample>
+
+<h2>Transaktionen</h2>
+<p>Mehrere zusammengehörige Schreibvorgänge laufen in einer Transaktion. So geschehen entweder alle oder keiner.</p>
+<sample lang="php">if (!$db->setSqlBegin()) return false;
+$done = $db->getSqlQuery('UPDATE '.PREFIX_DB.'_notes SET title = :title WHERE id = :id', ['title' => $title, 'id' => $id])
+    && $db->getSqlQuery('INSERT INTO '.PREFIX_DB.'_notes_log (nid, time) VALUES (:nid, NOW())', ['nid' => $id]);
+if ($done) $done = $db->setSqlCommit();
+else $db->setSqlRollback();</sample>
+<table>
+  <thead><tr><th>Methode</th><th>Was sie tut</th></tr></thead>
+  <tbody>
+    <tr><td><code>setSqlBegin()</code></td><td>Öffnet eine Transaktion. Sie gibt <code>false</code> zurück, wenn bereits eine offen ist.</td></tr>
+    <tr><td><code>checkSqlActive()</code></td><td>Ob eine Transaktion offen ist</td></tr>
+    <tr><td><code>setSqlCommit()</code></td><td>Speichert die Transaktion</td></tr>
+    <tr><td><code>setSqlRollback()</code></td><td>Macht sie rückgängig. Auch ohne offene Transaktion gefahrlos aufrufbar.</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Code, der in der Transaktion seines Aufrufers laufen kann, fragt zuerst <code>checkSqlActive()</code>. Läuft bereits eine, nutzt er <code>SAVEPOINT</code> statt einer eigenen Transaktion.</li>
+  <li>Die Fehler 1213 (Deadlock) und 1020 (Zeile von einer anderen Anfrage geändert) machen auf dem Server die ganze Transaktion rückgängig. Wiederholen Sie den ganzen Vorgang, nie nur einen Teil davon.</li>
+  <li>Halten Sie eine Transaktion kurz und senden Sie darin keine E-Mail und keine externe Anfrage.</li>
+</ul>
+
+<h2>Tabellen eines Moduls</h2>
+<p>Ein Modul legt seine Tabellen aus <code>sql/table.sql</code> an, geschrieben mit <code>{prefix}</code>, <code>{engine}</code>, <code>{charset}</code> und <code>{collate}</code>. Diese Wörter wirken in dieser Datei und auf dem Reiter <ui>Query</ui> unter <a href="/database.html">Datenbank</a>, nicht in <code>getSqlQuery()</code>. Siehe <a href="/creating-modules.html#tables">Module erstellen</a>.</p>
+
+<h2>Die Abfragen einer Seite ansehen</h2>
+<p>Das Debug-Panel listet jede Abfrage einer Seite mit ihrer Dauer. Wie Sie es einschalten, steht unter <a href="/performance.html">Performance</a>.</p>

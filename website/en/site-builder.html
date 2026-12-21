@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-sprite="/assets/icons.svg?v=9cc50321">
+<html lang="en" data-table="Table" data-sprite="/assets/icons.svg?v=332e301b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SLAED CMS Site builder: pages, sections and menus</title>
 <meta name="description" content="Build pages, menus and the header and footer of a SLAED CMS site visually, without HTML. Changes wait in a draft until you publish them.">
 <link rel="canonical" href="https://slaed.info/site-builder.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/site-builder.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/site-builder.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/site-builder.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
@@ -24,9 +27,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=be85992f">
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
-<script src="/assets/site.js?v=c8c929e8" defer></script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Site builder","image":"https://slaed.info/assets/img/social-panel.jpg","description":"Build pages, menus and the header and footer of a SLAED CMS site visually, without HTML. Changes wait in a draft until you publish them.","url":"https://slaed.info/site-builder.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"dateModified":"2026-12-14","datePublished":"2026-12-10","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Site builder"}]}</script>
 </head>
@@ -35,23 +38,24 @@
 <header class="sl-top">
   <div class="sl-wrap">
     <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
-      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-list"></use></svg></button>
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
     <a class="sl-brand" href="/">
       <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
       <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
     </a>
     <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
-      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
     </button>
     <div class="sl-tools">
       <div class="sl-seg" role="group" aria-label="Color scheme">
-        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-sun"></use></svg></button>
-        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-circle-half"></use></svg></button>
-        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-moon-stars"></use></svg></button>
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
       </div>
+      <a class="sl-act sl-lang" href="https://slaed.de/site-builder.html" lang="de" hreflang="de" title="Deutsch">DE</a>
       <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
-        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-github"></use></svg>      </a>
-      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-download"></use></svg>Download</a>
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
     </div>
   </div>
 </header>
@@ -64,7 +68,7 @@
 <div class="sl-page">
   <nav class="sl-side" id="sl-side" aria-label="Documentation">
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-rocket-takeoff"></use></svg>Get started</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Get started</p>
       <ul class="sl-nav-list">
         <li><a href="/">Introduction</a></li>
         <li><a href="/requirements.html">Requirements</a></li>
@@ -79,7 +83,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-window-sidebar"></use></svg>Admin panel</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Admin panel</p>
       <p class="sl-nav-part">Site</p>
       <ul class="sl-nav-list">
         <li><a href="/admin-guide.html">Panel basics</a></li>
@@ -116,7 +120,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-collection"></use></svg>Content</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Content</p>
       <ul class="sl-nav-list">
         <li><a href="/content.html">Content</a></li>
         <li><a href="/ready-types.html">Ready types</a></li>
@@ -131,7 +135,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-code-slash"></use></svg>Developers</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Developers</p>
       <p class="sl-nav-part">Core</p>
       <ul class="sl-nav-list">
         <li><a href="/architecture.html">Architecture</a></li>
@@ -161,7 +165,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-info-circle"></use></svg>About</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>About</p>
       <ul class="sl-nav-list">
         <li><a href="/support.html">Support</a></li>
         <li><a href="/security-policy.html">Security policy</a></li>
@@ -171,13 +175,14 @@
     </div>
     <div class="sl-side-more">
       <div class="sl-seg" role="group" aria-label="Color scheme">
-        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-sun"></use></svg></button>
-        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-circle-half"></use></svg></button>
-        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-moon-stars"></use></svg></button>
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
       </div>
+      <a class="sl-act sl-lang" href="https://slaed.de/site-builder.html" lang="de" hreflang="de" title="Deutsch">DE</a>
       <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
-        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-github"></use></svg>      </a>
-      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-download"></use></svg>Download</a>
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
     </div>
   </nav>
   <div class="sl-scrim"></div>
@@ -202,7 +207,7 @@
       </header>
       <nav class="sl-toc" aria-label="On this page" data-parts="10">
         <details open>
-          <summary>On this page <span class="sl-toc-count">01 / 10</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-chevron-down"></use></svg></summary>
+          <summary>On this page <span class="sl-toc-count">01 / 10</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
           <div class="sl-toc-bar"><i></i></div>
           <ol>
             <li><a href="#the-screen" data-part="1">The screen</a>
@@ -248,7 +253,7 @@
         <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
       </nav>
       <div class="sl-prose">
-<h2 id="the-screen"><span>The screen</span><a class="sl-anchor" href="#the-screen" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="the-screen"><span>The screen</span><a class="sl-anchor" href="#the-screen" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>Open <span class="sl-ui"><span>Site builder</span></span> from the menu of the panel or from the floating menu. It fills the whole window.</p>
 <figure class="sl-shot"><a class="sl-day" href="/assets/img/shots/site-builder.webp?v=b4e8e323"><img src="/assets/img/shots/site-builder.webp?v=b4e8e323" width="780" height="524" alt="The Site builder: the structure of the page on the left, the page itself in the middle, a hint and the keys on the right, and the button Publish in the top bar" loading="lazy"></a><a class="sl-night" href="/assets/img/shots/site-builder-night.webp?v=807803dd"><img src="/assets/img/shots/site-builder-night.webp?v=807803dd" width="780" height="524" alt="The Site builder: the structure of the page on the left, the page itself in the middle, a hint and the keys on the right, and the button Publish in the top bar" loading="lazy"></a><figcaption>The Site builder with the home page of a new site.</figcaption></figure>
 <div class="sl-table" data-name="The screen"><table>
@@ -260,10 +265,10 @@
     <tr><td>Right</td><td>The settings of the part you selected</td></tr>
   </tbody>
 </table></div>
-<div class="sl-note" data-kind="info"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-info-circle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Everything goes into a draft first</p><p>Each change is saved at once into a draft. The site keeps showing the published version until you press <span class="sl-ui"><span>Publish</span></span>. The draft stays when you leave the panel.</p></div></div>
+<div class="sl-note" data-kind="info"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Everything goes into a draft first</p><p>Each change is saved at once into a draft. The site keeps showing the published version until you press <span class="sl-ui"><span>Publish</span></span>. The draft stays when you leave the panel.</p></div></div>
 <p>A green chip <span class="sl-ui"><span>Published</span></span> means the draft matches the site. An orange chip <b>Draft · 3</b> counts the changes that wait.</p>
 
-<h2 id="edit-right-on-the-page"><span>Edit right on the page</span><a class="sl-anchor" href="#edit-right-on-the-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="edit-right-on-the-page"><span>Edit right on the page</span><a class="sl-anchor" href="#edit-right-on-the-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <ul>
   <li><b>Hover</b> over a section, a menu item or a block to see its outline.</li>
   <li><b>Click</b> it to select it. Its settings open on the right.</li>
@@ -272,7 +277,7 @@
 <p>A selected section has a toolbar in its corner: drag, up, down, duplicate, copy its link, hide and delete. <span class="sl-ui"><span>Add section</span></span> at its bottom edge adds a new section below it.</p>
 <p><span class="sl-ui"><span>View as a guest</span></span> shows the page as a visitor who is not signed in sees it.</p>
 
-<h2 id="sections"><span>Sections</span><a class="sl-anchor" href="#sections" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="sections"><span>Sections</span><a class="sl-anchor" href="#sections" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>A page is a list of sections. <span class="sl-ui"><span>Add section</span></span> opens the library. Its groups are:</p>
 <div class="sl-table" data-name="Sections"><table>
   <thead><tr><th>Group</th><th>Sections</th></tr></thead>
@@ -299,8 +304,8 @@
   <li><span class="sl-ui"><span>Display</span></span>: who sees it, the language, the dates of display, the anchor and the devices.</li>
 </ul>
 <p>Texts in Markdown open in the editor of your profile, with the file manager and a preview. Pictures go into the folder <code>uploads/layout/</code>.</p>
-<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Own HTML is printed as it is</p><p>An unclosed tag breaks the whole page. Use the section Text for ordinary text.</p></div></div>
-<h3 id="actions-of-a-section"><span>Actions of a section</span><a class="sl-anchor" href="#actions-of-a-section" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Own HTML is printed as it is</p><p>An unclosed tag breaks the whole page. Use the section Text for ordinary text.</p></div></div>
+<h3 id="actions-of-a-section"><span>Actions of a section</span><a class="sl-anchor" href="#actions-of-a-section" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <ul>
   <li><span class="sl-ui"><span>Duplicate</span></span> puts a copy below it.</li>
   <li><span class="sl-ui"><span>Copy to another page</span></span> puts a copy at the end of another page.</li>
@@ -308,7 +313,7 @@
   <li><span class="sl-ui"><span>Hide from visitors</span></span> keeps the section in the draft but not on the site.</li>
 </ul>
 
-<h2 id="pages"><span>Pages</span><a class="sl-anchor" href="#pages" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="pages"><span>Pages</span><a class="sl-anchor" href="#pages" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>Choose a page in the top bar. The same list holds the modules and content types without a page of their own. <span class="sl-ui"><span>New page</span></span> at its end creates a page from a ready set:</p>
 <div class="sl-table" data-name="Pages"><table>
   <thead><tr><th>Ready page</th><th>Sections</th></tr></thead>
@@ -330,7 +335,7 @@
     <tr><td>Empty</td><td>No sections</td></tr>
   </tbody>
 </table></div>
-<h3 id="settings-of-a-page"><span>Settings of a page</span><a class="sl-anchor" href="#settings-of-a-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+<h3 id="settings-of-a-page"><span>Settings of a page</span><a class="sl-anchor" href="#settings-of-a-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <ul>
   <li><b>Title</b>, up to 255 characters.</li>
   <li><b>Address</b> in Latin letters. An empty address is built from the title.</li>
@@ -340,9 +345,9 @@
   <li>The side and center blocks of the page.</li>
 </ul>
 <p>The home page has no address of its own. Its description comes from <span class="sl-ui"><span>Preferences</span></span>.</p>
-<h3 id="show-the-draft-to-someone"><span>Show the draft to someone</span><a class="sl-anchor" href="#show-the-draft-to-someone" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+<h3 id="show-the-draft-to-someone"><span>Show the draft to someone</span><a class="sl-anchor" href="#show-the-draft-to-someone" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <p>The button <span class="sl-ui"><span>Preview link</span></span> creates a link to the draft of the page. It works for 1, 7 or 30 days and needs no sign-in.</p>
-<h3 id="the-page-of-a-module"><span>The page of a module</span><a class="sl-anchor" href="#the-page-of-a-module" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+<h3 id="the-page-of-a-module"><span>The page of a module</span><a class="sl-anchor" href="#the-page-of-a-module" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <p>Choose a module or a content type in the list of pages. The builder opens a page with the section <span class="sl-ui"><span>Module content</span></span> of this module. Sections above and below it show at the address of the module after <span class="sl-ui"><span>Publish</span></span>.</p>
 <ul>
   <li>The sections show only on the main page of the module, such as the list of a content type with its categories. A material, a form and the other pages of the module show without them.</li>
@@ -351,56 +356,56 @@
   <li>The records of the module are edited in its own section of the panel. The builder sets only the place of its answer and <span class="sl-ui"><span>Display</span></span>.</li>
   <li>The home page and the page 404 never answer for a module. What the home page shows is told in <a href="/modules.html#the-module-of-the-home-page">The module of the home page</a>.</li>
 </ul>
-<h3 id="the-page-404"><span>The page 404</span><a class="sl-anchor" href="#the-page-404" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+<h3 id="the-page-404"><span>The page 404</span><a class="sl-anchor" href="#the-page-404" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <p>The list of pages holds <span class="sl-ui"><span>Page 404</span></span> with the address <span class="sl-ui"><span>Any address not found · 404</span></span>. Every address the site does not find shows this page, and the answer keeps the code 404.</p>
 <ul>
   <li>While the page has no section the visitor sees, the site shows its standard error message. A new site starts this way.</li>
   <li>The page has no address, no description and no audience of its own. Its title, when set, becomes the title of the browser tab.</li>
 </ul>
 
-<h2 id="menus-and-parts-of-the-theme"><span>Menus and parts of the theme</span><a class="sl-anchor" href="#menus-and-parts-of-the-theme" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="menus-and-parts-of-the-theme"><span>Menus and parts of the theme</span><a class="sl-anchor" href="#menus-and-parts-of-the-theme" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>The tab <span class="sl-ui"><span>Menus</span></span> holds the menus of the theme. A menu item has a title, <span class="sl-ui"><span>Leads to</span></span>, <span class="sl-ui"><span>Who sees it</span></span>, an icon and the switch for a new window. <span class="sl-ui"><span>Add item</span></span> puts a new item at the end. In aurora the main menu has two levels.</p>
 <p>The tab <span class="sl-ui"><span>Theme</span></span> holds the parts the theme draws around the content. In aurora they are the logo and its line, the version badge, the links of the top line, the band before the footer, the contacts, the signs in the footer and the side tabs.</p>
 <p>Colors, fonts and spacing belong to the theme and are not changed here. The values of the parts are kept by keys, so another theme keeps them.</p>
 
-<h2 id="blocks"><span>Blocks</span><a class="sl-anchor" href="#blocks" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="blocks"><span>Blocks</span><a class="sl-anchor" href="#blocks" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>The structure of a page lists the blocks by zones: <span class="sl-ui"><span>Left</span></span>, <span class="sl-ui"><span>Right</span></span>, <span class="sl-ui"><span>Center top</span></span>, <span class="sl-ui"><span>Center bottom</span></span> and <span class="sl-ui"><span>Free blocks</span></span>. Drag a block inside its zone. The field <span class="sl-ui"><span>Position</span></span> moves it to another zone.</p>
 <p><span class="sl-ui"><span>Add block</span></span> creates an HTML block, off, at the end of the right zone. Fill in its content and turn it on. New, changed and deleted blocks wait for the publication with the draft. <a href="/blocks.html">More about blocks</a></p>
 
-<h2 id="publish"><span>Publish</span><a class="sl-anchor" href="#publish" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="publish"><span>Publish</span><a class="sl-anchor" href="#publish" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p><span class="sl-ui"><span>Publish</span></span> opens the window <span class="sl-ui"><span>Before publishing</span></span> with two lists:</p>
 <ul>
   <li><span class="sl-ui"><span>What will change</span></span>: new, changed and deleted pages, sections, menu items and blocks.</li>
   <li><span class="sl-ui"><span>Remarks</span></span>: what a visitor would stumble over, such as a link to a missing address, a picture without a description, a picture over 500 KB or a button without a link.</li>
 </ul>
 <p>Each row leads to its place. The publication writes everything at once, or nothing.</p>
-<h3 id="publication-history"><span>Publication history</span><a class="sl-anchor" href="#publication-history" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+<h3 id="publication-history"><span>Publication history</span><a class="sl-anchor" href="#publication-history" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <p><span class="sl-ui"><span>Publication history</span></span> keeps the last ten publications with the date, the note and the author. <span class="sl-ui"><span>Back to the draft</span></span> makes the draft as it was in that version. You can also return one section of it.</p>
 
-<h2 id="move-a-layout-to-another-site"><span>Move a layout to another site</span><a class="sl-anchor" href="#move-a-layout-to-another-site" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="move-a-layout-to-another-site"><span>Move a layout to another site</span><a class="sl-anchor" href="#move-a-layout-to-another-site" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>The window <span class="sl-ui"><span>Settings</span></span> of the builder has <span class="sl-ui"><span>Download file</span></span> and <span class="sl-ui"><span>Upload file</span></span>. The file is JSON with the parts of the theme, the menus and the pages with their sections. An upload goes into the draft and can be undone. The file must be <code>.json</code> and up to 1 MB.</p>
 
-<h2 id="recipes"><span>Recipes</span><a class="sl-anchor" href="#recipes" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
-<h3 id="a-cover-above-the-list-of-materials"><span>A cover above the list of materials</span><a class="sl-anchor" href="#a-cover-above-the-list-of-materials" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+<h2 id="recipes"><span>Recipes</span><a class="sl-anchor" href="#recipes" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<h3 id="a-cover-above-the-list-of-materials"><span>A cover above the list of materials</span><a class="sl-anchor" href="#a-cover-above-the-list-of-materials" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <ol class="sl-steps">
   <li><p>Choose the content type in the list of pages.</p></li>
   <li><p>Add the section <span class="sl-ui"><span>Cover</span></span> and move it above <span class="sl-ui"><span>Module content</span></span> with <kbd>Alt</kbd> + <kbd>↑</kbd>.</p></li>
   <li><p>Double-click its texts and write them in place. Then <span class="sl-ui"><span>Publish</span></span>.</p></li>
 </ol>
-<h3 id="a-contact-page"><span>A contact page</span><a class="sl-anchor" href="#a-contact-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+<h3 id="a-contact-page"><span>A contact page</span><a class="sl-anchor" href="#a-contact-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <ol class="sl-steps">
   <li><p>Press <span class="sl-ui"><span>New page</span></span> and choose <span class="sl-ui"><span>Contacts</span></span>.</p></li>
   <li><p>In the tab <span class="sl-ui"><span>Theme</span></span> fill in <span class="sl-ui"><span>Address</span></span>, <span class="sl-ui"><span>Phone</span></span> and <span class="sl-ui"><span>E-Mail</span></span> of the part <span class="sl-ui"><span>Contacts</span></span>. The section <span class="sl-ui"><span>Map and contacts</span></span> shows them.</p></li>
   <li><p>Write the <span class="sl-ui"><span>Point on the map</span></span> of the section as latitude and longitude, such as <code>52.5200, 13.4050</code>.</p></li>
   <li><p>In the tab <span class="sl-ui"><span>Menus</span></span> add an item that <span class="sl-ui"><span>Leads to</span></span> the address of the page. Then <span class="sl-ui"><span>Publish</span></span>.</p></li>
 </ol>
-<h3 id="a-notice-for-a-few-days"><span>A notice for a few days</span><a class="sl-anchor" href="#a-notice-for-a-few-days" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+<h3 id="a-notice-for-a-few-days"><span>A notice for a few days</span><a class="sl-anchor" href="#a-notice-for-a-few-days" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <ol class="sl-steps">
   <li><p>Add the section <span class="sl-ui"><span>Call to action</span></span> to the home page. Write its text, its <span class="sl-ui"><span>Button</span></span> and where it <span class="sl-ui"><span>Leads to</span></span>.</p></li>
   <li><p>In the tab <span class="sl-ui"><span>Display</span></span> set <span class="sl-ui"><span>Show from</span></span> and <span class="sl-ui"><span>Show until</span></span>. For a call to register, set <span class="sl-ui"><span>Who sees it</span></span> to <span class="sl-ui"><span>Guests only</span></span>.</p></li>
   <li><p><span class="sl-ui"><span>Publish</span></span>. The section comes and goes by its dates without another publication.</p></li>
 </ol>
-<h3 id="a-page-404-with-the-search"><span>A page 404 with the search</span><a class="sl-anchor" href="#a-page-404-with-the-search" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h3>
+<h3 id="a-page-404-with-the-search"><span>A page 404 with the search</span><a class="sl-anchor" href="#a-page-404-with-the-search" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <ol class="sl-steps">
   <li><p>In <a href="/blocks.html">Blocks</a> add a block with the <span class="sl-ui"><span>Filename</span></span> <code>search.php</code> and tick <span class="sl-ui"><span>Free block</span></span>.</p></li>
   <li><p>Choose <span class="sl-ui"><span>Page 404</span></span> in the list of pages and add a <span class="sl-ui"><span>Text</span></span> that says the page is gone.</p></li>
@@ -408,7 +413,7 @@
   <li><p>Add a <span class="sl-ui"><span>Call to action</span></span> that <span class="sl-ui"><span>Leads to</span></span> <code>/</code>. <span class="sl-ui"><span>Publish</span></span> and open an address that does not exist.</p></li>
 </ol>
 
-<h2 id="keys"><span>Keys</span><a class="sl-anchor" href="#keys" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="keys"><span>Keys</span><a class="sl-anchor" href="#keys" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <div class="sl-table" data-name="Keys"><table>
   <thead><tr><th>Keys</th><th>Action</th></tr></thead>
   <tbody>
@@ -425,12 +430,12 @@
       </div>
       <footer class="sl-doc-foot">
         <nav class="sl-pager" aria-label="Previous and next page">
-          <a class="sl-card" href="/configuration.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-gear"></use></svg></span><span class="sl-card-title">Preferences</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-arrow-left"></use></svg></span><span class="sl-card-text">Previous page</span></a>
-          <a class="sl-card" href="/look-and-branding.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-circle-half"></use></svg></span><span class="sl-card-title">Look and branding</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-arrow-right"></use></svg></span><span class="sl-card-text">Next page</span></a>
+          <a class="sl-card" href="/configuration.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-gear"></use></svg></span><span class="sl-card-title">Preferences</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Previous page</span></a>
+          <a class="sl-card" href="/look-and-branding.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></span><span class="sl-card-title">Look and branding</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Next page</span></a>
         </nav>
         <div class="sl-help">
           <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
-          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/site-builder.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-pencil-square"></use></svg>Suggest an edit</a>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/site-builder.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Suggest an edit</a>
         </div>
       </footer>
     </article>
@@ -450,19 +455,19 @@
       <ul class="sl-foot-social">
         <li>
           <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
-            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-github"></use></svg>          </a>
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
         </li>
         <li>
           <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
-            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-chat-dots"></use></svg>          </a>
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
         </li>
         <li>
           <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
-            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-youtube"></use></svg>          </a>
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
         </li>
         <li>
           <a href="https://x.com/slaed_cms" aria-label="X" title="X">
-            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-twitter-x"></use></svg>          </a>
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
         </li>
       </ul>
       <div class="sl-madein" title="Official SLAED trademark in Germany">
@@ -519,6 +524,7 @@
         <h2>About</h2>
         <ul>
           <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
           <li><a href="/support.html">Support</a></li>
           <li><a href="/security-policy.html">Security policy</a></li>
           <li><a href="/eduard-laas.html">Eduard Laas</a></li>
@@ -576,11 +582,11 @@
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9309e844">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=d1a7aa78">
   <div class="sl-search-bar">
-    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
-    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-x-lg"></use></svg></button></form>
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
   </div>
   <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
     data-part="No page has all these words. These come closest."

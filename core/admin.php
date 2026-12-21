@@ -619,7 +619,7 @@ function setBlockOrder(string $bpos, array $ids = [], int $place = 0): bool {
     return false;
 }
 
-# The one writer of _blocks.which from the checked boxes: all and home push the list out, the denial and the fixed mark follow them, infly leads, ihome leads any list but home
+# The one writer of _blocks.which from the checked boxes: all and home push the list out, the denial and the fixed mark follow them, ihome leads a list of pages, infly leads all
 function getBlockWhich(array $marks): string {
     $which = '';
     if (in_array('all', $marks, true)) $which = 'all';
@@ -630,8 +630,8 @@ function getBlockWhich(array $marks): string {
         if (in_array('otricanie', $marks, true)) $which .= ',otricanie';
         if (in_array('flyfix', $marks, true)) $which .= ',flyfix';
     }
+    if (in_array('ihome', $marks, true) && $which !== 'home' && !in_array('all', $marks, true)) $which = 'ihome,'.str_replace(',ihome', '', $which);
     if (in_array('infly', $marks, true)) $which = in_array('flyfix', $marks, true) ? 'infly,'.str_replace('infly,', '', $which) : 'infly,';
-    if (in_array('ihome', $marks, true) && $which !== 'home') $which = 'ihome,'.str_replace(',ihome', '', $which);
     return $which;
 }
 
@@ -702,7 +702,7 @@ function setBlockRow(int $bid, ?array $set, int $place = 0): int|string {
     if (!$bid) $pars = array_diff_key(array_map('strval', $new), ['bkey' => true]) + ['weight' => '0'];
     $cols = array_keys($pars);
     $till = ($days === null) ? '' : (($days > 0) ? 'NOW() + INTERVAL :days DAY' : 'NULL');
-    if ($till === '' && $bid && intval($new['status']) === 1 && intval($row['status']) !== 1) $till = 'CASE WHEN expire < NOW() THEN NULL ELSE expire END';
+    if ($till === '' && $bid && intval($new['status']) === 1) $till = 'CASE WHEN expire < NOW() THEN NULL ELSE expire END';
     if ($till !== '') $cols[] = 'expire';
     $vals = $pars + (($days > 0) ? ['days' => $days] : []);
     $marks = array_map(static fn(string $v): string => ($v !== 'expire') ? ':'.$v : $till, $cols);
@@ -1627,7 +1627,7 @@ function getTplPagerFields(array $own): array {
     return $rows;
 }
 
-# The own pager of a module from its posted form, rows and span, their bounds held by checkNumPost(); an empty or zero field stores an empty value, the general number
+# The own pager of a module from its posted form, rows and span, their bounds held by checkNumPost(); an empty field stores an empty value, the general number
 function getPagerPost(): array {
     $rows = getVar('post', 'rows', 'num', 0);
     $span = getVar('post', 'span', 'num', 0);
@@ -1636,7 +1636,7 @@ function getPagerPost(): array {
 
 # Refuse a settings form by its number fields, as the num filter stores the digits left of a text or a minus; a float bound takes a fraction, an empty field its default
 function checkNumPost(array $rule, bool $pager = false): string {
-    if ($pager) $rule += ['rows' => [_C_33, 0, 100], 'span' => [_C_35, 0, 20]];
+    if ($pager) $rule += ['rows' => [_C_33, 1, 100], 'span' => [_C_35, 1, 20]];
     foreach ($rule as $key => [$label, $low, $top]) {
         $mask = is_float($low) ? '/^[0-9]{1,10}(?:[.,][0-9]{1,2})?$/D' : '/^[0-9]{1,10}$/D';
         foreach ((array)getVar('post', $key, 'raw', '') as $val) {

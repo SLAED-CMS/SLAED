@@ -1,6 +1,6 @@
 # Site builder
 
-The section **Site builder** edits everything the site says without HTML. These are the sections of pages, two menus, the parts of the theme around the content and the blocks at the edges. The screen takes the whole window. The structure stands at the left, the page of the site itself is in the middle, and the settings of the chosen part stand at the right. The section opens from the panel menu *Administrator* or with the button **Site builder** of the floating menu in the panel and on the site. Only an administrator with full access opens it.
+The section **Site builder** builds the pages of the site without editing templates and code. It edits the sections of pages, two menus, the parts of the theme around the content (the logo, the contacts, the footer) and the blocks at the edges. The screen takes the whole window. The structure stands at the left, the page of the site itself is in the middle, and the settings of the chosen part stand at the right. The section opens from the panel menu *Administrator* or with the button **Site builder** of the floating menu in the panel and on the site. Only an administrator with full access opens it.
 
 > [!IMPORTANT]
 > Every change goes into the **draft** at once, the file `storage/layout/draft.json`. The site keeps showing the published layout `config/layout.php` and the rows of the section *Blocks* until the draft is published. The draft survives leaving the panel and does not leave with an update package.
@@ -23,11 +23,11 @@ The section **Site builder** edits everything the site says without HTML. These 
 | Right | The settings of the chosen part: the title, the fields, and the actions at the bottom |
 
 > [!NOTE]
-> The buttons stay in their places. Everything done with the chosen section, page, block or item is at the bottom of its settings: icons at the left, the red delete icon and the blue button of the main action at the right, the blue one last. The name of an icon pops up on hover. The button of a field, **Edit** at a text and **File Manager** at a picture, stands at the field itself.
+> The buttons stay in their places. Everything done with the chosen section, page, block or item stands at the bottom of its settings. Icons stand at the left, the red delete icon and the blue button of the main action at the right, the blue one last. The name of an icon pops up on hover. The button of a field, **Edit** at a text and **File Manager** at a picture, stands at the field itself.
 
-The state of the draft is the green chip **Published** when the draft matches the site, and the orange **Draft · 3** when changes wait for the publication: the number equals the number of rows in the list "What will change" before the publication.
+The state of the draft is the green chip **Published** when the draft matches the site, and the orange **Draft · 3** when changes wait for the publication. The number in the chip equals the number of rows in the list "What will change" before the publication.
 
-The page in the middle is drawn in the width of the chosen device (desktop 1366 px, tablet 820 px, phone 390 px) and shrinks to the room it has, so any monitor shows the layout of the theme for this device. Frames, captions and the icon bar on the shrunken page keep their size.
+The page in the middle is drawn in the width of the chosen device. This is 1366 px for a desktop, 820 px for a tablet and 390 px for a phone. The page shrinks to the room it has, so any monitor shows the layout of the theme for this device. Frames, captions and the icon bar on the shrunken page keep their size.
 
 The page in the middle reloads after each change and stays where it was scrolled. The blocks in it are those already on the site: changes of blocks show in the structure at the left, and on the page after the publication.
 
@@ -42,16 +42,16 @@ The page in the middle can be edited right on it. Its links, buttons and forms l
 | A click on the text of the chosen part, a double click on any text | The text is edited in place. `Enter` saves a line, `Ctrl` + `Enter` a text of several lines, and `Esc` returns the former text. A click outside the text saves it too. The saved text shows in the settings at once |
 | A double click on a Markdown text or on "Own HTML" | Opens the editor window, as the button **Edit** at the field does |
 
-The chosen section has an icon bar in its top right corner: drag, up, down, duplicate, copy the link to the section (if the section has an anchor), hide from visitors and delete. At the bottom edge of the section stands **Add section**: the library puts a new section under the chosen one. A section can be dragged by the icon with arrows, and a line shows where it will land. The module of the page has no duplicate button: a module stands on a page once. A hidden section leaves the page, and it can be shown again from the menu "…" of its row in the structure.
+The chosen section has an icon bar in its top right corner. Its icons are drag, up, down, duplicate, copy the link to the section (if the section has an anchor), hide from visitors and delete. At the bottom edge of the section stands **Add section**: the library puts a new section under the chosen one. A section can be dragged by the icon with arrows, and a line shows where it will land. The module of the page has no duplicate button: a module stands on a page once. A hidden section leaves the page, and it can be shown again from the menu "…" of its row in the structure.
 
 > [!NOTE]
 > A block on the page is chosen with a click, but its zone and order change only in the structure at the left: the page shows the blocks as they are on the site.
 
-**Site builder** in the floating menu of the administrator is one button in the panel and on the site. On the site it opens the builder on the page where you were: on the home page, on a page of the builder or on the page of a module. From other pages and from the panel it opens on the home page. If a module has no page of its own yet, the builder shows it with the module content, and it gets into the draft with the first change.
+**Site builder** in the floating menu of the administrator is one button in the panel and on the site. On the site it opens the builder on the page where you were, if it is the home page, a page of the builder or the page of a module. From other pages and from the panel it opens the builder on the home page. If a module has no page of its own yet, the builder shows it with the module content, and it gets into the draft with the first change.
 
-**View as a guest** shows the page as a visitor without a sign-in sees it: sections, menu items and pages are picked by "Who sees it" for a guest. Blocks stay as the administrator sees them. A double click on this button, `Ctrl` + `Alt` + `P` or a command of the palette opens the **full-screen preview**: the structure and the settings leave, and a thin strip with the button **Back to editing** stays above the page. `Esc` on the page or on the screen returns to editing too.
+**View as a guest** shows the page as a visitor without a sign-in sees it: sections, menu items and pages are picked by "Who sees it" for a guest. Blocks stay as the administrator sees them. A double click on this button, `Ctrl` + `Alt` + `P` or a command of the palette opens the **full-screen preview**. The structure and the settings leave, and a thin strip with the button **Back to editing** stays above the page. `Esc` on the page or on the screen returns to editing too.
 
-After a reload of the screen in the same browser tab, the chosen part, the tab of the structure, the width of the page and the guest mode come back. The page is the address of the screen.
+After a reload of the screen in the same browser tab, the chosen part, the tab of the structure, the width of the page and the guest mode come back. The open page is written in the address of the screen, so it stays too.
 
 > [!NOTE]
 > The page in the middle is opened by a signature that is valid for two hours from the opening of the screen. If the screen stays open longer, after the next change its place holds "The preview link has expired or is wrong. Ask the site administrator for a new one." Reload the screen, and the page comes back. The draft is safe meanwhile.
@@ -65,14 +65,14 @@ After a reload of the screen in the same browser tab, the chosen part, the tab o
 * the row of the page itself, with its title and "Address: /…";
 * **Header** — the parts of the theme and the menus that the theme draws in the header. They are shared by the whole site;
 * **Page content** — the sections in order. The button **Add section** opens the library;
-* **Blocks** — they are shared by the whole site. Under them stand the zones with their icons: **Left**, **Right**, **Center top**, **Center bottom**, then **Free blocks**. The number at the right of a block is its order in the zone. A zone that the page turned off is marked "Off". The button **Add block** starts a new block in the draft;
+* **Blocks** — they are shared by the whole site. Under them stand the zones with their icons: **Left**, **Right**, **Center top**, **Center bottom**, then **Free blocks**. The number at the right of a block is its order in the zone. A zone that the page turned off is marked "Off". The button **Add block** starts a new block in the draft.
 * **Footer** — the parts of the theme and the menus of the footer.
 
-**The tab "Menus"** — the items of the menus of the theme: a menu switch above the list, then the items. Under an item stands the name of the page or the module it leads to, and an own address as it is. The full address pops up on hover. **Add item** puts a new item at the end.
+**The tab "Menus"** — the items of the menus of the theme. A menu switch stands above the list, then come the items. Under an item stands the name of the page or the module it leads to, and an own address is shown as it is. An item without an address shows "Drop-down item". The full address pops up on hover. **Add item** puts a new item at the end.
 
 **The tab "Theme"** — the parts of the theme gathered by place: header, top bar, footer, whole site.
 
-A caption that does not fit in the row ends with dots, and it pops up whole on hover. A click on a row chooses it, and its settings appear at the right. The row of a section, a menu item or a block can be dragged by the handle at the left of the icon. The menu "…" of a row hides, shows and deletes, and for menu items it also nests an item into the item above it and moves it a level up.
+A caption that does not fit in the row ends with dots, and it pops up whole on hover. A click on a row chooses it, and its settings appear at the right. The row of a section, a menu item or a block can be dragged by the handle at the left of the icon. The menu "…" of a row hides, shows and deletes. For menu items it also nests an item into the item above it and moves it a level up.
 
 Under the name of a block stands its kind: the file name, HTML, RSS or "System". The mark "Off" stands at a block that is off, and "Not on this page" at a block that the open page does not show. The row of a hidden section, of a block that is off or not shown by the page, and of a menu item for administrators only is dimmed.
 
@@ -107,7 +107,7 @@ A Markdown text is edited in the editor window of the panel. The field shows the
 > [!CAUTION]
 > **Own HTML** goes out without a check: an unclosed tag breaks the whole page. For ordinary text take the section "Text".
 
-The picture of a section, the footer mark and the picture for social networks are chosen with the button **File Manager**: from the files of the builder, or a new file from the computer that is uploaded to `uploads/layout/` on choosing. The cross at the file name removes the picture.
+The picture of a section, the footer mark and the picture for social networks are chosen with the button **File Manager**. The picture is taken from the files of the builder, or as a new file from the computer that is uploaded to `uploads/layout/` on choosing. The cross at the file name removes the picture.
 
 The field **Leads to** chooses an address from a list. It holds the home page and the pages of the builder with an address of their own, then the modules and content types in alphabetical order. **Own address…** opens a field for an address of the site from `/` or an address `https://`. The first item of the list, "— nowhere —", removes the address. The field does not take a bare `#anchor`. An anchor is written after the address of a page, and for the home page it is `/#anchor`.
 
@@ -142,9 +142,9 @@ Three sections show what the site keeps itself, and their content is not edited 
 |---|---|
 | Latest materials | The latest entries of the chosen types, the same the block `node.php` shows. The field **Types** without ticks takes all types whose settings give them to blocks. The field **Which** chooses new ones or those marked for the home page, and the field **How many** from 2 to 8. The tab **Look** chooses cards or rows, the date and the link "All" to the section of the type |
 | Material | One entry by number: an article, a page or a document. The field **Material** searches published entries by title or number and shows up to 20 found, new ones first. **Show** chooses the whole text or the intro with the link "Read more". With an empty title the section takes the title of the entry |
-| Site block | A block from *Blocks* by number, as the tag `[block=N]`. Free blocks stand first in the list, because they show only this way. An ordinary block can be placed too, but it also stays in its zone |
+| Site block | A block from *Blocks* by number, as the tag `[block=N]`. Free blocks stand first in the list, because they show only this way. An ordinary block can be placed too, but it also stays in its zone. System blocks and blocks added in the draft are not in the list: a new block appears in it after the publication |
 
-The text of an entry, its search, comments and translations stay with the entry and are edited in its section of the panel. The layout keeps only the number. An entry the visitor cannot read (unpublished, deleted or closed to them) does not show on the site, as with a block that is off: the section then disappears together with its frame.
+The text of an entry, its search, comments and translations stay with the entry and are edited in its section of the panel. The layout keeps only the number. The visitor cannot read an entry that is unpublished, deleted or closed to them. Such an entry does not show on the site, as with a block that is off. The section then disappears together with its frame.
 
 The arrows ‹ › in the title of the settings move to the previous and the next part in the order of the structure: the sections of the page, the menu items, the blocks by zone. A field whose value differs from the site gets the button **Restore as on the site** next to its caption: it brings back the published value of this field, and the step can be undone.
 
@@ -152,7 +152,7 @@ The arrows ‹ › in the title of the settings move to the previous and the nex
 
 ## 4. Pages
 
-The choice of a page in the top bar opens it on the screen, and the address of the screen remembers the page. Under the pages in the same list stand **Modules**, the modules and content types without a page of their own, in alphabetical order: a choice opens the page of the module the same way as the button of the floating menu from the site. **+ New page**, the last item of the same list, the button at the bottom of the settings when nothing is chosen, and a command of the palette open the window of ready pages.
+The choice of a page in the top bar opens it on the screen, and the address of the screen remembers the page. Under the pages in the same list stand **Modules**, the modules and content types without a page of their own, in alphabetical order. A choice opens the page of the module the same way as the button of the floating menu from the site. **+ New page**, the last item of the same list, the button at the bottom of the settings when nothing is chosen, and a command of the palette open the window of ready pages.
 
 | Ready page | Sections |
 |---|---|
@@ -172,7 +172,7 @@ The choice of a page in the top bar opens it on the screen, and the address of t
 | Event | Cover, Steps of the programme, Map and contacts, Call to action |
 | Business card | A one-page site: Cover, Features, Text and picture, Questions and answers, Call to action, with anchors for menu items |
 
-The theme of the site describes the ready pages. A section the theme does not have is skipped. In "News and articles" and "Article" the entry of the section "Material" is chosen after the page is created. Until then the check before publishing reminds of it. A page from a text is written in the editor window. Without a line `# Title` it is not created, and the screen answers "The page needs a title: a line "# Title"." The paragraph under the title becomes the description of the page for search engines too. A page that opens with a cover is created without a title band. The address of a new page is made from its title and changes in the field **Address**.
+The theme of the site describes the ready pages. A section the theme does not have is skipped. In "News and articles" and "Article" the entry of the section "Material" is chosen after the page is created. Until then the check before publishing reminds of it. A page from a text is written in the editor window. Without a line `# Title` it is not created, and the screen answers "The page needs a title: a line "# Title"." Under the title only the first non-empty line goes into the cover and the description for search engines, so the intro takes one line. The rest of the text up to the first `## Part` and everything above the line `# Title` does not get into the page. The document holds 65 535 bytes. For a larger document the screen answers "The text is longer than this field can hold — 64 KB at most.", so split such a text into two pages. A page that opens with a cover is created without a title band. The address of a new page is made from its title and changes in the field **Address**.
 
 | Field of a page | What it does |
 |---|---|
@@ -186,7 +186,7 @@ The theme of the site describes the ready pages. A section the theme does not ha
 
 The fields **Address**, **Description for search engines**, **Picture for social networks**, **In search engines** and **Who sees it** exist only for a page with an address of its own. The home page, the page 404 and a page with module content do not have them.
 
-The home page has no address and description of its own: its address is the root of the site, and its description comes from *Preferences*. A page with module content answers at the address of the module. The module itself sets its block columns: its form in *Modules*, and for a content type the form of the type. The settings of the page only show them, and the button **Module columns** opens that form. So the list of a module and its inner pages share one set of columns. **Page 404** shows for any address that was not found, with the answer code 404, while it holds a section the visitor sees. Without such a section the site shows the ordinary error page. The home page and the page 404 cannot be deleted. Others are deleted with the red icon **Delete** at the bottom of the settings of the page.
+The home page has no address and description of its own: its address is the root of the site, and its description comes from *Preferences*. A page with module content answers at the address of the module. The module itself sets its block columns in its form in *Modules*, and a content type in the form of the type. The settings of the page only show the columns. The button **Module columns** opens that form. So the list of a module and its inner pages share one set of columns. **Page 404** shows for any address that was not found, with the answer code 404, while it holds a section the visitor sees. Without such a section the site shows the ordinary error page. The home page and the page 404 cannot be deleted. Others are deleted with the red icon **Delete** at the bottom of the settings of the page.
 
 **Copy** at the bottom of the settings of a page creates its copy with all sections, a title "Copy — …" and its own address. **Module content** stays with the original: a module answers at one address. The page 404 cannot be copied.
 
@@ -196,7 +196,7 @@ The home page has no address and description of its own: its address is the root
 
 ## 5. Menus and parts of the theme
 
-A menu item: **Title**, **Leads to** (a page or a module from the list, or an own address of the site from `/` or `https://`), **Who sees it**, **Icon** (if the theme draws icons in this menu), **New window**. An item without an address only opens its nested items.
+The settings of a menu item are **Title**, **Leads to**, **Who sees it**, **Icon** and **New window**. **Leads to** is a page or a module from the list, or an own address of the site from `/` or `https://`. **Icon** shows if the theme draws icons in this menu. An item without an address only opens its nested items.
 
 **Add item** puts the item "New item" at the end of the menu. The chip above the list says how many levels the menu has: "One level" or "Two levels". Items can be nested only in a menu with two levels, and in the theme aurora that is the "Main menu". The first item and an item with nested items of its own cannot be nested. An item is dragged only among its neighbours. A nested item stays inside its item.
 
@@ -209,7 +209,7 @@ The theme itself describes its parts. In the theme aurora these are the logo and
 
 ## 6. Blocks
 
-A block in the builder is a row of *Blocks* with the fields of its screen: the title, the kind (file, HTML or RSS) and its field, the position, "Display the block in modules", the switch, the running time and the action after it, the language and "Who can see this?". Changes, new and deleted blocks wait for the publication together with the draft. A system block (administration, user block) does not change its kind and cannot be deleted, only switched off. The settings of the feed `node.php` and everything else that is not here are edited in *Blocks*, with the link at the bottom of the settings of the block.
+A block in the builder is a row of *Blocks* with the fields of its screen. These are the title, the kind (file, HTML or RSS) and its field, the position and "Display the block in modules". The other fields are the switch, the running time and the action after it, the language and "Who can see this?". Changes, new and deleted blocks wait for the publication together with the draft. A system block (administration, user block) does not change its kind and cannot be deleted, only switched off. The settings of the feed `node.php` and everything else that is not here are edited in *Blocks*, with the link at the bottom of the settings of the block.
 
 **Add block** starts the block "New block" of the kind HTML. It lands last in the zone "Right", switched off and marked "In all modules". Fill in **Content** and switch the block on. The title of a block holds 60 characters. **Duration, in days** takes a number from 0 to 3650, and 0 means no limit. The menu "…" of the row of a block switches it on, off and deletes it. A new block has no link **Open in "Blocks and banners"** until the publication.
 
@@ -226,12 +226,12 @@ The window has two lists, and each row leads to its place:
 
 | Remark | When |
 |---|---|
-| The site has no address | A link of a field or a link in a Markdown text leads to an address the site does not answer: no page of the builder, no module, no address from the registry, no file of the uploads |
+| The site has no address | A link of a field or a link in a Markdown text leads to an address the site does not answer. It is not a page of the builder, not a module, not another address the site remembers for one of its pages, and not a file of the uploads |
 | The page has no anchor | A link `#anchor` in a Markdown text leads to an anchor that no section of the page has |
 | The picture has no description | A picture of a section or of a text without a description, and for a footer mark a mark without a caption. Search engines and screen readers read the description. A decorative picture may keep an empty description |
 | The picture weighs more than 500 KB | The picture file in the uploads is heavier than 500 KB |
 | Empty title, Not a single item | The section has nothing to show. For the section "Material" an empty title is no remark, because it takes the title of the entry |
-| No video set, an embedding needs an address starting with https:// | A section "Video" without a clip, an "Embed" without a safe address |
+| No video set, an embedding needs an address starting with `https://` | A section "Video" without a clip, an "Embed" without a safe address |
 | The anchor repeats, the dates are mixed up, the display period is over, not visible on any device, hidden | The section will not be seen on the site, or will be seen in the wrong place |
 | The address is taken, No description for search engines | A page of the builder |
 | The button leads nowhere | A button of a section or of a plan has a label but no address: a visitor will not see such a button |
@@ -240,7 +240,7 @@ The window has two lists, and each row leads to its place:
 | No material picked, or it is not published | A section "Material" without an entry, or with an entry that is not on the site |
 | No block picked, or it was deleted, the block is off | A section "Site block" with nothing to show |
 
-Remarks do not stop the publication, except the remarks about a block without content and about the text of a block that does not fit: such a block stops the publication. With other remarks the button is called **Publish anyway**. The field **Note** takes up to 120 characters about what was done. `Enter` in it publishes, and the note stays in the history. **Discard all changes** at the bottom left of the window makes the draft the same as the site now. It is one step, and it can be undone. Without publishing, the button **Check before publishing** opens the same window.
+Remarks do not stop the publication, except three remarks about blocks: a block without content, the text of a block that does not fit, and an RSS block without a feed address. Such a block stops the publication. A block without a title or with a feed that cannot be read stops it too: a notice tells about them. With other remarks the button is called **Publish anyway**. The field **Note** takes up to 120 characters about what was done. `Enter` in it publishes, and the note stays in the history. **Discard all changes** at the bottom left of the window makes the draft the same as the site now. It is one step, and it can be undone. Without publishing, the button **Check before publishing** opens the same window.
 
 On publication:
 
@@ -256,15 +256,15 @@ After the publication the draft matches the site, and the steps back start anew.
 | A block was changed in the section *Blocks* | The row of the block was changed or deleted there after the draft touched it. The site stays as it was. Check the block and publish again |
 | A block was not saved | A block is written by the same rules as in *Blocks*. Without a title, without content, with a text larger than the field or with a feed that cannot be read at a new address, it is not saved. A notice names the block and the cause, and the site stays as it was |
 | The site changed after the screen was opened | Someone else wrote the layout of the site. A notice names who and when, and the next publication replaces the site with the draft |
-| The address of a page was not written | The registry of addresses did not take the address: all variants with a number are taken, or the write into the database failed. The site stays as it was |
+| The address of a page was not written | The site did not take the address: all variants with a number are taken, or the write into the database failed. The site stays as it was |
 | The publication was not written | The write failed for another reason. The site stays as it was, and the site log names the cause |
 
-There is one draft for all administrators. If the draft was changed in another window or by another administrator, a change from this window is not written: a notice names who changed the draft and when, and the screen shows these edits. After that the action can be repeated.
+There is one draft for all administrators. If the draft was changed in another window or by another administrator, a change from this window is not written. A notice names who changed the draft and when, and the screen shows these edits. After that the action can be repeated.
 
 The window **Publication history** keeps the last ten publications with the date, the note, the author and the number of pages, sections and blocks. The mark "Live now" stands at the version that matches the site. **Back to the draft** makes the layout, the blocks, the site name and the logo of the draft the same as in this version. **Bring back one section** opens the sections of the version. The chosen section returns to its place if the page still holds it, and otherwise to its former place in the order of the page. A section of a page that is not in the draft cannot be brought back this way. Bring back the whole version then. Both actions are one step, and it can be undone. The version returns to the site after a publication.
 
 > [!WARNING]
-> If the database did not confirm the publication, a notice sends you to *Preferences*, the tab "Recovery". Until the operation is completed, no settings save. The button **Restore configuration** on this tab completes it. It learns the outcome from the database row the publication changed.
+> If the database did not confirm the publication, a notice sends you to *Preferences*. Open the section and click the link **Restore configuration** in the warning at the top: it opens the tab "Recovery". Until the operation is completed, no settings save. The button **Restore configuration** under the table on this tab completes it.
 
 ---
 

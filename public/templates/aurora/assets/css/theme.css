@@ -5445,11 +5445,12 @@ dialog.sl-editor-emoji-panel {
 
 .sl-block-session { margin-top: var(--sl-space-5); }
 
+/* The chip of the count stays a layer below the live tools: their panel opens over it, and an equal layer would paint the later chip on top */
 [data-sl-session-online] {
   position: absolute;
   top: 20px;
   right: 0;
-  z-index: var(--sl-z-overlay);
+  z-index: var(--sl-z-raised);
   gap: var(--sl-space-2);
 }
 
@@ -10161,7 +10162,6 @@ dialog.sl-modal[data-sl-window].sl-is-full .sl-modal-act-move { display: none; }
 .sl-fresh-days > .bi {
   animation: sl-fresh-sway var(--sl-fresh-days-dur) var(--sl-ease-in-out) infinite;
 }
-
 
 .sl-fresh-week > .bi {
   animation: sl-fresh-turn var(--sl-fresh-week-dur) linear infinite;

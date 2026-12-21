@@ -223,7 +223,7 @@ function add(): void {
         $body = getVar('post', 'body[]', '', []);
         $answer = getVar('post', 'answer[]', '', []);
         $date = getVar('req', 'date', 'time');
-        $enddate = getVar('req', 'enddate', 'time');
+        $enddate = (getVar('req', 'enddate', 'raw', '') === '') ? date('Y-m-d H:i:s', time() + 2592000) : getVar('req', 'enddate', 'time');
         $multi = getVar('post', 'multi', 'num', 0);
         $lang = getVar('post', 'lang', 'text', '');
         $acomm = getVar('post', 'acomm', 'num', 0);
@@ -273,7 +273,8 @@ function add(): void {
     $rows[] = ['label_for' => 'f-typ', 'label_html' => _TYPE, 'field_html' => getVotingTypeSelect($typ)];
     $rows[] = ['label_for' => 'f-status', 'label_html' => _AFTEREXPIRATION, 'field_html' => getVotingStatusSelect($status)];
     $answ = '';
-    for ($i = 0; $i < $conf['voting']['answ']; $i++) {
+    $num = max(intval($conf['voting']['answ']), count($body));
+    for ($i = 0; $i < $num; $i++) {
         $a = $i + 1;
         $qval = is_string($body[$i] ?? null) ? $body[$i] : '';
         $aval = filterText((string)($answer[$i] ?? '0'));

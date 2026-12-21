@@ -1,0 +1,190 @@
+<!--
+title: Architektur
+nav: Architektur
+head: SLAED CMS Architektur: Ordner, Einstiegsdateien und Anfragen
+description: So ist SLAED CMS aufgebaut: Ordner eines Projekts, Einstiegsdateien, der Weg einer Anfrage bis zur Seite und die gemeinsamen Objekte des Kerns.
+summary: Die Ordner, die Einstiegsdateien, der Weg einer Anfrage und die gemeinsamen Objekte des Kerns.
+lead: SLAED CMS ist reines PHP ohne Framework. Ein Front Controller nimmt jede Seite der Website entgegen, der Kern lädt einmal pro Anfrage, und ein Modul gibt seine Seite über das Theme aus.
+icon: boxes
+keys: php cms Architektur, front controller, Lebenszyklus einer Anfrage, bootstrap, Ordnerstruktur, Routing, globale Variablen, globals, config cache, lesbare URLs, sprechende URLs
+-->
+<h2>Der Aufbau</h2>
+<p>Der Kern ist prozedurales PHP mit gemeinsamem Zustand. Es gibt kein Framework, keinen Service-Container und keine Middleware-Kette. Eine Anfrage durchläuft diese Schritte:</p>
+<ol>
+  <li>Eine Einstiegsdatei in <code>public/</code> bereitet die Anfrage vor.</li>
+  <li><code>core/system.php</code> lädt die Einstellungen, die Sicherheitsschicht, die Datenbank und das Theme.</li>
+  <li>Der Router wählt ein Modul, einen Bereich des Panels, einen Hilfsaufruf oder den Scheduler.</li>
+  <li>Das Modul liest seine Daten, ruft <code>setHead()</code> auf, gibt seinen Inhalt aus und ruft <code>setFoot()</code> auf.</li>
+  <li><code>setFoot()</code> setzt die Seite über das Theme zusammen.</li>
+</ol>
+
+<h2>Ordner eines Projekts</h2>
+<p>Nur <code>public/</code> ist aus dem Web erreichbar. Alle anderen Ordner liegen daneben, deshalb erreicht ein Browser nie den Code, die Einstellungen oder die Uploads.</p>
+<table>
+  <thead><tr><th>Ordner</th><th>Inhalt</th></tr></thead>
+  <tbody>
+    <tr><td><code>public/</code></td><td>Das Document Root (Stammverzeichnis der Website): die Einstiegsdateien, <code>.htaccess</code>, <code>robots.txt</code>, <code>error.html</code>, die Themes in <code>templates/</code> und die Skripte in <code>plugins/</code></td></tr>
+    <tr><td><code>core/</code></td><td>Der Kern: Bootstrap, Sicherheit, Benutzer, Templates, Parser, Datenbank, Hilfsfunktionen des Panels</td></tr>
+    <tr><td><code>config/</code></td><td>Die Einstellungen, eine Datei pro Bereich</td></tr>
+    <tr><td><code>modules/</code></td><td>Die Module, je ein Ordner</td></tr>
+    <tr><td><code>admin/</code></td><td>Das Panel: seine eigenen Bereiche, Texte und Hilfe</td></tr>
+    <tr><td><code>blocks/</code></td><td>Die Dateiblöcke</td></tr>
+    <tr><td><code>lang/</code></td><td>Die Texte der Website in sechs Sprachen</td></tr>
+    <tr><td><code>storage/</code></td><td>Was die Website selbst schreibt: Cache, Protokolle, Backups, Zähler, die Sitemap</td></tr>
+    <tr><td><code>uploads/</code></td><td>Die Dateien von Benutzern und Redakteuren</td></tr>
+    <tr><td><code>setup/</code></td><td>Der Installer. Er löscht sich selbst, wenn die Installation abgeschlossen ist.</td></tr>
+  </tbody>
+</table>
+
+<h2>Einstiegsdateien</h2>
+<table>
+  <thead><tr><th>Datei</th><th>Aufgabe</th></tr></thead>
+  <tbody>
+    <tr><td><code>public/index.php</code></td><td>Jede Seite der Website, die Dateien öffentlicher Upload-Ordner und die REST-API unter <code>/api/</code></td></tr>
+    <tr><td><code>public/admin.php</code></td><td>Das Panel. Der Installer und der Bereich „Sicherheit“ können ihm einen anderen Namen geben.</td></tr>
+    <tr><td><code>public/setup.php</code></td><td>Der Installer. Er wird mit <code>setup/</code> gelöscht.</td></tr>
+  </tbody>
+</table>
+<p>Jeder Einstieg definiert <code>BASE_DIR</code>, den Ordner des Projekts, und <code>PUBLIC_DIR</code>, den Ordner <code>public/</code>. Lesen Sie Pfade aus diesen Konstanten und schreiben Sie nie einen Ordner von Hand aus.</p>
+<p>Jeder Einstieg durchläuft vor dem Kern <code>core/gate.php</code>. Diese Schranke kennt drei Fälle:</p>
+<ul>
+  <li><b>Eine Installation läuft.</b> Solange <code>storage/update/client/apply.lock</code> existiert, antwortet jede Anfrage mit 503 und <code>Retry-After: 600</code>. Keine Anfrage sieht halb kopierte Dateien. Die REST-API antwortet in ihrer JSON-Hülle mit dem Code <code>maintenance</code>. Nur der nächste Schritt der Installation mit seinem Token und die Rettungsseite kommen durch. Siehe <a href="/upgrade.html#rollback">Rollback</a>.</li>
+  <li><b>Die Datenbank wartet auf ihre Schritte.</b> Das passiert, wenn der Code neuer ist als der letzte in <code>config/update.php</code> vermerkte Schritt, etwa nach einem Upload per FTP. Das Panel öffnet sich dann in einem leichten Modus. Es lässt nur einen Administrator mit vollem Zugriff ein und führt die Schritte nach einem Backup der Datenbank mit <ui>Apply database steps</ui> aus. Bis dahin antwortet jede andere Anfrage mit 503.</li>
+  <li><b>Nichts wartet.</b> Die Anfrage geht weiter zum Kern.</li>
+</ul>
+
+<h2>Der Weg einer Anfrage</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Zuerst die leichten Pfade</h3>
+    <p><code>public/index.php</code> beantwortet eine Adresse unter <code>uploads/</code>, bevor der Kern startet. Ein Pfad unter <code>api/</code> startet einen leichten Kern ohne Theme, Templates, Sitzung und Benutzer und antwortet in JSON.</p>
+  </li>
+  <li>
+    <h3>Der Kern startet</h3>
+    <p><code>core/system.php</code> liest die Einstellungen, dann verbindet <code>core/security.php</code> die Datenbank, prüft Sperren und startet die Sitzung des Besuchers.</p>
+  </li>
+  <li>
+    <h3>Die Adresse wird gelesen</h3>
+    <p>Ein lesbarer Pfad wie <code>/news/internet</code> wird in Wörter zerlegt, bevor die Datenbank gefragt wird. Das Adressregister macht daraus die Schlüssel <code>name</code>, <code>op</code>, <code>id</code> und <code>cat</code>.</p>
+  </li>
+  <li>
+    <h3>Das Modul wird gewählt</h3>
+    <p><code>name</code> nennt den Ordner in <code>modules/</code>. Ohne ihn läuft die Startseite. Sie zeigt das Modul der Startseite aus dem Layout. Fehlt es, zeigt sie ein zufälliges Modul aus <ui>Home page module</ui> in den <a href="/configuration.html#general">Einstellungen</a>, und zwar eines, das der Besucher öffnen darf.</p>
+  </li>
+  <li>
+    <h3>Der Zugriff wird geprüft</h3>
+    <p>Ein ausgeschaltetes Modul antwortet mit 404. Ein Modul für Mitglieder oder Administratoren antwortet anderen Besuchern mit 403 und nennt den Grund. Inhaltstypen von Node laufen über <code>modules/node/index.php</code>.</p>
+  </li>
+  <li>
+    <h3>Die Seite wird ausgegeben</h3>
+    <p>Das Modul ruft <code>setHead()</code> auf, gibt seinen Inhalt aus und ruft <code>setFoot()</code> auf. Der Kern fügt ringsum die Blöcke, die Menüs und die Teile des Themes hinzu. Siehe <a href="/page-rendering.html">Seitenaufbau</a>.</p>
+  </li>
+</ol>
+
+<h3>Der Schlüssel go</h3>
+<p>Der Schlüssel <code>go</code> lenkt <code>index.php</code> von den Seiten weg. Diese Werte begegnen Ihnen:</p>
+<table>
+  <thead><tr><th>Wert</th><th>Was antwortet</th></tr></thead>
+  <tbody>
+    <tr><td><code>1</code></td><td>Aufrufe der Website aus dem Browser: Kommentare, Bewertungen, private Nachrichten, schnelle Bearbeitung</td></tr>
+    <tr><td><code>3</code></td><td>Der Lauf des Schedulers</td></tr>
+    <tr><td><code>4</code></td><td>Uploads aus dem Editor</td></tr>
+    <tr><td><code>5</code></td><td>Aufrufe des Panels aus dem Browser</td></tr>
+    <tr><td><code>rss</code></td><td>Die RSS-Kanäle</td></tr>
+    <tr><td><code>search</code></td><td>Die OpenSearch-Beschreibung der Website</td></tr>
+    <tr><td><code>captcha</code></td><td>Die Aufgabe des Captchas</td></tr>
+    <tr><td><code>file</code></td><td>Eine Datei, deren Ordner nicht öffentlich ist, nach einer Prüfung der Rechte</td></tr>
+  </tbody>
+</table>
+<p>Ein Aufruf mit einer Zahl als <code>go</code>, der Daten ändert, braucht ein Token. Siehe <a href="/security-api.html">Sicherheits-API</a>.</p>
+
+<h2>Schlüssel der Anfrage</h2>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>name</code></td><td>Das Modul</td></tr>
+    <tr><td><code>op</code></td><td>Die Operation des Moduls. Ist er leer, nimmt das Panel <code>show</code>.</td></tr>
+    <tr><td><code>file</code></td><td>Eine andere Datei des Moduls als <code>index.php</code></td></tr>
+    <tr><td><code>id</code>, <code>cat</code>, <code>uname</code></td><td>Der Beitrag, die Kategorie oder der Benutzer der Seite</td></tr>
+    <tr><td><code>page</code></td><td>Die Seitennummer einer Liste</td></tr>
+  </tbody>
+</table>
+<p>Lesen Sie jeden Schlüssel über <code>getVar()</code>, nie aus <code>$_GET</code> oder <code>$_POST</code>. Auf einer Seite der Website kommen die Schlüssel meist aus dem lesbaren Pfad, und <code>getVar()</code> sieht sie auch dort.</p>
+
+<h2>Lesbare Adressen</h2>
+<p>Jede Seite der Website hat eine lesbare Adresse. Die Adressen sind immer eingeschaltet, keine Einstellung schaltet sie ab.</p>
+<ul>
+  <li>Alle Adressen liegen in einer Tabelle, <code>_routes</code> nach dem Präfix der Website. Sie ordnet einen Pfad einem Beitrag, einer Kategorie, einem Benutzer oder einer Seite zu, nie Code.</li>
+  <li>Jede andere Form derselben Seite antwortet mit einer Weiterleitung 301 auf ihre Adresse.</li>
+  <li>Eine einmal vergebene Adresse zeigt nie auf eine andere Seite.</li>
+  <li>Aufrufe des Browsers, Feeds, das Panel und <code>file=</code> behalten Adressen mit Query-String.</li>
+</ul>
+<p>Bauen Sie eine Adresse mit <code>getSeoUrl()</code> und setzen Sie nie eine von Hand zusammen. Ein Link zu einem Beitrag, einem Thema, einem Benutzer oder einer Umfrage übergibt seinen Pfad aus dem Register. Eine Liste liest ihn mit einem <code>LEFT JOIN</code> auf <code>_routes</code> in ihrer eigenen Abfrage:</p>
+<sample lang="php">$url = getSeoUrl(['name' => 'forum', 'op' => 'view', 'id' => $tid, 'route' => $path]);</sample>
+<p>Ein Aufruf mit <code>op=view</code> und einer <code>id</code>, aber ohne <code>route</code>, wird mit seinem Aufrufer in das Fehlerprotokoll der Website geschrieben.</p>
+<p>Die lesbaren Operationen sind eine Liste des Kerns, und sie enthält nur die mitgelieferten Module. Ein eigenes Modul antwortet unter seiner lesbaren Startadresse, etwa <code>/notes</code>. Seine anderen Seiten behalten eine Adresse mit Query-String, etwa <code>/index.php?name=notes&amp;op=view&amp;id=5</code>.</p>
+
+<h2>Gemeinsame Objekte</h2>
+<p>Der Kern erzeugt einige Objekte einmal pro Anfrage. Module erreichen sie mit <code>global</code>.</p>
+<table>
+  <thead><tr><th>Objekt</th><th>Was es ist</th></tr></thead>
+  <tbody>
+    <tr><td><code>$conf</code></td><td>Alle Einstellungen, zusammengeführt aus <code>config/</code></td></tr>
+    <tr><td><code>$db</code></td><td>Die Datenbank. Siehe <a href="/database-api.html">Datenbank-API</a>.</td></tr>
+    <tr><td><code>$tpl</code></td><td>Die Template-Engine des aktiven Themes. Siehe <a href="/template-api.html">Template-API</a>.</td></tr>
+    <tr><td><code>$prs</code></td><td>Der Parser für Markdown und SLAED-Tags</td></tr>
+    <tr><td><code>$user</code></td><td>Das angemeldete Mitglied</td></tr>
+    <tr><td><code>$admin</code></td><td>Der angemeldete Administrator</td></tr>
+    <tr><td><code>$afile</code></td><td>Der Name der Datei des Panels, nach der Installation <code>admin</code></td></tr>
+  </tbody>
+</table>
+<p>Diese globalen Variablen gehören zum Vertrag. Fügen Sie ohne triftigen Grund keine neuen hinzu.</p>
+
+<h2>Einstellungen</h2>
+<p>Jede Datei in <code>config/</code> gibt ein Array unter ihrem eigenen Namen zurück. <code>config/contact.php</code> füllt <code>$conf['contact']</code>, und <code>config/global.php</code> füllt die oberste Ebene von <code>$conf</code>.</p>
+<p>Viele Dateien bei jeder Anfrage zu lesen wäre langsam. Deshalb kompiliert die Website sie in eine Datei, <code>config/local.php</code>, und liest nur diese.</p>
+<ul>
+  <li>Ein Speichern im Panel schreibt die Quelldatei und die kompilierte Datei gemeinsam über <code>setConfigFile()</code>.</li>
+  <li>Eine von Hand bearbeitete Datei wirkt erst, nachdem <code>config/local.php</code> gelöscht wurde. Die Website baut sie bei der nächsten Anfrage neu.</li>
+  <li><code>config/local.php</code> wird nie von Hand bearbeitet.</li>
+</ul>
+<p>Der Installer erzeugt die Dateien einer Website, etwa <code>config/db.php</code> mit der Verbindung zur Datenbank. Die übrigen kommen mit der Version als Standardwerte.</p>
+<p>Die kompilierte Datei enthält auch, was auf jeder Seite Zeit kosten würde. Das sind die Versionen der Styles und Skripte, die Dateien jedes Themes, die Größe des Logos und die Daten für Suchmaschinen.</p>
+
+<h2>Code bei Bedarf</h2>
+<p>Eine Anfrage lädt nur den Code und die Texte, die sie braucht.</p>
+<ul>
+  <li><b>Texte.</b> Jede Anfrage lädt die Texte der Website aus <code>lang/</code>. Ein Modul lädt seine eigenen Texte mit <code>getLang()</code> nur, wenn es läuft, und das Panel ergänzt <code>admin/lang/</code>. Jede Datei wird einmal pro Anfrage geladen.</li>
+  <li><b>Klassen von Node.</b> <code>core/classes/node/load.php</code> ordnet jede der 14 Klassen von Node ihrer Datei zu. Eine Klasse wird geladen, wenn der Code sie zum ersten Mal benutzt. Ein Name außerhalb der Zuordnung lädt nichts.</li>
+</ul>
+
+<h2>Module, Blöcke und das Layout</h2>
+<ul>
+  <li><b>Ein Modul</b> ist ein Ordner in <code>modules/</code>. Seine Seite ist <code>index.php</code>, sein Bereich im Panel ist <code>admin/index.php</code>. Siehe <a href="/creating-modules.html">Module erstellen</a> und <a href="/admin-api.html">Admin-API</a>.</li>
+  <li><b>Ein Block</b> ist eine Zeile der Blocktabelle, manchmal mit einer Datei in <code>blocks/</code>. Der Kern gibt Blöcke in vier Zonen aus: links, rechts, Mitte und unten, wie <a href="/page-rendering.html#the-zones-of-blocks">Die Zonen der Blöcke</a> zeigt. Ein freier Block wird mit <code>[block=42]</code> in einem Text oder mit <code>{% freeblock 42 %}</code> in einem Template platziert.</li>
+  <li><b>Das Layout</b> ist die Datei <code>config/layout.php</code>. Sie enthält die Seiten des Website-Baukastens, ihre Abschnitte, die Menüs und die Teile des Themes. Das Theme bestimmt, welche Abschnitte es gibt. Siehe <a href="/custom-themes.html">Eigene Themes</a>.</li>
+</ul>
+
+<h2>Speicher</h2>
+<p>Diese Ordner schreibt die Website selbst. Sie enthalten Daten, keinen Quellcode, deshalb legen Sie dort nie eigenen Code ab.</p>
+<table>
+  <thead><tr><th>Ordner</th><th>Was die Website dort ablegt</th></tr></thead>
+  <tbody>
+    <tr><td><code>storage/cache/</code></td><td>Kompilierte Templates, gerenderte Texte und Sperren</td></tr>
+    <tr><td><code>storage/logs/</code></td><td>Die Protokolle und den Zustand jedes Scheduler-Jobs</td></tr>
+    <tr><td><code>storage/backup/</code></td><td>Backups der Datenbank und der Einstellungen</td></tr>
+    <tr><td><code>storage/layout/</code></td><td>Den Entwurf und den Verlauf des Website-Baukastens</td></tr>
+    <tr><td><code>storage/sitemap/</code></td><td>Die Teile der Sitemap</td></tr>
+    <tr><td><code>storage/counter/</code>, <code>storage/captcha/</code></td><td>Zähler der Besucher und der Anmeldeversuche</td></tr>
+    <tr><td><code>storage/geoip/</code></td><td>Die Datenbanken, die das Land einer Adresse ermitteln</td></tr>
+  </tbody>
+</table>
+<p>Eine Datei eines öffentlichen Upload-Ordners wird unter <code>uploads/&lt;folder&gt;/&lt;name&gt;</code> ausgeliefert. Jeder andere Ordner öffnet sich nur über das Modul, dem er gehört, und dieses prüft zuerst die Rechte. Die Adresse eines Uploads liefert <code>getUploadUrl()</code>.</p>
+
+<h2>Weiterlesen</h2>
+<cards>
+  <card href="/creating-modules.html">Schreiben Sie Schritt für Schritt ein eigenes Modul.</card>
+  <card href="/core-functions.html">Die Funktionen des Kerns, die Sie am häufigsten aufrufen.</card>
+  <card href="/templates.html">Wie ein Theme Daten in HTML verwandelt.</card>
+  <card href="/performance.html">Wie Sie eine langsame Seite messen.</card>
+</cards>

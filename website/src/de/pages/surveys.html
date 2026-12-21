@@ -1,0 +1,62 @@
+<!--
+title: Umfragen
+nav: Umfragen
+head: SLAED CMS Umfragen: auf einer Seite oder in einem Beitrag
+description: Umfragen in SLAED CMS anlegen: Antworten, Zeitraum, offene oder private Ergebnisse, Mehrfachauswahl, Umfragen unter Beiträgen und der Umfrageblock.
+summary: Umfragen mit eigener Seite oder an Beiträgen, offene oder private Ergebnisse und der Umfrageblock.
+lead: Der Bereich Umfragen legt Umfragen für Besucher an. Eine Umfrage hat ihre eigene Seite oder steht unter den Beiträgen eines Inhaltstyps.
+icon: bar-chart
+keys: umfrage, abstimmung, voting, stimme abgeben, umfrage widget, mehrfachauswahl, umfrageergebnisse, private umfrage
+-->
+<h2>Eine Umfrage anlegen</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Die Frage schreiben</h3>
+    <p>Öffnen Sie <ui>Add</ui> und schreiben Sie die Frage, bis zu 255 Zeichen.</p>
+  </li>
+  <li>
+    <h3>Die Antworten hinzufügen</h3>
+    <p>Jede Antwort hat ihr eigenes Fenster <ui>Answer option</ui>. Das <b>+</b> im Kopf des letzten Fensters fügt das nächste hinzu. <ui>Votes</ui> legt eine Startzahl an Stimmen fest.</p>
+  </li>
+  <li>
+    <h3>Den Zeitraum festlegen</h3>
+    <p>Abgestimmt wird vom Veröffentlichungsdatum bis zum <ui>End date</ui>. Vor dem Veröffentlichungsdatum erscheint die Umfrage nicht auf der Website.</p>
+  </li>
+  <li>
+    <h3>Speichern</h3>
+    <p>Klicken Sie auf <ui>Save</ui>. Eine Umfrage ohne Modul erhält ihre eigene Seite, etwa <code>/voting/best-feature</code>.</p>
+  </li>
+</ol>
+<h3>Die Optionen</h3>
+<table>
+  <thead><tr><th>Option</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Module</ui></td><td>Ein Inhaltstyp mit eingeschalteten Umfragen. Die Umfrage hängen Sie dann im Formular eines Beitrags an. <b>Keine</b> gibt der Umfrage ihre eigene Seite.</td></tr>
+    <tr><td><ui>After expiration</ui></td><td><ui>Deactivate the poll</ui> entfernt sie von der Website. <ui>Disable voting</ui> lässt sie sichtbar, nimmt aber keine Stimmen mehr an.</td></tr>
+    <tr><td><ui>Type</ui></td><td><ui>Open poll</ui> zeigt die Ergebnisse allen, die abgestimmt haben, und nach dem Ende allen Besuchern. Eine private Umfrage zeigt sie nur Administratoren.</td></tr>
+    <tr><td><ui>Allow choosing several options?</ui></td><td>Ja erlaubt einem Besucher, mehrere Antworten anzukreuzen.</td></tr>
+    <tr><td><ui>Comments</ui></td><td>Schaltet die Diskussion der Umfrage ein oder aus. <a href="/comments.html">Kommentare</a></td></tr>
+  </tbody>
+</table>
+
+<h2>Wie ein Besucher abstimmt</h2>
+<p>Der Besucher kreuzt eine Antwort an und klickt auf <ui>Vote</ui>. Dann sieht er die Ergebnisse, bei einer privaten Umfrage einen Dank. Die Website merkt sich die Stimme per Cookie, IP-Adresse und Konto, nach der Installation 30 Tage lang. In dieser Zeit stimmt niemand zweimal ab.</p>
+<p>Die Seite „Umfragen“ der Website listet die Umfragen ohne Modul, deren Veröffentlichungsdatum erreicht ist.</p>
+
+<h2>Die Liste</h2>
+<p>Der Reiter <ui>Home</ui> zeigt alle Umfragen, die neuesten zuerst. Filtern Sie nach Modul, nach Status (<ui>Voting in progress</ui>, <ui>Voting has not started yet</ui>, <ui>Voting has ended</ui>), nach Sprache und nach Titel. Eine Lampe in der Statusspalte leuchtet, solange abgestimmt wird.</p>
+<p>Beim Löschen einer Umfrage verschwinden auch ihre Stimmen und Kommentare. Ihre Adresse antwortet dann mit 410.</p>
+
+<h2>Der Umfrageblock</h2>
+<p>Der Block <code>blocks/voting.php</code> zeigt eine Umfrage ohne Modul. Fügen Sie ihn unter <a href="/blocks.html">Blöcke</a> hinzu und wählen Sie unter <ui>Show in the polls block</ui>, welche Umfrage er zeigt:</p>
+<ul>
+  <li><ui>Last active</ui> oder <ui>Random active</ui>: eine Umfrage, in der gerade abgestimmt wird.</li>
+  <li><ui>Last completed</ui> oder <ui>Random completed</ui>: eine beendete Umfrage, für die <ui>Disable voting</ui> gewählt war.</li>
+</ul>
+
+<h2>Einstellungen</h2>
+<ul>
+  <li><ui>Interval between votes, in days</ui>: wie lange sich die Website eine Stimme merkt, nach der Installation 30.</li>
+  <li><ui>Number of answer options</ui>: wie viele Antworten eine Umfrage haben darf, nach der Installation 25.</li>
+  <li><ui>Entries per page of the site</ui>: Umfragen auf einer Seite der Liste. Bleibt das Feld leer, gilt die Zahl der Website.</li>
+</ul>

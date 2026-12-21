@@ -1,0 +1,99 @@
+<!--
+title: Blockentwicklung
+nav: Blockentwicklung
+head: Blockentwicklung in SLAED CMS: einen Dateiblock schreiben
+description: Schreiben Sie einen Dateiblock für SLAED CMS: die PHP-Datei in blocks/, ihre Variablen, die Daten, das Template und der Cache.
+summary: Die Datei in blocks/, ihre Variablen, die Daten, das Template und der Cache eines Dateiblocks.
+lead: Ein Dateiblock ist eine PHP-Datei im Ordner blocks/. Der Kern führt sie überall dort aus, wo der Block erscheint, und legt den Rahmen mit dem Titel um ihr HTML.
+icon: ui-checks-grid
+keys: dateiblock, eigener block, php block, seitenleiste widget, block_file, ordner blocks, block cache, block template
+-->
+<h2>Die Datei</h2>
+<p>Das ist <code>blocks/search.php</code>, der Suchblock des Systems, ohne seinen Dateikopf:</p>
+<sample lang="php"><?php
+if (!defined('BLOCK_FILE')) {
+    header('Location: ../index.php');
+    exit;
+}
+
+global $tpl;
+$bicon = 'search';
+$content = $tpl->getHtmlFrag('search-form', [
+    'is_block' => true,
+    'search_label' => _SEARCH,
+    'ok_label' => _OK,
+]);</sample>
+<ul>
+  <li>Die Prüfung von <code>BLOCK_FILE</code> stoppt die Datei, wenn sie außerhalb des Kerns aufgerufen wird.</li>
+  <li>Der Kern bindet die Datei innerhalb einer Funktion ein. Nennen Sie jede benötigte globale Variable in <code>global</code>.</li>
+  <li>Der Block gibt sein HTML in <code>$content</code> zurück. Der Kern setzt es in den Rahmen <code>fragments/block-all.html</code> des Themes.</li>
+</ul>
+<p>Der Reiter <ui>Create</ui> unter <a href="/blocks.html#file-blocks">Blöcke</a> schreibt eine solche Datei samt Prüfung. Sie können die Datei auch per SFTP hochladen. Fügen Sie dann einen Block hinzu, wählen Sie die Datei unter <ui>Filename</ui> und legen Sie seinen Platz fest.</p>
+
+<h2>Was die Datei erhält und zurückgibt</h2>
+<table>
+  <thead><tr><th>Variable</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>$content</code></td><td>Das HTML des Blocks, zu Beginn leer. <code>null</code> blendet den Block samt Rahmen aus. Eine leere Zeichenkette zeigt den Hinweis „Dieser Block hat derzeit keinen Inhalt!“.</td></tr>
+    <tr><td><code>$bicon</code></td><td>Das Symbol im Kopf des Blocks, ein Name aus Bootstrap Icons. Ohne Angabe gilt <code>grid-3x3-gap</code>.</td></tr>
+    <tr><td><code>$bhref</code></td><td>Die Adresse, zu der der Titel des Blocks führt</td></tr>
+    <tr><td><code>$btitle</code></td><td>Der Titel aus dem Panel</td></tr>
+    <tr><td><code>$bid</code></td><td>Die Nummer des Blocks, dieselbe wie in <code>[block=N]</code></td></tr>
+    <tr><td><code>$side</code></td><td>Die Zone: <code>l</code>, <code>r</code>, <code>c</code> oder <code>d</code>. Ein Block, den sein Tag ausgibt, erhält <code>d</code>.</td></tr>
+    <tr><td><code>$param</code></td><td>Die Einstellungen des Beitragsblocks <code>node.php</code>. Bei jeder anderen Datei leer.</td></tr>
+    <tr><td><code>$bmenu</code></td><td>Die Einträge des Zahnradmenüs, das ein Administrator sieht. Ein Block, der sein eigenes Zahnradmenü zeichnet, übernimmt sie und setzt <code>[]</code>.</td></tr>
+  </tbody>
+</table>
+
+<h2>Daten</h2>
+<p>Lesen Sie die Datenbank über <code>$db</code> mit Platzhaltern, nie, indem Sie einen Wert direkt in das SQL einsetzen. Siehe <a href="/database-api.html">Datenbank-API</a>.</p>
+<sample lang="php">global $db;
+$since = date('Y-m-d H:i:s', time() - 7 * 86400);
+[$num] = $db->getSqlRow($db->getSqlQuery('SELECT COUNT(id) FROM '.PREFIX_DB.'_users WHERE regdate > :since', ['since' => $since]));</sample>
+<ul>
+  <li>Die Konstanten aus <code>lang/</code> sind immer geladen. Für eine Konstante eines Moduls rufen Sie zuerst <code>getLang('&lt;module&gt;')</code> auf.</li>
+  <li>Die Rechte des Besuchers liefern <code>is_user()</code> und <code>isAdmin()</code>. Siehe <a href="/core-functions.html">Kernfunktionen</a>.</li>
+</ul>
+
+<h2>Das Template</h2>
+<p>Bauen Sie das HTML mit einem Template des Themes, nie in PHP. <code>$tpl-&gt;getHtmlFrag('&lt;name&gt;', $data)</code> rendert <code>fragments/&lt;name&gt;.html</code> des aktiven Themes. Zwei geschweifte Klammern geben einen Wert maskiert aus, drei geben HTML unverändert aus.</p>
+<ul>
+  <li>Die Fragmente von aurora stehen mit ihren Schlüsseln in der <a href="/template-reference.html#fragments">Template-Referenz</a>.</li>
+  <li>Eigenes Markup gehört in ein Fragment eines eigenen Themes. Ein Update ersetzt die Dateien von aurora.</li>
+  <li>Der Rahmen gibt <code>$content</code> unverändert aus. Deshalb muss alles darin aus einem Template stammen.</li>
+</ul>
+
+<h2>Der Cache</h2>
+<p>Der Kern führt die Datei auf jeder Seite aus, die den Block zeigt. Legen Sie das Ergebnis einer langsamen Abfrage im Dateicache ab:</p>
+<sample lang="php">global $db, $tpl;
+$bicon = 'people';
+$file = Cache::getFile(['block', 'new-users'], 'html');
+if (Cache::isFresh($file, 600)) {
+    $content = Cache::getBody($file);
+} else {
+    $since = date('Y-m-d H:i:s', time() - 7 * 86400);
+    [$num] = $db->getSqlRow($db->getSqlQuery('SELECT COUNT(id) FROM '.PREFIX_DB.'_users WHERE regdate > :since', ['since' => $since]));
+    $content = $tpl->getHtmlFrag('field-value', ['label' => _USERS, 'value_text' => intval($num)]);
+    Cache::setBody($file, $content);
+}</sample>
+<ul>
+  <li>Der Block zeigt die Zahl der Benutzer, die sich in den letzten sieben Tagen registriert haben. Die Datenbank fragt er einmal alle zehn Minuten ab.</li>
+  <li>Nehmen Sie in den Schlüssel alles auf, was das HTML verändert, etwa die Sprache oder ob der Besucher angemeldet ist.</li>
+  <li>Mehr zum Cache unter <a href="/core-functions.html#the-cache-of-files">Der Dateicache</a>.</li>
+</ul>
+
+<h2>Regeln</h2>
+<ul>
+  <li>Geben Sie nichts mit <code>echo</code>, <code>print</code> oder <code>printf</code> aus. Eine Ausgabe neben <code>$content</code> zerstört das Layout der Seite.</li>
+  <li>Deklarieren Sie in der Datei keine Funktion und keine Klasse. Ein Block, der zweimal auf einer Seite erscheint, würde sie zweimal deklarieren. Legen Sie sie in ein Modul.</li>
+  <li>In einer Datei vom Typ HTML aus dem Reiter <ui>Create</ui> liest PHP ein <code>$</code> vor einem Buchstaben als Variable. Schreiben Sie dort <code>\$</code>.</li>
+  <li>Wer den Block wo sieht, legen Sie im Panel fest, nicht in der Datei. Siehe <a href="/blocks.html#the-checks-of-a-block">Die Prüfungen eines Blocks</a>.</li>
+</ul>
+
+<h2>Weiterlesen</h2>
+<cards>
+  <card href="/blocks.html">Einen Block platzieren, seine Seiten und seine Zielgruppe wählen.</card>
+  <card href="/builder-sections.html">Abschnitte des Website-Baukastens für ein Theme oder ein Modul.</card>
+  <card href="/core-functions.html">Die Funktionen des Kerns, die ein Block aufruft.</card>
+  <card href="/templates.html">Die Syntax der Templates.</card>
+</cards>

@@ -1,0 +1,118 @@
+<!--
+title: Forum
+nav: Forum
+head: SLAED CMS Forum: Forenbereiche, Rechte und Moderation
+description: Das Forum von SLAED CMS: Forenbereiche unter Kategorien anlegen, Gruppen Rechte geben, auf der Website moderieren, Papierkorb-Forum und Einstellungen.
+summary: Forenbereiche und ihre sieben Rechte, Moderation auf der Website, das Papierkorb-Forum, schnelles Bearbeiten und die Einstellungen.
+lead: Das Forum hat zwei Ebenen. Das Panel enthält die Struktur und die Einstellungen. Moderiert wird im Forum selbst, direkt neben den Themen.
+icon: chat-square-text
+keys: forum, diskussionsforum, community, themen, moderatoren, forenrechte, wichtiges thema, ankündigung, papierkorb, schnellantwort
+-->
+<h2>Forenbereiche und Rechte</h2>
+<p>Die Forenbereiche sind Kategorien. Legen Sie sie unter <a href="/categories.html">Kategorien</a> an, mit Unterbereichen in beliebiger Tiefe, etwa Webentwicklung › CSS.</p>
+<shot name="forum" alt="Das Forum auf der Website: Gruppen von Forenbereichen, jeder mit seinem Symbol, seinen Themen und Nachrichten und der neuesten Nachricht">Das Forum einer neuen Website mit seinen Beispielbereichen.</shot>
+<p>Jeder Forenbereich hat sieben Rechte, die Sie an Gruppen vergeben:</p>
+<table>
+  <thead><tr><th>Recht</th><th>Ein Mitglied darf</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Can view</ui></td><td>den Forenbereich und seine Themenliste sehen</td></tr>
+    <tr><td><ui>Can read</ui></td><td>die Themen öffnen</td></tr>
+    <tr><td><ui>Can create</ui></td><td>neue Themen beginnen</td></tr>
+    <tr><td><ui>Can reply</ui></td><td>in Themen antworten</td></tr>
+    <tr><td><ui>Can edit</ui></td><td>seine eigenen Nachrichten bearbeiten</td></tr>
+    <tr><td><ui>Can delete</ui></td><td>seine eigenen Nachrichten löschen</td></tr>
+    <tr><td><ui>Can moderate</ui></td><td>den Forenbereich moderieren</td></tr>
+  </tbody>
+</table>
+<p>Unter der Themenliste zeigt das Forum jedem Besucher, was er dort darf.</p>
+<p>Eine neue Website lässt alle sehen und lesen. Benutzer legen Themen an, antworten und bearbeiten. Für Löschen und Moderieren ist nur das Häkchen <ui>Administrator</ui> gesetzt.</p>
+<h3>Moderatoren hinzufügen</h3>
+<ol class="sl-steps">
+  <li><p>Legen Sie unter <a href="/user-groups.html">Gruppen</a> eine Gruppe für Moderatoren an.</p></li>
+  <li><p>Fügen Sie die Benutzer der Gruppe hinzu.</p></li>
+  <li><p>Geben Sie dieser Gruppe unter <a href="/categories.html#forum">Kategorien</a> das Recht, die Forenbereiche zu moderieren.</p></li>
+</ol>
+<p>Ein Mitglied der Gruppe moderiert diese Forenbereiche überall: im Forum, in der Suche der Website, im Block der neuesten Themen und beim Bewerten oder Merken eines Themas.</p>
+
+<h2>Die Liste der Forenbereiche</h2>
+<p>Der Reiter <ui>Home</ui> listet jeden Forenbereich mit seinen Themen, Nachrichten und seinem Status. Der Reiter <ui>Synchronization</ui> zählt die Summen aller Forenbereiche und die Antworten jedes Themas neu. Geschrieben wird nur, was abweicht. Stimmt alles, lautet die Meldung: <ui>Forum totals agree with its topics and messages.</ui></p>
+<p>Nutzen Sie ihn, nachdem Sie viele Nachrichten auf einmal gelöscht oder ein Backup wiederhergestellt haben.</p>
+
+<h2>Themen moderieren</h2>
+<p>Moderiert wird im Forum, nicht im Panel. Ein Moderator sieht unter der Themenliste eine Zeile mit Aktionen. Markieren Sie die Themen, wählen Sie eine Aktion und klicken Sie auf <b>OK</b>.</p>
+<table>
+  <thead><tr><th>Aktion</th><th>Ergebnis</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Close for review</ui></td><td>Für Benutzer verborgen. Nur Moderatoren sehen es.</td></tr>
+    <tr><td><ui>Fully close</ui></td><td>In der Liste sichtbar, aber zum Lesen und Antworten geschlossen.</td></tr>
+    <tr><td><ui>Open read-only</ui></td><td>Benutzer lesen, können aber nicht antworten.</td></tr>
+    <tr><td><ui>Open for reading and posting</ui></td><td>Der normale Zustand.</td></tr>
+    <tr><td><ui>Mark as important</ui></td><td>Über den normalen Themen.</td></tr>
+    <tr><td><ui>Mark as announcement</ui></td><td>Ganz oben, über allen Themen.</td></tr>
+    <tr><td><ui>Move to category</ui></td><td>Verschiebt das Thema mit allen Antworten in einen anderen Forenbereich.</td></tr>
+  </tbody>
+</table>
+<p>Ein Thema mit einem Veröffentlichungsdatum in der Zukunft bleibt bis dahin verborgen. Der Moderator sieht es mit der Markierung <ui>Scheduled topic</ui>.</p>
+<h3>Nachrichten von Gästen</h3>
+<p>Dürfen Gäste Themen anlegen oder antworten, entscheiden die Einstellungen über ihre Nachrichten. <ui>With moderator review</ui> verbirgt die Nachricht eines Gastes, bis ein Moderator sie freischaltet. <ui>Without moderator review</ui> veröffentlicht sie sofort.</p>
+<h3>Nachrichten bearbeiten und löschen</h3>
+<p>Das Menü einer Nachricht bietet <ui>Quick editing</ui>, <ui>Full editing</ui> und Löschen. Beim schnellen Bearbeiten wird der Text direkt an Ort und Stelle zum Editor. <kbd>Strg</kbd> + <kbd>Enter</kbd> speichert, <kbd>Esc</kbd> bricht ab.</p>
+<ul>
+  <li>Ein Moderator bearbeitet jede Nachricht seines Forenbereichs, auch in einem geschlossenen Thema.</li>
+  <li>Ein Autor bearbeitet seine eigene Nachricht mit dem Recht <ui>Can edit</ui>, solange das Thema offen ist.</li>
+  <li>Hat jemand anderes die Nachricht inzwischen geändert, fragt das System beim Speichern nach, bevor es diesen Text ersetzt.</li>
+</ul>
+<h3>Das Papierkorb-Forum</h3>
+<p>Wählen Sie unter <ui>Forum used as the trash</ui> einen Forenbereich. Ein gelöschtes Thema wandert dann mit allen Antworten dorthin, und Sie können es noch zurückholen. Ohne Papierkorb-Forum ist das Löschen endgültig, und die Adresse des Themas antwortet mit 410. Eine neue Website nutzt den Forenbereich „Veraltete Beiträge“ als Papierkorb.</p>
+
+<h2>Adressen</h2>
+<table>
+  <thead><tr><th>Seite</th><th>Adresse</th></tr></thead>
+  <tbody>
+    <tr><td>Das Forum</td><td><code>/forum</code></td></tr>
+    <tr><td>Ein Forenbereich</td><td><code>/forum/general</code>, aus dem Feld <ui>Address</ui> des Forenbereichs unter <a href="/categories.html#category">Kategorien</a></td></tr>
+    <tr><td>Ein Thema</td><td><code>/forum/my-first-topic</code>, beim Anlegen des Themas aus dem Titel gebildet</td></tr>
+    <tr><td>Eine Seite eines Themas</td><td><code>?page=2</code> hinter der Adresse des Themas</td></tr>
+    <tr><td>Ein neues Thema</td><td><code>/forum/add?cat=5</code>, wobei 5 die Nummer des Forenbereichs ist</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Die Adresse eines Themas bleibt, wenn sich sein Titel ändert oder es in einen anderen Forenbereich wandert.</li>
+  <li>Forenbereiche und Themen teilen sich die Namen hinter <code>/forum/</code>. Ein schon vergebener Name erhält eine Nummer, etwa <code>-2</code>.</li>
+  <li>Eine alte Adresse wie <code>/forum/view/12</code> führt mit einer Weiterleitung 301 zum Thema.</li>
+</ul>
+
+<h2>Blöcke</h2>
+<p>Zwei Blockdateien zeigen die neuesten Themen. Platzieren Sie sie unter <a href="/blocks.html">Blöcke</a>.</p>
+<ul>
+  <li><code>forum.php</code> zeigt drei Themen mit den neuesten Nachrichten, mit dem Autor und dem Datum der letzten Nachricht.</li>
+  <li><code>center_forum.php</code> zeigt fünfzehn Themen mit Autor, Antworten, Aufrufen und letzter Antwort.</li>
+</ul>
+<p>Beide zeigen nur die Themen, die der Besucher lesen darf. Sie lassen die Forenbereiche Nummer 97 und 98 aus, auf einer neuen Website „Plauderecke“ und „Veraltete Beiträge“.</p>
+<p>Eine neue Website hat den Block <ui>Forum at the bottom</ui> mit <code>forum.php</code>. Er ist ein freier Block: Er erscheint nur dort, wo Sie sein Tag einsetzen. Siehe <a href="/blocks.html#free-blocks">Freie Blöcke</a>.</p>
+
+<h2>Suche, Favoriten, Bewertungen und Punkte</h2>
+<ul>
+  <li><b>Suche</b>: Die Suche der Website findet Themen nach ihrem Titel und ihrer ersten Nachricht, solange das Forum eine ihrer <a href="/site-search.html#sources">Quellen</a> ist. Antworten durchsucht sie nicht.</li>
+  <li><b>Favoriten</b>: Ein angemeldeter Benutzer merkt sich ein Thema mit dem Stern in dessen Werkzeugen. <a href="/favorites.html">Favoriten</a></li>
+  <li><b>Bewertungen</b>: Zwei Schaltflächen an der ersten Nachricht bewerten das ganze Thema. <a href="/ratings.html">Bewertungen</a></li>
+  <li><b>Punkte</b>: Ein neues Thema bringt die Punkte von <b>Veröffentlichung eines Materials oder Themas</b>, eine Antwort die von <b>Kommentar oder Antwort</b>. Endgültiges Löschen nimmt sie zurück, der Papierkorb behält sie. <a href="/user-groups.html#points">Punkte</a></li>
+  <li><b>RSS</b>: Das Forum hat keinen Feed.</li>
+</ul>
+
+<h2>Einstellungen</h2>
+<table>
+  <thead><tr><th>Einstellung</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Number of topics per page</ui></td><td>Themen auf einer Seite der Themenliste, nach der Installation 50</td></tr>
+    <tr><td><ui>Minimum number of messages in a popular topic</ui></td><td>Ein Thema mit mehr Antworten als diese Zahl erhält die Markierung <ui>Popular topic</ui></td></tr>
+    <tr><td><ui>Maximum number of characters in a word</ui></td><td>Ein Spamfilter: Eine Nachricht mit einem längeren Wort wird abgelehnt. 0 schaltet ihn aus.</td></tr>
+    <tr><td><ui>Entries per page of the site</ui></td><td>Nachrichten auf einer Seite eines Themas. Bleibt das Feld leer, gilt die Zahl der Website.</td></tr>
+    <tr><td>Sortierung</td><td><ui>Ascending</ui> stellt alte Nachrichten nach oben, <ui>Descending</ui> die neuen</td></tr>
+    <tr><td><ui>Allow the publication, editing and deleting of messages and topics on the forum?</ui></td><td>Aus sperrt Veröffentlichen, Bearbeiten und Löschen für alle, auch für Moderatoren</td></tr>
+    <tr><td><ui>Enable the quick reply form?</ui></td><td>Ein Antwortfeld unter den Nachrichten eines Themas</td></tr>
+    <tr><td><ui>Show the date of the last edit for messages?</ui></td><td>Moderatoren sehen es immer</td></tr>
+    <tr><td><ui>Notify topic authors about new messages?</ui></td><td>Der Autor eines Themas erhält zu jeder Antwort eine E-Mail, wenn sein Profil das erlaubt</td></tr>
+  </tbody>
+</table>
+<p>Das Fenster <ui>User buttons</ui> ergänzt das Menü eines Autors um Einträge: eine <a href="/private-messages.html">private Nachricht</a>, das Profil und seine Website.</p>

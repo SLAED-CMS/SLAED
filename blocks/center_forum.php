@@ -15,13 +15,13 @@ $bicon = 'chat-dots-fill';
 $bhref = getSeoUrl(['name' => 'forum']);
 
 $ulast = getUserLastVisit(is_user() ? intval($user[0]) : 0);
-$ismod = is_moder('forum');
+$mods = getForumCats(true);
 $pop = $conf['forum']['pop'] ?? 25;
 
 $rows = [];
-$result = getForumTopics('id, uid, name, title, time, comments, counter, luid, lname, lpost, ltime, status', '97, 98', 15);
-while ([$id, $uid, $uname, $title, $time, $comments, $counter, $luid, $lname, $lpost, $ltime, $status, $path, $upath, $lpath] = $db->getSqlRow($result)) {
-    $tflag = getForumTopicState((int)$status, $time, $ltime, (int)$comments, (int)$pop, $ulast, $ismod);
+$result = getForumTopics('id, cid, uid, name, title, time, comments, counter, luid, lname, lpost, ltime, status', '97, 98', 15);
+while ([$id, $cid, $uid, $uname, $title, $time, $comments, $counter, $luid, $lname, $lpost, $ltime, $status, $path, $upath, $lpath] = $db->getSqlRow($result)) {
+    $tflag = getForumTopicState((int)$status, $time, $ltime, (int)$comments, (int)$pop, $ulast, in_array(intval($cid), $mods, true));
     $rows[] = [
         'href' => getSeoUrl(['name' => 'forum', 'op' => 'view', 'id' => $id, 'route' => $path, 'last' => 1]).'#'.$lpost, 'title' => $title,
         'mark_html' => $tflag ? $tpl->getHtmlFrag('inline-badge', ['title_text' => $title, 'label' => '', $tflag => true]) : '',

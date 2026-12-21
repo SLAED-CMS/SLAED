@@ -1,0 +1,91 @@
+<!--
+title: Statistik
+nav: Statistik
+head: SLAED CMS Statistik: eingebaute Besucheranalyse
+description: Die eingebaute Webanalyse von SLAED CMS lesen: Besucher, Quellen, Länder, Geräte, Sitzungen, Bots und die Last jedes Tages, ohne fremde Skripte.
+summary: Die eingebaute Analyse: Besucher, Quellen, Sitzungen, Bots und die Tagestabelle, und wie Sie die Listen anpassen.
+lead: Der Bereich Statistik ist eine in die Website eingebaute Webanalyse. Er zeigt, wie viele Menschen kommen, woher und wie sie lesen, ohne fremdes Skript und ohne Last für die Datenbank.
+icon: graph-up
+keys: webanalyse, besucherstatistik, zugriffsquellen, referrer, bots, crawler, ki bots, google analytics alternative, datenschutzfreundliche analyse
+access: full
+-->
+<p>Der Bereich zählt aus den Dateien des Zählers in <code>storage/counter/</code>. Er speichert Zahlen, kein Protokoll einzelner Besucher oder ihrer Suchbegriffe. Zwei Dateien halten die Besucher des laufenden Tages fest, damit jeder nur einmal zählt: <code>ips.log</code> ihre IP-Adressen und <code>user.log</code> die Benutzernamen angemeldeter Benutzer. Der erste Besuch des nächsten Tages löscht beide. Siehe <a href="/personal-data.html">Personenbezogene Daten</a>.</p>
+
+<h2>Einen Monat wählen</h2>
+<p>Die Seite zeigt einen Monat, zuerst den aktuellen. Einen anderen wählen Sie auf drei Wegen:</p>
+<ul>
+  <li>mit der Liste <ui>Show statistics for</ui> unter den Reitern;</li>
+  <li>mit den Pfeilen <b>‹ ›</b> im Kopf des Cockpits;</li>
+  <li>mit einem Klick auf einen Balken von <ui>Statistics archive</ui>.</li>
+</ul>
+<p>Die Zurück-Schaltfläche des Browsers führt zum zuvor gezeigten Monat.</p>
+
+<h2>Das Cockpit</h2>
+<shot name="statistics" alt="Der Bereich Statistik: vier Anzeigen um das Zifferblatt des Tages, fünf Kennzahlen darunter und das Archiv mit je einem Balken für drei Monate">Das Cockpit und das Archiv einer Testwebsite. Die Zahlen sind Beispiele.</shot>
+<p>Vier Anzeigen zählen den Monat:</p>
+<table>
+  <thead><tr><th>Anzeige</th><th>Anteil von</th></tr></thead>
+  <tbody>
+    <tr><td><ui>People</ui></td><td>Menschen unter allen Besuchen, der Rest sind Bots</td></tr>
+    <tr><td><ui>From a phone</ui></td><td>Smartphones unter den Menschen</td></tr>
+    <tr><td><ui>Came back</ui></td><td>wiederkehrenden Besuchern unter den Sitzungen</td></tr>
+    <tr><td><ui>From search</ui></td><td>Suchmaschinen unter den Sitzungsstarts</td></tr>
+  </tbody>
+</table>
+<p>Das Zifferblatt in der Mitte zeigt einen Tag. Jede Stunde hat eine Speiche, so lang wie ihre Besuche, und außen einen Punkt für die Erzeugungszeit einer Seite. Im aktuellen Monat wechseln <ui>Now</ui> und <ui>Yesterday</ui> zwischen dem laufenden Tag und dem letzten vollen Tag. Ein Klick auf einen Tag im Diagramm oder in der Tabelle zeigt diesen Tag.</p>
+<h3>Das Tempo der Stunde</h3>
+<p>Solange das Zifferblatt die laufende Stunde zeigt, vergleicht ein Wort die letzten 60 Minuten mit der Norm. Die Norm ist dieselbe Stunde am selben Wochentag, gemittelt über vier Wochen.</p>
+<table>
+  <thead><tr><th>Wort</th><th>Wann</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Lull</ui></td><td>weniger als 20 Besuche in der Stunde</td></tr>
+    <tr><td><ui>Below the norm</ui></td><td>unter der Hälfte der Norm</td></tr>
+    <tr><td><ui>Stable state</ui></td><td>bis zum 1,3-Fachen der Norm</td></tr>
+    <tr><td><ui>Above the norm</ui></td><td>bis zum Doppelten der Norm</td></tr>
+    <tr><td><ui>Surge</ui></td><td>mehr als das Doppelte der Norm</td></tr>
+  </tbody>
+</table>
+<p>Der aktuelle Monat aktualisiert sich selbst im Intervall <a href="/configuration.html#lists-and-live-blocks">Live-Blöcke des Panels</a>, standardmäßig alle 10 Sekunden. Das Zeichen im Kopf eines Fensters pausiert die Aktualisierung.</p>
+
+<h2>Die Fenster</h2>
+<shot name="statistics-traffic" alt="Das Fenster der Zugriffe mit vier Zählern und einem Balken für jeden Tag des Monats, neben den Listen der Quellen und Länder">Die Zugriffe eines Monats mit ihren Quellen und Ländern. Die Zahlen sind Beispiele.</shot>
+<table>
+  <thead><tr><th>Fenster</th><th>Was es zeigt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Statistics archive</ui></td><td>Alle Monate als Balken, eindeutige Besucher pro Tag im Schnitt</td></tr>
+    <tr><td>Zugriffe</td><td><ui>Unique</ui>, <ui>Hits</ui>, die Startseite und <ui>Audience</ui>, verglichen mit denselben Tagen des Vormonats</td></tr>
+    <tr><td>Quellen</td><td><ui>Direct</ui>, <ui>Search</ui>, <ui>Social media</ui>, <ui>AI</ui> und <ui>Sites</ui>, einmal pro Sitzung gezählt</td></tr>
+    <tr><td>Länder, Browser, Systeme, Geräte</td><td>Anteile der Besuche. Die Ländernamen brauchen die PHP-Erweiterung <code>intl</code>.</td></tr>
+    <tr><td><ui>Hits by hour</ui></td><td><ui>24h</ui> für einen Tag nach Stunden, 7 oder 30 Tage nach Tagen</td></tr>
+    <tr><td><ui>Week by hour</ui></td><td>Die durchschnittlichen Besuche jeder Stunde an jedem Wochentag</td></tr>
+    <tr><td><ui>Sessions</ui></td><td><ui>New</ui> und wiederkehrende Besucher, Seiten pro Sitzung und ihre Dauer</td></tr>
+    <tr><td><ui>Landing pages</ui> und <ui>Where visitors come from</ui></td><td>Die Seiten, auf denen Menschen von anderen Websites landen, und diese Websites</td></tr>
+    <tr><td><ui>Bots</ui></td><td>Besuche von Bots nach Art (KI, Suche, SEO, soziale Medien, andere) und nach Name</td></tr>
+  </tbody>
+</table>
+<p>Tracking-Parameter wie <code>utm_*</code> und <code>gclid</code> werden aus der Adresse einer Landingpage entfernt, damit eine Seite nur einmal zählt. Ein wiederkehrender Besucher ist ein Browser mit dem Cookie des Zählers aus einer früheren Sitzung. Der Browser behält es ein Jahr lang.</p>
+
+<h2>Die Tagestabelle</h2>
+<p>Unter den Fenstern steht eine Tabelle mit den Tagen des Monats. Die erste Zeile ist die Summe. Klicken Sie auf einen Spaltenkopf, um zu sortieren.</p>
+<table>
+  <thead><tr><th>Spalte</th><th>Zählt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Unique</ui></td><td>Verschiedene IP-Adressen des Tages, Bots eingeschlossen</td></tr>
+    <tr><td><ui>Hits</ui></td><td>Alle geladenen Seiten</td></tr>
+    <tr><td><ui>Home</ui></td><td>Aufrufe der Startseite</td></tr>
+    <tr><td><ui>Referrers</ui></td><td>Besucher, die über einen Link von einer anderen Website kamen</td></tr>
+    <tr><td><ui>Crawlers</ui></td><td>Bots aller Art, jede Adresse einmal am Tag</td></tr>
+    <tr><td><ui>Audience</ui></td><td>Besucher, die von selbst kamen: eindeutige Besucher ohne Referrer und Crawler</td></tr>
+    <tr><td><ui>Signed in</ui></td><td>Benutzer, die die Website unter ihrem Namen geöffnet haben, solange <ui>Enable visitor sessions?</ui> in den <a href="/configuration.html#sessions-and-cookies">Einstellungen</a> eingeschaltet ist</td></tr>
+    <tr><td><ui>Time</ui>, <ui>Queries</ui>, <ui>Memory</ui></td><td>Die Last einer durchschnittlichen Seite an diesem Tag</td></tr>
+  </tbody>
+</table>
+<note kind="tip" title="Hits und eindeutige Besucher zusammen lesen">Hits sind meist ein Vielfaches der eindeutigen Besucher, weil eine Person mehrere Seiten öffnet. Liegen beide Werte nah beieinander, verlassen die meisten Besucher die Website nach der ersten Seite.</note>
+
+<h2>Einstellungen</h2>
+<ul>
+  <li><ui>Enable statistics?</ui> schaltet das Zählen ein und aus. Was bereits gezählt wurde, bleibt auf der Seite.</li>
+  <li>Fünf Felder für Bots, eins pro Art. Ein Eintrag pro Zeile: ein Teil des User-Agents, dann <code>=</code> und ein Name, etwa <code>GPTBot=OpenAI GPTBot</code>. Ein Bot erhält die Art des ersten passenden Feldes.</li>
+  <li><ui>Search engine sites</ui>, <ui>List of social networks</ui> und <ui>List of AI services</ui> ordnen die Quellen zu. Ein Eintrag ohne Punkt passt auf einen ganzen Teil der Domain: <code>google</code> erfasst <code>google.fr</code> und <code>google.com.hk</code>. Ein Eintrag mit Punkt passt auf das Ende der Domain.</li>
+</ul>
+<p>Ein Update des Systems ergänzt die Bot-Listen um neue Einträge. Die Listen der Websites ändert es nicht.</p>

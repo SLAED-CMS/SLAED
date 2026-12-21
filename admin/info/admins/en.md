@@ -1,31 +1,32 @@
-# The section "Administration"
+# Administration
 
-> [!NOTE]
-> In the section **Administration** you create the accounts of those who sign in to the control panel. An administrator with full access sees the whole panel, the others get only the modules marked in their profile.
+In the section **Administration** you create the accounts of those who sign in to the control panel. An administrator with full access sees the whole panel, the others get only the modules marked in their profile.
 
-## Description
 The accounts of administrators are kept apart from the users of the site. An administrator signs in to the panel with their nick and password, and they need no profile of a site user for that. Only an administrator with full access opens this section. It has three tabs: "Home", "Add" and "Help".
 
-**What the section does:**
-- Creates, edits and deletes accounts.
-- Sets the access rights finely, from one module up to full access to everything (the checkbox "Full access").
-- Sends the access data (nick and password) to the e-mail of a new member of the team.
-- Gives each administrator their own content editor and language of notices.
+What the section does:
+
+* Creates, edits and deletes accounts.
+* Sets the access rights finely, from one module up to full access to everything (the checkbox "Full access").
+* Sends the access data (nick and password) to the e-mail of a new member of the team.
+* Gives each administrator their own content editor and language of notices.
 
 ---
 
 ## 1. Home (the list of administrators)
+
 The start screen shows a table of all administrators registered in the system.
 
-- **Columns** — "Nickname", "Rank", "E-Mail", "Language", "Access" and "Options". The address in the column "E-Mail" opens a letter in the mail program. The column "Language" holds "All" if the administrator has no language set.
-- **Access** — the header and the rows hold a shield icon, and a hint gives the word. A violet shield with the hint "Full access" is an administrator with full access. A green one with the hint "Administrator" has at least one permission. A grey one with the hint "No" has no permissions.
-- **Details** — the icon `(i)` next to the nick shows the date of registration and of the last visit on hover.
-- **Options** — the button with three dots (hint "Editor") opens two actions. "Full editing" opens the form of the profile, and "Deleting an object" deletes the profile for good.
-- **Deleting** — the panel asks `Delete "nick"?` and after the consent answers "The object was deleted successfully." Your own account cannot be deleted, and the panel answers "You cannot delete the current administrator account." The last administrator with full access cannot be deleted either, and the answer is "You cannot delete or demote the last administrator with full access".
+* **Columns** — "Nickname", "Rank", "E-Mail", "Language", "Access" and "Options". The address in the column "E-Mail" opens a letter in the mail program. The column "Language" holds "All" if the administrator has no language set.
+* **Access** — the header and the rows hold a shield icon, and a hint gives the word. A violet shield with the hint "Full access" is an administrator with full access. A green one with the hint "Administrator" has at least one permission. A grey one with the hint "No" has no permissions.
+* **Details** — the icon `(i)` next to the nick shows the date of registration and of the last visit on hover.
+* **Options** — the button with three dots (hint "Editor") opens two actions. "Full editing" opens the form of the profile, and "Deleting an object" deletes the profile for good.
+* **Deleting** — the panel asks "Delete "nick"?" and after the consent answers "The object was deleted successfully." Your own account cannot be deleted, and the panel answers "You cannot delete the current administrator account." The last administrator with full access cannot be deleted either, and the answer is "You cannot delete or demote the last administrator with full access".
 
 ---
 
 ## 2. Adding and editing
+
 The form for adding or changing a profile is split into blocks and holds both required and helper fields.
 
 ### The main data of the profile
@@ -49,7 +50,7 @@ The form for adding or changing a profile is split into blocks and holds both re
 
 ### Content editor: which to choose
 
-Each administrator chooses the editor in the field **Editor**. Five content editors are available:
+Each administrator chooses the editor in the field **Editor**. Five content editors are available. The list of the field gives their full names: "Plain Plus", "TOAST UI Markdown 3", "CodeMirror 6", "TinyMCE 8 Community" and "CKEditor 5".
 
 | Editor | What it is | Who it suits |
 |---|---|---|
@@ -60,7 +61,7 @@ Each administrator chooses the editor in the field **Editor**. Five content edit
 | **CKEditor** | A visual WYSIWYG editor that keeps ready HTML. | An alternative to TinyMCE. |
 
 > [!NOTE]
-> Plain Plus, TOAST UI and CodeMirror take the input as text or Markdown and keep it as typed. On output the parser reads the content (Markdown + special tags), and HTML special characters show as text. TinyMCE and CKEditor take the input as ready HTML and keep it as it is. The full description of the formats of storage and processing is in the help of the section "Preferences", part "Content editors".
+> Plain Plus, TOAST UI and CodeMirror save the text as it is typed. The site turns Markdown markup and special tags into formatting when it shows the page. The signs `<` and `>` in such a text show as ordinary signs, not as HTML. TinyMCE and CKEditor save ready HTML. The full description of the formats of storage and processing is in the help of the section "Preferences", part "Content editors".
 
 **Raw HTML in Plain Plus, TOAST UI and CodeMirror.** Arbitrary HTML goes into these modes with the paired special tag **usehtml**. The opening tag `[usehtml]` stands before the piece, and the same closing tag (with a slash before the word) after it. In TOAST UI the button "HTML" of the toolbar inserts this tag. Next to it, the button "PHP" inserts the paired tag **usephp**, which runs PHP code on output. Both tags are available only to an administrator with full access. For the others they are cut out on saving, and the buttons do not show on the toolbar.
 
@@ -80,23 +81,25 @@ The full table with all forms of writing, parameters and limits is in the help o
 **Automatic choice and change.** If no editor is chosen, `plain` applies. The editor can be changed at any time, here in the profile or in the window "Options" of the panel, row "Editor". A change affects only new saves, and saved content is not converted.
 
 ### Notice by e-mail
+
 The panel can itself send a new administrator a letter with the nick and the password.
 
-- **Message text** — a ready greeting with the substitutions `[login]` and `[pass]`. On sending, the nick and the password from the form take their place. The text is edited right in the form, in a plain text field, and the markup of the letter is Markdown.
-- **When to use it** — when you add a new editor or moderator. Create the profile, type the password and tick the checkbox, and the panel sends a letter with the data for signing in.
-- **How to turn it on** — the checkbox "Send a notification to the user's E-Mail?" opens the field "Message text". After saving, the panel answers "The message has been sent to the user's E-Mail!"
-- **The login address** — the ready text holds only the nick and the password. Add the address of the panel to the text yourself.
+* **Message text** — a ready greeting with the substitutions `[login]` and `[pass]`. On sending, the nick and the password from the form take their place. The text is edited right in the form, in a plain text field, and the markup of the letter is Markdown.
+* **When to use it** — when you add a new editor or moderator. Create the profile, type the password and tick the checkbox, and the panel sends a letter with the data for signing in.
+* **How to turn it on** — the checkbox "Send a notification to the user's E-Mail?" opens the field "Message text". After saving, the panel answers "The message has been sent to the user's E-Mail!"
+* **The login address** — the ready text holds only the nick and the password. Add the address of the panel to the text yourself.
 
 > [!WARNING]
-> If the option "Send a notification to the user's E-Mail?" is chosen while **editing** an existing profile, the letter leaves only together with a new password: the database keeps the old password as a one-way hash, and it cannot be put into `[pass]`. Without a new password the save passes without a letter.
+> If the option "Send a notification to the user's E-Mail?" is chosen while **editing** an existing profile, the letter leaves only together with a new password. The database keeps the old password as a one-way hash, and it cannot be put into `[pass]`. Without a new password the save passes without a letter.
 
 ### Saving and refusals
+
 The button "Save" writes the profile, and the panel answers "Changes were saved successfully." On a refusal the form opens again with a list of causes. When adding, what was typed stays in the fields. When editing, the fields return to the saved values.
 
 | Message | Cause |
 |---|---|
 | "Please fill in all required fields!" | The nick is not filled in. |
-| "The nickname contains characters that are not allowed!" | The nick holds a sign that is not allowed. |
+| "The nickname contains characters that are not allowed!" | The nick holds a sign that is not allowed. With an empty nick this message stands together with the previous one. |
 | "The user already exists!" | Another administrator has this nick. |
 | "This E-Mail address is already registered!" | Another administrator has this address. |
 | "The E-Mail address is invalid!" | The address is not written as `email@domain.com`. |
@@ -106,6 +109,8 @@ The button "Save" writes the profile, and the panel answers "Changes were saved 
 | "You cannot remove full access from your current administrator account" | You removed the tick "Full access" in your own profile. |
 | "You cannot delete or demote the last administrator with full access" | The tick "Full access" is removed from the only administrator with full access. |
 | "Security token mismatch!" | The page is out of date. Reload it and repeat. |
+| "Error" | The database did not accept the entry. Save again. |
+| "Nothing found" | The profile is already deleted, for example by another administrator. |
 
 ---
 
@@ -121,6 +126,7 @@ The permissions of the section "Content" stand at the end of the list. The check
 > **Suspending for a time.** You can take all sections from an administrator for a time without deleting the profile, such as during their holiday or an inquiry. For that open the editing and remove all ticks of the allowed modules and "Full access". They can still sign in to the panel but see no section in it. To close the sign-in itself, give them a new password or delete the profile.
 
 ### The option "Full access"
+
 While this checkbox is ticked, the checkboxes of single modules do not work. The administrator gets access to all sections of the panel, system ones included, such as "Preferences" and "Database".
 
 ---
@@ -129,17 +135,17 @@ While this checkbox is ticked, the checkboxes of single modules do not work. The
 
 The administrator opens the address of the panel, types the "Nickname" and the "Password" and presses "Sign in".
 
-- **Wrong data** — the form answers "Incorrect login! Please try again...".
-- **Limit of attempts** — after 5 failed attempts under one nick, the sign-in under it from this address closes. After 30 failed attempts under any nicks, the whole sign-in from this address closes. The form answers "Too many failed attempts. Please try again in 15 minutes." The time runs from the first failed attempt. A successful sign-in resets the count of its nick.
-- **Captcha** — it shows in the login form by the setting "Captcha at administrator login" of the section "Security". If the check fails, the form answers "The check for a real user has not been passed." and asks to send it once more.
-- **One address** — the session is tied to the address the sign-in came from. A sign-in under the same account from another address ends the session already open.
-- **A change of the nick or the password** — after it the administrator signs in anew. This concerns your session too, if you change your own profile.
-- **Idle time** — the panel ends a session without actions by the setting "Administrator session idle limit, in minutes" of the section "Security".
-- **The first administrator** — while the system has no administrator at all, the address of the panel shows the form "Administration setup". It creates an administrator with full access. The switch "Create a normal user?" with "Yes" creates a user of the site with the same nick and password.
+* **Wrong data** — the form answers "Incorrect login! Please try again...".
+* **Limit of attempts** — after 5 failed attempts under one nick, the sign-in under it from this address closes. After 30 failed attempts under any nicks, the whole sign-in from this address closes. The form answers "Too many failed attempts. Please try again in 15 minutes." The time runs from the first failed attempt. A successful sign-in resets the count of its nick.
+* **Captcha** — it shows in the login form by the setting "Captcha at administrator login" of the section "Security". If the check fails, the form answers "The check for a real user has not been passed." and asks to send it once more.
+* **One address** — the session is tied to the address the sign-in came from. A sign-in under the same account from another address ends the session already open.
+* **A change of the nick or the password** — after it the administrator signs in anew. This concerns your session too, if you change your own profile.
+* **Idle time** — the panel ends a session without actions by the setting "Administrator session idle limit, in minutes" of the section "Security".
+* **The first administrator** — while the system has no administrator at all, the address of the panel shows the form "Administration setup". It creates an administrator with full access. The switch "Create a normal user?" with "Yes" creates a user of the site with the same nick and password. If the site already has a user with this nick, their account is deleted and created anew: the avatar and the other data of the former profile are not kept. To leave the existing user as they are, choose "No".
 
 ---
 
-## Important points of security
+## 5. Security of accounts
 
 > [!IMPORTANT]
 > **Separate accounts.** Administrators and users of the site are kept apart. The form of this section does not create a user of the site, and a registration on the site gives no rights in the panel.

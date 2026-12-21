@@ -205,7 +205,7 @@ function config(): void {
     $opts = [];
     if (is_array($list)) {
         foreach ($list as $entry) {
-            if (preg_match('/(\.gif|\.png|\.jpg|\.jpeg|\.svg)$/is', $entry) && $entry !== '.' && $entry !== '..') {
+            if (preg_match('/(\.gif|\.png|\.jpg|\.jpeg|\.svg|\.webp)$/is', $entry) && $entry !== '.' && $entry !== '..') {
                 $opts[] = [
                     'value_attr' => $path.$entry,
                     'label_text' => $entry,
@@ -236,7 +236,7 @@ function config(): void {
     $opts = [];
     if (is_array($list)) {
         foreach ($list as $entry) {
-            if (preg_match('/(\.gif|\.png|\.jpg|\.jpeg|\.svg)$/is', $entry) && $entry !== '.' && $entry !== '..') {
+            if (preg_match('/(\.gif|\.png|\.jpg|\.jpeg|\.svg|\.webp)$/is', $entry) && $entry !== '.' && $entry !== '..') {
                 $opts[] = [
                     'value_attr' => $path.$entry,
                     'label_text' => $entry,
@@ -420,15 +420,6 @@ function config(): void {
         'options' => $opts,
         'is_config' => true,
     ])];
-    $panel[] = ['label_for' => 'f-admcol', 'label_html' => _ADMCOL, 'field_html' => $tpl->getHtmlFrag('input', [
-        'itype' => 'number',
-        'name_attr' => 'admcol',
-        'input_id' => 'f-admcol',
-        'value_attr' => (string)$conf['admcol'],
-        'placeholder_text' => _ADMCOL,
-        'is_required' => true,
-        'is_config' => true,
-    ])];
     foreach (['rows' => [_C_33, 1, 100], 'span' => [_C_35, 1, 20], 'arows' => [_C_34, 5, LIST_MAX], 'aspan' => [_C_36, 1, 20]] as $key => [$label, $min, $max]) {
         $pager[] = ['label_for' => 'f-pager-'.$key, 'label_html' => $label, 'field_html' => $tpl->getHtmlFrag('input', [
             'itype' => 'number',
@@ -492,24 +483,10 @@ function config(): void {
         'is_required' => true,
         'is_config' => true,
     ])];
-    $meta[] = ['label_for' => 'f-dletter', 'label_html' => _DLETTER, 'field_html' => $tpl->getHtmlFrag('input', [
-        'itype' => 'number',
-        'name_attr' => 'dletter',
-        'input_id' => 'f-dletter',
-        'value_attr' => (string)$conf['dletter'],
-        'placeholder_text' => _DLETTER,
-        'is_required' => true,
-        'is_config' => true,
-    ])];
     $meta[] = [
         'label_html' => _LTITLE,
         'label_id' => $labid = getFieldIds('', 'ltitle')['label'],
         'field_html' => getTplRadioGroup(['labelledby' => $labid, 'name' => 'ltitle', 'value' => $conf['ltitle'], 'options' => $yesno]),
-    ];
-    $meta[] = [
-        'label_html' => _ADESC,
-        'label_id' => $labid = getFieldIds('', 'adesc')['label'],
-        'field_html' => getTplRadioGroup(['labelledby' => $labid, 'name' => 'adesc', 'value' => $conf['adesc'], 'options' => $yesno]),
     ];
     $redir[] = [
         'label_html' => _FORCESSL,
@@ -752,7 +729,7 @@ function save(): void {
     if ($ctab < 0 || $ctab > 4) $ctab = 0;
     $warn = !checkAdminPost('config');
     $text = $warn ? _TOKENMISS : _SUCCSAVE;
-    $note = $warn ? '' : checkNumPost(['user_c_t' => [_USER_COOKIE_T, 1, 3650], 'sess_t' => [_SESS_T, 1, 1440], 'admcol' => [_ADMCOL, 1, 24], 'dletter' => [_DLETTER, 1, 10000],
+    $note = $warn ? '' : checkNumPost(['user_c_t' => [_USER_COOKIE_T, 1, 3650], 'sess_t' => [_SESS_T, 1, 1440],
         'pager_rows' => [_C_33, 1, 100], 'pager_span' => [_C_35, 1, 20], 'pager_arows' => [_C_34, 5, LIST_MAX], 'pager_aspan' => [_C_36, 1, 20],
         'live_site' => [_LIVE_SITE, 0, 300], 'live_panel' => [_LIVE_PANEL, 10, 300], 'live_note' => [_LIVE_NOTE, 30, 600], 'geoipcache' => [_GEOIP_CACHE, 0, 31536000]]);
     if ($note === '' && !$warn && getVar('post', 'live_site', 'num', 0) > 0) $note = checkNumPost(['live_site' => [_LIVE_SITE, 5, 300]]);
@@ -839,7 +816,6 @@ function save(): void {
             'var_view' => getVar('post', 'var_view', 'num'),
             'syntax' => getVar('post', 'syntax', 'num'),
             'variables' => $xvariables,
-            'admcol' => getVar('post', 'admcol', 'num', 6),
             'pager' => [
                 'rows' => (string)getVar('post', 'pager_rows', 'num', 15),
                 'span' => (string)getVar('post', 'pager_span', 'num', 8),
@@ -853,9 +829,7 @@ function save(): void {
             'adminfo' => getVar('post', 'adminfo', 'num'),
             'close' => getVar('post', 'close', 'num'),
             'defis' => urlencode(getVar('post', 'defis', 'let', '|')),
-            'dletter' => getVar('post', 'dletter', 'num', 160),
             'ltitle' => getVar('post', 'ltitle', 'num'),
-            'adesc' => getVar('post', 'adesc', 'num'),
             'forcessl' => getVar('post', 'forcessl', 'num'),
             'forcehost' => getVar('post', 'forcehost', 'num'),
             'agraph' => getVar('post', 'agraph', 'num'),

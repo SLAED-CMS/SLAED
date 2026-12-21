@@ -448,13 +448,14 @@ function getSetupMenu(): array {
     ];
 }
 
-# The items of one menu with the values the map gives each id, in their order and with their children
+# The items of one menu with the values the map gives each id, in their order and with their children; an item that leads to another site goes, as it is the project's own
 function getSetupItems(array $items, array $put): array {
-    foreach ($items as $i => $item) {
-        if (!is_array($item)) continue;
-        $items[$i] = array_replace($item, $put[intval($item['id'] ?? 0)] ?? [], ['kids' => getSetupItems((array)($item['kids'] ?? []), $put)]);
+    $out = [];
+    foreach ($items as $item) {
+        if (!is_array($item) || preg_match('#^(https?:)?//#i', (string)($item['href'] ?? ''))) continue;
+        $out[] = array_replace($item, $put[intval($item['id'] ?? 0)] ?? [], ['kids' => getSetupItems((array)($item['kids'] ?? []), $put)]);
     }
-    return $items;
+    return $out;
 }
 
 # The new link of each menu item the map moves, keyed by its old link, so a tab or the button of the version on that link follows it

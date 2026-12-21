@@ -1,0 +1,70 @@
+<!--
+title: Kategorien
+nav: Kategorien
+head: SLAED CMS Kategorien: Gliederung für Inhalte und Forum
+description: Kategorien und Unterkategorien in SLAED CMS für Forum und Inhaltstypen: Adressen, Symbole, Zugriff nach Gruppe und die Rechte der Forenbereiche.
+summary: Kategorien und Unterkategorien für das Forum und die Inhaltstypen, mit Adressen und Zugriffsrechten.
+lead: Kategorien gliedern das Forum und die Inhaltstypen, etwa Neuigkeiten › Versionen. Unterkategorien reichen so tief, wie Sie es brauchen.
+icon: folder2
+keys: Kategorie, Unterkategorie, Rubrik, Gliederung, Forenbereiche, Kategorie Zugriff, Kategorie Adresse, Verschachtelung, Hierarchie
+access: full
+-->
+<h2>Wo Kategorien wirken</h2>
+<p>Kategorien dienen dem Forum und jedem Inhaltstyp, bei dem Kategorien in den Einstellungen eingeschaltet sind.</p>
+<p>Die Auswahlliste <ui>Module</ui> oben bestimmt, wessen Kategorien Sie sehen. <ui>All modules</ui> zeigt alle, nach Modul gruppiert. Kategorien von Inhalten tragen den Namen des Moduls und des Typs, etwa <b>Inhalte - Neuigkeiten</b>.</p>
+
+<h2>Die Liste</h2>
+<p>Jedes Modul ist eine Gruppe. Klicken Sie auf ihren Titel, um sie einzuklappen. Unterkategorien stehen eingerückt unter ihrer übergeordneten Kategorie.</p>
+<ul>
+  <li><b>Beiträge</b> zählt, was die Kategorie enthält.</li>
+  <li>Ziehen Sie eine Zeile am Griff in der Spalte <ui>Position</ui>. Eine Kategorie lässt sich nur innerhalb derselben übergeordneten Kategorie verschieben. Ihre Unterkategorien wandern mit.</li>
+  <li>Das Menü <b>…</b> enthält <ui>Full editing</ui>, <ui>Deactivate</ui> oder <ui>Activate</ui> und das Löschen.</li>
+</ul>
+<note kind="info" title="Nur eine leere Kategorie lässt sich löschen">Eine Kategorie mit Beiträgen oder Unterkategorien hat keine Aktion zum Löschen. Verschieben Sie ihre Beiträge zuerst in eine andere Kategorie oder löschen Sie sie.</note>
+
+<h2>Eine Kategorie hinzufügen</h2>
+<p>Der Reiter <ui>Add</ui> legt eine Kategorie der obersten Ebene an. Ihr Formular hat drei Reiter.</p>
+<h3>Kategorie</h3>
+<table>
+  <thead><tr><th>Feld</th><th>Was es festlegt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Enable?</ui></td><td>Eine neue Kategorie beginnt mit <ui>No</ui>. Wählen Sie <ui>Yes</ui>, um sie auf der Website zu zeigen.</td></tr>
+    <tr><td><ui>Title</ui></td><td>Pflichtfeld.</td></tr>
+    <tr><td><ui>Address</ui></td><td>Der Teil des Pfads nach dem Modul oder dem Typ, wie in <code>/forum/general</code>. Bei leerem Feld wird er aus dem Titel gebildet. Eine vergebene Adresse erhält eine Nummer, etwa <code>-2</code>.</td></tr>
+    <tr><td><ui>Description</ui></td><td>Der Text oben in der Kategorie auf der Website.</td></tr>
+    <tr><td><ui>Icon</ui></td><td>Ein Symbolname. <ui>Choose icon</ui> öffnet ein Fenster mit einer Suche.</td></tr>
+    <tr><td><ui>Module</ui></td><td>Das Modul, zu dem die Kategorie gehört.</td></tr>
+    <tr><td><ui>Language</ui></td><td>Auf einer mehrsprachigen Website die Sprache der Kategorie.</td></tr>
+  </tbody>
+</table>
+<p>Nach einer Änderung leitet die alte Adresse dauerhaft mit 301 auf die neue weiter. Die Adresse einer gelöschten Kategorie antwortet mit 410 und führt nie zu einer neuen Kategorie.</p>
+<h3>Zugriff</h3>
+<p>Zwei Rechte entscheiden, wer die Kategorie sieht:</p>
+<ul>
+  <li><ui>Can view</ui>: Der Titel der Kategorie erscheint in Listen, etwa auf der Startseite des Forums.</li>
+  <li><ui>Can read</ui>: Ein Besucher kann die Kategorie öffnen und ihren Inhalt lesen.</li>
+</ul>
+<p>Jedes Recht ist eine Liste von Häkchen: <ui>All</ui>, <ui>Users</ui>, die Gruppen der Website und <ui>Administrator</ui>. Mehrere Häkchen funktionieren nur bei Gruppen. Ist nichts angehakt, darf jeder ansehen und lesen.</p>
+<note kind="tip" title="Gruppen nach Punkten">Ein Benutzer gehört zu einer Gruppe nach Punkten, wenn er mindestens ihre Punktzahl hat. Ein Benutzer mit 0 Punkten gehört zu keiner solchen Gruppe. <a href="/user-groups.html">Benutzergruppen</a></note>
+<h3>Forum</h3>
+<p>Der dritte Reiter, <ui>Forum</ui>, bietet fünf weitere Rechte. Das Forum nutzt alle fünf:</p>
+<table>
+  <thead><tr><th>Recht</th><th>Ohne Häkchen</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Can create</ui> (neue Themen)</td><td>Alle</td></tr>
+    <tr><td><ui>Can reply</ui> (in Themen)</td><td>Alle</td></tr>
+    <tr><td><ui>Can edit</ui> (eigene Beiträge)</td><td>Nur Administratoren</td></tr>
+    <tr><td><ui>Can delete</ui> (eigene Beiträge)</td><td>Nur Administratoren</td></tr>
+    <tr><td><ui>Can moderate</ui> (die Kategorie)</td><td>Nur Administratoren</td></tr>
+  </tbody>
+</table>
+<p>Ein Inhaltstyp nutzt nur <ui>Can create</ui>. Zusammen mit <ui>Can view</ui> entscheidet dieses Recht, in welchen Kategorien ein Besucher einen Beitrag hinzufügen darf. Die anderen vier Rechte haben für einen Inhaltstyp keine Wirkung.</p>
+<p>Die Liste der Moderatoren enthält nur Sondergruppen und den Administrator.</p>
+
+<h2>Unterkategorien</h2>
+<p>Der Reiter <ui>Subcategory</ui> hat dasselbe Formular mit einem zusätzlichen Feld, <ui>Category</ui>. Wählen Sie dort die übergeordnete Kategorie: eine Kategorie oder eine andere Unterkategorie. Die Auswahl stammt aus dem oben gewählten Modul, behalten Sie also im Formular dasselbe Modul.</p>
+<note kind="warn" title="Zuerst entscheiden: Kategorie oder Unterkategorie">Eine Kategorie der obersten Ebene kann nie zur Unterkategorie werden, und eine Unterkategorie nie zur Kategorie der obersten Ebene. Eine Unterkategorie lässt sich in <ui>Full editing</ui> mit allen Themen und Beiträgen unter eine andere Kategorie verschieben.</note>
+
+<h2>Eine Kategorie bearbeiten</h2>
+<p>Öffnen Sie <ui>Full editing</ui> in der Liste, oder wählen Sie eine Kategorie auf dem Reiter <ui>Edit</ui>. Das Formular ist dasselbe wie für eine neue Kategorie. Ein leeres Feld <ui>Address</ui> behält die aktuelle Adresse. Der Hinweis unter dem Feld zeigt den vollständigen Pfad.</p>
+<p>Eine Kategorie lässt sich nicht unter sich selbst oder unter eine ihrer eigenen Unterkategorien stellen. Das Panel antwortet dann <ui>The category cannot be placed under itself or one of its subcategories, nothing was written.</ui></p>

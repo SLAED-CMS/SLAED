@@ -1,0 +1,71 @@
+<!--
+title: Sitemap
+nav: Sitemap
+head: SLAED CMS Sitemap: sitemap.xml, robots.txt und Sitemap-Seite
+description: Erstellen Sie die sitemap.xml einer SLAED CMS Website für Google und Bing: Inhalt, Aktualisierung, Priorität, Datumsangaben, XSL-Ansicht und Sitemap-Seite.
+summary: Die sitemap.xml für Suchmaschinen, ihr Zeitplan und Inhalt, die XSL-Ansicht und die Sitemap-Seite für Besucher.
+lead: Die Sitemap sagt Suchmaschinen, welche Seiten Ihre Website hat. SLAED CMS erstellt die sitemap.xml selbst, trägt ihre Adresse in die robots.txt ein und kann Besuchern auch eine Sitemap-Seite zeigen.
+icon: diagram-3
+keys: sitemap.xml, xml sitemap, XML-Sitemap, google search console, bing webmaster, robots.txt, Indexierung, seo, lastmod, changefreq, Seitenübersicht
+-->
+<h2>Wie die Sitemap entsteht</h2>
+<p>Der Scheduler-Job <code>sitemap</code> erstellt die Sitemap nach der Installation alle 24 Stunden. Ein Durchlauf:</p>
+<ul>
+  <li>schreibt <code>sitemap.xml</code> in das Wurzelverzeichnis der Website;</li>
+  <li>schreibt die Zeile <code>Sitemap:</code> mit ihrer Adresse in <code>robots.txt</code>;</li>
+  <li>bereitet die Daten der Sitemap-Seite für Besucher vor.</li>
+</ul>
+<sample lang="text">Sitemap: https://example.com/sitemap.xml</sample>
+<p><ui>Update</ui> auf dem Reiter <ui>Home</ui> erstellt die Sitemap sofort. Der Reiter zeigt die Adresse der Sitemap für Suchmaschinen, jede Sitemap-Datei mit Datum, Größe und Links sowie eine Vorschau des Codes.</p>
+<note kind="tip" title="Suchmaschinen informieren">Tragen Sie die Adresse der Sitemap einmal in der Google Search Console und in den Bing Webmaster Tools ein. Danach kommen die Suchmaschinen von selbst darauf zurück.</note>
+<p>Eine Sitemap-Datei enthält bis zu 50.000 Adressen. Eine größere Website erhält <code>sitemap-1.xml</code>, <code>sitemap-2.xml</code> und so weiter, und <code>sitemap.xml</code> wird ihr Index.</p>
+<h3>Wenn die Sitemap nicht entsteht</h3>
+<table>
+  <thead><tr><th>Meldung</th><th>Ursache</th></tr></thead>
+  <tbody>
+    <tr><td><code>Scheduler is disabled</code></td><td>Der Scheduler ist ausgeschaltet.</td></tr>
+    <tr><td><code>Job is already running</code></td><td>Der Job läuft gerade.</td></tr>
+    <tr><td><code>Sitemap has no modules selected, the existing map was left untouched</code></td><td>Kein Modul und kein Inhaltstyp ist markiert.</td></tr>
+    <tr><td><code>Sitemap generation failed</code></td><td>Der Durchlauf brach ab. Die Ursache steht im Protokoll der Website.</td></tr>
+  </tbody>
+</table>
+
+<h2>Was in die Sitemap kommt</h2>
+<p>Das Fenster <ui>Contents</ui> in <ui>Preferences</ui> wählt die Module und die Inhaltstypen. Ein Inhaltstyp kommt hinein, wenn <b>Sitemap</b> auf seinem Reiter <a href="/content.html#the-tabs-of-a-type">Integrationen</a> markiert ist.</p>
+<ul>
+  <li>Das Forum liefert die für Gäste offenen Themen, die Umfragen ihre Seiten, das Modul <code>account</code> die Profile der Benutzer.</li>
+  <li>Vier Schalter wählen die Arten von Links: Startseite, Module, Kategorien und Veröffentlichungen.</li>
+  <li>Nur Module, die allen Besuchern offenstehen, kommen hinein. Für Gäste geschlossene Kategorien bleiben draußen.</li>
+</ul>
+<h3>Hinweise für Suchmaschinen</h3>
+<p>Jede Art von Link kann drei optionale Hinweise tragen:</p>
+<table>
+  <thead><tr><th>Fenster</th><th>Hinweis</th><th>Nach der Installation</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Update frequency</ui></td><td>Wie oft sich die Seite ändert</td><td>Startseite immer, Module täglich, Kategorien wöchentlich, Veröffentlichungen monatlich</td></tr>
+    <tr><td><ui>Priority</ui></td><td>Wie wichtig die Seite ist, von 0,1 bis 1,0</td><td>nicht geschrieben</td></tr>
+    <tr><td><ui>Modification date</ui></td><td>Das Datum der letzten Änderung</td><td>geschrieben</td></tr>
+  </tbody>
+</table>
+<p>Das Datum einer Veröffentlichung ist ihr eigenes Datum. Andere Links erhalten den Tag des Durchlaufs.</p>
+
+<h2>Die Sitemap-Datei</h2>
+<table>
+  <thead><tr><th>Einstellung</th><th>Nach der Installation</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Generate and update the map file automatically?</ui></td><td>Ja. Bei „Nein“ erstellt nur <ui>Update</ui> die Sitemap.</td></tr>
+    <tr><td><ui>Interval between updates of the map file, in hours</ui></td><td>24</td></tr>
+    <tr><td><ui>Use the XSL design template for the map file?</ui></td><td>Ja</td></tr>
+    <tr><td><ui>Create a plain site map to view on the site?</ui></td><td>Ja</td></tr>
+    <tr><td><ui>Pages of a category in the map on the website</ui></td><td>5</td></tr>
+  </tbody>
+</table>
+<p>Das XSL-Template macht <code>sitemap.xml</code> für einen Menschen lesbar, der sie im Browser öffnet. Crawler ignorieren es. Ein Administrator mit vollem Zugriff bearbeitet es auf dem Reiter <ui>Template</ui> und klickt dann auf <ui>Update</ui>.</p>
+
+<h2>Die Sitemap-Seite für Besucher</h2>
+<p>Das Modul „Sitemap“ zeigt die Teile der Website in Fenstern, mit ihren Kategorien und den neuesten Seiten. Schalten Sie das Modul unter <a href="/modules.html">Module</a> ein.</p>
+<ul>
+  <li>Eine Kategorie öffnet sich mit einem Klick. <ui>More</ui> lädt 50 weitere Seiten.</li>
+  <li><ui>Expand</ui> und <ui>Collapse</ui> öffnen und schließen alle Kategorien.</li>
+  <li>Das Suchfeld lässt nur stehen, was zum eingegebenen Text passt.</li>
+</ul>

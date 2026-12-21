@@ -1,0 +1,67 @@
+<!--
+title: Sicherheitsrichtlinie
+nav: Sicherheitsrichtlinie
+head: Sicherheitsrichtlinie von SLAED CMS: Schwachstelle melden
+description: Wie Sie eine Sicherheitslücke in SLAED CMS vertraulich melden, was Sie mitsenden, welche Versionen Korrekturen erhalten und was als Sicherheitsproblem gilt.
+summary: Unterstützte Versionen, wie Sie eine Schwachstelle vertraulich melden und was als Schwachstelle gilt.
+lead: Sie haben eine Sicherheitslücke in SLAED CMS gefunden? Melden Sie sie vertraulich, damit sie behoben werden kann, bevor jemand sie gegen eine Website einsetzt.
+icon: patch-check
+keys: sicherheitsrichtlinie, schwachstelle melden, sicherheitslücke melden, responsible disclosure, sicherheitshinweis, sicherheitsupdate, unterstützte versionen, cms sicherheitslücke
+-->
+<h2>Unterstützte Versionen</h2>
+<table>
+  <thead><tr><th>Version</th><th>Sicherheitskorrekturen</th><th>PHP</th></tr></thead>
+  <tbody>
+    <tr><td>8.0.x</td><td>Ja</td><td>8.4 oder neuer</td></tr>
+    <tr><td>Ältere Versionen</td><td>Nein</td><td>—</td></tr>
+  </tbody>
+</table>
+<p>Eine Korrektur erscheint als neue Version. Installieren Sie sie im Panel, wie unter <a href="/upgrade.html">Updates</a> beschrieben.</p>
+
+<h2>Eine Schwachstelle melden</h2>
+<p>Senden Sie die Meldung vertraulich, auf einem von zwei Wegen:</p>
+<ul>
+  <li>Über GitHub mit <a href="https://github.com/SLAED-CMS/SLAED/security/advisories/new">Report a vulnerability</a>. Nur die Maintainer sehen die Meldung.</li>
+  <li>Eine E-Mail an <a href="mailto:info@slaed.net">info@slaed.net</a> mit dem Betreff <code>[SECURITY] A short description</code>.</li>
+</ul>
+<note kind="danger" title="Bis zur Korrektur vertraulich">Veröffentlichen Sie eine offene Schwachstelle nie in Discussions, in einem Issue oder in sozialen Medien. Warten Sie, bis eine Version mit der Korrektur erschienen ist.</note>
+<h3>Was Sie mitsenden</h3>
+<ol>
+  <li>Worin das Problem besteht.</li>
+  <li>Die Schritte, um es nachzustellen.</li>
+  <li>Die betroffenen Versionen.</li>
+  <li>Was ein Angreifer damit anrichten könnte.</li>
+  <li>Einen Proof of Concept, wenn er sich gefahrlos teilen lässt.</li>
+</ol>
+<p>Jede Meldung wird gelesen. Eine feste Frist für die Antwort gibt es nicht.</p>
+
+<h2>Was zählt</h2>
+<h3>Ein Sicherheitsproblem</h3>
+<ul>
+  <li>SQL-Injection</li>
+  <li>Cross-Site-Scripting (XSS)</li>
+  <li>Ein Weg, den Schutz von Formularen zu umgehen (CSRF)</li>
+  <li>Code auf dem Server ausführen</li>
+  <li>Anmelden ohne das richtige Passwort</li>
+  <li>Mehr Rechte erlangen, als das Konto hat</li>
+  <li>Private Daten lesen</li>
+  <li>Auf Dateien außerhalb der erlaubten Ordner zugreifen</li>
+</ul>
+<h3>Kein Sicherheitsproblem</h3>
+<ul>
+  <li>Social Engineering</li>
+  <li>Spam</li>
+  <li>Ein Problem in Software, die nicht zu SLAED CMS gehört, etwa ein Modul eines anderen Autors oder der Webserver</li>
+</ul>
+
+<h2>Schützen Sie Ihre Website</h2>
+<ul>
+  <li>Starten Sie den Installer direkt nach dem Upload. Bis er fertig ist, kann jeder, der ihn öffnet, die Website installieren.</li>
+  <li>Machen Sie nur den Ordner <code>public/</code> aus dem Netz erreichbar, wie unter <a href="/web-server.html">Webserver</a> gezeigt.</li>
+  <li>Verwenden Sie starke Passwörter für die Administratoren und die Datenbank.</li>
+  <li>Installieren Sie neue Versionen und halten Sie PHP aktuell.</li>
+  <li>Lesen Sie ab und zu die <a href="/logs.html">Protokolle</a> und prüfen Sie die Liste der <a href="/administrators.html">Administratoren</a>.</li>
+  <li>Führen Sie nach jeder Auffälligkeit <a href="/upgrade.html#compare-files">Dateien abgleichen</a> aus. Eine PHP-Datei, die in keiner Version vorkommt, ist das erste Zeichen eines Einbruchs.</li>
+  <li>Bewahren Sie Backups der Datenbank und der Dateien auf. Siehe <a href="/scheduler.html#database-backups">Datenbank-Backups</a>.</li>
+</ul>
+<p>Welchen Schutz die Website ohne Einstellungen bietet und mit welchen Schaltern Sie ihn steuern, steht unter <a href="/security.html">Sicherheit</a>. Entwickler finden die Regeln für sicheren Code unter <a href="/security-api.html">Sicherheits-API</a>.</p>

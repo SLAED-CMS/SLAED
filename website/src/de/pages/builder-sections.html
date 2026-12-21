@@ -1,0 +1,118 @@
+<!--
+title: Abschnitte des Baukastens
+nav: Baukasten-Abschnitte
+head: SLAED CMS Baukasten: Abschnittstypen, Daten, Templates
+description: Ein Abschnitt im Website-Baukasten von SLAED CMS: sein Typ, die Daten seines Templates, sein Rahmen und die Frames, die erst per Klick laden.
+summary: Die Typen der Abschnitte, die Daten ihrer Templates, der Datenlieferant eines Moduls und die Frames, die per Klick laden.
+lead: Ein Abschnitt des Website-Baukastens ist ein Typ mit einer Beschreibung und einem Template. Ein Modul kann einen Datenlieferanten hinzufügen. Diese Seite verfolgt einen Abschnitt von seinen Dateien bis zum HTML der Seite.
+icon: hdd-stack
+keys: Baukasten Abschnitt, Website-Baukasten, Page Builder, Abschnittstyp, Abschnitt Template, json Beschreibung, Datenlieferant, youtube nocookie, openstreetmap einbetten, Laden per Klick
+-->
+<h2>Woher ein Typ kommt</h2>
+<table>
+  <thead><tr><th>Ordner</th><th>Dateien</th></tr></thead>
+  <tbody>
+    <tr><td><code>public/templates/&lt;theme&gt;/sections/</code></td><td><code>&lt;type&gt;.json</code>, die Beschreibung, und <code>&lt;type&gt;.html</code>, das Template</td></tr>
+    <tr><td><code>modules/&lt;name&gt;/sections/</code></td><td>Dieselben zwei und <code>&lt;type&gt;.php</code>, der Datenlieferant</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Die Bibliothek liest zuerst das aktive Theme, dann die Module in der Reihenfolge ihrer Namen. Ein Typ gehört dem ersten Ordner, der ihn beschreibt.</li>
+  <li>Das Template des Themes hat Vorrang vor dem Template eines Moduls. Ein Typ ganz ohne Template erscheint nicht auf der Seite.</li>
+  <li>Der Name eines Typs beginnt mit einem lateinischen Kleinbuchstaben. Danach folgen Buchstaben, Ziffern und Bindestriche, insgesamt bis zu 40 Zeichen. Der Name <code>module</code> gehört zum Kern: Das ist <ui>Module content</ui>.</li>
+  <li>Aurora beschreibt 17 Typen. Das Modul „Inhalte“ bringt <code>feed</code> und <code>item</code> mit, das Modul „Präsentation“ <code>sites</code>.</li>
+</ul>
+<p>Die Schlüssel einer Beschreibung, etwa <code>group</code>, <code>frame</code>, <code>fields</code> und <code>make</code>, stehen unter <a href="/custom-themes.html#sections-of-the-site-builder">Eigene Themes</a>.</p>
+
+<h2>Felder</h2>
+<p>Ein Feld hat <code>key</code>, <code>label</code> und <code>type</code>. Diese Schlüssel sind optional:</p>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>tab</code></td><td><code>look</code> setzt das Feld auf den Reiter <ui>Look</ui>. Ohne den Schlüssel steht das Feld auf <ui>Content</ui>.</td></tr>
+    <tr><td><code>show</code></td><td>Das Bedienelement: <code>switch</code> für ein <code>bool</code>, <code>seg</code> für ein <code>select</code> mit wenigen Werten, <code>range</code> für ein <code>int</code></td></tr>
+    <tr><td><code>options</code></td><td>Die Werte eines <code>select</code> und ihre Beschriftungen</td></tr>
+    <tr><td><code>min</code>, <code>max</code></td><td>Die Grenzen eines <code>int</code></td></tr>
+    <tr><td><code>when</code></td><td><code>["pic", "1"]</code> zeigt das Feld nur, solange das Feld <code>pic</code> den Wert <code>1</code> hat</td></tr>
+    <tr><td><code>for</code></td><td>An der Adresse einer Schaltfläche der Schlüssel ihrer Beschriftung. Der Baukasten warnt vor einer Schaltfläche, die nirgendwohin führt.</td></tr>
+    <tr><td><code>tel</code></td><td><code>true</code> bei einer Telefonnummer</td></tr>
+  </tbody>
+</table>
+<p>Die Beschriftungen sind Konstanten des Panels. Ein Theme nimmt die aus <code>admin/lang/</code>, ein Modul definiert eigene in <code>modules/&lt;name&gt;/admin/lang/</code>.</p>
+
+<h2>Die Daten eines Templates</h2>
+<p>Ein Feld übergibt dem Template einen Schlüssel mit seinem Namen. Der Wert durchläuft die Prüfung seines Typs, und ein Wert, der sie nicht besteht, wird als fehlend ausgegeben. Manche Typen liefern mehr:</p>
+<table>
+  <thead><tr><th>Typ</th><th>Schlüssel im Template</th></tr></thead>
+  <tbody>
+    <tr><td><code>markdown</code></td><td><code>&lt;key&gt;_html</code>, der aus Markdown gerenderte Text</td></tr>
+    <tr><td><code>code</code></td><td><code>&lt;key&gt;_html</code>, der Code unverändert</td></tr>
+    <tr><td><code>select</code></td><td><code>&lt;key&gt;</code> sowie <code>&lt;key&gt;_&lt;value&gt;</code>, das für den gewählten Wert wahr ist</td></tr>
+    <tr><td><code>url</code></td><td><code>&lt;key&gt;</code> sowie <code>&lt;key&gt;_ext</code> für eine Adresse mit <code>http://</code> oder <code>https://</code></td></tr>
+    <tr><td><code>file</code></td><td><code>&lt;key&gt;</code>, die Adresse eines Bildes aus <code>uploads/</code></td></tr>
+    <tr><td><code>focus</code></td><td><code>&lt;key&gt;</code>, der Punkt, den ein Zuschnitt des Bildes behält, standardmäßig <code>center</code></td></tr>
+    <tr><td><code>video</code></td><td><code>&lt;key&gt;_frame</code> für eine YouTube-Adresse, <code>&lt;key&gt;_file</code> für eine MP4- oder WebM-Datei aus <code>uploads/</code></td></tr>
+    <tr><td><code>point</code></td><td><code>&lt;key&gt;_frame</code>, eine Karte von OpenStreetMap rund um den Punkt</td></tr>
+    <tr><td><code>page</code></td><td><code>&lt;key&gt;_frame</code> und <code>&lt;key&gt;_host</code> für eine Adresse mit <code>https://</code></td></tr>
+    <tr><td><code>nodetype</code></td><td><code>&lt;key&gt;</code>, eine Liste mit Namen von Inhaltstypen</td></tr>
+    <tr><td><code>noderef</code></td><td><code>&lt;key&gt;</code>, die Nummer eines Beitrags</td></tr>
+    <tr><td><code>blockref</code></td><td><code>&lt;key&gt;</code>, die Nummer eines Blocks, und <code>&lt;key&gt;_html</code>, der Block selbst</td></tr>
+    <tr><td>Jedes Feld mit <code>tel</code></td><td>Zusätzlich <code>&lt;key&gt;_tel</code>, ein Link <code>tel:</code> aus seinen Ziffern</td></tr>
+  </tbody>
+</table>
+<p>Jedes Template erhält außerdem diese Schlüssel:</p>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>items</code></td><td>Die Liste der Beschreibung, jeder Eintrag mit seinen Feldern, <code>order_num</code> zweistellig und <code>is_first</code></td></tr>
+    <tr><td><code>parts</code></td><td>Die Werte der Teile des Themes, etwa die Adresse oder das Telefon der Kontakte</td></tr>
+    <tr><td><code>is_build</code></td><td>Wahr, solange die Seite im Baukasten geöffnet ist</td></tr>
+    <tr><td><code>is_first</code></td><td>Wahr für den ersten Abschnitt oben auf einer Seite. Sein Bild darf zuerst laden.</td></tr>
+  </tbody>
+</table>
+
+<h2>Der Datenlieferant eines Moduls</h2>
+<p>Ein Abschnitt eines Moduls kann Daten lesen, die nicht in den Feldern stehen, etwa die neuesten Beiträge. <code>sections/&lt;type&gt;.php</code> gibt eine Funktion zurück:</p>
+<sample lang="php"><?php
+if (!defined('FUNC_FILE')) die('Illegal file access');
+
+return static function (array $sec): array {
+    $limit = min(8, max(2, intval($sec['count'] ?? 4)));
+    return ['rows' => getEventRows($limit)];
+};</sample>
+<ul>
+  <li><code>$sec</code> enthält die gespeicherten Werte des Abschnitts unverändert. Prüfen Sie jeden Wert vor der Verwendung.</li>
+  <li>Die zurückgegebenen Schlüssel ersetzen die gleichnamigen Schlüssel der Felder.</li>
+  <li>Der Kern liest die Datei pro Anfrage einmal für ihren Typ. Hier steht <code>getEventRows()</code> für eine Funktion Ihres Moduls.</li>
+  <li>Ein Theme hat keinen Datenlieferanten. Seine Abschnitte erhalten nur die Werte ihrer Felder.</li>
+</ul>
+
+<h2>Der Rahmen</h2>
+<p>Ein Abschnitt kommt im Rahmen <code>fragments/section.html</code> des Themes in die Seite.</p>
+<ul>
+  <li>Mit <code>"frame": true</code> zeichnet der Rahmen einen Kopf mit der Nummer des Abschnitts, seinem Symbol, seinem Titel und seiner Einleitung.</li>
+  <li>Der <ui>Anchor</ui> wird zur <code>id</code> des Rahmens. <ui>On a phone</ui> und <ui>On a desktop</ui> verbergen ihn auf einer Art von Bildschirm.</li>
+  <li>Ein Abschnitt, dessen Template nichts ausgibt, erhält keinen Rahmen und keine Nummer.</li>
+  <li><ui>Module content</ui> hat auf der Website keinen Rahmen. Die Ausgabe des Moduls erscheint unverändert.</li>
+</ul>
+
+<h2>Frames, die per Klick laden</h2>
+<p>Die Abschnitte <ui>Video</ui>, <ui>Map and contacts</ui> und <ui>Embed</ui> zeigen zuerst ein Bild oder ein Symbol und die Schaltfläche <ui>Show</ui>. Der Frame des fremden Servers wartet in einem <code>&lt;template&gt;</code>:</p>
+<sample lang="html"><div class="sl-sec-load" data-sl-sec-load>
+  <button type="button" class="sl-but">{{ _SHOW }}</button>
+  <template><iframe src="{{ point_frame }}" title="{{ title }}"></iframe></template>
+</div></sample>
+<ul>
+  <li>Vor dem Klick fragt der Browser keinen fremden Server an. YouTube öffnet im erweiterten Datenschutzmodus auf <code>youtube-nocookie.com</code> und startet sofort.</li>
+  <li>Die Wahl wird nicht gespeichert, beim nächsten Besuch ist also wieder ein Klick nötig.</li>
+  <li>Eine Videodatei aus <code>uploads/</code> wird von der Website selbst abgespielt und braucht keinen Klick.</li>
+  <li>Das Skript des Kerns sucht das Element mit <code>data-sl-sec-load</code> und darin die Schaltfläche und das <code>&lt;template&gt;</code> als direkte Kinder. Ein eigenes Theme behält alle drei bei.</li>
+</ul>
+
+<h2>Weiterlesen</h2>
+<cards>
+  <card href="/site-builder.html">Abschnitte im Panel auf Seiten platzieren.</card>
+  <card href="/custom-themes.html">Die Beschreibung eines Abschnitts und ein eigenes Theme.</card>
+  <card href="/creating-modules.html">Ein eigenes Modul mit seinen Abschnitten.</card>
+  <card href="/block-development.html">Ein Block als Datei für die Zonen des Themes.</card>
+</cards>

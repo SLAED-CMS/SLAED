@@ -1,0 +1,126 @@
+<!--
+title: Website umziehen oder wiederherstellen
+nav: Website umziehen
+head: SLAED CMS Website umziehen: neuer Server oder neue Domain
+description: Umzug einer SLAED CMS Website auf einen neuen Server oder eine neue Domain: was Sie kopieren, welche zwei Dateien Sie ändern, Testkopie und Wiederherstellung.
+summary: Was Sie kopieren, ein neuer Server, eine neue Domain, eine Testkopie und eine aus einem Backup wiederhergestellte Website.
+lead: Eine SLAED-Website besteht aus einem Ordner und einer Datenbank. Kopieren Sie beides, nennen Sie der Website ihre neue Datenbank und ihre neue Adresse, und sie läuft wieder.
+icon: truck
+keys: Umzug, Migration, Website umziehen, Übertragung, Domain ändern, neue Domain, neues Hosting, Hoster wechseln, Klon, staging, Testkopie, Website wiederherstellen, Backup der Dateien, config/db.php, homeurl
+-->
+<h2>Woraus eine Website besteht</h2>
+<table>
+  <thead><tr><th>Teil</th><th>Inhalt</th></tr></thead>
+  <tbody>
+    <tr><td>Die Datenbank</td><td>Konten, Beiträge, Kommentare, das Forum, Blöcke und Nachrichten</td></tr>
+    <tr><td><code>config/</code></td><td>Die Einstellungen, das Passwort der Datenbank und der geheime Schlüssel der Website</td></tr>
+    <tr><td><code>uploads/</code></td><td>Jede Datei, die Benutzer und Administratoren hochgeladen haben</td></tr>
+    <tr><td><code>storage/</code></td><td>Backups der Datenbank, Protokolle, Statistiken, Entwurf und Verlauf des Website-Baukastens und die GeoIP-Datenbanken</td></tr>
+    <tr><td><code>public/</code></td><td>Das Panel unter seinem eigenen Namen, Ihre Themes, <code>.htaccess</code> und <code>robots.txt</code></td></tr>
+    <tr><td>Die übrigen Ordner</td><td>Der Code des Systems, Ihre eigenen Module und Blöcke</td></tr>
+  </tbody>
+</table>
+<p>Am einfachsten kopieren Sie den ganzen Ordner des Projekts. Nur <code>storage/cache/</code> darf zurückbleiben, weil die Website ihn neu aufbaut.</p>
+<note kind="warn" title="Der Scheduler sichert nur die Datenbank">Der Job <code>dbbackup</code> kopiert keine Dateien. Kopieren Sie den Ordner selbst oder nutzen Sie die Backups Ihres Hostings.</note>
+
+<h2>Auf einen anderen Server umziehen</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Den neuen Server vorbereiten</h3>
+    <p>Prüfen Sie die <a href="/requirements.html">Anforderungen</a>, setzen Sie das <a href="/web-server.html">Document Root (Stammverzeichnis der Website)</a> und legen Sie eine leere Datenbank mit dem Zeichensatz <code>utf8mb4</code> an.</p>
+  </li>
+  <li>
+    <h3>Die alte Website schließen</h3>
+    <p>Schalten Sie <ui>Close the site for maintenance?</ui> in <ui>Preferences › General</ui> ein. So schreibt niemand auf die Website, während Sie sie kopieren. Die Einstellung zieht mit den Dateien um, deshalb bleibt die neue Website geschlossen, bis Sie sie öffnen.</p>
+  </li>
+  <li>
+    <h3>Die Datenbank kopieren</h3>
+    <p>Exportieren Sie sie mit phpMyAdmin oder auf der Kommandozeile. Sie können auch auf <ui>Run</ui> beim Job <b>Database backup</b> im <a href="/scheduler.html#database-backups">Scheduler</a> klicken und die Datei aus <code>storage/backup/</code> nehmen.</p>
+    <sample lang="bash">
+# On the old server
+mysqldump --single-transaction --default-character-set=utf8mb4 -u USER -p DATABASE > site.sql
+
+# On the new server, into the empty database
+mysql --default-character-set=utf8mb4 -u USER -p DATABASE < site.sql
+    </sample>
+  </li>
+  <li>
+    <h3>Die Dateien kopieren</h3>
+    <p>Nehmen Sie den ganzen Ordner des Projekts. Dateien wie <code>.htaccess</code> beginnen mit einem Punkt, und manche FTP-Programme verbergen sie. Schalten Sie zuerst die Anzeige versteckter Dateien ein.</p>
+  </li>
+  <li>
+    <h3>Der Website ihre neue Datenbank nennen</h3>
+    <p>Öffnen Sie <code>config/db.php</code> auf dem neuen Server und ändern Sie vier Zeilen. Das Präfix und die übrigen Zeilen bleiben, wie sie sind.</p>
+    <sample lang="php">
+'host' => 'localhost',
+'uname' => 'new_user',
+'pass' => 'new_password',
+'name' => 'new_database',
+    </sample>
+  </li>
+  <li>
+    <h3><code>config/local.php</code> löschen</h3>
+    <p>Diese Datei ist eine <a href="/architecture.html#settings">kompilierte Kopie der Einstellungen</a> und enthält noch die alte Datenbank. Die Website baut sie bei der nächsten Anfrage neu.</p>
+  </li>
+  <li>
+    <h3>PHP schreiben lassen</h3>
+    <p>PHP muss in <code>config/</code>, <code>storage/</code> und <code>uploads/</code> Dateien anlegen können. Siehe <a href="/web-server.html#permissions">Dateirechte</a>.</p>
+  </li>
+  <li>
+    <h3>Die neue Website öffnen</h3>
+    <p>Richten Sie die Domain auf den neuen Server. Nutzt die Website HTTPS, muss auch ihr Zertifikat dort sein. Melden Sie sich unter derselben Adresse wie zuvor im Panel an, sehen Sie sich um und schalten Sie <ui>Close the site for maintenance?</ui> aus.</p>
+  </li>
+</ol>
+<p>Richten Sie danach drei Dinge ein, die nicht mit den Dateien umziehen:</p>
+<ul>
+  <li><b>Cron.</b> Tragen Sie die <a href="/scheduler.html#set-up-a-real-cron">Zeile des Schedulers</a> auf dem neuen Server ein und entfernen Sie sie auf dem alten.</li>
+  <li><b>Mail.</b> Senden Sie eine <a href="/mail.html#test-it">Test-E-Mail</a>. Ein neuer Server verschickt Mails womöglich auf andere Weise.</li>
+  <li><b>Ordnerschutz.</b> Öffnen Sie <code>/config/db.php</code> im Browser. Sie müssen die Seite „Nicht gefunden“ sehen. <a href="/web-server.html#check-the-result">Ergebnis prüfen</a></li>
+</ul>
+
+<h2 id="domain">Die Domain wechseln</h2>
+<p>Die Website kennt ihre Adresse aus dem Feld <ui>Site URL</ui> in <ui>Preferences › General</ui>. In den Dateien ist es die Zeile <code>homeurl</code> von <code>config/global.php</code>. Die Adresse steht in E-Mails, in der Sitemap und in kanonischen Links, und sie entscheidet, welche Cookies ein Browser behält.</p>
+<p>Solange die alte Domain die Website noch öffnet, ändern Sie das Feld im Panel und speichern. Öffnen Sie dann die Website unter der neuen Domain und melden Sie sich erneut an.</p>
+<p>Öffnet nur noch die neue Domain die Website, ändern Sie die Zeile auf dem Server:</p>
+<sample lang="php">
+'homeurl' => 'https://new.example.com',
+</sample>
+<p>Schreiben Sie die Adresse mit Schema und ohne Schrägstrich am Ende. Löschen Sie dann <code>config/local.php</code>.</p>
+<note kind="danger" title="Lassen Sie die alte Adresse nicht stehen">Mitglieder können nicht angemeldet bleiben, weil ein Browser das Cookie einer anderen Domain ablehnt. Steht <code>https</code> in der Adresse und wird die Website über <code>http</code> geöffnet, vergisst auch das Panel Sie. Ist <ui>Single site domain (redirect www to main)?</ui> eingeschaltet, schickt die Website alle auf die alte Domain.</note>
+<h3>Texte, die die alte Adresse behalten</h3>
+<table>
+  <thead><tr><th>Wo</th><th>Was zu ändern ist</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Mail › Transport</ui></td><td>Die Signatur in <ui>Main mail template</ui></td></tr>
+    <tr><td><a href="/feedback.html">Kontaktaufnahme</a></td><td>Der Text <ui>Contact information</ui></td></tr>
+    <tr><td><ui>Site builder › Theme</ui></td><td>Das Feld <ui>Site</ui> des Teils <ui>Contacts</ui></td></tr>
+    <tr><td>Google und Microsoft</td><td>Die <a href="/security.html#sign-in-with-google-and-microsoft">Rücksprungadresse</a> der Anmeldung in ihren Konsolen</td></tr>
+    <tr><td><code>robots.txt</code> und <code>sitemap.xml</code></td><td>Klicken Sie auf <ui>Run</ui> beim Job <b>Sitemap</b> des Schedulers. Er schreibt die neue Adresse in beide Dateien.</td></tr>
+    <tr><td>Beiträge und Blöcke</td><td>Links, die mit der vollen alten Adresse eingegeben wurden</td></tr>
+  </tbody>
+</table>
+<h3>Die alte Domain weiter betreiben</h3>
+<p>Lassen Sie die alte Domain dieselbe Website öffnen und schalten Sie <ui>Single site domain (redirect www to main)?</ui> in <ui>Preferences › SEO</ui> ein. Dann beantwortet die Website jede alte Adresse mit einer Weiterleitung 301 auf dieselbe Seite der neuen Domain. Suchmaschinen und Lesezeichen folgen ihr.</p>
+
+<h2>Eine Testkopie anlegen</h2>
+<p>Eine Kopie ist der sichere Ort, um ein Update, ein Theme oder ein Modul auszuprobieren. Geben Sie ihr eine eigene Adresse, einen eigenen Ordner und eine eigene Datenbank. Kopieren Sie die Website wie oben und ändern Sie <code>config/db.php</code> und <code>homeurl</code>.</p>
+<p>Ändern Sie dann zwei weitere Zeilen, bevor jemand die Kopie öffnet:</p>
+<ul>
+  <li><b>Keine E-Mails.</b> Schreiben Sie in <code>config/scheduler.php</code> den Wert <code>'active' => '0'</code> in die Jobs <code>maildrain</code> und <code>newsletter</code>. Sonst verschickt die Kopie die E-Mails, die in der Warteschlange der echten Website warten.</li>
+  <li><b>Keine Besucher.</b> Schreiben Sie in <code>config/global.php</code> den Wert <code>'close' => '1'</code>. Besucher und Suchmaschinen erhalten den Code 503, und Sie sehen die Kopie, nachdem Sie sich in ihrem Panel angemeldet haben.</li>
+</ul>
+<p>Löschen Sie <code>config/local.php</code> nach den Änderungen. Der Update-Dienst sieht die Kopie als eigene Website, weil ihre Adresse abweicht.</p>
+
+<h2>Eine Website wiederherstellen</h2>
+<table>
+  <thead><tr><th>Was passiert ist</th><th>Was zu tun ist</th></tr></thead>
+  <tbody>
+    <tr><td>Ein Update ist fehlgeschlagen</td><td>Führen Sie ein <a href="/upgrade.html#rollback">Rollback</a> aus. Die Website erledigt es selbst oder mit dem Rettungscode.</td></tr>
+    <tr><td>Daten wurden versehentlich gelöscht</td><td>Spielen Sie das letzte <a href="/scheduler.html#restore-a-backup">Backup der Datenbank</a> ein. Alles, was danach geschrieben wurde, geht verloren.</td></tr>
+    <tr><td>Dateien sind beschädigt oder fehlen</td><td>Entpacken Sie das Archiv derselben Version und laden Sie alles außer <code>config/</code> und <code>public/robots.txt</code> hoch. Folgen Sie dann für die Datei des Panels und den Installer der Anleitung <a href="/upgrade.html#update-by-hand">Update von Hand</a>.</td></tr>
+    <tr><td>Der ganze Server ist weg</td><td>Kopieren Sie Ihre Dateien und Ihre Datenbank wie oben beschrieben auf einen neuen Server.</td></tr>
+    <tr><td>Die Website wurde gehackt</td><td><a href="/upgrade.html#compare-files">Gleichen Sie die Dateien ab</a> und löschen Sie fremde PHP-Dateien. Ändern Sie die Passwörter der Administratoren und der Datenbank. Nutzen Sie dann <ui>Regenerate site secret key</ui> in <ui>Security</ui>.</td></tr>
+  </tbody>
+</table>
+<p>Dateien und Datenbank müssen dieselbe Version haben. Mit neueren Dateien antwortet die Website mit 503, bis Sie das Panel öffnen und auf <ui>Apply database steps</ui> klicken.</p>
+<p>Bewahren Sie mindestens eine Kopie der Datenbank, von <code>config/</code> und von <code>uploads/</code> außerhalb des Servers auf. Ein Backup auf derselben Festplatte geht zusammen mit der Website verloren.</p>

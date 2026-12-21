@@ -1,0 +1,112 @@
+<!--
+title: Sicherheits-API
+nav: Sicherheits-API
+head: Sicherheits-API von SLAED CMS: Tokens, Eingaben, Dateien
+description: Ein sicheres Modul für SLAED CMS: Formular-Tokens gegen CSRF, gefilterte Eingaben, maskierte Ausgabe, Rechteprüfung auf dem Server, Captcha und Uploads.
+summary: Formular-Tokens, gefilterte Eingaben, maskierte Ausgabe, Rechte, das Captcha und Uploads.
+lead: Der Kern übernimmt die schwierigen Teile der Sicherheit. Ein Modul bleibt sicher, wenn es sie jedes Mal aufruft: ein Token in jedem Formular, ein Filter für jeden Wert und eine Rechteprüfung in jedem Handler.
+icon: shield-check
+keys: csrf token, xss, sql injection, eingabevalidierung, ausgabe maskieren, escaping, sicherer datei-upload, captcha, zugriffskontrolle, sicheres php modul
+-->
+<h2>Sieben Regeln</h2>
+<ol>
+  <li>Lesen Sie die Anfrage nur über <code>getVar()</code>.</li>
+  <li>Übergeben Sie jeden Wert als Platzhalter an SQL.</li>
+  <li>Geben Sie Werte über Templates aus, die sie maskieren.</li>
+  <li>Ändern Sie Daten nur bei einem POST mit Token.</li>
+  <li>Prüfen Sie die Rechte des Besuchers in jedem Handler, auf dem Server.</li>
+  <li>Nehmen Sie Dateien nur über den Upload-Dienst des Kerns an.</li>
+  <li>Bewahren Sie Geheimnisse in <code>config/</code> auf, nie im Code eines Moduls.</li>
+</ol>
+
+<h2>Formular-Tokens</h2>
+<p>Ein Token beweist, dass ein Formular von Ihrer Website stammt und nicht von der Seite eines Angreifers. Jedes Formular, das Daten ändert, trägt eines im versteckten Feld <code>token</code>.</p>
+<table>
+  <thead><tr><th>Funktion</th><th>Verwendung</th></tr></thead>
+  <tbody>
+    <tr><td><code>getSiteToken('notes')</code></td><td>Das Token des Geltungsbereichs <code>notes</code> für das Formular</td></tr>
+    <tr><td><code>checkSitePost('notes')</code></td><td>Auf der Website: <code>true</code> nur für einen POST, dessen Body das richtige Token enthält</td></tr>
+    <tr><td><code>checkAdminPost('notes')</code></td><td>Im Panel: dasselbe, und die Aktion landet im Protokoll des Panels</td></tr>
+  </tbody>
+</table>
+<sample lang="html"><form method="post" action="{{ action }}">
+  <input type="hidden" name="op" value="save">
+  <input type="hidden" name="token" value="{{ token }}">
+  <input type="text" name="title" required>
+  <button type="submit">{{ _SAVE }}</button>
+</form></sample>
+<sample lang="php">function save(): void {
+    if (!checkSitePost('notes')) setError(403);
+    if (!is_user()) setError(403);
+    $title = getVar('post', 'title', 'title');
+    // write, then send the visitor on
+}</sample>
+<ul>
+  <li>Das Token hängt vom Geltungsbereich und von der Sitzung des Besuchers ab. Es gilt, solange die Sitzung besteht.</li>
+  <li>Nehmen Sie den Namen des Moduls als Geltungsbereich. Ein Token eines Geltungsbereichs besteht nie die Prüfung eines anderen.</li>
+  <li>Ein Link, der etwas löscht oder ändert, ist ein kleines Formular, nie eine GET-Adresse. <a href="/template-api.html#shared-pieces"><code>getTplEditMenu()</code></a> baut ein solches Formular.</li>
+  <li>Eine Anfrage von htmx trägt das Token ebenfalls im Body, aus dem versteckten Feld ihres Formulars.</li>
+</ul>
+
+<h2>Eingabe</h2>
+<p><code>getVar()</code> filtert jeden Wert nach seinem Typ. Die Typen stehen unter <a href="/core-functions.html#input">Kernfunktionen</a>.</p>
+<ul>
+  <li>Nehmen Sie den engsten Typ: <code>num</code> für eine ID, <code>var</code> für einen Schlüssel, <code>title</code> für einen Text.</li>
+  <li><code>raw</code> überspringt den Filter. Prüfen Sie einen solchen Wert selbst, bevor Sie ihn verwenden.</li>
+  <li>Ein Wert, der seinen Filter nicht besteht, wird zum Standardwert. Prüfen Sie darauf, bevor Sie schreiben.</li>
+</ul>
+<p>Der Kern durchsucht außerdem jeden Wert jeder Anfrage nach Mustern bekannter Angriffe, egal was das Modul liest. Ein Treffer hinterlässt eine Zeile in <code>hack.log</code>. Einige Muster, etwa <code>../</code> oder <code>&lt;script</code> in der Adresse, stoppen die Anfrage sofort. Was danach geschieht, legen Sie unter <a href="/security.html">Sicherheit</a> fest.</p>
+
+<h2>Ausgabe</h2>
+<ul>
+  <li><code>{{ value }}</code> in einem Template maskiert den Wert. Verwenden Sie es für alles, was ein Mensch eingegeben hat.</li>
+  <li>Ein formatierter Text wird als Quelltext gespeichert und vom Parser in HTML umgewandelt: <code>$prs-&gt;filterContent($body, true, 'notes')</code>. Der Parser maskiert, was er nicht kennt.</li>
+  <li>Die Tags <code>[usehtml]</code> und <code>[usephp]</code> wirken nur in einem Text, den ein Administrator mit vollem Zugriff geschrieben hat. Der Filter <code>title</code> entfernt sie aus den Texten aller anderen, und der Parser führt sie nur aus, wenn Sie <code>$trust</code> übergeben.</li>
+  <li>Auch einen Wert in einem Attribut oder einer URL maskiert das Template. Eine URL von einem Besucher läuft über den Typ <code>url</code>, der nur <code>http</code> und <code>https</code> annimmt.</li>
+</ul>
+
+<h2>Rechte</h2>
+<p>Blenden Sie eine Schaltfläche für alle aus, die sie nicht drücken dürfen, und prüfen Sie das Recht im Handler erneut. Eine versteckte Schaltfläche hält niemanden auf.</p>
+<sample lang="php">if (!is_moder('notes')) setError(403);</sample>
+<ul>
+  <li>Das Panel öffnet den Bereich eines Moduls nur für einen Administrator mit vollem Zugriff oder mit Rechten für dieses Modul.</li>
+  <li>Die Website hat keine solche Schranke: Jeder Handler der Seite prüft die Rechte, die er braucht.</li>
+  <li>Die Funktionen für Rechte stehen unter <a href="/core-functions.html#visitors-and-rights">Kernfunktionen</a>.</li>
+</ul>
+
+<h2>Das Captcha</h2>
+<p>Ein Formular für Gäste fragt das Captcha mit zwei Aufrufen ab:</p>
+<sample lang="php">// in the form
+'captcha_html' => getCaptcha('notes'),
+
+// in the handler
+if (checkCaptcha('notes')) setError(403);</sample>
+<ul>
+  <li><code>getCaptcha()</code> gibt eine leere Zeichenkette zurück, wenn kein Captcha nötig ist. Mitglieder bekommen hier nie eines.</li>
+  <li><code>checkCaptcha()</code> gibt <code>true</code> zurück, wenn die Anfrage stoppen muss.</li>
+  <li>Ein Formular eines Moduls folgt dem Schalter <ui>Protect comments and content forms</ui> unter <a href="/security.html#captcha">Sicherheit</a>.</li>
+</ul>
+
+<h2>Dateien von Besuchern</h2>
+<p>Nehmen Sie eine Datei nur über den Upload-Dienst an. Er prüft viel mehr als die Endung:</p>
+<sample lang="php">$rule = getUploadRuleData('notes');
+$res = getUploadService()->addUploadedFile($_FILES['file'] ?? [], $rule, 'notes', 'notes');
+if ($res['ok']) {
+    $path = $res['path'];
+} else {
+    $text = getUploadFailText((string)$res['error'], $rule);
+}</sample>
+<ul>
+  <li>Er akzeptiert nur die Endungen der Regel und nur Formate, die er prüfen kann. PHP, HTML, JavaScript und andere Formate, die ein Server oder ein Browser ausführen würde, lehnt er immer ab.</li>
+  <li>Er liest den Inhalt: Der echte Typ muss zur Endung passen, und die Struktur der Datei muss stimmen.</li>
+  <li>Er hält die Grenzen der Regel ein: Größe, Anzahl der Dateien, Kontingent und die Größe eines Bildes.</li>
+  <li>Er speichert die Datei unter einem neuen Namen mit einem zufälligen Teil, sodass ein Besucher nie den Namen wählt.</li>
+</ul>
+<p>Die Regel ist die Zeile des Moduls in <code>config/uploads.php</code>. Der Reiter <ui>Preferences</ui> des <a href="/file-manager.html#upload-rules">Datei-Managers</a> bearbeitet nur vorhandene Zeilen. Deshalb schreibt ein Modul seine eigene Zeile einmal selbst, so wie es einen Job des Schedulers anlegt.</p>
+
+<h2>Geheimnisse</h2>
+<ul>
+  <li><code>getSecret('notes')</code> gibt einen Schlüssel für einen Zweck zurück, abgeleitet vom Master-Secret der Website. Verwenden Sie ihn, um einen Wert zu signieren, etwa mit <code>hash_hmac()</code>.</li>
+  <li>Ein Schlüssel eines externen Dienstes gehört in die Einstellungen des Moduls, in <code>config/</code>, nie in seinen Code oder seine Templates.</li>
+  <li>Vergleichen Sie Tokens und Signaturen mit <code>hash_equals()</code>, nie mit <code>==</code>.</li>
+</ul>

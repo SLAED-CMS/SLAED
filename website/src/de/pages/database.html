@@ -1,0 +1,74 @@
+<!--
+title: Datenbank
+nav: Datenbank
+head: Datenbank in SLAED CMS: Tabellen prüfen, optimieren, SQL
+description: Pflegen Sie die Datenbank Ihrer Website im Panel von SLAED CMS: Tabellen prüfen und optimieren, SQL-Abfragen und ganze Dumps ohne phpMyAdmin ausführen.
+summary: Die Tabellen der Website, ihre Prüfung und Optimierung sowie SQL-Abfragen ohne phpMyAdmin.
+lead: Der Bereich Datenbank zeigt die Tabellen der Website, prüft und optimiert sie und führt SQL-Abfragen aus. Er ist für erfahrene Administratoren gedacht.
+icon: database
+keys: datenbank, mysql, mariadb, sql abfrage, tabelle optimieren, tabelle reparieren, tabelle prüfen, truncate, phpmyadmin alternative, tabellenpräfix
+access: full
+-->
+<note kind="danger" title="Zuerst ein Backup">Wenn Sie eine Tabelle leeren oder löschen oder eine Abfrage ausführen, lässt sich das nicht rückgängig machen. Legen Sie vorher ein Backup an. <a href="/scheduler.html#database-backups">Datenbank-Backups</a></note>
+
+<h2>Die Tabellen</h2>
+<p>Der Reiter <ui>Home</ui> listet alle Tabellen der Website auf einer Seite auf. Kacheln oben zeigen die Anzahl der <ui>Tables</ui>, die <ui>Rows</ui>, die <ui>Total size</ui> und den freien Platz.</p>
+<table>
+  <thead><tr><th>Spalte</th><th>Was sie zeigt</th></tr></thead>
+  <tbody>
+    <tr><td>Tabelle</td><td>Der Name mit dem Präfix der Website, etwa <code>slaed_users</code>.</td></tr>
+    <tr><td><ui>Type</ui></td><td>Die Speicher-Engine, meist InnoDB.</td></tr>
+    <tr><td><ui>Collation</ui></td><td>Die Kollation, etwa <code>utf8mb4_unicode_520_ci</code>.</td></tr>
+    <tr><td><ui>Rows</ui></td><td>Die genaue Anzahl der Zeilen, gezählt beim Öffnen des Reiters.</td></tr>
+    <tr><td><ui>Date</ui></td><td>Wann die Tabelle angelegt wurde.</td></tr>
+    <tr><td><ui>Size</ui></td><td>Der Platz für Daten und Indizes.</td></tr>
+    <tr><td><ui>Overhead</ui></td><td>Der freie Platz innerhalb der Tabelle. Rot bei MyISAM, wo er von gelöschten Zeilen übrig bleibt. InnoDB hält ihn für neue Zeilen frei.</td></tr>
+  </tbody>
+</table>
+<p>Das Menü einer Tabelle hat zwei Aktionen. Beide fragen vorher mit dem Namen der Tabelle nach:</p>
+<ul>
+  <li><ui>Clear</ui> entfernt alle Zeilen und behält die leere Tabelle.</li>
+  <li><ui>Deleting an object</ui> entfernt die Tabelle endgültig.</li>
+</ul>
+
+<h2>Wartung</h2>
+<p>Der Reiter <ui>Maintenance</ui> führt zwei Aktionen für alle Tabellen auf einmal aus. Schalten Sie eine oder beide ein und klicken Sie auf <ui>Perform action</ui>. Die Liste zeigt danach ein Ergebnis für jede Tabelle.</p>
+<ul>
+  <li><ui>Check</ui> liest jede Tabelle. Eine beschädigte MyISAM- oder Aria-Tabelle repariert die Prüfung sofort. Eine beschädigte InnoDB-Tabelle wird nur markiert, denn nur ein Backup stellt sie wieder her.</li>
+  <li><ui>Optimization</ui> baut die Tabellen neu auf und aktualisiert ihre Statistiken. Das Ergebnis zeigt den freigegebenen Platz.</li>
+</ul>
+<table>
+  <thead><tr><th>Ergebnis</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Sound</ui></td><td>Keine Schäden gefunden</td></tr>
+    <tr><td><ui>Repaired</ui></td><td>Eine beschädigte MyISAM- oder Aria-Tabelle wurde repariert</td></tr>
+    <tr><td><ui>Damaged</ui></td><td>Eine beschädigte InnoDB-Tabelle. Stellen Sie sie aus einem Backup wieder her.</td></tr>
+    <tr><td><b>−16 KB</b></td><td>Die Optimierung hat so viel Platz freigegeben</td></tr>
+    <tr><td><ui>Already optimized</ui></td><td>Die Tabelle ist nicht kleiner geworden</td></tr>
+  </tbody>
+</table>
+<note kind="tip" title="Wann optimieren">InnoDB-Tabellen brauchen keine regelmäßige Optimierung. Führen Sie sie nach großen Änderungen aus, etwa nach dem Löschen vieler Einträge. Eine Prüfung ist jederzeit gefahrlos.</note>
+
+<h2>SQL ausführen</h2>
+<p>Der Reiter <ui>Query</ui> führt SQL-Abfragen und ganze Dumps direkt im Panel aus. Vor der Ausführung ersetzt er vier Platzhalter durch die Werte Ihrer Website:</p>
+<table>
+  <thead><tr><th>Platzhalter</th><th>Wird zu</th></tr></thead>
+  <tbody>
+    <tr><td><code>{prefix}</code></td><td>Das Präfix der Tabellen</td></tr>
+    <tr><td><code>{engine}</code></td><td>Die Engine der Tabellen, etwa InnoDB</td></tr>
+    <tr><td><code>{charset}</code></td><td>Der Zeichensatz, etwa utf8mb4</td></tr>
+    <tr><td><code>{collate}</code></td><td>Die Kollation aus den Datenbankeinstellungen</td></tr>
+  </tbody>
+</table>
+<sample lang="sql">CREATE TABLE IF NOT EXISTS {prefix}_notes (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  note VARCHAR(255) NOT NULL
+) ENGINE={engine} DEFAULT CHARSET={charset} COLLATE={collate};</sample>
+<ul>
+  <li><ui>Parse check</ui> zeigt, wie sich der Text in Befehle aufteilt, und führt nichts aus.</li>
+  <li><ui>Perform action</ui> führt die Befehle der Reihe nach aus.</li>
+</ul>
+<p>Ein Befehl endet mit einem Semikolon. Der Reiter versteht Zeichenketten in Anführungszeichen, Kommentare und <code>DELIMITER</code>. Die Zeilen, die ein <code>SELECT</code> liefert, werden nicht angezeigt.</p>
+<note kind="warn" title="Die Ausführung stoppt beim ersten Fehler">Die Zusammenfassung nennt den <ui>Stop block</ui>. Die Befehle davor sind ausgeführt und bleiben wirksam. Die Befehle danach wurden nicht ausgeführt.</note>
+<p>Jede Ausführung und jeder Befehl landen im Protokoll <code>database.log</code>.</p>
+<note kind="tip" title="Alte Konten unter Benutzer löschen, nicht per SQL">Die Filter von <ui>Users</ui> löschen ein Konto samt Avatar, Favoriten und Anmeldeverknüpfungen. Eine Abfrage ließe diese Daten zurück. <a href="/users.html">Benutzer</a></note>

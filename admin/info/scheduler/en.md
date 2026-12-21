@@ -1,6 +1,6 @@
 # Scheduler
 
-The section **Scheduler** runs the background jobs of the site on a schedule: mail delivery, mailings, delayed publication of content entries, checks of external sources, the sitemap, backups, the file check and the cleanup of the cache. You can add your own jobs too: the scheduler will call the given address on a schedule.
+The section **Scheduler** runs the background jobs of the site on a schedule. These are mail delivery, mailings, delayed publication of content entries, checks of external sources, the sitemap, backups, the file check and the cleanup of the cache. You can add your own jobs too: the scheduler will call the given address on a schedule.
 
 > [!TIP]
 > The scheduler works in two ways: from a real Cron of the server and as a pseudo-cron, when visits of visitors start the jobs. A real Cron is more reliable. The pseudo-cron is needed if the hosting has no Cron. Details are in part 4.
@@ -11,21 +11,29 @@ The section **Scheduler** runs the background jobs of the site on a schedule: ma
 
 A table of all jobs, sorted by priority.
 
-* **Title** — the name of the job. The icon `(i)` before it opens a hint: the job key, the type, the state, the schedule, the last run, the last successful run, the next run, the trigger (`cron`, `pseudo` or `manual`), the duration in seconds, the number of errors in a row and the message of the last run.
+* **Title** — the name of the job. The icon `(i)` before it opens a hint. It holds the job key, the type, the state, the schedule, the last run, the last successful run and the next run. After them come the trigger (`cron`, `pseudo` or `manual`), the duration in seconds, the number of errors in a row and the message of the last run.
 * **Launch** — when the job becomes ready to run by the schedule.
 * **Priority** — in what order the jobs that are ready at the same time run: the smaller the number, the earlier.
 * **Execution** — the header holds an icon of a clock with an arrow, and the row an icon of the result of the last run. The word is in the hint:
   * A grey crossed circle, `Waiting` — the job has not run yet or waits for its time.
   * A green tick, `Yes` — the last run ended successfully.
   * A red cross, `No` — the last run ended with an error. The text of the error is in the hint.
-  * A clock, `Running` — the job works right now. Its process holds a lock of the operating system.
+  * A clock, `Running` — the job works right now. Until it ends, it does not start a second time.
   * A red cross, `Crashed` — the process ended without releasing the job properly (a restart of PHP-FPM, a dropped connection, a fatal error). The job **does not stay locked forever**, because the lock goes away together with the process. The next run puts the state in order by itself. The button **Unlock** does it at once and refuses if the job really runs.
   * A grey crossed circle, `Disabled` — the handler of the job refused to work, because the needed function is off. So answer the backup turned off in the form of its job, and the file check while the field "Keep statistics of file modifications?" is off in its form. So also answer the update check with the daily check off, and the job of a module while the module is off.
 * **Status** — an icon in the header and in the row: a green tick means the job is on, a grey crossed circle that it is off.
 * **Options** — the button with three dots opens the actions:
   * **Edit** — the form of the job (part 3).
-  * **Run** — run the job now, without waiting for the schedule. The item exists only if the job allows a manual start. A job that is off runs too. On success the panel answers "Changes were saved successfully.", otherwise it shows the message of the job.
-  * **Unlock** — put a job in the state `Crashed` in order. The panel answers "Scheduler lock cleared." If the job is running, it answers "Running" and changes nothing.
+  * **Run** — run the job now, without waiting for the schedule. The item exists only if the job allows a manual start. A job that is off runs too. On success the panel answers "Changes were saved successfully.", otherwise it shows the message of the job. The messages of the jobs are in English. The most frequent:
+
+    | Message | What it means |
+    |---|---|
+    | `Scheduler is disabled` | The scheduler is off with the parameter `active` (part 4) |
+    | `Job is already running` | The job is already running, wait until it ends |
+    | `Database backup is disabled in the form of this job` | "Back up the database automatically?" is off in the form of the job |
+    | `File scan is disabled in the form of this job` | "Keep statistics of file modifications?" is off in the form of the job |
+    | `The daily update check is switched off` | The daily check is off in the section "Updates" |
+  * **Unlock** — put a job in the state `Crashed` in order. The panel answers "Scheduler lock cleared." If the job is running, it answers "Running" and changes nothing. The answer "Error: …/storage/logs/scheduler" means that the site could not write the state of the job. Give PHP the write permission for this folder and repeat.
   * **Delete** — only for custom jobs. System jobs cannot be deleted.
 
 **Marked rows.** The checkbox at the end of a row or the key X on the row under the cursor (J and K move the cursor) marks a row, and the checkbox in the header the whole page. At the bottom of the table stand "Selected: N", the choice of an action and "OK". The action reaches the server after 10 seconds, and until then the button "Undo" in the notice cancels it. Only custom jobs have a checkbox. There is one action, **Delete**.
@@ -65,7 +73,7 @@ System jobs are built into the engine and are on by default. Their key cannot be
 * **Node sync** — checks the external sources of Node whose check is due. One run turns to no more than **Items per run** sources (10 by default, 50 at most).
 * **Mail delivery** — drains the common mail queue and hands the letters to the transport. The site **does not send letters during a request**. Any letter goes into the queue first, be it a registration, a password recovery, a notice or a mailing. In the same run the job reads the bounce mailbox if its POP3 server is set in the mail settings.
 * **Self-check** — checks that only the folder `public/` is reachable from the web. In the project root and in the folders `storage/`, `config/`, `uploads/` and `admin/info/` lies a control file `check.txt` with random content. The job requests each one at the address of the site and compares the answer with the file. The response code does not matter, only the content decides. The result for each place is "closed", "open", or "unknown" if the site did not answer. With "open" or "unknown" the job ends with a failure, and the home page of the panel and the section *"Security"* show a warning with the addresses. If the last result is older than a day (for example, the scheduler stopped), it counts as missing, and the panel warns that there is no fresh result. The job creates a missing control file anew.
-* **Update check** — once a day asks slaed.net about a new version. What exactly is sent and how to turn the check off is in the help of the section *"Updates"*. The minute of the day is set by the installation ID, so each site has a minute of its own, and the sites of one hosting do not come to the update server at once. The installer writes the minute into the schedule itself, and a site copied to another address gets a new ID and a new minute. If the daily check is off in the settings of the section, the job answers "Disabled", and the button **Find updates** on the page of the section still works.
+* **Update check** — once a day asks slaed.net about a new version. What exactly is sent and how to turn the check off is in the help of the section *"Updates"*. The minute of the day is set by the installation ID, so each site has a minute of its own, and the sites of one hosting do not come to the update server at once. The installer writes the minute into the schedule itself. A site copied to another address gets a new ID and a new minute. If the daily check is off in the settings of the section, the job answers "Disabled", and the button **Find updates** on the page of the section still works.
 * **Server monitor sample** — takes the readings of the server once a minute, so the history goes on without an open panel. It is the same snapshot the cockpit of the home page, "Monitoring" and the module "Presentation" read. If a poll of the panel took the readings before the interval "Live blocks of the panel" passed, the job takes its snapshot. If the snapshot lags behind this interval by more than a minute, the job ends with an error, because the readings do not update. While there are no snapshots, the "Presentation" shows only what is available to a public page, without the number of cores and the uptime of the server.
 
 A module can add its own system jobs to the list. While the module is off, such a job answers `Disabled`.
@@ -74,7 +82,7 @@ A module can add its own system jobs to the list. While the module is off, such 
 > If `maildrain` is off or does not run, **all outgoing mail of the site stops** and piles up in the queue. The state of the queue shows in the section *"Mail" → the tab "Queue"*. The transport, the rate and the retries are set there too, on the tab *"Transport"*.
 
 > [!IMPORTANT]
-> While the installed code is newer than the last mark of the database steps, the site is closed and **the scheduler is silent**: the pseudo-cron and a call from Cron get the answer 503, and no job starts. The scheduler comes alive by itself as soon as the database steps are applied in the light mode of the panel. Details are in the help of the section *"Updates"*.
+> While the installed code is newer than the last mark of the database steps, the site is closed and **the scheduler is silent**. The pseudo-cron and a call from Cron get the answer 503, and no job starts. The scheduler comes alive by itself as soon as the database steps are applied in the light mode of the panel. Details are in the help of the section *"Updates"*.
 
 > [!IMPORTANT]
 > In the same way the scheduler **is silent all the time an update is installed** from the panel and during any rollback of it, while the file `storage/update/client/apply.lock` lies in place. The pseudo-cron and Cron get 503, the panel itself is closed for this time too, and a run started around the entry points refuses by itself. As soon as the installation or the rollback ends and the file is removed, the scheduler works as usual.
@@ -104,7 +112,7 @@ The tab **Add** creates a custom job. The item **Edit** in the menu opens the sa
 * **Keep statistics of file modifications?**, **Exclude list for file structure scan** and **Report file modifications by E-Mail?** — *only for `filescan`.* The first allows the job to work. The list holds one relative path per line. Give folders (such as `.git/` or `vendor/`), so that the check does not spend time on tens of thousands of dependency files. The form itself adds `/` at the end of each path and drops a line with `..`. These values are kept in `config/security.php`.
 * **Priority** — the order among the jobs ready to run at the same time. The smaller the number, the earlier. Each job has a priority **of its own**, so the form does not save a job with a number already taken. The form of a new job holds 100.
 * **Max execution time, sec.** — for most jobs this is a guide, not a limit: the scheduler does not break off a running job, because PHP cannot stop another process. A job past the guide goes on running and does not let itself start again. During this time the hint at the name shows the time since the start. For the two mail jobs the value works:
-  * for `maildrain` it is the claim window: a letter claimed by a run that did not end within this time returns to the queue for the next run. When run from the command line, it is also the time limit of one run;
+  * for `maildrain` it is the claim window. A letter claimed by a run that did not end within this time returns to the queue for the next run. When run from the command line, it is also the time limit of one run.
   * for `newsletter` run from the command line, it is the time limit of one run.
 
   For a new job the field is filled with the value `lock_timeout` from `config/scheduler.php`.
@@ -139,9 +147,13 @@ A manual run from the panel and a call with the parameter `job` run only the one
 
 ### Real Cron
 
-The receiving point is `index.php?go=3&op=scheduler`. It takes **only POST**, and the key goes in the body of the request: a key in the address would get into the browser history, the server logs and the header `Referrer`.
+The receiving point is `index.php?go=3&op=scheduler`. It takes **only POST**, and the key goes in the body of the request: a key in the address would get into the browser history, the server logs and the header `Referer`.
 
-Set the parameter `token` in `config/scheduler.php` (any long random string) and call it like this:
+The setup order:
+
+1. Open the file `config/scheduler.php` over FTP or in the file manager of the hosting. Enter a long random string of Latin letters and digits into the parameter `token`. This is the key, show it to nobody.
+2. Delete the file `config/local.php` or save any settings in the panel. Otherwise the site works with the former values, and Cron gets the answer `denied`.
+3. Add the call to the Cron of the hosting. The command:
 
 ```bash
 curl -sS -X POST https://example.com/index.php?go=3\&op=scheduler \
@@ -219,7 +231,7 @@ The job `dbbackup` exports **the chosen tables** of the database into one checke
 5. The ready file is published into `storage/backup` so that an existing file is **never** replaced.
 6. The retention term applies, and the temporary subfolder is deleted.
 
-If a failure happens before the publication, no file appears at all, and the job reports an error. If a failure happens after the publication (for example, an old archive could not be deleted), the ready backup stays in place, and the cause goes into the message of the job: a checked backup is not thrown away because of a failed cleanup.
+If a failure happens before the publication, no file appears at all, and the job reports an error. If a failure happens after the publication (for example, an old archive could not be deleted), the ready backup stays in place, and the cause goes into the message of the job. A checked backup is not thrown away because of a failed cleanup.
 
 ### File name
 

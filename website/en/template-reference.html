@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-sprite="/assets/icons.svg?v=9cc50321">
+<html lang="en" data-table="Table" data-sprite="/assets/icons.svg?v=332e301b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SLAED CMS template reference: every template of aurora</title>
 <meta name="description" content="Every template of the aurora theme of SLAED CMS with the keys it reads, the keys it prints raw and the templates it uses.">
 <link rel="canonical" href="https://slaed.info/template-reference.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/template-reference.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/template-reference.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/template-reference.html">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
@@ -24,10 +27,10 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=be85992f">
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
-<script src="/assets/site.js?v=c8c929e8" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Template reference","image":"https://slaed.info/assets/img/social-code.jpg","description":"Every template of the aurora theme of SLAED CMS with the keys it reads, the keys it prints raw and the templates it uses.","url":"https://slaed.info/template-reference.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"dateModified":"2026-12-14","datePublished":"2026-12-12","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Template reference","image":"https://slaed.info/assets/img/social-code.jpg","description":"Every template of the aurora theme of SLAED CMS with the keys it reads, the keys it prints raw and the templates it uses.","url":"https://slaed.info/template-reference.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"dateModified":"2026-12-20","datePublished":"2026-12-12","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Developers","item":"https://slaed.info/architecture.html"},{"@type":"ListItem","position":3,"name":"Template reference"}]}</script>
 </head>
 <body>
@@ -35,23 +38,24 @@
 <header class="sl-top">
   <div class="sl-wrap">
     <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
-      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-list"></use></svg></button>
+      aria-label="Open navigation" data-open="Open navigation" data-close="Close navigation"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
     <a class="sl-brand" href="/">
       <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
       <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Docs</span>
     </a>
     <button class="sl-find" type="button" data-search title="Search docs" aria-keyshortcuts="Control+K Meta+K">
-      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Search docs</span><kbd data-keys aria-hidden="true">Ctrl K</kbd>
     </button>
     <div class="sl-tools">
       <div class="sl-seg" role="group" aria-label="Color scheme">
-        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-sun"></use></svg></button>
-        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-circle-half"></use></svg></button>
-        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-moon-stars"></use></svg></button>
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
       </div>
+      <a class="sl-act sl-lang" href="https://slaed.de/template-reference.html" lang="de" hreflang="de" title="Deutsch">DE</a>
       <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
-        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-github"></use></svg>      </a>
-      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-download"></use></svg>Download</a>
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
     </div>
   </div>
 </header>
@@ -64,7 +68,7 @@
 <div class="sl-page">
   <nav class="sl-side" id="sl-side" aria-label="Documentation">
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-rocket-takeoff"></use></svg>Get started</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Get started</p>
       <ul class="sl-nav-list">
         <li><a href="/">Introduction</a></li>
         <li><a href="/requirements.html">Requirements</a></li>
@@ -79,7 +83,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-window-sidebar"></use></svg>Admin panel</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Admin panel</p>
       <p class="sl-nav-part">Site</p>
       <ul class="sl-nav-list">
         <li><a href="/admin-guide.html">Panel basics</a></li>
@@ -116,7 +120,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-collection"></use></svg>Content</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Content</p>
       <ul class="sl-nav-list">
         <li><a href="/content.html">Content</a></li>
         <li><a href="/ready-types.html">Ready types</a></li>
@@ -131,7 +135,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-code-slash"></use></svg>Developers</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Developers</p>
       <p class="sl-nav-part">Core</p>
       <ul class="sl-nav-list">
         <li><a href="/architecture.html">Architecture</a></li>
@@ -161,7 +165,7 @@
       </ul>
     </div>
     <div class="sl-nav-group">
-      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-info-circle"></use></svg>About</p>
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>About</p>
       <ul class="sl-nav-list">
         <li><a href="/support.html">Support</a></li>
         <li><a href="/security-policy.html">Security policy</a></li>
@@ -171,13 +175,14 @@
     </div>
     <div class="sl-side-more">
       <div class="sl-seg" role="group" aria-label="Color scheme">
-        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-sun"></use></svg></button>
-        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-circle-half"></use></svg></button>
-        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-moon-stars"></use></svg></button>
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
       </div>
+      <a class="sl-act sl-lang" href="https://slaed.de/template-reference.html" lang="de" hreflang="de" title="Deutsch">DE</a>
       <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS on GitHub" title="SLAED CMS on GitHub">
-        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-github"></use></svg>      </a>
-      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-download"></use></svg>Download</a>
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
     </div>
   </nav>
   <div class="sl-scrim"></div>
@@ -196,12 +201,12 @@
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Developers</span></li>
           <li><span class="sl-pill">1 min read</span></li>
-          <li><span class="sl-pill">Updated 14 Dec 2026</span></li>
+          <li><span class="sl-pill">Updated 20 Dec 2026</span></li>
         </ul>
       </header>
       <nav class="sl-toc" aria-label="On this page" data-parts="6">
         <details open>
-          <summary>On this page <span class="sl-toc-count">01 / 06</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-chevron-down"></use></svg></summary>
+          <summary>On this page <span class="sl-toc-count">01 / 06</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
           <div class="sl-toc-bar"><i></i></div>
           <ol>
             <li><a href="#how-to-read-the-tables" data-part="1">How to read the tables</a>
@@ -221,7 +226,7 @@
         <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
       </nav>
       <div class="sl-prose">
-<h2 id="how-to-read-the-tables"><span>How to read the tables</span><a class="sl-anchor" href="#how-to-read-the-tables" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="how-to-read-the-tables"><span>How to read the tables</span><a class="sl-anchor" href="#how-to-read-the-tables" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <ul>
   <li><b>Keys</b> are the values a template prints with two braces, checks in a condition or walks in a loop. A dot leads into an array, as in <code>parts.social</code>.</li>
   <li><code>rows[].url</code> is a key of every row of the list <code>rows</code>, which the template walks with <code>{% for %}</code>.</li>
@@ -232,7 +237,7 @@
 </ul>
 <p>PHP may pass a template more keys than it reads. How PHP passes them is on <a href="/template-api.html">Template API</a>, and what every layout gets is on <a href="/page-rendering.html#what-the-layout-gets">Page rendering</a>.</p>
 
-<h2 id="layouts"><span>Layouts</span><a class="sl-anchor" href="#layouts" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="layouts"><span>Layouts</span><a class="sl-anchor" href="#layouts" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>The frames of pages. A page names its layout in its first line.</p>
 <div class="sl-table" data-name="layouts"><table>
 <tbody>
@@ -241,7 +246,7 @@
 <tr id="layouts-home"><td><code>layouts/home.html</code><br><b>Keys</b> <code>has_own_title</code> <code>sitename</code><br><b>Printed raw</b> <code>blocks_down</code> <code>blocks_left</code> <code>blocks_right</code> <code>content</code><br><b>Uses</b> <code>partials/site-header.html</code> <code>partials/site-footer.html</code></td></tr>
 </tbody></table></div>
 
-<h2 id="pages"><span>Pages</span><a class="sl-anchor" href="#pages" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="pages"><span>Pages</span><a class="sl-anchor" href="#pages" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>The bodies of the pages that <code>setFoot()</code> and the stops of the core render. See <a href="/page-rendering.html">Page rendering</a>.</p>
 <div class="sl-table" data-name="pages"><table>
 <tbody>
@@ -250,7 +255,7 @@
 <tr id="pages-module"><td><code>pages/module.html</code><br><b>Printed raw</b> <code>content</code><br><b>Uses</b> <code>layouts/app.html</code></td></tr>
 </tbody></table></div>
 
-<h2 id="partials"><span>Partials</span><a class="sl-anchor" href="#partials" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="partials"><span>Partials</span><a class="sl-anchor" href="#partials" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>Larger parts. A module renders one with <code>getHtmlPart()</code>, or a template includes it.</p>
 <div class="sl-table" data-name="partials"><table>
 <tbody>
@@ -258,7 +263,7 @@
 <tr id="partials-account-favorites-part"><td><code>partials/account-favorites-part.html</code><br><b>Keys</b> <code>fav_label</code> <code>tally</code><br><b>Uses</b> <code>partials/account-favorites-shelves.html</code> <code>partials/account-favorites-chips.html</code></td></tr>
 <tr id="partials-account-favorites-shelves"><td><code>partials/account-favorites-shelves.html</code><br><b>Keys</b> <code>del_label</code> <code>none</code> <code>shelves[].icon</code> <code>shelves[].id</code> <code>shelves[].rows[].del_href</code> <code>shelves[].rows[].href</code> <code>shelves[].rows[].title</code> <code>shelves[].tone</code> <code>show_label</code> <code>token</code><br><b>Printed raw</b> <code>shelves[].rows[].label_html</code><br><b>Uses</b> <code>fragments/pane-cap.html</code> <code>fragments/empty.html</code></td></tr>
 <tr id="partials-account-favorites"><td><code>partials/account-favorites.html</code><br><b>Keys</b> <code>fold_note</code> <code>seek</code> <code>seek_head</code> <code>seek_label</code> <code>seek_note</code> <code>seek_url</code><br><b>Uses</b> <code>fragments/opt-lamps.html</code> <code>fragments/pane-cap.html</code> <code>partials/account-favorites-chips.html</code> <code>partials/account-favorites-shelves.html</code></td></tr>
-<tr id="partials-account-home"><td><code>partials/account-home.html</code><br><b>Keys</b> <code>actions[].badge</code> <code>actions[].href</code> <code>actions[].icon</code> <code>actions[].label</code> <code>actions[].post</code> <code>actions[].sub</code> <code>actions[].title</code> <code>actions[].tone</code> <code>avatar</code> <code>fav_head</code> <code>favs[].chip_icon</code> <code>favs[].href</code> <code>favs[].icon</code> <code>favs[].mod</code> <code>favs[].title</code> <code>group_label</code> <code>group_name</code> <code>has_level</code> <code>has_points</code> <code>has_rss</code> <code>home_head</code> <code>level</code> <code>level_full</code> <code>level_group</code> <code>level_next</code> <code>name</code> <code>ok_label</code> <code>online_label</code> <code>pm_head</code> <code>pm_href</code> <code>pms[].avatar</code> <code>pms[].date</code> <code>pms[].name</code> <code>pms[].title</code> <code>points_label</code> <code>points_text</code> <code>rank</code> <code>rating</code> <code>rating_label</code> <code>ring</code> <code>rss_action</code> <code>rss_head</code> <code>rss_options[]</code> <code>rss_select_label</code> <code>rss_url_label</code><br><b>Printed raw</b> <code>activity_html</code><br><b>Uses</b> <code>fragments/pane-cap.html</code> <code>fragments/select-option.html</code></td></tr>
+<tr id="partials-account-home"><td><code>partials/account-home.html</code><br><b>Keys</b> <code>actions[].badge</code> <code>actions[].href</code> <code>actions[].icon</code> <code>actions[].label</code> <code>actions[].post</code> <code>actions[].sub</code> <code>actions[].title</code> <code>actions[].tone</code> <code>avatar</code> <code>fav_head</code> <code>favs[].chip_icon</code> <code>favs[].href</code> <code>favs[].icon</code> <code>favs[].mod</code> <code>favs[].title</code> <code>group_label</code> <code>group_name</code> <code>has_level</code> <code>has_points</code> <code>has_rss</code> <code>home_head</code> <code>level</code> <code>level_full</code> <code>level_group</code> <code>level_next</code> <code>name</code> <code>ok_label</code> <code>online_label</code> <code>pm_head</code> <code>pm_href</code> <code>pms[].avatar</code> <code>pms[].date</code> <code>pms[].name</code> <code>pms[].title</code> <code>points_label</code> <code>points_text</code> <code>rank</code> <code>rating</code> <code>rating_label</code> <code>ring</code> <code>rss_action</code> <code>rss_head</code> <code>rss_options[]</code> <code>rss_select_label</code> <code>rss_token</code> <code>rss_url_label</code><br><b>Printed raw</b> <code>activity_html</code><br><b>Uses</b> <code>fragments/pane-cap.html</code> <code>fragments/hidden.html</code> <code>fragments/select-option.html</code></td></tr>
 <tr id="partials-account-oauth-finish"><td><code>partials/account-oauth-finish.html</code><br><b>Keys</b> <code>action</code> <code>create_label</code> <code>create_text</code> <code>create_title</code> <code>email_label</code> <code>ext_email</code> <code>ext_name</code> <code>intro</code> <code>link_text</code> <code>link_title</code> <code>login_label</code> <code>name_label</code> <code>provider</code> <code>title</code> <code>token</code><br><b>Printed raw</b> <code>captcha</code> <code>create_fields_html</code> <code>link_fields_html</code></td></tr>
 <tr id="partials-account-oauth-links"><td><code>partials/account-oauth-links.html</code><br><b>Keys</b> <code>none_text</code> <code>nopw_href</code> <code>nopw_label</code> <code>nopw_text</code> <code>rows[].email</code> <code>rows[].label</code> <code>rows[].prov</code> <code>rows[].since</code><br><b>Printed raw</b> <code>buttons_html</code> <code>rows[].unlink_html</code></td></tr>
 <tr id="partials-account-profile-feed-list"><td><code>partials/account-profile-feed-list.html</code><br><b>Keys</b> <code>empty</code> <code>entries[].href</code> <code>entries[].label</code> <code>entries[].rating</code> <code>icon_name</code><br><b>Printed raw</b> <code>entries[].datehtml</code><br><b>Uses</b> <code>fragments/empty.html</code></td></tr>
@@ -309,7 +314,7 @@
 <tr id="partials-privat-view"><td><code>partials/privat-view.html</code><br><b>Keys</b> <code>acts[].confirm</code> <code>acts[].href</code> <code>acts[].icon</code> <code>acts[].on</code> <code>acts[].title</code> <code>author</code> <code>avatar</code> <code>blank</code> <code>carry_body</code> <code>carry_name</code> <code>carry_title</code> <code>forward_href</code> <code>forward_label</code> <code>is_blank</code> <code>is_carry</code> <code>is_reply</code> <code>is_wipe</code> <code>note</code> <code>reply_label</code> <code>ring</code> <code>title</code> <code>token</code> <code>wipe_label</code><br><b>Printed raw</b> <code>author_html</code> <code>chips_html</code> <code>sig_html</code> <code>text_html</code><br><b>Uses</b> <code>fragments/empty.html</code></td></tr>
 <tr id="partials-session-stats"><td><code>partials/session-stats.html</code><br><b>Keys</b> <code>every</code> <code>is_bar</code> <code>is_foot</code> <code>is_wait</code> <code>kinds[].icon</code> <code>kinds[].is_now</code> <code>kinds[].key</code> <code>kinds[].label</code> <code>kinds[].num</code> <code>kinds[].url</code> <code>lands[].name</code> <code>lands[].num</code> <code>lands[].pct</code> <code>pages[].href</code> <code>pages[].num</code> <code>pages[].pct</code> <code>pages[].url</code> <code>rows[].ago</code> <code>rows[].avatar</code> <code>rows[].href</code> <code>rows[].icon</code> <code>rows[].ip</code> <code>rows[].ip_url</code> <code>rows[].kind</code> <code>rows[].kind_label</code> <code>rows[].name</code> <code>rows[].name_url</code> <code>rows[].url</code> <code>rows_num</code> <code>shares[].key</code> <code>shares[].pct</code> <code>tiles</code> <code>url</code><br><b>Printed raw</b> <code>lands[].flag_html</code> <code>live_html</code> <code>rows[].flag_html</code><br><b>Uses</b> <code>fragments/metric-list.html</code></td></tr>
 <tr id="partials-session-summary"><td><code>partials/session-summary.html</code><br><b>Keys</b> <code>admins_count</code> <code>admins_label</code> <code>admins_pct</code> <code>bots_count</code> <code>bots_end_pct</code> <code>bots_label</code> <code>has_rows</code> <code>live_every</code> <code>members_count</code> <code>members_label</code> <code>members_pct</code> <code>online_label</code> <code>overall_count</code> <code>overall_label</code> <code>ring_label</code> <code>root</code> <code>rows_query</code> <code>show_admins</code> <code>show_bots</code> <code>show_online_chip</code> <code>stats_id</code> <code>toggle_id</code> <code>toggle_label</code> <code>toggle_title</code> <code>update_label</code> <code>update_query</code> <code>update_target</code> <code>update_title</code> <code>visitors_count</code> <code>visitors_label</code> <code>visitors_pct</code><br><b>Printed raw</b> <code>rows_html</code><br><b>Uses</b> <code>fragments/live-chip.html</code></td></tr>
-<tr id="partials-site-footer"><td><code>partials/site-footer.html</code><br><b>Keys</b> <code>is_build</code> <code>menus.foot[].blank</code> <code>menus.foot[].href</code> <code>menus.foot[].icon</code> <code>menus.foot[].id</code> <code>menus.foot[].title</code> <code>parts.address</code> <code>parts.email</code> <code>parts.lineon</code> <code>parts.linetitle</code> <code>parts.madein</code> <code>parts.marks[].img</code> <code>parts.marks[].logo</code> <code>parts.marks[].title</code> <code>parts.marks[].url</code> <code>parts.marks[].url_ext</code> <code>parts.markson</code> <code>parts.markstitle</code> <code>parts.panebtn</code> <code>parts.panecap</code> <code>parts.panehref</code> <code>parts.panehref_ext</code> <code>parts.paneon</code> <code>parts.panever</code> <code>parts.phone</code> <code>parts.phone_tel</code> <code>parts.tabs[].href</code> <code>parts.tabs[].is_first</code> <code>parts.tabs[].order_num</code> <code>parts.tabs[].title</code> <code>parts.tabson</code> <code>parts.tagline</code> <code>parts.web</code> <code>root</code> <code>sitename</code> <code>slogan</code> <code>theme</code><br><b>Printed raw</b> <code>build_html</code> <code>debug_html</code> <code>dock_html</code> <code>foot_html</code> <code>forumblock</code> <code>windows_html</code></td></tr>
+<tr id="partials-site-footer"><td><code>partials/site-footer.html</code><br><b>Keys</b> <code>foot_h</code> <code>foot_w</code> <code>is_build</code> <code>menus.foot[].blank</code> <code>menus.foot[].href</code> <code>menus.foot[].icon</code> <code>menus.foot[].id</code> <code>menus.foot[].title</code> <code>parts.address</code> <code>parts.email</code> <code>parts.footlogo</code> <code>parts.lineon</code> <code>parts.linetitle</code> <code>parts.madein</code> <code>parts.marks[].img</code> <code>parts.marks[].logo</code> <code>parts.marks[].title</code> <code>parts.marks[].url</code> <code>parts.marks[].url_ext</code> <code>parts.markson</code> <code>parts.markstitle</code> <code>parts.panebtn</code> <code>parts.panecap</code> <code>parts.panehref</code> <code>parts.panehref_ext</code> <code>parts.paneon</code> <code>parts.panever</code> <code>parts.phone</code> <code>parts.phone_tel</code> <code>parts.tabs[].href</code> <code>parts.tabs[].is_first</code> <code>parts.tabs[].order_num</code> <code>parts.tabs[].title</code> <code>parts.tabson</code> <code>parts.tagline</code> <code>parts.web</code> <code>root</code> <code>sitename</code> <code>slogan</code> <code>theme</code><br><b>Printed raw</b> <code>build_html</code> <code>debug_html</code> <code>dock_html</code> <code>foot_html</code> <code>forumblock</code> <code>windows_html</code></td></tr>
 <tr id="partials-site-header"><td><code>partials/site-header.html</code><br><b>Keys</b> <code>is_build</code> <code>is_still</code> <code>lang</code> <code>live_note</code> <code>logo</code> <code>logo_h</code> <code>logo_w</code> <code>mode</code> <code>modul</code> <code>parts.panebtn</code> <code>parts.panecap</code> <code>parts.panehref</code> <code>parts.panehref_ext</code> <code>parts.paneon</code> <code>parts.panever</code> <code>parts.social[].icon</code> <code>parts.social[].order_num</code> <code>parts.social[].title</code> <code>parts.social[].tone</code> <code>parts.social[].url</code> <code>parts.social[].url_ext</code> <code>parts.tagline</code> <code>pm_poll</code> <code>root</code> <code>search</code> <code>season</code> <code>sitename</code> <code>slogan</code> <code>sound_url</code> <code>theme</code><br><b>Printed raw</b> <code>faqtitle</code> <code>head_html</code> <code>links</code> <code>login</code> <code>meta</code> <code>mode_html</code> <code>preload</code> <code>scripts</code><br><b>Uses</b> <code>partials/menu.html</code></td></tr>
 <tr id="partials-sitemap"><td><code>partials/sitemap.html</code><br><b>Keys</b> <code>head</code> <code>none</code> <code>secs[].cats[].count</code> <code>secs[].cats[].href</code> <code>secs[].cats[].title</code> <code>secs[].icon</code> <code>secs[].id</code> <code>secs[].title</code> <code>secs[].tone</code><br><b>Uses</b> <code>fragments/pane-cap.html</code> <code>fragments/sitemap-rows.html</code> <code>fragments/empty.html</code></td></tr>
 <tr id="partials-tabs"><td><code>partials/tabs.html</code><br><b>Keys</b> <code>id</code> <code>is_runtime</code> <code>is_subtabs</code><br><b>Printed raw</b> <code>content_html</code> <code>tabs_html</code></td></tr>
@@ -319,7 +324,7 @@
 <tr id="partials-voting-widget"><td><code>partials/voting-widget.html</code><br><b>Keys</b> <code>form_id</code> <code>has_form</code> <code>is_closed</code> <code>is_page</code> <code>is_section</code> <code>is_view</code> <code>is_widget</code> <code>live_every</code> <code>live_query</code> <code>poll_id</code> <code>root</code> <code>title</code> <code>token</code><br><b>Printed raw</b> <code>admin_html</code> <code>comm_html</code> <code>items_html</code> <code>polls_html</code> <code>post_html</code> <code>votes_html</code><br><b>Uses</b> <code>fragments/live-chip.html</code></td></tr>
 </tbody></table></div>
 
-<h2 id="fragments"><span>Fragments</span><a class="sl-anchor" href="#fragments" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="fragments"><span>Fragments</span><a class="sl-anchor" href="#fragments" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>Small pieces. PHP renders one with <code>getHtmlFrag()</code>, or a template includes it.</p>
 <div class="sl-table" data-name="fragments"><table>
 <tbody>
@@ -358,7 +363,7 @@
 <tr id="fragments-empty"><td><code>fragments/empty.html</code><br><b>Keys</b> <code>act_target</code> <code>act_url</code> <code>icon_name</code> <code>is_calm</code> <code>is_found</code> <code>is_pane</code> <code>is_small</code> <code>text</code> <code>title_text</code></td></tr>
 <tr id="fragments-favorite"><td><code>fragments/favorite.html</code><br><b>Keys</b> <code>href</code> <code>is_limit</code> <code>is_on</code> <code>rep_id</code> <code>title</code> <code>token</code></td></tr>
 <tr id="fragments-field-value"><td><code>fragments/field-value.html</code><br><b>Keys</b> <code>label</code> <code>value_text</code><br><b>Printed raw</b> <code>value_html</code></td></tr>
-<tr id="fragments-file-field"><td><code>fragments/file-field.html</code><br><b>Keys</b> <code>accept_attr</code> <code>box_id</code> <code>chip_text</code> <code>clear_label</code> <code>describedby</code> <code>editor_id</code> <code>file_name</code> <code>input_id</code> <code>is_form</code> <code>open_label</code> <code>path_name</code> <code>path_value</code> <code>url_name</code> <code>url_value</code></td></tr>
+<tr id="fragments-file-field"><td><code>fragments/file-field.html</code><br><b>Keys</b> <code>accept_attr</code> <code>box_id</code> <code>chip_text</code> <code>clear_label</code> <code>describedby</code> <code>editor_id</code> <code>face_id</code> <code>file_name</code> <code>input_id</code> <code>is_form</code> <code>open_label</code> <code>path_name</code> <code>path_value</code> <code>url_name</code> <code>url_value</code></td></tr>
 <tr id="fragments-form-field-row"><td><code>fragments/form-field-row.html</code><br><b>Keys</b> <code>hint</code> <code>hint_id</code> <code>is_hidden</code> <code>row_id</code><br><b>Printed raw</b> <code>field_html</code><br><b>Uses</b> <code>fragments/label.html</code></td></tr>
 <tr id="fragments-form-submit"><td><code>fragments/form-submit.html</code><br><b>Keys</b> <code>acts[].icon</code> <code>acts[].label</code> <code>acts[].name</code> <code>acts[].value</code> <code>name</code> <code>op</code> <code>val</code><br><b>Printed raw</b> <code>extra</code><br><b>Uses</b> <code>fragments/button.html</code></td></tr>
 <tr id="fragments-forum-category-row"><td><code>fragments/forum-category-row.html</code><br><b>Keys</b> <code>date</code> <code>desc</code> <code>is_closed</code> <code>is_new</code> <code>is_topic_list</code> <code>lab_poster</code> <code>lab_posts</code> <code>lab_replies</code> <code>lab_topics</code> <code>lab_views</code> <code>last_date</code> <code>last_stamp</code> <code>replies</code> <code>sort_title</code> <code>state_text</code> <code>tile_href</code> <code>tone</code> <code>topics</code> <code>views</code><br><b>Printed raw</b> <code>check_html</code> <code>last_link</code> <code>last_post</code> <code>last_poster</code> <code>last_topic</code> <code>link</code> <code>posts</code> <code>tile_icon</code></td></tr>
@@ -458,7 +463,7 @@
 <tr id="fragments-window"><td><code>fragments/window.html</code><br><b>Keys</b> <code>close_text</code> <code>close_url</code> <code>full_text</code> <code>has_sub</code> <code>icon_name</code> <code>is_flush</code> <code>is_static</code> <code>move_text</code> <code>restore_text</code> <code>size_class</code> <code>sub_text</code> <code>title_text</code> <code>tone_class</code> <code>win_class</code> <code>win_id</code><br><b>Printed raw</b> <code>bar_html</code> <code>body_html</code> <code>foot_html</code> <code>sub_attr</code> <code>win_attr</code></td></tr>
 </tbody></table></div>
 
-<h2 id="sections"><span>Sections</span><a class="sl-anchor" href="#sections" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-link-45deg"></use></svg></a></h2>
+<h2 id="sections"><span>Sections</span><a class="sl-anchor" href="#sections" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>The templates of the sections of the Site builder. A section gets the values of its fields from <code>sections/&lt;type&gt;.json</code>. See <a href="/custom-themes.html#sections-of-the-site-builder">Sections of the site builder</a>.</p>
 <div class="sl-table" data-name="sections"><table>
 <tbody>
@@ -486,12 +491,12 @@
       </div>
       <footer class="sl-doc-foot">
         <nav class="sl-pager" aria-label="Previous and next page">
-          <a class="sl-card" href="/template-api.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-layers"></use></svg></span><span class="sl-card-title">Template API</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-arrow-left"></use></svg></span><span class="sl-card-text">Previous page</span></a>
-          <a class="sl-card" href="/page-rendering.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-layers"></use></svg></span><span class="sl-card-title">Page rendering</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-arrow-right"></use></svg></span><span class="sl-card-text">Next page</span></a>
+          <a class="sl-card" href="/template-api.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-layers"></use></svg></span><span class="sl-card-title">Template API</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Previous page</span></a>
+          <a class="sl-card" href="/page-rendering.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-layers"></use></svg></span><span class="sl-card-title">Page rendering</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Next page</span></a>
         </nav>
         <div class="sl-help">
           <p>Something unclear? Ask in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
-          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/template-reference.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-pencil-square"></use></svg>Suggest an edit</a>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/pages/template-reference.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Suggest an edit</a>
         </div>
       </footer>
     </article>
@@ -511,19 +516,19 @@
       <ul class="sl-foot-social">
         <li>
           <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
-            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-github"></use></svg>          </a>
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
         </li>
         <li>
           <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
-            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-chat-dots"></use></svg>          </a>
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
         </li>
         <li>
           <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
-            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-youtube"></use></svg>          </a>
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
         </li>
         <li>
           <a href="https://x.com/slaed_cms" aria-label="X" title="X">
-            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-twitter-x"></use></svg>          </a>
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
         </li>
       </ul>
       <div class="sl-madein" title="Official SLAED trademark in Germany">
@@ -580,6 +585,7 @@
         <h2>About</h2>
         <ul>
           <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
           <li><a href="/support.html">Support</a></li>
           <li><a href="/security-policy.html">Security policy</a></li>
           <li><a href="/eduard-laas.html">Eduard Laas</a></li>
@@ -637,11 +643,11 @@
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=9309e844">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=d1a7aa78">
   <div class="sl-search-bar">
-    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
-    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=9cc50321#i-x-lg"></use></svg></button></form>
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Close search"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
   </div>
   <p class="sl-hits-note" aria-live="polite" data-top="Popular pages" data-none="Nothing found for “%s”. Try another word."
     data-part="No page has all these words. These come closest."

@@ -1,0 +1,177 @@
+<!--
+title: Kernfunktionen
+nav: Kernfunktionen
+head: SLAED CMS Kernfunktionen: Eingabe, Seite, Mail, Protokolle
+description: Die Kernfunktionen von SLAED CMS, die ein Modul am häufigsten aufruft: Eingabe, Seite, Adressen, Rechte, Einstellungen, Mail, Protokolle, Datei-Cache.
+summary: Eingabe, Seite, Adressen, Rechte, Einstellungen, Mail, Protokolle und der Datei-Cache.
+lead: Diese Funktionen des Kerns ruft ein Modul auf fast jeder Seite auf. Jede ist eine einfache Funktion oder eine statische Methode und steht bereit, sobald der Kern gestartet ist.
+icon: braces
+keys: getvar, sethead, setfoot, getseourl, setredirect, is_user, isadmin, getuserinfo, setconfigfile, Mail-Warteschlange, mail queue, logger, Protokoll, cache, php cms api, Kernfunktionen
+-->
+<h2>Eingabe</h2>
+<p><code>getVar()</code> liest einen Wert der Anfrage und filtert ihn nach Typ. Lesen Sie <code>$_GET</code>, <code>$_POST</code> oder <code>$_REQUEST</code> nie direkt.</p>
+<sample lang="php">getVar(string $var, string $key, string $type = '', mixed $default = ''): mixed
+
+$id   = getVar('get', 'id', 'num', 0);
+$name = getVar('post', 'name', 'name');
+$ids  = getVar('post', 'ids[]', 'num');</sample>
+<ul>
+  <li><code>$var</code> ist <code>get</code>, <code>post</code> oder <code>req</code>. <code>req</code> nimmt zuerst den POST-Wert, dann die Adresse.</li>
+  <li>Ein leerer Wert gibt <code>$default</code> zurück.</li>
+  <li><code>ids[]</code> gibt die ganze Liste zurück, jedes Element gefiltert. <code>row[title]</code> gibt ein Element einer Liste zurück.</li>
+</ul>
+<table>
+  <thead><tr><th>Typ</th><th>Liefert</th></tr></thead>
+  <tbody>
+    <tr><td><code>num</code></td><td>Eine ganze Zahl nur aus den Ziffern. Jedes andere Zeichen fällt weg, deshalb ergibt <code>-5</code> den Wert <code>5</code>.</td></tr>
+    <tr><td><code>var</code></td><td>Einen Schlüssel aus lateinischen Buchstaben, Ziffern, <code>-</code> und <code>_</code>. Alles andere ergibt den Standardwert.</td></tr>
+    <tr><td><code>word</code></td><td>Ein Suchwort: Buchstaben, Ziffern, Leerzeichen und einige Satzzeichen</td></tr>
+    <tr><td><code>name</code></td><td>Einen Namen ohne Tags, für HTML escaped, bis zu 25 Zeichen</td></tr>
+    <tr><td><code>title</code></td><td>Einen Text zum Speichern und zur Anzeige über den Parser. Er wird nicht escaped.</td></tr>
+    <tr><td><code>text</code></td><td>Einen Text mit dem HTML, das der Editor der Website erlaubt</td></tr>
+    <tr><td><code>url</code></td><td>Eine <code>http</code>- oder <code>https</code>-Adresse, escaped. Andere Schemata ergeben den Standardwert.</td></tr>
+    <tr><td><code>bool</code></td><td><code>true</code> oder <code>false</code></td></tr>
+    <tr><td><code>date</code></td><td>Ein Datum als <code>Y-m-d</code> oder den Standardwert</td></tr>
+    <tr><td><code>time</code></td><td>Eine Zeit, gesendet als <code>Y-m-d H:i</code>, zurückgegeben mit Sekunden. Jeder andere Wert ergibt die aktuelle Zeit.</td></tr>
+    <tr><td><code>let</code></td><td>Das erste Zeichen</td></tr>
+    <tr><td><code>raw</code></td><td>Den Wert, wie er kam. Prüfen Sie ihn selbst.</td></tr>
+  </tbody>
+</table>
+
+<h2>Die Seite</h2>
+<table>
+  <thead><tr><th>Funktion</th><th>Was sie tut</th></tr></thead>
+  <tbody>
+    <tr><td><code>setHead(array $seo = [])</code></td><td>Öffnet die Seite: Titel, Meta-Tags, kanonische Adresse, Open Graph und strukturierte Daten</td></tr>
+    <tr><td><code>setFoot()</code></td><td>Setzt die Seite über das Theme zusammen, sendet sie und beendet das Skript</td></tr>
+    <tr><td><code>setError(int $code = 404)</code></td><td>Antwortet mit einer Fehlerseite, etwa 404, 403 oder 410, und beendet das Skript</td></tr>
+    <tr><td><code>setRedirect(string $url, bool $refer = false, int $code = 302, string $text = '', bool $warn = false)</code></td><td>Schickt den Besucher auf eine andere Seite und beendet das Skript</td></tr>
+  </tbody>
+</table>
+<h3>Schlüssel von setHead()</h3>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>title</code></td><td>Der Titel der Seite</td></tr>
+    <tr><td><code>desc</code></td><td>Die Beschreibung für Suchmaschinen</td></tr>
+    <tr><td><code>kind</code></td><td><code>website</code>, <code>collection</code>, <code>article</code>, <code>news</code>, <code>product</code>, <code>forum</code>, <code>profile</code> oder <code>utility</code></td></tr>
+    <tr><td><code>ctitle</code></td><td>Der Titel der Kategorie</td></tr>
+    <tr><td><code>time</code>, <code>mtime</code></td><td>Das Datum der Veröffentlichung und der letzten Änderung</td></tr>
+    <tr><td><code>author</code>, <code>img</code></td><td>Der Autor und das Bild für soziale Netzwerke</td></tr>
+    <tr><td><code>route</code></td><td>Der Pfad des Datensatzes aus dem Register. Aus ihm entsteht die kanonische Adresse.</td></tr>
+    <tr><td><code>robots</code>, <code>canon</code></td><td>Eine eigene Robots-Regel und eine eigene kanonische Adresse, wenn die Standardwerte nicht passen</td></tr>
+    <tr><td><code>jsonld</code></td><td>Ein Objekt strukturierter Daten oder eine Liste davon</td></tr>
+  </tbody>
+</table>
+<p>Suche, Kontoformulare und Seiten, die etwas absenden, erhalten von selbst <code>noindex, follow</code> und keine kanonische Adresse.</p>
+<h3>Weiterleitungen mit Meldung</h3>
+<sample lang="php">setRedirect(getSeoUrl(['name' => 'notes']), false, 302, _SUCCSAVE);</sample>
+<ul>
+  <li>Nach einem POST wird der Code 302 zu 303, deshalb sendet ein Neuladen das Formular nicht erneut.</li>
+  <li><code>$text</code> erscheint als Meldung auf der nächsten Seite. <code>$warn</code> zeigt sie als Warnung.</li>
+  <li><code>$refer</code> führt zur Seite zurück, von der der Besucher kam, wenn die Anfrage <code>refer</code> mitbringt.</li>
+</ul>
+
+<h2>Adressen</h2>
+<table>
+  <thead><tr><th>Funktion</th><th>Liefert</th></tr></thead>
+  <tbody>
+    <tr><td><code>getSeoUrl(array $params)</code></td><td>Die Adresse einer Seite ab dem Wurzelpfad der Website. Siehe <a href="/architecture.html#readable-addresses">Lesbare Adressen</a>.</td></tr>
+    <tr><td><code>getPublicUrl($vars)</code></td><td>Die volle Adresse mit Domain, für E-Mails und Feeds</td></tr>
+    <tr><td><code>getThemeFileUrl(string $file)</code></td><td>Die Adresse einer Datei des aktiven Themes</td></tr>
+    <tr><td><code>getUploadUrl(string $path)</code></td><td>Die Adresse einer hochgeladenen Datei</td></tr>
+    <tr><td><code>getLoginUrl()</code></td><td>Die Anmeldeseite mit dem Rückweg zur aktuellen Seite</td></tr>
+  </tbody>
+</table>
+<p>Die Konstante <code>HOME_PATH</code> enthält den Wurzelpfad der Website: <code>/</code> oder <code>/folder/</code> für eine Website in einem Ordner.</p>
+
+<h2>Besucher und Rechte</h2>
+<table>
+  <thead><tr><th>Funktion</th><th>Antwortet</th></tr></thead>
+  <tbody>
+    <tr><td><code>is_user()</code></td><td><code>1</code> für ein angemeldetes Mitglied, <code>0</code> für einen Gast. Die ID des Mitglieds ist <code>intval($user[0])</code>.</td></tr>
+    <tr><td><code>getUserInfo()</code></td><td>Die Zeile des Mitglieds in der Benutzertabelle oder ein leeres Array für einen Gast</td></tr>
+    <tr><td><code>isAdmin()</code></td><td>Ob der Besucher im Panel angemeldet ist</td></tr>
+    <tr><td><code>isAdmin(true)</code></td><td>Ob der Besucher ein Administrator mit vollem Zugriff ist</td></tr>
+    <tr><td><code>is_admin_modul('notes')</code></td><td>Ob der Administrator das Modul verwalten darf</td></tr>
+    <tr><td><code>is_moder('notes')</code></td><td>Ob der Besucher im Panel mit vollem Zugriff oder mit den Rechten für das Modul angemeldet ist</td></tr>
+  </tbody>
+</table>
+
+<h2>Formulare</h2>
+<table>
+  <thead><tr><th>Funktion</th><th>Verwendung</th></tr></thead>
+  <tbody>
+    <tr><td><code>getSiteToken(string $scope)</code></td><td>Das Token für das verborgene Feld <code>token</code> eines Formulars</td></tr>
+    <tr><td><code>checkSitePost(string $scope)</code></td><td>Auf der Website: true bei einem POST mit dem richtigen Token</td></tr>
+    <tr><td><code>checkAdminPost(string $scope)</code></td><td>Im Panel: dasselbe, und die Aktion wird ins Protokoll des Panels geschrieben</td></tr>
+    <tr><td><code>getCaptcha(string $act)</code></td><td>Das Captcha einer Aktion, wenn die Einstellungen eines verlangen</td></tr>
+    <tr><td><code>checkCaptcha(string $act)</code></td><td><code>true</code>, wenn die Antwort falsch ist und die Anfrage abbrechen muss</td></tr>
+  </tbody>
+</table>
+<p>Mehr zu Tokens, Filtern und Escaping steht unter <a href="/security-api.html">Sicherheits-API</a>.</p>
+
+<h2>Texte und Einstellungen</h2>
+<ul>
+  <li><code>getLang('notes')</code> lädt die Texte eines Moduls, <code>getLang('notes', true)</code> die seines Bereichs im Panel. Der Kern erledigt das, bevor er das Modul ausführt.</li>
+  <li>Die globale Variable <code>$locale</code> enthält den Code der aktuellen Sprache, etwa <code>en</code>.</li>
+  <li><code>$conf</code> enthält jede Einstellung. <code>setConfigFile('notes.php', $data)</code> speichert die Einstellungen eines Moduls. Siehe <a href="/creating-modules.html#settings">Module erstellen</a>.</li>
+</ul>
+
+<h2>Formatierte Texte</h2>
+<p>Die globale Variable <code>$prs</code> wandelt einen gespeicherten Text in HTML um: Markdown, die Tags von SLAED und angehängte Dateien.</p>
+<sample lang="php">$html = $prs->filterContent($row['body'], true, 'notes');</sample>
+<table>
+  <thead><tr><th>Argument</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>$src</code></td><td>Der Text, wie er gespeichert ist</td></tr>
+    <tr><td><code>$safe</code></td><td><code>true</code> für jeden Text, den eine Person eingegeben hat. HTML darin wird escaped.</td></tr>
+    <tr><td><code>$mod</code></td><td>Das Modul des Textes. Seine angehängten Dateien werden aus dem Ordner dieses Moduls gelesen.</td></tr>
+    <tr><td><code>$hoff</code></td><td>Verschiebt die Überschriften nach unten: Mit <code>1</code> wird eine Überschrift <code>#</code> zu <code>h2</code></td></tr>
+    <tr><td><code>$fmt</code></td><td>Leer für Markdown. <code>breaks</code> macht aus jedem Zeilenumbruch eine neue Zeile, <code>plain</code> liest den Text ohne Markdown.</td></tr>
+    <tr><td><code>$own</code></td><td>Der Eigentümer der angehängten Dateien als Ort und ID, etwa <code>['node', 12]</code>. Ein eigenes Modul lässt es leer.</td></tr>
+    <tr><td><code>$trust</code></td><td><code>true</code> nur für einen Text, den ein Administrator mit vollem Zugriff geschrieben hat. Dann funktionieren die Tags <code>[usehtml]</code> und <code>[usephp]</code>. Übergeben Sie es per Name: <code>trust: true</code>.</td></tr>
+  </tbody>
+</table>
+<p>Solange <ui>Cache parsed content?</ui> in den <a href="/configuration.html#optimization">Einstellungen</a> eingeschaltet ist, wird ein Text ab 2 KB einen Tag lang als fertiges Ergebnis aufbewahrt, deshalb kostet die nächste Seite mit ihm fast nichts. Die Syntax für Autoren steht unter <a href="/writing.html">Schreiben mit Markdown</a>.</p>
+
+<h2>Mail</h2>
+<p>Eine E-Mail kommt in die Warteschlange, und der Scheduler versendet sie. Die Seite wartet nicht auf den Mailserver.</p>
+<sample lang="php">global $mailer;
+$mailer->addQueue([
+    'kind' => 'notes',
+    'email' => $to,
+    'title' => $subject,
+    'body' => $html,
+]);</sample>
+<ul>
+  <li><code>kind</code> benennt die E-Mail in der Warteschlange des Panels.</li>
+  <li>Die E-Mail geht von der Adresse der Website aus. <code>sender</code> setzt die Antwortadresse, etwa die eines Besuchers, der ein Formular ausgefüllt hat.</li>
+  <li><code>prio</code> setzt die Priorität, standardmäßig 3.</li>
+</ul>
+<p>Die Warteschlange ist unter <a href="/mail.html#the-queue">Mail</a> beschrieben.</p>
+
+<h2>Protokolle</h2>
+<sample lang="php">Logger::addSite('warning', 'A note could not be read', ['id' => $id]);</sample>
+<p>Die Zeile geht mit der Anfrage nach <code>error_site.log</code>. Die Stufen sind <code>debug</code>, <code>info</code>, <code>notice</code>, <code>warning</code>, <code>error</code> und <code>critical</code>. Ein Wert, dessen Schlüssel wie ein Passwort, ein Token, ein Schlüssel oder ein Code aussieht, wird maskiert. Die Protokolle sind unter <a href="/logs.html">Protokolle</a> beschrieben.</p>
+
+<h2>Der Datei-Cache</h2>
+<sample lang="php">$file = Cache::getFile(['notes', 'list', $locale], 'html');
+if (Cache::isFresh($file, 600)) {
+    $html = Cache::getBody($file);
+} else {
+    $html = getNotesHtml();
+    Cache::setBody($file, $html);
+}</sample>
+<ul>
+  <li>Die Teile des Schlüssels benennen den Eintrag. Nehmen Sie alles hinein, was das Ergebnis ändert, etwa die Sprache.</li>
+  <li><code>isFresh()</code> erwartet das Alter in Sekunden.</li>
+  <li>Die Dateien liegen in <code>storage/cache/data/</code>. Der Scheduler-Job <code>cachegc</code> entfernt eine Datei einen Tag nach ihrem letzten Schreiben.</li>
+  <li><code>setBody()</code> schreibt über eine temporäre Datei, deshalb sieht ein Leser nie eine halbe Datei.</li>
+</ul>
+
+<h2>Arbeit nach der Antwort</h2>
+<sample lang="php">addDeferredTask(static function () use ($id): void {
+    updateNoteViews($id);
+});</sample>
+<p>Die Aufgabe läuft am Ende der Anfrage, nachdem <code>setFoot()</code> die Seite ausgegeben und gesendet hat. Die Anfrage endet erst nach der Aufgabe, halten Sie sie also kurz. Ein Fehler in der Aufgabe landet in <code>error_site.log</code>.</p>

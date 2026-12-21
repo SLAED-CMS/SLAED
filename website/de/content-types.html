@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS Inhaltstypen für Entwickler: Profile und Code</title>
+<meta name="description" content="Inhaltstypen von SLAED CMS im Code: wo ein Typ liegt, die Profildatei, Zusatzfelder, die Templates eines Typs und Beiträge aus PHP lesen.">
+<link rel="canonical" href="https://slaed.de/content-types.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/content-types.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/content-types.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/content-types.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Inhaltstypen für Entwickler">
+<meta property="og:description" content="Inhaltstypen von SLAED CMS im Code: wo ein Typ liegt, die Profildatei, Zusatzfelder, die Templates eines Typs und Beiträge aus PHP lesen.">
+<meta property="og:url" content="https://slaed.de/content-types.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-code.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Entwickler">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Inhaltstypen für Entwickler","image":"https://slaed.de/assets/img/social-code.jpg","description":"Inhaltstypen von SLAED CMS im Code: wo ein Typ liegt, die Profildatei, Zusatzfelder, die Templates eines Typs und Beiträge aus PHP lesen.","url":"https://slaed.de/content-types.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Entwickler","item":"https://slaed.de/architecture.html"},{"@type":"ListItem","position":3,"name":"Inhaltstypen"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/content-types.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Entwickler</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html" aria-current="page">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/content-types.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li><a href="/architecture.html">Entwickler</a></li>
+            <li aria-current="page">Inhaltstypen</li>
+          </ol>
+        </nav>
+        <h1>Inhaltstypen für Entwickler</h1>
+        <p class="sl-lead">Ein Inhaltstyp ist Konfiguration, kein Code. Sie legen ihn im Panel an, geben ihn als Profildatei weiter, gestalten ihn mit Templates des Themes und lesen seine Beiträge aus PHP.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Entwickler</span></li>
+          <li><span class="sl-pill">8 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="7">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 07</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#where-a-type-lives" data-part="1">Wo ein Typ liegt</a>
+              <ol>
+                <li><a href="#rules-of-the-name" data-part="1">Regeln für den Namen</a></li>
+              </ol>
+            </li>
+            <li><a href="#profiles" data-part="2">Profile</a>
+            </li>
+            <li><a href="#extra-fields" data-part="3">Zusatzfelder</a>
+            </li>
+            <li><a href="#templates-of-a-type" data-part="4">Templates eines Typs</a>
+              <ol>
+                <li><a href="#what-a-template-gets" data-part="4">Was ein Template erhält</a></li>
+              </ol>
+            </li>
+            <li><a href="#materials-in-php" data-part="5">Beiträge in PHP</a>
+            </li>
+            <li><a href="#the-list-and-search-engines" data-part="6">Die Liste und Suchmaschinen</a>
+              <ol>
+                <li><a href="#the-address-of-a-list" data-part="6">Die Adresse einer Liste</a></li>
+                <li><a href="#what-search-engines-get" data-part="6">Was Suchmaschinen erhalten</a></li>
+              </ol>
+            </li>
+            <li><a href="#extensions" data-part="7">Erweiterungen</a>
+              <ol>
+                <li><a href="#the-contract" data-part="7">Der Vertrag</a></li>
+              </ol>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<p>Wie Sie einen Typ im Panel anlegen, steht unter <a href="/content.html">Inhalte</a>. Diese Seite beschreibt, was dahinter steckt.</p>
+
+<h2 id="where-a-type-lives"><span>Wo ein Typ liegt</span><a class="sl-anchor" href="#where-a-type-lives" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Ein Typ hat einen Namen, etwa <code>reviews</code>. Mit dem Namen beginnt jede Adresse des Typs: <code>/reviews</code>, <code>/reviews/&lt;category&gt;</code>, <code>/reviews/&lt;material&gt;</code>. Der Name steht fest, sobald der Typ angelegt ist.</p>
+<div class="sl-table" data-name="Wo ein Typ liegt"><table>
+  <thead><tr><th>Teil</th><th>Ort</th></tr></thead>
+  <tbody>
+    <tr><td>Der Datensatz des Typs</td><td>Die Tabelle <code>_node_types</code></td></tr>
+    <tr><td>Seine Einstellungen</td><td><code>config/node.php</code>, Schlüssel <code>types</code></td></tr>
+    <tr><td>Seine Zusatzfelder</td><td><code>config/fields.php</code></td></tr>
+    <tr><td>Seine Upload-Regel</td><td><code>config/uploads.php</code>, Dateien in <code>uploads/node/&lt;name&gt;</code></td></tr>
+    <tr><td>Seine Bewertungsregel</td><td><code>config/ratings.php</code></td></tr>
+    <tr><td>Seine Beiträge</td><td>Die Tabelle <code>_nodes</code>, eine gemeinsame Nummerierung für alle Typen</td></tr>
+    <tr><td>Das Recht, ihn zu moderieren</td><td>Der Schlüssel <code>node-&lt;name&gt;</code> eines Administrators</td></tr>
+  </tbody>
+</table></div>
+<p>Das Panel schreibt all das zusammen. Ändern Sie einen Typ im Panel, nie von Hand in den Dateien.</p>
+<h3 id="rules-of-the-name"><span>Regeln für den Namen</span><a class="sl-anchor" href="#rules-of-the-name" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li>Kleine lateinische Buchstaben und Ziffern, bis zu 20 Zeichen, am Anfang ein Buchstabe.</li>
+  <li>Nicht der Name eines Moduls, eines Ordners der Website oder ein Systemname wie <code>admin</code> oder <code>uploads</code>.</li>
+  <li>Der Name eines gelöschten Typs wird nie wieder vergeben, denn seine alten Adressen bleiben im Adressregister.</li>
+</ul>
+
+<h2 id="profiles"><span>Profile</span><a class="sl-anchor" href="#profiles" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Ein Profil ist ein Typ in einer JSON-Datei. Die 16 fertigen Typen der Installation stammen aus den Profilen in <code>modules/node/profiles/</code>. Die Schaltfläche <span class="sl-ui"><span>Export</span></span> eines Typs im Panel erzeugt eine solche Datei. Mit <span class="sl-ui"><span>Import</span></span> legen Sie daraus einen Typ auf einer anderen Website an.</p>
+<div class="sl-code"><div class="sl-code-bar"><span>json</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>{
+    &quot;format&quot;: &quot;slaed.node&quot;,
+    &quot;version&quot;: 1,
+    &quot;type&quot;: {
+        &quot;name&quot;: &quot;reviews&quot;,
+        &quot;title&quot;: &quot;_REVIEWS&quot;,
+        &quot;intro&quot;: &quot;&quot;,
+        &quot;ext&quot;: &quot;&quot;,
+        &quot;sort&quot;: 140,
+        &quot;settings&quot;: { &quot;list&quot;: {}, &quot;view&quot;: {}, &quot;form&quot;: [], &quot;workflow&quot;: {}, &quot;admin&quot;: {}, &quot;features&quot;: {}, &quot;assets&quot;: {}, &quot;integrations&quot;: {}, &quot;ext&quot;: {} },
+        &quot;fields&quot;: {},
+        &quot;uploads&quot;: [],
+        &quot;rating&quot;: []
+    }
+}</code></pre></div>
+<ul>
+  <li><code>settings</code> enthält die Reiter des Typs im Panel: Liste, Ansicht, Formular, Veröffentlichung, Funktionen wie Kommentare oder Kategorien, Ressourcen und Integrationen.</li>
+  <li><code>fields</code>, <code>uploads</code> und <code>rating</code> sind die Zusatzfelder, die Upload-Regel und die Bewertungsregel.</li>
+  <li>Ein Titel darf eine Konstante mit <code>_</code> sein. Sie muss in <code>lang/</code> der Website definiert sein.</li>
+</ul>
+<p>Um einen Typ an andere Websites weiterzugeben, bauen Sie ihn im Panel, exportieren ihn und geben die Datei weiter. Sie enthält keinen Code und keine Beiträge. Ein importierter Typ wird ausgeschaltet angelegt.</p>
+
+<h2 id="extra-fields"><span>Zusatzfelder</span><a class="sl-anchor" href="#extra-fields" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Ein Feld ergänzt jeden Beitrag des Typs um einen Wert, etwa einen Preis oder eine Wertung.</p>
+<div class="sl-code"><div class="sl-code-bar"><span>json</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>&quot;fields&quot;: {
+    &quot;stars&quot;: {
+        &quot;title&quot;: &quot;_NODE_SCORE&quot;,
+        &quot;intro&quot;: &quot;&quot;,
+        &quot;type&quot;: &quot;int&quot;,
+        &quot;default&quot;: null,
+        &quot;options&quot;: {&quot;min&quot;: 1, &quot;max&quot;: 5},
+        &quot;req&quot;: true,
+        &quot;multi&quot;: false,
+        &quot;active&quot;: true,
+        &quot;sort&quot;: 10
+    }
+}</code></pre></div>
+<div class="sl-table" data-name="Zusatzfelder"><table>
+  <thead><tr><th>Typ</th><th>Wert</th></tr></thead>
+  <tbody>
+    <tr><td><code>text</code>, <code>textarea</code></td><td>Eine Zeile oder ein längerer Text</td></tr>
+    <tr><td><code>select</code></td><td>Ein Schlüssel aus einer Liste, mit <code>multi</code> auch mehrere</td></tr>
+    <tr><td><code>bool</code></td><td>Ja oder nein</td></tr>
+    <tr><td><code>int</code>, <code>decimal</code></td><td>Eine ganze Zahl oder eine Zahl mit fester Anzahl Nachkommastellen in <code>scale</code></td></tr>
+    <tr><td><code>date</code>, <code>datetime</code></td><td>Ein Datum oder ein Datum mit Uhrzeit</td></tr>
+    <tr><td><code>email</code>, <code>url</code></td><td>Eine E-Mail-Adresse oder eine Webadresse</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Ein Feldname besteht aus kleinen lateinischen Buchstaben, Ziffern und <code>_</code>, bis zu 32 Zeichen. Behalten Sie ihn bei, sobald Werte darunter gespeichert sind.</li>
+  <li><code>min</code> und <code>max</code> zählen bei Texten die Zeichen, bei Zahlen und Datumsangaben den Wert und bei einer Mehrfachliste die gewählten Einträge.</li>
+  <li>Ein ausgeschaltetes Feld verschwindet aus Formular und Seite. Seine gespeicherten Werte bleiben erhalten.</li>
+</ul>
+<p>Dieselben Felder dienen auch den Benutzerkonten und dem Forum. Siehe <a href="/additional-fields.html">Zusatzfelder</a>.</p>
+
+<h2 id="templates-of-a-type"><span>Templates eines Typs</span><a class="sl-anchor" href="#templates-of-a-type" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Ein Typ hat keine eigenen Templates. Alle Typen teilen sich die Templates von Node im Theme:</p>
+<div class="sl-table" data-name="Templates eines Typs"><table>
+  <thead><tr><th>Datei</th><th>Zeigt</th></tr></thead>
+  <tbody>
+    <tr><td><code>partials/node/list.html</code></td><td>Die Liste der Beiträge</td></tr>
+    <tr><td><code>partials/node/view.html</code></td><td>Einen einzelnen Beitrag</td></tr>
+    <tr><td><code>partials/node/head.html</code>, <code>hints.html</code></td><td>Den Kopf einer Liste und ihre Hinweise</td></tr>
+    <tr><td><code>fragments/node/card.html</code>, <code>block.html</code></td><td>Einen Beitrag in einer Liste und in einem Block</td></tr>
+    <tr><td><code>fragments/node/image.html</code>, <code>gallery.html</code>, <code>download.html</code>, <code>player.html</code>, <code>link.html</code>, <code>tree.html</code></td><td>Bilder, Dateien, Medien, Links und den Baum einer Dokumentation</td></tr>
+  </tbody>
+</table></div>
+<p>Der <span class="sl-ui"><span>Darstellungsmodus</span></span> eines Typs wählt einen eigenen Satz: <code>article</code>, <code>docs</code>, <code>faq</code>, <code>files</code>, <code>media</code>, <code>support</code> oder <code>event</code>. Eine Datei in <code>partials/node/&lt;mode&gt;/</code> oder <code>fragments/node/&lt;mode&gt;/</code> ersetzt für diesen Modus die gleichnamige Basisdatei. Ein Modus ohne diese Datei nutzt die Basisdatei. <code>head.html</code> und <code>hints.html</code> werden nie ersetzt.</p>
+<h3 id="what-a-template-gets"><span>Was ein Template erhält</span><a class="sl-anchor" href="#what-a-template-gets" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Die Karte und die Seite eines Beitrags erhalten dieselben Schlüssel dazu:</p>
+<div class="sl-table" data-name="Was ein Template erhält"><table>
+  <thead><tr><th>Schlüssel</th><th>Enthält</th></tr></thead>
+  <tbody>
+    <tr><td><code>id</code>, <code>type</code>, <code>href</code></td><td>Die Nummer des Beitrags, den Namen seines Typs und seine Adresse</td></tr>
+    <tr><td><code>title</code>, <code>intro</code>, <code>intro_html</code></td><td>Den Titel sowie die Einleitung als reinen Text und als HTML</td></tr>
+    <tr><td><code>body_html</code></td><td>Den Text als HTML, nur auf der Seite</td></tr>
+    <tr><td><code>author</code>, <code>ahref</code></td><td>Den Namen des Autors und die Adresse des Profils. Ein Gast als Autor hat keine Adresse.</td></tr>
+    <tr><td><code>ctitle</code>, <code>chref</code></td><td>Die Hauptkategorie und ihre Adresse</td></tr>
+    <tr><td><code>date</code>, <code>date_iso</code>, <code>mtime_iso</code></td><td>Das Veröffentlichungsdatum als Text und im ISO-Format sowie die letzte Änderung im ISO-Format</td></tr>
+    <tr><td><code>views</code>, <code>comnum</code>, <code>rating</code>, <code>ratings</code></td><td>Die Aufrufe, die Kommentare, die Durchschnittsbewertung und die Zahl der Stimmen</td></tr>
+    <tr><td><code>fields</code></td><td>Die ausgefüllten Zusatzfelder, jedes mit <code>label_text</code>, <code>value_text</code>, <code>value_html</code> und <code>value_href</code></td></tr>
+    <tr><td><code>assets</code></td><td>Die Ressourcen nach Rolle, jede mit <code>href</code>, <code>name</code>, <code>title</code>, <code>mime</code>, <code>stext</code>, <code>width</code>, <code>height</code> und <code>islink</code></td></tr>
+    <tr><td><code>ext</code></td><td>Die Werte der Erweiterung, etwa <code>ext.state_label</code> einer Anfrage oder <code>ext.starts_text</code> eines Termins</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><code>is_date</code>, <code>is_author</code>, <code>is_category</code> und <code>is_views</code> folgen der Einstellung <span class="sl-ui"><span>In der Liste zeigen</span></span> des Typs.</li>
+  <li><code>is_docs</code>, <code>is_faq</code>, <code>is_files</code>, <code>is_media</code>, <code>is_support</code> und <code>is_event</code> geben den Darstellungsmodus an.</li>
+  <li>Eine Karte erhält außerdem <code>cover</code>, die Adresse ihres ersten Bildes, und <code>download</code>, die erste Datei oder den ersten Link zum Herunterladen.</li>
+  <li>Die Seite erhält außerdem <code>fields_html</code>, <code>assets_html</code>, <code>files_html</code>, <code>rels_html</code>, <code>poll_html</code> und <code>tree_html</code>, fertig zur Ausgabe.</li>
+  <li>Auch die Schaltflächen kommen fertig: <code>fav_html</code>, <code>rating_html</code> und <code>moder_html</code>, das Menü eines Moderators.</li>
+</ul>
+<p>Ein Schlüssel auf <code>_html</code> enthält HTML und wird mit drei geschweiften Klammern ausgegeben. Jeder andere Schlüssel wird mit zwei ausgegeben. <a href="/templates.html#output">Ausgabe</a></p>
+
+<h2 id="materials-in-php"><span>Beiträge in PHP</span><a class="sl-anchor" href="#materials-in-php" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Block <code>node.php</code> und der Abschnitt <span class="sl-ui"><span>Neueste Beiträge</span></span> des Website-Baukastens zeigen die neuesten Beiträge ohne Code. Ein Modul, das dasselbe braucht, liest sie über den Kern:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>global $tpl, $prs, $fld;
+[$types, $list] = getNodeFeed([&#039;type&#039; =&gt; [&#039;news&#039;], &#039;mode&#039; =&gt; &#039;last&#039;, &#039;limit&#039; =&gt; 5], [&#039;mod&#039; =&gt; &#039;notes&#039;]);
+$view = new NodeView($prs, $fld);
+$items = &#039;&#039;;
+foreach ($list as $node) {
+    $type = $types[$node-&gt;tid];
+    $items .= $tpl-&gt;getHtmlFrag(getNodeTplName(&#039;fragments&#039;, &#039;block&#039;, $type), $view-&gt;getNodeView($type, $node, &#039;card&#039;));
+}</code></pre></div>
+<ul>
+  <li><code>type</code> listet die Namen der Typen auf oder bleibt für alle Typen leer. <code>mode</code> ist <code>last</code> für die neuesten Beiträge oder <code>home</code> für die Beiträge, die für die Startseite markiert sind.</li>
+  <li><code>limit</code> ist die Zahl der Beiträge. Es gibt nie mehr zurück, als <span class="sl-ui"><span>Beiträge pro Seite</span></span> eines gelesenen Typs erlaubt.</li>
+  <li>Ein Typ wird nur gelesen, wenn <span class="sl-ui"><span>Blöcke</span></span> unter seinen <span class="sl-ui"><span>Integrationen</span></span> eingeschaltet ist.</li>
+  <li>Das Lesen beachtet die Rechte des Besuchers: Unveröffentlichte Beiträge, gesperrte Kategorien und andere Sprachen kommen nie zurück.</li>
+  <li>Das zweite Argument nennt den Aufrufer im Protokoll, falls das Lesen fehlschlägt.</li>
+</ul>
+<p>Ein <code>$node</code> trägt die gespeicherten Werte: <code>id</code>, <code>title</code>, <code>intro</code>, <code>pubdate</code>, <code>views</code> und die Zusatzfelder in <code>fields</code>. Für vollständiges Lesen mit Filtern liefert <code>getNodeReader()</code> den Reader, den das Modul Node selbst nutzt.</p>
+
+<h2 id="the-list-and-search-engines"><span>Die Liste und Suchmaschinen</span><a class="sl-anchor" href="#the-list-and-search-engines" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<h3 id="the-address-of-a-list"><span>Die Adresse einer Liste</span><a class="sl-anchor" href="#the-address-of-a-list" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Eine Liste nimmt ihre Filter aus den Parametern ihrer Adresse, etwa <code>/news?order=views&amp;dir=desc</code>:</p>
+<div class="sl-table" data-name="Die Adresse einer Liste"><table>
+  <thead><tr><th>Schlüssel</th><th>Nimmt an</th></tr></thead>
+  <tbody>
+    <tr><td><code>page</code></td><td>Die Nummer der Seite</td></tr>
+    <tr><td><code>order</code></td><td><code>published</code> sowie <code>updated</code>, <code>title</code>, <code>views</code> oder <code>rating</code>, wenn <span class="sl-ui"><span>Erlaubte Sortierungen</span></span> sie enthält</td></tr>
+    <tr><td><code>dir</code></td><td><code>asc</code> oder <code>desc</code></td></tr>
+    <tr><td><code>let</code></td><td>Einen Buchstaben oder eine Ziffer, wenn der Typ <span class="sl-ui"><span>Buchstabenindex</span></span> nutzt</td></tr>
+    <tr><td><code>new</code>, <code>fav</code></td><td><code>1</code> für die Beiträge seit dem letzten Besuch eines Mitglieds bzw. für seine Favoriten</td></tr>
+    <tr><td><code>archive</code></td><td><code>1</code> für vergangene Termine, nur in einem Typ mit der Erweiterung <code>event</code></td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Auf einen Wert, den die Liste nicht annimmt, antwortet sie mit 400, etwa auf eine unbekannte Sortierung, einen Buchstaben ohne Index oder <code>archive</code> außerhalb von Terminen.</li>
+  <li>Ein Typ mit der Erweiterung <code>event</code> antwortet auf <code>order</code> und <code>dir</code> mit 400. Seine Liste richtet sich immer nach dem Beginn der Termine.</li>
+  <li>Eine Seite hinter der letzten antwortet mit 404, ebenso eine Kategorie, die der Typ nicht hat oder die der Besucher nicht öffnen darf.</li>
+  <li>Die Standardsortierung und die Standardrichtung des Typs leiten mit 301 auf die Adresse ohne diese Parameter um.</li>
+  <li>Die Liste eines Support-Desks antwortet einem Gast mit 403.</li>
+  <li>Die Ansicht, die ein Besucher wählt, bleibt ein Jahr lang im Cookie <code>slaed-view-&lt;name&gt;</code> gespeichert.</li>
+</ul>
+<h3 id="what-search-engines-get"><span>Was Suchmaschinen erhalten</span><a class="sl-anchor" href="#what-search-engines-get" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<div class="sl-table" data-name="Was Suchmaschinen erhalten"><table>
+  <thead><tr><th>Seite</th><th>Robots</th><th>Kanonische Adresse</th></tr></thead>
+  <tbody>
+    <tr><td>Eine Liste oder Kategorie, jede ihrer Seiten</td><td><code>index, follow</code></td><td>Die Adresse des Typs oder der Kategorie mit der Seite</td></tr>
+    <tr><td>Die erste Seite des Typs, den die Startseite zeigt</td><td><code>index, follow</code></td><td>Die Wurzel der Website</td></tr>
+    <tr><td>Eine Liste mit <code>order</code>, <code>dir</code>, <code>let</code>, <code>new</code> oder <code>fav</code></td><td><code>noindex, follow</code></td><td>Keine</td></tr>
+    <tr><td>Ein Beitrag</td><td><code>index, follow</code></td><td>Die Adresse des Beitrags</td></tr>
+    <tr><td>Jede Seite eines Support-Desks</td><td><code>noindex, nofollow</code></td><td>Keine</td></tr>
+  </tbody>
+</table></div>
+<p><span class="sl-ui"><span>Seitenart für Suchmaschinen</span></span> auf dem Reiter <span class="sl-ui"><span>Integrationen</span></span> legt die Seitenart eines Beitrags fest. Eine Liste ist immer eine Sammlung.</p>
+<div class="sl-table" data-name="Was Suchmaschinen erhalten, 2"><table>
+  <thead><tr><th>Seitenart</th><th>Schema.org</th><th>Open Graph</th></tr></thead>
+  <tbody>
+    <tr><td><code>website</code></td><td><code>WebPage</code></td><td><code>website</code></td></tr>
+    <tr><td><code>article</code></td><td><code>Article</code></td><td><code>article</code></td></tr>
+    <tr><td><code>news</code></td><td><code>NewsArticle</code></td><td><code>article</code></td></tr>
+    <tr><td>Eine Liste</td><td><code>CollectionPage</code></td><td><code>website</code></td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Die Beschreibung eines Beitrags besteht aus den ersten 160 Zeichen seiner Einleitung.</li>
+  <li>Eine Liste übernimmt die Beschreibung ihres Typs. Eine Kategorieseite hat keine.</li>
+  <li>Das Bild für soziale Netzwerke ist das Titelbild des Beitrags oder, wenn er keines hat, das Bild der Website.</li>
+  <li>Die Open-Graph-Tags brauchen <span class="sl-ui"><span>Open Graph aktivieren?</span></span>, die Schema.org-Daten brauchen <span class="sl-ui"><span>Schema.org aktivieren?</span></span>. <a href="/configuration.html#markup">Markup</a></li>
+</ul>
+
+<h2 id="extensions"><span>Erweiterungen</span><a class="sl-anchor" href="#extensions" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Das meiste Verhalten ergibt sich aus Einstellungen und Feldern. Drei Typen brauchen eigenen Code, und der Kern bringt ihn als Erweiterungen mit:</p>
+<div class="sl-table" data-name="Erweiterungen"><table>
+  <thead><tr><th>Erweiterung</th><th>Fügt hinzu</th></tr></thead>
+  <tbody>
+    <tr><td><code>support</code></td><td>Private Anfragen mit Antworten, Status und Prioritäten</td></tr>
+    <tr><td><code>sync</code></td><td>Beiträge, die aus einem RSS- oder Atom-Feed geladen und aktualisiert werden</td></tr>
+    <tr><td><code>event</code></td><td>Beginn, Ende und Ort eines Termins, kommende Termine zuerst</td></tr>
+  </tbody>
+</table></div>
+<p>Wie jede davon für den Betreiber einer Website funktioniert, steht unter <a href="/content-extensions.html">Erweiterungen der Inhaltstypen</a>.</p>
+<h3 id="the-contract"><span>Der Vertrag</span><a class="sl-anchor" href="#the-contract" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Eine Erweiterung ist eine Klasse, die das Interface <code>NodeExtension</code> aus <code>core/classes/node/extension.php</code> umsetzt. Sie hat zehn Methoden:</p>
+<div class="sl-table" data-name="Der Vertrag"><table>
+  <thead><tr><th>Methode</th><th>Aufgabe</th></tr></thead>
+  <tbody>
+    <tr><td><code>filterNodeConfig()</code></td><td>Prüft die Einstellungen, die die Erweiterung von ihrem Typ braucht, und verweigert ein Speichern, das sie verletzt</td></tr>
+    <tr><td><code>filterNodeData()</code></td><td>Prüft die Werte der Erweiterung in einem Beitrag, bevor er geschrieben wird</td></tr>
+    <tr><td><code>getNodeScope()</code></td><td>Schränkt jedes Lesen des Typs ein, etwa auf die eigenen Anfragen eines Mitglieds</td></tr>
+    <tr><td><code>getNodeOrder()</code></td><td>Legt die Reihenfolge der Liste fest, etwa den nächsten Termin zuerst</td></tr>
+    <tr><td><code>checkNodeAction()</code></td><td>Verbietet über die Regeln des Kerns hinaus einen Kommentar, eine Stimme, einen Favoriten, einen Download oder eine Meldung. Was der Kern abgelehnt hat, erlaubt sie nie.</td></tr>
+    <tr><td><code>updateNodeAction()</code></td><td>Reagiert auf eine erfolgte Aktion, etwa eine Antwort, die den Status einer Anfrage ändert</td></tr>
+    <tr><td><code>addNodeData()</code>, <code>updateNodeData()</code>, <code>deleteNodeData()</code></td><td>Schreiben und entfernen die Datensätze der Erweiterung in der Transaktion des Beitrags</td></tr>
+    <tr><td><code>getNodeData()</code></td><td>Liest die Daten der Erweiterung für eine ganze Seite von Beiträgen auf einmal</td></tr>
+  </tbody>
+</table></div>
+<p>Die Liste der Erweiterungen ist geschlossen. Die Zuordnung in <code>core/classes/node/ext/load.php</code> nennt die drei, eine vierte wäre also eine Änderung des Kerns. Ein Update des Systems ersetzt diese Datei. <a href="/upgrade.html">SLAED CMS aktualisieren</a></p>
+<p>Die Erweiterung eines Typs lässt sich nur ändern, solange der Typ ausgeschaltet ist und keine Beiträge hat.</p>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/block-development.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-ui-checks-grid"></use></svg></span><span class="sl-card-title">Blockentwicklung</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/templates.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-file-earmark-code"></use></svg></span><span class="sl-card-title">Templates</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/content-types.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

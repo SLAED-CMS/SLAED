@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS Website-Suche: Quellen, Statistik und Handler</title>
+<meta name="description" content="Website-Suche von SLAED CMS einrichten: Quellen wählen, Suchanfragen der Besucher auswerten, Statistik bereinigen und ein eigenes Modul durchsuchbar machen.">
+<link rel="canonical" href="https://slaed.de/site-search.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/site-search.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/site-search.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/site-search.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Website-Suche">
+<meta property="og:description" content="Website-Suche von SLAED CMS einrichten: Quellen wählen, Suchanfragen der Besucher auswerten, Statistik bereinigen und ein eigenes Modul durchsuchbar machen.">
+<meta property="og:url" content="https://slaed.de/site-search.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-content.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Inhalte">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Website-Suche","image":"https://slaed.de/assets/img/social-content.jpg","description":"Website-Suche von SLAED CMS einrichten: Quellen wählen, Suchanfragen der Besucher auswerten, Statistik bereinigen und ein eigenes Modul durchsuchbar machen.","url":"https://slaed.de/site-search.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Inhalte","item":"https://slaed.de/content.html"},{"@type":"ListItem","position":3,"name":"Website-Suche"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/site-search.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Inhalte</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html" aria-current="page">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/site-search.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li><a href="/content.html">Inhalte</a></li>
+            <li aria-current="page">Website-Suche</li>
+          </ol>
+        </nav>
+        <h1>Website-Suche</h1>
+        <p class="sl-lead">Das Modul Suche gibt Besuchern eine Suchseite für die Bereiche der Website. Außerdem zeigt es dem Administrator, wonach Besucher suchen und wie oft.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Inhalte</span></li>
+          <li><span class="sl-pill">4 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="5">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 05</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#search-on-the-site" data-part="1">Suche auf der Website</a>
+              <ol>
+                <li><a href="#links-to-a-search" data-part="1">Links zu einer Suche</a></li>
+              </ol>
+            </li>
+            <li><a href="#sources" data-part="2">Quellen</a>
+            </li>
+            <li><a href="#what-visitors-search-for" data-part="3">Wonach Besucher suchen</a>
+              <ol>
+                <li><a href="#clean-the-statistics" data-part="3">Statistik bereinigen</a></li>
+              </ol>
+            </li>
+            <li><a href="#preferences" data-part="4">Einstellungen</a>
+            </li>
+            <li><a href="#make-a-module-searchable" data-part="5">Modul durchsuchbar machen</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="search-on-the-site"><span>Suche auf der Website</span><a class="sl-anchor" href="#search-on-the-site" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Suchseite liegt unter <code>/search</code>. Ihr Formular besteht aus einer Zeile: der Wahl eines Bereichs, dem Suchfeld und der Schaltfläche.</p>
+<ul>
+  <li><span class="sl-ui"><span>In allen Bereichen</span></span> durchsucht jede eingeschaltete Quelle. Ein anderer Eintrag durchsucht eine einzelne Quelle.</li>
+  <li>Gesucht wird die ganze Phrase in Titeln und Texten. Das Feld nimmt bis zu 100 Zeichen auf.</li>
+  <li>Ein Treffer zeigt Bereich, Kategorie, Titel, einen Textausschnitt mit markierter Suchanfrage und das Datum.</li>
+  <li>Ein Moderator eines Bereichs sieht direkt in den Ergebnissen ein Menü, um den Eintrag zu bearbeiten.</li>
+</ul>
+<p>Eine Suchanfrage, die kürzer als das Minimum ist, wird nicht ausgeführt. Nach der Installation liegt das Minimum bei 3 Zeichen.</p>
+<h3 id="links-to-a-search"><span>Links zu einer Suche</span><a class="sl-anchor" href="#links-to-a-search" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Ein Link kann die Ergebnisse sofort öffnen, etwa <code>/search?word=theme&amp;mod=forum</code>.</p>
+<div class="sl-table" data-name="Links zu einer Suche"><table>
+  <thead><tr><th>Schlüssel</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>word</code></td><td>Die Suchanfrage. Ohne sie zeigt die Seite das Formular und einen Hinweis.</td></tr>
+    <tr><td><code>mod</code></td><td>Eine einzelne Quelle: der Name eines Moduls oder Inhaltstyps, der in der Suche eingeschaltet ist. Jeder andere Wert durchsucht alle Quellen.</td></tr>
+    <tr><td><code>page</code></td><td>Die Seite der Ergebnisse. Eine Seite hinter der letzten antwortet mit 404.</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Die Suchanfrage behält Buchstaben, Ziffern, Leerzeichen und die Zeichen <code>% &amp; / | . : ; _ - =</code>. Andere Zeichen fallen weg, und <code>+</code> wird zum Leerzeichen.</li>
+  <li>Das Formular sendet die Suchanfrage im Body der HTTP-Anfrage, daher bleibt die Adresse <code>/search</code>. Die Seitenzahlen tragen die Schlüssel.</li>
+  <li>Auch der Link eines Treffers trägt <code>word</code>, und das Forum markiert die Suchanfrage im Thema.</li>
+  <li>Browser finden die Suche der Website über OpenSearch und können sie als Suchmaschine hinzufügen.</li>
+  <li>Die Suchseite trägt <code>noindex</code>, daher nehmen Suchmaschinen sie nicht auf.</li>
+</ul>
+
+<h2 id="sources"><span>Quellen</span><a class="sl-anchor" href="#sources" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Das Modul durchsucht selbst nichts. Es sammelt die Antworten seiner Quellen: der Inhaltstypen und der Module mit einem Such-Handler. Forum und Umfragen haben einen.</p>
+<p>Der Reiter <span class="sl-ui"><span>Einstellungen</span></span> listet jede mögliche Quelle mit ihrem Zustand, und ein Haken schaltet sie ein:</p>
+<div class="sl-table" data-name="Quellen"><table>
+  <thead><tr><th>Zustand</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Ein</span></span></td><td>Wird durchsucht und steht in der Auswahl der Bereiche</td></tr>
+    <tr><td><span class="sl-ui"><span>Aus</span></span></td><td>Kann suchen, ist aber nicht eingeschaltet</td></tr>
+    <tr><td><span class="sl-ui"><span>Kein Handler</span></span></td><td>Das Modul hat keinen Such-Handler und lässt sich nicht einschalten</td></tr>
+  </tbody>
+</table></div>
+<p>Ein Modul, das für einige Besucher gesperrt ist, wird nie durchsucht. Der Haken eines Inhaltstyps wird in den Einstellungen des Typs gespeichert, genau wie <b>Suche</b> auf seinem Reiter <a href="/content.html#the-tabs-of-a-type">Integrationen</a>.</p>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Suche auf einer großen Website</p><p>Die Suche vergleicht die Suchanfrage mit Titel und Text jedes Eintrags und nutzt keinen Volltextindex. Schalten Sie auf einer Website mit Zehntausenden Einträgen weniger Quellen ein und halten Sie das Minimum bei 3 oder mehr.</p></div></div>
+
+<h2 id="what-visitors-search-for"><span>Wonach Besucher suchen</span><a class="sl-anchor" href="#what-visitors-search-for" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Schalten Sie <span class="sl-ui"><span>Analysator der Suchanfragen aktivieren?</span></span> unter <span class="sl-ui"><span>Einstellungen</span></span> ein, um die Suchanfragen zu sammeln. Nach der Installation ist die Auswertung ausgeschaltet. Anfragen von Suchrobotern werden nie gezählt.</p>
+<ul>
+  <li><span class="sl-ui"><span>Home</span></span> listet die Suchanfragen, die neuesten zuerst, mit ihrem Bereich und der Zahl der Eingaben. Kacheln oben zeigen <span class="sl-ui"><span>Gesamtanfragen</span></span>, <span class="sl-ui"><span>Eindeutige</span></span>, <span class="sl-ui"><span>Letzte Anfrage</span></span>, <span class="sl-ui"><span>Top Suchanfragen</span></span> und <span class="sl-ui"><span>Top Modul</span></span>.</li>
+  <li><span class="sl-ui"><span>Top Suchanfragen</span></span> fasst dieselbe Suchanfrage aus allen Bereichen zusammen, die häufigsten zuerst.</li>
+</ul>
+<p>Eine Suchanfrage in einem Bereich ist ein Eintrag mit Zähler, daher bleibt die Statistik klein.</p>
+<h3 id="clean-the-statistics"><span>Statistik bereinigen</span><a class="sl-anchor" href="#clean-the-statistics" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Der Reiter <span class="sl-ui"><span>Löschen</span></span> hat vier Modi. Gelöschte Einträge lassen sich nicht wiederherstellen.</p>
+<ul>
+  <li><span class="sl-ui"><span>Suchstatistik löschen</span></span> entfernt alle Einträge.</li>
+  <li><span class="sl-ui"><span>Nach Modul löschen</span></span> entfernt die Einträge eines Bereichs.</li>
+  <li><span class="sl-ui"><span>Älter löschen als</span></span> entfernt die Einträge, die älter als eine bestimmte Zahl von Tagen sind.</li>
+  <li><span class="sl-ui"><span>Leere Suchanfragen löschen</span></span> entfernt die Einträge ohne Text.</li>
+</ul>
+
+<h2 id="preferences"><span>Einstellungen</span><a class="sl-anchor" href="#preferences" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Einstellungen"><table>
+  <thead><tr><th>Einstellung</th><th>Nach der Installation</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Analysator der Suchanfragen aktivieren?</span></span></td><td>Nein</td></tr>
+    <tr><td><span class="sl-ui"><span>Minimale Anzahl der Zeichen in der Suchanfrage</span></span></td><td>3</td></tr>
+    <tr><td><span class="sl-ui"><span>Höchstzahl der Ergebnisse aus einem Bereich</span></span></td><td>500. Alle Inhaltstypen zusammen zählen als ein Bereich.</td></tr>
+    <tr><td><span class="sl-ui"><span>Einträge pro Seite der Website</span></span></td><td>Leer: die allgemeine Zahl der Website</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="make-a-module-searchable"><span>Modul durchsuchbar machen</span><a class="sl-anchor" href="#make-a-module-searchable" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Ein Modul nimmt mit einer Datei <code>modules/&lt;name&gt;/search.php</code> an der Suche teil. Die Datei gibt eine Funktion zurück. Die Funktion erhält die Suchanfrage in <code>$state['word']</code> und das Limit der Zeilen in <code>$state['lim']</code> und gibt die Zeilen zurück, die ein Besucher sehen darf.</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>&lt;?php
+if (!defined(&#039;FUNC_FILE&#039;)) die(&#039;Illegal file access&#039;);
+
+return static function (array $state): array {
+    global $db;
+    $rows = [];
+    $like = &#039;%&#039;.str_replace([&#039;!&#039;, &#039;%&#039;, &#039;_&#039;], [&#039;!!&#039;, &#039;!%&#039;, &#039;!_&#039;], $state[&#039;word&#039;]).&#039;%&#039;;
+    $result = $db-&gt;getSqlQuery(
+        &#039;SELECT id, title, body, time FROM &#039;.PREFIX_DB.&#039;_notes&#039;
+        .&#039; WHERE title LIKE :worda ESCAPE \&#039;!\&#039; OR body LIKE :wordb ESCAPE \&#039;!\&#039;&#039;
+        .&#039; ORDER BY time DESC LIMIT :lim&#039;,
+        [&#039;worda&#039; =&gt; $like, &#039;wordb&#039; =&gt; $like, &#039;lim&#039; =&gt; $state[&#039;lim&#039;]]
+    );
+    while ([$id, $title, $body, $time] = $db-&gt;getSqlRow($result)) {
+        $rows[] = [
+            &#039;link&#039; =&gt; [&#039;name&#039; =&gt; &#039;notes&#039;, &#039;id&#039; =&gt; $id],
+            &#039;title&#039; =&gt; htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, &#039;UTF-8&#039;),
+            &#039;time&#039; =&gt; $time,
+            &#039;content&#039; =&gt; $body,
+            &#039;safe&#039; =&gt; true,
+        ];
+    }
+    return $rows;
+};</code></pre></div>
+<div class="sl-table" data-name="Modul durchsuchbar machen"><table>
+  <thead><tr><th>Schlüssel einer Zeile</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>link</code></td><td>Die Teile der Adresse des Eintrags für <code>getSeoUrl()</code>. Pflicht: Eine Zeile ohne diesen Schlüssel wird ausgelassen und protokolliert.</td></tr>
+    <tr><td><code>title</code></td><td>Der Titel, bereits für HTML maskiert. Pflicht.</td></tr>
+    <tr><td><code>time</code></td><td>Das Datum des Eintrags. Pflicht.</td></tr>
+    <tr><td><code>content</code></td><td>Der Text, aus dem der Ausschnitt geschnitten wird</td></tr>
+    <tr><td><code>safe</code>, <code>trust</code></td><td>Wie <code>content</code> gelesen wird: die gleichnamigen Argumente von <a href="/core-functions.html#formatted-texts"><code>filterContent()</code></a></td></tr>
+    <tr><td><code>edit</code></td><td>Die Adresse zum Bearbeiten des Eintrags, für Moderatoren</td></tr>
+    <tr><td><code>cid</code></td><td>Die Kategorie des Eintrags</td></tr>
+    <tr><td><code>comments</code>, <code>reads</code></td><td>Die Zähler der Kommentare und Aufrufe</td></tr>
+    <tr><td><code>post</code></td><td><code>true</code> ergänzt die Zeile <span class="sl-ui"><span>Geschrieben von</span></span> mit dem Autor</td></tr>
+    <tr><td><code>nick</code>, <code>upath</code></td><td>Der Name des Mitglieds, das den Eintrag geschrieben hat, und der Pfad zu seinem Profil. Die Zeile verlinkt dann auf das Profil.</td></tr>
+    <tr><td><code>user</code></td><td>Der Name eines Autors ohne Profil, angezeigt, wenn <code>nick</code> leer ist. Fehlen beide, steht in der Zeile <span class="sl-ui"><span>Gast</span></span>.</td></tr>
+  </tbody>
+</table></div>
+<p>Allein der Handler entscheidet, was sichtbar ist: veröffentlichte Einträge, offene Bereiche, die Sprache. Geben Sie die Suchanfrage nur als Parameter an SQL und maskieren Sie <code>%</code> und <code>_</code> wie oben.</p>
+<p>Der Link des Beispiels ergibt <code>/notes?id=5</code>, die Adresse, die ein eigenes Modul haben kann. Die mitgelieferten Module übergeben stattdessen den Pfad des Eintrags aus der Registry. <a href="/creating-modules.html#addresses">Adressen eines Moduls</a></p>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/surveys.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-bar-chart"></use></svg></span><span class="sl-card-title">Umfragen</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/rss.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rss"></use></svg></span><span class="sl-card-title">RSS</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/site-search.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

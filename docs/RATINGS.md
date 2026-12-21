@@ -235,7 +235,7 @@ The adapters of `getRatingService()`:
 | Scope | Reachable for a visitor | Reachable for the main administrator / forum moderator |
 |---|---|---|
 | `account` | every user row | same |
-| `forum` | topic with `time <= NOW()` and `status > 1`, then the read right `pread` of its category (checked after the lock) | the main administrator and a forum moderator (`is_moder('forum') === 1`) reach every topic |
+| `forum` | topic with `time <= NOW()` and `status > 1`, then the read right `pread` of its category (checked after the lock) | the main administrator and a forum moderator (`is_moder('forum') === 1`) reach every topic, a member of a group with the right to moderate the category (`getForumCats(true)`) every topic of that category |
 | `node.<name>` | active type; the material as `NodeQuery::getNodeTarget()` shows it to the actor; under the lock `NodeService::getLockedTarget()` (type row, then material row) | the main administrator reaches a material in any state and a disabled type, with `enabled = false` |
 
 For the fixed scopes `enabled` is always `true`. For Node it is true only when the material is readable to the

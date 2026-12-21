@@ -324,7 +324,7 @@ force for this site `{id, body, sig}`; every `body` is the signed bytes in base6
 
 **Jobs.** `masterclean` once a day writes the daily total and deletes sites silent longer than their retention and
 old totals. `masterwatch` once an hour is the automatic pause: for every release in beta or stable it counts, since
-its acceptance, the failed installations (sites whose last failure is on this version and that still report the
+the last change of the release, the failed installations (sites whose last failure is on this version and that still report the
 previous one) and the successful ones (sites that report this version); a site that failed and later installed counts
 only as success. At 5 failures or more with a share above the threshold, the release is paused with the mark
 "автопауза", the owner gets a mail at `adminmail` of slaed.net with the version, the figures and the most frequent

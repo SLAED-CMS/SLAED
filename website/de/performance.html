@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS Performance: schnelle Seiten, Caches und Messung</title>
+<meta name="description" content="Eine Website mit SLAED CMS schnell machen: OPcache, ein echter Cron, die Caches der Website, statische Dateien mit langer Lebensdauer und zuerst messen.">
+<link rel="canonical" href="https://slaed.de/performance.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/performance.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/performance.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/performance.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Performance">
+<meta property="og:description" content="Eine Website mit SLAED CMS schnell machen: OPcache, ein echter Cron, die Caches der Website, statische Dateien mit langer Lebensdauer und zuerst messen.">
+<meta property="og:url" content="https://slaed.de/performance.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-code.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Entwickler">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Performance","image":"https://slaed.de/assets/img/social-code.jpg","description":"Eine Website mit SLAED CMS schnell machen: OPcache, ein echter Cron, die Caches der Website, statische Dateien mit langer Lebensdauer und zuerst messen.","url":"https://slaed.de/performance.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Entwickler","item":"https://slaed.de/architecture.html"},{"@type":"ListItem","position":3,"name":"Performance"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/performance.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Entwickler</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html" aria-current="page">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/performance.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li><a href="/architecture.html">Entwickler</a></li>
+            <li aria-current="page">Performance</li>
+          </ol>
+        </nav>
+        <h1>Performance</h1>
+        <p class="sl-lead">Eine Seite von SLAED CMS wird für jeden Besucher neu erzeugt, und die Arbeit dahinter bleibt klein. Die Geschwindigkeit kommt vor allem von drei Dingen: OPcache, einem echten Cron und einem Webserver, der die statischen Dateien selbst ausliefert.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Entwickler</span></li>
+          <li><span class="sl-pill">6 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="8">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 08</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#three-steps-first" data-part="1">Zuerst drei Schritte</a>
+              <ol>
+                <li><a href="#turn-on-opcache" data-part="1">OPcache einschalten</a></li>
+                <li><a href="#use-a-real-cron" data-part="1">Einen echten Cron nutzen</a></li>
+                <li><a href="#let-the-web-server-serve-the-files" data-part="1">Den Webserver die Dateien ausliefern lassen</a></li>
+              </ol>
+            </li>
+            <li><a href="#what-one-page-does" data-part="2">Was eine Seite tut</a>
+            </li>
+            <li><a href="#what-the-site-keeps-ready" data-part="3">Was die Website bereithält</a>
+            </li>
+            <li><a href="#static-files" data-part="4">Statische Dateien</a>
+              <ol>
+                <li><a href="#public-uploads" data-part="4">Öffentliche Uploads</a></li>
+              </ol>
+            </li>
+            <li><a href="#answers-in-parts" data-part="5">Antworten in Teilen</a>
+            </li>
+            <li><a href="#measure-first" data-part="6">Zuerst messen</a>
+            </li>
+            <li><a href="#watch-the-live-site" data-part="7">Die Live-Website beobachten</a>
+            </li>
+            <li><a href="#for-developers" data-part="8">Für Entwickler</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="three-steps-first"><span>Zuerst drei Schritte</span><a class="sl-anchor" href="#three-steps-first" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<ol class="sl-steps">
+  <li>
+    <h3 id="turn-on-opcache"><span>OPcache einschalten</span><a class="sl-anchor" href="#turn-on-opcache" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p>Ohne OPcache kompiliert PHP den Code des Kerns und die Templates bei jeder Anfrage neu, und das kostet mehr als alles andere. Prüfen Sie es im PHP des Webservers, nicht in der Konsole: <code>opcache.enable</code> muss eingeschaltet sein. Ab PHP 8.5 ist es fest eingebaut.</p>
+  </li>
+  <li>
+    <h3 id="use-a-real-cron"><span>Einen echten Cron nutzen</span><a class="sl-anchor" href="#use-a-real-cron" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p>Ohne Cron führen die Besuche der Website die Hintergrund-Jobs aus. Ein echter Cron nimmt sie den Seitenaufrufen Ihrer Besucher ab. Siehe <a href="/scheduler.html#set-up-a-real-cron">Scheduler</a>.</p>
+  </li>
+  <li>
+    <h3 id="let-the-web-server-serve-the-files"><span>Den Webserver die Dateien ausliefern lassen</span><a class="sl-anchor" href="#let-the-web-server-serve-the-files" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p>Nutzen Sie die Regeln für Apache oder nginx, die der Version beiliegen. Sie geben Stylesheets, Skripten und Bildern eine lange Lebensdauer und komprimieren die Seiten. Siehe <a href="/web-server.html">Webserver</a>.</p>
+  </li>
+</ol>
+
+<p>Mails, Backups und die Statistik halten eine Seite nie auf. <a href="/under-the-hood.html#work-after-the-answer">Arbeit nach der Antwort</a></p>
+
+<h2 id="what-one-page-does"><span>Was eine Seite tut</span><a class="sl-anchor" href="#what-one-page-does" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Eine Seite der Website nimmt jedes Mal denselben kurzen Weg. Diese Tabelle zählt die Datenbankabfragen einer Seite für einen Gast auf einer Testkopie von slaed.net, gemessen am 11. Dezember 2026:</p>
+<div class="sl-table" data-name="Was eine Seite tut"><table>
+  <thead><tr><th>Schritt</th><th>Abfragen</th></tr></thead>
+  <tbody>
+    <tr><td>Die Einstellungen kommen aus <code>config/local.php</code>.</td><td>0</td></tr>
+    <tr><td>Eine kurze Adresse wie <code>/news</code> nennt ihr Modul.</td><td>0</td></tr>
+    <tr><td>Eine lesbare Adresse eines Beitrags oder einer Kategorie wird im Adressregister gefunden.</td><td>1</td></tr>
+    <tr><td>Ein angemeldetes Mitglied wird mit seinem Konto abgeglichen. Ein Gast braucht keine Abfrage.</td><td>1</td></tr>
+    <tr><td>Die Blöcke aller Zonen werden auf einmal gelesen.</td><td>1</td></tr>
+    <tr><td>Jeder Block auf der Seite liest seine eigenen Daten.</td><td>je 1 bis 6</td></tr>
+    <tr><td>Das Modul baut seinen Inhalt.</td><td>0 für das Suchformular, 1 für das Forum, etwa 8 für eine Liste von Neuigkeiten</td></tr>
+    <tr><td>Der Besucher wird nach der Antwort als online markiert.</td><td>1</td></tr>
+    <tr><td>Die Statistik zählt den Besuch in Dateien.</td><td>0</td></tr>
+  </tbody>
+</table></div>
+<p>Auf dieser Kopie entfallen 15 oder 16 Abfragen jeder Seite auf die Blöcke und die Online-Markierung des Besuchers. Ein auf einer Seite ausgeblendeter Block liest nichts. Ein Block, den Sie von einer Seite nehmen, nimmt also seine Abfragen mit.</p>
+<p>Ein RSS-Block einer anderen Website liest diese Website erneut, sobald seine Aktualisierungszeit abgelaufen ist. Der Besucher, der die Seite in diesem Moment öffnet, wartet auf den anderen Server.</p>
+
+<h2 id="what-the-site-keeps-ready"><span>Was die Website bereithält</span><a class="sl-anchor" href="#what-the-site-keeps-ready" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Was die Website bereithält"><table>
+  <thead><tr><th>Cache</th><th>Was er speichert</th></tr></thead>
+  <tbody>
+    <tr><td>Einstellungen</td><td>Alle Dateien aus <code>config/</code>, kompiliert in <a href="/architecture.html#settings"><code>config/local.php</code></a></td></tr>
+    <tr><td>Templates</td><td>Jedes Template als PHP kompiliert, in <code>storage/cache/templates/</code>. Ein Template wird nach einer Änderung neu kompiliert und nachdem <code>cachegc</code> seine Kopie entfernt hat.</td></tr>
+    <tr><td>Lange Texte</td><td>Das fertige HTML eines Textes ab 2 KB, solange <span class="sl-ui"><span>Geparste Inhalte zwischenspeichern?</span></span> eingeschaltet ist</td></tr>
+    <tr><td>Kleine Daten</td><td>Pfade von Kategorien, Zahlen von Beiträgen, gelesene RSS-Kanäle und einiges mehr, in <code>storage/cache/data/</code></td></tr>
+  </tbody>
+</table></div>
+<p>Ein Cache folgt seiner Quelle von selbst: Ein geänderter Text oder ein geändertes Template macht die alte Kopie ungültig. Nur eine von Hand bearbeitete Datei aus <code>config/</code> wartet, bis Sie <a href="/architecture.html#settings"><code>config/local.php</code> löschen</a>. Der Job <code>cachegc</code> entfernt Dateien, die einen Tag lang nicht geschrieben wurden. Die Schaltfläche <span class="sl-ui"><span>Leeren</span></span> in den <a href="/configuration.html#optimization">Einstellungen</a> leert den Cache sofort und lässt <code>config/local.php</code> unverändert.</p>
+<p>Die Seiten selbst werden nie zwischengespeichert. Jeder Besucher erhält eine frische Seite mit <code>Cache-Control: no-store</code>. So gibt ein Proxy die Seite eines Besuchers nie an einen anderen weiter.</p>
+
+<h2 id="static-files"><span>Statische Dateien</span><a class="sl-anchor" href="#static-files" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li>Die Adresse jedes Stylesheets und Skripts trägt die Version seines Inhalts, etwa <code>theme.css?v=0a5af6e4ae</code>. Der Webserver lässt den Browser eine solche Datei ein Jahr lang behalten.</li>
+  <li>Eine geänderte Datei erhält eine neue Adresse, sobald im Panel Einstellungen gespeichert werden, und Besucher laden sie bei ihrer nächsten Seite. Ist <span class="sl-ui"><span>Entwicklermodus?</span></span> eingeschaltet, folgt die Adresse der Datei sofort.</li>
+  <li>Schriften, Bilder und andere Dateien ohne Version werden eine Woche lang behalten und über ihr <code>ETag</code> geprüft.</li>
+  <li>Skripte laden mit <code>defer</code>: parallel, und sie laufen der Reihe nach, sobald die Seite gelesen ist.</li>
+</ul>
+<p>Ein wiederkehrender Besucher lädt nur eine Anfrage aus dem Netz, die Seite selbst. Alles andere kommt aus dem Cache des Browsers.</p>
+<h3 id="public-uploads"><span>Öffentliche Uploads</span><a class="sl-anchor" href="#public-uploads" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Bilder und Medien der öffentlichen Upload-Ordner, etwa Avatare, liefert <code>index.php</code> aus, bevor der Kern startet. Sie brauchen keine Einstellungen, keine Datenbank und keine Sitzung.</p>
+<ul>
+  <li>Der Ordner <code>uploads/</code> liegt neben <code>public/</code>, nicht darin. So führt der Webserver eine hochgeladene Datei nie aus und listet sie nie auf.</li>
+  <li>Ein Browser behält eine solche Datei einen Tag lang und fragt dann mit ihrem <code>ETag</code> erneut. Für eine unveränderte Datei kommt die Antwort 304 ohne Inhalt.</li>
+  <li>Die Website beantwortet eine <code>Range</code>-Anfrage, so kann ein Video oder ein Lied an jeder Stelle starten.</li>
+  <li>Der Typ ergibt sich aus der Endung und einer festen Liste von Bild-, Audio- und Videoformaten. Jede andere Datei wird als Download gesendet.</li>
+</ul>
+<p>Eine Datei aus einem geschlossenen Ordner, etwa ein Anhang eines Beitrags, geht nach einer Rechteprüfung über ihr Modul. Ein gemeinsamer Cache speichert sie nie.</p>
+
+<h2 id="answers-in-parts"><span>Antworten in Teilen</span><a class="sl-anchor" href="#answers-in-parts" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Ein Filter, eine Sortierung oder die nächste Seite einer Liste braucht nicht wieder die ganze Seite.</p>
+<ul>
+  <li>Die Liste eines Inhaltstyps und die Benutzerliste laden sich an Ort und Stelle neu. Der Browser fragt mit dem Header <code>HX-Request</code> an, und die Website sendet nur die Liste und den Titel.</li>
+  <li>Beide Antworten tragen <code>Vary: HX-Request</code>. Ein Cache hält dann die Liste und die ganze Seite auseinander.</li>
+  <li>Das Panel fragt einen Bereich mit <code>X-SL-Part</code> an und erhält nur dessen Inhalt. Ist die Sitzung abgelaufen, lässt die Antwort den Browser die ganze Seite laden.</li>
+  <li>Die Live-Blöcke des Panels fragen regelmäßig mit <code>X-SL-Poll</code> an. Eine solche Abfrage gibt die Sitzung sofort frei, damit der nächste Klick nicht wartet. Sie hält den Administrator auch nicht angemeldet.</li>
+</ul>
+<p>Ein eigenes Modul, das eine Adresse auf zwei Arten beantwortet, sendet ebenfalls <code>Vary: HX-Request</code>.</p>
+
+<h2 id="measure-first"><span>Zuerst messen</span><a class="sl-anchor" href="#measure-first" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Messen Sie eine Seite, bevor Sie etwas ändern, und messen Sie sie nach der Änderung erneut.</p>
+<ul>
+  <li><span class="sl-ui"><span>Geschwindigkeit der Seitengenerierung anzeigen?</span></span> in den <a href="/configuration.html#debugging">Einstellungen</a> fügt der Fußzeile die Zeit der Seite und die Zahl der Abfragen hinzu.</li>
+  <li>Das Debug-Panel listet jede Abfrage mit ihrer Zeit und die Daten der Anfrage. Zeigen Sie es auf einer Live-Website nur Administratoren.</li>
+  <li>Messen Sie einen kalten und einen warmen Aufruf getrennt: Der erste Besuch füllt die Caches, der zweite liest sie.</li>
+  <li>Messen Sie die Startseite, eine Liste, einen Beitrag und eine Seite mit Blöcken links und rechts.</li>
+</ul>
+<div class="sl-note" data-kind="tip"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-lightbulb"></use></svg><div class="sl-note-body"><p class="sl-note-title">Erst messen, dann vermuten</p><p>Eine langsame Seite liegt selten an der Datenbank. Prüfen Sie zuerst OPcache, dann die Zahl der Abfragen in der Fußzeile, dann die Zeit im Browser mit seinen Entwicklertools.</p></div></div>
+
+<h2 id="watch-the-live-site"><span>Die Live-Website beobachten</span><a class="sl-anchor" href="#watch-the-live-site" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Ein Test zeigt eine Seite. Die Live-Website zeigt alle, mit echten Besuchern und Bots.</p>
+<ul>
+  <li><b>Die Fußzeile.</b> Ist <span class="sl-ui"><span>Geschwindigkeit der Seitengenerierung anzeigen?</span></span> eingeschaltet, endet jede Seite mit einer Zeile wie <span class="sl-ui"><span>Generierung: 0.038 sek. und 16 Datenbankabfragen in 0.004 sek.</span></span></li>
+  <li><b>Statistik.</b> Die Spalten <span class="sl-ui"><span>Zeit</span></span>, <span class="sl-ui"><span>Abfragen</span></span> und <span class="sl-ui"><span>Speicher</span></span> zeigen die durchschnittliche Seite jedes Tages. Das Fenster <span class="sl-ui"><span>Aufrufe nach Stunden</span></span> ergänzt in seiner Ansicht <span class="sl-ui"><span>24 Std.</span></span> die Zeit und die Abfragen jeder Stunde. Siehe <a href="/statistics.html#the-table-of-days">Statistik</a>.</li>
+  <li><b>Monitoring.</b> Der Streifen unter den Ringen zeigt <span class="sl-ui"><span>Generierung</span></span>, <span class="sl-ui"><span>Abfragen</span></span> und <span class="sl-ui"><span>PHP-Speicher</span></span> der durchschnittlichen Seite der laufenden Stunde. Die Lampe wird gelb, wenn eine Seite in einer Stunde im Schnitt länger als 0,5 s braucht, und rot ab 2 s. Siehe <a href="/monitoring.html#the-lamp">Monitoring</a>.</li>
+</ul>
+<p>Die Durchschnitte zählen die Seiten der Website und des Panels. Die Hintergrundabfragen des Panels zählen nicht mit.</p>
+
+<h2 id="for-developers"><span>Für Entwickler</span><a class="sl-anchor" href="#for-developers" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li>Lesen Sie eine Liste mit einer Abfrage, nicht mit einer Abfrage pro Zeile.</li>
+  <li>Legen Sie ein aufwendiges Ergebnis im Datei-Cache ab. Siehe <a href="/core-functions.html#the-cache-of-files">Kernfunktionen</a>.</li>
+  <li>Verlegen Sie Arbeit, auf die der Besucher nicht warten muss, mit <code>addDeferredTask()</code> hinter die Antwort.</li>
+  <li>Rufen Sie innerhalb einer Seite nie einen anderen Server auf. Das erledigt ein Job des Schedulers.</li>
+</ul>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/rest-api.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-plug"></use></svg></span><span class="sl-card-title">REST-API</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/creating-modules.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-box-seam"></use></svg></span><span class="sl-card-title">Module erstellen</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/performance.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

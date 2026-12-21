@@ -11,7 +11,7 @@ require_once __DIR__.'/../common.php';
 function changelog(): void {
     global $afile, $conf, $tpl, $prs;
     setHead();
-    $exporten = $conf['changelog']['exporten'] ?? true;
+    $exporten = !empty($conf['changelog']['exporten']);
     $flt = chlogReadFilters('get');
     $config = chlogGetConfig($conf);
     $loaded = chlogLoadCommits($conf, $flt, __DIR__.'/../../../');
@@ -90,7 +90,7 @@ function changelog(): void {
 function config(): void {
     global $afile, $conf, $tpl;
     setHead();
-    $exporten = $conf['changelog']['exporten'] ?? true;
+    $exporten = !empty($conf['changelog']['exporten']);
     $cont = getTplAdminTabs($exporten ? [
         'ops'  => ['name=changelog', 'name=changelog&op=config', 'name=changelog&op=export&id=txt', 'name=changelog&op=export&id=md', 'name=changelog&op=info'],
         'tabs' => [_HOME, _PREFERENCES, _CHLOG_EXPORT_TXT, _CHLOG_EXPORT_MD, _MANUAL],
@@ -216,9 +216,11 @@ function configsave(): void {
 }
 
 function export(): void {
-    global $conf;
+    global $afile, $conf;
+    if (empty($conf['changelog']['exporten'])) setRedirect($afile.'.php?name=changelog', false, 302, _ACCESSDENIED, true);
     $format = getVar('get', 'id', 'var', 'txt');
     $loaded = chlogLoadCommits($conf, [], __DIR__.'/../../../');
+    if ((string)$loaded['error'] !== '') setRedirect($afile.'.php?name=changelog', false, 302, (string)$loaded['error'], true);
     $commits = $loaded['commits'];
     $filename = 'changelog_'.date('Y-m-d').'.'.($format === 'md' ? 'md' : 'txt');
 
@@ -231,7 +233,7 @@ function export(): void {
 
 function info(): void {
     global $conf;
-    $exporten = $conf['changelog']['exporten'] ?? true;
+    $exporten = !empty($conf['changelog']['exporten']);
     setTplAdminInfoPage($exporten ? [
         'ops'  => ['name=changelog', 'name=changelog&op=config', 'name=changelog&op=export&id=txt', 'name=changelog&op=export&id=md', 'name=changelog&op=info'],
         'tabs' => [_HOME, _PREFERENCES, _CHLOG_EXPORT_TXT, _CHLOG_EXPORT_MD, _MANUAL],

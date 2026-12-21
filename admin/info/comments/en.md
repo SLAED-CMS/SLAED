@@ -3,7 +3,7 @@
 The section **Comments** manages all discussions that visitors leave under the content of the site. User profiles (`account`), polls (`voting`) and the Node types with comments turned on support commenting. Only an administrator with full access opens this section.
 
 > [!NOTE]
-> Comments keep **the source text of the author** in Markdown, not ready HTML: the parser reads it and escapes it on output, and every line break the author typed is kept. All entries share one format, so a change of the editor on the site does not change the look of earlier posts.
+> A comment is kept the way its author typed it, with Markdown markup. The site builds the formatting when it shows the comment, and every line break of the author is kept. All entries share one format, so a change of the editor on the site does not change the look of earlier posts.
 
 ---
 
@@ -13,15 +13,15 @@ The list of published comments. The table has the columns "No.", "Comment", "Mod
 
 **Filter.** Above the table stand the list **Module** and **Search**. The list "Module" has "All" and the modules that have comments. The choice of a module applies at once, and the button "OK" starts the search. The search finds a part of a value in one of the fields: "No.", "Comment", "Posted by", "Module" or "IP address". In the field "Posted by" it looks at both the nick of a user and the name of a guest. In the field "Module" it looks for the service name of the module in Latin letters, such as `voting`, not the translated name. Matches are highlighted. The filter works on both tabs of the list. The count, the pages and the actions on marked rows follow the same condition. When nothing matches, the list says "Nothing found" and offers the button "Reset filter". When there are no comments at all, it says "No info".
 
-**Status** — an icon of the state, and the header of the column has an icon too. A green tick means the comment is on, a grey crossed circle means it is off. The column sorts by the state, and a hint on hover names the state. The icon itself is not clickable: the status is changed with an item of the menu "…" of the row.
+**Status** — an icon of the state, and the header of the column has an icon too. A green tick means the comment is on, a grey crossed circle means it is off. The column sorts by the state. A hint on hover names the state. The icon itself is not clickable: the status is changed with an item of the menu "…" of the row.
 
 **The menu "…" of a row:**
 * **Detailed view** — the page of the content, opened on the page of the discussion with this comment.
 * **Reply on the site** — the same page, right in the form of a reply to this comment.
-* **Full editing** — the form for editing the text. Above the field "Comment" it shows the module, the number of the content, the author, the date, the time of the last edit, the IP address and the status. The edit passes neither the time limit nor the checks of the author, that is the word length, the ban on links and the censorship. The form does not save an empty text and answers "The text field is left empty!" It does not save a text above the allowed size either. The tags `[usehtml]`, `[usephp]` and `[block=id]` are removed from the text. After saving, the comment gets the mark "Edited".
+* **Full editing** — the form for editing the text. Above the field "Comment" it shows the module, the number of the content, the author, the date, the time of the last edit, the IP address and the status. The edit passes neither the time limit nor the checks of the author, that is the word length, the ban on links and the censorship. The form does not save an empty text and answers "The text field is left empty!" It does not save a text above the allowed size either. Nor does it save a text with an added `[attach=…]` that names a file this content does not have. The tags `[usehtml]`, `[usephp]` and `[block=id]` are removed from the text. After saving, the comment gets the mark "Edited".
 * **All comments of the author** and **All comments from this IP** — the list narrows by a search in the field "Posted by" or "IP address". The filter stays in the address. This helps to sort out the spam of one source.
 * **Activate** or **Deactivate** — depending on the tab. The comment moves to the other tab, so the row leaves the list.
-* **Deleting an object** — without a question.
+* **Deleting an object** — without a question. While the countdown runs, "Undo" cancels the deletion. Later the comment cannot be brought back from the panel.
 
 **"Undo".** Deleting and changing the status happen at once, without a reload: the row leaves, the focus moves to the next row, and a notice with the button "Undo" and a countdown ring shows at the bottom. The action reaches the server after 10 seconds, and until then "Undo" brings the row back, and nothing changes in the database. If you leave the page earlier, the action is sent when you leave. If the server refused, the row comes back, and the notice reports the error. When all postponed actions have left, the list redraws in place, so that the pager and the counters are right.
 
@@ -46,7 +46,7 @@ The choice is remembered for all lists of the panel and works from the first dra
 
 **Sorting** — a click on the header of a column, or Tab to it and Enter, and a repeat turns the order around. The shown page is sorted. The choice is remembered in this browser, comes back at the next visit and is announced to a screen reader.
 
-**Date** shows relative to now ("9 months ago"), and the exact time is in the hint on hover. The icon ⓘ at a comment is a button: on hover or focus it shows the module, the CID, the date and the IP.
+**Date** shows relative to now ("9 months ago"), and the exact time is in the hint on hover. The icon ⓘ at a comment is a button: on hover or focus it shows the module, the CID (the number of the content the comment is written to), the date and the IP.
 
 The rows brought by a filter, a tab or a page of the pager come in one after another, and with motion off ("Options" → "Motion") at once.
 
@@ -81,8 +81,8 @@ All fields lie in one window, "General". The button "Save" writes them at once a
 **Limits and spam protection:**
 * **Maximum number of characters in a word** — the **longest** word of the post is checked, and characters are counted, not bytes. The site refuses a post with a longer word with the words "You have entered a word that is too long!" The value `0` removes the limit.
 * **Time a user may edit a message, in minutes** — how much time the author has for quick editing of their comment on the site, counted from the moment of sending. With `0` the author cannot edit their comment.
-* **Minimum interval between posts, in seconds** — flood control. The site takes the time of the last comment from the same IP address and does not take a new one from this address until the period ends. The value `0` removes the limit.
-* **Allow guests to post?** — "Deactivate" forbids guests to write, "With moderator review" sends their comments to the tab "Moderation", and "Without moderator review" publishes them at once.
+* **Minimum interval between posts, in seconds** — flood control. The site takes the time of the last comment from the same IP address and does not take a new one from this address until the period ends. The value `0` removes the limit. The author sees the refusal "The minimum interval between messages is N seconds." The limit is shared by everyone who writes from one address (an office, a shared Wi-Fi), and it applies to administrators too.
+* **Allow guests to post?** — "Deactivate" forbids guests to write, "With moderator review" sends their comments to the tab "Moderation", and "Without moderator review" publishes them at once. A guest must give a name: without it the site answers "You have not entered your name!"
 
 **Links:**
 
@@ -99,13 +99,7 @@ All fields lie in one window, "General". The button "Save" writes them at once a
 
 ---
 
-## 4. Help
-
-This help.
-
----
-
-## Replies and threads
+## 4. Replies and threads
 
 A comment may be a reply to another comment.
 
@@ -119,7 +113,7 @@ A comment may be a reply to another comment.
 
 ---
 
-## Moderation on the site
+## 5. Moderation on the site
 
 The administrator and the moderator of a module manage comments right on the page of the content, without entering the panel. The menu of each comment offers:
 
@@ -128,20 +122,20 @@ The administrator and the moderator of a module manage comments right on the pag
 * **Activate** — brings the publication back.
 * **Deleting an object** — with a confirmation.
 
-Changing actions are sent with the method POST and update **only the comment they concern**: the page does not reload, the list does not redraw, and the scroll position stays.
+An action updates **only the comment it concerns**: the page does not reload, the list does not redraw, and the scroll position stays.
 
 > [!IMPORTANT]
 > Deleting a comment is "soft". The entry stays in the database with a mark of deletion and leaves all lists and counters, but it is not erased. A repeated deletion changes nothing and does not move the counters again.
 
 ---
 
-## Quick editing
+## 6. Quick editing
 
 The item **Quick editing** in the menu of a comment turns its text into an editor in the same place. **Save** (or Ctrl+Enter) writes the text and shows the result without a reload. **Back** (or Esc) returns the former look without a request to the server, and if the text has changed, it asks for a confirmation first.
 
 Who may edit:
 * **The moderator of the module** — any comment of this module at any time.
-* **The author** with an account — their own comment, until **The period you are editing a message the user** from "Preferences" has passed, counted from the moment the comment was sent. A guest cannot edit their comment.
+* **The author** with an account — their own comment, until **Time a user may edit a message** from "Preferences" has passed, counted from the moment the comment was sent. A guest cannot edit their comment.
 
 On saving the same rules apply as for the author: the limit of the word length, the ban on links (except for moderators), the censorship of words (except for administrators) and the allowed size of the text. The right and the period are checked **anew at the moment of writing**, so a period that ran out during the edit refuses the save.
 
@@ -152,7 +146,7 @@ The mark **Edited** with the time of the edit updates right after saving.
 
 ---
 
-## How the page behaves
+## 7. How the page behaves
 
 * A new comment joins the list **as one block**, not by reloading the whole list. If it does not fall on the open page, a notice with a link to it appears.
 * A comment that waits for a check **never** gets into the common list, and a message about premoderation shows instead.
@@ -163,7 +157,7 @@ The mark **Edited** with the time of the edit updates right after saving.
 
 ---
 
-## Comment counters
+## 8. Comment counters
 
 Each item of content keeps its number of comments, and cards and chips show it without reading the table of comments. It is read thousands of times for each write, which is why it is kept apart.
 
@@ -178,12 +172,12 @@ One case remains: a poll that nobody has commented on since the counter went wro
 
 ## Limits of number fields
 
-A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field gets the value of a new installation. That is 5 replies, 100 characters in a word, 10 minutes for editing and 30 seconds between publications. An empty field of its own pager, or zero in it, takes the common number from "Preferences".
+A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field gets the value of a new installation. That is 5 replies, 100 characters in a word, 10 minutes for editing and 30 seconds between publications. To take the common number from "Preferences", leave the field of its own pager empty: the browser does not accept zero.
 
 | Field | From | To |
 | --- | --- | --- |
-| Entries per page of the site | 0 | 100 |
-| Page numbers in the pager of the site | 0 | 20 |
+| Entries per page of the site | 1 | 100 |
+| Page numbers in the pager of the site | 1 | 20 |
 | Replies shown under one comment | 1 | 100 |
 | Maximum number of characters in a word | 0 | 1000 |
 | Time a user may edit a message, in minutes | 0 | 525600 |

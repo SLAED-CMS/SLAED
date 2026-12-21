@@ -210,13 +210,14 @@ function fmsave(): void {
     if ($res['error'] === 'closed' || $res['error'] === 'read') setRedirect(getAdminFileBack(), false, 302, _ACCESSDENIED, true);
     $stale = $res['error'] === 'conflict';
     if ($stale) http_response_code(409);
+    $long = sprintf(_ETEXTLONG, filterSize(FileManager::MAXEDIT));
     setHead();
     echo getUploadsFileHead().getAdminFileShell(true, [
         'extra_html' => getRobotsButton($file),
         'path' => $file,
         'text' => $text,
         'version' => $stale ? $res['version'] : $ver,
-        'note' => $stale ? _UPLOADS_STALE : (($res['error'] === 'body') ? _ERROR_FILE : _ERROR_UP),
+        'note' => $stale ? _UPLOADS_STALE : (($res['error'] !== 'body') ? _ERROR_UP : ((strlen($text) > FileManager::MAXEDIT) ? $long : _ERROR_FILE)),
     ]);
     setFoot();
 }
@@ -355,6 +356,7 @@ function getTemplateSample(string $type): array {
             '[tsrc]' => $url,
             '[width]' => $size ? (string)$size[0] : $wide,
             '[twidth]' => $wide,
+            '[theight]' => $size ? (string)max(1, (int)round($size[1] * (int)$wide / max(1, $size[0]))) : (string)($conf['uploads']['height'] ?? '500'),
             '[height]' => $size ? (string)$size[1] : (string)($conf['uploads']['height'] ?? '500'),
             '[align]' => '',
             '[title]' => ($file !== '') ? $file : 'sample.'.$type,

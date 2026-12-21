@@ -202,7 +202,7 @@ function addMasterClean(): array {
         $old ? $db->getSqlRowCount($old) : 0)];
 }
 
-# The failed and the successful installations of a release since it was accepted; a site that failed and then installed it counts only as a success
+# The failed installations of a release since the given moment and the sites that run it; a site that failed and then installed it counts only as a success
 function getMasterTally(string $ver, string $since): array {
     global $db;
     $res = $db->getSqlQuery('SELECT ver, failstep FROM '.PREFIX_DB.'_master_site WHERE failver = :ver AND failed >= :since', ['ver' => $ver, 'since' => $since]);
@@ -218,14 +218,14 @@ function getMasterTally(string $ver, string $since): array {
 }
 
 # The scheduler job masterwatch: a served release with at least five failed installations above the threshold share goes to the automatic pause, with a mail and a journal line
-# Only the owner lifts a pause; the job never serves a release again
+# Only the owner lifts a pause; the job never serves a release again. Failures count from the last change of the release, so a release the owner returns starts anew
 function addMasterWatch(): array {
     global $conf, $db;
     $limit = max(1, min(100, intval($conf['master']['limit'] ?? 5)));
-    $res = $db->getSqlQuery('SELECT ver, accepted FROM '.PREFIX_DB.'_master_release WHERE state IN (\'beta\', \'stable\')');
+    $res = $db->getSqlQuery('SELECT ver, changed FROM '.PREFIX_DB.'_master_release WHERE state IN (\'beta\', \'stable\')');
     $done = [];
     foreach (($res ? ($db->getSqlRows($res) ?: []) : []) as $row) {
-        $sum = getMasterTally($row['ver'], $row['accepted']);
+        $sum = getMasterTally($row['ver'], $row['changed']);
         $all = $sum['fails'] + $sum['oks'];
         if ($sum['fails'] < MASTER_FAILS || $sum['fails'] * 100 <= $limit * $all) continue;
         $upd = $db->getSqlQuery('UPDATE '.PREFIX_DB.'_master_release SET state = \'pause\', pauseby = \'auto\', pfail = :fails, pok = :oks, changed = NOW()'

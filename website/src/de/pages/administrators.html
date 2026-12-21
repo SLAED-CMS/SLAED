@@ -1,0 +1,88 @@
+<!--
+title: Administratoren
+nav: Administratoren
+head: SLAED CMS Administratoren: Konten und Zugriffsrechte
+description: Fügen Sie dem Panel von SLAED CMS Administratoren hinzu, geben Sie jedem nur die nötigen Bereiche, wählen Sie den Editor und senden Sie die Anmeldedaten.
+summary: Konten des Panels mit eigenen Zugriffsrechten, eigenem Editor und eigener Sprache, und wie die Anmeldung funktioniert.
+lead: Administratoren sind die Personen, die im Panel arbeiten. Jeder sieht nur die Bereiche, die Sie freigeben, oder mit vollem Zugriff alles.
+icon: person-gear
+keys: Administratorkonten, Redakteure, Moderatoren, Zugriffsrechte, Rechte, Rollen, voller Zugriff, Panel-Login, Anmeldung, Passwort vergessen, Passwort zurücksetzen, Admin-Passwort verloren, Zwei-Faktor, 2fa
+access: full
+-->
+<h2>Administratoren und Benutzer sind getrennt</h2>
+<p>Die Konten des Panels sind von den Benutzern der Website getrennt. Ein Administrator meldet sich mit eigenem Nickname und Passwort an und braucht kein Konto auf der Website. Eine Registrierung auf der Website gibt nie Rechte im Panel.</p>
+
+<h2>Die Liste</h2>
+<p>Der Reiter <ui>Home</ui> listet die Administratoren mit Nickname, Rang, E-Mail, Sprache und Zugriff. Ein Schild zeigt den Zugriff:</p>
+<ul>
+  <li>lila: <ui>Full access</ui>;</li>
+  <li>grün: mindestens ein Zugriffsrecht;</li>
+  <li>grau: keine Zugriffsrechte.</li>
+</ul>
+<p>Das Menü <b>…</b> enthält <ui>Full editing</ui> und das Löschen. Ihr eigenes Konto können Sie nicht löschen. Den letzten Administrator mit vollem Zugriff können Sie weder löschen noch herabstufen.</p>
+
+<h2>Einen Administrator hinzufügen</h2>
+<p>Öffnen Sie den Reiter <ui>Add</ui>.</p>
+<table>
+  <thead><tr><th>Feld</th><th>Was es festlegt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Nickname</ui></td><td>Der Name für die Anmeldung, bis zu 25 Zeichen. Nach einigen Buchstaben schlägt das Feld Nicknames von Benutzern der Website vor.</td></tr>
+    <tr><td><ui>Rank</ui></td><td>Eine Rolle, etwa Redakteur oder Kommentarmoderator, bis zu 50 Zeichen.</td></tr>
+    <tr><td>E-Mail</td><td>Pflichtfeld und eindeutig. Hier kommen die Benachrichtigungen und die E-Mail mit den Anmeldedaten an.</td></tr>
+    <tr><td><ui>Link</ui></td><td>Eine persönliche Website oder ein Blog.</td></tr>
+    <tr><td><ui>Password</ui>, <ui>Repeat password</ui></td><td>Mindestens so lang wie das Minimum in <ui>Users</ui>. Lassen Sie beim Bearbeiten beide Felder leer, um das Passwort zu behalten.</td></tr>
+    <tr><td><ui>Receive mail and notifications?</ui></td><td>E-Mails über neue Beiträge und Kommentare. Mit vollem Zugriff zu allen Modulen, sonst zu den erlaubten.</td></tr>
+    <tr><td><ui>Editor</ui></td><td>Der Editor, in dem dieser Administrator schreibt. <a href="/configuration.html#editors">Editoren</a></td></tr>
+    <tr><td><ui>Language</ui></td><td>Auf einer mehrsprachigen Website die Sprache der Benachrichtigungen. Die Sprache des Panels wählt jeder Administrator selbst in <ui>Options</ui>.</td></tr>
+  </tbody>
+</table>
+<h3>Die Anmeldedaten senden</h3>
+<p>Setzen Sie das Häkchen bei <ui>Send a notification to the user's E-Mail?</ui>. Das Feld <ui>Message text</ui> öffnet sich mit einer fertigen E-Mail. <code>[login]</code> wird zum Nickname und <code>[pass]</code> zum Passwort.</p>
+<p>Die E-Mail enthält keine Adresse des Panels. Fügen Sie sie selbst in den Text ein. Wenn Sie einen bestehenden Administrator bearbeiten, geht die E-Mail nur mit einem neuen Passwort hinaus.</p>
+
+<h2>Zugriffsrechte</h2>
+<p>Die Liste <ui>Permissions</ui> enthält jedes Modul, das einen Bereich im Panel hat. Markieren Sie die Module, mit denen die Person arbeitet. Die Startseite und das Menü des Panels zeigen ihr nur ihre Bereiche.</p>
+<ul>
+  <li>Die Rechte für Inhalte stehen am Ende. <ui>Node types and their settings</ui> öffnet den ganzen Bereich. Das Häkchen eines Typs öffnet nur dessen Beiträge.</li>
+  <li>Systembereiche wie Gruppen, Administratoren, Sicherheit und Protokolle sind nur mit vollem Zugriff offen.</li>
+  <li><ui>Full access</ui> öffnet jeden Bereich des Panels, die Häkchen der Module spielen dann keine Rolle.</li>
+</ul>
+<note kind="tip" title="Einen Administrator vorübergehend sperren">Entfernen Sie alle Häkchen und <ui>Full access</ui>. Die Person kann sich weiterhin anmelden, sieht aber keinen Bereich. Um auch die Anmeldung zu sperren, setzen Sie ein neues Passwort oder löschen Sie das Konto.</note>
+
+<h2>Anmeldung</h2>
+<p>Ein Administrator öffnet die Adresse des Panels, gibt <ui>Nickname</ui> und <ui>Password</ui> ein und klickt auf <ui>Sign in</ui>.</p>
+<ul>
+  <li><b>Versuche.</b> Nach 5 Fehlversuchen mit einem Nickname ist die Anmeldung mit ihm von dieser Adresse aus gesperrt. Nach 30 Fehlversuchen mit beliebigen Nicknames ist jede Anmeldung von dieser Adresse aus gesperrt. Das Formular antwortet <ui>Too many failed attempts. Please try again in 15 minutes.</ui></li>
+  <li><b>Captcha.</b> Es erscheint im Formular je nach der Einstellung <ui>Captcha at administrator login</ui> in <ui>Security</ui>.</li>
+  <li><b>Eine Adresse.</b> Eine Sitzung gehört zu der Adresse, von der aus sie begonnen hat. Eine Anmeldung von einer anderen Adresse beendet die offene Sitzung.</li>
+  <li><b>Leerlauf.</b> Eine Sitzung ohne Aktionen endet nach <ui>Administrator session idle limit, in minutes</ui> in <ui>Security</ui>. PHP kann <a href="/security.html#system">ein kürzeres Limit</a> setzen.</li>
+  <li><b>Neuer Nickname oder neues Passwort.</b> Der Administrator meldet sich erneut an.</li>
+  <li><b>Keine Zwei-Faktor-Anmeldung.</b> SLAED hat keine. <ui>Security</ui> bietet eine <a href="/security.html#access-to-the-panel">zweite Sperre</a> mit eigenem Login und Passwort sowie eine Liste der Adressen, von denen aus sich das Panel öffnen lässt.</li>
+</ul>
+<p>Solange es gar keine Administratoren gibt, zeigt die Adresse des Panels das Formular <ui>Administration setup</ui>. Es legt den ersten Administrator mit vollem Zugriff an. <ui>Create a normal user?</ui> legt zusätzlich einen Benutzer der Website mit demselben Nickname und Passwort an.</p>
+
+<h2>Ein vergessenes Passwort</h2>
+<p>Das Panel schickt nie ein neues Passwort per Mail. Ein anderer Administrator mit vollem Zugriff öffnet das Konto mit <ui>Full editing</ui> und setzt ein neues.</p>
+<p>Gibt es nur einen Administrator, schreibt er das Passwort selbst in die Datenbank:</p>
+<ol class="sl-steps">
+  <li>
+    <h3>Einen Hash des neuen Passworts erzeugen</h3>
+    <p>Führen Sie diese Zeile in einer Konsole mit PHP aus, auf dem Server oder auf Ihrem eigenen Computer:</p>
+    <sample lang="bash">php -r "echo password_hash('my-new-password', PASSWORD_BCRYPT), PHP_EOL;"</sample>
+  </li>
+  <li>
+    <h3>Den Hash in die Tabelle eintragen</h3>
+    <p>Öffnen Sie die Tabelle <code>_admins</code> in phpMyAdmin. Ihr Name beginnt mit dem Präfix Ihrer Website. Fügen Sie den Hash, 60 Zeichen ab <code>$2y$</code>, in die Spalte <code>password</code> Ihrer Zeile ein.</p>
+  </li>
+  <li>
+    <h3>Anmelden</h3>
+    <p>Den Nickname finden Sie in der Spalte <code>name</code> derselben Zeile. Nach zu vielen Fehlversuchen warten Sie zuerst 15 Minuten.</p>
+  </li>
+</ol>
+
+<h2>Neue Administratoren informieren</h2>
+<ul>
+  <li><b>Zusätzlicher Login.</b> <ui>Security</ui> kann vor dem Formular des Panels einen zusätzlichen Login und ein Passwort abfragen. Geben Sie beides jedem neuen Administrator.</li>
+  <li><b>Adresse des Panels.</b> <ui>Security</ui> kann die Datei des Panels umbenennen, zum Beispiel <code>admin.php</code> in <code>office.php</code>. Die alte Adresse funktioniert dann nicht mehr. Teilen Sie die neue Adresse jedem persönlich mit.</li>
+</ul>
+<p><a href="/security.html">Sicherheit</a></p>

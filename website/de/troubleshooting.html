@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS Fehlerbehebung: Fehler und ihre Lösung</title>
+<meta name="description" content="Häufige Probleme mit SLAED CMS lösen: 404 auf jeder Seite, leere Seite, Fehler 500 oder 503, vergessenes Passwort, fehlende E-Mails, alte Styles.">
+<link rel="canonical" href="https://slaed.de/troubleshooting.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/troubleshooting.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/troubleshooting.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/troubleshooting.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Fehlerbehebung">
+<meta property="og:description" content="Häufige Probleme mit SLAED CMS lösen: 404 auf jeder Seite, leere Seite, Fehler 500 oder 503, vergessenes Passwort, fehlende E-Mails, alte Styles.">
+<meta property="og:url" content="https://slaed.de/troubleshooting.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-start.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Einstieg">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Fehlerbehebung","image":"https://slaed.de/assets/img/social-start.jpg","description":"Häufige Probleme mit SLAED CMS lösen: 404 auf jeder Seite, leere Seite, Fehler 500 oder 503, vergessenes Passwort, fehlende E-Mails, alte Styles.","url":"https://slaed.de/troubleshooting.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Fehlerbehebung"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/troubleshooting.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Einstieg</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html" aria-current="page">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/troubleshooting.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li aria-current="page">Fehlerbehebung</li>
+          </ol>
+        </nav>
+        <h1>Fehlerbehebung</h1>
+        <p class="sl-lead">Suchen Sie in der linken Spalte, was Sie sehen. Die mittlere sagt, warum es passiert, und die rechte, was zu tun ist.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Einstieg</span></li>
+          <li><span class="sl-pill">5 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="5">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 05</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#the-site-does-not-open" data-part="1">Die Website öffnet sich nicht</a>
+            </li>
+            <li><a href="#signing-in" data-part="2">Anmeldung</a>
+            </li>
+            <li><a href="#mail" data-part="3">E-Mail und Hintergrundjobs</a>
+            </li>
+            <li><a href="#the-look-and-the-files" data-part="4">Aussehen und Dateien</a>
+            </li>
+            <li><a href="#find-the-reason-yourself" data-part="5">Die Ursache selbst finden</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="the-site-does-not-open"><span>Die Website öffnet sich nicht</span><a class="sl-anchor" href="#the-site-does-not-open" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Die Website öffnet sich nicht"><table>
+  <thead><tr><th>Was Sie sehen</th><th>Warum</th><th>Was zu tun ist</th></tr></thead>
+  <tbody>
+    <tr><td>Die Startseite öffnet sich, jede andere Seite antwortet mit 404</td><td>Der Server leitet die Adressen der Website nicht an <code>index.php</code> weiter.</td><td>Schalten Sie bei Apache <code>mod_rewrite</code> ein oder übernehmen Sie den <a href="/web-server.html#nginx">Block für nginx</a>.</td></tr>
+    <tr><td>Eine leere Seite oder der Code 500 ohne Text</td><td>PHP ist abgebrochen. Oft läuft auf der Domain ein PHP, das älter als 8.4 ist.</td><td>Prüfen Sie die PHP-Version der Domain im Panel Ihres Hostings. Lesen Sie dann dort das Fehlerprotokoll von PHP.</td></tr>
+    <tr><td>Eine Seite <span class="sl-ui"><span>Fehler 500</span></span></td><td>Die Website ist an einem Fehler abgebrochen oder erreicht ihre Datenbank nicht.</td><td>Lesen Sie die letzten Zeilen von <code>error_sql.log</code>, <code>error_site.log</code> und <code>error_php.log</code> in <code>storage/logs/</code>. Nach einem neuen Passwort der Datenbank ändern Sie <code>config/db.php</code> und löschen <code>config/local.php</code>.</td></tr>
+    <tr><td>Eine Meldung, dass die Website geschlossen ist, Code 503</td><td><span class="sl-ui"><span>Website für Wartungsarbeiten schließen?</span></span> ist eingeschaltet.</td><td>Melden Sie sich im Panel an und schalten Sie es in <span class="sl-ui"><span>Einstellungen</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-right"></use></svg><span>Generelle</span></span> aus.</td></tr>
+    <tr><td>Eine schlichte Seite mit dem Code 503</td><td>Ein Update läuft oder wurde unterbrochen. Oder die Dateien sind neuer als die Datenbank.</td><td>Warten Sie zwei Minuten. Öffnen Sie die Website dann mit <a href="/upgrade.html#the-browser-closed-in-the-middle"><code>?rescue</code></a>. Nach einem Upload von Hand öffnen Sie das Panel und klicken auf <a href="/upgrade.html#update-by-hand"><span class="sl-ui"><span>Datenbankschritte anwenden</span></span></a>.</td></tr>
+    <tr><td>Der Browser landet auf einer anderen Domain</td><td><span class="sl-ui"><span>URL der Seite</span></span> enthält noch die alte Adresse, und die Weiterleitung auf eine einzige Domain ist eingeschaltet.</td><td><a href="/moving.html#domain">Ändern Sie die Adresse</a> in <code>config/global.php</code>.</td></tr>
+    <tr><td><span class="sl-ui"><span>Zugriff auf die Seite ist für Sie untersagt!</span></span></td><td>Ihre Adresse oder Ihr Konto ist gesperrt. Die automatische Sperre dauert einen Tag.</td><td>Öffnen Sie das Panel aus einem anderen Netz, etwa über Ihr Smartphone, und löschen Sie die Sperre unter <a href="/security.html#blocking">Sicherheit</a>. Löschen Sie dann die Cookies der Website in Ihrem Browser.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="signing-in"><span>Anmeldung</span><a class="sl-anchor" href="#signing-in" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Anmeldung"><table>
+  <thead><tr><th>Was Sie sehen</th><th>Warum</th><th>Was zu tun ist</th></tr></thead>
+  <tbody>
+    <tr><td>Sie haben die Adresse des Panels vergessen</td><td>Der Installer hat der Datei des Panels einen zufälligen Namen gegeben.</td><td>Sehen Sie auf dem Server in <code>public/</code> nach. Das Panel ist die PHP-Datei neben <code>index.php</code>.</td></tr>
+    <tr><td><span class="sl-ui"><span>Zu viele Fehlversuche. Bitte versuchen Sie es in 15 Minuten erneut.</span></span></td><td>Fünf falsche Passwörter mit einem Namen oder dreißig mit beliebigen Namen von Ihrer Adresse.</td><td>Warten Sie 15 Minuten. Um die Sperre sofort aufzuheben, löschen Sie die Dateien in <code>storage/captcha/</code> auf dem Server.</td></tr>
+    <tr><td>Ein Benutzer hat das Passwort vergessen</td><td>Die Website speichert nur einen Hash und kann das Passwort nicht anzeigen.</td><td>Der Link <span class="sl-ui"><span>Passwort vergessen?</span></span> im Anmeldeformular verschickt eine E-Mail. <a href="/users.html#a-forgotten-password">Ein vergessenes Passwort</a></td></tr>
+    <tr><td>Ein Administrator hat das Passwort vergessen</td><td>Das Panel verschickt keine Passwörter per E-Mail.</td><td>Ein anderer Administrator mit vollem Zugriff setzt ein neues. Der einzige Administrator <a href="/administrators.html#a-forgotten-password">ändert es in der Datenbank</a>.</td></tr>
+    <tr><td>Das Panel fragt nach einem zweiten Passwort, das Sie nicht kennen, oder öffnet sich von keiner Adresse aus</td><td>Das zweite Schloss oder die Liste der erlaubten Adressen ist eingeschaltet.</td><td><a href="/security.html#if-you-are-locked-out">Entfernen Sie die Sperre</a> in <code>config/security.php</code>.</td></tr>
+    <tr><td>Sie melden sich an und sollen sich gleich wieder anmelden</td><td>Der Browser lehnt das Cookie ab. Die Adresse der Website steht auf <code>https</code>, und Sie haben <code>http</code> geöffnet, oder sie nennt eine andere Domain.</td><td>Öffnen Sie die Website unter der Adresse aus <span class="sl-ui"><span>URL der Seite</span></span>, oder <a href="/moving.html#domain">korrigieren Sie diese Adresse</a>.</td></tr>
+    <tr><td>Das Panel meldet Sie zu früh ab</td><td>PHP hält eine Sitzung kürzer als das Panel.</td><td>Erhöhen Sie <a href="/security.html#system"><code>session.gc_maxlifetime</code></a>.</td></tr>
+    <tr><td><span class="sl-ui"><span>Sicherheits-Token stimmt nicht überein!</span></span></td><td>Das Formular war länger geöffnet, als die Sitzung dauert.</td><td>Laden Sie die Seite neu und senden Sie das Formular erneut.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="mail"><span>E-Mail und Hintergrundjobs</span><a class="sl-anchor" href="#mail" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="E-Mail und Hintergrundjobs"><table>
+  <thead><tr><th>Was Sie sehen</th><th>Warum</th><th>Was zu tun ist</th></tr></thead>
+  <tbody>
+    <tr><td>E-Mails kommen nicht an und stehen als <span class="sl-ui"><span>In der Warteschlange</span></span> in <span class="sl-ui"><span>Mail</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-right"></use></svg><span>Warteschlange</span></span></td><td>Der Scheduler läuft nicht.</td><td>Richten Sie <a href="/scheduler.html#set-up-a-real-cron">einen echten Cron</a> ein und prüfen Sie, ob der Job <code>maildrain</code> eingeschaltet ist.</td></tr>
+    <tr><td>E-Mails stehen als <span class="sl-ui"><span>Abgelehnt</span></span></td><td>Der Mailserver hat sie abgelehnt.</td><td>Korrigieren Sie den <a href="/mail.html#transport">Transport</a> und senden Sie eine Test-E-Mail.</td></tr>
+    <tr><td>E-Mails stehen als <span class="sl-ui"><span>Vom Transport angenommen</span></span>, aber niemand hat sie erhalten</td><td>Der Mail-Anbieter hat sie als Spam einsortiert oder verworfen.</td><td>Senden Sie über den SMTP-Server Ihrer Domain. Fragen Sie Ihr Hosting nach den Einträgen SPF und DKIM.</td></tr>
+    <tr><td>Ein Benutzer erhält keine E-Mails</td><td>Die Adresse war schon einmal unzustellbar.</td><td>Suchen Sie sie in <a href="/mail.html#bounces"><span class="sl-ui"><span>Mail</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-right"></use></svg><span>Unzustellbar</span></span></a> und klicken Sie auf <span class="sl-ui"><span>Wiederherstellen</span></span>.</td></tr>
+    <tr><td>Kein Backup, eine alte Sitemap, keine Prüfung auf Updates</td><td>Kein Cron ruft die Website auf, und niemand besucht sie.</td><td>Richten Sie <a href="/scheduler.html#set-up-a-real-cron">einen echten Cron</a> ein.</td></tr>
+    <tr><td>Der Aufruf des Crons antwortet <code>denied</code></td><td>Der Schlüssel fehlt oder ist falsch, oder der Aufruf ist kein POST.</td><td>Vergleichen Sie die Zeile mit <a href="/scheduler.html#set-up-a-real-cron">dem Beispiel</a> und mit dem Schlüssel in <code>config/scheduler.php</code>.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="the-look-and-the-files"><span>Aussehen und Dateien</span><a class="sl-anchor" href="#the-look-and-the-files" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Aussehen und Dateien"><table>
+  <thead><tr><th>Was Sie sehen</th><th>Warum</th><th>Was zu tun ist</th></tr></thead>
+  <tbody>
+    <tr><td>Ein hochgeladener Style oder ein Skript erscheint nicht</td><td>Der Browser behält die alte Datei, bis sich ihre Adresse ändert.</td><td>Klicken Sie auf <span class="sl-ui"><span>Speichern</span></span> unter <span class="sl-ui"><span>Einstellungen</span></span> oder löschen Sie <code>config/local.php</code>. Solange Sie an einem Theme arbeiten, schalten Sie <span class="sl-ui"><span>Entwicklermodus?</span></span> ein.</td></tr>
+    <tr><td>Eine in einer Datei geänderte Einstellung wirkt nicht</td><td>Die Website liest eine kompilierte Kopie der Einstellungen.</td><td>Löschen Sie <a href="/architecture.html#settings"><code>config/local.php</code></a>.</td></tr>
+    <tr><td>Hochgeladene Bilder antworten unter nginx mit 404</td><td>Der Ordner <code>uploads/</code> liegt außerhalb von <code>public/</code>, daher liefert die Website ihn selbst aus.</td><td>Übernehmen Sie die Regel für <code>/uploads/</code> aus <a href="/web-server.html#nginx"><code>nginx.conf.example</code></a>.</td></tr>
+    <tr><td>Eine Datei wird beim Upload abgelehnt</td><td>Sie überschreitet ein Limit der Website oder von PHP, oder ihr Typ ist nicht erlaubt.</td><td>Vergleichen Sie die <a href="/file-manager.html">Upload-Regeln</a> mit dem Fenster <span class="sl-ui"><span>Grenzwerte</span></span> in <span class="sl-ui"><span>Monitoring</span></span>.</td></tr>
+    <tr><td>PHP darf nicht in einen Ordner schreiben</td><td>Die Dateien gehören einem anderen Konto als dem, unter dem PHP läuft.</td><td>Korrigieren Sie die <a href="/web-server.html#permissions">Zugriffsrechte</a>.</td></tr>
+    <tr><td>Die Website ist langsam</td><td>OPcache ist ausgeschaltet, oder ein Block wartet auf eine andere Website.</td><td>Folgen Sie <a href="/performance.html">Performance</a> und messen Sie, bevor Sie etwas ändern.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="find-the-reason-yourself"><span>Die Ursache selbst finden</span><a class="sl-anchor" href="#find-the-reason-yourself" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<ol>
+  <li>Öffnen Sie die Startseite des Panels. Die Lampe <span class="sl-ui"><span>Systemzustand</span></span> listet sechzehn Prüfungen, und jede Zeile führt zu der Stelle, an der Sie das Problem beheben.</li>
+  <li>Öffnen Sie <a href="/logs.html">Protokolle</a> und lesen Sie die neuesten Zeilen. Wenn sich das Panel nicht öffnet, lesen Sie dieselben Dateien in <code>storage/logs/</code> auf dem Server.</li>
+  <li>Klicken Sie auf <span class="sl-ui"><span>Dateien abgleichen</span></span> in <a href="/upgrade.html#compare-files">Updates</a>. Die Liste zeigt die Dateien des Systems, die geändert wurden oder fehlen.</li>
+  <li>Immer noch keine Antwort? <a href="/support.html">Bitten Sie um Hilfe</a> und senden Sie die Version, die Schritte und die Zeile des Protokolls.</li>
+</ol>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/moving.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-truck"></use></svg></span><span class="sl-card-title">Website umziehen</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/features.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-stars"></use></svg></span><span class="sl-card-title">Funktionen</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/troubleshooting.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

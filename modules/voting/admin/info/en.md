@@ -1,6 +1,6 @@
-# Polls (Voting)
+# Polls
 
-The section **Polls** creates votes for the visitors of the site. A poll lives on its own page or is tied to the materials of the Node type that has the feature "Polls" on.
+The section **Polls** creates votes for the visitors of the site. A poll lives on its own page or is tied to an entry of the content type that has the feature "Polls" on.
 
 ---
 
@@ -31,24 +31,24 @@ What is found is highlighted, and the key "/" puts the cursor into the search fi
 
 The form holds detailed settings:
 
-* **Module** — a Node content type that has the feature "Polls" on. The poll is attached to a material of this type in the material form and shows on its page. The value "No" leaves the poll without a module, with its own page in the section "Polls" of the site.
 * **Title / Question** — the text of the question, up to 255 characters. Without it the form is not saved and answers "The title/name field is left empty!".
-* **Answer options** — each option stands in its own window "Answer option" under the window "Poll". Press "+" at the right in the header of the last option to add the next one. Their number is set by the tab "Preferences". The starting number of votes is the field "Votes" in the window of the option. An option with empty text is not saved.
-* **Publication date** and **End date** — the voting goes on between them. Before the publication date the poll is not on the site.
-* **After expiration** — what happens to the poll after the end date:
-  * "Deactivate the poll" — the poll disappears from the site.
-  * "Disable voting" — the poll stays visible but stops taking new votes.
-* **Type** — "Open poll" shows the results to everyone who voted, and after the end it shows them to all. "Closed poll" shows no results on the site. A visitor who voted reads "Thank you for voting! This poll is closed, and only the site administration can see the results." The results of a closed poll are seen in the panel above its edit form. A closed poll is always saved with the behavior "Deactivate the poll".
+* **Address** — the part of the path after `/voting/` for a poll without a module. An empty field takes the address from the title. The former address answers with a 301 redirect to the new one forever. A poll tied to a module has no page and no address of its own.
+* **Module** — a content type that has the feature "Polls" on. To attach a poll to an entry, open the form of the entry and write the number of the poll from the column "No." into the field "Polls". The poll shows on the page of the entry. The value "No" leaves the poll without a module, with its own page in the section "Polls" of the site.
+* **Publication date** and **End date** — the voting goes on between them. Before the publication date the poll is not on the site. In a new form the publication date equals the current time, and the end date stands 30 days later.
 * **Language** — the language version of the site in which the poll shows. The field is on a multilingual site.
 * **Comments** — "Deactivate" closes the discussion of the poll, and "With moderator review" and "Without moderator review" open it. A poll tied to a module always has comments off.
 * **Allow choosing several options?** — with "Yes" a visitor ticks several answers with checkboxes, not one with a radio button.
-* **Address** — the part of the path after `/voting/` for a poll without a module. An empty field takes the address from the title. The former address answers with a 301 redirect to the new one forever. A poll tied to a module has no page and no address of its own.
+* **Type** — "Open poll" shows the results to everyone who voted, and after the end it shows them to all. "Closed poll" shows no results on the site. A visitor who voted reads "Thank you for voting! This poll is closed, and only the site administration can see the results." The results of a closed poll are seen in the panel above its edit form. A closed poll is always saved with the behavior "Deactivate the poll".
+* **After expiration** — what happens to the poll after the end date:
+  * "Deactivate the poll" — the poll disappears from the site.
+  * "Disable voting" — the poll stays visible but stops taking new votes.
+* **Answer options** — each option stands in its own window "Answer option" under the window "Poll". Press "+" at the right in the header of the last option to add the next one. Their number is set by the tab "Preferences". The starting number of votes is the field "Votes" in the window of the option. An option with empty text is not saved. This is also how an option is deleted: erase its text and save the poll, and the option goes together with its votes. The sign `|` in the text of an option is replaced with `/`.
 
 The button "Save" writes the poll and returns to the list with the answer "Changes were saved successfully." The answer "Error" means that the poll was not written. The answer "Security token mismatch!" means that the form is outdated and needs to be opened again.
 
 ### How a visitor votes
 
-A visitor ticks an option and presses "Vote". After that they see the results of an open poll or the thanks of a closed one. The vote is remembered by a cookie, the IP address and the account for the period from the field "Interval between votes, in days". Refusals of the voting:
+A visitor ticks an option and presses "Vote". After that they see the results of an open poll or the thanks of a closed one. The vote is remembered by a cookie, the IP address and the account for the period from the field "Interval between votes, in days". So one vote is accepted in a poll from one IP address, for example from one office. Refusals of the voting:
 * **"You have not specified your answer!"** No option is ticked.
 * **"Your vote was not accepted! You have already voted in this poll."** The vote of this visitor is already counted.
 
@@ -61,7 +61,7 @@ The page "Polls" on the site lists the polls without a module whose publication 
 * **Interval between votes, in days** — how many days the site remembers the vote of a visitor. Until the period has passed, the visitor sees the results in place of the form, or the thanks for a closed poll, and cannot vote a second time. The shipment sets 30 days.
 * **Entries per page of the site** — how many polls the page of the poll list on the site shows. An empty field takes the number from "Preferences" (the window "Lists and live blocks"), and this number shows in the field in gray.
 * **Page numbers in the pager of the site** — how many page numbers the pager of the poll list shows. An empty field also takes the common number.
-* **Number of answer options** — how many answer options can be added in the poll form. The shipment sets 25.
+* **Number of answer options** — how many answer options can be added in the poll form. The shipment sets 25. A poll that already holds more options than this number shows all its options in the form.
 * **Show in the polls block** — which poll the block `blocks/voting.php` shows. For the block to appear on the site, add it and turn it on in the section **Blocks**. The block shows one poll without a module:
   * "Last active" — the newest of those whose voting goes on.
   * "Last completed" — the newest of the finished ones.
@@ -85,6 +85,6 @@ A number field of the settings takes only a number within its limits. The form d
 | Field | From | To |
 | --- | --- | --- |
 | Interval between votes, in days | 1 | 3650 |
-| Entries per page of the site | 0 | 100 |
-| Page numbers in the pager of the site | 0 | 20 |
+| Entries per page of the site | 1 | 100 |
+| Page numbers in the pager of the site | 1 | 20 |
 | Number of answer options | 1 | 100 |

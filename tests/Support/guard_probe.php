@@ -301,7 +301,8 @@ try {
         $padmin = true;
         $afile = 'admin';
         $conf = ['admin_c' => 'probe', 'user_c' => 'probe', 'modules' => [
-            'account' => ['type' => '1'], 'admins' => ['type' => '0'], 'blocks' => ['type' => '0'], 'config' => ['type' => '0'], 'forum' => ['type' => '1'],
+            'account' => ['type' => '1'], 'admins' => ['type' => '0', 'active' => '1'], 'blocks' => ['type' => '0', 'active' => '1'],
+            'config' => ['type' => '0', 'active' => '1'], 'forum' => ['type' => '1'], 'logs' => ['type' => '0', 'active' => '0'], 'modules' => ['type' => '0', 'active' => '0'],
         ]];
         $pcook = ['menu' => $pname];
         $pdone['data']['list'] = array_keys(getAdminSectionList());

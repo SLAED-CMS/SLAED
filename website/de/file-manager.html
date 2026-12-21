@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datei-Manager von SLAED CMS: Uploads, Systemdateien, Themes</title>
+<meta name="description" content="Verwalten Sie die Dateien Ihrer Website mit SLAED CMS: Uploads und ihre Regeln, Systemdateien wie robots.txt und .htaccess, Theme-Dateien, Anhänge und Formate.">
+<link rel="canonical" href="https://slaed.de/file-manager.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/file-manager.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/file-manager.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/file-manager.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Datei-Manager">
+<meta property="og:description" content="Verwalten Sie die Dateien Ihrer Website mit SLAED CMS: Uploads und ihre Regeln, Systemdateien wie robots.txt und .htaccess, Theme-Dateien, Anhänge und Formate.">
+<meta property="og:url" content="https://slaed.de/file-manager.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-panel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Adminpanel">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Datei-Manager","image":"https://slaed.de/assets/img/social-panel.jpg","description":"Verwalten Sie die Dateien Ihrer Website mit SLAED CMS: Uploads und ihre Regeln, Systemdateien wie robots.txt und .htaccess, Theme-Dateien, Anhänge und Formate.","url":"https://slaed.de/file-manager.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Adminpanel","item":"https://slaed.de/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Datei-Manager"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/file-manager.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Adminpanel</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html" aria-current="page">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/file-manager.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li><a href="/admin-guide.html">Adminpanel</a></li>
+            <li aria-current="page">Datei-Manager</li>
+          </ol>
+        </nav>
+        <h1>Datei-Manager</h1>
+        <p class="sl-lead">Der Datei-Manager ist die zentrale Stelle für alle Dateien der Website. Hier verwalten Sie Uploads, bearbeiten System- und Theme-Dateien, legen die Upload-Regeln jedes Moduls fest und bestimmen, wie Anhänge in Texten aussehen.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Adminpanel</span></li>
+          <li><span class="sl-pill">7 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+          <li><a class="sl-pill" href="/administrators.html#permissions" title="Der Bereich steht einem Administrator mit vollem Zugriff offen">Nur mit vollem Zugriff</a></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="9">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 09</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#work-with-uploads" data-part="1">Mit Uploads arbeiten</a>
+              <ol>
+                <li><a href="#actions-on-a-file" data-part="1">Aktionen für eine Datei</a></li>
+              </ol>
+            </li>
+            <li><a href="#upload-files" data-part="2">Dateien hochladen</a>
+            </li>
+            <li><a href="#upload-rules" data-part="3">Upload-Regeln</a>
+              <ol>
+                <li><a href="#large-images" data-part="3">Große Bilder</a></li>
+              </ol>
+            </li>
+            <li><a href="#formats" data-part="4">Formate</a>
+              <ol>
+                <li><a href="#the-type-comes-from-the-content" data-part="4">Der Typ ergibt sich aus dem Inhalt</a></li>
+              </ol>
+            </li>
+            <li><a href="#system-files" data-part="5">Systemdateien</a>
+              <ol>
+                <li><a href="#nginx" data-part="5">Nginx</a></li>
+              </ol>
+            </li>
+            <li><a href="#theme-files" data-part="6">Theme-Dateien</a>
+            </li>
+            <li><a href="#attachment-templates" data-part="7">Templates für Anhänge</a>
+            </li>
+            <li><a href="#the-file-window-of-the-editor" data-part="8">Das Dateifenster des Editors</a>
+            </li>
+            <li><a href="#mouse-and-keys" data-part="9">Maus und Tastatur</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<p>Aktionen mit Dateien wirken sofort. Die Reiter <span class="sl-ui"><span>Vorlagen</span></span> und <span class="sl-ui"><span>Einstellungen</span></span> speichern Sie mit einer Schaltfläche unten.</p>
+<div class="sl-table" data-name="Datei-Manager"><table>
+  <thead><tr><th>Reiter</th><th>Was er enthält</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Home</span></span></td><td>Die Uploads der Website, Ordner für Ordner</td></tr>
+    <tr><td><span class="sl-ui"><span>System</span></span></td><td>Die Dateien der Website selbst</td></tr>
+    <tr><td><span class="sl-ui"><span>Theme</span></span></td><td>Die Dateien eines Themes</td></tr>
+    <tr><td><span class="sl-ui"><span>Vorlagen</span></span></td><td>Das HTML von Anhängen in Texten</td></tr>
+    <tr><td><span class="sl-ui"><span>Einstellungen</span></span></td><td>Die Upload-Regeln jedes Moduls</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="work-with-uploads"><span>Mit Uploads arbeiten</span><a class="sl-anchor" href="#work-with-uploads" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Reiter <span class="sl-ui"><span>Home</span></span> sieht aus wie ein Dateimanager am Desktop: links die Ordner, daneben die Liste. Die Schaltfläche <span class="sl-ui"><span>Eigenschaften</span></span> öffnet rechts die Eigenschaften einer Datei. <span class="sl-ui"><span>Verzeichnis</span></span> unter den Reitern springt zum Ordner eines Moduls.</p>
+<figure class="sl-shot"><a class="sl-day" href="/assets/img/shots/file-manager.webp?v=1e89ae63"><img src="/assets/img/shots/file-manager.webp?v=1e89ae63" width="780" height="790" alt="Der Datei-Manager mit geöffnetem Ordner uploads/node/news: links der Ordnerbaum, daneben sieben Dateien mit Typ, Größe und Datum" loading="lazy"></a><a class="sl-night" href="/assets/img/shots/file-manager-night.webp?v=58fe0ab8"><img src="/assets/img/shots/file-manager-night.webp?v=58fe0ab8" width="780" height="790" alt="Der Datei-Manager mit geöffnetem Ordner uploads/node/news: links der Ordnerbaum, daneben sieben Dateien mit Typ, Größe und Datum" loading="lazy"></a><figcaption>Der Ordner mit den Uploads der Neuigkeiten.</figcaption></figure>
+<ul>
+  <li>Der Filter findet Dateien nach Namen im geöffneten Ordner, auf allen seinen Seiten.</li>
+  <li>Ein Klick auf einen Spaltenkopf sortiert den ganzen Ordner. Ordner stehen immer zuerst.</li>
+  <li>Die Schaltfläche <span class="sl-ui"><span>Unbenutzt</span></span> lässt nur Dateien übrig, die kein Text, kein Kommentar, kein Avatar und keine Ressource verwendet. Dateien des letzten Tages werden nicht mitgezählt.</li>
+</ul>
+<h3 id="actions-on-a-file"><span>Aktionen für eine Datei</span><a class="sl-anchor" href="#actions-on-a-file" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Die runde Schaltfläche <b>⋯</b> einer Datei oder die rechte Maustaste öffnet ihre Aktionen: <span class="sl-ui"><span>Vorschau</span></span>, <span class="sl-ui"><span>Herunterladen</span></span>, <span class="sl-ui"><span>Umbenennen</span></span>, <span class="sl-ui"><span>Kopieren</span></span>, <span class="sl-ui"><span>Verschieben</span></span>, <span class="sl-ui"><span>Als ZIP packen</span></span> und <span class="sl-ui"><span>Löschen</span></span>. Einen Ordner können Sie nur umbenennen, verschieben oder löschen, und löschen lässt sich nur ein leerer Ordner.</p>
+<p>Markieren Sie mehrere Dateien, um sie gemeinsam zu bearbeiten. Dafür stehen außerdem <span class="sl-ui"><span>In ein Archiv packen</span></span> und <span class="sl-ui"><span>Markierungen aufheben</span></span> bereit.</p>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Umbenennen macht alte Links ungültig</p><p>Wenn Sie eine Datei umbenennen oder verschieben, ändern sich die Texte nicht, die auf sie verlinken. Die alte Adresse funktioniert dann nicht mehr.</p></div></div>
+<p>Ein neuer Name behält die Endung oder bekommt eine andere, die in diesem Ordner erlaubt ist. Aus <code>photo.png</code> kann <code>logo.webp</code> werden, aber nie <code>logo.php</code>.</p>
+
+<h2 id="upload-files"><span>Dateien hochladen</span><a class="sl-anchor" href="#upload-files" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Klicken Sie auf <span class="sl-ui"><span>Datei hochladen</span></span>. Wählen Sie Dateien auf Ihrem Computer, ziehen Sie sie in den Browser oder geben Sie unter <span class="sl-ui"><span>Datei über einen Link hochladen</span></span> eine Adresse ein. Die Dateien werden einzeln mit Fortschrittsbalken hochgeladen, und eine abgelehnte Datei hält die übrigen nicht auf.</p>
+<ul>
+  <li>Eine Datei bekommt einen neuen Namen: das Modul, einen Bindestrich und zehn zufällige Zeichen, etwa <code>news-k3d9x0a7bq.jpg</code>.</li>
+  <li>Ein Link muss <code>http</code> oder <code>https</code> nutzen und auf eine öffentliche Adresse zeigen. Lokale und private Adressen werden abgelehnt, auch nach einer Weiterleitung.</li>
+  <li>Eine heruntergeladene Datei wird genauso geprüft wie eine von Ihrem Computer.</li>
+</ul>
+
+<h2 id="upload-rules"><span>Upload-Regeln</span><a class="sl-anchor" href="#upload-rules" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Jeder Ordner folgt der Regel seines Moduls unter <span class="sl-ui"><span>Einstellungen</span></span>: Der erste Teil des Pfads ist der Name der Regel. <code>uploads/forum</code> folgt der Regel des Forums, <code>uploads/all</code> der Regel <b>Alle</b>.</p>
+<div class="sl-table" data-name="Upload-Regeln"><table>
+  <thead><tr><th>Einstellung</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Hochladen durch Benutzer</span></span>, <span class="sl-ui"><span>Hochladen durch Gäste</span></span></td><td>Wer aus dem Editor hochladen darf</td></tr>
+    <tr><td><span class="sl-ui"><span>Zulässige Dateiformate</span></span></td><td>Die erlaubten Formate</td></tr>
+    <tr><td><span class="sl-ui"><span>Größe einer Datei</span></span></td><td>Die Grenze für eine Datei in MB, etwa <code>0.5</code></td></tr>
+    <tr><td><span class="sl-ui"><span>Maximal zulässige Breite des Bildes</span></span> und Höhe</td><td>Die Größe, auf die ein Bild verkleinert wird, nach der Installation 4096 × 4096</td></tr>
+    <tr><td><span class="sl-ui"><span>Dateien pro Übertragung</span></span></td><td>Wie viele Dateien auf einmal</td></tr>
+    <tr><td><span class="sl-ui"><span>Kontingent des Verzeichnisses</span></span></td><td>Die Gesamtgröße des Ordners in MB</td></tr>
+    <tr><td><span class="sl-ui"><span>Breite des Vorschaubildes</span></span></td><td>Die Breite eines Vorschaubildes, nach der Installation 320</td></tr>
+    <tr><td><span class="sl-ui"><span>Dateien im Editorfenster: Moderator</span></span>, Benutzer, Gast</td><td>Wie viele Dateien das Editorfenster auflistet, 0 für alle</td></tr>
+  </tbody>
+</table></div>
+<p>Nach der Installation nimmt ein Inhaltstyp Dateien bis 25 MB an, 10 auf einmal und 1 GB in seinem Ordner. Für das Forum, private Nachrichten, Umfragen und das Profil gelten 5 MB, 5 auf einmal und 512 MB.</p>
+<p>Das Kontingent begrenzt, was Besucher ansammeln. Uploads im Panel begrenzt es nicht.</p>
+<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">Uploads durch Gäste</p><p>Wenn Gäste hochladen dürfen, erlauben Sie nur sichere Formate und halten Sie die Größen knapp.</p></div></div>
+<h3 id="large-images"><span>Große Bilder</span><a class="sl-anchor" href="#large-images" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Ein Bild, das die Grenzen überschreitet, wird nicht abgelehnt. Es wird passend verkleinert und kleiner gespeichert.</p>
+<ul>
+  <li>Die Proportionen bleiben, und nichts wird abgeschnitten: 6000 × 3000 wird innerhalb von 4096 × 4096 zu 4096 × 2048.</li>
+  <li>Das Format bleibt. JPEG und WebP werden mit Qualität 85 gespeichert, AVIF mit 60, PNG verlustfrei.</li>
+  <li>Die Drehung eines Handyfotos wird auf das Bild selbst angewendet.</li>
+  <li>Die Metadaten werden entfernt, samt Aufnahmeort und Kamera. Nur das Farbprofil eines JPEG bleibt erhalten.</li>
+  <li>Ein Bild innerhalb der Grenzen bleibt Byte für Byte unverändert.</li>
+</ul>
+<p>Eine Animation, die die Grenzen überschreitet, wird abgelehnt, denn von ihr bliebe nur ein Einzelbild übrig. Ein sehr großes Foto braucht unter Umständen mehr Speicher, als PHP zur Verfügung hat: Ein Foto mit 24 Megapixeln braucht etwa 153 MB.</p>
+
+<h2 id="formats"><span>Formate</span><a class="sl-anchor" href="#formats" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>SLAED CMS kennt 21 Formate:</p>
+<div class="sl-table" data-name="Formate"><table>
+  <thead><tr><th>Gruppe</th><th>Formate</th></tr></thead>
+  <tbody>
+    <tr><td>Bilder</td><td>avif, gif, jpeg, jpg, png, webp</td></tr>
+    <tr><td>Audio</td><td>flac, m4a, mp3, oga, ogg, opus, wav</td></tr>
+    <tr><td>Video</td><td>mp4, webm</td></tr>
+    <tr><td>Dokumente</td><td>pdf</td></tr>
+    <tr><td>Archive</td><td>7z, gz, rar, tar, zip</td></tr>
+  </tbody>
+</table></div>
+<p>Nach der Installation erlauben die Inhaltstypen alle davon. Das Forum, private Nachrichten, Umfragen und das Profil erlauben Bilder und die Archive rar und zip.</p>
+<h3 id="the-type-comes-from-the-content"><span>Der Typ ergibt sich aus dem Inhalt</span><a class="sl-anchor" href="#the-type-comes-from-the-content" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Der Name einer Datei und der Typ, den der Browser sendet, entscheiden nichts. Die Website liest den Inhalt, mit der PHP-Erweiterung <code>fileinfo</code> oder mit einem eigenen Leser für jedes Format. Eine Datei, die nicht ist, was ihre Endung verspricht, wird abgelehnt.</p>
+<div class="sl-table" data-name="Der Typ ergibt sich aus dem Inhalt"><table>
+  <thead><tr><th>Meldung</th><th>Ursache</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Unzulässiges Dateiformat!</span></span></td><td>Die Datei: Ihr Inhalt passt nicht zum Namen, oder das Format ist in diesem Ordner nicht erlaubt.</td></tr>
+    <tr><td><span class="sl-ui"><span>Dateien dieses Typs können auf dem Server zurzeit nicht verarbeitet werden!</span></span></td><td>Dem Server fehlt ein Bestandteil. Eine andere Datei hilft nicht.</td></tr>
+    <tr><td><span class="sl-ui"><span>Die Größe des hochgeladenen Bildes überschreitet das zulässige Maß!</span></span></td><td>Eine große Animation, zu wenig Speicher oder ein Format, das der Server lesen, aber nicht schreiben kann.</td></tr>
+    <tr><td><span class="sl-ui"><span>Die hochgeladene Datei ist zu groß!</span></span></td><td>Die Datei überschreitet <span class="sl-ui"><span>Größe einer Datei</span></span> oder das Upload-Limit von PHP.</td></tr>
+  </tbody>
+</table></div>
+<p>GD ist für Bilder nötig, cURL für Uploads per Link. <code>fileinfo</code>, <code>zip</code> und <code>zlib</code> werden empfohlen. Ein fehlender Bestandteil wird in <code>storage/logs/error_file.log</code> protokolliert.</p>
+
+<h2 id="system-files"><span>Systemdateien</span><a class="sl-anchor" href="#system-files" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Reiter <span class="sl-ui"><span>System</span></span> öffnet den Ordner der Website. Links über dem Baum öffnen die drei Dateien, die am häufigsten bearbeitet werden:</p>
+<div class="sl-table" data-name="Systemdateien"><table>
+  <thead><tr><th>Datei</th><th>Was sie tut</th></tr></thead>
+  <tbody>
+    <tr><td><code>public/robots.txt</code></td><td>Regeln für Suchroboter. <span class="sl-ui"><span>Standard</span></span> setzt die Standardregeln ein.</td></tr>
+    <tr><td><code>public/.htaccess</code></td><td>Regeln für Apache und LiteSpeed: Adressen, Komprimierung, Cache</td></tr>
+    <tr><td><code>config/header.php</code></td><td>Code im <code>&lt;head&gt;</code> jeder Seite der Website, etwa ein Verifizierungs-Tag</td></tr>
+  </tbody>
+</table></div>
+<p>Eine Textdatei bis 2 MB öffnet sich direkt in der Liste in einem Code-Editor. Beim Speichern prüft die Website, ob seit dem Öffnen jemand die Datei geändert hat. Wenn ja, wird nichts geschrieben, sodass Sie nie eine fremde Änderung überschreiben.</p>
+<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">config/header.php läuft auf jeder Seite</p><p>Ein Fehler darin legt die ganze Website mit HTTP 500 lahm. Bearbeiten Sie die Datei nur, wenn Sie PHP beherrschen.</p></div></div>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>echo &#039;&lt;meta name=&quot;google-site-verification&quot; content=&quot;0123456789&quot;&gt;&#039;;</code></pre></div>
+<p><code>.git/</code>, <code>.env</code> und <code>storage/sessions/</code> sind für jede Aktion gesperrt. Protokolle lassen sich lesen und löschen, aber nicht bearbeiten. Jede Änderung wird in <code>storage/logs/file.log</code> protokolliert.</p>
+<h3 id="nginx"><span>Nginx</span><a class="sl-anchor" href="#nginx" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Nginx liest keine <code>.htaccess</code>. Tragen Sie die Fehlerseiten in den Block <code>server</code> seiner Konfiguration ein. Die mitgelieferte <code>nginx.conf.example</code> enthält sie bereits:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>nginx</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>fastcgi_intercept_errors off;
+error_page 400 401 402 403 404 500 503 /index.php?error=$status;
+error_page 502 504 /error.html;</code></pre></div>
+
+<h2 id="theme-files"><span>Theme-Dateien</span><a class="sl-anchor" href="#theme-files" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Reiter <span class="sl-ui"><span>Theme</span></span> öffnet den Ordner eines Themes, das Sie oben unter <span class="sl-ui"><span>Seiten Design</span></span> wählen. Hier können Sie Dateien nur ansehen, herunterladen und bearbeiten. Ein Template wird nach dem Speichern automatisch neu erstellt.</p>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Updates ersetzen admin und aurora</p><p>Ein Update ersetzt die Dateien der Themes <code>admin</code> und <code>aurora</code>. Legen Sie Ihr eigenes Design als separates Theme an, dann bleibt es erhalten. <a href="/custom-themes.html">Eigene Themes</a></p></div></div>
+<p>Wenn Sie eine CSS- oder JS-Datei eines Themes ändern, speichern Sie danach eine beliebige Einstellung im Panel. Die Adresse der Datei bekommt dann ihre neue Version, und Besucher laden die neue Datei.</p>
+
+<h2 id="attachment-templates"><span>Templates für Anhänge</span><a class="sl-anchor" href="#attachment-templates" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Reiter <span class="sl-ui"><span>Vorlagen</span></span> legt das HTML jedes Anhangformats in einem Text fest. Die Liste folgt <span class="sl-ui"><span>Anhangsformate mit einer Ausgabevorlage</span></span> unter <span class="sl-ui"><span>Einstellungen</span></span>. Der letzte Block, die volle Größe, bestimmt, wie ein in voller Größe eingefügtes Bild erscheint.</p>
+<div class="sl-table" data-name="Templates für Anhänge"><table>
+  <thead><tr><th>Variable</th><th>Wird zu</th></tr></thead>
+  <tbody>
+    <tr><td><code>[src]</code></td><td>Die Adresse der Datei</td></tr>
+    <tr><td><code>[tsrc]</code></td><td>Die Adresse des Vorschaubildes</td></tr>
+    <tr><td><code>[width]</code>, <code>[height]</code></td><td>Die Größe des Bildes oder des eingebetteten Inhalts</td></tr>
+    <tr><td><code>[twidth]</code></td><td>Die Breite des Vorschaubildes</td></tr>
+    <tr><td><code>[theight]</code></td><td>Die Höhe des Vorschaubildes</td></tr>
+    <tr><td><code>[align]</code></td><td>left, right oder center</td></tr>
+    <tr><td><code>[title]</code></td><td>Die Beschreibung der Datei</td></tr>
+    <tr><td><code>[rel]</code></td><td>Die Bildgruppe einer Galerie</td></tr>
+  </tbody>
+</table></div>
+<p>Das Template eines JPEG nach der Installation:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>html</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>&lt;a rel=&quot;[rel]&quot; title=&quot;[title]&quot; href=&quot;[src]&quot; class=&quot;sl-attach sl-attach-[align]&quot;&gt;&lt;img src=&quot;[tsrc]&quot; style=&quot;max-width:[twidth]px&quot; alt=&quot;[title]&quot; loading=&quot;lazy&quot;&gt;&lt;/a&gt;</code></pre></div>
+
+<h2 id="the-file-window-of-the-editor"><span>Das Dateifenster des Editors</span><a class="sl-anchor" href="#the-file-window-of-the-editor" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Dateischaltfläche des Editors öffnet ein Fenster mit vier Teilen: <span class="sl-ui"><span>Auf den Server hochladen</span></span>, <span class="sl-ui"><span>Bildadresse</span></span>, <span class="sl-ui"><span>In den Text einbetten</span></span> und <span class="sl-ui"><span>Meine Dateien</span></span>. Ein Teil, der nicht erlaubt ist, erscheint abgeblendet mit einem Schloss und nennt den Grund.</p>
+<ul>
+  <li>Mitglieder und Gäste sehen unter <span class="sl-ui"><span>Meine Dateien</span></span> nur ihre eigenen Dateien. Der Moderator des Moduls sieht alle.</li>
+  <li>Das Fenster zeigt die letzten 6 Dateien. <span class="sl-ui"><span>Den ganzen Katalog öffnen</span></span> zeigt alle.</li>
+  <li><span class="sl-ui"><span>In den Text einbetten</span></span> fügt ein Bild bis 64 KB direkt in den Text ein. Das funktioniert in Haupttexten und Nachrichten, nicht in kurzen Einleitungen, Signaturen oder Blöcken.</li>
+</ul>
+
+<h2 id="mouse-and-keys"><span>Maus und Tastatur</span><a class="sl-anchor" href="#mouse-and-keys" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Maus und Tastatur"><table>
+  <thead><tr><th>Taste</th><th>Aktion</th></tr></thead>
+  <tbody>
+    <tr><td>Rechte Maustaste</td><td>Die Aktionen einer Datei, am Mauszeiger</td></tr>
+    <tr><td><kbd>Strg</kbd> + Klick, <kbd>Umschalt</kbd> + Klick</td><td>Eine Datei markieren, einen Bereich markieren</td></tr>
+    <tr><td>Pfeiltasten, <kbd>Pos1</kbd>, <kbd>Ende</kbd></td><td>Zwischen Dateien wechseln</td></tr>
+    <tr><td><kbd>Leertaste</kbd></td><td>Eine Datei markieren</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Einen Ordner öffnen oder im Editorfenster eine Datei einfügen</td></tr>
+    <tr><td>Ziehen und Ablegen</td><td>Eine Datei vom Desktop wird hochgeladen, eine auf einen Ordner gezogene Datei wird verschoben</td></tr>
+  </tbody>
+</table></div>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/statistics.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-graph-up"></use></svg></span><span class="sl-card-title">Statistik</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/content.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-file-earmark-text"></use></svg></span><span class="sl-card-title">Inhalte</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/file-manager.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

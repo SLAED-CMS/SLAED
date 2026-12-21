@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mail in SLAED CMS: SMTP, Warteschlange, Newsletter, Bounces</title>
+<meta name="description" content="Richten Sie den Mailversand von SLAED CMS ein: PHP mail, Sendmail oder SMTP, die Warteschlange, Newsletter mit Probepartie, Bounces und der Abmeldelink.">
+<link rel="canonical" href="https://slaed.de/mail.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/mail.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/mail.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/mail.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Mail und Newsletter">
+<meta property="og:description" content="Richten Sie den Mailversand von SLAED CMS ein: PHP mail, Sendmail oder SMTP, die Warteschlange, Newsletter mit Probepartie, Bounces und der Abmeldelink.">
+<meta property="og:url" content="https://slaed.de/mail.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-panel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Adminpanel">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Mail und Newsletter","image":"https://slaed.de/assets/img/social-panel.jpg","description":"Richten Sie den Mailversand von SLAED CMS ein: PHP mail, Sendmail oder SMTP, die Warteschlange, Newsletter mit Probepartie, Bounces und der Abmeldelink.","url":"https://slaed.de/mail.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Adminpanel","item":"https://slaed.de/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Mail und Newsletter"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/mail.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Adminpanel</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html" aria-current="page">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/mail.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li><a href="/admin-guide.html">Adminpanel</a></li>
+            <li aria-current="page">Mail und Newsletter</li>
+          </ol>
+        </nav>
+        <h1>Mail und Newsletter</h1>
+        <p class="sl-lead">Jede E-Mail der Website läuft durch eine Warteschlange: Aktivierungen, Links zum Passwort, Benachrichtigungen und Newsletter. Der Bereich Mail legt den Transport fest, versendet Newsletter und verfolgt die Adressen, an die keine Zustellung gelingt.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Adminpanel</span></li>
+          <li><span class="sl-pill">4 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+          <li><a class="sl-pill" href="/administrators.html#permissions" title="Der Bereich steht einem Administrator mit vollem Zugriff offen">Nur mit vollem Zugriff</a></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="6">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 06</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#how-the-site-sends-mail" data-part="1">Wie die Website E-Mails versendet</a>
+            </li>
+            <li><a href="#transport" data-part="2">Transport</a>
+              <ol>
+                <li><a href="#message" data-part="2">Nachricht</a></li>
+                <li><a href="#transport-2" data-part="2">Transport</a></li>
+                <li><a href="#test-it" data-part="2">Testen</a></li>
+                <li><a href="#queue-limits" data-part="2">Grenzen der Warteschlange</a></li>
+                <li><a href="#address-check" data-part="2">Adressprüfung</a></li>
+              </ol>
+            </li>
+            <li><a href="#newsletters" data-part="3">Newsletter</a>
+              <ol>
+                <li><a href="#write-it" data-part="3">Schreiben</a></li>
+                <li><a href="#choose-the-readers" data-part="3">Empfänger wählen</a></li>
+                <li><a href="#save-or-run" data-part="3">Speichern oder starten</a></li>
+                <li><a href="#the-test-batch" data-part="3">Die Probepartie</a></li>
+                <li><a href="#states" data-part="3">Status</a></li>
+                <li><a href="#unsubscribing" data-part="3">Abmeldung</a></li>
+              </ol>
+            </li>
+            <li><a href="#the-queue" data-part="4">Die Warteschlange</a>
+            </li>
+            <li><a href="#bounces" data-part="5">Bounces</a>
+              <ol>
+                <li><a href="#collect-bounce-reports" data-part="5">Bounce-Berichte einsammeln</a></li>
+              </ol>
+            </li>
+            <li><a href="#preferences" data-part="6">Einstellungen</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="how-the-site-sends-mail"><span>Wie die Website E-Mails versendet</span><a class="sl-anchor" href="#how-the-site-sends-mail" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Website versendet nie eine E-Mail, während eine Seite lädt. Jede E-Mail kommt in eine Warteschlange, und der Scheduler-Job <code>maildrain</code> stellt sie zu. Ein langsamer Mailserver lässt so nie einen Besucher warten.</p>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Zwei Jobs müssen laufen</p><p>Ist <code>maildrain</code> aus, stauen sich die E-Mails in der Warteschlange. Ist <code>newsletter</code> aus, bleibt ein Newsletter in <span class="sl-ui"><span>Vorbereitung</span></span> stehen. Der Bereich warnt vor beidem. <a href="/scheduler.html">Scheduler</a></p></div></div>
+<p>Der Bereich hat die Reiter <span class="sl-ui"><span>Home</span></span>, <span class="sl-ui"><span>Hinzufügen</span></span>, <span class="sl-ui"><span>Warteschlange</span></span>, <span class="sl-ui"><span>Unzustellbar</span></span>, <span class="sl-ui"><span>Transport</span></span> und <span class="sl-ui"><span>Einstellungen</span></span>.</p>
+
+<h2 id="transport"><span>Transport</span><a class="sl-anchor" href="#transport" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Legen Sie zuerst den Transport fest und senden Sie dann eine Test-E-Mail.</p>
+<h3 id="message"><span>Nachricht</span><a class="sl-anchor" href="#message" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><span class="sl-ui"><span>Name des Absenders</span></span>: Bleibt das Feld leer, gilt der Name der Website.</li>
+  <li><span class="sl-ui"><span>Adresse des Absenders</span></span>: Bleibt das Feld leer, gilt die Administrator-E-Mail aus <span class="sl-ui"><span>Einstellungen</span></span>.</li>
+  <li><span class="sl-ui"><span>Antwortadresse</span></span>: Bleibt das Feld leer, gilt der Absender der jeweiligen E-Mail.</li>
+  <li><span class="sl-ui"><span>Hauptvorlage für E-Mails</span></span>: der Rahmen jeder E-Mail. Das Tag <code>[text]</code> markiert, wo der Text einer E-Mail steht. Entfernen Sie es nie.</li>
+</ul>
+<h3 id="transport-2"><span>Transport</span><a class="sl-anchor" href="#transport-2" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<div class="sl-table" data-name="Transport"><table>
+  <thead><tr><th>Transport</th><th>Wann Sie ihn wählen</th></tr></thead>
+  <tbody>
+    <tr><td>PHP mail</td><td>Ihr Hosting versendet die E-Mails für Sie. Sie müssen nichts einstellen.</td></tr>
+    <tr><td>Sendmail</td><td>Der Server hat Sendmail. Geben Sie den <span class="sl-ui"><span>Pfad zu Sendmail</span></span> ohne Argumente an.</td></tr>
+    <tr><td>SMTP</td><td>Sie haben ein Postfach bei einem Maildienst. Füllen Sie <span class="sl-ui"><span>SMTP-Server</span></span>, <span class="sl-ui"><span>SMTP-Port</span></span> (standardmäßig 587), <span class="sl-ui"><span>Verschlüsselung</span></span> (STARTTLS oder SSL/TLS), <span class="sl-ui"><span>Authentifizierung</span></span>, Benutzer und Passwort aus.</td></tr>
+  </tbody>
+</table></div>
+<p>Ein leer gelassenes Passwortfeld behält das gespeicherte Passwort.</p>
+<h3 id="test-it"><span>Testen</span><a class="sl-anchor" href="#test-it" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Speichern Sie zuerst das Formular. Geben Sie dann unter <span class="sl-ui"><span>Testnachricht</span></span> eine Adresse ein und klicken Sie auf <span class="sl-ui"><span>Senden</span></span>. Ohne Adresse geht der Test an den Administrator. Die Antwort <span class="sl-ui"><span>Der Transport hat die Testnachricht angenommen.</span></span> bedeutet, dass die E-Mail verschickt wurde.</p>
+<h3 id="queue-limits"><span>Grenzen der Warteschlange</span><a class="sl-anchor" href="#queue-limits" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><span class="sl-ui"><span>Nachrichten pro Durchlauf</span></span>: standardmäßig 25.</li>
+  <li><span class="sl-ui"><span>Nachrichten pro Minute, 0 hebt die Grenze auf</span></span>: standardmäßig 60.</li>
+  <li><span class="sl-ui"><span>Zustellversuche</span></span>: standardmäßig 5, mit <span class="sl-ui"><span>Wartezeit vor dem nächsten Versuch, Sekunden</span></span> von 300. Die Wartezeit verdoppelt sich nach jedem Fehlschlag, bis zu einem Tag.</li>
+  <li><span class="sl-ui"><span>Zugestellte Nachrichten aufbewahren, Tage</span></span>: 30, und <span class="sl-ui"><span>Zugestellte Rundmails aufbewahren, Tage</span></span>: 3.</li>
+</ul>
+<h3 id="address-check"><span>Adressprüfung</span><a class="sl-anchor" href="#address-check" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p><span class="sl-ui"><span>Adressen vor dem Versand prüfen</span></span> prüft die Schreibweise, frühere Bounces und ob die Domain existiert. Eine Prüfung, die nicht laufen kann, wird übersprungen, und die E-Mail geht trotzdem hinaus.</p>
+
+<h2 id="newsletters"><span>Newsletter</span><a class="sl-anchor" href="#newsletters" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Ein Newsletter beschreibt seine Empfänger durch eine Regel, nicht durch eine Adressliste. Die Website zählt die Leser im Moment des Versands.</p>
+<ol class="sl-steps">
+  <li>
+    <h3 id="write-it"><span>Schreiben</span><a class="sl-anchor" href="#write-it" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p>Öffnen Sie <span class="sl-ui"><span>Hinzufügen</span></span>. Schreiben Sie den Betreff, bis zu 50 Zeichen, und den Text. Der Text steht im Rahmen aller E-Mails, deshalb brauchen Sie weder Anrede noch Signatur.</p>
+  </li>
+  <li>
+    <h3 id="choose-the-readers"><span>Empfänger wählen</span><a class="sl-anchor" href="#choose-the-readers" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p><span class="sl-ui"><span>Empfänger</span></span> zeigt, wie viele Benutzer gerade zu jeder Regel passen:</p>
+    <ul>
+      <li><span class="sl-ui"><span>Nur Abonnenten</span></span>: Benutzer, die in ihrem Profil Neuigkeiten abonniert haben. Das ist die Voreinstellung.</li>
+      <li><span class="sl-ui"><span>Benutzer mit Besuch in den letzten Tagen</span></span>: abonnierte Benutzer, die die Website innerhalb von <span class="sl-ui"><span>Aktivitätsfenster, Tage</span></span> besucht haben, standardmäßig 365.</li>
+      <li>Eine Gruppe oder eine Spezialgruppe: deren abonnierte Mitglieder.</li>
+      <li><span class="sl-ui"><span>Alle Benutzer</span></span>: jedes Konto, <b>auch wer den Newsletter abbestellt hat</b>. Nur für E-Mails, die jeder Benutzer bekommen muss.</li>
+    </ul>
+  </li>
+  <li>
+    <h3 id="save-or-run"><span>Speichern oder starten</span><a class="sl-anchor" href="#save-or-run" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p><span class="sl-ui"><span>Speichern</span></span> speichert einen Entwurf. <span class="sl-ui"><span>Starten</span></span> speichert und startet den Newsletter nach einer Rückfrage mit der Zahl der Leser.</p>
+  </li>
+</ol>
+<h3 id="the-test-batch"><span>Die Probepartie</span><a class="sl-anchor" href="#the-test-batch" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Ein großer Newsletter sendet zuerst eine kleine Probepartie: eine Adresse pro Maildomain, der Rest zufällig. Danach wartet er in <span class="sl-ui"><span>Wartet auf Entscheidung</span></span>. Sehen Sie sich die Bounces an und wählen Sie dann <span class="sl-ui"><span>Restliche Empfänger senden</span></span> oder <span class="sl-ui"><span>Versand anhalten</span></span>.</p>
+<p>Erreicht der Anteil der Hard Bounces die Grenze, stoppt der Newsletter von selbst.</p>
+<h3 id="states"><span>Status</span><a class="sl-anchor" href="#states" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p><span class="sl-ui"><span>Entwurf</span></span> › <span class="sl-ui"><span>Vorbereitung</span></span> › <span class="sl-ui"><span>Probepartie</span></span> › <span class="sl-ui"><span>Wartet auf Entscheidung</span></span> › <span class="sl-ui"><span>Wird gesendet</span></span> › <span class="sl-ui"><span>Abgeschlossen</span></span>. Ein gestoppter Newsletter erhält den Status <span class="sl-ui"><span>Angehalten</span></span>.</p>
+<ul>
+  <li><span class="sl-ui"><span>Erneut starten</span></span> sendet denselben Text noch einmal an alle Empfänger.</li>
+  <li><span class="sl-ui"><span>In einen neuen Versand kopieren</span></span> legt daraus einen neuen Entwurf an und behält die Ergebnisse des alten.</li>
+</ul>
+<h3 id="unsubscribing"><span>Abmeldung</span><a class="sl-anchor" href="#unsubscribing" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Jede E-Mail eines Newsletters enthält einen persönlichen Link <span class="sl-ui"><span>Vom Newsletter abmelden</span></span>. Sie enthält auch die Header für die Abmeldung mit einem Klick, sodass Gmail und andere Dienste ihre eigene Schaltfläche zeigen.</p>
+
+<h2 id="the-queue"><span>Die Warteschlange</span><a class="sl-anchor" href="#the-queue" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Reiter <span class="sl-ui"><span>Warteschlange</span></span> zeigt jede E-Mail der Website, die neueste zuerst. Vier Kacheln zählen <span class="sl-ui"><span>In der Warteschlange</span></span>, <span class="sl-ui"><span>Zurückgehalten</span></span>, <span class="sl-ui"><span>Vom Transport angenommen</span></span> und <span class="sl-ui"><span>Abgelehnt</span></span>.</p>
+<ul>
+  <li>Nach einem vorübergehenden Fehler wartet eine E-Mail und versucht es erneut.</li>
+  <li>Eine E-Mail scheitert endgültig, wenn der Server sie ablehnt oder die Versuche aufgebraucht sind.</li>
+  <li><span class="sl-ui"><span>Erneut senden</span></span> im Menü einer gescheiterten E-Mail stellt sie zurück in die Warteschlange.</li>
+</ul>
+
+<h2 id="bounces"><span>Bounces</span><a class="sl-anchor" href="#bounces" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Reiter <span class="sl-ui"><span>Unzustellbar</span></span> listet die Adressen, die keine E-Mails annehmen, mit Grund, Anzahl und Inhaber.</p>
+<ul>
+  <li>Eine Adresse fällt sofort aus den Newslettern heraus, wenn das Postfach nicht existiert, deaktiviert ist oder seine Domain keine E-Mails annimmt.</li>
+  <li>Andere Gründe werden gezählt. Die Adresse fällt nach <span class="sl-ui"><span>Fehler, bis eine Adresse aus Rundmails ausgeschlossen wird</span></span> heraus, standardmäßig nach 2.</li>
+  <li>E-Mails wie die zur Passwortwiederherstellung gehen trotzdem an eine solche Adresse.</li>
+  <li><span class="sl-ui"><span>Wiederherstellen</span></span> nimmt eine Adresse von der Liste, wenn der Benutzer meldet, dass das Postfach wieder funktioniert.</li>
+</ul>
+<p>Um die Konten hinter toten Adressen zu finden, wählen Sie <span class="sl-ui"><span>Unzustellbar</span></span> in der Liste der Benutzer. <a href="/users.html">Benutzer</a></p>
+<h3 id="collect-bounce-reports"><span>Bounce-Berichte einsammeln</span><a class="sl-anchor" href="#collect-bounce-reports" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Bei PHP mail oder Sendmail kommt ein Bounce erst später als E-Mail zurück. Die Website kann diese E-Mails selbst lesen:</p>
+<ol class="sl-steps">
+  <li><p>Legen Sie bei Ihrem Hosting ein <b>eigenes</b> Postfach an, etwa <code>bounces@example.com</code>. Die Website löscht alles, was sie dort liest.</p></li>
+  <li><p>Tragen Sie es auf dem Reiter <span class="sl-ui"><span>Transport</span></span> als <span class="sl-ui"><span>Bounce-Adresse</span></span> ein.</p></li>
+  <li><p>Füllen Sie <span class="sl-ui"><span>POP3-Server des Bounce-Postfachs</span></span>, den Port, die Verschlüsselung, den Benutzernamen und das Passwort aus.</p></li>
+</ol>
+<p>Jeder Lauf von <code>maildrain</code> liest dann bis zu 50 E-Mails aus dem Postfach. Die Website vertraut nur Berichten über E-Mails, die sie selbst versendet hat, deshalb ändern Fälschungen und Abwesenheitsnotizen nichts.</p>
+
+<h2 id="preferences"><span>Einstellungen</span><a class="sl-anchor" href="#preferences" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Einstellungen"><table>
+  <thead><tr><th>Einstellung</th><th>Standard</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Größe der Probepartie</span></span>, 0 schaltet die Probepartie ab</td><td>100</td></tr>
+    <tr><td><span class="sl-ui"><span>Kleinste Empfängerzahl für eine Probe</span></span></td><td>500</td></tr>
+    <tr><td><span class="sl-ui"><span>Bewertungsfenster für Fehler, Briefe</span></span></td><td>100</td></tr>
+    <tr><td><span class="sl-ui"><span>Anteil harter Fehler für den Abbruch, Prozent</span></span></td><td>10</td></tr>
+    <tr><td><span class="sl-ui"><span>Fehler, bis eine Adresse aus Rundmails ausgeschlossen wird</span></span></td><td>2</td></tr>
+    <tr><td><span class="sl-ui"><span>Abmeldelink hinzufügen</span></span></td><td>Ja</td></tr>
+  </tbody>
+</table></div>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/private-messages.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-envelope"></use></svg></span><span class="sl-card-title">Private Nachrichten</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/security.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-shield-lock"></use></svg></span><span class="sl-card-title">Sicherheit</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/mail.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

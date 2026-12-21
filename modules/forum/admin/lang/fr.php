@@ -18,4 +18,4 @@ define('_FORUM_POST','Publication');
 define('_SYNCH','Synchronisation');
 define('_SYNCHOK','Les totaux du forum correspondent à ses sujets et messages.');
 define('_SYNCHFIX','Réparé. Forums : %d, sujets : %d.');
-define('_SYNCHINF','L’onglet Synchronisation recompte les sujets et les messages de tous les forums et détermine les derniers messages. Lancez-le après la suppression ou le déplacement de sujets ou de messages.');
+define('_SYNCHINF','L’onglet Synchronisation recompte les sujets et les messages de tous les forums et détermine les derniers messages. Le déplacement et la suppression recomptent les totaux eux-mêmes. Lancez-le quand les nombres de la liste des forums diffèrent des sujets, par exemple après une restauration depuis une sauvegarde.');

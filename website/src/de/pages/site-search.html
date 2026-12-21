@@ -1,0 +1,122 @@
+<!--
+title: Website-Suche
+nav: Website-Suche
+head: SLAED CMS Website-Suche: Quellen, Statistik und Handler
+description: Website-Suche von SLAED CMS einrichten: Quellen wählen, Suchanfragen der Besucher auswerten, Statistik bereinigen und ein eigenes Modul durchsuchbar machen.
+summary: Ein Suchformular für die Bereiche der Website, die Statistik der Suchanfragen und der Such-Handler eines Moduls.
+lead: Das Modul Suche gibt Besuchern eine Suchseite für die Bereiche der Website. Außerdem zeigt es dem Administrator, wonach Besucher suchen und wie oft.
+icon: search
+keys: website suche, site search, interne suche, suchfeld, suchstatistik, beliebte suchanfragen, such handler, search handler, search.php
+-->
+<h2>Suche auf der Website</h2>
+<p>Die Suchseite liegt unter <code>/search</code>. Ihr Formular besteht aus einer Zeile: der Wahl eines Bereichs, dem Suchfeld und der Schaltfläche.</p>
+<ul>
+  <li><ui>In all sections</ui> durchsucht jede eingeschaltete Quelle. Ein anderer Eintrag durchsucht eine einzelne Quelle.</li>
+  <li>Gesucht wird die ganze Phrase in Titeln und Texten. Das Feld nimmt bis zu 100 Zeichen auf.</li>
+  <li>Ein Treffer zeigt Bereich, Kategorie, Titel, einen Textausschnitt mit markierter Suchanfrage und das Datum.</li>
+  <li>Ein Moderator eines Bereichs sieht direkt in den Ergebnissen ein Menü, um den Eintrag zu bearbeiten.</li>
+</ul>
+<p>Eine Suchanfrage, die kürzer als das Minimum ist, wird nicht ausgeführt. Nach der Installation liegt das Minimum bei 3 Zeichen.</p>
+<h3>Links zu einer Suche</h3>
+<p>Ein Link kann die Ergebnisse sofort öffnen, etwa <code>/search?word=theme&amp;mod=forum</code>.</p>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>word</code></td><td>Die Suchanfrage. Ohne sie zeigt die Seite das Formular und einen Hinweis.</td></tr>
+    <tr><td><code>mod</code></td><td>Eine einzelne Quelle: der Name eines Moduls oder Inhaltstyps, der in der Suche eingeschaltet ist. Jeder andere Wert durchsucht alle Quellen.</td></tr>
+    <tr><td><code>page</code></td><td>Die Seite der Ergebnisse. Eine Seite hinter der letzten antwortet mit 404.</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Die Suchanfrage behält Buchstaben, Ziffern, Leerzeichen und die Zeichen <code>% &amp; / | . : ; _ - =</code>. Andere Zeichen fallen weg, und <code>+</code> wird zum Leerzeichen.</li>
+  <li>Das Formular sendet die Suchanfrage im Body der HTTP-Anfrage, daher bleibt die Adresse <code>/search</code>. Die Seitenzahlen tragen die Schlüssel.</li>
+  <li>Auch der Link eines Treffers trägt <code>word</code>, und das Forum markiert die Suchanfrage im Thema.</li>
+  <li>Browser finden die Suche der Website über OpenSearch und können sie als Suchmaschine hinzufügen.</li>
+  <li>Die Suchseite trägt <code>noindex</code>, daher nehmen Suchmaschinen sie nicht auf.</li>
+</ul>
+
+<h2>Quellen</h2>
+<p>Das Modul durchsucht selbst nichts. Es sammelt die Antworten seiner Quellen: der Inhaltstypen und der Module mit einem Such-Handler. Forum und Umfragen haben einen.</p>
+<p>Der Reiter <ui>Preferences</ui> listet jede mögliche Quelle mit ihrem Zustand, und ein Haken schaltet sie ein:</p>
+<table>
+  <thead><tr><th>Zustand</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><ui>On</ui></td><td>Wird durchsucht und steht in der Auswahl der Bereiche</td></tr>
+    <tr><td><ui>Off</ui></td><td>Kann suchen, ist aber nicht eingeschaltet</td></tr>
+    <tr><td><ui>No handler</ui></td><td>Das Modul hat keinen Such-Handler und lässt sich nicht einschalten</td></tr>
+  </tbody>
+</table>
+<p>Ein Modul, das für einige Besucher gesperrt ist, wird nie durchsucht. Der Haken eines Inhaltstyps wird in den Einstellungen des Typs gespeichert, genau wie <b>Suche</b> auf seinem Reiter <a href="/content.html#the-tabs-of-a-type">Integrationen</a>.</p>
+<note kind="warn" title="Suche auf einer großen Website">Die Suche vergleicht die Suchanfrage mit Titel und Text jedes Eintrags und nutzt keinen Volltextindex. Schalten Sie auf einer Website mit Zehntausenden Einträgen weniger Quellen ein und halten Sie das Minimum bei 3 oder mehr.</note>
+
+<h2>Wonach Besucher suchen</h2>
+<p>Schalten Sie <ui>Enable the search query analyzer?</ui> unter <ui>Preferences</ui> ein, um die Suchanfragen zu sammeln. Nach der Installation ist die Auswertung ausgeschaltet. Anfragen von Suchrobotern werden nie gezählt.</p>
+<ul>
+  <li><ui>Home</ui> listet die Suchanfragen, die neuesten zuerst, mit ihrem Bereich und der Zahl der Eingaben. Kacheln oben zeigen <ui>Total queries</ui>, <ui>Unique</ui>, <ui>Last query</ui>, <ui>Top queries</ui> und <ui>Top module</ui>.</li>
+  <li><ui>Top queries</ui> fasst dieselbe Suchanfrage aus allen Bereichen zusammen, die häufigsten zuerst.</li>
+</ul>
+<p>Eine Suchanfrage in einem Bereich ist ein Eintrag mit Zähler, daher bleibt die Statistik klein.</p>
+<h3>Statistik bereinigen</h3>
+<p>Der Reiter <ui>Delete</ui> hat vier Modi. Gelöschte Einträge lassen sich nicht wiederherstellen.</p>
+<ul>
+  <li><ui>Delete search statistics</ui> entfernt alle Einträge.</li>
+  <li><ui>Delete by module</ui> entfernt die Einträge eines Bereichs.</li>
+  <li><ui>Delete older than</ui> entfernt die Einträge, die älter als eine bestimmte Zahl von Tagen sind.</li>
+  <li><ui>Delete empty queries</ui> entfernt die Einträge ohne Text.</li>
+</ul>
+
+<h2>Einstellungen</h2>
+<table>
+  <thead><tr><th>Einstellung</th><th>Nach der Installation</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Enable the search query analyzer?</ui></td><td>Nein</td></tr>
+    <tr><td><ui>Minimum number of characters in a search query</ui></td><td>3</td></tr>
+    <tr><td><ui>Maximum results from one section</ui></td><td>500. Alle Inhaltstypen zusammen zählen als ein Bereich.</td></tr>
+    <tr><td><ui>Entries per page of the site</ui></td><td>Leer: die allgemeine Zahl der Website</td></tr>
+  </tbody>
+</table>
+
+<h2>Modul durchsuchbar machen</h2>
+<p>Ein Modul nimmt mit einer Datei <code>modules/&lt;name&gt;/search.php</code> an der Suche teil. Die Datei gibt eine Funktion zurück. Die Funktion erhält die Suchanfrage in <code>$state['word']</code> und das Limit der Zeilen in <code>$state['lim']</code> und gibt die Zeilen zurück, die ein Besucher sehen darf.</p>
+<sample lang="php"><?php
+if (!defined('FUNC_FILE')) die('Illegal file access');
+
+return static function (array $state): array {
+    global $db;
+    $rows = [];
+    $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $state['word']).'%';
+    $result = $db->getSqlQuery(
+        'SELECT id, title, body, time FROM '.PREFIX_DB.'_notes'
+        .' WHERE title LIKE :worda ESCAPE \'!\' OR body LIKE :wordb ESCAPE \'!\''
+        .' ORDER BY time DESC LIMIT :lim',
+        ['worda' => $like, 'wordb' => $like, 'lim' => $state['lim']]
+    );
+    while ([$id, $title, $body, $time] = $db->getSqlRow($result)) {
+        $rows[] = [
+            'link' => ['name' => 'notes', 'id' => $id],
+            'title' => htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
+            'time' => $time,
+            'content' => $body,
+            'safe' => true,
+        ];
+    }
+    return $rows;
+};</sample>
+<table>
+  <thead><tr><th>Schlüssel einer Zeile</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>link</code></td><td>Die Teile der Adresse des Eintrags für <code>getSeoUrl()</code>. Pflicht: Eine Zeile ohne diesen Schlüssel wird ausgelassen und protokolliert.</td></tr>
+    <tr><td><code>title</code></td><td>Der Titel, bereits für HTML maskiert. Pflicht.</td></tr>
+    <tr><td><code>time</code></td><td>Das Datum des Eintrags. Pflicht.</td></tr>
+    <tr><td><code>content</code></td><td>Der Text, aus dem der Ausschnitt geschnitten wird</td></tr>
+    <tr><td><code>safe</code>, <code>trust</code></td><td>Wie <code>content</code> gelesen wird: die gleichnamigen Argumente von <a href="/core-functions.html#formatted-texts"><code>filterContent()</code></a></td></tr>
+    <tr><td><code>edit</code></td><td>Die Adresse zum Bearbeiten des Eintrags, für Moderatoren</td></tr>
+    <tr><td><code>cid</code></td><td>Die Kategorie des Eintrags</td></tr>
+    <tr><td><code>comments</code>, <code>reads</code></td><td>Die Zähler der Kommentare und Aufrufe</td></tr>
+    <tr><td><code>post</code></td><td><code>true</code> ergänzt die Zeile <ui>Posted by</ui> mit dem Autor</td></tr>
+    <tr><td><code>nick</code>, <code>upath</code></td><td>Der Name des Mitglieds, das den Eintrag geschrieben hat, und der Pfad zu seinem Profil. Die Zeile verlinkt dann auf das Profil.</td></tr>
+    <tr><td><code>user</code></td><td>Der Name eines Autors ohne Profil, angezeigt, wenn <code>nick</code> leer ist. Fehlen beide, steht in der Zeile <ui>Guest</ui>.</td></tr>
+  </tbody>
+</table>
+<p>Allein der Handler entscheidet, was sichtbar ist: veröffentlichte Einträge, offene Bereiche, die Sprache. Geben Sie die Suchanfrage nur als Parameter an SQL und maskieren Sie <code>%</code> und <code>_</code> wie oben.</p>
+<p>Der Link des Beispiels ergibt <code>/notes?id=5</code>, die Adresse, die ein eigenes Modul haben kann. Die mitgelieferten Module übergeben stattdessen den Pfad des Eintrags aus der Registry. <a href="/creating-modules.html#addresses">Adressen eines Moduls</a></p>

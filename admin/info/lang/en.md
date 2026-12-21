@@ -1,6 +1,6 @@
 # Language editor
 
-The module **Language editor** manages the languages of SLAED CMS. It translates every system message, button and text of the interface right from the panel, with no need to edit the `.php` files of the engine by hand. Only an administrator with full access opens this section.
+The section **Language editor** edits the texts of the interface — messages, labels of buttons and fields — in all languages of the site right from the panel. Only an administrator with full access opens this section.
 
 ---
 
@@ -11,11 +11,11 @@ The tab "Home" holds a table of all modules and system parts of the site that ca
 * **No.** — the number in order. (Number 1 is always the core `System`.)
 * **Name** — the public name of the module in the language of the panel.
 * **Module** — the technical name of the folder with the files (such as `news`, `forum`). The row "System" has "All" here.
-* **Access** — who may open the module on the site (All visitors / Registered users only / Administrators only).
+* **Access** — who sees the module on the site (All visitors / Registered users only / Administrators only).
 * **Status** — an icon: a green tick "Activated" or a grey crossed circle "Deactivated". A hint shows the word, and the column sorts by the state. The status is only shown here, and the section "Modules" changes it.
 * **Options** — the button with three dots opens the actions:
   * `Full editing: Administrator` — editing the language files of the admin panel of this module. For the row "System" these are the texts of the whole panel.
-  * `Full editing: Module` — editing the texts of the site (the texts that ordinary visitors see). For the row "System" these are the common texts of the site.
+  * `Full editing: Module` — the texts that visitors of the site see. For the row "System" these are the common texts of the site.
   * *If one of the buttons is missing, the module has no such language files.*
 
 ---
@@ -26,12 +26,12 @@ A click on editing a module opens the dictionary of its constants. The constants
 
 1. **Language constant** — the technical name (such as `_ACCESS`) used in the PHP code. If you change the name in this field, the editor writes the constant under the new name, and the constant with the old name stays in the files. A constant cannot be deleted from a file here.
 2. Then come the fields of the translation of this constant, one for each language file in the folder of this set of texts (German, English, French, Russian and so on).
-3. **Auto translation (the button OK)** — the button `OK` stands at the right of the field of each language except the source one. The tab "Preferences" sets the source language. The button takes the text from the field of the source language, asks for a translation and writes it into the field of its language in place of what stood there. Your browser asks the outside service MyMemory for the translation, so the text of the constant goes to that service. If the tab "Preferences" holds an API key, the browser sends it to the service as well. If the field of the source language is empty, the button answers "No text found to translate!" A translation reaches the files only after the button "Save".
-4. **Save** writes the page into all language files of the module and opens the same page again. On success the panel answers "Changes were saved successfully." An empty field does not erase a translation. The text stays in the file, and the form names such constants in a warning. A line break is removed from a value, because the value of a constant is kept on one line. Each file is replaced whole or not changed at all. If the file of some language could not be written, a warning names that language, and the other languages are written. A warning about permissions stands above the form when PHP cannot write the file.
+3. **Auto translation (the button OK)** — the button `OK` stands at the right of the field of each language except the source one. The tab "Preferences" sets the source language. The button takes the text from the field of the source language, asks for a translation and writes it into the field of its language in place of what stood there. If the service did not answer or answered without a translation, the browser shows the window "The translation service gave no translation. Try later or translate by hand.", and the field does not change. In a text with HTML tags each part is translated on its own, and a part without a translation stays in the source language. Your browser asks the outside service MyMemory for the translation, so the text of the constant goes to that service. If the tab "Preferences" holds an API key, the browser sends it to the service as well. If the field of the source language is empty, the button answers "No text found to translate!" A translation reaches the files only after the button "Save".
+4. **Save** writes the page into all language files of the module and opens the same page again. On success the panel answers "Changes were saved successfully." An empty field does not erase a translation. The text stays in the file, and the form names such constants in the warning "An empty value is not saved, the previous text stays: …". The other fields of the page are written all the same, though the answer "Changes were saved successfully." does not come. A line break is removed from a value, because the value of a constant is kept on one line. Each file is replaced whole or not changed at all. If the file of some language could not be written, a warning names that language, and the other languages are written. A warning about permissions stands above the form when PHP cannot write the file.
 
 Press "Save" before moving to another page of constants, because a jump by page number does not write unsaved fields.
 
-**A new constant.** Open the last page of constants and fill an empty window. Type the name of the constant and its texts, then press "Save". The name takes Latin letters, digits and the sign `_`, usually with `_` at the start, such as `_MYTEXT`. The form does not write a name with a space or a Cyrillic letter. The constant goes into the files of the languages whose fields are filled, and after saving it takes its place in the alphabetical order.
+**A new constant.** Open the last page of constants and fill an empty window. Type the name of the constant and its texts, then press "Save". The name takes Latin letters, digits and the sign `_`, usually with `_` at the start, such as `_MYTEXT`. The form does not write a name with a space or a Cyrillic letter and does not report it. After saving, check that the constant appeared in the list. The constant goes into the files of the languages whose fields are filled, and after saving it takes its place in the alphabetical order.
 
 ---
 
@@ -39,12 +39,12 @@ Press "Save" before moving to another page of constants, because a jump by page 
 
 The settings for automatic translation and for ease of work:
 
-* **API key** — the key of the service MyMemory, which the service gives out for your account. The button `OK` sends the key together with the text, and then MyMemory looks for a translation in your private translation memories too. The button works without a key as well. MyMemory decides how much text a day it translates for free.
-* **Language to translate from** — the base language (Russian by default) that the system translates from into other languages (English, French and so on).
+* **API key** — the key of the service MyMemory, which the service gives out for your account. The button `OK` sends the key together with the text, and then MyMemory looks for a translation in the translations saved in your MyMemory account too. The button works without a key as well. MyMemory decides how much text a day it translates for free.
+* **Language to translate from** — the base language (Russian by default). The system asks for a translation from it into other languages (English, French and so on).
 * **Number of new fields for language constants** — how many empty windows for new constants stand on the last page of constants. With 0 there are none.
-* **Constants per page** — the number of constants on one page. The recommended value is 100, so as not to overload the browser and the limits of a POST request of the server.
+* **Constants per page** — the number of constants on one page. Leave 100. A page with hundreds of constants has so many fields that the server may not take them all, and a part of the edits of the page is not written.
 
-The button **Save** writes the settings, and the panel answers "Changes were saved successfully." If a number is out of its limits, the form names the field and the limits and writes nothing (see the table at the end of this help).
+The button **Save** writes the settings, and the panel answers "Changes were saved successfully." If the file of the settings could not be written, the form answers "An error occurred while writing the file!" or "A configuration operation was interrupted. New configuration saves are refused until it is restored.", and the settings stay as they were. If a number is out of its limits, the form names the field and the limits and writes nothing (see the table at the end of this help).
 
 ---
 

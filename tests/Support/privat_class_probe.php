@@ -317,6 +317,11 @@ function getProbeAdmin(): array {
     $out['erased'] = [$prv->deleteAdminMessage([6]), getProbeRow(6)];
     $out['zero'] = $prv->deleteAdminMessage([0]);
     $out['gone'] = $prv->deleteAdminMessage([6]);
+    $sql = 'INSERT INTO '.PREFIX_DB.'_privat (id, uidin, uidout, title, body, time, ip, viewed, saved, delin, delout)'
+        .' VALUES (:id, 2, 3, \'bulk\', \'bulk\', NOW(), \'127.0.0.1\', 0, 0, 0, 0)';
+    for ($i = 1001; $i <= 1151; $i++) $GLOBALS['pdb']->getSqlQuery($sql, ['id' => $i]);
+    $left = 'SELECT COUNT(*) FROM '.PREFIX_DB.'_privat WHERE id > 1000';
+    $out['page'] = [$prv->deleteAdminMessage(range(1001, 1150)), intval($GLOBALS['pdb']->getSqlRow($GLOBALS['pdb']->getSqlQuery($left))[0] ?? -1)];
     return $out;
 }
 

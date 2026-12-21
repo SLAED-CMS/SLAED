@@ -1,0 +1,103 @@
+<!--
+title: Blöcke
+nav: Blöcke
+head: SLAED CMS Blöcke: Seitenblöcke, Banner und freie Blöcke
+description: Seitenblöcke, Banner, RSS-Feeds und freie Blöcke in SLAED CMS: Positionen, Seiten, wer einen Block sieht, sein Ablauf und der Code von Dateiblöcken.
+summary: Seitenblöcke und mittlere Blöcke, Banner, RSS-Feeds, Dateiblöcke und freie Blöcke, die Sie per Tag platzieren.
+lead: Ein Block ist ein kleiner Kasten neben dem Inhalt: ein Menü, ein Banner, ein Feed oder ein Hinweis. Der Bereich Blöcke legt Blöcke an und bestimmt, wo und für wen sie erscheinen.
+icon: grid-1x2
+keys: seitenleiste, sidebar, widget, banner, werbung, rss block, freier block, block tag, ankündigung, php block
+access: full
+-->
+<h2>Arten von Blöcken</h2>
+<table>
+  <thead><tr><th>Art</th><th>Was er zeigt</th></tr></thead>
+  <tbody>
+    <tr><td>HTML</td><td>Einen Text in Markdown aus dem Feld <ui>Content</ui>.</td></tr>
+    <tr><td>RSS</td><td>Den Newsfeed einer anderen Website. Die Website liest ihn alle 30 Minuten bis 24 Stunden neu.</td></tr>
+    <tr><td>Datei</td><td>Eine PHP-Datei aus dem Ordner <code>blocks/</code>.</td></tr>
+    <tr><td>System</td><td>Ein Block des Kerns, etwa <ui>Administration</ui> oder der Benutzerblock. Er lässt sich nicht löschen.</td></tr>
+  </tbody>
+</table>
+<p>Blöcke stehen an vier Positionen des Themes: <ui>Left</ui>, <ui>Right</ui>, <ui>Center top</ui> und <ui>Center bottom</ui>. Ein <b>freier Block</b> hat keine Position. Er erscheint nur dort, wo Sie sein Tag setzen.</p>
+
+<h2>Die Liste der Blöcke</h2>
+<p>Der Reiter „Home“ listet die Blöcke nach Position. Klicken Sie auf den Namen einer Gruppe, um sie einzuklappen.</p>
+<ul>
+  <li>Ziehen Sie eine Zeile am Griff in der Spalte <ui>Position</ui>, um die Reihenfolge zu ändern. Die Reihenfolge wird sofort gespeichert. Eine Zeile lässt sich nur innerhalb ihrer Gruppe verschieben.</li>
+  <li>Das Menü <b>…</b> einer Zeile bietet <ui>Full editing</ui>, <ui>Deactivate</ui> oder <ui>Activate</ui> sowie das Löschen.</li>
+  <li>Der Hinweis <ui>Block file missing</ui> bedeutet, dass die Datei des Blocks nicht in <code>blocks/</code> liegt. Der Hinweis <ui>No such page</ui> bedeutet, dass der Block auf eine Seite zeigt, die es nicht gibt, etwa auf ein gelöschtes Modul.</li>
+</ul>
+<p>Auf der Website sieht ein Administrator mit vollem Zugriff im Titel jedes Blocks ein Zahnrad. Es bietet <ui>Configure</ui>, <ui>Switch off</ui> und <ui>Delete</ui>.</p>
+
+<h2>Block hinzufügen</h2>
+<p>Öffnen Sie den Reiter <ui>Add</ui> und füllen Sie das Formular aus:</p>
+<table>
+  <thead><tr><th>Feld</th><th>Was es festlegt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Title</ui></td><td>Pflichtfeld, bis zu 60 Zeichen.</td></tr>
+    <tr><td><ui>RSS channel link</ui>, <ui>RSS channel</ui></td><td>Der Feed eines RSS-Blocks. Lassen Sie beide Felder bei einem HTML-Block leer.</td></tr>
+    <tr><td><ui>Filename</ui></td><td>Eine Datei aus <code>blocks/</code> für einen Dateiblock.</td></tr>
+    <tr><td><ui>Content</ui></td><td>Der Text eines HTML-Blocks in Markdown, bis zu 64 KB.</td></tr>
+    <tr><td><ui>Position</ui></td><td><ui>Left</ui>, <ui>Right</ui>, <ui>Center top</ui> oder <ui>Center bottom</ui>.</td></tr>
+    <tr><td><ui>Display the block in modules</ui></td><td>Die Seiten, die den Block zeigen. Siehe unten.</td></tr>
+    <tr><td><ui>Enable?</ui></td><td>Ein oder aus.</td></tr>
+    <tr><td><ui>Duration, in days</ui></td><td>Wie viele Tage der Block läuft, bis zu 3650. 0 bedeutet ohne Begrenzung.</td></tr>
+    <tr><td><ui>After expiration</ui></td><td>Den Block nach Ablauf der Zeit deaktivieren oder löschen.</td></tr>
+    <tr><td><ui>Who can see this?</ui></td><td><ui>All visitors</ui>, <ui>Registered users only</ui>, <ui>Administrators only</ui> oder <ui>Guests only</ui>.</td></tr>
+  </tbody>
+</table>
+<p>Ein Block ohne Inhalt, Datei und Feed wird nicht gespeichert. Auf einer mehrsprachigen Website zeigt das Feld <b>Sprache</b> einen Block nur in einer Sprache.</p>
+<h3>Wo ein Block erscheint</h3>
+<p>Die Liste <ui>Display the block in modules</ui> enthält die Module, jeden Inhaltstyp und die Seiten des Website-Baukastens. Setzen Sie bei den Seiten für den Block einen Haken. Vier Schalter ändern die Bedeutung:</p>
+<ul>
+  <li><ui>Home page only</ui> zeigt den Block nur auf der Startseite.</li>
+  <li><ui>In all modules</ui> zeigt ihn auf jeder Seite.</li>
+  <li><ui>All except the checked modules</ui> zeigt ihn überall außer auf den angehakten Seiten.</li>
+  <li><ui>Free block</ui> nimmt ihn aus seiner Position. Er erscheint nur über ein Tag.</li>
+</ul>
+<h3>Die Prüfungen eines Blocks</h3>
+<p>Ein Block erscheint auf einer Seite nur, wenn jede Prüfung zutrifft:</p>
+<table>
+  <thead><tr><th>Prüfung</th><th>Feld</th><th>Wann der Block erscheint</th></tr></thead>
+  <tbody>
+    <tr><td>Ein</td><td><ui>Enable?</ui></td><td>Der Block ist eingeschaltet.</td></tr>
+    <tr><td>Sprache</td><td><b>Sprache</b></td><td>Das Feld nennt die Sprache des Besuchers oder ist leer. Nur eine mehrsprachige Website hat dieses Feld.</td></tr>
+    <tr><td>Zone</td><td><ui>Position</ui></td><td>Die Seite zeigt diese Zone. Das entscheiden die Felder <ui>Side blocks</ui> und <ui>Centre blocks</ui> der Seite, siehe <a href="/page-rendering.html#the-zones-of-blocks">Die Zonen der Blöcke</a>.</td></tr>
+    <tr><td>Seiten</td><td><ui>Display the block in modules</ui></td><td>Die Seite ist angehakt. <ui>In all modules</ui> lässt jede Seite zu, <ui>Home page only</ui> nur die Startseite.</td></tr>
+    <tr><td>Zeit</td><td><ui>Duration, in days</ui></td><td>Die Tage sind nicht abgelaufen. Der erste Aufruf nach dem letzten Tag schaltet den Block ab oder löscht ihn, je nach <ui>After expiration</ui>.</td></tr>
+    <tr><td>Zielgruppe</td><td><ui>Who can see this?</ui></td><td>Der Besucher gehört zur Zielgruppe. <ui>Administrators only</ui> meint Administratoren mit vollem Zugriff, und sie sehen jeden Block.</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Für einen freien Block entfallen Zone und Seiten, weil sein Tag ihn platziert. Siehe <a href="#free-blocks">Freie Blöcke</a>.</li>
+  <li><ui>Administration</ui> steht in seiner Zone an erster Stelle und erscheint nur für Administratoren.</li>
+  <li><ui>User block</ui> zeigt das <ui>Own menu</ui> eines Benutzers, der im Profil <ui>Enable the personal menu?</ui> eingeschaltet hat. Andere sehen dort nichts.</li>
+</ul>
+<note kind="tip" title="Banner und Zähler">Ein Administrator mit vollem Zugriff setzt den Code eines Banners, eines Werbenetzwerks oder eines Analysezählers in das Feld <ui>Content</ui>, eingeschlossen in <code>[usehtml]…[/usehtml]</code>. Eine Datei ist nicht nötig.</note>
+
+<h2>Ankündigung auf der Startseite</h2>
+<p>Ein Hinweis für Besucher ist ein gewöhnlicher Block:</p>
+<ol class="sl-steps">
+  <li><p>Füllen Sie <ui>Title</ui> und <ui>Content</ui> aus.</p></li>
+  <li><p>Stellen Sie <ui>Position</ui> auf <ui>Center top</ui> und setzen Sie den Haken bei <ui>Home page only</ui>.</p></li>
+  <li><p>Tragen Sie die Tage in <ui>Duration, in days</ui> ein und legen Sie fest, was danach geschieht.</p></li>
+  <li><p>Für einen Aufruf zur Registrierung stellen Sie <ui>Who can see this?</ui> auf <ui>Guests only</ui>.</p></li>
+</ol>
+<note kind="tip" title="Mittlere Blöcke einer Seite">Ein mittlerer Block erscheint nur dort, wo das Feld <ui>Centre blocks</ui> der Seite seine Zone zulässt. Die Startseite einer neuen Website zeigt beide Zonen. Ändern Sie das Feld in den Einstellungen der Seite im <ui>Site builder</ui>. Ein Modul ohne eigene Seite dort behält das Feld in seinen Einstellungen unter <ui>Modules</ui>.</note>
+
+<h2>Freie Blöcke</h2>
+<p>Ein freier Block erscheint nur dort, wo Sie sein Tag setzen. Die <code>id</code> ist die Nummer des Blocks in der Spalte <b>№</b>.</p>
+<ul>
+  <li><b>In einem Text</b>: <code>[block=42]</code> in einem Beitrag, einer Seite oder einer Forennachricht. Nur ein Administrator mit vollem Zugriff darf dieses Tag schreiben.</li>
+  <li><b>In einem Theme</b>: <code>{% freeblock 42 %}</code> in einer HTML-Datei des Themes, zum Beispiel in <code>layouts/app.html</code>.</li>
+</ul>
+<p>Status, Ablauf, Sprache und <ui>Who can see this?</ui> gelten weiterhin. Ein <ui>Free fixed block</ui> behält außerdem seine Liste der Seiten.</p>
+
+<h2>Dateiblöcke</h2>
+<p>Der Reiter <ui>Create</ui> legt aus dem Panel eine Datei in <code>blocks/</code> an. Geben Sie ihr einen Namen in lateinischen Buchstaben und wählen Sie <code>PHP</code> oder <code>HTML</code>. Schreiben Sie dann ihren Inhalt im Code-Editor. Der Reiter <ui>Code</ui> bearbeitet eine vorhandene Datei.</p>
+<p>Kopf und Schutz der Datei ergänzt das System selbst. Ein PHP-Block hängt seine Ausgabe an die Variable <code>$content</code> an:</p>
+<sample lang="php">$content .= '<p>Hello from my block</p>';</sample>
+<note kind="danger" title="Nie mit echo ausgeben">Verwenden Sie in einem Block kein <code>echo</code>, <code>print</code> oder <code>printf</code>. Sie zerstören das Layout der Seite.</note>
+<p>Der Beitragsblock <code>node.php</code> kann beliebig viele Blöcke bedienen. Wählen Sie in seinem Formular die Inhaltstypen und ob er die neuesten Beiträge zeigt oder die für die Startseite markierten.</p>
+<p>Variablen, Templates und Cache eines Dateiblocks beschreibt <a href="/block-development.html">Blockentwicklung</a>.</p>

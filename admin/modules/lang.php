@@ -6,7 +6,6 @@
 
 if (!defined('ADMIN_FILE') || !isAdmin(true)) die('Illegal file access');
 
-
 function getLangPath(string $mod = '', string $typ = ''): string {
     $base = BASE_DIR;
     $module = $mod ? '/modules/'.$mod : '';
@@ -151,7 +150,7 @@ function fileedit(): void {
                 $class = 'to_'.$i.'-'.$j;
                 $floc = substr($conf['lang']['lang'], 0, 2);
                 $tloc = substr($lng_cn[$j], 0, 2);
-                $args = array_map(fn($v) => json_encode($v, JSON_UNESCAPED_UNICODE), ['from_'.$i, 'to_'.$i.'-'.$j, $floc.'-'.$tloc, _ERRORTR, $conf['lang']['key']]);
+                $args = array_map(fn($v) => json_encode($v, JSON_UNESCAPED_UNICODE), ['from_'.$i, 'to_'.$i.'-'.$j, $floc.'-'.$tloc, _ERRORTR, $conf['lang']['key'], _LANG_TRFAIL]);
                 $btn = $tpl->getHtmlFrag('button', [
                     'label' => _OK,
                     'icon_name' => 'translate',

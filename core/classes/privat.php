@@ -554,15 +554,20 @@ final class Privat {
     }
 
     # Erase a batch of messages as an administrator, which is the one deletion that answers to no mailbox state; a batch none of whose rows was there is refused
+    # A page of the panel list holds more rows than one statement may carry, so the selection goes in portions inside one transaction
     public function deleteAdminMessage(array $ids): bool {
-        $ids = $this->getIdList($ids);
-        if (!$ids) return false;
-        [$keys, $pars] = $this->getIdBind($ids);
+        $ids = array_values(array_unique(array_map('intval', $ids)));
+        if (!$ids || min($ids) < 1) return false;
         $own = !$this->db->checkSqlActive();
         if ($own && !$this->db->setSqlBegin()) return false;
-        $res = $this->db->getSqlQuery('DELETE FROM '.PREFIX_DB.'_privat WHERE id IN ('.$keys.')', $pars);
-        if ($res === false) return $this->getFailed($own);
+        $num = 0;
+        foreach (array_chunk($ids, self::MAXBULK) as $part) {
+            [$keys, $pars] = $this->getIdBind($part);
+            $res = $this->db->getSqlQuery('DELETE FROM '.PREFIX_DB.'_privat WHERE id IN ('.$keys.')', $pars);
+            if ($res === false) return $this->getFailed($own);
+            $num += $res->rowCount();
+        }
         if ($own && !$this->db->setSqlCommit()) return $this->getFailed($own);
-        return $res->rowCount() > 0;
+        return $num > 0;
     }
 }

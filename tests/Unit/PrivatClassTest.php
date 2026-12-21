@@ -317,6 +317,7 @@ final class PrivatClassTest extends TestCase
         $this->assertSame([true, []], $run['erased'], 'The row survived the administrator deleting it');
         $this->assertFalse($run['zero'], 'A deletion without an id was accepted');
         $this->assertFalse($run['gone'], 'A deletion of a message that is no longer there was reported done');
+        $this->assertSame([true, 1], $run['page'], 'A selection longer than one statement carries was refused or deleted only in part');
     }
 
     # A statement the server refuses rolls its own transaction back, writes nothing, and leaves the connection usable

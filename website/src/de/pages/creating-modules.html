@@ -1,0 +1,246 @@
+<!--
+title: Module erstellen
+nav: Module erstellen
+head: SLAED CMS Modul erstellen: Dateien, Seite, Panel, Texte
+description: Ein Modul für SLAED CMS Schritt für Schritt schreiben: Ordner und Dateien, Seite der Website, Bereich im Panel, Einstellungen, Texte und Tabellen.
+summary: Der Ordner eines Moduls, seine Seite, sein Bereich im Panel, Einstellungen, Texte und Tabellen.
+lead: Ein Modul ist ein Ordner in modules/. Diese Seite baut Schritt für Schritt ein kleines Modul für Notizen, mit denselben Dateien und Aufrufen wie die mitgelieferten Module.
+icon: box-seam
+keys: Modul erstellen, Modul entwickeln, CMS Modulentwicklung, PHP Modul, Modulstruktur, Admin-Bereich, Sprachkonstanten, Moduleinstellungen, Scheduler Job, Modultabelle
+-->
+<h2>Die Dateien eines Moduls</h2>
+<p>Die Website erkennt ein Modul an seinem Ordner. Der Ordner braucht <code>index.php</code> oder <code>admin/index.php</code>, jede andere Datei ist optional.</p>
+<table>
+  <thead><tr><th>Datei</th><th>Aufgabe</th></tr></thead>
+  <tbody>
+    <tr><td><code>index.php</code></td><td>Die Seite der Website</td></tr>
+    <tr><td><code>lang/en.php</code> und die anderen Sprachen</td><td>Die Texte der Seite</td></tr>
+    <tr><td><code>admin/index.php</code></td><td>Der Bereich im Panel</td></tr>
+    <tr><td><code>admin/lang/en.php</code> und die anderen Sprachen</td><td>Die Texte des Bereichs</td></tr>
+    <tr><td><code>admin/info/en.md</code></td><td>Die Hilfe auf dem Reiter <ui>Help</ui> des Bereichs</td></tr>
+    <tr><td><code>sql/table.sql</code>, <code>sql/update.sql</code></td><td>Die Tabellen und spätere Änderungen ihrer Struktur</td></tr>
+    <tr><td><code>search.php</code></td><td>Die Einträge für die Suche der Website</td></tr>
+    <tr><td><code>scheduler.php</code></td><td>Jobs des Schedulers</td></tr>
+    <tr><td><code>api.php</code></td><td>Ein Dienst der REST-API</td></tr>
+    <tr><td><code>sections/</code></td><td>Abschnitte für den Website-Baukasten</td></tr>
+  </tbody>
+</table>
+<p>Benennen Sie den Ordner mit 2 bis 20 kleinen lateinischen Buchstaben und Ziffern, beginnend mit einem Buchstaben, etwa <code>notes</code>. Der Name ist der Schlüssel <code>name</code> jeder Anfrage und der Anfang der Adresse des Moduls.</p>
+
+<h2>Die Seite der Website</h2>
+<p>Der Kern bindet <code>modules/notes/index.php</code> ein, wenn eine Anfrage das Modul nennt. Die Datei läuft im globalen Gültigkeitsbereich, sie sieht also <code>$op</code> und die gemeinsamen Objekte.</p>
+<sample lang="php"><?php
+if (!defined('MODULE_FILE')) {
+    header('Location: ../../index.php');
+    exit;
+}
+
+function notes(): void {
+    global $db, $tpl;
+    $id = getVar('get', 'id', 'num', 0);
+    if ($id) {
+        note($id);
+        return;
+    }
+    setHead(['title' => _NOTES, 'kind' => 'collection']);
+    $rows = [];
+    $result = $db->getSqlQuery('SELECT id, title, time FROM '.PREFIX_DB.'_notes ORDER BY time DESC LIMIT 20');
+    while ([$nid, $title, $time] = $db->getSqlRow($result)) {
+        $rows[] = ['url' => getSeoUrl(['name' => 'notes', 'id' => $nid]), 'title' => $title, 'time' => $time];
+    }
+    echo $tpl->getHtmlPart('notes', ['title' => _NOTES, 'rows' => $rows]);
+    setFoot();
+}
+
+function note(int $id): void {
+    global $db, $tpl, $prs;
+    $row = $db->getSqlRow($db->getSqlQuery('SELECT title, body FROM '.PREFIX_DB.'_notes WHERE id = :id', ['id' => $id]));
+    if (!$row) setError(404);
+    setHead(['title' => $row['title'], 'kind' => 'article']);
+    echo $tpl->getHtmlPart('notes-view', ['title' => $row['title'], 'body_html' => $prs->filterContent($row['body'], true, 'notes')]);
+    setFoot();
+}
+
+switch ($op) {
+    default: notes(); break;
+}</sample>
+<ul>
+  <li>Die Schutzabfrage verhindert einen direkten Aufruf der Datei.</li>
+  <li><code>switch ($op)</code> wählt die Funktion. Der Standardzweig ist die Startseite des Moduls.</li>
+  <li><code>setHead()</code> nimmt den Titel und die Art der Seite und baut daraus den Kopf und die Meta-Tags für Suchmaschinen. <code>setFoot()</code> schließt die Seite ab. <a href="/page-rendering.html">Seitenaufbau</a> zeigt, was der Kern um den Inhalt herum ergänzt.</li>
+  <li><code>setError(404)</code> antwortet mit der Fehlerseite 404 der Website und bricht ab.</li>
+</ul>
+<p>Einen Text, den Benutzer schreiben, gibt der Parser mit <code>safe</code> auf <code>true</code> aus. Die Schlüssel von <code>setHead()</code> und des Parsers stehen unter <a href="/core-functions.html">Kernfunktionen</a>.</p>
+
+<h3>Die Templates der Seite</h3>
+<p>PHP übergibt Daten, und das Theme schreibt das HTML. Die beiden Templates des Beispiels liegen im Theme der Website: <code>public/templates/aurora/partials/notes.html</code> und <code>partials/notes-view.html</code>.</p>
+<sample lang="html"><h1 class="sl-title">{{ title }}</h1>
+{% if rows %}
+<ul class="sl-list">
+  {% for row in rows %}
+  <li><a href="{{ row.url }}">{{ row.title }}</a></li>
+  {% endfor %}
+</ul>
+{% else %}
+{% include 'fragments/empty.html' %}
+{% endif %}</sample>
+<p>Ein Theme sucht Templates nur im eigenen Ordner, nie im Ordner eines Moduls. Liefern Sie sie deshalb so mit:</p>
+<ul>
+  <li>Kopieren Sie die Templates der Seite in <code>partials/</code> jedes Themes der Website. Ist <ui>Allow changing the theme?</ui> unter <a href="/users.html#registration-sign-in-and-profile">Benutzer</a> eingeschaltet, kann ein Benutzer jedes davon wählen.</li>
+  <li>Kopieren Sie die Templates des Bereichs im Panel nach <code>public/templates/admin/</code>.</li>
+  <li>Beginnen Sie ihre Namen mit dem Namen des Moduls, wie in <code>notes-view.html</code>, oder legen Sie sie in einen Ordner wie <code>partials/notes/</code>. Dann kollidieren sie nicht mit den Dateien einer Version.</li>
+</ul>
+<p>Ein Update ändert nur die Dateien, die eine Version mitliefert, diese Templates bleiben also erhalten. Fehlt einem Theme eines davon, gibt es an dieser Stelle nichts aus und schreibt den Fehler in <code>error_php.log</code>. Ist <ui>Developer Mode?</ui> eingeschaltet, nennt die Seite stattdessen die fehlende Datei. Prüfen Sie mit <code>$tpl-&gt;checkTemplateFile('partials', 'notes')</code>, wenn das Modul mit jedem Theme funktionieren muss. Die Syntax steht unter <a href="/templates.html">Templates</a>.</p>
+
+<h2 id="addresses">Adressen eines Moduls</h2>
+<p>Die lesbaren Operationen, etwa <code>/forum/add</code>, sind eine Liste des Kerns, und diese enthält nur die mitgelieferten Module. Ein eigenes Modul arbeitet mit diesen Adressen:</p>
+<table>
+  <thead><tr><th>Seite</th><th>Adresse</th><th>Erzeugen mit</th></tr></thead>
+  <tbody>
+    <tr><td>Die Startseite des Moduls</td><td><code>/notes</code></td><td><code>getSeoUrl(['name' =&gt; 'notes'])</code></td></tr>
+    <tr><td>Ein Eintrag</td><td><code>/notes?id=5</code></td><td><code>getSeoUrl(['name' =&gt; 'notes', 'id' =&gt; 5])</code></td></tr>
+    <tr><td>Eine andere Operation</td><td><code>/index.php?name=notes&amp;op=edit</code></td><td><code>HOME_PATH.'index.php?name=notes&amp;op=edit'</code></td></tr>
+  </tbody>
+</table>
+<p>Eine Operation im Pfad, etwa <code>/notes/edit</code>, antwortet mit 404. Ein Formular sendet an die Startseite des Moduls und schickt <code>op</code> im Inhalt der Anfrage mit, aus dem Wert seiner Schaltfläche.</p>
+<ul>
+  <li><code>getSeoUrl()</code> mit <code>op</code> baut die Pfadform, bauen Sie die Adresse einer Operation daher von Hand, wie in der Tabelle.</li>
+  <li>Die kanonische Adresse einer Operationsseite wird genauso gebaut und führt zu 404. Geben Sie einer solchen Seite <code>robots</code> oder <code>canon</code> von <a href="/core-functions.html#keys-of-sethead">setHead()</a>.</li>
+  <li>Eine Seitenzahl hinter der letzten Seite antwortet mit 404. Zeichnen Sie die Seitennavigation einer Liste mit <a href="/template-api.html#the-pager"><code>getTplPager()</code></a>, sonst antwortet auch die zweite Seite mit 404.</li>
+</ul>
+
+<h2>Texte in sechs Sprachen</h2>
+<p>Eine Sprachdatei definiert Konstanten. Die Seite lädt <code>lang/&lt;code&gt;.php</code> des Moduls, das Panel lädt <code>admin/lang/&lt;code&gt;.php</code>.</p>
+<sample lang="php"><?php
+define('_NOTES', 'Notes');
+define('_NOTES_SHOW', 'Show the notes to guests?');</sample>
+<ul>
+  <li>Eine Konstante beginnt mit <code>_</code> und wird in Großbuchstaben geschrieben. Halten Sie sie bei höchstens 18 Zeichen.</li>
+  <li>Die Konstanten eines Moduls beginnen mit seinem Namen, etwa <code>_NOTES_</code>. Wörter wie <code>_YES</code>, <code>_NO</code> und <code>_SAVE</code> gibt es schon im Kern: Verwenden Sie diese.</li>
+  <li>Ein Template gibt eine Konstante mit bis zu 12 Zeichen aus, etwa <code>{{ _NOTES }}</code>.</li>
+  <li>Der Betreiber einer Website kann jeden Text im <a href="/language-editor.html">Spracheditor</a> ändern.</li>
+  <li>Das Menü benennt ein neues Modul mit der Konstante <code>_</code> plus seinem Ordnernamen in Großbuchstaben, hier <code>_NOTES</code>. Definieren Sie sie sowohl in <code>lang/</code> als auch in <code>admin/lang/</code>.</li>
+</ul>
+<note kind="warn" title="Alle sechs Sprachen mitliefern">Die Website liest eine Datei: die der Sprache des Besuchers oder, wenn diese Datei fehlt, die ihrer Standardsprache. Eine Konstante, die die Datei nicht definiert, bricht die Seite mit einem Fehler ab. Liefern Sie <code>de</code>, <code>en</code>, <code>fr</code>, <code>pl</code>, <code>ru</code> und <code>uk</code> mit.</note>
+
+<h2>Der Bereich im Panel</h2>
+<p>Das Panel bindet <code>modules/notes/admin/index.php</code> für einen Administrator mit vollem Zugriff oder mit Rechten für das Modul ein. Die Datei zeichnet ihre Reiter, Listen und Formulare mit den Bausteinen des Panels. <a href="/admin-api.html#a-small-section">Ein kleiner Bereich</a> mit einer Einstellung, ihrem Speichern und ihrer Hilfe steht kopierfertig unter Admin-API.</p>
+<p>Das Menü des Moduls im Panel bietet <ui>Help</ui> an, das <code>op=info</code> öffnet. <ui>Preferences</ui> bietet es nur an, wenn <code>config/notes.php</code> existiert und der Bereich die Operation <code>config</code> hat.</p>
+
+<h2>Einstellungen</h2>
+<p><code>setConfigFile('notes.php', $data)</code> schreibt <code>config/notes.php</code> und baut den Cache der Einstellungen neu auf. Das Modul liest sie als <code>$conf['notes']</code>.</p>
+<ul>
+  <li>Jeder Wert wird als String gespeichert, lesen Sie Zahlen daher über <code>intval()</code>.</li>
+  <li>Der Aufruf ersetzt das ganze Array der Datei. Übergeben Sie jeden Schlüssel, oder übergeben Sie das aktuelle Array als drittes Argument, um nicht gesendete Schlüssel zu behalten: <code>setConfigFile('notes.php', $data, $conf['notes'] ?? [])</code>.</li>
+  <li>Lesen Sie eine Einstellung mit Standardwert, etwa <code>$conf['notes']['show'] ?? '1'</code>. Eine Website, die das Formular noch nicht gespeichert hat, hat keine Datei.</li>
+</ul>
+
+<h2>Tabellen</h2>
+<p>Die Tabellen eines Moduls legt der Bereich <a href="/modules.html#tables-of-a-module">Module</a> aus <code>sql/table.sql</code> an. Das Panel prüft die erste Tabelle der Datei. Solange sie fehlt, zeigt der Bereich des Moduls nur einen Hinweis, die Tabellen zu installieren.</p>
+<sample lang="sql">CREATE TABLE `{prefix}_notes` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `title` VARCHAR(255) NOT NULL DEFAULT '',
+  `body` MEDIUMTEXT NOT NULL,
+  `time` DATETIME NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `time` (`time`)
+) ENGINE={engine} DEFAULT CHARSET={charset} COLLATE={collate};</sample>
+<p>Die Website ersetzt <code>{prefix}</code>, <code>{engine}</code>, <code>{charset}</code> und <code>{collate}</code> durch die Werte ihrer Datenbank. In PHP lautet der Name der Tabelle <code>PREFIX_DB.'_notes'</code>. Eine spätere Änderung der Struktur kommt in <code>sql/update.sql</code>.</p>
+
+<h2>Optionale Dateien</h2>
+<h3>Suche</h3>
+<p><code>search.php</code> gibt eine Funktion zurück, die die Einträge des Moduls findet. Siehe <a href="/site-search.html#make-a-module-searchable">Ein Modul durchsuchbar machen</a>.</p>
+<h3>Scheduler-Jobs</h3>
+<p><code>scheduler.php</code> deklariert Jobs und ihren Code. Der Kern führt sie nur aus, solange das Modul eingeschaltet ist.</p>
+<sample lang="php"><?php
+if (!defined('FUNC_FILE')) die('Illegal file access');
+
+return [
+    'notesclean' => ['title' => 'Old notes', 'schedule' => '30 3 * * *', 'priority' => '30', 'lock_timeout' => '300',
+        'run' => static function (): array {
+            global $db;
+            $db->getSqlQuery('DELETE FROM '.PREFIX_DB.'_notes WHERE time < NOW() - INTERVAL 1 YEAR');
+            return ['status' => 'success', 'message' => 'Old notes removed'];
+        }],
+];</sample>
+<p>Die Namen der Jobs gelten für die ganze Website. Beginnen Sie sie mit dem Namen des Moduls, wie in <code>notesclean</code>. Ein Job mit dem Namen eines Jobs des Kerns, etwa <code>backup</code> oder <code>sitemap</code>, läuft nie.</p>
+<p>Ein Job gibt <code>status</code> zurück, <code>success</code> oder <code>failed</code>, und eine kurze <code>message</code> für die Liste des Schedulers. Der Scheduler führt nur die Jobs seiner Liste aus, das Modul fügt seine Zeile daher einmal hinzu, etwa beim Speichern seiner Einstellungen:</p>
+<sample lang="php">$data = $conf['scheduler'];
+if (!isset($data['jobs']['notesclean'])) {
+    $data['jobs']['notesclean'] = getSchedulerJob('notesclean', ['title' => 'Old notes', 'schedule' => '30 3 * * *',
+        'priority' => '30', 'lock_timeout' => '300', 'active' => '1', 'manual' => '1', 'settings' => []]);
+    ksort($data['jobs']);
+    setConfigFile('scheduler.php', $data);
+}</sample>
+<h3>Ein Dienst der API</h3>
+<p><code>api.php</code> deklariert Aktionen der REST-API. Siehe <a href="/rest-api.html">REST-API</a>.</p>
+<h3>Abschnitte des Website-Baukastens</h3>
+<p><code>sections/&lt;type&gt;.json</code> beschreibt einen Abschnitt, und <code>sections/&lt;type&gt;.html</code> zeichnet ihn, wenn das Theme kein eigenes Template hat. <code>sections/&lt;type&gt;.php</code> kann eine Funktion zurückgeben, die dem Template seine Daten liefert. Siehe <a href="/builder-sections.html">Abschnitte des Baukastens</a>.</p>
+
+<h2>Was der Kern einem Modul bietet</h2>
+<p>Ein eigenes Modul nutzt die Dienste der mitgelieferten Module. Übergeben Sie den Namen des Moduls, wo ein Aufruf einen Geltungsbereich verlangt.</p>
+<table>
+  <thead><tr><th>Bedarf</th><th>Aufruf</th><th>Details</th></tr></thead>
+  <tbody>
+    <tr><td>Ein Formular, das Daten ändert</td><td><code>getSiteToken('notes')</code>, <code>checkSitePost('notes')</code></td><td><a href="/security-api.html#tokens-of-forms">Formular-Tokens</a></td></tr>
+    <tr><td>Ein Captcha für Gäste</td><td><code>getCaptcha('notes')</code>, <code>checkCaptcha('notes')</code></td><td><a href="/security-api.html#the-captcha">Das Captcha</a></td></tr>
+    <tr><td>Die Rechte eines Moderators</td><td><code>is_moder('notes')</code></td><td><a href="/security-api.html#rights">Rechte</a></td></tr>
+    <tr><td>Bearbeiten und Löschen an einer Zeile</td><td><code>getTplEditMenu()</code></td><td><a href="/template-api.html#shared-pieces">Gemeinsame Bausteine</a></td></tr>
+    <tr><td>Eine E-Mail</td><td><code>$mailer-&gt;addQueue()</code></td><td><a href="/core-functions.html#mail">E-Mail</a></td></tr>
+    <tr><td>Eine E-Mail an die Administratoren</td><td><code>addAdminMail()</code></td><td><a href="#tell-the-administrators">Unten</a></td></tr>
+    <tr><td>Punkte für eine Aktion</td><td><code>$pnt-&gt;addEvent()</code></td><td><a href="#award-points">Unten</a></td></tr>
+  </tbody>
+</table>
+
+<h3>Die Administratoren benachrichtigen</h3>
+<sample lang="php">addAdminMail(true, 'notes', $name, _NOTES);</sample>
+<p>Die E-Mail nennt den Autor und meldet, dass im Modul Notes ein neuer Beitrag erschienen ist. Sie geht an jeden Administrator, bei dem <ui>Receive mail and notifications?</ui> eingeschaltet ist.</p>
+<p>Ein Administrator mit vollem Zugriff erhält sie immer, jeder andere nur mit Rechten für das Modul. Das erste Argument entscheidet, ob die E-Mail überhaupt verschickt wird, übergeben Sie dort also eine Einstellung des Moduls.</p>
+
+<h3>Punkte vergeben</h3>
+<sample lang="php">global $pnt;
+$pnt->addEvent('publish', 'notes', 'note:'.$nid, $uid);</sample>
+<ul>
+  <li>Das erste Argument ist eine Aktion des Reiters <a href="/user-groups.html#points">Punkte</a>. Die Schlüssel folgen seiner Liste: <code>publish</code>, <code>comment</code>, <code>view</code>, <code>download</code>, <code>visit</code>, <code>poll</code>, <code>favorite</code>, <code>message</code>, <code>recommend</code>, <code>register</code>, <code>login</code>, <code>report</code>, <code>moderate</code>.</li>
+  <li>Der Reiter legt die Punktzahl, den Zeitraum und das Limit fest. Ein Modul kann keine eigene Aktion hinzufügen.</li>
+  <li>Der Geltungsbereich <code>notes</code> und die Quelle <code>note:5</code> benennen das Ereignis im Journal. Dasselbe Ereignis eines Benutzers bringt nur einmal Punkte.</li>
+  <li><code>$uid</code> ist die ID eines angemeldeten Benutzers. Gäste erhalten nichts.</li>
+</ul>
+<p>Nehmen Sie die Punkte zurück, wenn der Eintrag gelöscht wird:</p>
+<sample lang="php">$rid = $pnt->getEventId('publish', 'notes', 'note:'.$nid, $uid);
+$done = $rid !== false && (!$rid || $pnt->addEvent('publish', 'notes', 'reverse:'.$rid, $uid, ['rid' => $rid]));</sample>
+<p><code>getEventId()</code> funktioniert nur innerhalb einer offenen Transaktion. Führen Sie beide Aufrufe in der Transaktion des Löschens aus, und rollen Sie sie zurück, wenn <code>$done</code> gleich <code>false</code> ist. Siehe <a href="/database-api.html#transactions">Transaktionen</a>.</p>
+
+<h2>Was ein Modul nicht kann</h2>
+<p>Der Kern hat keine Hooks oder Events. Ein Modul erreicht die Website nur über seine eigenen Dateien, und manche Teile des Kerns sind geschlossene Listen.</p>
+<table>
+  <thead><tr><th>Grenze</th><th>Ausweg</th></tr></thead>
+  <tbody>
+    <tr><td>Es kann die Seiten des Kerns oder anderer Module nicht ändern.</td><td>Zeigen Sie seinen Inhalt an anderer Stelle mit einem Block oder einem <a href="#sections-of-the-site-builder">Abschnitt des Website-Baukastens</a>.</td></tr>
+    <tr><td>Der Schlüssel <code>go</code> nimmt keinen Wert eines Moduls an.</td><td>Antworten Sie über eine Operation des Moduls. Geben Sie dort das Fragment oder das XML aus, ohne <code>setHead()</code> und <code>setFoot()</code>.</td></tr>
+    <tr><td>Keine lesbaren Operationen wie <code>/notes/edit</code>.</td><td>Verwenden Sie <code>op</code> im Query-String: <a href="#addresses">Adressen eines Moduls</a>.</td></tr>
+    <tr><td>Keine Kommentare, Bewertungen, Favoriten, Umfragen oder Kategorien. Sie funktionieren mit Inhaltstypen und einigen mitgelieferten Modulen.</td><td>Legen Sie die Einträge stattdessen in einem Inhaltstyp ab: <a href="/content-types.html">Inhaltstypen</a>.</td></tr>
+    <tr><td>Kein RSS-Feed. Die Feeds der Website kommen aus Inhaltstypen.</td><td>Geben Sie das XML über eine Operation des Moduls aus. Tragen Sie seine Adresse als <ui>Standard channel</ui> in <a href="/rss.html#channels-in-the-list">RSS-Kanäle</a> ein.</td></tr>
+    <tr><td>Nur seine Startseite kommt in <code>sitemap.xml</code>, solange das Modul allen Besuchern offensteht und in <a href="/sitemap.html#what-goes-into-the-map">Sitemap</a> ausgewählt ist.</td><td>Ein Inhaltstyp trägt jeden Beitrag in die Sitemap ein.</td></tr>
+    <tr><td>Die Website lädt Blöcke nur aus <code>blocks/</code>.</td><td>Liefern Sie den Block als Datei in <code>blocks/</code> mit. Er darf Code aus dem Ordner des Moduls einbinden.</td></tr>
+    <tr><td>Ein Theme liest Templates nur aus seinem eigenen Ordner.</td><td>Kopieren Sie sie in jedes Theme: <a href="#the-templates-of-the-page">Die Templates der Seite</a>.</td></tr>
+    <tr><td>Keine eigenen Aktionen für Punkte.</td><td>Verwenden Sie eine der dreizehn Aktionen: <a href="#award-points">Punkte vergeben</a>.</td></tr>
+  </tbody>
+</table>
+
+<h2>Installieren und testen</h2>
+<ol class="sl-steps">
+  <li><p>Kopieren Sie den Ordner auf dem Server nach <code>modules/</code>.</p></li>
+  <li><p>Öffnen Sie <ui>Modules</ui> im Panel. Die Liste meldet das neue Modul, ausgeschaltet.</p></li>
+  <li><p>Legen Sie die Tabellen mit <ui>Install database tables</ui> im Menü <b>…</b> des Moduls an.</p></li>
+  <li><p>Schalten Sie das Modul ein und öffnen Sie <code>/notes</code>.</p></li>
+</ol>
+
+<h2>Bewährte Regeln</h2>
+<ul>
+  <li>Lesen Sie Eingaben nur über <code>getVar()</code>. Siehe <a href="/security-api.html">Sicherheits-API</a>.</li>
+  <li>Jedes Formular, das Daten ändert, trägt ein Token und prüft es beim Eingang.</li>
+  <li>Setzen Sie Werte in SQL nur als Platzhalter ein. Siehe <a href="/database-api.html">Datenbank-API</a>.</li>
+  <li>Halten Sie das HTML im Theme. PHP übergibt die Daten. Siehe <a href="/template-api.html">Template-API</a>.</li>
+  <li>Bauen Sie Links mit <code>getSeoUrl()</code>. Nur die Adresse einer Operation wird von Hand geschrieben: siehe <a href="#addresses">Adressen eines Moduls</a>.</li>
+</ul>

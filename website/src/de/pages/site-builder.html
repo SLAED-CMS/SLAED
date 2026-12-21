@@ -1,0 +1,185 @@
+<!--
+title: Website-Baukasten
+nav: Website-Baukasten
+head: Website-Baukasten von SLAED CMS: Seiten, Abschnitte, Menüs
+description: Bauen Sie Seiten, Menüs, Kopf- und Fußzeile einer Website mit SLAED CMS visuell, ohne HTML. Änderungen warten im Entwurf, bis Sie sie veröffentlichen.
+summary: Seiten aus Abschnitten, zwei Menüs, Kopfzeile, Fußzeile und Blöcke, mit Entwurf und Verlauf.
+lead: Der Website-Baukasten ändert ohne HTML alles, was die Website zeigt: die Abschnitte der Seiten, die Menüs, die Teile des Themes rund um den Inhalt und die Seitenblöcke.
+icon: bricks
+keys: website-baukasten, page builder, seitenbaukasten, visueller editor, landingpage, abschnitte, menü-editor, kopfzeile, header, fußzeile, footer, logo, entwurf, veröffentlichen
+access: full
+-->
+<h2>Die Oberfläche</h2>
+<p>Öffnen Sie <ui>Site builder</ui> über das Menü des Panels oder über das schwebende Menü. Der Baukasten füllt das ganze Fenster.</p>
+<shot name="site-builder" alt="Der Website-Baukasten: links die Struktur der Seite, in der Mitte die Seite selbst, rechts ein Hinweis und die Tastenkürzel, oben in der Leiste die Schaltfläche Veröffentlichen">Der Website-Baukasten mit der Startseite einer neuen Website.</shot>
+<table>
+  <thead><tr><th>Ort</th><th>Was dort ist</th></tr></thead>
+  <tbody>
+    <tr><td>Obere Leiste</td><td>Die zu bearbeitende Seite, die Breite (Computer, Tablet, Smartphone), Rückgängig und Wiederholen, Werkzeuge für die Vorschau und rechts <ui>Publish</ui></td></tr>
+    <tr><td>Links</td><td>Die Struktur mit den Reitern <ui>Page</ui>, <ui>Menus</ui> und <ui>Theme</ui></td></tr>
+    <tr><td>Mitte</td><td>Die Seite, wie ein Besucher sie nach dem Veröffentlichen sieht</td></tr>
+    <tr><td>Rechts</td><td>Die Einstellungen des ausgewählten Teils</td></tr>
+  </tbody>
+</table>
+<note kind="info" title="Alles landet zuerst im Entwurf">Jede Änderung wird sofort in einem Entwurf gespeichert. Die Website zeigt weiter die veröffentlichte Version, bis Sie auf <ui>Publish</ui> klicken. Der Entwurf bleibt erhalten, wenn Sie das Panel verlassen.</note>
+<p>Eine grüne Anzeige <ui>Published</ui> bedeutet, dass der Entwurf der Website entspricht. Eine orange Anzeige <b>Entwurf · 3</b> zählt die wartenden Änderungen.</p>
+
+<h2>Direkt auf der Seite bearbeiten</h2>
+<ul>
+  <li><b>Zeigen</b> Sie mit der Maus auf einen Abschnitt, einen Menüpunkt oder einen Block, um seinen Umriss zu sehen.</li>
+  <li><b>Klicken</b> Sie darauf, um das Element auszuwählen. Seine Einstellungen öffnen sich rechts.</li>
+  <li><b>Doppelklicken</b> Sie auf einen Text, um ihn direkt zu bearbeiten. <kbd>Enter</kbd> speichert eine Zeile, <kbd>Strg</kbd> + <kbd>Enter</kbd> speichert einen längeren Text, <kbd>Esc</kbd> bricht ab.</li>
+</ul>
+<p>Ein ausgewählter Abschnitt hat in seiner Ecke eine Werkzeugleiste: ziehen, nach oben, nach unten, duplizieren, seinen Link kopieren, ausblenden und löschen. <ui>Add section</ui> an seiner Unterkante fügt darunter einen neuen Abschnitt ein.</p>
+<p><ui>View as a guest</ui> zeigt die Seite so, wie ein nicht angemeldeter Besucher sie sieht.</p>
+
+<h2>Abschnitte</h2>
+<p>Eine Seite ist eine Liste von Abschnitten. <ui>Add section</ui> öffnet die Bibliothek. Sie hat folgende Gruppen:</p>
+<table>
+  <thead><tr><th>Gruppe</th><th>Abschnitte</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Basics</ui></td><td>Titelbereich, Vorteile, Text und Bild, Text, Schritte, Handlungsaufruf</td></tr>
+    <tr><td><ui>Media</ui></td><td>Galerie, Video und die Referenzen des Moduls Präsentation</td></tr>
+    <tr><td><ui>Site content</ui></td><td>Inhalt des Moduls, Neueste Beiträge, Beitrag</td></tr>
+    <tr><td><ui>Trust</ui></td><td>Zahlen, Kundenstimmen, Team</td></tr>
+    <tr><td><ui>Contact</ui></td><td>Fragen und Antworten, Tarife, Karte und Kontakte</td></tr>
+    <tr><td><ui>For experts</ui></td><td>Block der Website, Einbettung, Eigenes HTML</td></tr>
+  </tbody>
+</table>
+<p>Die Abschnitte kommen aus drei Quellen:</p>
+<ul>
+  <li>Das Theme beschreibt die meisten davon. Aurora beschreibt 17. Ein anderes Theme bringt einen eigenen Satz mit, und die Bibliothek ändert sich mit ihm.</li>
+  <li>Ein Modul bringt seine eigenen mit. <ui>Latest materials</ui> und <ui>Material</ui> stammen aus dem Modul Inhalte, <ui>Showcase</ui> aus dem Modul Präsentation.</li>
+  <li><ui>Module content</ui> gehört zum Kern und steht in <ui>Site content</ui> an erster Stelle. Eine Seite enthält diesen Abschnitt nur einmal.</li>
+</ul>
+<p>Ein eigenes Theme beschreibt seine Abschnitte so, wie <a href="/custom-themes.html#sections-of-the-site-builder">Eigene Themes</a> zeigt. Ein Modul tut das in seinem Ordner <code>sections/</code>, siehe <a href="/creating-modules.html#sections-of-the-site-builder">Module erstellen</a>. Die Daten, die jedes Template bekommt, stehen unter <a href="/builder-sections.html">Abschnitte des Baukastens</a>.</p>
+<p>Die Einstellungen eines Abschnitts haben drei Reiter:</p>
+<ul>
+  <li><ui>Content</ui>: Texte, Links und Listen, etwa Karten, Schritte oder Fragen.</li>
+  <li><ui>Look</ui>: das Bild, sein Fokuspunkt, Spalten, Farbton und weitere Schalter.</li>
+  <li><ui>Display</ui>: wer den Abschnitt sieht, die Sprache, der Anzeigezeitraum, der Anker und die Geräte.</li>
+</ul>
+<p>Texte in Markdown öffnen sich im Editor Ihres Profils, mit Datei-Manager und Vorschau. Bilder kommen in den Ordner <code>uploads/layout/</code>.</p>
+<note kind="warn" title="Eigenes HTML wird unverändert ausgegeben">Ein nicht geschlossenes Tag zerstört die ganze Seite. Nehmen Sie für gewöhnlichen Text den Abschnitt Text.</note>
+<h3>Aktionen eines Abschnitts</h3>
+<ul>
+  <li><ui>Duplicate</ui> setzt eine Kopie darunter.</li>
+  <li><ui>Copy to another page</ui> setzt eine Kopie ans Ende einer anderen Seite.</li>
+  <li><ui>Save to my sections</ui> legt den Abschnitt für jede Seite unter <ui>My sections</ui> in der Bibliothek ab. Alle Administratoren teilen sich diese Abschnitte.</li>
+  <li><ui>Hide from visitors</ui> behält den Abschnitt im Entwurf, zeigt ihn aber nicht auf der Website.</li>
+</ul>
+
+<h2>Seiten</h2>
+<p>Wählen Sie eine Seite in der oberen Leiste. Dieselbe Liste enthält die Module und Inhaltstypen ohne eigene Seite. <ui>New page</ui> am Ende der Liste legt eine Seite nach einer fertigen Vorlage an:</p>
+<table>
+  <thead><tr><th>Fertige Seite</th><th>Abschnitte</th></tr></thead>
+  <tbody>
+    <tr><td>Landingpage</td><td>Titelbereich, Vorteile, Zahlen, Referenzen, Kundenstimmen, Handlungsaufruf</td></tr>
+    <tr><td>Über uns</td><td>Titelbereich, Text und Bild, Team, Zahlen, Fragen und Antworten</td></tr>
+    <tr><td>Leistungen</td><td>Titelbereich, Vorteile, Schritte, Tarife, Handlungsaufruf</td></tr>
+    <tr><td>Portfolio</td><td>Titelbereich, Galerie, Kundenstimmen, Handlungsaufruf</td></tr>
+    <tr><td>Kontakt</td><td>Titelbereich, Karte und Kontakte, das Kontaktformular</td></tr>
+    <tr><td>Fragen und Antworten</td><td>Titelbereich, Fragen und Antworten, Handlungsaufruf</td></tr>
+    <tr><td>Neuigkeiten und Artikel</td><td>Titelbereich, Neueste Beiträge, Beitrag</td></tr>
+    <tr><td>Artikel</td><td>Titelbereich, ein ganzer Beitrag</td></tr>
+    <tr><td>Stellenangebote</td><td>Titelbereich, Text, Schritte, Handlungsaufruf</td></tr>
+    <tr><td>Videoseite</td><td>Titelbereich, Video, Text, Handlungsaufruf</td></tr>
+    <tr><td>Bald geöffnet</td><td>Titelbereich, Handlungsaufruf</td></tr>
+    <tr><td>Veranstaltung</td><td>Titelbereich, Schritte des Programms, Karte und Kontakte, Handlungsaufruf</td></tr>
+    <tr><td>Visitenkarte</td><td>Eine einseitige Website mit Ankern für das Menü</td></tr>
+    <tr><td>Aus einem Text</td><td>Ein Markdown-Dokument. <code># Title</code> wird zum Titelbereich, jedes <code>## Part</code> zu einem Abschnitt Text.</td></tr>
+    <tr><td>Leer</td><td>Keine Abschnitte</td></tr>
+  </tbody>
+</table>
+<h3>Einstellungen einer Seite</h3>
+<ul>
+  <li><b>Titel</b>, bis zu 255 Zeichen.</li>
+  <li><b>Adresse</b> in lateinischen Buchstaben. Eine leere Adresse wird aus dem Titel gebildet.</li>
+  <li><b>Beschreibung für Suchmaschinen</b> und ein <b>Bild für soziale Netzwerke</b>.</li>
+  <li><b>In Suchmaschinen</b>: die Seite zeigen oder verbergen.</li>
+  <li><b>Für wen</b>: alle Besucher oder nur Benutzer. Ein Gast bekommt den Code 403 und einen Link zur Anmeldung.</li>
+  <li>Die Seiten- und Mittelblöcke der Seite.</li>
+</ul>
+<p>Die Startseite hat keine eigene Adresse. Ihre Beschreibung kommt aus <ui>Preferences</ui>.</p>
+<h3>Den Entwurf jemandem zeigen</h3>
+<p>Die Schaltfläche <ui>Preview link</ui> erstellt einen Link zum Entwurf der Seite. Er gilt 1, 7 oder 30 Tage und braucht keine Anmeldung.</p>
+<h3>Die Seite eines Moduls</h3>
+<p>Wählen Sie ein Modul oder einen Inhaltstyp in der Liste der Seiten. Der Baukasten öffnet eine Seite mit dem Abschnitt <ui>Module content</ui> dieses Moduls. Abschnitte darüber und darunter erscheinen nach <ui>Publish</ui> unter der Adresse des Moduls.</p>
+<ul>
+  <li>Die Abschnitte erscheinen nur auf der Hauptseite des Moduls, etwa der Liste eines Inhaltstyps mit seinen Kategorien. Ein Beitrag, ein Formular und die anderen Seiten des Moduls erscheinen ohne sie.</li>
+  <li>Adresse, Beschreibung und Titel für Suchmaschinen bleiben die des Moduls. Die Einstellungen einer solchen Seite haben dafür keine Felder.</li>
+  <li>Die Seiten- und Mittelblöcke der Seite sind die Felder des Moduls unter <ui>Modules</ui>. Der Link <ui>Module columns</ui> in den Einstellungen der Seite öffnet sie.</li>
+  <li>Die Datensätze des Moduls bearbeiten Sie in seinem eigenen Bereich des Panels. Der Baukasten legt nur den Platz seiner Antwort und <ui>Display</ui> fest.</li>
+  <li>Die Startseite und die Seite 404 antworten nie für ein Modul. Was die Startseite zeigt, steht unter <a href="/modules.html#the-module-of-the-home-page">Das Modul der Startseite</a>.</li>
+</ul>
+<h3>Die Seite 404</h3>
+<p>Die Liste der Seiten enthält <ui>Page 404</ui> mit der Adresse <ui>Any address not found · 404</ui>. Jede Adresse, die die Website nicht findet, zeigt diese Seite, und die Antwort behält den Code 404.</p>
+<ul>
+  <li>Solange die Seite keinen Abschnitt hat, den der Besucher sieht, zeigt die Website ihre Standard-Fehlermeldung. Eine neue Website beginnt so.</li>
+  <li>Die Seite hat keine eigene Adresse, keine Beschreibung und keine eigene Zielgruppe. Ihr Titel wird, wenn er gesetzt ist, zum Titel des Browser-Tabs.</li>
+</ul>
+
+<h2>Menüs und Teile des Themes</h2>
+<p>Der Reiter <ui>Menus</ui> enthält die Menüs des Themes. Ein Menüpunkt hat einen Titel, <ui>Leads to</ui>, <ui>Who sees it</ui>, ein Icon und den Schalter für ein neues Fenster. <ui>Add item</ui> setzt einen neuen Punkt ans Ende. In aurora hat das Hauptmenü zwei Ebenen.</p>
+<p>Der Reiter <ui>Theme</ui> enthält die Teile, die das Theme rund um den Inhalt zeichnet. In aurora sind das das Logo und seine Unterzeile, das Versionsabzeichen, die Links der oberen Zeile, das Band vor der Fußzeile, die Kontakte, die Zeichen in der Fußzeile und die seitlichen Reiter.</p>
+<p>Farben, Schriften und Abstände gehören zum Theme und werden hier nicht geändert. Die Werte der Teile werden nach Schlüsseln gespeichert, sodass ein anderes Theme sie übernimmt.</p>
+
+<h2>Blöcke</h2>
+<p>Die Struktur einer Seite listet die Blöcke nach Zonen: <ui>Left</ui>, <ui>Right</ui>, <ui>Center top</ui>, <ui>Center bottom</ui> und <ui>Free blocks</ui>. Ziehen Sie einen Block innerhalb seiner Zone. Das Feld <ui>Position</ui> verschiebt ihn in eine andere Zone.</p>
+<p><ui>Add block</ui> legt einen ausgeschalteten HTML-Block am Ende der rechten Zone an. Füllen Sie seinen Inhalt aus und schalten Sie ihn ein. Neue, geänderte und gelöschte Blöcke warten mit dem Entwurf auf die Veröffentlichung. <a href="/blocks.html">Mehr über Blöcke</a></p>
+
+<h2>Veröffentlichen</h2>
+<p><ui>Publish</ui> öffnet das Fenster <ui>Before publishing</ui> mit zwei Listen:</p>
+<ul>
+  <li><ui>What will change</ui>: neue, geänderte und gelöschte Seiten, Abschnitte, Menüpunkte und Blöcke.</li>
+  <li><ui>Remarks</ui>: worüber ein Besucher stolpern würde, etwa ein Link auf eine fehlende Adresse, ein Bild ohne Beschreibung, ein Bild über 500 KB oder eine Schaltfläche ohne Link.</li>
+</ul>
+<p>Jede Zeile führt zu ihrer Stelle. Die Veröffentlichung schreibt alles auf einmal oder nichts.</p>
+<h3>Verlauf der Veröffentlichungen</h3>
+<p><ui>Publication history</ui> bewahrt die letzten zehn Veröffentlichungen mit Datum, Notiz und Autor auf. <ui>Back to the draft</ui> setzt den Entwurf auf den Stand dieser Version zurück. Sie können auch einen einzelnen Abschnitt daraus zurückholen.</p>
+
+<h2>Ein Layout auf eine andere Website übertragen</h2>
+<p>Das Fenster <ui>Settings</ui> des Baukastens hat <ui>Download file</ui> und <ui>Upload file</ui>. Die Datei ist JSON mit den Teilen des Themes, den Menüs und den Seiten samt Abschnitten. Ein Upload landet im Entwurf und lässt sich rückgängig machen. Die Datei muss auf <code>.json</code> enden und darf höchstens 1 MB groß sein.</p>
+
+<h2>Rezepte</h2>
+<h3>Ein Titelbereich über der Liste der Beiträge</h3>
+<ol class="sl-steps">
+  <li><p>Wählen Sie den Inhaltstyp in der Liste der Seiten.</p></li>
+  <li><p>Fügen Sie den Abschnitt <ui>Cover</ui> hinzu und verschieben Sie ihn über <ui>Module content</ui>. Das geht mit <kbd>Alt</kbd> + <kbd>↑</kbd>.</p></li>
+  <li><p>Doppelklicken Sie auf seine Texte und schreiben Sie sie direkt. Klicken Sie dann auf <ui>Publish</ui>.</p></li>
+</ol>
+<h3>Eine Kontaktseite</h3>
+<ol class="sl-steps">
+  <li><p>Klicken Sie auf <ui>New page</ui> und wählen Sie <ui>Contacts</ui>.</p></li>
+  <li><p>Füllen Sie im Reiter <ui>Theme</ui> die Felder <ui>Address</ui>, <ui>Phone</ui> und <ui>E-Mail</ui> des Teils <ui>Contacts</ui> aus. Der Abschnitt <ui>Map and contacts</ui> zeigt sie an.</p></li>
+  <li><p>Tragen Sie den <ui>Point on the map</ui> des Abschnitts als Breiten- und Längengrad ein, etwa <code>52.5200, 13.4050</code>.</p></li>
+  <li><p>Fügen Sie im Reiter <ui>Menus</ui> einen Punkt hinzu, dessen <ui>Leads to</ui> auf die Adresse der Seite zeigt. Klicken Sie dann auf <ui>Publish</ui>.</p></li>
+</ol>
+<h3>Ein Hinweis für ein paar Tage</h3>
+<ol class="sl-steps">
+  <li><p>Fügen Sie der Startseite den Abschnitt <ui>Call to action</ui> hinzu. Tragen Sie seinen Text, seinen <ui>Button</ui> und das Ziel unter <ui>Leads to</ui> ein.</p></li>
+  <li><p>Setzen Sie im Reiter <ui>Display</ui> die Felder <ui>Show from</ui> und <ui>Show until</ui>. Für einen Aufruf zur Registrierung stellen Sie <ui>Who sees it</ui> auf <ui>Guests only</ui>.</p></li>
+  <li><p>Klicken Sie auf <ui>Publish</ui>. Der Abschnitt erscheint und verschwindet nach seinen Daten, ohne weitere Veröffentlichung.</p></li>
+</ol>
+<h3>Eine Seite 404 mit Suche</h3>
+<ol class="sl-steps">
+  <li><p>Fügen Sie unter <a href="/blocks.html">Blöcke</a> einen Block mit dem <ui>Filename</ui> <code>search.php</code> hinzu und setzen Sie den Haken bei <ui>Free block</ui>.</p></li>
+  <li><p>Wählen Sie <ui>Page 404</ui> in der Liste der Seiten und fügen Sie einen <ui>Text</ui> hinzu, der sagt, dass die Seite nicht mehr existiert.</p></li>
+  <li><p>Fügen Sie den Abschnitt <ui>Site block</ui> hinzu und wählen Sie im Feld <ui>Block</ui> den neuen Block.</p></li>
+  <li><p>Fügen Sie einen <ui>Call to action</ui> hinzu, dessen <ui>Leads to</ui> auf <code>/</code> zeigt. Klicken Sie auf <ui>Publish</ui> und öffnen Sie eine Adresse, die es nicht gibt.</p></li>
+</ol>
+
+<h2>Tastenkürzel</h2>
+<table>
+  <thead><tr><th>Tasten</th><th>Aktion</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Strg</kbd> + <kbd>Z</kbd></td><td>Einen Schritt rückgängig machen</td></tr>
+    <tr><td><kbd>Strg</kbd> + <kbd>Umschalt</kbd> + <kbd>Z</kbd>, <kbd>Strg</kbd> + <kbd>Y</kbd></td><td>Einen Schritt wiederholen</td></tr>
+    <tr><td><kbd>Strg</kbd> + <kbd>D</kbd></td><td>Den ausgewählten Abschnitt duplizieren</td></tr>
+    <tr><td><kbd>Alt</kbd> + <kbd>↑</kbd>, <kbd>Alt</kbd> + <kbd>↓</kbd></td><td>Den ausgewählten Abschnitt nach oben oder unten verschieben</td></tr>
+    <tr><td><kbd>Entf</kbd></td><td>Den ausgewählten Abschnitt löschen. <kbd>Strg</kbd> + <kbd>Z</kbd> holt ihn zurück.</td></tr>
+    <tr><td><kbd>Strg</kbd> + <kbd>K</kbd></td><td>Alle Befehle</td></tr>
+    <tr><td><kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd></td><td>Vorschau im Vollbild</td></tr>
+  </tbody>
+</table>
+<p><ui>All commands</ui> in der oberen Leiste durchsucht Befehle, Abschnittstypen, Abschnitte, Menüs und Seiten.</p>

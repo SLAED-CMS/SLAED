@@ -22,6 +22,7 @@ The settings are split into 5 tabs by meaning, and the common button "Save" at t
 ---
 
 ## 1. General
+
 The basic system information and the behavior of the site. The tab consists of six windows. The button "Save" under them writes all tabs of the form at once.
 
 **The window "Site"**:
@@ -36,9 +37,9 @@ The basic system information and the behavior of the site. The tab consists of s
 
 **The window "Appearance"**:
 * **Theme** — the choice of the current template from the folder `public/templates/`.
-* **Site logo file** — a list of the files `.gif`, `.png`, `.jpg`, `.jpeg` and `.svg` from the folder `public/templates/YOUR_THEME/images/logos/`. The row **Site logo** under it shows the chosen file. The form does not take a file that is not in the folder and names the field in a warning.
+* **Site logo file** — a list of the files `.gif`, `.png`, `.jpg`, `.jpeg`, `.svg` and `.webp` from the folder `public/templates/YOUR_THEME/images/logos/`. The list shows the logos of the currently saved theme. If you change the theme, save it first, then choose the logo of the new theme. The row **Site logo** under it shows the chosen file. The form does not take a file that is not in the folder and names the field in a warning.
 * **Admin panel logo installation** — the same list from the folder `public/templates/admin/images/logos/`, and the row **Admin panel logo** shows the chosen file. If the file is not in the folder, the standard logo `slaed-logo-wordmark-gradient-blue.svg` is saved in place of a refusal.
-* **User editor** — the content editor for visitors and users (`config/global.php` → `editor.user`). This is the only place where it is chosen. The editor of an administrator is not set here, it is chosen in the profile of each administrator in the section "Administration". All editors, storage formats and the work with raw HTML are described below, in the part "Content editors".
+* **User editor** — the content editor for visitors and users. This is the only place where it is chosen. The editor of an administrator is not set here, it is chosen in the profile of each administrator in the section "Administration". All editors, storage formats and the work with raw HTML are described below, in the part "Content editors".
 * **Syntax highlighting of code** — how the site shows code blocks in texts. "Standard PHP method" colors the code with the means of PHP. "Standard PHP method with line numbers" does the same and numbers the lines. "Syntax Highlighter library" connects a highlighting script to the block and passes it the language of the block.
 
 **The window "Sessions and cookies"**:
@@ -46,46 +47,54 @@ The basic system information and the behavior of the site. The tab consists of s
 * **User cookie lifetime, in days** — the lifetime of the authorization cookie and of the cookie of the chosen language.
 * **Session lifetime, in minutes** — how many minutes a visitor without new requests stays in the list "Online now". Entries older than this term are deleted. The field works while the sessions of visitors are on.
 * **Enable visitor sessions?** — turns on the count of online visitors and the section "Online now" in the block "User information" (counters, "Read more" with the list of visitors, "Update").
-* **Show search bots in the users block?** (`botsact`) — with "Yes" bots go as a separate row of the counter of the section "Online now" and get into the list "Read more". With "No" the row of bots is hidden, and the bots themselves count among the guests. Which visitor counts as a bot is set in the settings of the section "Statistics".
+* **Show search bots in the users block?** — with "Yes" bots go as a separate row of the counter of the section "Online now" and get into the list "Read more". With "No" the row of bots is hidden, and the bots themselves count among the guests. Which visitor counts as a bot is set in the settings of the section "Statistics".
 
 **The window "Lists and live blocks"**:
-* **Pages** (`config/global.php` → `pager`) — four numbers for the whole system:
-  * **Entries per page of the site** (`rows`, 15 by default) — the page size of the lists of the site: comments, private messages, search, forum, polls, users, the login log and "My materials" in the account, Changelog. A module may set its own number in its settings, and an empty field there takes this one. A content type sets its page size itself, in its own form.
-  * **Page numbers in the pager of the site** (`span`, 8 by default) — how many numbers around the current page the pager of the site shows. The first and the last page are always visible, and dots replace a gap. A module with little room for the pager may set its own number, as private messages do (5).
-  * **Rows per page of the panel by default, until an own number is chosen on the list** (`arows`, 50 by default) — the page size of all lists of the panel. The number works until an own one is chosen in the row choice at the pager. Modules have no number of their own for the panel.
-  * **Page numbers in the pager of the panel** (`aspan`, 10 by default) — one number for all lists of the panel.
-* **Live blocks** (`live`) — three intervals of background update, the only source for everything that updates by itself. The form does not save a value outside the limits and names the field with its limits.
-  * **Live blocks of the site, seconds (5–300, 0 = off)** (`site`, 10 by default) — the blocks "User information" and "Poll". With `0` they do not update by themselves and have no live chip. "User information" keeps the button "Update". The background update redraws the block "User information", so an open list "Read more" folds at the next update.
-  * **Live blocks of the panel, seconds (10–300)** (`panel`, 10 by default) — the cockpit of the home page, "Monitoring", the current month of "Statistics" and the window "Observation". The snapshot of the server is taken with the same interval, that is no more often than the panel polls and no more often than once in 10 seconds.
-  * **Notifications, seconds (30–600)** (`note`, 60 by default) — the bell and the block "Awaiting attention" in the panel, the queue of the floating menu and the counter of private messages on the site.
+* The first four fields of the window set the pager for the whole system:
+  * **Entries per page of the site** (15 by default) — the page size of the lists of the site. These are comments, private messages, search, forum, polls, users, the login log and "My materials" in the account, Changelog. A module may set its own number in its settings, and an empty field there takes this one. A content type sets its page size itself, in its own form.
+  * **Page numbers in the pager of the site** (8 by default) — how many numbers around the current page the pager of the site shows. The first and the last page are always visible, and dots replace a gap. A module with little room for the pager may set its own number, as private messages do (5).
+  * **Rows per page of the panel by default, until an own number is chosen on the list** (50 by default) — the page size of all lists of the panel. The number works until an own one is chosen in the row choice at the pager. Modules have no number of their own for the panel.
+  * **Page numbers in the pager of the panel** (10 by default) — one number for all lists of the panel.
+* The next three fields set the intervals of background update for everything that updates by itself. The form does not save a value outside the limits and names the field with its limits.
+  * **Live blocks of the site, seconds (5–300, 0 = off)** (10 by default) — the blocks "User information" and "Poll". With `0` they do not update by themselves and have no live chip. "User information" keeps the button "Update". The background update redraws the block "User information", so an open list "Read more" folds at the next update.
+  * **Live blocks of the panel, seconds (10–300)** (10 by default) — the cockpit of the home page, "Monitoring", the current month of "Statistics" and the window "Observation". The snapshot of the server is taken with the same interval, that is no more often than the panel polls and no more often than once in 10 seconds.
+  * **Notifications, seconds (30–600)** (60 by default) — the bell and the block "Awaiting attention" in the panel, the queue of the floating menu and the counter of private messages on the site.
 
 **The window "Panel"**:
 * **Administrator notes** — a notepad for administrators. All administrators see the text at the top of the home page of the panel, and with an empty field there are no notes there.
 * **Link to an IP address lookup site** — the address of a checking service, such as `https://whatismyipaddress.com/ip/`. An IP address in the lists becomes a link that opens in a new tab. The link consists of this address and the IP itself, so the IP must fit at the end of the address.
-* **Number of columns for the modules in the administration panel** — sets the grid of the main menu of the panel.
 * **Enable the help page editor?** — with "Yes" an administrator with full access edits the text of the help right on the tab "Help" of a section.
 
 **The window "Debugging"**:
 * **Enabling debug extensions** — the checkboxes choose which blocks the debug panel shows. "Deactivate" turns it off as a whole, whatever checkboxes stand next to it. "System performance" adds the block with this name, and for an administrator also the block "Errors and warnings". `POST`, `GET`, `COOKIE`, `FILES`, `SESSION` and `SERVER` show these data of the request, and an empty set does not show. `MySQL` shows the queries to the database.
-* **Visibility of debug functions** — who sees the debug information ("All visitors" or "Administrators only").
+* **Visibility of debug functions** — who sees the debug panel. "All visitors" opens it to everyone who came to the site. "Administrators only" shows it only to an administrator with full access, and the other administrators do not see it.
 * **Show the page generation speed?** — a line with the generation time and the number of queries in the footer of the page.
 * **Developer Mode?** — with "Yes" the address of each style and script gets a version by the content of the file anew on every request, so an edit of the file shows at once. In place of a template that was not found or did not build, the page shows a warning with its path. Keep "No" on a working site.
 
 ---
 
 ## 2. SEO
+
 The settings of search engine optimization in three windows: "Titles and description", "Redirects" and "Markup".
 
 **The window "Titles and description"**:
 * **Title separator** — the sign between the parts of the page title, such as `-` or `|`. One sign is saved, the first one typed.
-* **Maximum number of characters in description** — the length of the meta tag Description.
 * **Use long titles?** — with "Yes" the page title consists of the name of the content, the category, the module and the site name with the chosen symbol between them. With "No" the title holds only the name of the page. The title of the home page does not depend on the switch.
-* **Automatic description generation?**
-* **Page addresses and canonical addresses (`rel=canonical`)** — they are built automatically, without settings. Each page has one readable address without a number, such as `/files/adaptivnyi-shablon-pure`, `/files/moduli`, `/forum/modul-poiska`, `/users/eduard`, and it is the canonical one too. The pages of a list are `?page=2`. The address of content is taken from the title at the first publication and later changes only with the field "Address" of the form. The old address stays with its page for good. Any other form of the same page answers with one permanent redirect **301**: the former address, the query address `index.php?name=…`, capital letters, a trailing slash, `/index.php/…`, `?num=`, a bare `/index.php`. The address of a deleted page answers **410**. "Noisy" parameters (`utm_*`, `PHPSESSID`, `fbclid`, `gclid` and others) do **not get** into canonical. Pages of a pager refer to themselves page by page. A number past the last page of a list and `?page=` on a page without a list answer **404**. The search page gives `noindex, follow`. Readable addresses are the only form of the addresses of the site and cannot be turned off. The separators are fixed too: `/` between the section and the name, `-` between the words of the name. The server needs one thing: to hand every path that matches no file or folder to `index.php`. For Apache and LiteSpeed `public/.htaccess` does it (it needs `mod_rewrite`), and for nginx the `try_files` from `nginx.conf.example`. Without it only the home page opens, and any other page answers with the 404 error of the server itself.
+> [!NOTE]
+> **Page addresses** need no setup. Each page has one readable address without a number, such as `/files/moduli`, `/forum/modul-poiska` or `/users/eduard`. It is the canonical one too (`rel=canonical`). The pages of a list get `?page=2`.
+>
+> * The address of content is taken from the title at the first publication. After that only the field "Address" of the content form changes it.
+> * The old address stays with its page for good and leads to the new one.
+> * The site turns any other spelling of the same address into the right one with one permanent redirect with the code **301**. This covers the query address `index.php?name=…`, capital letters, a trailing slash, `/index.php/…` and `?num=`.
+> * The address of a deleted page answers with the code **410**. A number past the last page of a list and `?page=` on a page without a list answer with the code **404**.
+> * Marks of advertising and counters (`utm_*`, `PHPSESSID`, `fbclid`, `gclid` and the like) do not get into the canonical address. The search page is closed to indexing.
+> * Readable addresses cannot be turned off. The separators are fixed too: `/` between the section and the name, `-` between the words of the name.
+>
+> **What the server must do.** The server gives `index.php` for every address that matches no file or folder. For Apache and LiteSpeed the file `public/.htaccess` does it, and it needs the module `mod_rewrite`. For nginx it is the rule `try_files` from the file `nginx.conf.example`. Without it only the home page opens, and any other page answers with the 404 error of the server itself.
 
 **The window "Redirects"**:
-* **Always use HTTPS (redirect from http)?** (`forcessl`) — a 301 redirect of any `http` request to `https`. It honours the header `X-Forwarded-Proto`, so behind a proxy or a load balancer (SSL ends outside) it does not loop. **Turn it on only if HTTPS is set up on the server.** Without HTTPS the site and the panel stop opening, because every request goes to `https`. A proxy that does not pass the header `X-Forwarded-Proto` gets an endless redirect.
-* **Single site domain (redirect www to main)?** (`forcehost`) — a 301 redirect of any host other than the one in the field **Site URL** (`homeurl`) to the canonical one: such as `www.site.com` → `site.com` (or the other way round, wherever `homeurl` points). It removes the duplicates of www and of mirrors. The path and the parameters of the request are kept.
+* **Always use HTTPS (redirect from http)?** — a 301 redirect of any `http` request to `https`. It honours the header `X-Forwarded-Proto`, so behind a proxy or a load balancer (SSL ends outside) it does not loop. **Turn it on only if HTTPS is set up on the server.** Without HTTPS the site and the panel stop opening, because every request goes to `https`. A proxy that does not pass the header `X-Forwarded-Proto` gets an endless redirect.
+* **Single site domain (redirect www to main)?** — a 301 redirect from any other name of the site to the one written in the field **Site URL**: such as `www.site.com` → `site.com` or the other way round. It removes the duplicates of www and of mirrors. The path and the parameters of the request are kept.
 
 > [!NOTE]
 > The engine itself runs both redirects and the merging of page addresses. Rules in `.htaccess` or in the settings of nginx are not needed for them, so they work on any server and apply to the whole site together with the panel. One jump fixes a wrong protocol or host together with an old page address. In the release both switches are **off**.
@@ -101,29 +110,31 @@ Substitutions work in both templates. Their list with explanations stands under 
 ---
 
 ## 3. Localization
+
 The languages of the project and the detection of the country of a visitor.
 
 **The window "Language"**:
 * **Default language** — the main language of the site by default (the files are taken from the folder `lang/`).
 * **Enable multilingual features?** — allows several languages. Content with a set language shows only in it.
 * **Show flags instead of a drop-down list?** — the language switch as flags in place of a dropdown list.
-* **Automatically switch the language of the site to the country of the visitor?** (`alang`) — at the first visit (while there is no cookie of the chosen language) the country is found by the IP through GeoIP, and the visitor is redirected to the matching language (such as DE → German, US/GB → English). Search bots are not switched. It needs the detection of the country on (below).
+* **Automatically switch the language of the site to the country of the visitor?** — at the first visit (while there is no cookie of the chosen language) the country is found by the IP through GeoIP. The visitor is redirected to the matching language (such as DE → German, US/GB → English). Search bots are not switched. It needs the detection of the country on (below).
 
 **The window "GeoIP"**:
-* **Detect visitor country by IP?** (`geoip_enabled`) — the main switch. The country flags in the lists of visitors ("Online now", the section "Monitoring"), the switch of the language by country (`alang`) and the countries in the statistics depend on it.
-* **GeoIP cache TTL, seconds** (`geoip_cache`) — the result of the detection by IP is cached, so that the database is not read on every hit (86400 = one day by default).
-* **Anonymize IP before storage?** (`geoip_anon`) — when geo data are saved, the address is replaced with a one-way hash (sha1). This is recommended for GDPR compliance.
-* **Store full IP address?** (`geoip_store`) — keeps the original address whole. The full IP is written only with "Store full IP address?" set to "Yes" and "Anonymize IP before storage?" set to "No". In all other cases a hash is saved.
+* **Detect visitor country by IP?** — the main switch. The country flags in the lists of visitors ("Online now", the section "Monitoring"), the switch of the language by country and the countries in the statistics depend on it.
+* **GeoIP cache TTL, seconds** — the result of the detection by IP is cached, so that the database is not read on every hit (86400 = one day by default).
+* **Anonymize IP before storage?** — when geo data are saved, the address is replaced with a one-way hash (sha1). This is recommended for GDPR compliance.
+* **Store full IP address?** — keeps the original address whole. The full IP is written only with "Store full IP address?" set to "Yes" and "Anonymize IP before storage?" set to "No". In all other cases a hash is saved.
 * **Test IP** — a field for a check. Type an address and save. The table "Parameters" at the bottom of the tab shows the country, the country name, the continent, the ASN, the organization, the provider and the status. A row without data shows "No", and with the detection of the country off, "No" stands in all rows. An entry that is not an IP address is not saved, and the field stays empty.
 * **The table of databases** under the window — the local MaxMind databases: **Country DB** (`storage/geoip/country.mmdb`) and **ASN DB** (`storage/geoip/asn.mmdb`). The columns show the size, the date and the path of the file, and the column "Status" holds "Found" or "Not found". The databases lie on the server, and the detection makes no outside requests.
 
 ---
 
 ## 4. Censorship
+
 Automatic replacement of forbidden words in the texts of visitors. Three fields stand in the window "Censorship".
 
 * **Censorship mode** — "No" turns the censorship off, "Match anywhere in the text" turns it on.
-* **Replace forbidden words with** — the signs that take the place of a word, such as `***`. A required field, up to 10 characters.
+* **Replace forbidden words with** — the signs that take the place of a word, such as `***`. A required field, up to 10 characters. Spaces are removed from it on saving, and Latin letters become lower-case: `[CUT OFF]` is saved as `[cutoff]`.
 * **Forbidden words** — a required list separated by commas without spaces. Spaces are removed on saving, so two words with a space between them merge into one.
 
 **How it works.** A word is replaced when a visitor or a user sends a text. The censorship does not touch the texts of administrators. A word is replaced inside another word too. Latin letters are compared without regard to case, Cyrillic with regard to it, so "Слово" and "слово" both go into the list.
@@ -131,6 +142,7 @@ Automatic replacement of forbidden words in the texts of visitors. Three fields 
 ---
 
 ## 5. Replacements
+
 Rules by which a word in a text is replaced on output with another text or with HTML, such as a link. Only an administrator with full access opens this page, because the rules insert HTML without a check.
 
 **Where it works.** Each content type has its own rules: the type is chosen in the second strip of tabs, and the button "Save" writes only that type. The rules apply to the texts of the content of this type, to the comments under it and to its additional fields of the type "Text area". Up to 50 rules can be written per type. After saving, the new rules show at once, and the cache need not be cleared.
@@ -152,23 +164,23 @@ The sign `|` must not be written in either of the two fields, because it separat
 ---
 
 ## 6. Optimization
+
 > [!TIP]
 > The window "Cache" shows a report on the cache. The tiles "Total number of files" and "Total size of files" show the number of files and the space they take. The rows under them show the number of files in `storage/cache` itself and in each of its subfolders, named by the full path (`storage/cache/templates/<theme>`, `storage/cache/data`). The list is built automatically, and any new cache folder shows in it by itself.
 
 **The structure of the cache**:
 * `storage/cache/templates/<theme>` — compiled templates (the template engine manages them, and they are rebuilt automatically).
-* `storage/cache/data` — content parsed by the parser: the ready markup of a news item, a page or a comment. Only what pays for the write is kept: a source from 2048 bytes (`Parser::CACHEMIN`). Short texts are parsed anew, because writing a file would cost more than the saving on reads. The category map and the cache of the MX records of mail lie here too.
+* `storage/cache/data` — content parsed by the parser: the ready markup of a news item, a page or a comment. Only what pays for the write is kept: a text from 2048 bytes. Short texts are parsed anew, because writing a file would cost more than the saving on reads. The category map and the cache of the MX records of mail lie here too.
 
 **The button "Clear"** (an ordinary one, in one row to the left of the blue "Save") deletes **all** files in all subfolders of `storage/cache` (templates, data of modules). Lock files (`*.lock`) and the folder structure itself are kept. Everything deleted is created anew automatically at the next requests. Use it after editing templates, styles or scripts, or for a full reset. The button shows only on the tab "Optimization" and answers "The data was cleared successfully." It does not save the changes of the form, so save them first.
 
 **The window "Cache"**:
-* **Cache parsed content?** (`cache`) — keeps the ready markup of long texts in `storage/cache/data`. The pages of the site are built on every request, and the parse cache only saves a repeated parse of the same text. The key of an entry includes the source text, the parser settings, the theme and the language, so an edit of the text or of a setting retires the old entry by itself, and the cache need not be cleared by hand.
-* **The category map** — the list of the categories of a module with names, parents, order and icons is kept in `storage/cache/data` and is reset on every save, deletion or sorting of categories.
-* **Clearing old files** — the scheduled job `cachegc` deletes the cache files that were not rewritten for more than a day. The manual button "Clear" deletes everything at once.
+* **Cache parsed content?** — keeps the ready markup of long texts in `storage/cache/data`. The pages of the site are built on every request, and the parse cache only saves a repeated parse of the same text. The key of an entry includes the source text, the parser settings, the theme and the language. So an edit of the text or of a setting retires the old entry by itself, and the cache need not be cleared by hand.
+The category map of each module lies in the same folder. It is reset by itself on every save, deletion or sorting of categories. A job of the Scheduler deletes the cache files that were not rewritten for more than a day. The window "Cache" calls it "Scheduler cachegc". The button "Clear" deletes everything at once.
 
 **The window "Styles and scripts"**:
 * **Style folders** — files and folders with styles separated by commas. The value `[theme]` is replaced with the current theme. Each file is connected with a separate link, and the files of the theme are added by themselves.
-* **Script files** — files and folders of scripts separated by commas. Each file is connected with a separate tag with `defer`: the browser loads them in parallel and runs them in the given order after the page is parsed. `[theme]` is replaced with the current theme here too.
+* **Script files** — files and folders of scripts separated by commas. Each file is connected with a separate tag with `defer`, so the browser loads them in parallel and runs them in the given order after the page is parsed. The value `[theme]` is replaced with the current theme here too.
 
 > [!TIP]
 > The **Scheduler** clears the cache automatically: the system job "Cache cleanup", **on** by default, runs at 03:45. It deletes only old files, unlike the button "Clear" of the window "Cache", which removes everything. If the job is turned off, the cache grows without limit, and the window "Cache" reports it with the row "Scheduler cachegc" with the value "Disabled".
@@ -178,7 +190,7 @@ The sign `|` must not be written in either of the two fields, because it separat
 
 ---
 
-## Restoring the configuration
+## 7. Restoring the configuration
 
 Settings are saved in several steps. If a save broke off, the section shows the warning "A configuration operation was interrupted. New configuration saves are refused until it is restored." with the link "Restore configuration". While it stands, no form of settings of the panel saves.
 
@@ -199,20 +211,22 @@ There is no button when the row "Snapshot to apply" holds "The restore cannot de
 * `source` — the settings file matches neither the state before the operation nor the new one.
 * `backup` — the saved copy of the file does not match the record of the operation.
 
+The button itself can refuse too. An answer with the reason `proof` means that the database confirmed neither the state before the operation nor the new one. The answer "An error occurred while writing the file!" means that the server could not write the settings file. Check the write permissions of the folder `config` and press the button again.
+
 If there is no interrupted operation, the page answers "No interrupted configuration operation was found, the configuration is consistent."
 
 ---
 
-## Content editors
+## 8. Content editors
 
 The content editor is set **separately for two roles**, and in different places:
 
-* **For users** — on the tab "General" with the field **User editor** (`config/global.php` → `editor.user`). This is the only place where the editor of visitors is chosen. They cannot change it themselves.
+* **For users** — on the tab "General" with the field **User editor**. This is the only place where the editor of visitors is chosen. They cannot change it themselves.
 * **For administrators** — it is **not set** in the main configuration. The editor is chosen in the profile of each administrator in the section "Administration" or with a quick switch in the panel. If a new administrator has no editor chosen, the panel takes `plain`.
 
-The chosen editor applies to all content fields in all modules, not to one section. **Quick editing** of comments, forum posts and content on the pages of the site opens the editor of users, for everyone, administrators included, because the edit happens on the site, not in the panel. The scripts of an editor load onto a page once, however many editors open on it. A change of the editor affects only **new** saves: saved content is not converted and keeps showing correctly, because output always passes one parser.
+The chosen editor applies to all content fields in all modules, not to one section. **Quick editing** of comments, forum posts and content on the pages of the site opens the editor of users. This is so for everyone, administrators included, because the edit happens on the site, not in the panel. The scripts of an editor load onto a page once, however many editors open on it. A change of the editor affects only **new** saves: saved content is not converted and keeps showing correctly, because output always passes one parser.
 
-Apart from them there is the **code editor** (`editor.code`, CodeMirror by default). It always stands in code fields, and the same CodeMirror can be chosen as a content editor too (see the table below). The code editor serves for editing code and markup in the service sections of the panel: templates, blocks, SQL queries, the files of the Header, `.htaccess`, `robots.txt` and the like.
+Apart from them there is the **code editor** (CodeMirror by default). It always stands in code fields, and the same CodeMirror can be chosen as a content editor too (see the table below). The code editor serves for editing code and markup in the service sections of the panel: templates, blocks, SQL queries, the files of the Header, `.htaccess`, `robots.txt` and the like.
 
 ### Available content editors
 
@@ -230,11 +244,11 @@ Apart from them there is the **code editor** (`editor.code`, CodeMirror by defau
 * **TinyMCE and CKEditor** — the input counts as **ready HTML**. Only quotes and service characters (`"`, `$`, `'`, `\`) are escaped, angle brackets are kept, and on output the HTML goes as it is. That is why these editors are available **only to administrators**.
 
 > [!NOTE]
-> TOAST UI has two modes, **Markdown** and **HTML WYSIWYG**, switched by tabs. "HTML WYSIWYG" is visual editing of the same Markdown document (with formatting, tables and the like), not a separate storage format: saving in any mode writes Markdown. Ready ("live") HTML in the database comes only from the real HTML editors (TinyMCE and CKEditor).
+> TOAST UI has two modes, **Markdown** and **HTML WYSIWYG**, switched by tabs. "HTML WYSIWYG" is visual editing of the same Markdown document (with formatting, tables and the like), not a separate storage format. Saving in any mode writes Markdown. Ready ("live") HTML in the database comes only from the real HTML editors (TinyMCE and CKEditor).
 
 ### Raw HTML in the modes Plain Plus, TOAST UI and CodeMirror (for an administrator)
 
-Raw HTML in content is rarely needed, so there is no separate "raw" mode: the paired special tag **usehtml** serves the rare cases. The principle: the opening tag `[usehtml]` stands before the HTML piece, and the closing one (the same tag with a slash before the word) after it. Everything between them renders as real HTML on output. In the editor TOAST UI the button "HTML" of the toolbar inserts this paired tag, and it need not be typed by hand.
+Raw HTML in content is rarely needed, so there is no separate "raw" mode: the paired special tag **usehtml** serves the rare cases. The opening tag `[usehtml]` stands before the HTML piece, and the closing one (the same tag with a slash before the word) after it. Everything between them renders as real HTML on output. In the editor TOAST UI the button "HTML" of the toolbar inserts this paired tag, and it need not be typed by hand.
 
 Rules of use:
 
@@ -249,7 +263,7 @@ The paired tag **usephp** (opening `[usephp]`) works the same way and runs PHP c
 
 ### Content markup — the full list
 
-The one parser reads everything listed below on output, whatever editor is chosen: Markdown by the CommonMark standard with the GFM extensions and, on top of it, six special tags of SLAED. Emoji are ordinary characters of the text, and the emoji panel of the editor inserts them.
+The one parser reads everything listed below on output, whatever editor is chosen. This is Markdown by the CommonMark standard with the GFM extensions and, on top of it, six special tags of SLAED. Emoji are ordinary characters of the text, and the emoji panel of the editor inserts them.
 
 **Markdown** — available to everyone
 
@@ -290,7 +304,7 @@ A tag is written without a space after `[` and before `]`. Everything else in sq
 > Unsafe link schemes (`javascript:`, `data:`, `vbscript:`) are always blocked, both in user content and in administrator content.
 
 > [!TIP]
-> To show a tag itself as an example rather than run it, put it in backticks: code is read before the special tags, so `[hide]` and even the paired `[usehtml]…[/usehtml]` inside backticks stay text.
+> To show a tag itself as an example rather than run it, put it in backticks. Code is read before the special tags, so `[hide]` and even the paired `[usehtml]…[/usehtml]` inside backticks stay text.
 
 **There is no poll among the tags, and there should be none.** A poll is not inserted with a tag. It is tied to content by the field **Poll** in the form of adding (for content types with the feature "Poll") and shows as a separate block above the text. A poll in a side column is the block `voting`, which picks a fitting poll by the setting of the module. An administrator with full access can put a free voting block into a text with the tag `[block=ID]`.
 
@@ -320,6 +334,4 @@ A number field of the settings takes only a number within its limits. The form d
 | Live blocks of the site, seconds (5–300, 0 = off) | 0 or 5 | 300 |
 | Live blocks of the panel, seconds (10–300) | 10 | 300 |
 | Notifications, seconds (30–600) | 30 | 600 |
-| Number of columns for the modules in the administration panel | 1 | 24 |
-| Maximum number of characters in description | 1 | 10000 |
 | GeoIP cache TTL, seconds | 0 | 31536000 |

@@ -603,8 +603,8 @@ function chlogGitFetch(string $gitdir, array $filters, int $limit, string &$erro
     $gitfilt = (!empty($filters['author']) || !empty($filters['search'])) ? ' --fixed-strings --regexp-ignore-case' : '';
     if (!empty($filters['author'])) $gitfilt .= ' --author='.escapeshellarg($filters['author']);
     if (!empty($filters['search'])) $gitfilt .= ' --grep='.escapeshellarg($filters['search']);
-    if (!empty($filters['since']) && chlogValdate($filters['since'])) $gitfilt .= ' --since='.escapeshellarg($filters['since']);
-    if (!empty($filters['until']) && chlogValdate($filters['until'])) $gitfilt .= ' --until='.escapeshellarg($filters['until']);
+    if (!empty($filters['since']) && chlogValdate($filters['since'])) $gitfilt .= ' --since='.escapeshellarg($filters['since'].' 00:00:00');
+    if (!empty($filters['until']) && chlogValdate($filters['until'])) $gitfilt .= ' --until='.escapeshellarg($filters['until'].' 23:59:59');
     if (!empty($filters['file'])) $gitfilt .= ' -- '.escapeshellarg($filters['file']);
 
     $limit = chlogClamp($limit, 1, CHLOG_MAX_LIMIT);

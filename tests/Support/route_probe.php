@@ -2622,6 +2622,7 @@ function getRouteForum(PDO $pdo, string $work): array {
     $out['forms'] = [array_column($lost, 'code'), array_map(fn(array $one): bool => str_contains($one['body'], 'Sealed shelf'), $lost), $form('anna', 'cat=7')['code'],
         str_contains($form('anna', 'cat=7')['body'], 'Sealed shelf'), $form('', 'cat=6')['code']];
     $out['pace'] = getRoutePace($pdo, $work);
+    $out['group'] = getRouteGroupMod($pdo);
     return $out;
 }
 
@@ -2649,6 +2650,69 @@ function getRoutePace(PDO $pdo, string $work): array {
     $out['edit'] = [$send('Pace one edited', $rid)[0], $one('SELECT body FROM '.$pre.'forum WHERE id = '.(int)$rid)];
     $set('0');
     $out['third'] = $send('Pace three');
+    return $out;
+}
+
+# A moderator by the right of a category, anna of the group club: the held topic, a reply in a topic open only for reading, and the letter that waits for the approval
+# Runs after getRoutePace(), which leaves the letters on and the interval off; clara is a member whose posts are held for review
+# The search, the block of recent topics, a vote and a favorite ask the same right outside the pages of the forum
+function getRouteGroupMod(PDO $pdo): array {
+    $pre = RPREF.'_';
+    $pdo->exec('INSERT INTO '.$pre.'categories (id, modul, title, intro, pview, pread, ppost, preply, pedit, pdelete, pmod, lang) VALUES'
+        .' (9, \'forum\', \'Club\', \'\', \'0|0\', \'0|0\', \'1|0\', \'1|0\', \'1|0\', \'1|0\', \'3|1\', \'\')');
+    $rows = [[796, 0, 3, 'Shut', 1], [761, 0, 3, 'Held', 0], [771, 0, 3, 'Reading', 2], [781, 0, 3, 'Moved', 3], [791, 0, 3, 'Saved', 3], [792, 791, 4, 'Saved', 0]];
+    foreach ($rows as [$id, $pid, $uid, $title, $stat]) {
+        $pdo->exec('INSERT INTO '.$pre.'forum (id, pid, cid, uid, name, title, time, body, field, luid, lname, ltime, status) VALUES ('.$id.', '.$pid.', 9, '.$uid
+            .', \'author\', \''.$title.' topic\', \'2026-01-02 10:00:30\', \'Text of '.$id.'\', \'\', 3, \'boris\', \'2026-01-02 10:00:30\', '.$stat.')');
+    }
+    $pdo->exec('UPDATE '.$pre.'users SET access = 1 WHERE id = 4');
+    $one = fn(string $sql): int => (int)$pdo->query($sql)->fetchColumn();
+    $mails = fn(): int => $one('SELECT COUNT(*) FROM '.$pre.'mail WHERE kind = \'forum\'');
+    $view = fn(string $who): int => getRouteReply($who, 'GET', 'index.php?name=forum&op=view&id=761')['code'];
+    $list = fn(string $who): bool => str_contains(getRouteReply($who, 'GET', 'index.php?name=forum&cat=9')['body'], 'Held topic');
+    $out = ['held' => [$view(''), $view('clara'), $view('anna')], 'list' => [$list('clara'), $list('anna')]];
+    $has = fn(string $who, string $path, string $text): bool => str_contains(getRouteReply($who, 'GET', $path)['body'], $text);
+    $out['find'] = [$has('clara', 'index.php?name=search&word=Shut', 'Shut topic'), $has('anna', 'index.php?name=search&word=Shut', 'Shut topic'),
+        $has('anna', 'index.php?name=search&word=Held', 'Held topic')];
+    $pdo->exec('INSERT INTO '.$pre.'blocks (id, bkey, title, content, url, bpos, weight, status, refresh, time, lang, bfile, view, expire, action, which, param) VALUES'
+        .' (190, \'\', \'Recent\', \'\', \'\', \'c\', 1, 1, 0, 0, \'\', \'center_forum.php\', 0, NULL, \'\', \'all\', \'\')');
+    $out['recent'] = [$has('clara', 'index.php?name=search', 'Held topic'), $has('anna', 'index.php?name=search', 'Held topic')];
+    $pdo->exec('DELETE FROM '.$pre.'blocks WHERE id = 190');
+    $rate = function (string $who, string $req) use ($pdo, $pre): array {
+        [$tok] = getRoutePageBits(getRouteReply($who, 'GET', 'index.php?name=forum&op=view&id=781')['body']);
+        $res = getRouteReply($who, 'POST', 'index.php?go=1&op=getRatingView', ['mod' => 'forum', 'id' => '761', 'rate' => '4', 'request' => str_repeat($req, 32), 'typ' => 'stars',
+            'token' => $tok]);
+        return [$tok !== '', $res['code'], (int)$pdo->query('SELECT ratings FROM '.$pre.'forum WHERE id = 761')->fetchColumn()];
+    };
+    $out['rate'] = [$rate('clara', 'a'), $rate('anna', 'b')];
+    $keep = function (string $who) use ($one, $pre): array {
+        [, $fav, $ftok] = getRoutePageBits(getRouteReply($who, 'GET', 'index.php?name=forum&op=view&id=781')['body']);
+        $uid = ['anna' => 2, 'clara' => 4][$who];
+        $code = ($fav !== '') ? getRouteFavPost($who, str_replace('id=781', 'id=796', $fav), $ftok)['code'] : 0;
+        return [$code, $one('SELECT COUNT(*) FROM '.$pre.'favorites WHERE uid = '.$uid.' AND fid = 796')];
+    };
+    $out['keep'] = [$keep('clara'), $keep('anna'), $has('anna', 'index.php?name=account&op=favorites', 'Shut topic')];
+    $toks = [];
+    foreach (['anna', 'clara'] as $who) $toks[$who] = getRouteToken(getRouteReply($who, 'GET', 'index.php?name=forum&op=add&cat=9&pid=781')['body'], 'send');
+    $send = function (string $who, int $pid, array $more = []) use ($toks, $one, $pre): array {
+        $was = $one('SELECT COUNT(*) FROM '.$pre.'forum WHERE pid = '.$pid);
+        $res = getRouteReply($who, 'POST', 'index.php?name=forum', $more + ['op' => 'send', 'token' => $toks[$who], 'cat' => '9', 'pid' => (string)$pid, 'fid' => '0',
+            'id' => '0', 'subject' => 'Club topic', 'hometext' => 'Reply of '.$who, 'posttype' => 'save'], [], false);
+        return [$res['code'], $one('SELECT COUNT(*) FROM '.$pre.'forum WHERE pid = '.$pid) - $was];
+    };
+    $out['shut'] = [$send('clara', 771)[1], $send('anna', 771)[1]];
+    $was = $mails();
+    $out['wait'] = [$send('clara', 781)[1], $one('SELECT status FROM '.$pre.'forum WHERE pid = 781'), $mails() - $was];
+    $rid = $one('SELECT id FROM '.$pre.'forum WHERE pid = 781');
+    getRouteReply('anna', 'POST', 'index.php?name=forum', ['op' => 'move', 'token' => $toks['anna'], 'cat' => '9', 'id[]' => (string)$rid, 'tmove' => 's1'], [], false);
+    $out['move'] = [$one('SELECT status FROM '.$pre.'forum WHERE id = '.$rid), $mails() - $was];
+    $out['paid'] = $one('SELECT COUNT(*) FROM '.$pre.'points WHERE action = \'comment\' AND source = \'post:'.$rid.'\'');
+    $send('anna', 0, ['fid' => '792', 'id' => '792', 'postname' => 'author', 'subject' => 'Saved topic', 'hometext' => 'Text of 792', 'status' => '1',
+        'time' => '2026-01-02 10:00']);
+    $out['save'] = [$one('SELECT status FROM '.$pre.'forum WHERE id = 792'), $mails() - $was];
+    $pdo->exec('INSERT INTO '.$pre.'categories (id, modul, title, intro, parent, status, pview, pread, ppost, preply, pedit, pdelete, pmod, lang) VALUES'
+        .' (29, \'forum\', \'Nook\', \'\', 9, 0, \'0|0\', \'0|0\', \'1|0\', \'1|0\', \'1|0\', \'1|0\', \'3|1\', \'\')');
+    $out['tile'] = [$has('clara', 'index.php?name=forum', '>Nook</a>'), $has('anna', 'index.php?name=forum', '>Nook</a>')];
     return $out;
 }
 
@@ -3687,6 +3751,10 @@ function getRouteLoose(PDO $pdo, string $work): array {
     $out['term'][] = (int)$one('SELECT expire > NOW() + INTERVAL 4 DAY AND expire <= NOW() + INTERVAL 5 DAY FROM '.$pre.'blocks WHERE id = 170');
     $save(['expire' => '0']);
     $out['term'][] = $term();
+    $pdo->exec('UPDATE '.$pre.'blocks SET status = 1, expire = NOW() - INTERVAL 1 HOUR WHERE id = 170');
+    $btok = getRouteToken($page('root', 'admin.php?name=blocks'), 'change');
+    $turn = getRouteReply('root', 'POST', 'admin.php', ['name' => 'blocks', 'op' => 'change', 'id' => '170', 'act' => '0', 'token' => $btok]);
+    $out['lapsed'] = [$btok !== '', $turn['code'], (int)$one('SELECT status FROM '.$pre.'blocks WHERE id = 170'), $term()];
     mkdir($work.'/uploads/avatars', 0777, true);
     foreach (['ava-aaaaaaaaaa-2.png', 'shared-bbbbbbbbbb-3.png'] as $name) copy($work.'/upload.png', $work.'/uploads/avatars/'.$name);
     $pdo->exec('UPDATE '.$pre.'users SET avatar = \'ava-aaaaaaaaaa-2.png\' WHERE id = 2');
@@ -4428,8 +4496,8 @@ function getRouteMaster(PDO $pdo, string $work): array {
 # The jobs of the master over the disposable database: the daily totals with the terms of the saved settings, and the automatic pause on seeded sites and releases
 function addRouteMasterRows(PDO $pdo): void {
     $pre = RPREF.'_master_';
-    $pdo->exec('INSERT INTO '.$pre.'release (ver, state, accepted, changed) VALUES (\'9.0.1\', \'stable\', NOW() - INTERVAL 1 DAY, NOW()),'
-        .' (\'9.0.2\', \'beta\', NOW() - INTERVAL 1 DAY, NOW()), (\'9.0.3\', \'stable\', NOW() - INTERVAL 1 DAY, NOW())');
+    $pdo->exec('INSERT INTO '.$pre.'release (ver, state, accepted, changed) VALUES (\'9.0.1\', \'stable\', NOW() - INTERVAL 2 DAY, NOW() - INTERVAL 1 DAY),'
+        .' (\'9.0.2\', \'beta\', NOW() - INTERVAL 2 DAY, NOW() - INTERVAL 1 DAY), (\'9.0.3\', \'stable\', NOW() - INTERVAL 2 DAY, NOW() - INTERVAL 1 DAY)');
     $st = $pdo->prepare('INSERT INTO '.$pre.'site (sid, ver, chan, php, db, dbver, ext, ep, es, failver, failstep, failed, added, seen)'
         .' VALUES (?, ?, \'stable\', \'8.4.13\', \'mariadb\', \'10.11.6\', 1, 1, 0, ?, ?, ?, NOW(), ?)');
     $num = 0;
@@ -4447,6 +4515,7 @@ function addRouteMasterRows(PDO $pdo): void {
 }
 
 # The child masterext: the two jobs through the scheduler adapter of the core, run twice, and the adapter without the module; then what they left
+# Last the owner returns the paused release: the failures before the return no longer pause it, the ones after it do
 function getRouteMasterData(): array {
     global $conf, $db;
     $out = ['clean' => addSchedulerSystemJob('masterclean'), 'watch' => addSchedulerSystemJob('masterwatch'), 'again' => addSchedulerSystemJob('masterwatch')];
@@ -4462,6 +4531,10 @@ function getRouteMasterData(): array {
     $out['adminmail'] = (string)$conf['adminmail'];
     $log = is_file(LOGS_DIR.'/admin.log') ? (string)file_get_contents(LOGS_DIR.'/admin.log') : '';
     $out['journal'] = substr_count($log, 'master autopause');
+    $db->getSqlQuery('UPDATE '.PREFIX_DB.'_master_release SET state = \'stable\', pauseby = \'\', pfail = 0, pok = 0, changed = NOW() + INTERVAL 1 DAY WHERE ver = \'9.0.1\'');
+    $out['back'] = [addSchedulerSystemJob('masterwatch')['message']];
+    $db->getSqlQuery('UPDATE '.PREFIX_DB.'_master_site SET failed = NOW() + INTERVAL 2 DAY WHERE failver = \'9.0.1\' AND ver = \'9.0.0\'');
+    $out['back'][] = addSchedulerSystemJob('masterwatch')['message'];
     $conf['modules']['master']['active'] = '0';
     $out['off'] = addSchedulerSystemJob('masterclean');
     return $out;

@@ -1,0 +1,203 @@
+<!--
+title: Eigene Themes
+nav: Eigene Themes
+head: Ein Theme für SLAED CMS: Dateien, Design-Token, Baukasten
+description: Bauen Sie ein eigenes Theme für SLAED CMS: aurora kopieren, Design-Token ändern, Pflichtdateien behalten, Hook und Abschnitte für den Baukasten ergänzen.
+summary: Kopieren Sie aurora, ändern Sie die Design-Token, behalten Sie die nötigen Dateien und ergänzen Sie Abschnitte für den Website-Baukasten.
+lead: Ein Theme ist ein Ordner in public/templates/. Am schnellsten kommen Sie zu einem eigenen Theme mit einer Kopie von aurora und neuen Farben, Schriften und Größen.
+icon: palette
+keys: eigenes theme, theme entwickeln, css variablen, design-token, dunkelmodus, light-dark, theme.json, abschnitte website-baukasten, theme hook
+-->
+<note kind="warn" title="Nicht aurora selbst bearbeiten">Ein Update ersetzt die Dateien der Themes <code>aurora</code> und <code>admin</code>. Ein Theme in einem eigenen Ordner bleibt, wie es ist. Siehe <a href="#change-a-template-of-aurora">Ein Template von aurora ändern</a>.</note>
+
+<h2>Ein Theme anlegen</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Eine Kopie von aurora anlegen</h3>
+    <p>Kopieren Sie <code>public/templates/aurora</code> in einen neuen Ordner, etwa <code>public/templates/harbor</code>. Der Name des Ordners ist der Name des Themes.</p>
+  </li>
+  <li>
+    <h3>Die Version setzen</h3>
+    <p>Öffnen Sie <code>theme.json</code> und geben Sie dem Theme eine eigene Version. Lassen Sie <code>api</code>, wie es ist: Der Wert nennt die Version der Theme-Regeln, die das Theme erfüllt.</p>
+    <sample lang="json">{
+    "api": "8.0",
+    "version": "1.0.0"
+}</sample>
+  </li>
+  <li>
+    <h3>Das Design ändern</h3>
+    <p>Bearbeiten Sie den Block <code>:root</code> am Anfang von <code>assets/css/base.css</code> bis zur Zeile <code>/* --- end tokens --- */</code>. Siehe <a href="#colors-fonts-and-sizes">Farben, Schriften und Größen</a>.</p>
+  </li>
+  <li>
+    <h3>Einschalten</h3>
+    <p>Wählen Sie das Theme unter <ui>Preferences › General</ui> im Feld <ui>Theme</ui>. Mitglieder können es in ihrem Profil wählen, wenn der Bereich <a href="/users.html">Benutzer</a> das erlaubt.</p>
+  </li>
+</ol>
+
+<h2>Ein Template von aurora ändern</h2>
+<p>Ein Update schreibt die Dateien der neuen Version über die Dateien von aurora, auch über eine von Ihnen geänderte Datei, und fragt nicht nach. Eine Änderung, die bleiben soll, gehört in ein eigenes Theme:</p>
+<ol class="sl-steps">
+  <li>
+    <h3>Die Kopie anlegen</h3>
+    <p>Kopieren Sie aurora wie unter <a href="#make-a-theme">Ein Theme anlegen</a>. Ein Theme kann kein Template aus einem anderen Theme übernehmen. Deshalb enthält die Kopie alle Templates.</p>
+  </li>
+  <li>
+    <h3>Das Template in der Kopie ändern</h3>
+    <p>Bearbeiten Sie die Datei in Ihrem Ordner, etwa <code>public/templates/harbor/partials/site-header.html</code>. Behalten Sie die Schlüssel, die sie liest: Die <a href="/template-reference.html">Template-Referenz</a> führt sie auf.</p>
+  </li>
+  <li>
+    <h3>Die Kopie einschalten</h3>
+    <p>Wählen Sie sie unter <ui>Preferences › General</ui> im Feld <ui>Theme</ui>.</p>
+  </li>
+</ol>
+<p>Sie haben eine Datei von aurora selbst geändert, und ein Update hat sie ersetzt? Die alte Datei liegt im Backup dieser Installation unter <code>storage/backup/update/&lt;from&gt;-&lt;to&gt;/files/public/templates/aurora/</code>. Der Ordnername nennt die beiden Versionen. Kopieren Sie die Datei bald in Ihr Theme: Die nächste Installation löscht dieses Backup. Ist <ui>Keep the backup of the last installation to go back</ui> unter <a href="/upgrade.html#settings-and-privacy">Einstellungen und Datenschutz</a> ausgeschaltet, gibt es gar kein Backup.</p>
+
+<h2>Was ein Theme haben muss</h2>
+<p>Der Kern akzeptiert einen Ordner nur dann als Theme, wenn er diese Dateien enthält:</p>
+<table>
+  <thead><tr><th>Datei</th><th>Wozu</th></tr></thead>
+  <tbody>
+    <tr><td><code>theme.json</code> mit <code>api</code> und <code>version</code></td><td>Das Manifest des Themes</td></tr>
+    <tr><td><code>assets/css/base.css</code>, <code>assets/css/theme.css</code></td><td>Die Design-Token und die Komponenten</td></tr>
+    <tr><td><code>assets/vendor/bootstrap-icons/css/bootstrap-icons.min.css</code> und <code>css/fonts/bootstrap-icons.woff2</code></td><td>Die Symbole</td></tr>
+    <tr><td><code>images/avatars/system/user.svg</code>, <code>guest.svg</code>, <code>deleted.svg</code></td><td>Die Avatare für ein Mitglied ohne Bild, einen Gast und ein gelöschtes Konto</td></tr>
+    <tr><td>Der Ordner <code>images/avatars/presets/</code></td><td>Die Avatare, die Mitglieder wählen können</td></tr>
+    <tr><td><code>assets/editors/&lt;editor&gt;/skin.css</code> und die Partials der Editoren</td><td>Das Aussehen jedes Editors, der eines verlangt</td></tr>
+  </tbody>
+</table>
+<p>Mitglieder sehen nie einen Ordner, dem eine davon fehlt. Fehlt dem Theme der Website eine, verwendet die Website es trotzdem und schreibt die fehlenden Dateien in ihr Fehlerprotokoll.</p>
+
+<h2>Die Ordner eines Themes</h2>
+<sample lang="text">templates/harbor/
+  theme.json       the manifest
+  index.php        optional: data for the templates
+  assets/
+    css/           base.css, theme.css and any other sheet
+    js/            scripts of the theme
+    vendor/        libraries, such as the icons
+    editors/       skins of the editors
+  images/          logos, avatars, pictures
+  sound/           optional: the sounds of the theme
+  layouts/         the frames of pages
+  pages/           the bodies of pages
+  partials/        larger parts
+  fragments/       small pieces
+  sections/        optional: sections of the site builder
+  places.json      optional: parts, menus and zones of blocks
+  presets.json     optional: ready pages of the site builder</sample>
+<p>Ein Theme steht für sich. Es bindet nie ein Template eines anderen Themes ein und lädt nie dessen Dateien. Die Syntax der Templates steht unter <a href="/templates.html">Templates</a>.</p>
+
+<h2>Farben, Schriften und Größen</h2>
+<p><code>base.css</code> beginnt mit den Schriften in <code>@font-face</code> und dem Block <code>:root</code>. Der Block enthält die Design-Token: CSS-Variablen wie <code>--sl-bg</code>, <code>--sl-layout-container</code> und die Farben von Schaltflächen und Texten. Alles unter der Zeile <code>/* --- end tokens --- */</code> ist der Reset und die Stile der Elemente.</p>
+<sample lang="css">:root {
+  color-scheme: light dark;
+  --sl-layout-container: 1320px;
+  --sl-bg: light-dark(#ffffff, #111827);
+  --sl-surface: light-dark(#f8f9fb, #151d2b);
+}</sample>
+<p>Ändern Sie die Werte und behalten Sie die Namen. <a href="/design-tokens.html">Design-Token</a> listet die Größenstufen auf und erklärt <a href="/design-tokens.html#colors-for-light-and-dark">Hell und Dunkel</a> sowie <a href="/design-tokens.html#motion">Bewegung</a>.</p>
+<p>Jede <code>.css</code>-Datei in <code>assets/css/</code> und jede <code>.js</code>-Datei in <code>assets/js/</code> wird in jede Seite eingebunden, nach den Dateien unter <ui>Styles and scripts</ui> in den <a href="/configuration.html">Einstellungen</a>.</p>
+<note kind="tip" title="Änderungen sofort sehen">Die Adresse jedes Stylesheets und Skripts trägt die Version seines Inhalts. Haben Sie eine geänderte Datei hochgeladen, speichern Sie eine beliebige Einstellung im Panel. Dann ändert sich die Adresse. Solange Sie an einem Theme arbeiten, schalten Sie <ui>Developer Mode?</ui> in den Einstellungen ein.</note>
+
+<h2>Jahreszeiten und Töne</h2>
+<table>
+  <thead><tr><th>Funktion</th><th>Wie sie arbeitet</th><th>Was Ihr Theme tut</th></tr></thead>
+  <tbody>
+    <tr><td>Jahreszeiten</td><td>Der Hook von aurora setzt <code>season</code> auf <code>&lt;body&gt;</code>: <code>sl-newyear</code> vom 23. Dezember bis 5. Januar, sonst <code>sl-winter</code> von Dezember bis Februar, dann <code>sl-spring</code>, <code>sl-summer</code> und <code>sl-autumn</code> für je drei Monate.</td><td>Aurora gestaltet den Kopfbereich mit <code>images/seasons/</code> und den Farben <code>--sl-season-*</code>. Ein Theme, dessen Hook kein <code>season</code> liefert, hat keine Jahreszeiten.</td></tr>
+    <tr><td>Töne</td><td>Bei einem Ereignis spielt das Skript <code>sound.js</code> des Kerns die gleichnamige Datei aus <code>sound/</code> des Themes ab.</td><td>Liefern Sie die sieben Dateien unten mit, oder lassen Sie den Ordner für ein stummes Theme weg.</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>Dateien in <code>sound/</code></th><th>Wann</th><th>Einstellung im Profil</th></tr></thead>
+  <tbody>
+    <tr><td><code>success.mp3</code>, <code>error.mp3</code>, <code>warn.mp3</code></td><td>Eine Meldung oder eine Frage</td><td><ui>Sound of notices and questions</ui></td></tr>
+    <tr><td><code>inbox.mp3</code>, <code>send.mp3</code></td><td>Eine private Nachricht kommt an oder geht hinaus</td><td><ui>Sound of private messages</ui></td></tr>
+    <tr><td><code>queue.mp3</code></td><td>Ein neuer Eintrag wartet auf Moderation. Standardmäßig aus.</td><td><ui>Sound of the moderation queue</ui>, nur für Administratoren</td></tr>
+    <tr><td><code>win.mp3</code></td><td>Die Moderationswarteschlange ist leer</td><td><ui>Sound of an emptied queue</ui>, nur für Administratoren</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Die Einstellungen stehen im Profil, Abschnitt <ui>Privacy and appearance</ui>. Der Browser speichert sie für Website und Panel.</li>
+  <li>Der Browser spielt einen Ton erst nach dem ersten Klick oder Tastendruck auf der Seite ab. Töne derselben Art kommen höchstens alle 2,5 Sekunden.</li>
+  <li>Ein Theme ohne <code>sound/</code> blendet diese Einstellungen im Profil aus.</li>
+</ul>
+
+<h2>Daten für Templates</h2>
+<p>Ein Theme kann eine <code>index.php</code> mitbringen. Der Kern lädt sie für das aktive Theme und ruft darin bis zu drei Funktionen auf:</p>
+<table>
+  <thead><tr><th>Funktion</th><th>Wann</th></tr></thead>
+  <tbody>
+    <tr><td><code>getThemeHeadVars()</code></td><td>Bevor die Seite der Website beginnt</td></tr>
+    <tr><td><code>getThemeFootVars()</code></td><td>Bevor die Seite der Website endet</td></tr>
+    <tr><td><code>getAdminHeadVars()</code></td><td>Vor einer Seite des Panels, in einem Theme des Panels</td></tr>
+  </tbody>
+</table>
+<p>Jede gibt ein Array zurück, und seine Schlüssel werden zu Werten des Layouts:</p>
+<sample lang="php"><?php
+if (!defined('FUNC_FILE')) die('Illegal file access');
+
+function getThemeHeadVars(): array {
+    return [
+        'season' => date('n') == 12 ? 'sl-winter' : '',
+    ];
+}</sample>
+<p>Das Layout gibt dann <code>{{ season }}</code> aus. Halten Sie den Hook klein: kein <code>echo</code>, kein Schreiben in die Datenbank, kein <code>setHead()</code> und kein Routing.</p>
+<p>Welche Werte der Kern jedem Layout gibt und welche davon ein Hook ersetzt, steht unter <a href="/page-rendering.html#what-the-layout-gets">Seitenaufbau</a>.</p>
+
+<h2>Abschnitte des Website-Baukastens</h2>
+<p>Der <a href="/site-builder.html">Website-Baukasten</a> platziert die Abschnitte, die ein Theme beschreibt. Vier Arten von Dateien beschreiben sie, und ein neues Theme kopiert sie alle:</p>
+<table>
+  <thead><tr><th>Datei</th><th>Was sie enthält</th></tr></thead>
+  <tbody>
+    <tr><td><code>sections/&lt;type&gt;.json</code></td><td>Die Beschreibung eines Abschnittstyps</td></tr>
+    <tr><td><code>sections/&lt;type&gt;.html</code></td><td>Sein Template</td></tr>
+    <tr><td><code>places.json</code></td><td>Die Teile des Themes, seine Menüs und seine Blockzonen</td></tr>
+    <tr><td><code>presets.json</code></td><td>Die fertigen Seiten</td></tr>
+  </tbody>
+</table>
+<p>Aurora beschreibt 17 Abschnittstypen und 13 fertige Seiten. Ein Theme ohne diese Dateien zeigt im Baukasten nur die Abschnitte, die die Module beschreiben, etwa <ui>Latest materials</ui> eines Inhaltstyps, und keine Teile.</p>
+<h3>Eine Beschreibung</h3>
+<p>Das ist der Abschnitt „Text“ von aurora. Die Beschriftungen sind Konstanten des Panels, geschrieben mit ihrem <code>_</code>:</p>
+<sample lang="json">{
+    "title": "_TEXT",
+    "note": "_LAYOUT_TEXT_INFO",
+    "icon": "file-text",
+    "group": "base",
+    "order": 4,
+    "frame": true,
+    "fields": [
+        {"key": "title", "label": "_TITLE", "type": "text"},
+        {"key": "lead", "label": "_LAYOUT_LEAD", "type": "text"},
+        {"key": "icon", "label": "_ICON", "type": "icon", "tab": "look"},
+        {"key": "body", "label": "_TEXT", "type": "markdown"}
+    ],
+    "make": {
+        "title": "_LAYOUT_TEXT_TITLE",
+        "lead": "",
+        "icon": "file-text",
+        "body": "_LAYOUT_TEXT_BODY"
+    }
+}</sample>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>title</code>, <code>note</code>, <code>icon</code></td><td>Die Karte des Typs in der Bibliothek des Baukastens</td></tr>
+    <tr><td><code>group</code></td><td><code>base</code>, <code>media</code>, <code>content</code>, <code>trust</code>, <code>contact</code> oder <code>master</code></td></tr>
+    <tr><td><code>order</code></td><td>Der Platz der Karte in ihrer Gruppe</td></tr>
+    <tr><td><code>frame</code></td><td>Den Kopf des Abschnitts mit Titel, Einleitung und Symbol zeichnen</td></tr>
+    <tr><td><code>fields</code></td><td>Die Felder: <code>key</code>, <code>label</code>, <code>type</code> und <code>tab</code> <code>look</code> für den Reiter „Aussehen“</td></tr>
+    <tr><td><code>items</code></td><td>Eine optionale Liste, etwa die Karten einer Preistabelle</td></tr>
+    <tr><td><code>make</code></td><td>Die Werte eines neuen Abschnitts</td></tr>
+  </tbody>
+</table>
+<p>Die Feldtypen sind <code>text</code>, <code>textarea</code>, <code>email</code>, <code>date</code>, <code>url</code>, <code>int</code>, <code>bool</code>, <code>select</code>, <code>markdown</code>, <code>code</code>, <code>file</code>, <code>focus</code>, <code>icon</code>, <code>tone</code>, <code>video</code>, <code>page</code>, <code>point</code>, <code>nodetype</code>, <code>noderef</code> und <code>blockref</code>. Ein Feld <code>markdown</code> kommt im Template als <code>&lt;key&gt;_html</code> an, fertig zur Ausgabe.</p>
+<h3>Das Template eines Abschnitts</h3>
+<sample lang="html"><div class="sl-entry-content sl-sec-md"{% if is_build %} data-sl-md="body"{% endif %}>
+  {{{ body_html }}}
+</div></sample>
+<p><code>is_build</code> ist gesetzt, solange die Seite im Baukasten offen ist. Mit den Markierungen <code>data-sl-text</code> und <code>data-sl-md</code> schreibt der Bearbeiter direkt an Ort und Stelle. Ein Besucher erhält sie nie.</p>
+<p>Ein Modul kann eigene Abschnitte in <code>modules/&lt;name&gt;/sections/</code> mitbringen. Ein gleichnamiges Template des Themes hat Vorrang. Welche Daten jedes Template erhält, steht unter <a href="/builder-sections.html">Abschnitte des Baukastens</a>.</p>
+
+<h2>Nach einem Update</h2>
+<p>Ein Update rührt ein eigenes Theme nie an. Eine neue Version kann ein Fragment hinzufügen, das der Kern erwartet. Vergleichen Sie Ihr Theme nach einem Update mit dem neuen <code>aurora</code> und kopieren Sie die neuen Dateien.</p>
+<p>Um die Dateien eines Themes ohne SFTP auf dem Server zu bearbeiten, nutzen Sie den Reiter <ui as="Theme">Theme</ui> im <a href="/file-manager.html#theme-files">Datei-Manager</a>.</p>

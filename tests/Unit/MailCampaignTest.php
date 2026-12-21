@@ -373,16 +373,16 @@ final class MailCampaignTest extends TestCase
         $this->assertSame([], $db->getMatch('SET hold = 0 WHERE kind'), 'A sampled mailing released its whole audience');
     }
 
-    # A release frees the audience and never the sample, which was released once already and has its results
+    # A release frees every letter still unsent, the rest of a sample an abort held too: a sent letter has its status and is never taken again
     #[Test]
-    public function areleaseTouchesTheAudienceAndNotTheSample(): void
+    public function areleaseFreesEveryUnsentLetter(): void
     {
         $db = new MailCampDatabase();
         $db->rows = [['num' => 40]];
         $this->assertTrue($this->getMail($db)->setCampFree(4));
         $free = $db->getMatch('_mail SET hold = 0');
         $this->assertCount(1, $free);
-        $this->assertStringContainsString('AND camp = 2 AND status = 0', $free[0]['query']);
+        $this->assertStringContainsString('AND camp > 0 AND status = 0', $free[0]['query']);
         $this->assertCount(1, $db->getMatch('_newsletter SET status = 5'));
     }
 

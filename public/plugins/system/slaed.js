@@ -1070,7 +1070,7 @@
         });
     }
 
-    window.TranslateLang = function (input, output, lang, info, key) {
+    window.TranslateLang = function (input, output, lang, info, key, fail) {
         var source = document.querySelector('input.' + input);
         var txt = source ? source.value.trim() : '';
         if (!txt) {
@@ -1090,18 +1090,27 @@
         var url = 'https://api.mymemory.translated.net/get';
         var pair = '&langpair=' + encodeURIComponent(from + '|' + to) + (key ? '&key=' + encodeURIComponent(key) : '');
         var hasHTML = /<[^>]+>/.test(txt);
+        // The service answers a refusal with status 200 of HTTP and its own status in the body, the reason standing where the translation would
+        var getText = function (res) {
+            var done = res && res.responseData && res.responseData.translatedText;
+            return (done && (res.responseStatus == null || Number(res.responseStatus) === 200)) ? String(done) : '';
+        };
 
         if (!hasHTML) {
             getJsonData(url + '?q=' + encodeURIComponent(txt) + pair)
                 .then(function (res) {
-                    var translated = ((res && res.responseData && res.responseData.translatedText) || txt)
+                    var translated = getText(res)
                         .replace(/&nbsp;/g, ' ')
                         .replace(/\s+/g, ' ')
                         .trim();
+                    if (!translated) {
+                        window.alert(fail);
+                        return;
+                    }
                     setInputValueByClass(output, translated);
                 })
                 .catch(function () {
-                    window.alert('Translation request failed');
+                    window.alert(fail);
                 });
             return;
         }
@@ -1121,19 +1130,22 @@
         })(hold.content);
 
         var index = 0;
+        var missed = false;
         function setProcessNext() {
             if (index >= nodes.length) {
                 setInputValueByClass(output, hold.innerHTML);
+                if (missed) window.alert(fail);
                 return;
             }
             var original = nodes[index].nodeValue.trim();
             getJsonData(url + '?q=' + encodeURIComponent(original) + pair)
                 .then(function (res) {
-                    if (res && res.responseData && res.responseData.translatedText) {
-                        nodes[index].nodeValue = res.responseData.translatedText;
-                    }
+                    var done = getText(res);
+                    if (done) nodes[index].nodeValue = done;
+                    else missed = true;
                 })
                 .catch(function () {
+                    missed = true;
                 })
                 .finally(function () {
                     index++;

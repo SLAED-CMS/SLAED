@@ -6,19 +6,19 @@ The section **Private messages** manages the internal mail of the site, in which
 
 ## 1. Home (the list of messages)
 
-A common table of all messages in the database, new ones on top. The list loads through AJAX: moving between pages and deleting a message update only the table itself, without reloading the administration panel.
+A common table of all messages in the database, new ones on top. Moving between pages and deleting a message update only the table itself, and the page of the panel does not reload.
 
 ### What the table holds
 
 * **No.** — the ID of the message in the database.
 * **Title** — the subject of the message. The blue icon **`(i)`** before the subject opens a popup panel with the full text of the message, so there is no need to read the correspondence "from inside" each message. Under the text the panel holds the status of the message and the IP address it was sent from. The panel opens on hover and on keyboard focus (Tab).
 * **Sender** and **Recipient** — nicknames as links to the profiles. If the account no longer exists in the database, the cell holds "*Guest*".
-* **Date** — the date and time of sending.
-* **Status** — an icon of one of the five states of the message, and the header of the column is an icon too. The name of the state shows in the hint on hover and in the row "Status" of the popup panel of the message. The column sorts by state:
+* **Date** — when the message was sent, relative to the present moment ("2 days ago"). The exact time shows on hover.
+* **Status** — an icon of one of the five states of the message, and the header of the column is an icon too. The column sorts by state. The name of the state shows in the hint on hover and in the row "Status" of the popup panel of the message:
   * **Unread message** (a clock) — delivered, and the recipient has not opened it yet.
   * **Read message** (a green tick) — the recipient opened the message.
   * **Saved message** (a green tick) — the recipient moved the message to the folder "Saved".
-  * **Deleted by recipient** / **Deleted by sender** (a grey crossed circle) — one of the sides removed the message for itself, and the other still has it.
+  * **Deleted by recipient** / **Deleted by sender** (a grey crossed circle) — one of the sides removed the message for itself, and the other still has it. The messages of a deleted account get the same statuses: the other side keeps them.
 * **Options** — a menu with the single action "Deleting an object". The row disappears at once, and the deletion reaches the server after 10 seconds. Until then the button "Undo" in the notice cancels it. After the deletion the panel answers "The object was deleted successfully." If the message is already gone, it answers "Error".
 
 ### Sorting and pages
@@ -26,7 +26,7 @@ A common table of all messages in the database, new ones on top. The list loads 
 The headers of all columns except "Options" are clickable and sort **the rows of the current page**: it is a quick reordering of the list already loaded, not a new request to the whole database. The server always gives the order "newest first". The number of rows per page and the number of buttons in the pager are set by the common settings of the panel ("Preferences", the window "Lists and live blocks") and by the choice of rows at the pager.
 
 > [!CAUTION]
-> Deleting from the administration panel erases the message from the database for real, at once for both sides of the correspondence, the sender and the recipient. A user's deletion works differently: it hides the message only for the side that deleted it, so such messages stay in this list with the status "Deleted by recipient" or "Deleted by sender".
+> Deleting from the administration panel erases the message from the database for real, at once for both sides of the correspondence, the sender and the recipient. A user's deletion works differently. It hides the message only for the side that deleted it. So such messages stay in this list with the status "Deleted by recipient" or "Deleted by sender".
 
 **Filter.** A filter strip stands above the table. It holds **Status** (unread, read, saved, deleted by recipient, deleted by sender) and **Search**. Where to search is chosen in the list next to the field. These are "No.", "Title", "Sender", "Recipient" or "IP address". "Title" is chosen first. The search finds a part of a word too, and of a long query it takes the first 64 characters. Matches are highlighted, and the key "/" puts the cursor in the search field. The count, the pages and the actions on marked rows follow the same condition. When nothing matches, the list says "Nothing found" and offers the button "Reset filter".
 
@@ -58,7 +58,7 @@ The rules by which the mail works in the account of a user, and the size of its 
 ### Folder capacity
 
 * **Maximum number of incoming messages** — how many messages fit into the folder "Inbox" of one user (*250* by default). When the folder is full, new messages to this user are not delivered: the sender gets a refusal with an explanation, and the owner of the mailbox an offer to clear old messages.
-* **Maximum number of saved messages** — the same capacity for the folder "Saved" (*250* by default). The limit is checked at the moment the user moves a message to this folder.
+* **Maximum number of saved messages** — the same capacity for the folder "Saved" (*250* by default). The limit is checked at the moment the user moves a message to this folder. When there is no room, the messages are not moved, and the user sees "The limit of 250 saved messages has been reached!" with the advice to delete old ones.
 
 > [!IMPORTANT]
 > Fields with the caption "Enter "0" to remove all limits." read a zero the same way, as **no limit**, not as a ban. A zero in the capacity of a folder turns off the overflow check, and the user sees the caption "No limit" on the ring. A zero in the sending interval removes the pause. A zero in the word length removes the length check. The folder "Outgoing" is never limited, and its size is not set.
@@ -119,12 +119,12 @@ After sending, the user sees "Message to the user … has been successfully sent
 
 ## Limits of number fields
 
-A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field gets the default value. An empty field of the section's own pager, or a zero in it, takes the common number from "Preferences".
+A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field gets the default value. To take the common number from "Preferences", leave the field of the section's own pager empty: the browser does not accept a zero.
 
 | Field | From | To |
 | --- | --- | --- |
-| Entries per page of the site | 0 | 100 |
-| Page numbers in the pager of the site | 0 | 20 |
+| Entries per page of the site | 1 | 100 |
+| Page numbers in the pager of the site | 1 | 20 |
 | Maximum number of characters in a word | 0 | 1000 |
 | Minimum interval between posts, in seconds | 0 | 86400 |
 | Maximum number of incoming messages | 0 | 100000 |

@@ -6,7 +6,6 @@
 
 if (!defined('ADMIN_FILE') || !isAdmin(true)) die('Illegal file access');
 
-
 function modules(): void {
     global $conf, $db, $afile, $infos, $tpl;
     $mtype = getVar('req', 'type', 'num', 2);
@@ -146,9 +145,9 @@ function modules(): void {
             $items[] = getTplPostAction(['name' => 'modules', 'op' => 'add', 'mod' => $title, 'id' => '3', 'type' => $mtype], 'database-up', _DB_UPDATE,
                 _DB_UPDATE.' "'.$title.'"?');
         }
-        $turn = getTplPostAction(['name' => 'modules', 'op' => 'status', 'mod' => $title, 'act' => $active ? '0' : '1', 'type' => $mtype], 'power',
-            $active ? _DEACTIVATE : _ACTIVATE) + ['is_on' => (bool)$active, 'later' => 'lamp act'];
-        $items[] = $turn;
+        $turn = ($title === 'modules') ? ['is_on' => true, 'is_mark' => true] : getTplPostAction(['name' => 'modules', 'op' => 'status', 'mod' => $title,
+            'act' => $active ? '0' : '1', 'type' => $mtype], 'power', $active ? _DEACTIVATE : _ACTIVATE) + ['is_on' => (bool)$active, 'later' => 'lamp act'];
+        if ($title !== 'modules') $items[] = $turn;
         $rows[] = ['name' => $lang, 'details' => ($menu == 0) ? [['label' => _STATUS, 'value' => _NO_SICHT]] : [], 'cells' => [
             ['is_col_id' => true, 'has_content_text' => true, 'content_text' => $a],
             ['is_truncate' => true, 'title_text' => $lang, 'content_html' => $tpl->getHtmlFrag('bootstrap-icon', ['icon_name' => $typel]).' '.$lang],
@@ -291,6 +290,7 @@ function edit(): void {
             ]),
         ],
     ];
+    if ($mod === 'modules') array_splice($rows, 2, 1);
     $form = $tpl->getHtmlPart('form', [
         'action_url' => $afile.'.php',
         'hidden' => [
@@ -314,7 +314,7 @@ function status(): void {
     $act = getVar('post', 'act', 'num');
     $type = getVar('post', 'type', 'num', 2);
     $warn = !checkAdminPost('modules');
-    $done = !$warn && isset($conf['modules'][$mod]);
+    $done = !$warn && isset($conf['modules'][$mod]) && $mod !== 'modules';
     $text = $warn ? _TOKENMISS : ($done ? _SUCCSTATUS : _ERROR);
     if ($done) {
         $done = setConfigFile('modules.php', [$mod => ['active' => $act]], $conf['modules']);
@@ -337,7 +337,7 @@ function save(): void {
         $row = [
             'lang' => getVar('post', 'lang', 'var', '_'.strtoupper($mod)),
             'icon' => $icon,
-            'active' => getVar('post', 'active', 'num'),
+            'active' => ($mod === 'modules') ? 1 : getVar('post', 'active', 'num'),
             'view' => $view,
             'menu' => getVar('post', 'menu', 'num'),
             'group' => ($view == 1) ? getVar('post', 'group', 'num') : 0,

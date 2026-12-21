@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systemanforderungen von SLAED CMS 8.0: PHP, MySQL, Webserver</title>
+<meta name="description" content="Was ein Server für SLAED CMS 8.0 braucht: PHP 8.4 mit fünf Erweiterungen, MySQL 8.0.16+ oder MariaDB 10.5.2+, Apache, LiteSpeed oder nginx.">
+<link rel="canonical" href="https://slaed.de/requirements.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/requirements.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/requirements.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/requirements.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Systemanforderungen">
+<meta property="og:description" content="Was ein Server für SLAED CMS 8.0 braucht: PHP 8.4 mit fünf Erweiterungen, MySQL 8.0.16+ oder MariaDB 10.5.2+, Apache, LiteSpeed oder nginx.">
+<meta property="og:url" content="https://slaed.de/requirements.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-start.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Einstieg">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Systemanforderungen","image":"https://slaed.de/assets/img/social-start.jpg","description":"Was ein Server für SLAED CMS 8.0 braucht: PHP 8.4 mit fünf Erweiterungen, MySQL 8.0.16+ oder MariaDB 10.5.2+, Apache, LiteSpeed oder nginx.","url":"https://slaed.de/requirements.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Anforderungen"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/requirements.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Einstieg</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html" aria-current="page">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/requirements.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li aria-current="page">Anforderungen</li>
+          </ol>
+        </nav>
+        <h1>Systemanforderungen</h1>
+        <p class="sl-lead">SLAED läuft auf gewöhnlichem Hosting. Prüfen Sie die Liste unten, bevor Sie es herunterladen. Das meiste prüft der Installer in seinem zweiten Schritt noch einmal.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Einstieg</span></li>
+          <li><span class="sl-pill">4 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="7">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 07</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#at-a-glance" data-part="1">Auf einen Blick</a>
+            </li>
+            <li><a href="#php-8-4" data-part="2">PHP 8.4</a>
+              <ol>
+                <li><a href="#required-extensions" data-part="2">Erforderliche Erweiterungen</a></li>
+                <li><a href="#suggested-extensions" data-part="2">Empfohlene Erweiterungen</a></li>
+              </ol>
+            </li>
+            <li><a href="#database" data-part="3">Datenbank</a>
+            </li>
+            <li><a href="#web-server" data-part="4">Webserver</a>
+            </li>
+            <li><a href="#folders-php-writes-to" data-part="5">Ordner, in die PHP schreibt</a>
+            </li>
+            <li><a href="#what-the-installer-checks" data-part="6">Was der Installer prüft</a>
+            </li>
+            <li><a href="#ask-your-host" data-part="7">Fragen Sie Ihren Hoster</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="at-a-glance"><span>Auf einen Blick</span><a class="sl-anchor" href="#at-a-glance" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Auf einen Blick"><table>
+  <thead><tr><th>Bestandteil</th><th>Was SLAED braucht</th></tr></thead>
+  <tbody>
+    <tr><td>PHP</td><td>8.4 oder neuer</td></tr>
+    <tr><td>PHP-Erweiterungen</td><td>PDO MySQL, JSON, mbstring, GD und cURL</td></tr>
+    <tr><td>Datenbank</td><td>MySQL 8.0.16+ oder MariaDB 10.5.2+ mit InnoDB</td></tr>
+    <tr><td>Kodierung</td><td>utf8mb4 mit der Kollation <code>utf8mb4_unicode_520_ci</code></td></tr>
+    <tr><td>Webserver</td><td>Apache oder LiteSpeed mit <code>mod_rewrite</code> oder nginx</td></tr>
+    <tr><td>Ordner</td><td>PHP kann Dateien in <code>config/</code>, <code>storage/</code> und <code>uploads/</code> anlegen</td></tr>
+  </tbody>
+</table></div>
+<p>SLAED braucht auf dem Server weder Composer noch Node.js noch eine Kommandozeile. Das Archiv einer Version enthält alles, was die Website nutzt.</p>
+
+<h2 id="php-8-4"><span>PHP 8.4</span><a class="sl-anchor" href="#php-8-4" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>SLAED nutzt die Sprachmittel von PHP 8.4. Unter PHP 8.0 bis 8.3 stoppt der Installer bei seinem zweiten Schritt. Unter PHP 7 zeigt er einen Fehler oder eine leere Seite. Bei den meisten Hostern wählen Sie die PHP-Version pro Website in der Verwaltung.</p>
+<h3 id="required-extensions"><span>Erforderliche Erweiterungen</span><a class="sl-anchor" href="#required-extensions" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Der Installer geht nicht weiter, solange eine davon fehlt.</p>
+<div class="sl-table" data-name="Erforderliche Erweiterungen"><table>
+  <thead><tr><th>Erweiterung</th><th>Wofür die Website sie nutzt</th></tr></thead>
+  <tbody>
+    <tr><td>PDO MySQL</td><td>Zugriff auf die Datenbank</td></tr>
+    <tr><td>JSON</td><td>Konfiguration und Antworten</td></tr>
+    <tr><td>mbstring</td><td>Zeichenketten in UTF-8</td></tr>
+    <tr><td>GD</td><td>Bilder und Vorschaubilder</td></tr>
+    <tr><td>cURL</td><td>Upload einer Datei über ihre Adresse, RSS-Kanäle anderer Websites und Anmeldung über OAuth</td></tr>
+  </tbody>
+</table></div>
+<h3 id="suggested-extensions"><span>Empfohlene Erweiterungen</span><a class="sl-anchor" href="#suggested-extensions" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Die Website funktioniert ohne sie. Jede davon macht einen Teil der Website schneller oder strenger.</p>
+<div class="sl-table" data-name="Empfohlene Erweiterungen"><table>
+  <thead><tr><th>Erweiterung</th><th>Ohne sie</th></tr></thead>
+  <tbody>
+    <tr><td>Sodium</td><td>Die Website prüft die Signatur eines Updates in reinem PHP. Das dauert etwa eine Zehntelsekunde pro Prüfung. Unter 32-Bit-PHP schlägt diese Prüfung fehl, und die Website installiert kein Update.</td></tr>
+    <tr><td>Fileinfo</td><td>Die Upload-Prüfung unterscheidet Dateitypen nach eigenen Regeln.</td></tr>
+    <tr><td>Zip</td><td>ZIP-Archive und ZIP-Backups bleiben ausgeschaltet. Updates aus dem Panel brauchen dann Phar und Zlib. Der Installer zeigt eine Warnung.</td></tr>
+    <tr><td>Zlib</td><td>GZ-Archive und GZ-Backups bleiben ausgeschaltet. Der Installer zeigt eine Warnung.</td></tr>
+  </tbody>
+</table></div>
+<p>E-Mails über SMTP mit TLS nutzen OpenSSL. Die Anmeldung über Google oder Microsoft braucht es ebenfalls. Der Transport Sendmail braucht die PHP-Funktion <code>proc_open</code>.</p>
+<p>Die Update-Prüfung, der Selbsttest der Website und die Scheduler-Jobs, die eine Adresse aufrufen, öffnen sie als PHP-Stream. Sie brauchen eingeschaltetes <code>allow_url_fopen</code> und für HTTPS OpenSSL.</p>
+
+<h2 id="database"><span>Datenbank</span><a class="sl-anchor" href="#database" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>SLAED arbeitet mit MySQL 8.0.16 oder neuer und mit MariaDB 10.5.2 oder neuer. Die Tabellen nutzen InnoDB.</p>
+<p>Ältere Versionen können das Schema nicht ausführen. Es setzt <code>CHECK</code>-Constraints und das Umbenennen von Spalten voraus, die es erst seit diesen Versionen gibt.</p>
+<div class="sl-note" data-kind="tip"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-lightbulb"></use></svg><div class="sl-note-body"><p class="sl-note-title">Wählen Sie eine unterstützte Version</p><p>MySQL 8.0, MariaDB 10.5 und MariaDB 10.6 bekommen von ihren Herstellern keine Updates mehr. Nehmen Sie MySQL 8.4 oder MariaDB 10.11 und neuer, wenn Ihr Hoster sie anbietet.</p></div></div>
+<p>Der Installer schreibt die Kollation <code>utf8mb4_unicode_520_ci</code>. Sie ist die neueste Kollation, die sowohl MySQL als auch MariaDB kennen.</p>
+<p>Sie brauchen eine leere Datenbank und einen Benutzer mit vollen Rechten darauf. Der Installer legt die Tabellen selbst an. <a href="/installation.html#create-an-empty-database">So legen Sie die Datenbank an</a></p>
+
+<h2 id="web-server"><span>Webserver</span><a class="sl-anchor" href="#web-server" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Jede Seite von SLAED hat eine lesbare Adresse, etwa <code>/news/</code>. Der Webserver muss solche Adressen an <code>index.php</code> weiterleiten. Das lässt sich nicht abschalten.</p>
+<ul>
+  <li><b>Apache oder LiteSpeed.</b> Die mitgelieferten <code>.htaccess</code>-Dateien erledigen das. Der Server braucht <code>mod_rewrite</code> und <code>AllowOverride All</code>.</li>
+  <li><b>nginx.</b> Kopieren Sie den Block <code>server</code> aus <code>nginx.conf.example</code> und ändern Sie drei Zeilen.</li>
+  <li><b>Ein anderer Server.</b> IIS oder Caddy braucht eine eigene Regel. Sie leitet jeden Pfad, der keine Datei und kein Ordner ist, an <code>index.php</code> weiter.</li>
+</ul>
+<p>Die Einrichtung jedes Servers beschreibt die Seite <a href="/web-server.html">Webserver einrichten</a>.</p>
+
+<h2 id="folders-php-writes-to"><span>Ordner, in die PHP schreibt</span><a class="sl-anchor" href="#folders-php-writes-to" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Website legt Dateien in drei Ordnern des Projekts an:</p>
+<ul>
+  <li><code>config/</code> enthält die Einstellungen. Der Installer schreibt hier die Verbindung zur Datenbank hinein.</li>
+  <li><code>storage/</code> enthält den Cache, die Protokolle, die Backups und die heruntergeladenen Updates.</li>
+  <li><code>uploads/</code> enthält die Dateien, die Benutzer und Administratoren hochladen.</li>
+</ul>
+<p>Das Konto, unter dem PHP läuft, muss diese Ordner besitzen oder eine Gruppe mit ihrem Besitzer teilen. <a href="/web-server.html#permissions">So setzen Sie die Zugriffsrechte</a></p>
+
+<h2 id="what-the-installer-checks"><span>Was der Installer prüft</span><a class="sl-anchor" href="#what-the-installer-checks" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der zweite Schritt des Installers, <span class="sl-ui"><span>Server</span></span>, zeigt eine Zeile pro Prüfung:</p>
+<ul>
+  <li>Die PHP-Version mit dem Hinweis <span class="sl-ui"><span>Erforderlich: 8.4 oder neuer</span></span>.</li>
+  <li>Die fünf erforderlichen Erweiterungen sowie Zip und Zlib mit einer Warnung.</li>
+  <li>Die drei Ordner mit <span class="sl-ui"><span>Schreiben erlaubt</span></span> oder dem Grund, warum PHP dort nicht schreiben kann.</li>
+  <li>Die Adresse, unter der die Website antwortet, mit HTTP oder HTTPS.</li>
+  <li><span class="sl-ui"><span>Dokumentstamm</span></span>: <code>public/</code> oder das ganze Projekt.</li>
+</ul>
+<p>Eine fehlgeschlagene Prüfung stoppt den Installer. Bei einer Warnung geht die Installation weiter. <a href="/installation.html#server">Der Schritt Server im Detail</a></p>
+
+<h2 id="ask-your-host"><span>Fragen Sie Ihren Hoster</span><a class="sl-anchor" href="#ask-your-host" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Diese Punkte prüft der Installer nicht. Fragen Sie Ihren Hoster danach, bevor Sie einen Tarif wählen.</p>
+<div class="sl-table" data-name="Fragen Sie Ihren Hoster"><table>
+  <thead><tr><th>Was Sie erfragen</th><th>Warum</th></tr></thead>
+  <tbody>
+    <tr><td>64-Bit-PHP oder die Erweiterung sodium</td><td>Fehlt beides, installiert die Website kein Update. Siehe <a href="#suggested-extensions">Empfohlene Erweiterungen</a>.</td></tr>
+    <tr><td>OPcache eingeschaltet</td><td>Ohne OPcache kompiliert jede Seite den Code des Kerns neu. Siehe <a href="/performance.html#three-steps-first">Performance</a>.</td></tr>
+    <tr><td>Ausgehende Verbindungen über HTTPS</td><td>Die Update-Prüfung spricht mit <code>slaed.net</code>. Der Selbsttest und der Abschluss eines Updates rufen die Website selbst auf.</td></tr>
+    <tr><td><code>allow_url_fopen</code> eingeschaltet</td><td>Diese Anfragen öffnen die Adresse als PHP-Stream.</td></tr>
+    <tr><td>Cron-Jobs</td><td>Ein Cron-Job ruft den Scheduler jede Minute auf, damit das nicht die Besuche erledigen müssen. Siehe <a href="/scheduler.html#set-up-a-real-cron">Scheduler</a>.</td></tr>
+  </tbody>
+</table></div>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-house"></use></svg></span><span class="sl-card-title">Einführung</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/installation.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg></span><span class="sl-card-title">Installation</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/requirements.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

@@ -107,7 +107,7 @@
   const setTables = () => tables.forEach((box) => {
     const wide = box.scrollWidth > box.clientWidth;
     if (wide === box.hasAttribute('tabindex')) return;
-    const list = { tabindex: '0', role: 'region', 'aria-label': 'Table: ' + box.dataset.name };
+    const list = { tabindex: '0', role: 'region', 'aria-label': (document.documentElement.dataset.table || 'Table') + ': ' + box.dataset.name };
     Object.keys(list).forEach((key) => { if (wide) box.setAttribute(key, list[key]); else box.removeAttribute(key); });
   });
   if (tables.length) {

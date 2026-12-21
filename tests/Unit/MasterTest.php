@@ -241,6 +241,13 @@ final class MasterTest extends TestCase
         $this->assertSame(1, $jobs['journal'], 'The automatic pause is not one line of admin.log');
     }
 
+    # A release the owner returns is not paused again for the failures they have seen; the same sites failing after the return pause it
+    #[Test]
+    public function aReturnedReleaseCountsItsFailuresAnew(): void
+    {
+        $this->assertSame(['No release paused', 'Paused: 9.0.1'], $this->getRun()['jobs']['back']);
+    }
+
     # The module never reaches a site: modules/master is export-ignore, so git archive and tools/release.php build leave it out
     #[Test]
     public function theMasterIsNotShipped(): void

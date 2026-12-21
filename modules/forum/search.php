@@ -13,7 +13,8 @@ return static function (array $state): array {
     $cats = getForumCats();
     if (!$cats) return $rows;
     $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $state['word']).'%';
-    $cond = 'f.cid IN ('.implode(', ', $cats).') AND f.status '.(is_moder('forum') ? "!= '0'" : "> '1'").' AND';
+    $mods = getForumCats(true);
+    $cond = 'f.cid IN ('.implode(', ', $cats).") AND (f.status > '1'".($mods ? " OR (f.status = '1' AND f.cid IN (".implode(', ', $mods).'))' : '').') AND';
     $pars = ['worda' => $like, 'wordb' => $like, 'lim' => $state['lim']];
     $result = $db->getSqlQuery(
         'SELECT f.id, f.pid, f.name, f.title, f.time, f.cid, f.body, f.comments, f.counter, u.name, r.path, ur.path'

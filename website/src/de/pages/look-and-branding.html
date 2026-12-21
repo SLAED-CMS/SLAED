@@ -1,0 +1,66 @@
+<!--
+title: Aussehen und Branding
+nav: Aussehen und Branding
+head: SLAED CMS Aussehen: Logo, Name, Zeichen und Farben
+description: Das Aussehen einer Website mit SLAED CMS ohne Code ändern: Logo, Name, Favicon, Bild für soziale Netzwerke, Zeichen in der Fußzeile und Farben.
+summary: Das Logo, der Name, das Favicon, das Bild für soziale Netzwerke, die Teile des Themes und seine Farben.
+lead: Das meiste am Aussehen einer Website stellen Sie im Panel ein. Farben, Schriften und die Form der Seiten gehören zum Theme.
+icon: circle-half
+keys: Website Logo, Favicon, Website-Name, Slogan, Bild für soziale Netzwerke, og image, Zeichen Fußzeile, Theme Teile, Website Farben, Branding, Aussehen
+access: full
+-->
+<h2>Was Sie wo ändern</h2>
+<table>
+  <thead><tr><th>Was</th><th>Wo</th></tr></thead>
+  <tbody>
+    <tr><td>Das Theme der Website</td><td><ui>Preferences › General</ui>, Feld <ui as="Seiten Design">Theme</ui>. Ist <ui>Allow changing the theme?</ui> unter <a href="/users.html#registration-sign-in-and-profile">Benutzer</a> eingeschaltet und hat die Website zwei oder mehr Themes, wählt ein Benutzer eines im Profil.</td></tr>
+    <tr><td>Der Name und das Logo</td><td><ui>Site name</ui> und <ui>Site logo file</ui> in <a href="/configuration.html#general">Einstellungen › Generelle</a> oder der Teil <ui>Logo and tagline</ui> des <a href="/site-builder.html">Website-Baukastens</a>. Beide schreiben dieselben Einstellungen.</td></tr>
+    <tr><td>Die Beschreibung</td><td><ui>Description</ui> in Einstellungen › Generelle. Das Logo zeigt sie in seinem Tooltip.</td></tr>
+    <tr><td>Der Slogan</td><td>Der Teil <ui>Logo and tagline</ui>. Er steht in der Kopfzeile und in der Fußzeile.</td></tr>
+    <tr><td>Die Links der oberen Leiste, das Versionsabzeichen, das Band über der Fußzeile, die Kontakte, die Zeichen und die Seitenreiter</td><td>Der Reiter <ui>Theme</ui> des Website-Baukastens</td></tr>
+    <tr><td>Die Menüs</td><td>Der Reiter <ui>Menus</ui> des Website-Baukastens</td></tr>
+    <tr><td>Farben, Schriften und Abstände</td><td>Das Theme selbst. Siehe <a href="#colors">Farben</a>.</td></tr>
+  </tbody>
+</table>
+
+<h2>Das Logo</h2>
+<ul>
+  <li>Ein Logo ist eine Datei im Ordner <code>images/logos/</code> des Themes. Aurora bringt zwölf mit: das Zeichen und den Schriftzug von SLAED in mehreren Farben.</li>
+  <li>Laden Sie Ihre Datei per FTP oder SFTP nach <code>public/templates/aurora/images/logos/</code> hoch. Der <a href="/file-manager.html#theme-files">Datei-Manager</a> zeigt die Dateien eines Themes, nimmt dort aber keine Uploads an.</li>
+  <li>In den Einstellungen stehen GIF, PNG, JPG und SVG zur Wahl. Der Website-Baukasten bietet zusätzlich WebP.</li>
+  <li>Die Website gibt dem Bild Breite und Höhe der Datei mit, damit die Seite beim Laden des Logos nicht springt.</li>
+  <li>Die Liste zeigt die Logos des aktiven Themes. Ein eigenes Theme hat seinen eigenen Ordner <code>images/logos/</code>.</li>
+</ul>
+
+<h2>Das Favicon und das Bild für soziale Netzwerke</h2>
+<ul>
+  <li>Der Browser-Tab zeigt <code>images/favicon.svg</code> des Themes. Ohne diese Datei nennt die Website kein Symbol.</li>
+  <li>Eine in einem sozialen Netzwerk geteilte Seite zeigt ihr eigenes Bild. Eine Seite ohne eigenes Bild zeigt das Logo der Website.</li>
+  <li>Soziale Netzwerke nehmen kein SVG an. Bei einem SVG-Logo gibt die Website ihnen stattdessen <code>images/share.png</code> des Themes.</li>
+</ul>
+
+<h2>Zeichen in der Fußzeile</h2>
+<p>Der Teil <ui>Footer marks</ui> des Reiters <ui>Theme</ui> füllt eine Spalte der Fußzeile.</p>
+<ul>
+  <li><ui>Column of marks</ui> zeigt die Spalte an, und <ui>Column title</ui> benennt sie. <ui>Mark "Made in Germany"</ui> fügt dieses Zeichen hinzu.</li>
+  <li><ui>Marks</ui> fasst bis zu sechs. Ein Zeichen erhält ein <ui>Theme mark</ui> oder ein eigenes <ui>Image</ui>, eine <ui>Caption</ui> und eine <ui>Address</ui>.</li>
+  <li>Die Zeichen des Themes aurora sind PHP, MySQL / MariaDB, HTML5, CSS3, JavaScript und htmx. Jedes ist einfarbig gezeichnet und zeigt unter dem Mauszeiger seine eigenen Farben.</li>
+  <li>Die Dateien liegen in <code>images/tech/</code>: <code>php.svg</code> und <code>php-color.svg</code> und so weiter.</li>
+</ul>
+
+<h2>Farben</h2>
+<p>Das Panel ändert, was die Website sagt, nicht wie das Theme es zeichnet. Farben, Schriften und Abstände sind die Design-Token des Themes.</p>
+<ul>
+  <li>Für eigene Farben kopieren Sie aurora und ändern seine Design-Token. Siehe <a href="/design-tokens.html#change-the-look">Das Aussehen ändern</a>.</li>
+  <li>Jede Farbe von aurora hat einen hellen und einen dunklen Wert. Ein Besucher wählt mit dem Schalter in der Kopfzeile hell, dunkel oder die Systemeinstellung.</li>
+  <li>Die Kopfzeile von aurora wechselt mit der Jahreszeit. Siehe <a href="/custom-themes.html#seasons-and-sounds">Jahreszeiten und Klänge</a>.</li>
+</ul>
+<shot name="site-schemes" alt="Die Startseite einer Website, die linke Hälfte im hellen Farbschema, die rechte im dunklen">Eine Seite im hellen und im dunklen Farbschema von aurora.</shot>
+
+<h2>Weiterlesen</h2>
+<cards>
+  <card href="/site-builder.html">Menüs, Teile des Themes und Seiten.</card>
+  <card href="/configuration.html">Die Einstellungen der ganzen Website.</card>
+  <card href="/design-tokens.html">Die Farben und die Skalen von aurora.</card>
+  <card href="/accessibility.html">Was aurora für jeden Leser tut.</card>
+</cards>

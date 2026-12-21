@@ -1,0 +1,163 @@
+<!--
+title: Datei-Manager
+nav: Datei-Manager
+head: Datei-Manager von SLAED CMS: Uploads, Systemdateien, Themes
+description: Verwalten Sie die Dateien Ihrer Website mit SLAED CMS: Uploads und ihre Regeln, Systemdateien wie robots.txt und .htaccess, Theme-Dateien, Anhänge und Formate.
+summary: Uploads und ihre Regeln pro Modul, System- und Theme-Dateien, Templates für Anhänge, Formate und das Dateifenster des Editors.
+lead: Der Datei-Manager ist die zentrale Stelle für alle Dateien der Website. Hier verwalten Sie Uploads, bearbeiten System- und Theme-Dateien, legen die Upload-Regeln jedes Moduls fest und bestimmen, wie Anhänge in Texten aussehen.
+icon: folder2-open
+keys: datei-manager, dateimanager, dateien hochladen, erlaubte dateitypen, upload-limit, bilder verkleinern, vorschaubilder, thumbnails, robots.txt, htaccess, theme-dateien bearbeiten, anhänge
+access: full
+-->
+<p>Aktionen mit Dateien wirken sofort. Die Reiter <ui>Templates</ui> und <ui>Preferences</ui> speichern Sie mit einer Schaltfläche unten.</p>
+<table>
+  <thead><tr><th>Reiter</th><th>Was er enthält</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Home</ui></td><td>Die Uploads der Website, Ordner für Ordner</td></tr>
+    <tr><td><ui>System</ui></td><td>Die Dateien der Website selbst</td></tr>
+    <tr><td><ui>Theme</ui></td><td>Die Dateien eines Themes</td></tr>
+    <tr><td><ui>Templates</ui></td><td>Das HTML von Anhängen in Texten</td></tr>
+    <tr><td><ui>Preferences</ui></td><td>Die Upload-Regeln jedes Moduls</td></tr>
+  </tbody>
+</table>
+
+<h2>Mit Uploads arbeiten</h2>
+<p>Der Reiter <ui>Home</ui> sieht aus wie ein Dateimanager am Desktop: links die Ordner, daneben die Liste. Die Schaltfläche <ui>Properties</ui> öffnet rechts die Eigenschaften einer Datei. <ui>Directory</ui> unter den Reitern springt zum Ordner eines Moduls.</p>
+<shot name="file-manager" alt="Der Datei-Manager mit geöffnetem Ordner uploads/node/news: links der Ordnerbaum, daneben sieben Dateien mit Typ, Größe und Datum">Der Ordner mit den Uploads der Neuigkeiten.</shot>
+<ul>
+  <li>Der Filter findet Dateien nach Namen im geöffneten Ordner, auf allen seinen Seiten.</li>
+  <li>Ein Klick auf einen Spaltenkopf sortiert den ganzen Ordner. Ordner stehen immer zuerst.</li>
+  <li>Die Schaltfläche <ui>Unused</ui> lässt nur Dateien übrig, die kein Text, kein Kommentar, kein Avatar und keine Ressource verwendet. Dateien des letzten Tages werden nicht mitgezählt.</li>
+</ul>
+<h3>Aktionen für eine Datei</h3>
+<p>Die runde Schaltfläche <b>⋯</b> einer Datei oder die rechte Maustaste öffnet ihre Aktionen: <ui>Preview</ui>, <ui>Download</ui>, <ui>Rename</ui>, <ui>Copy</ui>, <ui>Move</ui>, <ui>Compress to ZIP</ui> und <ui>Delete</ui>. Einen Ordner können Sie nur umbenennen, verschieben oder löschen, und löschen lässt sich nur ein leerer Ordner.</p>
+<p>Markieren Sie mehrere Dateien, um sie gemeinsam zu bearbeiten. Dafür stehen außerdem <ui>Pack into one archive</ui> und <ui>Drop the marks</ui> bereit.</p>
+<note kind="warn" title="Umbenennen macht alte Links ungültig">Wenn Sie eine Datei umbenennen oder verschieben, ändern sich die Texte nicht, die auf sie verlinken. Die alte Adresse funktioniert dann nicht mehr.</note>
+<p>Ein neuer Name behält die Endung oder bekommt eine andere, die in diesem Ordner erlaubt ist. Aus <code>photo.png</code> kann <code>logo.webp</code> werden, aber nie <code>logo.php</code>.</p>
+
+<h2>Dateien hochladen</h2>
+<p>Klicken Sie auf <ui>Upload a file</ui>. Wählen Sie Dateien auf Ihrem Computer, ziehen Sie sie in den Browser oder geben Sie unter <ui>Upload a file from a link</ui> eine Adresse ein. Die Dateien werden einzeln mit Fortschrittsbalken hochgeladen, und eine abgelehnte Datei hält die übrigen nicht auf.</p>
+<ul>
+  <li>Eine Datei bekommt einen neuen Namen: das Modul, einen Bindestrich und zehn zufällige Zeichen, etwa <code>news-k3d9x0a7bq.jpg</code>.</li>
+  <li>Ein Link muss <code>http</code> oder <code>https</code> nutzen und auf eine öffentliche Adresse zeigen. Lokale und private Adressen werden abgelehnt, auch nach einer Weiterleitung.</li>
+  <li>Eine heruntergeladene Datei wird genauso geprüft wie eine von Ihrem Computer.</li>
+</ul>
+
+<h2>Upload-Regeln</h2>
+<p>Jeder Ordner folgt der Regel seines Moduls unter <ui>Preferences</ui>: Der erste Teil des Pfads ist der Name der Regel. <code>uploads/forum</code> folgt der Regel des Forums, <code>uploads/all</code> der Regel <b>Alle</b>.</p>
+<table>
+  <thead><tr><th>Einstellung</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Upload by users</ui>, <ui>Upload by guests</ui></td><td>Wer aus dem Editor hochladen darf</td></tr>
+    <tr><td><ui>Allowed file formats</ui></td><td>Die erlaubten Formate</td></tr>
+    <tr><td><ui>Size of one file</ui></td><td>Die Grenze für eine Datei in MB, etwa <code>0.5</code></td></tr>
+    <tr><td><ui>Maximum image width</ui> und Höhe</td><td>Die Größe, auf die ein Bild verkleinert wird, nach der Installation 4096 × 4096</td></tr>
+    <tr><td><ui>Files per upload</ui></td><td>Wie viele Dateien auf einmal</td></tr>
+    <tr><td><ui>Directory quota</ui></td><td>Die Gesamtgröße des Ordners in MB</td></tr>
+    <tr><td><ui>Thumbnail width</ui></td><td>Die Breite eines Vorschaubildes, nach der Installation 320</td></tr>
+    <tr><td><ui>Files in the editor window: moderator</ui>, Benutzer, Gast</td><td>Wie viele Dateien das Editorfenster auflistet, 0 für alle</td></tr>
+  </tbody>
+</table>
+<p>Nach der Installation nimmt ein Inhaltstyp Dateien bis 25 MB an, 10 auf einmal und 1 GB in seinem Ordner. Für das Forum, private Nachrichten, Umfragen und das Profil gelten 5 MB, 5 auf einmal und 512 MB.</p>
+<p>Das Kontingent begrenzt, was Besucher ansammeln. Uploads im Panel begrenzt es nicht.</p>
+<note kind="danger" title="Uploads durch Gäste">Wenn Gäste hochladen dürfen, erlauben Sie nur sichere Formate und halten Sie die Größen knapp.</note>
+<h3>Große Bilder</h3>
+<p>Ein Bild, das die Grenzen überschreitet, wird nicht abgelehnt. Es wird passend verkleinert und kleiner gespeichert.</p>
+<ul>
+  <li>Die Proportionen bleiben, und nichts wird abgeschnitten: 6000 × 3000 wird innerhalb von 4096 × 4096 zu 4096 × 2048.</li>
+  <li>Das Format bleibt. JPEG und WebP werden mit Qualität 85 gespeichert, AVIF mit 60, PNG verlustfrei.</li>
+  <li>Die Drehung eines Handyfotos wird auf das Bild selbst angewendet.</li>
+  <li>Die Metadaten werden entfernt, samt Aufnahmeort und Kamera. Nur das Farbprofil eines JPEG bleibt erhalten.</li>
+  <li>Ein Bild innerhalb der Grenzen bleibt Byte für Byte unverändert.</li>
+</ul>
+<p>Eine Animation, die die Grenzen überschreitet, wird abgelehnt, denn von ihr bliebe nur ein Einzelbild übrig. Ein sehr großes Foto braucht unter Umständen mehr Speicher, als PHP zur Verfügung hat: Ein Foto mit 24 Megapixeln braucht etwa 153 MB.</p>
+
+<h2>Formate</h2>
+<p>SLAED CMS kennt 21 Formate:</p>
+<table>
+  <thead><tr><th>Gruppe</th><th>Formate</th></tr></thead>
+  <tbody>
+    <tr><td>Bilder</td><td>avif, gif, jpeg, jpg, png, webp</td></tr>
+    <tr><td>Audio</td><td>flac, m4a, mp3, oga, ogg, opus, wav</td></tr>
+    <tr><td>Video</td><td>mp4, webm</td></tr>
+    <tr><td>Dokumente</td><td>pdf</td></tr>
+    <tr><td>Archive</td><td>7z, gz, rar, tar, zip</td></tr>
+  </tbody>
+</table>
+<p>Nach der Installation erlauben die Inhaltstypen alle davon. Das Forum, private Nachrichten, Umfragen und das Profil erlauben Bilder und die Archive rar und zip.</p>
+<h3>Der Typ ergibt sich aus dem Inhalt</h3>
+<p>Der Name einer Datei und der Typ, den der Browser sendet, entscheiden nichts. Die Website liest den Inhalt, mit der PHP-Erweiterung <code>fileinfo</code> oder mit einem eigenen Leser für jedes Format. Eine Datei, die nicht ist, was ihre Endung verspricht, wird abgelehnt.</p>
+<table>
+  <thead><tr><th>Meldung</th><th>Ursache</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Invalid file format!</ui></td><td>Die Datei: Ihr Inhalt passt nicht zum Namen, oder das Format ist in diesem Ordner nicht erlaubt.</td></tr>
+    <tr><td><ui>This file type cannot be processed on the server at the moment!</ui></td><td>Dem Server fehlt ein Bestandteil. Eine andere Datei hilft nicht.</td></tr>
+    <tr><td><ui>The uploaded image exceeds the allowed size!</ui></td><td>Eine große Animation, zu wenig Speicher oder ein Format, das der Server lesen, aber nicht schreiben kann.</td></tr>
+    <tr><td><ui>The uploaded file is too large!</ui></td><td>Die Datei überschreitet <ui>Size of one file</ui> oder das Upload-Limit von PHP.</td></tr>
+  </tbody>
+</table>
+<p>GD ist für Bilder nötig, cURL für Uploads per Link. <code>fileinfo</code>, <code>zip</code> und <code>zlib</code> werden empfohlen. Ein fehlender Bestandteil wird in <code>storage/logs/error_file.log</code> protokolliert.</p>
+
+<h2>Systemdateien</h2>
+<p>Der Reiter <ui>System</ui> öffnet den Ordner der Website. Links über dem Baum öffnen die drei Dateien, die am häufigsten bearbeitet werden:</p>
+<table>
+  <thead><tr><th>Datei</th><th>Was sie tut</th></tr></thead>
+  <tbody>
+    <tr><td><code>public/robots.txt</code></td><td>Regeln für Suchroboter. <ui>Standard</ui> setzt die Standardregeln ein.</td></tr>
+    <tr><td><code>public/.htaccess</code></td><td>Regeln für Apache und LiteSpeed: Adressen, Komprimierung, Cache</td></tr>
+    <tr><td><code>config/header.php</code></td><td>Code im <code>&lt;head&gt;</code> jeder Seite der Website, etwa ein Verifizierungs-Tag</td></tr>
+  </tbody>
+</table>
+<p>Eine Textdatei bis 2 MB öffnet sich direkt in der Liste in einem Code-Editor. Beim Speichern prüft die Website, ob seit dem Öffnen jemand die Datei geändert hat. Wenn ja, wird nichts geschrieben, sodass Sie nie eine fremde Änderung überschreiben.</p>
+<note kind="danger" title="config/header.php läuft auf jeder Seite">Ein Fehler darin legt die ganze Website mit HTTP 500 lahm. Bearbeiten Sie die Datei nur, wenn Sie PHP beherrschen.</note>
+<sample lang="php">echo '<meta name="google-site-verification" content="0123456789">';</sample>
+<p><code>.git/</code>, <code>.env</code> und <code>storage/sessions/</code> sind für jede Aktion gesperrt. Protokolle lassen sich lesen und löschen, aber nicht bearbeiten. Jede Änderung wird in <code>storage/logs/file.log</code> protokolliert.</p>
+<h3>Nginx</h3>
+<p>Nginx liest keine <code>.htaccess</code>. Tragen Sie die Fehlerseiten in den Block <code>server</code> seiner Konfiguration ein. Die mitgelieferte <code>nginx.conf.example</code> enthält sie bereits:</p>
+<sample lang="nginx">fastcgi_intercept_errors off;
+error_page 400 401 402 403 404 500 503 /index.php?error=$status;
+error_page 502 504 /error.html;</sample>
+
+<h2>Theme-Dateien</h2>
+<p>Der Reiter <ui>Theme</ui> öffnet den Ordner eines Themes, das Sie oben unter <ui as="Seiten Design">Theme</ui> wählen. Hier können Sie Dateien nur ansehen, herunterladen und bearbeiten. Ein Template wird nach dem Speichern automatisch neu erstellt.</p>
+<note kind="warn" title="Updates ersetzen admin und aurora">Ein Update ersetzt die Dateien der Themes <code>admin</code> und <code>aurora</code>. Legen Sie Ihr eigenes Design als separates Theme an, dann bleibt es erhalten. <a href="/custom-themes.html">Eigene Themes</a></note>
+<p>Wenn Sie eine CSS- oder JS-Datei eines Themes ändern, speichern Sie danach eine beliebige Einstellung im Panel. Die Adresse der Datei bekommt dann ihre neue Version, und Besucher laden die neue Datei.</p>
+
+<h2>Templates für Anhänge</h2>
+<p>Der Reiter <ui>Templates</ui> legt das HTML jedes Anhangformats in einem Text fest. Die Liste folgt <ui>Attachment formats that have an output template</ui> unter <ui>Preferences</ui>. Der letzte Block, die volle Größe, bestimmt, wie ein in voller Größe eingefügtes Bild erscheint.</p>
+<table>
+  <thead><tr><th>Variable</th><th>Wird zu</th></tr></thead>
+  <tbody>
+    <tr><td><code>[src]</code></td><td>Die Adresse der Datei</td></tr>
+    <tr><td><code>[tsrc]</code></td><td>Die Adresse des Vorschaubildes</td></tr>
+    <tr><td><code>[width]</code>, <code>[height]</code></td><td>Die Größe des Bildes oder des eingebetteten Inhalts</td></tr>
+    <tr><td><code>[twidth]</code></td><td>Die Breite des Vorschaubildes</td></tr>
+    <tr><td><code>[theight]</code></td><td>Die Höhe des Vorschaubildes</td></tr>
+    <tr><td><code>[align]</code></td><td>left, right oder center</td></tr>
+    <tr><td><code>[title]</code></td><td>Die Beschreibung der Datei</td></tr>
+    <tr><td><code>[rel]</code></td><td>Die Bildgruppe einer Galerie</td></tr>
+  </tbody>
+</table>
+<p>Das Template eines JPEG nach der Installation:</p>
+<sample lang="html"><a rel="[rel]" title="[title]" href="[src]" class="sl-attach sl-attach-[align]"><img src="[tsrc]" style="max-width:[twidth]px" alt="[title]" loading="lazy"></a></sample>
+
+<h2>Das Dateifenster des Editors</h2>
+<p>Die Dateischaltfläche des Editors öffnet ein Fenster mit vier Teilen: <ui>Upload to the server</ui>, <ui>Image link</ui>, <ui>Embed into the text</ui> und <ui>My files</ui>. Ein Teil, der nicht erlaubt ist, erscheint abgeblendet mit einem Schloss und nennt den Grund.</p>
+<ul>
+  <li>Mitglieder und Gäste sehen unter <ui>My files</ui> nur ihre eigenen Dateien. Der Moderator des Moduls sieht alle.</li>
+  <li>Das Fenster zeigt die letzten 6 Dateien. <ui>Open the whole catalogue</ui> zeigt alle.</li>
+  <li><ui>Embed into the text</ui> fügt ein Bild bis 64 KB direkt in den Text ein. Das funktioniert in Haupttexten und Nachrichten, nicht in kurzen Einleitungen, Signaturen oder Blöcken.</li>
+</ul>
+
+<h2>Maus und Tastatur</h2>
+<table>
+  <thead><tr><th>Taste</th><th>Aktion</th></tr></thead>
+  <tbody>
+    <tr><td>Rechte Maustaste</td><td>Die Aktionen einer Datei, am Mauszeiger</td></tr>
+    <tr><td><kbd>Strg</kbd> + Klick, <kbd>Umschalt</kbd> + Klick</td><td>Eine Datei markieren, einen Bereich markieren</td></tr>
+    <tr><td>Pfeiltasten, <kbd>Pos1</kbd>, <kbd>Ende</kbd></td><td>Zwischen Dateien wechseln</td></tr>
+    <tr><td><kbd>Leertaste</kbd></td><td>Eine Datei markieren</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Einen Ordner öffnen oder im Editorfenster eine Datei einfügen</td></tr>
+    <tr><td>Ziehen und Ablegen</td><td>Eine Datei vom Desktop wird hochgeladen, eine auf einen Ordner gezogene Datei wird verschoben</td></tr>
+  </tbody>
+</table>

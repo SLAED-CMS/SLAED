@@ -30,6 +30,7 @@ function contact(): void {
         }
         $result = $db->getSqlQuery('SELECT id, name, title FROM '.PREFIX_DB.'_admins WHERE smail = \'1\' '.$wlang.' ORDER BY id', $params);
         if ($db->getSqlRowCount($result) > 0) {
+            $asend[] = ['value_attr' => '', 'label_text' => (string)$conf['sitename'], 'is_selected' => true];
             while ([$id, $aname, $atitle] = $db->getSqlRow($result)) {
                 $aname = substr($aname, 0, 25);
                 $atitle = substr($atitle, 0, 50);

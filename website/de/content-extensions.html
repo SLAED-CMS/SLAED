@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS Support-Desk, RSS-Import und Veranstaltungen</title>
+<meta name="description" content="Drei Erweiterungen geben einem Inhaltstyp von SLAED CMS eigenes Verhalten: einen privaten Support-Desk, Beiträge aus RSS- oder Atom-Feeds, Veranstaltungen.">
+<link rel="canonical" href="https://slaed.de/content-extensions.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/content-extensions.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/content-extensions.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/content-extensions.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Erweiterungen der Inhaltstypen">
+<meta property="og:description" content="Drei Erweiterungen geben einem Inhaltstyp von SLAED CMS eigenes Verhalten: einen privaten Support-Desk, Beiträge aus RSS- oder Atom-Feeds, Veranstaltungen.">
+<meta property="og:url" content="https://slaed.de/content-extensions.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-content.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Inhalte">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Erweiterungen der Inhaltstypen","image":"https://slaed.de/assets/img/social-content.jpg","description":"Drei Erweiterungen geben einem Inhaltstyp von SLAED CMS eigenes Verhalten: einen privaten Support-Desk, Beiträge aus RSS- oder Atom-Feeds, Veranstaltungen.","url":"https://slaed.de/content-extensions.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Inhalte","item":"https://slaed.de/content.html"},{"@type":"ListItem","position":3,"name":"Erweiterungen"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/content-extensions.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Inhalte</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html" aria-current="page">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/content-extensions.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li><a href="/content.html">Inhalte</a></li>
+            <li aria-current="page">Erweiterungen</li>
+          </ol>
+        </nav>
+        <h1>Erweiterungen der Inhaltstypen</h1>
+        <p class="sl-lead">Eine Erweiterung gibt einem Inhaltstyp, was Einstellungen und Felder nicht leisten. SLAED CMS hat drei davon, und die vorgefertigten Typen help, content und events nutzen sie.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Inhalte</span></li>
+          <li><span class="sl-pill">4 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="4">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 04</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#three-extensions" data-part="1">Drei Erweiterungen</a>
+            </li>
+            <li><a href="#support-desk" data-part="2">Support-Desk</a>
+              <ol>
+                <li><a href="#who-sees-what" data-part="2">Wer was sieht</a></li>
+                <li><a href="#states-and-priorities" data-part="2">Status und Prioritäten</a></li>
+                <li><a href="#work-with-requests" data-part="2">Mit Anfragen arbeiten</a></li>
+                <li><a href="#mail" data-part="2">E-Mails</a></li>
+                <li><a href="#rules-of-a-desk" data-part="2">Regeln eines Desks</a></li>
+              </ol>
+            </li>
+            <li><a href="#outside-sources" data-part="3">Externe Quellen</a>
+              <ol>
+                <li><a href="#the-source-of-a-material" data-part="3">Die Quelle eines Beitrags</a></li>
+                <li><a href="#checks" data-part="3">Prüfungen</a></li>
+              </ol>
+            </li>
+            <li><a href="#events" data-part="4">Veranstaltungen</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="three-extensions"><span>Drei Erweiterungen</span><a class="sl-anchor" href="#three-extensions" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Drei Erweiterungen"><table>
+  <thead><tr><th>Erweiterung</th><th>Bietet</th><th>Vorgefertigter Typ</th></tr></thead>
+  <tbody>
+    <tr><td><code>support</code></td><td>Einen privaten Desk für Anfragen mit Status, Priorität und zuständiger Person</td><td><code>help</code></td></tr>
+    <tr><td><code>sync</code></td><td>Den Text eines Beitrags, gelesen aus einem RSS- oder Atom-Feed</td><td><code>content</code></td></tr>
+    <tr><td><code>event</code></td><td>Beginn, Ende und Ort, mit den kommenden Veranstaltungen zuerst und einem Archiv</td><td><code>events</code></td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Ein Typ erhält seine Erweiterung im Feld <span class="sl-ui"><span>Erweiterung</span></span> des Reiters <span class="sl-ui"><span>Generelle</span></span>. Das Feld enthält den Schlüssel oder bleibt leer.</li>
+  <li>Die Erweiterung lässt sich nur ändern, solange der Typ ausgeschaltet ist und keine Beiträge hat.</li>
+  <li>Ein Typ mit Erweiterung hat keine schnelle Bearbeitung auf der Website.</li>
+  <li>Jede Erweiterung verlangt bestimmte Einstellungen ihres Typs. Ein Speichern, das sie verletzt, wird abgelehnt und nennt die Einstellung.</li>
+  <li>Die Liste der Erweiterungen ist im Kern festgelegt. <a href="/content-types.html#extensions">Inhaltstypen für Entwickler</a></li>
+</ul>
+
+<h2 id="support-desk"><span>Support-Desk</span><a class="sl-anchor" href="#support-desk" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Ein Typ mit <code>support</code> ist ein geschlossener Desk für Anfragen. Eine Anfrage ist ein Beitrag, die Antworten sind Kommentare, und die Kategorien sind Abteilungen.</p>
+<h3 id="who-sees-what"><span>Wer was sieht</span><a class="sl-anchor" href="#who-sees-what" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li>Ein Mitglied sieht nur seine eigenen Anfragen. Ein Moderator des Typs sieht alle.</li>
+  <li>Ein Gast wird abgewiesen, und keine Seite des Desks gelangt zu Suchmaschinen.</li>
+  <li>Der Benutzerbereich eines Mitglieds verlinkt auf jeden eingeschalteten Desk.</li>
+</ul>
+<h3 id="states-and-priorities"><span>Status und Prioritäten</span><a class="sl-anchor" href="#states-and-priorities" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<div class="sl-table" data-name="Status und Prioritäten"><table>
+  <thead><tr><th>Auf der Website</th><th>Im Panel</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Wartet auf den Support</span></span></td><td><span class="sl-ui"><span>Wartet</span></span></td><td>Eine neue Anfrage, oder der Autor hat zuletzt geschrieben</td></tr>
+    <tr><td><span class="sl-ui"><span>Wartet auf den Autor</span></span></td><td><span class="sl-ui"><span>Beantwortet</span></span></td><td>Der Support hat zuletzt geschrieben</td></tr>
+    <tr><td><span class="sl-ui"><span>Geschlossen</span></span></td><td><span class="sl-ui"><span>Geschlossen</span></span></td><td>Die Anfrage ist erledigt und nimmt keine Antworten an</td></tr>
+  </tbody>
+</table></div>
+<p>Die Priorität ist <span class="sl-ui"><span>Niedrig</span></span>, <span class="sl-ui"><span>Normal</span></span>, <span class="sl-ui"><span>Hoch</span></span> oder <span class="sl-ui"><span>Dringend</span></span>. Eine neue Anfrage beginnt mit <span class="sl-ui"><span>Normal</span></span> und ohne zuständige Person.</p>
+<h3 id="work-with-requests"><span>Mit Anfragen arbeiten</span><a class="sl-anchor" href="#work-with-requests" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li>Die Liste des Typs im Panel ist die Warteschlange. Die dringendste Anfrage steht oben, danach die, die am längsten wartet.</li>
+  <li>Auf der <span class="sl-ui"><span>Arbeitskarte der Anfrage</span></span> stellen Sie das Feld <span class="sl-ui"><span>Zuständig</span></span>, den Status und die Priorität ein. Zuständig sein kann ein Administrator mit vollem Zugriff oder mit dem Recht für den Typ.</li>
+  <li>Der Autor schließt eine Anfrage auf ihrer Seite mit <span class="sl-ui"><span>Schließen</span></span> und öffnet sie mit <span class="sl-ui"><span>Wieder öffnen</span></span> wieder.</li>
+  <li>Die Glocke des Panels zählt die Anfragen, die auf den Support warten. <a href="/admin-guide.html#the-bell-and-the-queues">Die Glocke und die Warteschlangen</a></li>
+</ul>
+<h3 id="mail"><span>E-Mails</span><a class="sl-anchor" href="#mail" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Der Desk des vorgefertigten Typs <code>help</code> verschickt eigene E-Mails. Eine E-Mail enthält den Titel der Anfrage und einen Link darauf, nie die Antwort selbst.</p>
+<div class="sl-table" data-name="E-Mails"><table>
+  <thead><tr><th>Ereignis</th><th>E-Mail geht an</th></tr></thead>
+  <tbody>
+    <tr><td>Eine neue Anfrage</td><td>Jeden Administrator mit vollem Zugriff oder mit dem Recht für den Typ</td></tr>
+    <tr><td>Eine Antwort des Autors</td><td>Die zuständige Person. Solange niemand zuständig ist oder die zuständige Person keine E-Mails erhält: jeden solchen Administrator.</td></tr>
+    <tr><td>Eine Antwort des Supports</td><td>Den Autor</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Auch über diese E-Mails entscheiden Konto und Sprache eines Administrators, wie unter <a href="/content.html#notices">Benachrichtigungen</a> beschrieben. Hier zählt die Sprache der Anfrage.</li>
+  <li>Niemand erhält eine E-Mail über seine eigene Aktion. Eine Änderung der Arbeitskarte verschickt keine E-Mail.</li>
+</ul>
+<h3 id="rules-of-a-desk"><span>Regeln eines Desks</span><a class="sl-anchor" href="#rules-of-a-desk" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><span class="sl-ui"><span>Kategorien</span></span>, <span class="sl-ui"><span>Kommentare</span></span> und <span class="sl-ui"><span>Öffentliche Einreichung</span></span> sind eingeschaltet, jede andere Funktion ist aus.</li>
+  <li>Alle vier Integrationen sind aus, und keine Ressourcenrolle ist aktiv.</li>
+  <li><span class="sl-ui"><span>Wer einreichen darf</span></span> steht auf <span class="sl-ui"><span>Benutzer</span></span> oder auf ausgewählten Gruppen, nie auf <span class="sl-ui"><span>Alle</span></span>.</li>
+  <li>Der Darstellungsmodus ist <code>support</code>, und nur ein Desk nimmt ihn an.</li>
+  <li>Ein neuer Desk entsteht aus dem Profil <code>help</code>, als Klon oder aus dem Export eines Desks.</li>
+</ul>
+
+<h2 id="outside-sources"><span>Externe Quellen</span><a class="sl-anchor" href="#outside-sources" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Ein Typ mit <code>sync</code> übernimmt den Text jedes Beitrags aus einem RSS- oder Atom-Feed. Die Quelle eines Beitrags legt ein Moderator fest, deshalb bleibt <span class="sl-ui"><span>Öffentliche Einreichung</span></span> aus.</p>
+<h3 id="the-source-of-a-material"><span>Die Quelle eines Beitrags</span><a class="sl-anchor" href="#the-source-of-a-material" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li>Das Formular eines Beitrags im Panel hat statt des Textes die Felder <span class="sl-ui"><span>Quelle des Textes (RSS oder Atom)</span></span> und <span class="sl-ui"><span>Prüfintervall, Sekunden</span></span>.</li>
+  <li>Der Zeitraum liegt zwischen 300 Sekunden und einem Jahr, 31536000 Sekunden. 0 bedeutet: nur Prüfungen von Hand.</li>
+  <li>Der Text besteht aus den Einträgen des Feeds, jeder mit Titel, Datum, Link und reinem Text.</li>
+  <li>Ein Feed liefert höchstens so viele Einträge, wie <span class="sl-ui"><span>Maximale Anzahl als Standard</span></span> der <a href="/rss.html#preferences">RSS-Kanäle</a> angibt, nach der Installation 50.</li>
+  <li>Die Adresse durchläuft die Prüfungen eines externen Kanals. Sie führt zu einem öffentlichen Server, und der Feed kommt innerhalb von 2 MB, 10 Sekunden und 3 Weiterleitungen.</li>
+  <li>Besucher sehen nie die Adresse der Quelle oder ihre Fehler.</li>
+</ul>
+<h3 id="checks"><span>Prüfungen</span><a class="sl-anchor" href="#checks" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li>Der Scheduler-Job <code>nodesync</code> prüft fällige Quellen alle 5 Minuten, 10 pro Durchlauf. <a href="/scheduler.html">Scheduler</a></li>
+  <li><span class="sl-ui"><span>Quelle jetzt prüfen</span></span> auf der Bearbeitungsseite eines Beitrags prüft seine Quelle sofort.</li>
+  <li>Die Website fragt den Feed, ob er sich seit der letzten Antwort geändert hat. Ein unveränderter Feed lässt den Beitrag, wie er war.</li>
+  <li>Eine fehlgeschlagene Prüfung behält den alten Text. Der nächste Versuch wartet 5 Minuten und nach jedem Fehler doppelt so lange, bis zu einem Tag.</li>
+  <li>Dieselbe Seite zeigt <span class="sl-ui"><span>Nächste Prüfung</span></span>, <span class="sl-ui"><span>Letzte Prüfung</span></span>, <span class="sl-ui"><span>Letzte Änderung des Textes</span></span>, <span class="sl-ui"><span>Fehler in Folge</span></span> und den letzten <span class="sl-ui"><span>Fehler</span></span>.</li>
+  <li>Ein Besuch der Website liest nie eine Quelle. Das tun nur der Job und die Schaltfläche.</li>
+</ul>
+
+<h2 id="events"><span>Veranstaltungen</span><a class="sl-anchor" href="#events" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Ein Typ mit <code>event</code> listet Veranstaltungen. Das Formular jeder Veranstaltung hat <span class="sl-ui"><span>Beginn</span></span>, <span class="sl-ui"><span>Ende</span></span> und <span class="sl-ui"><span>Ort</span></span>.</p>
+<ul>
+  <li>Der Beginn ist ein Datum mit Uhrzeit. Das Ende darf leer bleiben und liegt, wenn angegeben, nach dem Beginn.</li>
+  <li>Der Ort fasst bis zu 255 Zeichen.</li>
+  <li>Die Liste zeigt die kommenden Veranstaltungen, die nächste zuerst, gruppiert nach dem Monat des Beginns.</li>
+  <li>Eine Veranstaltung gilt bis zu ihrem Ende als kommend. Eine ohne Ende gilt bis zum Ende ihres ersten Tages.</li>
+  <li><span class="sl-ui"><span>Archiv</span></span> im Kopf der Liste zeigt die vergangenen Veranstaltungen, die jüngste zuerst. Es ersetzt Sortierung und Richtung.</li>
+  <li>Im Theme aurora zeigt die Karte das Datum des Beginns, den Zeitraum und den Ort. Eine vergangene Veranstaltung trägt das Zeichen des Archivs.</li>
+  <li>Blöcke und RSS übernehmen Veranstaltungen wie andere Beiträge, auch vergangene.</li>
+  <li>Der Darstellungsmodus <code>event</code> gehört allein zu dieser Erweiterung.</li>
+</ul>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/ready-types.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-stack"></use></svg></span><span class="sl-card-title">Vorgefertigte Typen</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/writing.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-markdown"></use></svg></span><span class="sl-card-title">Schreiben</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/content-extensions.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

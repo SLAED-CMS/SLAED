@@ -1895,7 +1895,7 @@ function setHead(array $seo = []): void {
                     $out = explode('|', $val);
                     if ($out[0] != '0' && $out[1] != '0' && $out[2] == '1') $strlink .= $tpl->getHtmlFrag('head-link', [
                         'rel' => 'alternate',
-                        'href' => $out[1],
+                        'href' => preg_match('#^https?://#i', $out[1]) ? $out[1] : $conf['homeurl'].'/'.$out[1],
                         'type' => 'application/rss+xml',
                         'title' => $out[0],
                     ]);
@@ -3920,7 +3920,7 @@ function updateNewsletter(): array {
     $id = intval($camp['id']);
     $data = getMailAudience((string)$camp['audit'], (string)$camp['apar']);
     if (!$data) {
-        $note = 'the audience of this mailing can no longer be resolved';
+        $note = Mail::STOPS['gone'];
         $db->getSqlQuery('UPDATE '.PREFIX_DB.'_newsletter SET status = 7, note = :note WHERE id = :id', ['note' => $note, 'id' => $id]);
         return ['status' => 'failed', 'message' => 'Newsletter '.$id.': '.$note];
     }
@@ -4454,6 +4454,7 @@ function getAdminBlockLinks(): array {
 }
 
 # The sections this administrator may open, by key: panel modules for a super administrator, site modules with an admin part, the Node types they moderate
+# A panel module that is switched off is left out of every menu and still opens by its address; the section of the modules is never left out
 function getAdminSectionList(): array {
     global $conf, $afile;
     static $rows = null;
@@ -4462,7 +4463,7 @@ function getAdminSectionList(): array {
     if (!isAdmin()) return $rows;
     foreach ([0, 1] as $typ) {
         foreach ($conf['modules'] as $key => $mod) {
-            if (($mod['type'] ?? 1) != $typ) continue;
+            if (($mod['type'] ?? 1) != $typ || ($typ === 0 && empty($mod['active']) && $key !== 'modules')) continue;
             if (($typ === 0) ? !isAdmin(true) : (!is_admin_modul($key) || !is_file(BASE_DIR.'/modules/'.$key.'/admin/index.php'))) continue;
             $rows[$key] = ['key' => $key, 'is_panel' => $typ === 0, 'href' => HOME_PATH.$afile.'.php?name='.$key,
                 'icon' => preg_match('/^[a-z0-9-]+$/', $mod['icon'] ?? '') ? $mod['icon'] : 'puzzle'];
@@ -4677,31 +4678,40 @@ function getForumTopicState(int $status, string $time, string $ltime, int $comme
 }
 
 # Ids of the forum categories the visitor may list and read, the recycle one for the forum moderator only; empty when the module is closed to the visitor
-function getForumCats(): array {
+# With $mods, those of them the visitor moderates: every one for a moderator of the forum, else the ones whose right to moderate names a group of the visitor
+function getForumCats(bool $mods = false): array {
     global $db, $conf;
     static $memo = null;
-    if ($memo !== null) return $memo;
-    $memo = [];
+    if ($memo !== null) return $memo[intval($mods)];
+    $memo = [[], []];
     $mod = is_moder('forum');
     $view = intval($conf['modules']['forum']['view'] ?? 0);
     $open = !empty($conf['modules']['forum']['active']) && ($view === 0 || ($view === 1 && isModGroup('forum')));
-    if (!$mod && !$open) return $memo;
+    if (!$mod && !$open) return [];
     $rid = intval($conf['forum']['recycle'] ?? 0);
     $rows = [];
-    $result = $db->getSqlQuery('SELECT id, pview, pread FROM '.PREFIX_DB.'_categories WHERE modul = :mod', ['mod' => 'forum']);
-    while ([$cid, $pview, $pread] = $db->getSqlRow($result)) $rows[] = [intval($cid), (string)$pview, (string)$pread];
-    foreach ($rows as [$cid, $pview, $pread]) if ($mod || ($cid !== $rid && is_acess($pview) && is_acess($pread))) $memo[] = $cid;
-    return $memo;
+    $result = $db->getSqlQuery('SELECT id, pview, pread, pmod FROM '.PREFIX_DB.'_categories WHERE modul = :mod', ['mod' => 'forum']);
+    while ([$cid, $pview, $pread, $pmod] = $db->getSqlRow($result)) $rows[] = [intval($cid), (string)$pview, (string)$pread, (string)$pmod];
+    $own = !$mod && !is_moder((string)($conf['name'] ?? ''));
+    $seen = [];
+    foreach ($rows as [$cid, $pview, $pread, $pmod]) {
+        if (!$mod && ($cid === $rid || !is_acess($pview) || !is_acess($pread))) continue;
+        $memo[0][] = $cid;
+        if ($mod || ($own && ($seen[$pmod] ??= is_acess($pmod)))) $memo[1][] = $cid;
+    }
+    return $memo[intval($mods)];
 }
 
 # Recent root forum topics of the categories the visitor may read, for the blocks and teasers; the columns end with the paths of the topic, its author and its last poster
+# A held, closed or future topic is listed only in a category the visitor moderates
 function getForumTopics(string $cols, string $bclos, int $limit): mixed {
     global $db;
     $cols = preg_match('/^[a-z]+(?:, [a-z]+)*$/D', $cols) ? $cols : 'id';
     $cats = array_diff(getForumCats(), array_map('intval', preg_split('/\s*,\s*/', trim($bclos), -1, PREG_SPLIT_NO_EMPTY) ?: []));
     $where = 'cid IN ('.($cats ? implode(', ', $cats) : '0').') AND';
     $limit = max(1, $limit);
-    $vis = is_moder('forum') ? '' : "AND time <= now() AND status > '1'";
+    $mods = getForumCats(true);
+    $vis = "AND ((time <= now() AND status > '1')".($mods ? ' OR cid IN ('.implode(', ', $mods).')' : '').')';
     $sub = static fn(string $kind, string $col, string $as): string => '(SELECT r.path FROM '.PREFIX_DB.'_routes AS r WHERE r.kind = \''.$kind.'\' AND r.oid = f.'.$col
         .' AND r.cur = 1) AS '.$as;
     $path = $sub('topic', 'id', 'path').', '.$sub('user', 'uid', 'upath').', '.$sub('user', 'luid', 'lpath');
@@ -5741,8 +5751,10 @@ function getLoginLog(array $filt, int $page, int $num): array {
 }
 
 # Check whether the visitor holds an access right; the moderator check is asked with the module name itself, never with isset() of it
+# One list of groups is asked of the database once a request, as a page of sections repeats the same right for every row
 function is_acess(string $ids): bool {
  global $db, $user, $conf;
+    static $memo = [];
     if ($ids) {
         $id = explode('|', $ids);
         if (is_moder((string)($conf['name'] ?? ''))) {
@@ -5750,7 +5762,8 @@ function is_acess(string $ids): bool {
         } elseif (is_user() && $id[1]) {
             $uid = intval($user[0]);
             $mid = array_values(array_filter(array_map('intval', explode(',', (string)$id[1])), static fn($v) => $v > 0));
-            if ($mid) {
+            $key = $uid.':'.implode(',', $mid);
+            if ($mid && !isset($memo[$key])) {
                 $pp = [];
                 $pm = ['uid' => $uid];
                 foreach ($mid as $k => $gid) {
@@ -5761,11 +5774,10 @@ function is_acess(string $ids): bool {
                 $sql = 'SELECT COUNT(u.id) FROM '.PREFIX_DB.'_users AS u'
                     .' LEFT JOIN '.PREFIX_DB.'_groups AS g ON ((g.extra = 1 AND u.grp = g.id) OR (g.extra != 1 AND u.points > 0 AND u.points >= g.points))'
                     .' WHERE u.id = :uid AND g.id IN ('.implode(', ', $pp).')';
-                [$uid] = $db->getSqlRow($db->getSqlQuery($sql, $pm));
-            } else {
-                $uid = 0;
+                [$num] = $db->getSqlRow($db->getSqlQuery($sql, $pm));
+                $memo[$key] = intval($num) > 0;
             }
-            $isa = ($uid) ? true : false;
+            $isa = $mid && $memo[$key];
         } elseif (is_user() && !$id[1]) {
             $isa = (1 >= $id[0]) ? true : false;
         } else {
@@ -6149,7 +6161,7 @@ function getRatingService(): Rating {
     if ($rate !== null) return $rate;
     $maps = [
         'account' => ['_users', 'votes', 'tvotes', 'id', '', ''],
-        'forum' => ['_forum', 'ratings', 'score', 'uid', " AND pid = '0'", " AND time <= NOW() AND status > '1'"],
+        'forum' => ['_forum', 'ratings', 'score', 'uid', " AND pid = '0'", ", cid, (time <= NOW() AND status > '1') AS live"],
     ];
     $actor = ['uid' => is_user() ? intval(substr($user[0], 0, 11)) : 0, 'ip' => getIp(), 'aid' => isAdmin() ? intval(substr($admin[0], 0, 11)) : 0, 'super' => isAdmin(true)];
     $moder = is_moder('forum') === 1;
@@ -6170,10 +6182,10 @@ function getRatingService(): Rating {
     $read = static function (string $scope, int $id, array $actor, bool $lock) use ($db, $maps, $moder, $node): ?array {
         if (str_starts_with($scope, 'node.')) return $node($scope, $id, $lock)['row'] ?? null;
         if (!isset($maps[$scope])) return null;
-        [$tab, $cnt, $sum, $own, $base, $shut] = $maps[$scope];
+        [$tab, $cnt, $sum, $own, $base, $more] = $maps[$scope];
         $open = $actor['super'] || ($scope === 'forum' && $moder);
-        $sql = 'SELECT '.$cnt.' AS ratings, '.$sum.' AS score, '.$own.' AS owner'.($scope === 'forum' ? ', cid' : '').' FROM '.PREFIX_DB.$tab.' WHERE id = :id'.$base;
-        $res = $db->getSqlQuery($sql.($open ? '' : $shut).($lock ? ' FOR UPDATE' : ''), ['id' => $id]);
+        $sql = 'SELECT '.$cnt.' AS ratings, '.$sum.' AS score, '.$own.' AS owner'.$more.' FROM '.PREFIX_DB.$tab.' WHERE id = :id'.$base;
+        $res = $db->getSqlQuery($sql.($lock ? ' FOR UPDATE' : ''), ['id' => $id]);
         if ($res === false) throw new RuntimeException('the target of '.$scope.' could not be read');
         $row = $db->getSqlRow($res);
         if (!$row) return null;
@@ -6181,7 +6193,8 @@ function getRatingService(): Rating {
             $res = $db->getSqlQuery('SELECT pread FROM '.PREFIX_DB.'_categories WHERE id = :cid', ['cid' => $row['cid']]);
             if ($res === false) throw new RuntimeException('the category of a forum target could not be read');
             $cat = $db->getSqlRow($res);
-            if (!$cat || !is_acess((string)$cat['pread'])) return null;
+            $pass = $cat && intval($row['live']) && is_acess((string)$cat['pread']);
+            if (!$pass && !in_array(intval($row['cid']), getForumCats(true), true)) return null;
         }
         return ['owner' => intval($row['owner']), 'score' => intval($row['score']), 'ratings' => intval($row['ratings']), 'enabled' => true];
     };

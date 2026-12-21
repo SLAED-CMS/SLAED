@@ -19,7 +19,7 @@ Two settings stand in the window "General". The button **Save** stands under the
 
 **Contact information.** The text is written in Markdown, and HTML goes inside `[usehtml]`. The tags `[usehtml]`, `[usephp]` and `[block=id]` are kept only for an administrator with full access, and the form removes them for other administrators. The text holds 65 535 bytes, about 65 thousand Latin or 32 thousand Cyrillic letters. The form does not save a longer text and names the limit. While the field is filled, the page on the site is called "Contact info". With an empty field it is called "Feedback".
 
-On success the panel answers "Changes were saved successfully." If the file of settings could not be written, it answers "An error occurred while writing the file!"
+On success the panel answers "Changes were saved successfully." If the file of settings could not be written, it answers "An error occurred while writing the file!" The answer "A configuration operation was interrupted. New configuration saves are refused until it is restored." means that an earlier save of the site settings broke off, and the site does not accept new ones yet.
 
 ---
 
@@ -57,7 +57,7 @@ The site checks the form as a whole. If even one check fails, the letter does no
 
 When the letter has entered the mail queue, the page answers "Thank you, your message has been sent!" and opens the home page of the site after 5 seconds.
 
-**Who gets the letter.** If the choice "To" is on and the visitor chose an administrator, the letter goes to the e-mail from the profile of that administrator. In all other cases it goes to the address of the site.
+**Who gets the letter.** If the choice "To" is on, the letter goes to the e-mail from the profile of the chosen administrator. The name of the site stands first in the choice. If the visitor did not change the choice, the letter goes to the address of the site. It goes there too when the form has no field "To".
 
 **What the letter holds.** The subject of the letter consists of the name of the site and the word "Feedback". The text holds "Sender name", "Sender's E-Mail" and "Message". Below, the site adds the "IP address", the "Browser" and the "Browser hash" of the visitor.
 
@@ -70,7 +70,5 @@ For a signed-in user the sending counts in the points system as the action "Mess
 > [!IMPORTANT]
 > If the job `maildrain` is off or does not run, the requests of visitors pile up in the queue and do not reach the administrator.
 
----
-
 > [!TIP]
-> The flows of requests can be split, such as "Technical questions" to one administrator and "Payment questions" to another. For that turn on the option "Contact all administrators?" and make sure that each administrator gave a correct e-mail in their profile.
+> The flows of requests can be split, such as "Technical questions" to one administrator and "Payment questions" to another. For that turn on the option "Contact all administrators?" and make sure that each administrator has a correct e-mail and "Receive mail and notifications?" turned on in their profile.

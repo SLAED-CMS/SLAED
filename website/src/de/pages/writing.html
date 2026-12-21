@@ -1,0 +1,90 @@
+<!--
+title: Schreiben mit Markdown
+nav: Schreiben
+head: Schreiben in SLAED CMS: Markdown und SLAED-Tags
+description: Markdown in SLAED CMS (CommonMark, GFM): Überschriften, Listen, Tabellen, Code, Hinweisboxen und SLAED-Tags für versteckten Text, Reiter und Anhänge.
+summary: Markdown nach CommonMark und GFM, die Extras von SLAED und die Tags für versteckten Text, Reiter, Anhänge und Blöcke.
+lead: Texte in SLAED CMS werden in Markdown geschrieben. Ein einziger Parser zeigt jeden Text gleich an, egal mit welchem Editor er entstand, und macht daraus sicheres HTML.
+icon: markdown
+keys: markdown, commonmark, gfm, github flavored markdown, formatierung, bbcode alternative, tabellen, codeblöcke, hinweisboxen, alerts, spoiler, reiter, anhänge
+-->
+<p>SLAED CMS liest Markdown nach CommonMark 0.31.2 mit den Erweiterungen von GitHub (GFM): Tabellen, Aufgabenlisten, Durchstreichen und Links aus bloßen Adressen. Die Editoren Plain Plus, TOAST UI und CodeMirror speichern Markdown, und der Parser macht daraus HTML, wenn die Seite angezeigt wird. <a href="/configuration.html#editors">Inhaltseditoren</a></p>
+<shot name="editor" alt="Der Editor Plain Plus: eine Überschrift, fetter Text und eine Liste in Markdown, darunter derselbe Text formatiert in der Vorschau">Der Editor Plain Plus mit geöffneter Vorschau.</shot>
+
+<h2>Die Grundlagen</h2>
+<table>
+  <thead><tr><th>Sie tippen</th><th>Sie erhalten</th></tr></thead>
+  <tbody>
+    <tr><td><code>**bold**</code></td><td><b>bold</b></td></tr>
+    <tr><td><code>*italic*</code></td><td><i>italic</i></td></tr>
+    <tr><td><code>~~struck~~</code></td><td><s>struck</s></td></tr>
+    <tr><td><code>==marked==</code></td><td><mark>marked</mark></td></tr>
+    <tr><td><code>`code`</code></td><td><code>code</code></td></tr>
+    <tr><td><code>[SLAED](https://slaed.net)</code></td><td>einen Link</td></tr>
+    <tr><td><code>![Logo](/uploads/all/logo.png)</code></td><td>ein Bild</td></tr>
+    <tr><td><code>## Heading</code></td><td>eine Überschrift der Ebene 2</td></tr>
+    <tr><td><code>- item</code> oder <code>1. item</code></td><td>eine Liste</td></tr>
+    <tr><td><code>- [x] done</code></td><td>eine Aufgabe mit Häkchen</td></tr>
+    <tr><td><code>&gt; quote</code></td><td>ein Zitat</td></tr>
+    <tr><td><code>***</code> in einer eigenen Zeile</td><td>eine horizontale Linie</td></tr>
+  </tbody>
+</table>
+<p>Eine Leerzeile beginnt einen neuen Absatz. Zwei Leerzeichen oder ein Backslash am Zeilenende brechen die Zeile innerhalb eines Absatzes um.</p>
+<p>Jede Überschrift erhält einen eigenen Anker. So können Sie auf einen Teil eines langen Textes verlinken. Eine bloße Adresse wie <code>https://slaed.net</code> wird von selbst zum Link.</p>
+
+<h2>Tabellen</h2>
+<p>Trennen Sie die Zellen mit <code>|</code> und setzen Sie unter den Kopf eine Zeile aus Bindestrichen. Doppelpunkte in dieser Zeile richten eine Spalte aus.</p>
+<sample lang="markdown">| Plan  | Price | Users |
+|:------|------:|:-----:|
+| Basic |    $0 |     1 |
+| Team  |   $20 |    10 |</sample>
+
+<h2>Code</h2>
+<p>Setzen Sie einen Codeblock zwischen zwei Zeilen aus drei Backticks. Ein Wort nach den ersten Backticks nennt die Sprache.</p>
+<sample lang="markdown">```php
+echo 'Hello';
+```</sample>
+
+<h2>Hinweisboxen</h2>
+<p>Ein Zitat, das mit einer Markierung beginnt, wird zu einem farbigen Kasten:</p>
+<sample lang="markdown">> [!TIP]
+> Save a draft before you leave the page.</sample>
+<table>
+  <thead><tr><th>Markierung</th><th>Wofür</th></tr></thead>
+  <tbody>
+    <tr><td><code>[!NOTE]</code></td><td>Wissenswertes</td></tr>
+    <tr><td><code>[!TIP]</code></td><td>Ein besserer Weg</td></tr>
+    <tr><td><code>[!IMPORTANT]</code></td><td>Etwas, das der Leser nicht übersehen darf</td></tr>
+    <tr><td><code>[!WARNING]</code></td><td>Ein Risiko, auf das man achten sollte</td></tr>
+    <tr><td><code>[!CAUTION]</code></td><td>Eine Aktion mit schlimmen Folgen</td></tr>
+  </tbody>
+</table>
+
+<h2>SLAED-Tags</h2>
+<p>Neben Markdown kennt SLAED CMS einige Tags in eckigen Klammern. Ein Tag hat kein Leerzeichen nach <code>[</code> oder vor <code>]</code>. Alles andere in Klammern bleibt Text.</p>
+<table>
+  <thead><tr><th>Tag</th><th>Was es tut</th><th>Wer es nutzen darf</th></tr></thead>
+  <tbody>
+    <tr><td><code>[hide]…[/hide]</code></td><td>Zeigt den Text nur angemeldeten Benutzern. Gäste sehen stattdessen einen Hinweis.</td><td>Alle</td></tr>
+    <tr><td><code>[tabs=1]…[/tabs]</code> mit <code>[tab=Title]…[/tab]</code></td><td>Reiter. Die Zahl unterscheidet mehrere Reitergruppen auf einer Seite.</td><td>Alle</td></tr>
+    <tr><td><code>[attach=file.png]</code></td><td>Eine hochgeladene Datei. Ein Bild erhält sein Vorschaubild von selbst.</td><td>Alle</td></tr>
+    <tr><td><code>[block=42]</code></td><td>Ein freier Block über seine Nummer</td><td>Administrator mit vollem Zugriff</td></tr>
+    <tr><td><code>[usehtml]…[/usehtml]</code></td><td>Echtes HTML</td><td>Administrator mit vollem Zugriff</td></tr>
+    <tr><td><code>[usephp]…[/usephp]</code></td><td>PHP-Code, der ausgeführt wird</td><td>Administrator mit vollem Zugriff</td></tr>
+  </tbody>
+</table>
+<p>Die letzten drei Tags werden entfernt, wenn jemand anderes einen Text speichert.</p>
+<h3>Reiter</h3>
+<sample lang="text">[tabs=1]
+[tab=Windows]Run the installer.[/tab]
+[tab=Linux]Unpack the archive.[/tab]
+[/tabs]</sample>
+<h3>Anhänge</h3>
+<p>Der Editor schreibt <code>[attach]</code> für Sie, wenn Sie eine Datei einfügen. Nach dem Dateinamen folgen <code>align</code> und <code>title</code>. Die optionalen Teile kommen in dieser Reihenfolge: <code>width</code> und <code>height</code>, dann <code>rel</code> für eine Galerie und zuletzt <code>size=full</code>.</p>
+<sample lang="text">[attach=news-k3d9x0a7bq.jpg align=left title=Our office size=full]</sample>
+<p>Mit <code>size=full</code> erscheint ein Bild in seiner eigenen Größe statt als Vorschaubild. Sein Aussehen stammt aus den <a href="/file-manager.html#attachment-templates">Templates für Anhänge</a>.</p>
+
+<h2>Ein Tag als Text zeigen</h2>
+<p>Um ein Tag als Beispiel zu zeigen, setzen Sie es in Backticks: <code>`[hide]`</code>. Auch ein Backslash vor einer Klammer oder einem Sternchen macht daraus reinen Text: <code>\[hide]</code>.</p>
+<note kind="info" title="Manche Links funktionieren nie">Links mit <code>javascript:</code>, <code>data:</code> oder <code>vbscript:</code> werden immer blockiert, in Texten von Benutzern wie von Administratoren.</note>
+<p>Emoji sind gewöhnliche Zeichen des Textes. Eine Umfrage ist kein Tag: Sie hängen sie im Formular eines Beitrags an.</p>

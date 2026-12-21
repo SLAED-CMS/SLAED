@@ -1,0 +1,101 @@
+<!--
+title: Unter der Haube
+nav: Unter der Haube
+head: SLAED CMS unter der Haube: Geschwindigkeit und Serverlast
+description: Warum SLAED CMS auf normalem Hosting schnell bleibt: leichte Wege einer Anfrage, eine Datei für Einstellungen, Arbeit nach der Antwort, eigene Dienste.
+summary: Echte Zahlen von slaed.net und was sie klein hält: leichte Wege, eine Datei für die Einstellungen, Arbeit nach der Antwort und eigene Dienste.
+lead: Eine Seite für Gäste kostet den Server von slaed.net 19 bis 45 ms und 15 bis 27 Datenbankabfragen. Diese Seite zeigt, woher diese Zahlen kommen und was sie klein hält.
+icon: cpu
+keys: leichtgewichtiges CMS, schnelles PHP CMS, geringe Serverlast, Seitenaufbauzeit, Ladezeit, Datenbankabfragen, opcache, cron, eigenes Captcha, signierte Updates, ed25519
+-->
+<h2>Gemessen auf slaed.net</h2>
+<p>Die Website slaed.net läuft mit SLAED 8.0 auf einem dedizierten Server mit einem AMD Ryzen mit 8 Kernen und 64 GB Arbeitsspeicher. Andere Websites teilen sich diesen Server. PHP 8.5 läuft mit OPcache.</p>
+<p>Die Statistik einer SLAED-Website erfasst Zeit, Abfragen und Speicher jeder Seite. Das sind die Durchschnittswerte einer Seite auf slaed.net:</p>
+<table>
+  <thead><tr><th>Zeitraum</th><th>Seiten</th><th>Zeit</th><th>Abfragen</th><th>Speicher</th></tr></thead>
+  <tbody>
+    <tr><td>November 2026</td><td>1.430.608</td><td>42,1 ms</td><td>21,9</td><td>1,9 MB</td></tr>
+    <tr><td>1. bis 10. Dezember 2026</td><td>451.887</td><td>45,9 ms</td><td>21,0</td><td>2,2 MB</td></tr>
+  </tbody>
+</table>
+<p>Die Seiten umfassen das Panel und die Besuche von Bots. Der November zählt ab dem 2. November, als die Statistik begann, die Last zu erfassen.</p>
+<p>Jede der folgenden Seiten wurde am 11. Dezember 2026 dreimal als Gast geladen. Die Zahlen stammen aus der Zeile in der Fußzeile.</p>
+<table>
+  <thead><tr><th>Seite</th><th>Zeit</th><th>Abfragen</th></tr></thead>
+  <tbody>
+    <tr><td>Startseite</td><td>38 bis 39 ms</td><td>16</td></tr>
+    <tr><td>Liste der Neuigkeiten</td><td>26 bis 28 ms</td><td>22</td></tr>
+    <tr><td>Eine einzelne Neuigkeit</td><td>27 bis 29 ms</td><td>27</td></tr>
+    <tr><td>Forum</td><td>21 bis 22 ms</td><td>16</td></tr>
+    <tr><td>Forenbereich</td><td>28 bis 37 ms</td><td>20</td></tr>
+    <tr><td>Forenthema</td><td>33 bis 45 ms</td><td>20</td></tr>
+    <tr><td>Suche</td><td>19 bis 20 ms</td><td>15</td></tr>
+    <tr><td>Sitemap</td><td>26 bis 27 ms</td><td>15</td></tr>
+    <tr><td>Benutzer</td><td>27 bis 28 ms</td><td>17</td></tr>
+  </tbody>
+</table>
+<p>Davon entfielen 3 bis 19 ms auf die Datenbank. Das HTML einer Seite wog komprimiert 12 bis 35 KB.</p>
+
+<h2>Zuerst die leichten Wege</h2>
+<p>Nicht jede Anfrage braucht das ganze System. <code>public/index.php</code> sortiert drei Arten von Anfragen aus, bevor der volle Kern startet:</p>
+<ul>
+  <li><b>Eine geschlossene Website.</b> Während ein Update installiert wird, antwortet die Eingangsprüfung mit 503. Kein Besucher sieht halb kopierte Dateien.</li>
+  <li><b>Ein hochgeladenes Bild.</b> Eine Datei aus einem öffentlichen Upload-Ordner wird ausgeliefert, bevor Einstellungen, Datenbank und Sitzung geladen werden. Siehe <a href="/performance.html#public-uploads">Öffentliche Uploads</a>.</li>
+  <li><b>Die REST-API.</b> Eine Anfrage unter <code>/api/</code> startet einen leichten Kern ohne Theme, Templates und Sitzung.</li>
+</ul>
+<p>Der ganze Weg einer Anfrage steht unter <a href="/architecture.html#the-path-of-a-request">Architektur</a>.</p>
+
+<h2>Fertig vor der Anfrage</h2>
+<ul>
+  <li><b>Eine Datei für die Einstellungen.</b> Alle Dateien von <code>config/</code> werden zu einer kompiliert, und eine Seite liest nur diese Datei. Sie hält auch fertige Werte bereit, die sonst auf jeder Seite Zeit kosten würden. <a href="/architecture.html#settings">Einstellungen</a></li>
+  <li><b>Templates in PHP.</b> Jedes Template wird einmal zu PHP kompiliert. OPcache hält es dann zusammen mit dem Code des Kerns im Speicher.</li>
+  <li><b>Code bei Bedarf.</b> Ein Modul lädt seine Texte erst, wenn es läuft. Die Klassen der Inhaltstypen laden erst, wenn eine Seite einen davon nutzt.</li>
+  <li><b>Blöcke in einer Abfrage.</b> Eine Abfrage liest die Blöcke aller Zonen der Seite. Ein auf der Seite verborgener Block liest keine seiner Daten.</li>
+</ul>
+<p>Die Abfragen einer Seite, Schritt für Schritt, stehen unter <a href="/performance.html#what-one-page-does">Performance</a>.</p>
+
+<h2>Arbeit nach der Antwort</h2>
+<p>Ein Besucher wartet nur auf die Seite. Der Rest läuft nach der Antwort oder im Scheduler.</p>
+<ul>
+  <li><b>Statistik und „Wer ist online“</b> werden geschrieben, nachdem die Seite gesendet wurde. Die Sitzung wird vorher geschlossen, damit der nächste Klick nicht wartet.</li>
+  <li><b>E-Mails</b> kommen in eine Warteschlange. Der Job <code>maildrain</code> versendet sie alle fünf Minuten.</li>
+  <li><b>Backups, die Prüfung der Dateien und die Sitemap</b> laufen als Jobs des Schedulers, jeder mit seiner eigenen Sperre.</li>
+  <li><b>Ohne Cron</b> führen die Besuche die Jobs aus. Ist ein Job fällig, sendet die Seite nach dem Laden eine zusätzliche Anfrage. Das geschieht höchstens einmal pro Minute und nie, während ein echter Cron arbeitet.</li>
+  <li><b>Ein Zeitbudget.</b> Ein Durchlauf startet nach 60 % des Zeitlimits von PHP keinen neuen Job. Der Rest wartet auf den nächsten Durchlauf.</li>
+</ul>
+
+<h2>Eigene Dienste</h2>
+<p>Der Kern und beide Themes laden keine Datei von einem anderen Server. Es gibt kein CDN, keine Webschrift von außen und keinen Zähler einer anderen Firma. Nur ein Video oder eine Karte, die Sie auf einer Seite platzieren, kommt von deren eigener Website.</p>
+<table>
+  <thead><tr><th>Teil</th><th>Wie SLAED es löst</th></tr></thead>
+  <tbody>
+    <tr><td>Captcha</td><td>ALTCHA auf der Website selbst. Der Browser des Besuchers löst eine kleine Aufgabe, und kein fremder Dienst sieht den Besuch.</td></tr>
+    <tr><td>Land einer Adresse</td><td>Eine Datenbank, die mit der Version kommt, in <code>storage/geoip/</code>. Die Website liest sie in reinem PHP und nimmt nur die Bytes, die sie braucht.</td></tr>
+    <tr><td>Statistik</td><td>Zähler in Dateien, ohne Datenbank und ohne fremde Skripte</td></tr>
+    <tr><td>Backups</td><td>Der Dump wird komprimiert, dann wieder entpackt und per SHA-256 verglichen. Erst dann gilt das Backup als fertig.</td></tr>
+  </tbody>
+</table>
+<p>Von sich aus spricht die Website mit genau einem anderen Server: <code>slaed.net</code>, einmal am Tag, um nach Updates zu suchen. Eine Einstellung in <ui>Updates</ui> schaltet das ab. Jede andere Verbindung entsteht aus dem, was Sie einrichten oder tun. Beispiele sind RSS-Kanäle anderer Websites, die Anmeldung über Google oder Microsoft, E-Mail über SMTP und Jobs, die eine Adresse aufrufen.</p>
+
+<h2>Signierte Updates</h2>
+<ul>
+  <li>Jede Version wird mit Ed25519 auf dem Computer des Projektinhabers signiert, nie auf einem Server. Eine Website installiert nur eine Version, deren Signatur sie geprüft hat.</li>
+  <li>Zwei Schlüssel sichern die Kette. Der Hauptschlüssel signiert die Versionen. Der Wiederherstellungsschlüssel ersetzt nur Schlüssel, ein verlorener Hauptschlüssel beendet die Updates also nicht.</li>
+  <li>Ohne die PHP-Erweiterung sodium prüft die Website die Signatur in reinem PHP.</li>
+  <li>Ein fehlgeschlagener Schritt setzt Dateien, Einstellungen und Datenbank zurück. Bricht eine Installation ab und öffnet sich das Panel nicht, schließt <code>?rescue</code> mit dem Rettungscode sie ab oder setzt sie zurück.</li>
+</ul>
+<p><a href="/upgrade.html#release-keys">Die Schlüssel der Versionen und ihre Fingerabdrücke</a></p>
+
+<h2>Die Website prüft sich selbst</h2>
+<ul>
+  <li>Jede Stunde legt der Job <code>selfcheck</code> eine zufällige Marke in <code>config/</code>, <code>storage/</code>, <code>uploads/</code>, <code>admin/info/</code> und den Ordner des Projekts. Dann fragt er jede Marke über das Web ab. Eine Marke, die zurückkommt, bedeutet einen offenen Ordner, und das Panel zeigt ihn rot an.</li>
+  <li>Die Website misst jede Seite, die sie baut. Die Zahlen erscheinen in der Fußzeile, in der Statistik und in der Lampe von <ui>Monitoring</ui>. <a href="/performance.html#watch-the-live-site">Die laufende Website beobachten</a></li>
+</ul>
+
+<h2>Weiterlesen</h2>
+<cards>
+  <card href="/performance.html">Eine Website schnell machen und eine Seite messen.</card>
+  <card href="/architecture.html">Der Weg einer Anfrage durch den Code.</card>
+  <card href="/upgrade.html">Wie Versionen signiert und installiert werden.</card>
+  <card href="/requirements.html">Was der Server braucht.</card>
+</cards>

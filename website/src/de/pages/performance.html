@@ -1,0 +1,114 @@
+<!--
+title: Performance
+nav: Performance
+head: SLAED CMS Performance: schnelle Seiten, Caches und Messung
+description: Eine Website mit SLAED CMS schnell machen: OPcache, ein echter Cron, die Caches der Website, statische Dateien mit langer Lebensdauer und zuerst messen.
+summary: OPcache, ein echter Cron, die Caches der Website, statische Dateien und wie Sie messen.
+lead: Eine Seite von SLAED CMS wird für jeden Besucher neu erzeugt, und die Arbeit dahinter bleibt klein. Die Geschwindigkeit kommt vor allem von drei Dingen: OPcache, einem echten Cron und einem Webserver, der die statischen Dateien selbst ausliefert.
+icon: speedometer2
+keys: website geschwindigkeit, ladezeit, seitengeschwindigkeit, opcache, php performance, cache, browser cache, gzip, brotli, cron, core web vitals, langsame website, datenbankabfragen pro seite, seitenerzeugung
+-->
+<h2>Zuerst drei Schritte</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>OPcache einschalten</h3>
+    <p>Ohne OPcache kompiliert PHP den Code des Kerns und die Templates bei jeder Anfrage neu, und das kostet mehr als alles andere. Prüfen Sie es im PHP des Webservers, nicht in der Konsole: <code>opcache.enable</code> muss eingeschaltet sein. Ab PHP 8.5 ist es fest eingebaut.</p>
+  </li>
+  <li>
+    <h3>Einen echten Cron nutzen</h3>
+    <p>Ohne Cron führen die Besuche der Website die Hintergrund-Jobs aus. Ein echter Cron nimmt sie den Seitenaufrufen Ihrer Besucher ab. Siehe <a href="/scheduler.html#set-up-a-real-cron">Scheduler</a>.</p>
+  </li>
+  <li>
+    <h3>Den Webserver die Dateien ausliefern lassen</h3>
+    <p>Nutzen Sie die Regeln für Apache oder nginx, die der Version beiliegen. Sie geben Stylesheets, Skripten und Bildern eine lange Lebensdauer und komprimieren die Seiten. Siehe <a href="/web-server.html">Webserver</a>.</p>
+  </li>
+</ol>
+
+<p>Mails, Backups und die Statistik halten eine Seite nie auf. <a href="/under-the-hood.html#work-after-the-answer">Arbeit nach der Antwort</a></p>
+
+<h2>Was eine Seite tut</h2>
+<p>Eine Seite der Website nimmt jedes Mal denselben kurzen Weg. Diese Tabelle zählt die Datenbankabfragen einer Seite für einen Gast auf einer Testkopie von slaed.net, gemessen am 11. Dezember 2026:</p>
+<table>
+  <thead><tr><th>Schritt</th><th>Abfragen</th></tr></thead>
+  <tbody>
+    <tr><td>Die Einstellungen kommen aus <code>config/local.php</code>.</td><td>0</td></tr>
+    <tr><td>Eine kurze Adresse wie <code>/news</code> nennt ihr Modul.</td><td>0</td></tr>
+    <tr><td>Eine lesbare Adresse eines Beitrags oder einer Kategorie wird im Adressregister gefunden.</td><td>1</td></tr>
+    <tr><td>Ein angemeldetes Mitglied wird mit seinem Konto abgeglichen. Ein Gast braucht keine Abfrage.</td><td>1</td></tr>
+    <tr><td>Die Blöcke aller Zonen werden auf einmal gelesen.</td><td>1</td></tr>
+    <tr><td>Jeder Block auf der Seite liest seine eigenen Daten.</td><td>je 1 bis 6</td></tr>
+    <tr><td>Das Modul baut seinen Inhalt.</td><td>0 für das Suchformular, 1 für das Forum, etwa 8 für eine Liste von Neuigkeiten</td></tr>
+    <tr><td>Der Besucher wird nach der Antwort als online markiert.</td><td>1</td></tr>
+    <tr><td>Die Statistik zählt den Besuch in Dateien.</td><td>0</td></tr>
+  </tbody>
+</table>
+<p>Auf dieser Kopie entfallen 15 oder 16 Abfragen jeder Seite auf die Blöcke und die Online-Markierung des Besuchers. Ein auf einer Seite ausgeblendeter Block liest nichts. Ein Block, den Sie von einer Seite nehmen, nimmt also seine Abfragen mit.</p>
+<p>Ein RSS-Block einer anderen Website liest diese Website erneut, sobald seine Aktualisierungszeit abgelaufen ist. Der Besucher, der die Seite in diesem Moment öffnet, wartet auf den anderen Server.</p>
+
+<h2>Was die Website bereithält</h2>
+<table>
+  <thead><tr><th>Cache</th><th>Was er speichert</th></tr></thead>
+  <tbody>
+    <tr><td>Einstellungen</td><td>Alle Dateien aus <code>config/</code>, kompiliert in <a href="/architecture.html#settings"><code>config/local.php</code></a></td></tr>
+    <tr><td>Templates</td><td>Jedes Template als PHP kompiliert, in <code>storage/cache/templates/</code>. Ein Template wird nach einer Änderung neu kompiliert und nachdem <code>cachegc</code> seine Kopie entfernt hat.</td></tr>
+    <tr><td>Lange Texte</td><td>Das fertige HTML eines Textes ab 2 KB, solange <ui>Cache parsed content?</ui> eingeschaltet ist</td></tr>
+    <tr><td>Kleine Daten</td><td>Pfade von Kategorien, Zahlen von Beiträgen, gelesene RSS-Kanäle und einiges mehr, in <code>storage/cache/data/</code></td></tr>
+  </tbody>
+</table>
+<p>Ein Cache folgt seiner Quelle von selbst: Ein geänderter Text oder ein geändertes Template macht die alte Kopie ungültig. Nur eine von Hand bearbeitete Datei aus <code>config/</code> wartet, bis Sie <a href="/architecture.html#settings"><code>config/local.php</code> löschen</a>. Der Job <code>cachegc</code> entfernt Dateien, die einen Tag lang nicht geschrieben wurden. Die Schaltfläche <ui>Clear</ui> in den <a href="/configuration.html#optimization">Einstellungen</a> leert den Cache sofort und lässt <code>config/local.php</code> unverändert.</p>
+<p>Die Seiten selbst werden nie zwischengespeichert. Jeder Besucher erhält eine frische Seite mit <code>Cache-Control: no-store</code>. So gibt ein Proxy die Seite eines Besuchers nie an einen anderen weiter.</p>
+
+<h2>Statische Dateien</h2>
+<ul>
+  <li>Die Adresse jedes Stylesheets und Skripts trägt die Version seines Inhalts, etwa <code>theme.css?v=0a5af6e4ae</code>. Der Webserver lässt den Browser eine solche Datei ein Jahr lang behalten.</li>
+  <li>Eine geänderte Datei erhält eine neue Adresse, sobald im Panel Einstellungen gespeichert werden, und Besucher laden sie bei ihrer nächsten Seite. Ist <ui>Developer Mode?</ui> eingeschaltet, folgt die Adresse der Datei sofort.</li>
+  <li>Schriften, Bilder und andere Dateien ohne Version werden eine Woche lang behalten und über ihr <code>ETag</code> geprüft.</li>
+  <li>Skripte laden mit <code>defer</code>: parallel, und sie laufen der Reihe nach, sobald die Seite gelesen ist.</li>
+</ul>
+<p>Ein wiederkehrender Besucher lädt nur eine Anfrage aus dem Netz, die Seite selbst. Alles andere kommt aus dem Cache des Browsers.</p>
+<h3>Öffentliche Uploads</h3>
+<p>Bilder und Medien der öffentlichen Upload-Ordner, etwa Avatare, liefert <code>index.php</code> aus, bevor der Kern startet. Sie brauchen keine Einstellungen, keine Datenbank und keine Sitzung.</p>
+<ul>
+  <li>Der Ordner <code>uploads/</code> liegt neben <code>public/</code>, nicht darin. So führt der Webserver eine hochgeladene Datei nie aus und listet sie nie auf.</li>
+  <li>Ein Browser behält eine solche Datei einen Tag lang und fragt dann mit ihrem <code>ETag</code> erneut. Für eine unveränderte Datei kommt die Antwort 304 ohne Inhalt.</li>
+  <li>Die Website beantwortet eine <code>Range</code>-Anfrage, so kann ein Video oder ein Lied an jeder Stelle starten.</li>
+  <li>Der Typ ergibt sich aus der Endung und einer festen Liste von Bild-, Audio- und Videoformaten. Jede andere Datei wird als Download gesendet.</li>
+</ul>
+<p>Eine Datei aus einem geschlossenen Ordner, etwa ein Anhang eines Beitrags, geht nach einer Rechteprüfung über ihr Modul. Ein gemeinsamer Cache speichert sie nie.</p>
+
+<h2>Antworten in Teilen</h2>
+<p>Ein Filter, eine Sortierung oder die nächste Seite einer Liste braucht nicht wieder die ganze Seite.</p>
+<ul>
+  <li>Die Liste eines Inhaltstyps und die Benutzerliste laden sich an Ort und Stelle neu. Der Browser fragt mit dem Header <code>HX-Request</code> an, und die Website sendet nur die Liste und den Titel.</li>
+  <li>Beide Antworten tragen <code>Vary: HX-Request</code>. Ein Cache hält dann die Liste und die ganze Seite auseinander.</li>
+  <li>Das Panel fragt einen Bereich mit <code>X-SL-Part</code> an und erhält nur dessen Inhalt. Ist die Sitzung abgelaufen, lässt die Antwort den Browser die ganze Seite laden.</li>
+  <li>Die Live-Blöcke des Panels fragen regelmäßig mit <code>X-SL-Poll</code> an. Eine solche Abfrage gibt die Sitzung sofort frei, damit der nächste Klick nicht wartet. Sie hält den Administrator auch nicht angemeldet.</li>
+</ul>
+<p>Ein eigenes Modul, das eine Adresse auf zwei Arten beantwortet, sendet ebenfalls <code>Vary: HX-Request</code>.</p>
+
+<h2>Zuerst messen</h2>
+<p>Messen Sie eine Seite, bevor Sie etwas ändern, und messen Sie sie nach der Änderung erneut.</p>
+<ul>
+  <li><ui>Show the page generation speed?</ui> in den <a href="/configuration.html#debugging">Einstellungen</a> fügt der Fußzeile die Zeit der Seite und die Zahl der Abfragen hinzu.</li>
+  <li>Das Debug-Panel listet jede Abfrage mit ihrer Zeit und die Daten der Anfrage. Zeigen Sie es auf einer Live-Website nur Administratoren.</li>
+  <li>Messen Sie einen kalten und einen warmen Aufruf getrennt: Der erste Besuch füllt die Caches, der zweite liest sie.</li>
+  <li>Messen Sie die Startseite, eine Liste, einen Beitrag und eine Seite mit Blöcken links und rechts.</li>
+</ul>
+<note kind="tip" title="Erst messen, dann vermuten">Eine langsame Seite liegt selten an der Datenbank. Prüfen Sie zuerst OPcache, dann die Zahl der Abfragen in der Fußzeile, dann die Zeit im Browser mit seinen Entwicklertools.</note>
+
+<h2>Die Live-Website beobachten</h2>
+<p>Ein Test zeigt eine Seite. Die Live-Website zeigt alle, mit echten Besuchern und Bots.</p>
+<ul>
+  <li><b>Die Fußzeile.</b> Ist <ui>Show the page generation speed?</ui> eingeschaltet, endet jede Seite mit einer Zeile wie <ui>Generation: 0.038 sec. and 16 database queries in 0.004 sec.</ui></li>
+  <li><b>Statistik.</b> Die Spalten <ui>Time</ui>, <ui>Queries</ui> und <ui>Memory</ui> zeigen die durchschnittliche Seite jedes Tages. Das Fenster <ui>Hits by hour</ui> ergänzt in seiner Ansicht <ui>24h</ui> die Zeit und die Abfragen jeder Stunde. Siehe <a href="/statistics.html#the-table-of-days">Statistik</a>.</li>
+  <li><b>Monitoring.</b> Der Streifen unter den Ringen zeigt <ui>Generation</ui>, <ui>Queries</ui> und <ui>PHP memory</ui> der durchschnittlichen Seite der laufenden Stunde. Die Lampe wird gelb, wenn eine Seite in einer Stunde im Schnitt länger als 0,5 s braucht, und rot ab 2 s. Siehe <a href="/monitoring.html#the-lamp">Monitoring</a>.</li>
+</ul>
+<p>Die Durchschnitte zählen die Seiten der Website und des Panels. Die Hintergrundabfragen des Panels zählen nicht mit.</p>
+
+<h2>Für Entwickler</h2>
+<ul>
+  <li>Lesen Sie eine Liste mit einer Abfrage, nicht mit einer Abfrage pro Zeile.</li>
+  <li>Legen Sie ein aufwendiges Ergebnis im Datei-Cache ab. Siehe <a href="/core-functions.html#the-cache-of-files">Kernfunktionen</a>.</li>
+  <li>Verlegen Sie Arbeit, auf die der Besucher nicht warten muss, mit <code>addDeferredTask()</code> hinter die Antwort.</li>
+  <li>Rufen Sie innerhalb einer Seite nie einen anderen Server auf. Das erledigt ein Job des Schedulers.</li>
+</ul>

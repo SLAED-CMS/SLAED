@@ -48,6 +48,7 @@
 /public/plugins/htmx/** linguist-vendored
 /public/plugins/tablesort/** linguist-vendored
 /website/en/** linguist-generated
+/website/de/** linguist-generated
 
 # Kept in the repository and on the stand, never in a release archive (docs/UPDATE.md)
 /public/update.php export-ignore

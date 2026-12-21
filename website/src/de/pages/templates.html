@@ -1,0 +1,173 @@
+<!--
+title: Templates
+nav: Templates
+head: SLAED CMS Templates: die Syntax der Template-Engine
+description: Template-Syntax von SLAED CMS: Ausgabe und Maskierung, Konstanten, Bedingungen, Schleifen, Includes, Layouts, Komponenten, freie Blöcke und Grenzen der Engine.
+summary: Ausgabe, rohe Schlüssel, Konstanten, Bedingungen, Schleifen, Includes, Layouts und häufige Fehler.
+lead: Ein Theme ist HTML mit wenigen zusätzlichen Tags. Die Engine kompiliert jedes Template einmal zu PHP und maskiert jeden Wert, außer Sie verlangen eine rohe Ausgabe.
+icon: file-earmark-code
+keys: template engine, template syntax, html maskieren, escaping, rohe ausgabe, raw output, sprachkonstanten, layouts, partials, fragmente, include, for schleife, if bedingung, häufige fehler, theme entwicklung
+-->
+<h2>Arten von Templates</h2>
+<p>Jedes Template ist eine HTML-Datei im Ordner eines Themes. Der Ordner sagt, wofür es da ist:</p>
+<table>
+  <thead><tr><th>Ordner</th><th>Inhalt</th><th>PHP rendert es mit</th></tr></thead>
+  <tbody>
+    <tr><td><code>layouts/</code></td><td>Der Rahmen einer Seite: Head, Kopfzeile, Blockzonen, Fußzeile</td><td>dem Kern, in <code>setFoot()</code></td></tr>
+    <tr><td><code>pages/</code></td><td>Der Hauptteil einer Art von Seite: die Startseite, ein Modul, eine Meldung</td><td><code>getHtmlPage()</code></td></tr>
+    <tr><td><code>partials/</code></td><td>Größere Teile: ein Formular, eine Liste, die Kopfzeile der Website</td><td><code>getHtmlPart()</code></td></tr>
+    <tr><td><code>fragments/</code></td><td>Kleine Stücke: eine Schaltfläche, ein Link, ein Hinweis</td><td><code>getHtmlFrag()</code></td></tr>
+    <tr><td><code>sections/</code></td><td>Abschnitte des Website-Baukastens</td><td><code>getHtmlSection()</code></td></tr>
+  </tbody>
+</table>
+<p>Die Aufrufe aus PHP beschreibt <a href="/template-api.html">Template-API</a>, und wie daraus eine Seite wird, <a href="/page-rendering.html">Seitenaufbau</a>. Die <a href="/template-reference.html">Template-Referenz</a> listet jedes Template von aurora mit den Schlüsseln, die es liest. Wie ein Theme als Ganzes aufgebaut ist, zeigt <a href="/custom-themes.html">Eigene Themes</a>.</p>
+
+<h2>Ausgabe</h2>
+<table>
+  <thead><tr><th>Tag</th><th>Was es ausgibt</th></tr></thead>
+  <tbody>
+    <tr><td><code>{{ title }}</code></td><td>Den Wert, für HTML maskiert</td></tr>
+    <tr><td><code>{{ user.name }}</code></td><td>Einen Schlüssel eines Arrays, mit Punkten zwischen den Schlüsseln</td></tr>
+    <tr><td><code>{{{ content_html }}}</code></td><td>Den Wert unverändert, ohne Maskierung</td></tr>
+    <tr><td><code>{{ _SAVE }}</code></td><td>Eine Sprachkonstante, maskiert</td></tr>
+    <tr><td><code>{{ root }}</code></td><td>Die Wurzel der Website, <code>/</code> oder <code>/folder/</code></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Ein Name wird kleingeschrieben: Buchstaben, Ziffern und <code>_</code>. Ein Name mit einem Großbuchstaben oder einem Bindestrich ist kein Tag, und die Seite zeigt ihn unverändert.</li>
+  <li>Ein Array oder ein Objekt gibt nichts aus. Objekte erreichen nie ein Template, daher ruft ein Template keine Methode auf.</li>
+  <li>Nur <code>root</code> gibt es in jedem Template. Jeder andere Wert kommt aus dem PHP-Code, der das Template rendert.</li>
+</ul>
+
+<h3>Rohe Ausgabe</h3>
+<p>Zwei geschweifte Klammern maskieren jeden Wert. Drei Klammern geben ihn unverändert aus, daher sind sie nur für Markup da, das PHP gebaut hat. Der Name schaltet die Maskierung nicht ab: <code>{{ body_html }}</code> zeigt die Tags weiterhin als Text.</p>
+<table>
+  <thead><tr><th>Rohe Schlüssel</th><th>Inhalt</th></tr></thead>
+  <tbody>
+    <tr><td>Jeder Schlüssel, der auf <code>_html</code> endet</td><td>Markup, das PHP mit Templates des Themes, dem Parser oder einer Funktion des Kerns erstellt hat, mit jedem Wert darin maskiert</td></tr>
+    <tr><td><code>content</code>, <code>meta</code>, <code>links</code>, <code>scripts</code>, <code>blocks_left</code>, <code>blocks_right</code>, <code>blocks_down</code>, <code>login</code>, <code>license</code></td><td>Was der Kern einem Layout gibt: den Inhalt, die Tags des Heads, die Blockzonen, die Anmeldung und die Lizenzzeile</td></tr>
+    <tr><td><code>input_attr</code>, <code>link_attr</code>, <code>form_attr</code> und einige weitere Schlüssel auf <code>_attr</code></td><td>Mehrere Attribute in einem Wert, etwa <code>min="1" max="5"</code>. Nicht jeder Schlüssel auf <code>_attr</code> ist roh: <code>name_attr</code> und <code>value_attr</code> brauchen zwei Klammern.</td></tr>
+    <tr><td><code>text</code> von <code>fragments/alert.html</code>, <code>hidden</code>, <code>captcha</code> und die Schlüssel von Forum und Kommentaren</td><td>Ältere Schlüssel, die ihre kurzen Namen behalten</td></tr>
+  </tbody>
+</table>
+<p>Eine Kopie von aurora behält die Klammern jedes Templates unverändert. Ein neuer Schlüssel, der Markup enthält, endet auf <code>_html</code>. Bauen Sie eine Gruppe von Attributen nur aus eigenen Werten und maskieren Sie jeden Text darin mit <code>htmlspecialchars()</code>. Die <a href="/template-reference.html">Template-Referenz</a> listet die rohen Schlüssel jedes Templates von aurora.</p>
+<note kind="danger" title="Drei Klammern geben Code aus">Ein Wert in drei Klammern erreicht die Seite unverändert. Geben Sie einen Text eines Benutzers, einen Titel oder eine Adresse nur mit zwei Klammern aus.</note>
+
+<h3>Konstanten</h3>
+<p><code>{{ _SAVE }}</code> gibt eine Sprachkonstante in der Sprache des Besuchers aus, maskiert.</p>
+<ul>
+  <li>Der Name besteht aus <code>_</code>, einem Großbuchstaben und bis zu zehn weiteren Großbuchstaben, Ziffern oder <code>_</code>: insgesamt 2 bis 12 Zeichen. Ein längerer Name ist kein Tag, daher erscheint <code>{{ _LAYOUT_DRAFT }}</code> unverändert auf der Seite.</li>
+  <li>Die Engine fragt <code>defined()</code>, während die Seite angezeigt wird. Eine nicht definierte Konstante gibt nichts aus und stört nichts.</li>
+  <li>Ein Template sieht die Konstanten aus <code>lang/</code> auf jeder Seite der Website. Die Konstanten eines Moduls gibt es nur auf den Seiten dieses Moduls. Ein Block, ein Layout oder ein gemeinsames Fragment nutzt die Konstanten aus <code>lang/</code>. Das Panel ergänzt <code>admin/lang/</code>.</li>
+  <li>Eine Konstante steht nur in zwei Klammern. <code>{{{ _SAVE }}}</code> bleibt unverändert auf der Seite stehen, daher kommt ein Text mit Markup aus PHP als Schlüssel auf <code>_html</code>.</li>
+  <li>Eine Konstante kann nicht in einer Bedingung stehen. PHP übergibt stattdessen ein Flag.</li>
+</ul>
+
+<h2>Bedingungen</h2>
+<sample lang="html">{% if is_active %}
+<span class="sl-chip">{{ _ON }}</span>
+{% elseif is_waiting and not is_moder %}
+<span class="sl-chip">{{ _WAITING }}</span>
+{% else %}
+<span class="sl-chip">{{ _OFF }}</span>
+{% endif %}</sample>
+<ul>
+  <li>Eine Bedingung fragt, ob ein Wert nicht leer ist. <code>0</code>, <code>"0"</code>, ein leerer Text und eine leere Liste gelten als falsch.</li>
+  <li>Verknüpfen Sie Bedingungen mit <code>and</code> und <code>or</code>. Kehren Sie eine Bedingung mit <code>not</code> oder <code>!</code> um.</li>
+  <li>Es gibt keine Vergleiche wie <code>==</code> oder <code>&gt;</code> und keine runden Klammern. PHP übergibt ein Flag, etwa <code>is_detail</code>, und das Template fragt danach.</li>
+  <li>Eine Bedingung, die die Engine nicht lesen kann, legt das ganze Template lahm. Siehe <a href="#common-mistakes">Häufige Fehler</a>.</li>
+</ul>
+
+<h2>Schleifen</h2>
+<sample lang="html"><ul class="sl-list">
+  {% for row in rows %}
+  <li><a href="{{ row.url }}">{{ row.title }}</a></li>
+  {% endfor %}
+</ul></sample>
+<p>Ein Wert, der keine Liste ist, gibt nichts aus. PHP übergibt die Zeilen einer Liste als Array, und das Template schreibt das Markup jeder Zeile. PHP setzt das HTML einer Liste nie selbst zusammen.</p>
+<p>Der Name der Zeile bleibt nach der Schleife bestehen und enthält die letzte Zeile. Wählen Sie einen Namen, den die Daten des Templates nicht nutzen.</p>
+
+<h2>Einbinden</h2>
+<table>
+  <thead><tr><th>Tag</th><th>Was es einbindet</th></tr></thead>
+  <tbody>
+    <tr><td><code>{% include 'menu' %}</code></td><td><code>partials/menu.html</code>, mit allen aktuellen Werten</td></tr>
+    <tr><td><code>{% include 'fragments/empty.html' %}</code></td><td>Die Datei über ihren Pfad im Theme</td></tr>
+    <tr><td><code>{% include 'fragments/row.html' with row %}</code></td><td>Die Datei nur mit den Werten von <code>row</code></td></tr>
+  </tbody>
+</table>
+<p>Eine Datei aus einem anderen Theme lässt sich nicht einbinden. Ein Template, das sich selbst einbindet, gibt bei der Wiederholung nichts aus.</p>
+<p>Liegt <code>partials/menu.css</code> oder <code>partials/menu.js</code> neben <code>partials/menu.html</code>, fügt die Engine die Datei mit dem Include zur Seite hinzu.</p>
+
+<h3>Komponenten</h3>
+<p>Eine Komponente ist ein Partial, das Stücke von Markup, sogenannte Slots, von dem Template erhält, das sie nutzt:</p>
+<sample lang="html">{% component 'card' %}
+  {% slot head %}<h3>{{ title }}</h3>{% endslot %}
+  <p>{{ text }}</p>
+{% endcomponent %}</sample>
+<p>In <code>partials/card.html</code> gibt <code>{% slot head %}A default title{% endslot %}</code> den Slot oder seinen Standardinhalt aus. <code>{{{ slot }}}</code> gibt den übrigen Inhalt aus.</p>
+
+<h2>Layouts und Seiten</h2>
+<p>Eine Seite nennt ihr Layout in ihrer ersten Zeile und füllt die Blöcke des Layouts:</p>
+<sample lang="html">{% extends 'layouts/app.html' %}
+{% block content %}
+{{{ content }}}
+{% endblock %}</sample>
+<p>Das Layout kennzeichnet jeden Block mit einem Standardinhalt: <code>{% block content %}{{{ content }}}{% endblock %}</code>. Eine Seite, die kein Layout nennt, landet im Block <code>content</code> des Layouts, das <code>setFoot()</code> wählt: <code>layouts/home.html</code> auf der Startseite und <code>layouts/app.html</code> auf allen anderen.</p>
+<ul>
+  <li>Die Vererbung hat eine Ebene: eine Seite und ihr Layout.</li>
+  <li>Ein Block kann keinen anderen Block enthalten.</li>
+  <li>Blöcke eines Layouts sind nicht die Blöcke der Website. Diese werden mit <code>freeblock</code> ausgegeben.</li>
+</ul>
+
+<h2>Freie Blöcke</h2>
+<p><code>{% freeblock 15 %}</code> gibt den Block 15 der Website aus. Status, Enddatum, Sprache und Rechte gelten, und ein Block, den ein Besucher nicht sehen darf, gibt nichts aus. Ein <ui>Free fixed block</ui> erscheint außerdem nur auf den Seiten seiner Liste. Das Tag funktioniert auf der Website, nicht im Panel. <a href="/blocks.html#free-blocks">Freie Blöcke</a></p>
+
+<h2>Notizen</h2>
+<p><code>{# a note for the next author #}</code> wird beim Kompilieren des Templates entfernt und erreicht nie die Seite.</p>
+
+<h2>Links und Dateien</h2>
+<p>Eine Seite öffnet sich unter einem Pfad wie <code>/news/internet</code>, daher würde eine relative Adresse in <code>/news/</code> zeigen. Beginnen Sie jede Adresse an der Wurzel:</p>
+<table>
+  <thead><tr><th>Link zu</th><th>So geht es</th></tr></thead>
+  <tbody>
+    <tr><td>Einem Beitrag, einer Kategorie, einem Benutzer</td><td>Eine Adresse, die PHP mit <code>getSeoUrl()</code> baut, ausgegeben als <code>{{ url }}</code></td></tr>
+    <tr><td>Einer festen Seite</td><td><code>{{ root }}account/privat</code></td></tr>
+    <tr><td>Einem Formular oder einem Aufruf des Browsers</td><td><code>{{ root }}index.php?go=1&amp;op=…</code></td></tr>
+    <tr><td>Einer Datei des Themes</td><td>Eine Adresse aus <code>getThemeFileUrl('images/…')</code> in PHP</td></tr>
+    <tr><td>Einem Stil oder einem Skript</td><td>Eine Adresse aus PHP mit ihrer Version, nie von Hand geschrieben</td></tr>
+    <tr><td>Einem Anker auf derselben Seite</td><td><code>href="#part"</code> unverändert</td></tr>
+  </tbody>
+</table>
+
+<h2>Kompilieren</h2>
+<p>Die Engine kompiliert ein Template zu PHP in <code>storage/cache/templates/&lt;theme&gt;/</code>. Sie kompiliert neu, wenn das Template oder die Engine neuer ist als die kompilierte Datei, daher wirkt ein gespeichertes Template sofort. Es gibt keinen Cache, den Sie leeren müssten.</p>
+<note kind="warn" title="Ein Template ist Code">Die Engine filtert kein PHP. Ein PHP-Tag in einem Template läuft, wenn die Seite angezeigt wird. Deshalb bearbeitet nur ein Administrator mit vollem Zugriff die Dateien eines Themes.</note>
+
+<h2>Häufige Fehler</h2>
+<p>Ein Tag, das die Engine nicht lesen kann, lässt sie als Text in der Seite stehen. Die meisten Fehler zeigen sich daher auf der Seite selbst:</p>
+<table>
+  <thead><tr><th>Geschrieben</th><th>Was passiert</th><th>Stattdessen schreiben</th></tr></thead>
+  <tbody>
+    <tr><td><code>{{ userName }}</code>, <code>{{ my-key }}</code></td><td>Das Tag erscheint auf der Seite.</td><td><code>{{ user_name }}</code></td></tr>
+    <tr><td>Eine Konstante mit 13 oder mehr Zeichen</td><td>Das Tag erscheint auf der Seite.</td><td>Eine kürzere Konstante oder ein Schlüssel aus PHP</td></tr>
+    <tr><td><code>{{{ _SAVE }}}</code></td><td>Das Tag erscheint auf der Seite.</td><td><code>{{ _SAVE }}</code></td></tr>
+    <tr><td><code>{% include 'menu.html' %}</code></td><td>Das Tag erscheint auf der Seite.</td><td><code>{% include 'menu' %}</code> oder <code>{% include 'partials/menu.html' %}</code></td></tr>
+    <tr><td><code>{{ body_html }}</code></td><td>Die Seite zeigt die Tags des Markups als Text.</td><td><code>{{{ body_html }}}</code></td></tr>
+    <tr><td><code>{{{ title }}}</code> für einen Text eines Benutzers</td><td>Code eines Besuchers läuft auf der Seite.</td><td><code>{{ title }}</code></td></tr>
+    <tr><td><code>{% if a == b %}</code>, <code>{% if (a or b) and c %}</code>, <code>{% if _SAVE %}</code></td><td>Das ganze Template gibt nichts aus.</td><td>Ein Flag aus PHP, etwa <code>{% if is_same %}</code></td></tr>
+    <tr><td>Text über <code>{% extends %}</code></td><td>Die Seite verliert ihr Layout und landet im Layout, das <code>setFoot()</code> wählt.</td><td><code>extends</code> in der ersten Zeile. Nur eine Notiz darf darüber stehen.</td></tr>
+    <tr><td>Die Schlüssel <code>data</code>, <code>file</code>, <code>path</code>, <code>scope</code></td><td>Sie erreichen das Template nie.</td><td>Andere Namen</td></tr>
+    <tr><td>Die Schlüssel <code>real</code>, <code>lev</code>, <code>iscode</code></td><td>Das Template erhält stattdessen Werte der Engine.</td><td>Andere Namen</td></tr>
+    <tr><td><code>{% for title in titles %}</code> in einem Template, das <code>{{ title }}</code> ausgibt</td><td>Nach der Schleife enthält <code>title</code> die letzte Zeile.</td><td><code>{% for one in titles %}</code></td></tr>
+  </tbody>
+</table>
+<p>Ein fehlerhaftes Template gibt nichts aus und schreibt <code>[Template] Template render failed</code> mit seinem Namen in <code>error_php.log</code>. Ist <ui>Developer Mode?</ui> in den <a href="/configuration.html">Einstellungen</a> eingeschaltet, nennt die Seite an seiner Stelle die Datei und den Fehler.</p>
+
+<h2>Was die Engine nicht kann</h2>
+<ul>
+  <li>Keine Vergleiche, keine Arithmetik, keine Filter wie <code>upper</code> oder <code>date</code>.</li>
+  <li>Keine Aufrufe von Funktionen oder Methoden.</li>
+  <li>Keine Vererbung tiefer als eine Seite und ihr Layout.</li>
+</ul>
+<p>PHP bereitet jeden Wert vor: ein formatiertes Datum, eine fertige Adresse, ein Flag für jeden Zustand. Das Template setzt die Werte nur an ihren Platz.</p>

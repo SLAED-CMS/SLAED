@@ -686,7 +686,8 @@ class Comment {
         $stop = [];
         if ($body === '') $stop[] = _CERROR1;
         if ($limit > 0 && $long > $limit) $stop[] = _CERROR2;
-        if ($isnew && !is_user() && ($name === '' || $this->conf['anonpost'] == 0)) $stop[] = _CERROR3;
+        if ($isnew && !is_user() && $this->conf['anonpost'] == 0) $stop[] = sprintf(_NOANONCOMMENTS, getLoginUrl());
+        elseif ($isnew && !is_user() && $name === '') $stop[] = _CERROR3;
         if ($isnew && $wait > time()) $stop[] = sprintf(_CERROR5, $this->conf['send']);
         $ban = !is_moder($mod) && (($this->conf['link'] == 1 && !is_user()) || $this->conf['link'] == 2);
         $html = $ban ? $this->prs->filterDoc($body, true, getCommentPlace($mod), 2, 'breaks') : '';

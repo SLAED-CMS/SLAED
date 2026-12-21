@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS Template-Referenz: alle Templates von aurora</title>
+<meta name="description" content="Jedes Template des Themes aurora von SLAED CMS mit den Schlüsseln, die es liest, den Schlüsseln, die es roh ausgibt, und den Templates, die es nutzt.">
+<link rel="canonical" href="https://slaed.de/template-reference.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/template-reference.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/template-reference.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/template-reference.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Template-Referenz">
+<meta property="og:description" content="Jedes Template des Themes aurora von SLAED CMS mit den Schlüsseln, die es liest, den Schlüsseln, die es roh ausgibt, und den Templates, die es nutzt.">
+<meta property="og:url" content="https://slaed.de/template-reference.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-code.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Entwickler">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Template-Referenz","image":"https://slaed.de/assets/img/social-code.jpg","description":"Jedes Template des Themes aurora von SLAED CMS mit den Schlüsseln, die es liest, den Schlüsseln, die es roh ausgibt, und den Templates, die es nutzt.","url":"https://slaed.de/template-reference.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Entwickler","item":"https://slaed.de/architecture.html"},{"@type":"ListItem","position":3,"name":"Template-Referenz"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/template-reference.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Entwickler</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html" aria-current="page">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/template-reference.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li><a href="/architecture.html">Entwickler</a></li>
+            <li aria-current="page">Template-Referenz</li>
+          </ol>
+        </nav>
+        <h1>Template-Referenz</h1>
+        <p class="sl-lead">Die Tabellen dieser Seite werden bei jedem Build der Dokumentation aus den Dateien von aurora gelesen. Sie zeigen, was die Templates der Version lesen.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Entwickler</span></li>
+          <li><span class="sl-pill">1 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="6">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 06</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#how-to-read-the-tables" data-part="1">So lesen Sie die Tabellen</a>
+            </li>
+            <li><a href="#layouts" data-part="2">Layouts</a>
+            </li>
+            <li><a href="#pages" data-part="3">Seiten</a>
+            </li>
+            <li><a href="#partials" data-part="4">Partials</a>
+            </li>
+            <li><a href="#fragments" data-part="5">Fragmente</a>
+            </li>
+            <li><a href="#sections" data-part="6">Abschnitte</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="how-to-read-the-tables"><span>So lesen Sie die Tabellen</span><a class="sl-anchor" href="#how-to-read-the-tables" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li><b>Schlüssel</b> sind die Werte, die ein Template mit zwei geschweiften Klammern ausgibt, in einer Bedingung prüft oder in einer Schleife durchläuft. Ein Punkt führt in ein Array, wie in <code>parts.social</code>.</li>
+  <li><code>rows[].url</code> ist ein Schlüssel jeder Zeile der Liste <code>rows</code>, die das Template mit <code>{% for %}</code> durchläuft.</li>
+  <li><b>Roh ausgegeben</b> sind die Schlüssel, die ein Template mit drei geschweiften Klammern ausgibt. PHP füllt sie mit Markup, das es selbst gebaut hat. Siehe <a href="/templates.html#raw-output">Rohe Ausgabe</a>.</li>
+  <li><b>Verwendet</b> sind das Layout, das eine Seite nennt, und die Templates, die sie einbindet.</li>
+  <li>Ein Schlüssel, der zu einem längeren führt, wird nicht wiederholt: <code>parts.social</code> steht auch für <code>parts</code>. Sprachkonstanten sind nicht aufgeführt.</li>
+  <li><code>root</code> ist der einzige Schlüssel, den die Engine jedem Template gibt. Siehe <a href="/templates.html#output">Ausgabe</a>.</li>
+</ul>
+<p>PHP kann einem Template mehr Schlüssel übergeben, als es liest. Wie PHP sie übergibt, steht unter <a href="/template-api.html">Template-API</a>, und was jedes Layout bekommt, unter <a href="/page-rendering.html#what-the-layout-gets">Seitenaufbau</a>.</p>
+
+<h2 id="layouts"><span>Layouts</span><a class="sl-anchor" href="#layouts" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Rahmen der Seiten. Eine Seite nennt ihr Layout in ihrer ersten Zeile.</p>
+<div class="sl-table" data-name="layouts"><table>
+<tbody>
+<tr id="layouts-app"><td><code>layouts/app.html</code><br><b>Roh ausgegeben</b> <code>blocks_down</code> <code>blocks_left</code> <code>blocks_right</code> <code>content</code><br><b>Verwendet</b> <code>partials/site-header.html</code> <code>partials/site-footer.html</code></td></tr>
+<tr id="layouts-bare"><td><code>layouts/bare.html</code><br><b>Schlüssel</b> <code>is_still</code> <code>lang</code> <code>mode</code> <code>sitename</code> <code>title</code><br><b>Roh ausgegeben</b> <code>links</code> <code>meta</code> <code>scripts</code></td></tr>
+<tr id="layouts-home"><td><code>layouts/home.html</code><br><b>Schlüssel</b> <code>has_own_title</code> <code>sitename</code><br><b>Roh ausgegeben</b> <code>blocks_down</code> <code>blocks_left</code> <code>blocks_right</code> <code>content</code><br><b>Verwendet</b> <code>partials/site-header.html</code> <code>partials/site-footer.html</code></td></tr>
+</tbody></table></div>
+
+<h2 id="pages"><span>Seiten</span><a class="sl-anchor" href="#pages" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Hauptteile der Seiten, die <code>setFoot()</code> und die Abbrüche des Kerns rendern. Siehe <a href="/page-rendering.html">Seitenaufbau</a>.</p>
+<div class="sl-table" data-name="pages"><table>
+<tbody>
+<tr id="pages-home"><td><code>pages/home.html</code><br><b>Roh ausgegeben</b> <code>content</code><br><b>Verwendet</b> <code>layouts/home.html</code></td></tr>
+<tr id="pages-message"><td><code>pages/message.html</code><br><b>Schlüssel</b> <code>home</code> <code>homeurl</code> <code>logo</code> <code>root</code> <code>search</code> <code>sitename</code> <code>theme</code><br><b>Roh ausgegeben</b> <code>content</code> <code>license</code> <code>message_html</code> <code>title</code><br><b>Verwendet</b> <code>layouts/bare.html</code></td></tr>
+<tr id="pages-module"><td><code>pages/module.html</code><br><b>Roh ausgegeben</b> <code>content</code><br><b>Verwendet</b> <code>layouts/app.html</code></td></tr>
+</tbody></table></div>
+
+<h2 id="partials"><span>Partials</span><a class="sl-anchor" href="#partials" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Größere Teile. Ein Modul rendert ein Partial mit <code>getHtmlPart()</code>, oder ein Template bindet es ein.</p>
+<div class="sl-table" data-name="partials"><table>
+<tbody>
+<tr id="partials-account-favorites-chips"><td><code>partials/account-favorites-chips.html</code><br><b>Schlüssel</b> <code>chips[].href</code> <code>chips[].hx_url</code> <code>chips[].icon</code> <code>chips[].is_now</code> <code>chips[].label</code> <code>is_oob</code> <code>mod</code></td></tr>
+<tr id="partials-account-favorites-part"><td><code>partials/account-favorites-part.html</code><br><b>Schlüssel</b> <code>fav_label</code> <code>tally</code><br><b>Verwendet</b> <code>partials/account-favorites-shelves.html</code> <code>partials/account-favorites-chips.html</code></td></tr>
+<tr id="partials-account-favorites-shelves"><td><code>partials/account-favorites-shelves.html</code><br><b>Schlüssel</b> <code>del_label</code> <code>none</code> <code>shelves[].icon</code> <code>shelves[].id</code> <code>shelves[].rows[].del_href</code> <code>shelves[].rows[].href</code> <code>shelves[].rows[].title</code> <code>shelves[].tone</code> <code>show_label</code> <code>token</code><br><b>Roh ausgegeben</b> <code>shelves[].rows[].label_html</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code> <code>fragments/empty.html</code></td></tr>
+<tr id="partials-account-favorites"><td><code>partials/account-favorites.html</code><br><b>Schlüssel</b> <code>fold_note</code> <code>seek</code> <code>seek_head</code> <code>seek_label</code> <code>seek_note</code> <code>seek_url</code><br><b>Verwendet</b> <code>fragments/opt-lamps.html</code> <code>fragments/pane-cap.html</code> <code>partials/account-favorites-chips.html</code> <code>partials/account-favorites-shelves.html</code></td></tr>
+<tr id="partials-account-home"><td><code>partials/account-home.html</code><br><b>Schlüssel</b> <code>actions[].badge</code> <code>actions[].href</code> <code>actions[].icon</code> <code>actions[].label</code> <code>actions[].post</code> <code>actions[].sub</code> <code>actions[].title</code> <code>actions[].tone</code> <code>avatar</code> <code>fav_head</code> <code>favs[].chip_icon</code> <code>favs[].href</code> <code>favs[].icon</code> <code>favs[].mod</code> <code>favs[].title</code> <code>group_label</code> <code>group_name</code> <code>has_level</code> <code>has_points</code> <code>has_rss</code> <code>home_head</code> <code>level</code> <code>level_full</code> <code>level_group</code> <code>level_next</code> <code>name</code> <code>ok_label</code> <code>online_label</code> <code>pm_head</code> <code>pm_href</code> <code>pms[].avatar</code> <code>pms[].date</code> <code>pms[].name</code> <code>pms[].title</code> <code>points_label</code> <code>points_text</code> <code>rank</code> <code>rating</code> <code>rating_label</code> <code>ring</code> <code>rss_action</code> <code>rss_head</code> <code>rss_options[]</code> <code>rss_select_label</code> <code>rss_token</code> <code>rss_url_label</code><br><b>Roh ausgegeben</b> <code>activity_html</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code> <code>fragments/hidden.html</code> <code>fragments/select-option.html</code></td></tr>
+<tr id="partials-account-oauth-finish"><td><code>partials/account-oauth-finish.html</code><br><b>Schlüssel</b> <code>action</code> <code>create_label</code> <code>create_text</code> <code>create_title</code> <code>email_label</code> <code>ext_email</code> <code>ext_name</code> <code>intro</code> <code>link_text</code> <code>link_title</code> <code>login_label</code> <code>name_label</code> <code>provider</code> <code>title</code> <code>token</code><br><b>Roh ausgegeben</b> <code>captcha</code> <code>create_fields_html</code> <code>link_fields_html</code></td></tr>
+<tr id="partials-account-oauth-links"><td><code>partials/account-oauth-links.html</code><br><b>Schlüssel</b> <code>none_text</code> <code>nopw_href</code> <code>nopw_label</code> <code>nopw_text</code> <code>rows[].email</code> <code>rows[].label</code> <code>rows[].prov</code> <code>rows[].since</code><br><b>Roh ausgegeben</b> <code>buttons_html</code> <code>rows[].unlink_html</code></td></tr>
+<tr id="partials-account-profile-feed-list"><td><code>partials/account-profile-feed-list.html</code><br><b>Schlüssel</b> <code>empty</code> <code>entries[].href</code> <code>entries[].label</code> <code>entries[].rating</code> <code>icon_name</code><br><b>Roh ausgegeben</b> <code>entries[].datehtml</code><br><b>Verwendet</b> <code>fragments/empty.html</code></td></tr>
+<tr id="partials-account-profile-feed"><td><code>partials/account-profile-feed.html</code><br><b>Schlüssel</b> <code>head</code> <code>tone</code><br><b>Roh ausgegeben</b> <code>tabs_html</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code></td></tr>
+<tr id="partials-account-profile"><td><code>partials/account-profile.html</code><br><b>Schlüssel</b> <code>avatar</code> <code>col_favs</code> <code>col_items</code> <code>col_rating</code> <code>field_pane</code> <code>group_chips[].name</code> <code>group_chips[].tone</code> <code>group_note</code> <code>group_title</code> <code>groups_head</code> <code>has_level</code> <code>has_sign</code> <code>has_special_group</code> <code>hub[].count</code> <code>hub[].favs</code> <code>hub[].href</code> <code>hub[].icon</code> <code>hub[].rating</code> <code>hub[].title</code> <code>hub_head</code> <code>is_online</code> <code>is_warned</code> <code>level</code> <code>level_group</code> <code>level_next</code> <code>main_head</code> <code>name</code> <code>offline_label</code> <code>online_label</code> <code>panels[].rows[].icon</code> <code>panels[].rows[].is_hidden</code> <code>panels[].rows[].is_private</code> <code>panels[].rows[].label</code> <code>panels[].rows[].value</code> <code>pm_href</code> <code>pm_label</code> <code>points_label</code> <code>points_text</code> <code>rating_label</code> <code>reg_note</code> <code>ring</code> <code>sgroup</code> <code>sgroup_label</code> <code>tags[]</code> <code>tags_head</code> <code>urank</code> <code>warn_note</code> <code>warn_pane</code> <code>warn_title</code> <code>years</code> <code>years_label</code><br><b>Roh ausgegeben</b> <code>avatar_html</code> <code>feed_html</code> <code>panels[].rows[].value_html</code> <code>rank_html</code> <code>rating_html</code> <code>sign</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code> <code>fragments/pane.html</code></td></tr>
+<tr id="partials-account-settings"><td><code>partials/account-settings.html</code><br><b>Schlüssel</b> <code>form_action</code> <code>lamps</code> <code>rail[].at</code> <code>rail[].icon</code> <code>rail[].id</code> <code>rail[].of</code> <code>rail[].title</code> <code>rail_label</code> <code>save_note</code> <code>save_undo</code> <code>sections[].form_close</code> <code>sections[].form_open</code> <code>sections[].icon</code> <code>sections[].id</code> <code>sections[].tiles[].done_text</code> <code>sections[].tiles[].face_alt</code> <code>sections[].tiles[].face_id</code> <code>sections[].tiles[].face_src</code> <code>sections[].tiles[].fields[].hint</code> <code>sections[].tiles[].fields[].hint_id</code> <code>sections[].tiles[].hx_params</code> <code>sections[].tiles[].hx_post</code> <code>sections[].tiles[].hx_target</code> <code>sections[].tiles[].text</code> <code>sections[].tiles[].text_id</code> <code>sections[].tiles[].tone</code> <code>sections[].tiles[].width</code> <code>sections[].title</code><br><b>Roh ausgegeben</b> <code>alert_html</code> <code>form_hidden</code> <code>form_submit</code> <code>sections[].alert_html</code> <code>sections[].tiles[].fields[].control_html</code> <code>sections[].tiles[].rows_html</code><br><b>Verwendet</b> <code>fragments/opt-lamps.html</code> <code>fragments/pane-cap.html</code> <code>fragments/label.html</code></td></tr>
+<tr id="partials-block-sidebar"><td><code>partials/block-sidebar.html</code><br><b>Schlüssel</b> <code>close</code> <code>icon_name</code> <code>id</code> <code>title</code><br><b>Roh ausgegeben</b> <code>content_html</code></td></tr>
+<tr id="partials-block-user-info"><td><code>partials/block-user-info.html</code><br><b>Schlüssel</b> <code>avatar_url</code> <code>change_label</code> <code>favorites_label</code> <code>greeting_label</code> <code>greeting_name</code> <code>group_color</code> <code>group_name</code> <code>has_fav</code> <code>has_meta</code> <code>has_new_in</code> <code>has_privat</code> <code>inbox_count</code> <code>inbox_label</code> <code>is_user</code> <code>logout_label</code> <code>logout_token</code> <code>ngroup_pct</code> <code>outbox_count</code> <code>outbox_label</code> <code>passfor_label</code> <code>points_count</code> <code>points_label</code> <code>privat_label</code> <code>profile_label</code> <code>register_label</code> <code>root</code><br><b>Roh ausgegeben</b> <code>rank_html</code> <code>session_html</code><br><b>Verwendet</b> <code>fragments/block-login-form.html</code></td></tr>
+<tr id="partials-content-list"><td><code>partials/content-list.html</code><br><b>Schlüssel</b> <code>empty</code> <code>rows[]</code> <code>table_open</code><br><b>Roh ausgegeben</b> <code>bulk_html</code> <code>pager_html</code><br><b>Verwendet</b> <code>fragments/table.html</code> <code>fragments/table-row.html</code> <code>fragments/empty.html</code></td></tr>
+<tr id="partials-div"><td><code>partials/div.html</code><br><b>Schlüssel</b> <code>id</code> <code>is_rate</code> <code>rows[].id</code> <code>title</code><br><b>Roh ausgegeben</b> <code>content_html</code> <code>rows[].content_html</code></td></tr>
+<tr id="partials-emoji-panel"><td><code>partials/emoji-panel.html</code><br><b>Schlüssel</b> <code>close_label</code> <code>emoji_label</code> <code>expand_label</code> <code>move_label</code> <code>restore_label</code> <code>src_json</code> <code>words_json</code></td></tr>
+<tr id="partials-file-manager-templates"><td><code>partials/file-manager-templates.html</code></td></tr>
+<tr id="partials-file-manager"><td><code>partials/file-manager.html</code><br><b>Schlüssel</b> <code>accept_attr</code> <code>add_label</code> <code>address_label</code> <code>all_label</code> <code>alt_id</code> <code>alt_label</code> <code>can_delete</code> <code>can_embed</code> <code>can_link</code> <code>can_list</code> <code>can_upload</code> <code>can_zip</code> <code>close_label</code> <code>date_label</code> <code>delete_label</code> <code>drop_label</code> <code>editor_id</code> <code>embed_accept</code> <code>embed_id</code> <code>embed_label</code> <code>embed_note</code> <code>embed_types</code> <code>embed_why</code> <code>expand_label</code> <code>file_id</code> <code>files_label</code> <code>files_note</code> <code>files_why</code> <code>filter_label</code> <code>full_label</code> <code>image_label</code> <code>images_label</code> <code>insas_label</code> <code>insert_label</code> <code>is_field</code> <code>keys</code> <code>limits_text</code> <code>link_label</code> <code>link_lead</code> <code>link_note</code> <code>link_warn</code> <code>list_label</code> <code>markall_label</code> <code>module_text</code> <code>move_label</code> <code>msg_id</code> <code>name_label</code> <code>nofile_label</code> <code>object_id</code> <code>object_label</code> <code>others_label</code> <code>panel_id</code> <code>props_label</code> <code>props_note</code> <code>quota_text</code> <code>refresh_label</code> <code>restore_label</code> <code>room_label</code> <code>room_text</code> <code>size_label</code> <code>stop_label</code> <code>store_label</code> <code>tiles_label</code> <code>title_id</code> <code>title_label</code> <code>type_label</code> <code>unmark_label</code> <code>up_label</code> <code>up_note</code> <code>up_why</code> <code>url_id</code> <code>urlalt_id</code> <code>used_label</code> <code>wait_text</code> <code>zip_label</code><br><b>Verwendet</b> <code>fragments/pager-keys.html</code></td></tr>
+<tr id="partials-foot-controls"><td><code>partials/foot-controls.html</code><br><b>Roh ausgegeben</b> <code>license_html</code> <code>time_html</code></td></tr>
+<tr id="partials-form-add"><td><code>partials/form-add.html</code><br><b>Schlüssel</b> <code>action</code> <code>form_id</code> <code>form_name</code> <code>method</code> <code>name</code> <code>no_enctype</code> <code>title</code><br><b>Roh ausgegeben</b> <code>after_submit</code> <code>captcha</code> <code>fields</code> <code>form_attr</code> <code>note_html</code> <code>submit</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code></td></tr>
+<tr id="partials-form-wrap"><td><code>partials/form-wrap.html</code><br><b>Schlüssel</b> <code>action</code> <code>form_id</code> <code>form_name</code> <code>is_block_languages</code> <code>method</code><br><b>Roh ausgegeben</b> <code>content_html</code> <code>form_attr</code></td></tr>
+<tr id="partials-forum-recent"><td><code>partials/forum-recent.html</code><br><b>Schlüssel</b> <code>author_label</code> <code>last_label</code> <code>replies_label</code> <code>rows[].href</code> <code>rows[].is_hidden</code> <code>rows[].replies</code> <code>rows[].title</code> <code>rows[].views</code> <code>views_label</code><br><b>Roh ausgegeben</b> <code>rows[].author_html</code> <code>rows[].last_html</code> <code>rows[].mark_html</code></td></tr>
+<tr id="partials-forum-teaser"><td><code>partials/forum-teaser.html</code><br><b>Schlüssel</b> <code>by</code> <code>items[].hidden</code> <code>items[].href</code> <code>items[].title</code> <code>items[].when</code> <code>label</code> <code>when_label</code><br><b>Roh ausgegeben</b> <code>items[].poster</code></td></tr>
+<tr id="partials-login-nav"><td><code>partials/login-nav.html</code><br><b>Schlüssel</b> <code>back_field.name_attr</code> <code>back_field.value_attr</code> <code>login</code> <code>lost_link.href</code> <code>lost_link.label</code> <code>lost_link.title</code> <code>name_field.itype</code> <code>name_field.maxlength_num</code> <code>name_field.name_attr</code> <code>name_field.placeholder_text</code> <code>name_field.value_attr</code> <code>op_field.name_attr</code> <code>op_field.value_attr</code> <code>password_field.itype</code> <code>password_field.maxlength_num</code> <code>password_field.name_attr</code> <code>password_field.placeholder_text</code> <code>password_field.value_attr</code> <code>register_link.href</code> <code>register_link.label</code> <code>register_link.title</code> <code>root</code> <code>submit_button.button_type</code> <code>submit_button.label</code> <code>submit_button.title</code> <code>token</code> <code>token_field.name_attr</code> <code>token_field.value_attr</code><br><b>Roh ausgegeben</b> <code>captcha</code> <code>oauth_html</code></td></tr>
+<tr id="partials-mail-frame"><td><code>partials/mail-frame.html</code><br><b>Schlüssel</b> <code>parts[].is_body</code><br><b>Roh ausgegeben</b> <code>parts[].content_html</code></td></tr>
+<tr id="partials-menu"><td><code>partials/menu.html</code><br><b>Schlüssel</b> <code>home</code> <code>is_build</code> <code>menus.main[].blank</code> <code>menus.main[].href</code> <code>menus.main[].icon</code> <code>menus.main[].id</code> <code>menus.main[].kids[].blank</code> <code>menus.main[].kids[].href</code> <code>menus.main[].kids[].icon</code> <code>menus.main[].kids[].id</code> <code>menus.main[].kids[].title</code> <code>menus.main[].title</code></td></tr>
+<tr id="partials-message-block"><td><code>partials/message-block.html</code><br><b>Schlüssel</b> <code>body_label</code> <code>details[].label</code> <code>details[].value</code> <code>intro_text</code> <code>lines[].label</code> <code>lines[].value</code> <code>note</code> <code>note_label</code> <code>title</code><br><b>Roh ausgegeben</b> <code>body_html</code> <code>content_html</code> <code>details[].value_html</code> <code>intro_html</code> <code>lines[].value_html</code> <code>note_html</code> <code>summary_html</code></td></tr>
+<tr id="partials-navi-lower"><td><code>partials/navi-lower.html</code><br><b>Schlüssel</b> <code>back_button</code> <code>home_link</code> <code>top_link</code><br><b>Verwendet</b> <code>fragments/button.html</code> <code>fragments/link.html</code></td></tr>
+<tr id="partials-navi"><td><code>partials/navi.html</code><br><b>Schlüssel</b> <code>add_link</code> <code>best_link</code> <code>home_link</code> <code>is_heading</code> <code>list_link</code> <code>nav_label</code> <code>pop_link</code> <code>title</code><br><b>Verwendet</b> <code>fragments/link.html</code></td></tr>
+<tr id="partials-node-event-view"><td><code>partials/node/event/view.html</code><br><b>Schlüssel</b> <code>ahref</code> <code>author</code> <code>author_label</code> <code>chref</code> <code>ctitle</code> <code>ext.day</code> <code>ext.ends_text</code> <code>ext.is_past</code> <code>ext.month</code> <code>ext.past_label</code> <code>ext.place</code> <code>ext.place_label</code> <code>ext.starts_iso</code> <code>ext.starts_label</code> <code>ext.starts_text</code> <code>ext.time</code> <code>head</code> <code>id</code> <code>is_author</code> <code>is_category</code> <code>is_views</code> <code>rels_head</code> <code>views</code> <code>views_label</code><br><b>Roh ausgegeben</b> <code>assets_html</code> <code>body_html</code> <code>fields_html</code> <code>files_html</code> <code>intro_html</code> <code>poll_html</code> <code>rating_html</code> <code>rels_html</code> <code>tree_html</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code></td></tr>
+<tr id="partials-node-head"><td><code>partials/node/head.html</code><br><b>Schlüssel</b> <code>add_href</code> <code>add_label</code> <code>arch_href</code> <code>arch_label</code> <code>cat_name</code> <code>cats_icon</code> <code>cats_label</code> <code>count_text</code> <code>count_title</code> <code>dir_href</code> <code>dir_label</code> <code>dir_title</code> <code>fav_label</code> <code>filters_label</code> <code>find_label</code> <code>find_mod</code> <code>hint_href</code> <code>is_arch</code> <code>is_asc</code> <code>is_cat</code> <code>is_fav</code> <code>is_home</code> <code>is_let</code> <code>is_new</code> <code>let_name</code> <code>lets_hint</code> <code>lets_label</code> <code>mine[].count</code> <code>mine[].href</code> <code>mine[].icon_name</code> <code>mine[].is_on</code> <code>mine[].label</code> <code>new_label</code> <code>reset_href</code> <code>reset_label</code> <code>root</code> <code>rss_href</code> <code>rss_title</code> <code>search_label</code> <code>seek_href</code> <code>seek_keep[].name</code> <code>seek_keep[].value</code> <code>seek_value</code> <code>show_label</code> <code>sort_label</code> <code>sort_name</code> <code>sorts[].href</code> <code>sorts[].icon_name</code> <code>sorts[].is_current</code> <code>sorts[].label</code> <code>title</code> <code>top_label</code> <code>wins[].icon</code> <code>wins[].id</code> <code>wins[].is_open</code> <code>wins[].name</code> <code>wins[].tone</code><br><b>Roh ausgegeben</b> <code>cats_html</code> <code>lets_html</code> <code>view_html</code> <code>wins[].body_html</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code></td></tr>
+<tr id="partials-node-hints"><td><code>partials/node/hints.html</code><br><b>Schlüssel</b> <code>hints[].href</code> <code>hints[].label</code></td></tr>
+<tr id="partials-node-list"><td><code>partials/node/list.html</code><br><b>Schlüssel</b> <code>date_label</code> <code>empty</code> <code>groups[].label</code> <code>intro</code> <code>is_compact</code> <code>is_row</code> <code>is_tiles</code> <code>more_href</code> <code>more_label</code> <code>rail[].date</code> <code>rail[].date_iso</code> <code>rail[].href</code> <code>rail[].id</code> <code>rail[].is_first</code> <code>rail[].title</code> <code>rail_name</code> <code>read_label</code> <code>title</code><br><b>Roh ausgegeben</b> <code>groups[].items_html</code> <code>head_html</code> <code>pager_html</code> <code>rail[].intro_html</code><br><b>Verwendet</b> <code>fragments/date-head.html</code> <code>fragments/empty.html</code></td></tr>
+<tr id="partials-node-support-view"><td><code>partials/node/support/view.html</code><br><b>Schlüssel</b> <code>ahref</code> <code>author</code> <code>author_label</code> <code>chref</code> <code>ctitle</code> <code>ctone</code> <code>date</code> <code>date_iso</code> <code>date_label</code> <code>ext.action</code> <code>ext.card_href</code> <code>ext.is_author</code> <code>ext.is_closed</code> <code>ext.is_owner</code> <code>ext.next</code> <code>ext.prio_label</code> <code>ext.prio_title</code> <code>ext.state_label</code> <code>ext.state_title</code> <code>ext.switch_label</code> <code>ext.token</code> <code>ext.version</code> <code>head</code> <code>id</code> <code>is_author</code> <code>is_category</code> <code>is_date</code> <code>is_live</code> <code>is_views</code> <code>rels_head</code> <code>views</code> <code>views_label</code><br><b>Roh ausgegeben</b> <code>assets_html</code> <code>body_html</code> <code>cicon_html</code> <code>fields_html</code> <code>files_html</code> <code>intro_html</code> <code>poll_html</code> <code>rating_html</code> <code>rels_html</code> <code>tree_html</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code></td></tr>
+<tr id="partials-node-view"><td><code>partials/node/view.html</code><br><b>Schlüssel</b> <code>ahref</code> <code>author</code> <code>author_label</code> <code>chref</code> <code>ctitle</code> <code>ctone</code> <code>date</code> <code>date_iso</code> <code>date_label</code> <code>head</code> <code>id</code> <code>is_author</code> <code>is_category</code> <code>is_date</code> <code>is_docs</code> <code>is_faq</code> <code>is_files</code> <code>is_media</code> <code>is_views</code> <code>rels_head</code> <code>views</code> <code>views_label</code><br><b>Roh ausgegeben</b> <code>assets_html</code> <code>body_html</code> <code>cicon_html</code> <code>fields_html</code> <code>files_html</code> <code>intro_html</code> <code>poll_html</code> <code>rating_html</code> <code>rels_html</code> <code>tree_html</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code></td></tr>
+<tr id="partials-presentation-dev"><td><code>partials/presentation-dev.html</code><br><b>Schlüssel</b> <code>board_cap</code> <code>commits[].date</code> <code>commits[].has_tags</code> <code>commits[].href</code> <code>commits[].is_ext</code> <code>commits[].is_on</code> <code>commits[].iso</code> <code>commits[].note</code> <code>commits[].short</code> <code>commits[].tags[]</code> <code>commits[].text</code> <code>commits[].title</code> <code>first.date</code> <code>first.note</code> <code>first.short</code> <code>first.tags[]</code> <code>first.text</code> <code>first.title</code> <code>focus_cap</code> <code>focus_recent</code> <code>foot[]</code> <code>has_commits</code> <code>head</code> <code>none</code> <code>pipe_cap</code> <code>steps[].icon</code> <code>steps[].label</code><br><b>Verwendet</b> <code>fragments/presentation-head.html</code> <code>fragments/pane-cap.html</code> <code>fragments/presentation-stat.html</code></td></tr>
+<tr id="partials-presentation-dna"><td><code>partials/presentation-dna.html</code><br><b>Schlüssel</b> <code>head</code> <code>items[].h</code> <code>items[].icon</code> <code>items[].key</code> <code>items[].more</code> <code>items[].src</code> <code>items[].text</code> <code>items[].title</code> <code>items[].w</code><br><b>Verwendet</b> <code>fragments/presentation-head.html</code></td></tr>
+<tr id="partials-presentation-gallery"><td><code>partials/presentation-gallery.html</code><br><b>Schlüssel</b> <code>count</code> <code>head</code> <code>hint</code> <code>is_brand</code> <code>items[].down</code> <code>items[].group</code> <code>items[].h</code> <code>items[].href</code> <code>items[].is_contain</code> <code>items[].is_first</code> <code>items[].is_hidden</code> <code>items[].open</code> <code>items[].pos</code> <code>items[].title</code> <code>items[].w</code> <code>last</code> <code>next</code> <code>of</code> <code>over</code> <code>prev</code> <code>role</code> <code>title</code><br><b>Verwendet</b> <code>fragments/presentation-head.html</code> <code>fragments/presentation-site.html</code></td></tr>
+<tr id="partials-presentation-guard"><td><code>partials/presentation-guard.html</code><br><b>Schlüssel</b> <code>allow</code> <code>badge</code> <code>badge_off</code> <code>block</code> <code>caught</code> <code>class_cap</code> <code>classifier.stats[]</code> <code>classifier.text</code> <code>deny</code> <code>entry</code> <code>head</code> <code>legend[].icon</code> <code>legend[].label</code> <code>legend[].tone</code> <code>log[].label</code> <code>log[].result</code> <code>log[].tone</code> <code>log_cap</code> <code>net</code> <code>note</code> <code>panes[].icon</code> <code>panes[].title</code> <code>pass</code> <code>policy</code> <code>policy_text</code> <code>quarantine</code> <code>rate</code> <code>rate_label</code> <code>scan</code> <code>track</code> <code>travellers[].icon</code> <code>travellers[].is_bad</code> <code>travellers[].label</code> <code>travellers[].result</code> <code>travellers[].text</code> <code>travellers[].tone</code> <code>travellers[].verdict</code> <code>travellers[].zone</code> <code>trusted</code> <code>trusted_text</code> <code>types[].icon</code> <code>types[].label</code> <code>types[].tone</code> <code>types[].verdict</code> <code>types_cap</code> <code>waiting[].icon</code> <code>waiting[].label</code> <code>waiting[].text</code> <code>waiting[].tone</code> <code>waiting_title</code> <code>zones[].label</code> <code>zones[].num</code><br><b>Verwendet</b> <code>fragments/presentation-head.html</code> <code>fragments/pane-cap.html</code> <code>fragments/presentation-stat.html</code></td></tr>
+<tr id="partials-presentation-hero"><td><code>partials/presentation-hero.html</code><br><b>Schlüssel</b> <code>cache_ring</code> <code>cockpit_cap</code> <code>core.chart</code> <code>core.flow[]</code> <code>core.menu[].icon</code> <code>core.menu[].is_on</code> <code>core.menu[].label</code> <code>core.menu[].path</code> <code>core.menu[].trace</code> <code>core.metrics[].label</code> <code>core.metrics[].value</code> <code>core.online</code> <code>core.stack[].icon</code> <code>core.stack[].is_ok</code> <code>core.stack[].name</code> <code>core.stack[].note</code> <code>core.trace[].name</code> <code>core.trace[].time</code> <code>core.trace[].value</code> <code>core.view</code> <code>core_cap</code> <code>eyebrow</code> <code>facts[]</code> <code>gen_ring</code> <code>head_a</code> <code>head_b</code> <code>head_c</code> <code>lead</code> <code>nominal</code> <code>online_ring</code> <code>plate.bars[].num</code> <code>plate.pass</code> <code>plate.total</code> <code>qnum_ring</code> <code>strip[].icon</code> <code>strip[].label</code> <code>strip[].unit</code> <code>strip[].value</code> <code>tech[].icon</code> <code>tech[].name</code> <code>tech[].note</code> <code>tech[].tone</code> <code>tech_label</code> <code>ticks[].name</code> <code>ticks[].text</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code> <code>fragments/presentation-ring.html</code> <code>fragments/presentation-stat.html</code></td></tr>
+<tr id="partials-presentation-modules"><td><code>partials/presentation-modules.html</code><br><b>Schlüssel</b> <code>blocks.fill.banner</code> <code>blocks.fill.bottom</code> <code>blocks.fill.footer</code> <code>blocks.fill.left</code> <code>blocks.fill.right</code> <code>blocks.fill.top</code> <code>blocks.nodes[].at</code> <code>blocks.nodes[].icon</code> <code>blocks.nodes[].is_file</code> <code>blocks.nodes[].is_on</code> <code>blocks.nodes[].path</code> <code>blocks.nodes[].pos</code> <code>blocks.nodes[].slot</code> <code>blocks.nodes[].title</code> <code>blocks.router</code> <code>blocks.router_note</code> <code>blocks.rules[].icon</code> <code>blocks.rules[].note</code> <code>blocks.rules[].title</code> <code>blocks.slots.banner</code> <code>blocks.slots.bottom</code> <code>blocks.slots.footer</code> <code>blocks.slots.left</code> <code>blocks.slots.right</code> <code>blocks.slots.top</code> <code>blocks_cap</code> <code>groups[].tags[]</code> <code>head</code> <code>layout_cap</code> <code>lit.eight</code> <code>lit.five</code> <code>lit.four</code> <code>lit.one</code> <code>lit.seven</code> <code>lit.six</code> <code>lit.three</code> <code>lit.two</code> <code>logo</code> <code>mods[].href</code> <code>mods[].is_on</code> <code>mods[].label</code> <code>mods[].note</code> <code>presets.items[].is_on</code> <code>presets.items[].label</code> <code>presets.items[].mods</code> <code>presets.label</code> <code>presets.note</code> <code>root</code> <code>theme</code><br><b>Verwendet</b> <code>fragments/presentation-head.html</code> <code>fragments/pane-cap.html</code></td></tr>
+<tr id="partials-presentation-pipeline"><td><code>partials/presentation-pipeline.html</code><br><b>Schlüssel</b> <code>cache</code> <code>cache_note</code> <code>cache_state</code> <code>cases[].is_on</code> <code>cases[].name</code> <code>cases[].text</code> <code>cases[].tone</code> <code>decision</code> <code>flows[].badge</code> <code>flows[].btone</code> <code>flows[].gatea</code> <code>flows[].gateb</code> <code>flows[].modb</code> <code>flows[].mode</code> <code>flows[].on</code> <code>flows[].route</code> <code>flows[].seq</code> <code>flows[].state</code> <code>flows[].sub</code> <code>head</code> <code>is_on</code> <code>mode</code> <code>nodes[].a</code> <code>nodes[].b</code> <code>nodes[].icon</code> <code>nodes[].is_gate</code> <code>nodes[].num</code> <code>nodes[].title</code> <code>note</code> <code>parsing</code> <code>root</code> <code>route</code> <code>states[]</code> <code>store</code> <code>stored</code> <code>theme</code> <code>tree_cap</code><br><b>Verwendet</b> <code>fragments/presentation-head.html</code> <code>fragments/pane-cap.html</code> <code>fragments/presentation-stat.html</code></td></tr>
+<tr id="partials-presentation-pulse"><td><code>partials/presentation-pulse.html</code><br><b>Schlüssel</b> <code>cards[].has_date</code> <code>cards[].heading</code> <code>cards[].href</code> <code>cards[].icon</code> <code>cards[].link</code> <code>cards[].over</code> <code>cards[].text</code> <code>cards[].title</code> <code>cards[].tone</code> <code>cards[].when</code> <code>head</code><br><b>Verwendet</b> <code>fragments/presentation-head.html</code></td></tr>
+<tr id="partials-presentation-rail"><td><code>partials/presentation-rail.html</code><br><b>Schlüssel</b> <code>first</code> <code>items[].id</code> <code>items[].is_current</code> <code>items[].label</code> <code>items[].num</code> <code>items[].sub</code> <code>label</code> <code>total</code></td></tr>
+<tr id="partials-presentation-rhythm"><td><code>partials/presentation-rhythm.html</code><br><b>Schlüssel</b> <code>change</code> <code>chart_label</code> <code>has_change</code> <code>head</code> <code>legend[]</code> <code>period_label</code> <code>periods[].is_on</code> <code>periods[].key</code> <code>periods[].label</code> <code>series</code> <code>view_label</code> <code>views[].icon</code> <code>views[].is_on</code> <code>views[].key</code> <code>views[].label</code> <code>vitals.note</code> <code>vitals.rows[].icon</code> <code>vitals.rows[].label</code> <code>vitals.rows[].tone</code> <code>vitals.rows[].value</code> <code>vitals.text</code> <code>vitals.title</code> <code>vitals_cap</code> <code>volume</code> <code>volume_label</code> <code>vring</code><br><b>Verwendet</b> <code>fragments/presentation-head.html</code> <code>fragments/pane-cap.html</code> <code>fragments/presentation-ring.html</code></td></tr>
+<tr id="partials-presentation-runtime"><td><code>partials/presentation-runtime.html</code><br><b>Schlüssel</b> <code>db.rows[].has_part</code> <code>db.rows[].label</code> <code>db.rows[].part</code> <code>db.rows[].value</code> <code>db_cap</code> <code>devtools.captured</code> <code>devtools.demo</code> <code>devtools.errhead</code> <code>devtools.masked</code> <code>devtools.note</code> <code>devtools.over</code> <code>devtools.perf[]</code> <code>devtools.profile</code> <code>devtools.route</code> <code>devtools.tabs[].is_on</code> <code>devtools.tabs[].label</code> <code>events[].name</code> <code>events[].time</code> <code>events[].tone</code> <code>events[].verdict</code> <code>head</code> <code>online.dials[]</code> <code>online.rows[].label</code> <code>online.rows[].value</code> <code>online_cap</code> <code>pdo.cases[].elapsed</code> <code>pdo.cases[].is_prepared</code> <code>pdo.cases[].is_write</code> <code>pdo.cases[].mode</code> <code>pdo.cases[].params</code> <code>pdo.cases[].query</code> <code>pdo.cases[].result</code> <code>pdo.cases[].state</code> <code>pdo.cases[].verb</code> <code>pdo.comment</code> <code>pdo.first.elapsed</code> <code>pdo.first.plist[]</code> <code>pdo.first.query</code> <code>pdo.first.result</code> <code>pdo.first.verb</code> <code>pdo.mode</code> <code>pdo.nocomment</code> <code>pdo.nodes[].icon</code> <code>pdo.nodes[].note</code> <code>pdo.nodes[].num</code> <code>pdo.nodes[].title</code> <code>pdo.result</code> <code>pdo.state</code> <code>pdo.stats[]</code> <code>pdo.title</code> <code>resp.chart</code> <code>resp.series</code> <code>resp.unit</code> <code>resp.value</code> <code>resp_cap</code><br><b>Verwendet</b> <code>fragments/presentation-head.html</code> <code>fragments/pane-cap.html</code> <code>fragments/presentation-ring.html</code> <code>fragments/presentation-stat.html</code></td></tr>
+<tr id="partials-presentation-stats"><td><code>partials/presentation-stats.html</code><br><b>Schlüssel</b> <code>board[]</code> <code>board_cap</code> <code>claim_cap</code> <code>claim_tags[]</code> <code>claim_text</code> <code>claim_title</code> <code>has_today</code> <code>head</code> <code>hours[].part</code> <code>hours_cap</code> <code>note</code> <code>rings[]</code><br><b>Verwendet</b> <code>fragments/presentation-head.html</code> <code>fragments/pane-cap.html</code> <code>fragments/presentation-stat.html</code> <code>fragments/presentation-ring.html</code></td></tr>
+<tr id="partials-presentation-voices"><td><code>partials/presentation-voices.html</code><br><b>Schlüssel</b> <code>cap</code> <code>head</code> <code>items[].initials</code> <code>items[].marks[].icon</code> <code>items[].marks[].label</code> <code>items[].name</code> <code>items[].role</code> <code>items[].since</code> <code>items[].since_label</code> <code>items[].site</code> <code>items[].text</code> <code>items[].tone</code><br><b>Verwendet</b> <code>fragments/presentation-head.html</code> <code>fragments/pane-cap.html</code></td></tr>
+<tr id="partials-presentation"><td><code>partials/presentation.html</code><br><b>Schlüssel</b> <code>archive</code> <code>dev</code> <code>dna</code> <code>guard</code> <code>hero</code> <code>modules</code> <code>pipeline</code> <code>pulse</code> <code>rail</code> <code>rhythm</code> <code>runtime</code> <code>script</code> <code>sites</code> <code>stats</code> <code>voices</code><br><b>Verwendet</b> <code>partials/presentation-hero.html</code> <code>partials/presentation-rail.html</code> <code>partials/presentation-rhythm.html</code> <code>partials/presentation-modules.html</code> <code>partials/presentation-guard.html</code> <code>partials/presentation-runtime.html</code> <code>partials/presentation-dev.html</code> <code>partials/presentation-stats.html</code> <code>partials/presentation-pipeline.html</code> <code>partials/presentation-dna.html</code> <code>partials/presentation-gallery.html</code> <code>partials/presentation-voices.html</code> <code>partials/presentation-pulse.html</code> <code>fragments/head-script-src.html</code></td></tr>
+<tr id="partials-preview"><td><code>partials/preview.html</code><br><b>Schlüssel</b> <code>head</code> <code>id</code><br><b>Roh ausgegeben</b> <code>body_a</code> <code>body_b</code> <code>body_c</code> <code>content_html</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code></td></tr>
+<tr id="partials-privat-list"><td><code>partials/privat-list.html</code><br><b>Schlüssel</b> <code>bulk_url</code> <code>empty</code> <code>groups[].rows[]</code><br><b>Roh ausgegeben</b> <code>bulk_html</code> <code>hidden_html</code> <code>pager_html</code><br><b>Verwendet</b> <code>fragments/date-head.html</code> <code>fragments/privat-row.html</code> <code>fragments/empty.html</code></td></tr>
+<tr id="partials-privat-page"><td><code>partials/privat-page.html</code><br><b>Schlüssel</b> <code>back_label</code> <code>chips[].grp</code> <code>chips[].label</code> <code>chips[].num</code> <code>chips[].on</code> <code>chips[].val</code> <code>filter_label</code> <code>find</code> <code>find_url</code> <code>list_label</code> <code>open_post</code> <code>pane</code> <code>reset_label</code> <code>root</code> <code>search_label</code> <code>seek_label</code> <code>send_label</code> <code>send_url</code> <code>shown</code> <code>sort_label</code> <code>token</code> <code>view_label</code> <code>wait_note</code><br><b>Roh ausgegeben</b> <code>focus_html</code> <code>head_row_html</code> <code>list_html</code> <code>notes_html</code> <code>shelves_html</code> <code>sort_html</code> <code>text_row_html</code> <code>to_row_html</code> <code>token_html</code> <code>tools_html</code> <code>view_html</code></td></tr>
+<tr id="partials-privat-view"><td><code>partials/privat-view.html</code><br><b>Schlüssel</b> <code>acts[].confirm</code> <code>acts[].href</code> <code>acts[].icon</code> <code>acts[].on</code> <code>acts[].title</code> <code>author</code> <code>avatar</code> <code>blank</code> <code>carry_body</code> <code>carry_name</code> <code>carry_title</code> <code>forward_href</code> <code>forward_label</code> <code>is_blank</code> <code>is_carry</code> <code>is_reply</code> <code>is_wipe</code> <code>note</code> <code>reply_label</code> <code>ring</code> <code>title</code> <code>token</code> <code>wipe_label</code><br><b>Roh ausgegeben</b> <code>author_html</code> <code>chips_html</code> <code>sig_html</code> <code>text_html</code><br><b>Verwendet</b> <code>fragments/empty.html</code></td></tr>
+<tr id="partials-session-stats"><td><code>partials/session-stats.html</code><br><b>Schlüssel</b> <code>every</code> <code>is_bar</code> <code>is_foot</code> <code>is_wait</code> <code>kinds[].icon</code> <code>kinds[].is_now</code> <code>kinds[].key</code> <code>kinds[].label</code> <code>kinds[].num</code> <code>kinds[].url</code> <code>lands[].name</code> <code>lands[].num</code> <code>lands[].pct</code> <code>pages[].href</code> <code>pages[].num</code> <code>pages[].pct</code> <code>pages[].url</code> <code>rows[].ago</code> <code>rows[].avatar</code> <code>rows[].href</code> <code>rows[].icon</code> <code>rows[].ip</code> <code>rows[].ip_url</code> <code>rows[].kind</code> <code>rows[].kind_label</code> <code>rows[].name</code> <code>rows[].name_url</code> <code>rows[].url</code> <code>rows_num</code> <code>shares[].key</code> <code>shares[].pct</code> <code>tiles</code> <code>url</code><br><b>Roh ausgegeben</b> <code>lands[].flag_html</code> <code>live_html</code> <code>rows[].flag_html</code><br><b>Verwendet</b> <code>fragments/metric-list.html</code></td></tr>
+<tr id="partials-session-summary"><td><code>partials/session-summary.html</code><br><b>Schlüssel</b> <code>admins_count</code> <code>admins_label</code> <code>admins_pct</code> <code>bots_count</code> <code>bots_end_pct</code> <code>bots_label</code> <code>has_rows</code> <code>live_every</code> <code>members_count</code> <code>members_label</code> <code>members_pct</code> <code>online_label</code> <code>overall_count</code> <code>overall_label</code> <code>ring_label</code> <code>root</code> <code>rows_query</code> <code>show_admins</code> <code>show_bots</code> <code>show_online_chip</code> <code>stats_id</code> <code>toggle_id</code> <code>toggle_label</code> <code>toggle_title</code> <code>update_label</code> <code>update_query</code> <code>update_target</code> <code>update_title</code> <code>visitors_count</code> <code>visitors_label</code> <code>visitors_pct</code><br><b>Roh ausgegeben</b> <code>rows_html</code><br><b>Verwendet</b> <code>fragments/live-chip.html</code></td></tr>
+<tr id="partials-site-footer"><td><code>partials/site-footer.html</code><br><b>Schlüssel</b> <code>foot_h</code> <code>foot_w</code> <code>is_build</code> <code>menus.foot[].blank</code> <code>menus.foot[].href</code> <code>menus.foot[].icon</code> <code>menus.foot[].id</code> <code>menus.foot[].title</code> <code>parts.address</code> <code>parts.email</code> <code>parts.footlogo</code> <code>parts.lineon</code> <code>parts.linetitle</code> <code>parts.madein</code> <code>parts.marks[].img</code> <code>parts.marks[].logo</code> <code>parts.marks[].title</code> <code>parts.marks[].url</code> <code>parts.marks[].url_ext</code> <code>parts.markson</code> <code>parts.markstitle</code> <code>parts.panebtn</code> <code>parts.panecap</code> <code>parts.panehref</code> <code>parts.panehref_ext</code> <code>parts.paneon</code> <code>parts.panever</code> <code>parts.phone</code> <code>parts.phone_tel</code> <code>parts.tabs[].href</code> <code>parts.tabs[].is_first</code> <code>parts.tabs[].order_num</code> <code>parts.tabs[].title</code> <code>parts.tabson</code> <code>parts.tagline</code> <code>parts.web</code> <code>root</code> <code>sitename</code> <code>slogan</code> <code>theme</code><br><b>Roh ausgegeben</b> <code>build_html</code> <code>debug_html</code> <code>dock_html</code> <code>foot_html</code> <code>forumblock</code> <code>windows_html</code></td></tr>
+<tr id="partials-site-header"><td><code>partials/site-header.html</code><br><b>Schlüssel</b> <code>is_build</code> <code>is_still</code> <code>lang</code> <code>live_note</code> <code>logo</code> <code>logo_h</code> <code>logo_w</code> <code>mode</code> <code>modul</code> <code>parts.panebtn</code> <code>parts.panecap</code> <code>parts.panehref</code> <code>parts.panehref_ext</code> <code>parts.paneon</code> <code>parts.panever</code> <code>parts.social[].icon</code> <code>parts.social[].order_num</code> <code>parts.social[].title</code> <code>parts.social[].tone</code> <code>parts.social[].url</code> <code>parts.social[].url_ext</code> <code>parts.tagline</code> <code>pm_poll</code> <code>root</code> <code>search</code> <code>season</code> <code>sitename</code> <code>slogan</code> <code>sound_url</code> <code>theme</code><br><b>Roh ausgegeben</b> <code>faqtitle</code> <code>head_html</code> <code>links</code> <code>login</code> <code>meta</code> <code>mode_html</code> <code>preload</code> <code>scripts</code><br><b>Verwendet</b> <code>partials/menu.html</code></td></tr>
+<tr id="partials-sitemap"><td><code>partials/sitemap.html</code><br><b>Schlüssel</b> <code>head</code> <code>none</code> <code>secs[].cats[].count</code> <code>secs[].cats[].href</code> <code>secs[].cats[].title</code> <code>secs[].icon</code> <code>secs[].id</code> <code>secs[].title</code> <code>secs[].tone</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code> <code>fragments/sitemap-rows.html</code> <code>fragments/empty.html</code></td></tr>
+<tr id="partials-tabs"><td><code>partials/tabs.html</code><br><b>Schlüssel</b> <code>id</code> <code>is_runtime</code> <code>is_subtabs</code><br><b>Roh ausgegeben</b> <code>content_html</code> <code>tabs_html</code></td></tr>
+<tr id="partials-users-win"><td><code>partials/users-win.html</code><br><b>Schlüssel</b> <code>count_label</code> <code>is_rules</code> <code>is_tiles</code> <code>limit_label</code> <code>points_label</code> <code>rows[].count</code> <code>rows[].floor</code> <code>rows[].href</code> <code>rows[].icon</code> <code>rows[].intro</code> <code>rows[].is_plus</code> <code>rows[].is_spec</code> <code>rows[].limit</code> <code>rows[].name</code> <code>rows[].points</code> <code>spec_label</code><br><b>Roh ausgegeben</b> <code>rows[].rank_html</code><br><b>Verwendet</b> <code>fragments/category-row.html</code></td></tr>
+<tr id="partials-users"><td><code>partials/users.html</code><br><b>Schlüssel</b> <code>empty</code> <code>from_label</code> <code>group_label</code> <code>has_points</code> <code>head</code> <code>info_label</code> <code>is_cards</code> <code>is_moder</code> <code>is_podium</code> <code>lead[].avatar</code> <code>lead[].fresh[]</code> <code>lead[].href</code> <code>lead[].is_first</code> <code>lead[].is_me</code> <code>lead[].name</code> <code>lead[].place</code> <code>lead[].points</code> <code>lead[].ring</code> <code>lead[].step</code> <code>lead_head</code> <code>mine[].note</code> <code>mine[].part</code> <code>more_href</code> <code>more_label</code> <code>panes[].has_rank</code> <code>panes[].id</code> <code>panes[].rows[].avatar</code> <code>panes[].rows[].fresh[]</code> <code>panes[].rows[].href</code> <code>panes[].rows[].is_lead</code> <code>panes[].rows[].is_me</code> <code>panes[].rows[].name</code> <code>panes[].rows[].origin</code> <code>panes[].rows[].place</code> <code>panes[].rows[].points</code> <code>panes[].rows[].reg</code> <code>panes[].rows[].reg_iso</code> <code>panes[].rows[].tips[]</code> <code>panes[].tone</code> <code>place_label</code> <code>points_label</code> <code>profile_label</code> <code>reg_label</code> <code>rows[].avatar</code> <code>rows[].fresh[]</code> <code>rows[].href</code> <code>rows[].is_lead</code> <code>rows[].is_me</code> <code>rows[].name</code> <code>rows[].origin</code> <code>rows[].place</code> <code>rows[].points</code> <code>rows[].reg</code> <code>rows[].reg_iso</code> <code>rows[].ring</code> <code>rows[].step</code> <code>rows[].step_href</code> <code>rows[].tips[]</code> <code>rows[].visit</code> <code>visit_label</code> <code>you_label</code><br><b>Roh ausgegeben</b> <code>lead[].rank_html</code> <code>pager_html</code> <code>panes[].rows[].rank_html</code> <code>rows[].rank_html</code><br><b>Verwendet</b> <code>partials/node/head.html</code> <code>fragments/pane-cap.html</code> <code>fragments/fresh.html</code> <code>fragments/popover.html</code> <code>fragments/empty.html</code></td></tr>
+<tr id="partials-voting-home"><td><code>partials/voting-home.html</code><br><b>Schlüssel</b> <code>act_label</code> <code>comm_label</code> <code>end_label</code> <code>head</code> <code>rows[].comm</code> <code>rows[].href</code> <code>rows[].id</code> <code>rows[].is_closed</code> <code>rows[].is_moder</code> <code>rows[].tips[]</code> <code>rows[].title</code> <code>rows[].vote</code> <code>votes_label</code><br><b>Roh ausgegeben</b> <code>pager_html</code> <code>rows[].fresh_html</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code> <code>fragments/popover.html</code> <code>fragments/dial.html</code></td></tr>
+<tr id="partials-voting-widget"><td><code>partials/voting-widget.html</code><br><b>Schlüssel</b> <code>form_id</code> <code>has_form</code> <code>is_closed</code> <code>is_page</code> <code>is_section</code> <code>is_view</code> <code>is_widget</code> <code>live_every</code> <code>live_query</code> <code>poll_id</code> <code>root</code> <code>title</code> <code>token</code><br><b>Roh ausgegeben</b> <code>admin_html</code> <code>comm_html</code> <code>items_html</code> <code>polls_html</code> <code>post_html</code> <code>votes_html</code><br><b>Verwendet</b> <code>fragments/live-chip.html</code></td></tr>
+</tbody></table></div>
+
+<h2 id="fragments"><span>Fragmente</span><a class="sl-anchor" href="#fragments" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Kleine Stücke. PHP rendert ein Fragment mit <code>getHtmlFrag()</code>, oder ein Template bindet es ein.</p>
+<div class="sl-table" data-name="fragments"><table>
+<tbody>
+<tr id="fragments-account-nav"><td><code>fragments/account-nav.html</code><br><b>Schlüssel</b> <code>items[].badge</code> <code>items[].badge_id</code> <code>items[].href</code> <code>items[].icon</code> <code>items[].label</code> <code>items[].post</code> <code>items[].sub</code> <code>items[].title</code> <code>items[].tone</code></td></tr>
+<tr id="fragments-admin-block"><td><code>fragments/admin-block.html</code><br><b>Schlüssel</b> <code>fresh_query</code> <code>home_url</code> <code>is_dead</code> <code>links[].dead_title</code> <code>links[].href</code> <code>links[].icon</code> <code>links[].label</code> <code>links[].title</code> <code>links_num</code> <code>logout_token</code> <code>logout_url</code> <code>page.href</code> <code>page.icon</code> <code>page.label</code> <code>root</code> <code>site_url</code> <code>stats_id</code><br><b>Roh ausgegeben</b> <code>summary_html</code></td></tr>
+<tr id="fragments-alert"><td><code>fragments/alert.html</code><br><b>Schlüssel</b> <code>is_warn</code> <code>messages[]</code> <code>type</code><br><b>Roh ausgegeben</b> <code>acts_html</code> <code>meta</code> <code>text</code></td></tr>
+<tr id="fragments-aurora-head-banner"><td><code>fragments/aurora-head-banner.html</code><br><b>Schlüssel</b> <code>module</code><br><b>Roh ausgegeben</b> <code>category</code></td></tr>
+<tr id="fragments-block-all"><td><code>fragments/block-all.html</code><br><b>Schlüssel</b> <code>is_plain</code> <code>pick</code><br><b>Roh ausgegeben</b> <code>content</code> <code>dial_html</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code></td></tr>
+<tr id="fragments-block-content"><td><code>fragments/block-content.html</code><br><b>Schlüssel</b> <code>class</code> <code>describedby</code> <code>has_hr</code> <code>id</code> <code>is_block_flags</code> <code>is_block_module_section</code> <code>is_block_modules</code> <code>is_bulk_bar</code> <code>is_center</code> <code>is_comments_section</code> <code>is_form_submit</code> <code>is_hidden</code> <code>is_post_vote</code> <code>is_pull_right</code> <code>is_quick</code> <code>is_radio_group</code> <code>is_search_line</code> <code>is_search_meta</code> <code>is_section</code> <code>is_signature</code> <code>is_snippet</code> <code>labelledby</code> <code>switch</code><br><b>Roh ausgegeben</b> <code>content</code></td></tr>
+<tr id="fragments-block-fold"><td><code>fragments/block-fold.html</code><br><b>Schlüssel</b> <code>num</code> <code>title</code><br><b>Roh ausgegeben</b> <code>content_html</code></td></tr>
+<tr id="fragments-block-login-form"><td><code>fragments/block-login-form.html</code><br><b>Schlüssel</b> <code>login_label</code> <code>nickname_label</code> <code>password_label</code> <code>root</code><br><b>Roh ausgegeben</b> <code>captcha_html</code> <code>hidden_inputs</code> <code>name_input</code> <code>oauth_html</code></td></tr>
+<tr id="fragments-block-menu"><td><code>fragments/block-menu.html</code><br><b>Schlüssel</b> <code>items[].blank</code> <code>items[].href</code> <code>items[].icon</code> <code>items[].kids[].blank</code> <code>items[].kids[].href</code> <code>items[].kids[].icon</code> <code>items[].kids[].title</code> <code>items[].title</code></td></tr>
+<tr id="fragments-blockquote"><td><code>fragments/blockquote.html</code><br><b>Schlüssel</b> <code>callout_type</code> <code>is_callout</code> <code>is_hide</code> <code>title_text</code><br><b>Roh ausgegeben</b> <code>content_html</code></td></tr>
+<tr id="fragments-bootstrap-icon"><td><code>fragments/bootstrap-icon.html</code><br><b>Schlüssel</b> <code>color_attr</code> <code>icon_name</code> <code>title_text</code></td></tr>
+<tr id="fragments-builder"><td><code>fragments/builder.html</code></td></tr>
+<tr id="fragments-button"><td><code>fragments/button.html</code><br><b>Schlüssel</b> <code>button_type</code> <code>class</code> <code>hx_include</code> <code>hx_post</code> <code>hx_swap</code> <code>hx_target</code> <code>icon_name</code> <code>input_id</code> <code>is_back</code> <code>is_navi_lower</code> <code>label</code> <code>submit_label</code> <code>title</code> <code>update_label</code><br><b>Roh ausgegeben</b> <code>button_attr</code> <code>input_attr</code> <code>reset_url</code></td></tr>
+<tr id="fragments-cabinet-notes"><td><code>fragments/cabinet-notes.html</code><br><b>Schlüssel</b> <code>is_oob</code><br><b>Roh ausgegeben</b> <code>notes_html</code></td></tr>
+<tr id="fragments-captcha-altcha"><td><code>fragments/captcha-altcha.html</code><br><b>Schlüssel</b> <code>challenge</code> <code>config_attr</code> <code>display</code> <code>field_name</code> <code>hp_name</code> <code>lang_code</code> <code>script_src</code> <code>ts_name</code> <code>ts_value</code><br><b>Roh ausgegeben</b> <code>script_attr</code> <code>strings_json</code></td></tr>
+<tr id="fragments-category-crumb"><td><code>fragments/category-crumb.html</code><br><b>Schlüssel</b> <code>href</code> <code>is_current</code> <code>is_sep</code> <code>name</code> <code>tone</code><br><b>Roh ausgegeben</b> <code>sep_html</code></td></tr>
+<tr id="fragments-category-nav"><td><code>fragments/category-nav.html</code><br><b>Schlüssel</b> <code>label</code><br><b>Roh ausgegeben</b> <code>crumbs</code></td></tr>
+<tr id="fragments-category-row"><td><code>fragments/category-row.html</code><br><b>Schlüssel</b> <code>count</code> <code>count_title</code> <code>description</code> <code>href</code> <code>icon_name</code> <code>is_current</code> <code>is_hidden</code> <code>name</code> <code>subs[].href</code> <code>subs[].is_current</code> <code>subs[].name</code> <code>subs[].title</code> <code>title</code> <code>tone</code></td></tr>
+<tr id="fragments-check-list"><td><code>fragments/check-list.html</code><br><b>Schlüssel</b> <code>describedby</code> <code>items[].depth</code> <code>items[].is_main</code> <code>items[].label_text</code> <code>items[].main_label</code> <code>items[].main_name</code> <code>items[].sub_label</code> <code>items[].value_attr</code> <code>labelledby</code><br><b>Verwendet</b> <code>fragments/checkbox.html</code></td></tr>
+<tr id="fragments-checkbox"><td><code>fragments/checkbox.html</code><br><b>Schlüssel</b> <code>describedby</code> <code>hint_id</code> <code>input_class</code> <code>input_id</code> <code>is_check</code> <code>is_checked</code> <code>is_disabled</code> <code>is_plain</code> <code>is_required</code> <code>label_text</code> <code>name_attr</code> <code>value_attr</code><br><b>Roh ausgegeben</b> <code>hint_html</code> <code>input_attr</code> <code>label_html</code></td></tr>
+<tr id="fragments-code-block"><td><code>fragments/code-block.html</code><br><b>Schlüssel</b> <code>copy_text</code> <code>describedby</code> <code>done_text</code> <code>is_long</code> <code>label_text</code> <code>lang_text</code> <code>less_text</code> <code>more_text</code><br><b>Roh ausgegeben</b> <code>content_html</code></td></tr>
+<tr id="fragments-code-highlight"><td><code>fragments/code-highlight.html</code><br><b>Schlüssel</b> <code>hljs_src</code> <code>lang</code><br><b>Roh ausgegeben</b> <code>code_html</code></td></tr>
+<tr id="fragments-code-row"><td><code>fragments/code-row.html</code><br><b>Schlüssel</b> <code>is_odd</code> <code>row_num</code><br><b>Roh ausgegeben</b> <code>code_html</code></td></tr>
+<tr id="fragments-comment"><td><code>fragments/comment.html</code><br><b>Schlüssel</b> <code>avatar</code> <code>closed_title</code> <code>depth</code> <code>id</code> <code>is_closed</code> <code>is_gone</code> <code>ring</code> <code>share_url</code> <code>token</code> <code>username</code><br><b>Roh ausgegeben</b> <code>avatar_html</code> <code>btn_edit</code> <code>btn_thank</code> <code>btn_user</code> <code>btn_warn</code> <code>date</code> <code>edited</code> <code>ip</code> <code>post_count</code> <code>rank</code> <code>rank_html</code> <code>report</code> <code>sig</code> <code>text</code> <code>user_rate</code> <code>username_html</code><br><b>Verwendet</b> <code>fragments/share.html</code></td></tr>
+<tr id="fragments-date-badge"><td><code>fragments/date-badge.html</code><br><b>Schlüssel</b> <code>class</code> <code>iso</code> <code>text</code> <code>title</code></td></tr>
+<tr id="fragments-date-head"><td><code>fragments/date-head.html</code><br><b>Schlüssel</b> <code>count</code> <code>label</code></td></tr>
+<tr id="fragments-debug-stats"><td><code>fragments/debug-stats.html</code><br><b>Schlüssel</b> <code>db_is_danger</code> <code>db_is_info</code> <code>db_is_success</code> <code>db_is_warn</code> <code>db_percent</code> <code>db_progress</code> <code>db_queries_is_danger</code> <code>db_queries_is_info</code> <code>db_queries_is_success</code> <code>db_queries_is_warn</code> <code>db_queries_label</code> <code>db_queries_percent</code> <code>db_queries_progress</code> <code>db_queries_text</code> <code>db_text</code> <code>db_time_label</code> <code>generation_is_danger</code> <code>generation_is_info</code> <code>generation_is_success</code> <code>generation_is_warn</code> <code>generation_label</code> <code>generation_percent</code> <code>generation_progress</code> <code>generation_text</code> <code>lbl_meml</code> <code>mem_is_danger</code> <code>mem_is_info</code> <code>mem_is_success</code> <code>mem_is_warn</code> <code>mem_limit</code> <code>mem_percent</code> <code>mem_progress</code> <code>mem_value</code></td></tr>
+<tr id="fragments-dial"><td><code>fragments/dial.html</code><br><b>Schlüssel</b> <code>dial[].confirm_text</code> <code>dial[].form_id</code> <code>dial[].href</code> <code>dial[].hx_headers</code> <code>dial[].hx_swap</code> <code>dial[].hx_target</code> <code>dial[].icon_name</code> <code>dial[].is_blank</code> <code>dial[].is_htmx</code> <code>dial[].is_post</code> <code>dial[].no_params</code> <code>dial[].title</code> <code>dial_title</code> <code>is_user_menu</code><br><b>Roh ausgegeben</b> <code>dial[].hidden</code> <code>dial[].link_attr</code> <code>dial[].onclick_attr</code></td></tr>
+<tr id="fragments-dock"><td><code>fragments/dock.html</code><br><b>Schlüssel</b> <code>admins_pct</code> <code>bots_pct</code> <code>build.href</code> <code>build.icon</code> <code>build.label</code> <code>home_url</code> <code>is_dead</code> <code>is_watch</code> <code>last_in.stamp</code> <code>last_in.text</code> <code>links[].dead_title</code> <code>links[].href</code> <code>links[].icon</code> <code>links[].label</code> <code>links[].title</code> <code>links_num</code> <code>logout_token</code> <code>logout_url</code> <code>mark_src</code> <code>me_ip</code> <code>me_name</code> <code>me_role</code> <code>members_pct</code> <code>option_token</code> <code>option_url</code> <code>page.href</code> <code>page.icon</code> <code>page.label</code> <code>pin_max</code> <code>pins[].href</code> <code>pins[].icon_name</code> <code>pins[].key</code> <code>pins[].label</code> <code>queue[].href</code> <code>queue[].icon</code> <code>queue[].is_shown</code> <code>queue[].key</code> <code>queue[].label</code> <code>queue[].num</code> <code>queue[].title</code> <code>queue_sum</code> <code>queue_url</code> <code>sections_url</code> <code>sess_left</code> <code>sign_in.stamp</code> <code>sign_in.text</code> <code>star_note</code> <code>watch_num</code></td></tr>
+<tr id="fragments-editor-frame"><td><code>fragments/editor-frame.html</code><br><b>Schlüssel</b> <code>aria_label</code> <code>core_url</code> <code>describedby</code> <code>diff_text</code> <code>dirty_text</code> <code>files_json</code> <code>grammar_url</code> <code>icon_name</code> <code>input_id</code> <code>is_code</code> <code>is_lint</code> <code>is_readonly</code> <code>is_required</code> <code>labelledby</code> <code>lang_key</code> <code>lang_text</code> <code>lint_text</code> <code>name_attr</code> <code>placeholder_text</code> <code>room_num</code> <code>rows_num</code> <code>tab_text</code> <code>value_text</code> <code>vars_json</code> <code>view_json</code></td></tr>
+<tr id="fragments-editor-kit"><td><code>fragments/editor-kit.html</code><br><b>Schlüssel</b> <code>all_text</code> <code>any_text</code> <code>back_text</code> <code>bold_text</code> <code>close_text</code> <code>cmds_text</code> <code>code_text</code> <code>comment_text</code> <code>copy_text</code> <code>diff_text</code> <code>diffback_text</code> <code>diffnote_text</code> <code>diffview_text</code> <code>draft_text</code> <code>drop_text</code> <code>edit_text</code> <code>emoji_text</code> <code>expand_text</code> <code>files_text</code> <code>find_text</code> <code>flat_text</code> <code>fold_text</code> <code>format_text</code> <code>full_text</code> <code>hint_text</code> <code>insert_text</code> <code>italic_text</code> <code>joint_text</code> <code>keep_text</code> <code>keycaret_text</code> <code>keydel_text</code> <code>keydup_text</code> <code>keyesc_text</code> <code>keyindent_text</code> <code>keyissue_text</code> <code>keyline_text</code> <code>keylist_text</code> <code>keymove_text</code> <code>keynext_text</code> <code>keypair_text</code> <code>keys_text</code> <code>link_text</code> <code>lint_text</code> <code>list_text</code> <code>move_text</code> <code>none_text</code> <code>now_text</code> <code>pick_text</code> <code>pretty_text</code> <code>preview_text</code> <code>quote_text</code> <code>redo_text</code> <code>reset_text</code> <code>restore_text</code> <code>run_text</code> <code>same_text</code> <code>sample_text</code> <code>search_text</code> <code>shut_text</code> <code>side_text</code> <code>undo_text</code> <code>unfold_text</code> <code>upload_text</code> <code>vars_text</code> <code>view_text</code> <code>was_text</code> <code>words_json</code> <code>wrap_text</code></td></tr>
+<tr id="fragments-editor-mount"><td><code>fragments/editor-mount.html</code><br><b>Schlüssel</b> <code>aria_label</code> <code>describedby</code> <code>id</code> <code>labelledby</code></td></tr>
+<tr id="fragments-empty"><td><code>fragments/empty.html</code><br><b>Schlüssel</b> <code>act_target</code> <code>act_url</code> <code>icon_name</code> <code>is_calm</code> <code>is_found</code> <code>is_pane</code> <code>is_small</code> <code>text</code> <code>title_text</code></td></tr>
+<tr id="fragments-favorite"><td><code>fragments/favorite.html</code><br><b>Schlüssel</b> <code>href</code> <code>is_limit</code> <code>is_on</code> <code>rep_id</code> <code>title</code> <code>token</code></td></tr>
+<tr id="fragments-field-value"><td><code>fragments/field-value.html</code><br><b>Schlüssel</b> <code>label</code> <code>value_text</code><br><b>Roh ausgegeben</b> <code>value_html</code></td></tr>
+<tr id="fragments-file-field"><td><code>fragments/file-field.html</code><br><b>Schlüssel</b> <code>accept_attr</code> <code>box_id</code> <code>chip_text</code> <code>clear_label</code> <code>describedby</code> <code>editor_id</code> <code>face_id</code> <code>file_name</code> <code>input_id</code> <code>is_form</code> <code>open_label</code> <code>path_name</code> <code>path_value</code> <code>url_name</code> <code>url_value</code></td></tr>
+<tr id="fragments-form-field-row"><td><code>fragments/form-field-row.html</code><br><b>Schlüssel</b> <code>hint</code> <code>hint_id</code> <code>is_hidden</code> <code>row_id</code><br><b>Roh ausgegeben</b> <code>field_html</code><br><b>Verwendet</b> <code>fragments/label.html</code></td></tr>
+<tr id="fragments-form-submit"><td><code>fragments/form-submit.html</code><br><b>Schlüssel</b> <code>acts[].icon</code> <code>acts[].label</code> <code>acts[].name</code> <code>acts[].value</code> <code>name</code> <code>op</code> <code>val</code><br><b>Roh ausgegeben</b> <code>extra</code><br><b>Verwendet</b> <code>fragments/button.html</code></td></tr>
+<tr id="fragments-forum-category-row"><td><code>fragments/forum-category-row.html</code><br><b>Schlüssel</b> <code>date</code> <code>desc</code> <code>is_closed</code> <code>is_new</code> <code>is_topic_list</code> <code>lab_poster</code> <code>lab_posts</code> <code>lab_replies</code> <code>lab_topics</code> <code>lab_views</code> <code>last_date</code> <code>last_stamp</code> <code>replies</code> <code>sort_title</code> <code>state_text</code> <code>tile_href</code> <code>tone</code> <code>topics</code> <code>views</code><br><b>Roh ausgegeben</b> <code>check_html</code> <code>last_link</code> <code>last_post</code> <code>last_poster</code> <code>last_topic</code> <code>link</code> <code>posts</code> <code>tile_icon</code></td></tr>
+<tr id="fragments-forum-category-table"><td><code>fragments/forum-category-table.html</code><br><b>Schlüssel</b> <code>col_forum</code> <code>col_last</code> <code>col_messages</code> <code>col_poster</code> <code>col_posts</code> <code>col_topics</code> <code>col_views</code> <code>is_topic_list</code> <code>open</code><br><b>Roh ausgegeben</b> <code>check_all</code> <code>heading</code></td></tr>
+<tr id="fragments-forum-list-info"><td><code>fragments/forum-list-info.html</code><br><b>Roh ausgegeben</b> <code>admin</code> <code>announce</code> <code>closed</code> <code>hot</code> <code>mod</code> <code>new</code> <code>old</code> <code>perm_delete</code> <code>perm_edit</code> <code>perm_mod</code> <code>perm_read</code> <code>perm_reply</code> <code>perm_topic</code> <code>perm_view</code> <code>pinned</code> <code>popular</code> <code>popular_new</code></td></tr>
+<tr id="fragments-forum-moder"><td><code>fragments/forum-moder.html</code><br><b>Schlüssel</b> <code>picked_label</code><br><b>Roh ausgegeben</b> <code>hidden_html</code> <code>select_html</code> <code>submit_html</code></td></tr>
+<tr id="fragments-forum-post"><td><code>fragments/forum-post.html</code><br><b>Schlüssel</b> <code>avatar</code> <code>closed_title</code> <code>id</code> <code>is_closed</code> <code>rank</code> <code>ring</code> <code>share_url</code> <code>username</code><br><b>Roh ausgegeben</b> <code>avatar_html</code> <code>btn_edit</code> <code>btn_thank</code> <code>btn_user</code> <code>btn_warn</code> <code>date</code> <code>ip</code> <code>post_count</code> <code>rank_html</code> <code>rating</code> <code>report</code> <code>sig</code> <code>text</code> <code>user_rate</code> <code>username_html</code><br><b>Verwendet</b> <code>fragments/share.html</code></td></tr>
+<tr id="fragments-forum-topic-view"><td><code>fragments/forum-topic-view.html</code><br><b>Schlüssel</b> <code>open</code> <code>share_title</code> <code>share_url</code><br><b>Roh ausgegeben</b> <code>actions_html</code> <code>areply</code> <code>atopic</code> <code>button</code> <code>favor</code> <code>moder_html</code> <code>pager</code> <code>title</code> <code>title_html</code><br><b>Verwendet</b> <code>fragments/share.html</code></td></tr>
+<tr id="fragments-fresh"><td><code>fragments/fresh.html</code><br><b>Schlüssel</b> <code>date_iso</code> <code>date_text</code> <code>is_day</code> <code>is_days</code> <code>is_now</code> <code>is_week</code> <code>tier</code> <code>title</code></td></tr>
+<tr id="fragments-head-base"><td><code>fragments/head-base.html</code><br><b>Schlüssel</b> <code>href</code></td></tr>
+<tr id="fragments-head-link"><td><code>fragments/head-link.html</code><br><b>Schlüssel</b> <code>as</code> <code>crossorigin</code> <code>href</code> <code>rel</code> <code>title</code> <code>type</code></td></tr>
+<tr id="fragments-head-meta"><td><code>fragments/head-meta.html</code><br><b>Schlüssel</b> <code>content</code> <code>is_property</code> <code>name</code> <code>property</code></td></tr>
+<tr id="fragments-head-script-inline"><td><code>fragments/head-script-inline.html</code><br><b>Schlüssel</b> <code>is_jsonld</code><br><b>Roh ausgegeben</b> <code>js</code> <code>json_html</code></td></tr>
+<tr id="fragments-head-script-src"><td><code>fragments/head-script-src.html</code><br><b>Schlüssel</b> <code>src</code><br><b>Roh ausgegeben</b> <code>attr</code></td></tr>
+<tr id="fragments-head-title"><td><code>fragments/head-title.html</code><br><b>Schlüssel</b> <code>title</code></td></tr>
+<tr id="fragments-hidden"><td><code>fragments/hidden.html</code><br><b>Schlüssel</b> <code>input_id</code> <code>name_attr</code> <code>nameattr</code> <code>value_attr</code> <code>valueattr</code><br><b>Roh ausgegeben</b> <code>input_attr</code></td></tr>
+<tr id="fragments-image"><td><code>fragments/image.html</code><br><b>Schlüssel</b> <code>alt</code> <code>class</code> <code>is_avatar</code> <code>is_hidden</code> <code>src</code> <code>title</code><br><b>Roh ausgegeben</b> <code>img_attr</code></td></tr>
+<tr id="fragments-inline-badge"><td><code>fragments/inline-badge.html</code><br><b>Schlüssel</b> <code>class</code> <code>icon_name</code> <code>is_account_button</code> <code>is_comment_date</code> <code>is_dimmed</code> <code>is_forum_jump</code> <code>is_media_post</code> <code>is_status_active</code> <code>is_status_inactive</code> <code>is_topic_admin</code> <code>is_topic_announcement</code> <code>is_topic_closed</code> <code>is_topic_edit</code> <code>is_topic_hot</code> <code>is_topic_moderated</code> <code>is_topic_new</code> <code>is_topic_old</code> <code>is_topic_pending</code> <code>is_topic_popular_new</code> <code>is_topic_popular_old</code> <code>label</code> <code>title_text</code><br><b>Roh ausgegeben</b> <code>label_html</code></td></tr>
+<tr id="fragments-input"><td><code>fragments/input.html</code><br><b>Schlüssel</b> <code>aria_label</code> <code>autocomplete_attr</code> <code>card_attr</code> <code>describedby</code> <code>input_class</code> <code>input_id</code> <code>is_block</code> <code>is_checked</code> <code>is_disabled</code> <code>is_readonly</code> <code>is_required</code> <code>is_user_search</code> <code>itype</code> <code>list_id</code> <code>maxlength_num</code> <code>minlength_num</code> <code>name_attr</code> <code>placeholder_text</code> <code>token_attr</code> <code>value_attr</code><br><b>Roh ausgegeben</b> <code>endpoint_attr</code> <code>input_attr</code> <code>tip_html</code></td></tr>
+<tr id="fragments-label"><td><code>fragments/label.html</code><br><b>Schlüssel</b> <code>is_label_hidden</code> <code>label</code> <code>label_for</code> <code>label_id</code><br><b>Roh ausgegeben</b> <code>label_html</code></td></tr>
+<tr id="fragments-lang-switch"><td><code>fragments/lang-switch.html</code><br><b>Schlüssel</b> <code>action</code> <code>langs[].img_src</code> <code>langs[].key</code> <code>langs[].title</code><br><b>Roh ausgegeben</b> <code>hidden</code></td></tr>
+<tr id="fragments-lines"><td><code>fragments/lines.html</code><br><b>Schlüssel</b> <code>is_wide</code> <code>lines[].has_text</code> <code>lines[].is_next</code> <code>lines[].text</code><br><b>Roh ausgegeben</b> <code>lines[].html</code></td></tr>
+<tr id="fragments-link"><td><code>fragments/link.html</code><br><b>Schlüssel</b> <code>chip_tone</code> <code>class</code> <code>confirm_text</code> <code>href</code> <code>hx_headers</code> <code>hx_include</code> <code>hx_swap</code> <code>hx_target</code> <code>hx_url</code> <code>icon_name</code> <code>img_alt</code> <code>img_src</code> <code>is_account_button</code> <code>is_author</code> <code>is_blank</code> <code>is_bold_label</code> <code>is_button_blue</code> <code>is_card_id</code> <code>is_category</code> <code>is_comments</code> <code>is_footer_button</code> <code>is_htmx</code> <code>is_last</code> <code>is_line_break</code> <code>is_login_avatar</code> <code>is_login_button</code> <code>is_login_profile</code> <code>is_module</code> <code>is_navi_button</code> <code>is_navi_lower</code> <code>is_num_anchor</code> <code>is_post</code> <code>is_votes</code> <code>label</code> <code>title</code><br><b>Roh ausgegeben</b> <code>label_html</code> <code>link_attr</code> <code>onclick_attr</code> <code>suffix_html</code></td></tr>
+<tr id="fragments-list-item"><td><code>fragments/list-item.html</code><br><b>Schlüssel</b> <code>is_split</code><br><b>Roh ausgegeben</b> <code>children_html</code> <code>content_html</code></td></tr>
+<tr id="fragments-list"><td><code>fragments/list.html</code><br><b>Schlüssel</b> <code>class</code> <code>has_start</code> <code>is_classless</code> <code>is_logged</code> <code>is_login_top</code> <code>is_unordered</code> <code>start_num</code><br><b>Roh ausgegeben</b> <code>items_html</code></td></tr>
+<tr id="fragments-live-chip"><td><code>fragments/live-chip.html</code><br><b>Schlüssel</b> <code>end_label</code> <code>is_closed</code> <code>live_every</code></td></tr>
+<tr id="fragments-meta-refresh"><td><code>fragments/meta-refresh.html</code><br><b>Schlüssel</b> <code>secs</code> <code>url</code></td></tr>
+<tr id="fragments-metric-list"><td><code>fragments/metric-list.html</code><br><b>Schlüssel</b> <code>items[].delta</code> <code>items[].delta_tip</code> <code>items[].dir</code> <code>items[].icon</code> <code>items[].label</code> <code>items[].note</code> <code>items[].num</code> <code>items[].tone</code> <code>items[].unit</code> <code>items[].value</code></td></tr>
+<tr id="fragments-mode-switch"><td><code>fragments/mode-switch.html</code><br><b>Schlüssel</b> <code>action</code> <code>field</code> <code>is_view</code> <code>label</code> <code>modes[].icon_name</code> <code>modes[].is_now</code> <code>modes[].key</code> <code>modes[].title</code><br><b>Roh ausgegeben</b> <code>hidden</code></td></tr>
+<tr id="fragments-node-block"><td><code>fragments/node/block.html</code><br><b>Schlüssel</b> <code>date</code> <code>date_iso</code> <code>href</code> <code>title</code></td></tr>
+<tr id="fragments-node-card"><td><code>fragments/node/card.html</code><br><b>Schlüssel</b> <code>ahref</code> <code>author</code> <code>author_label</code> <code>chref</code> <code>comm_label</code> <code>comnum</code> <code>cover</code> <code>ctitle</code> <code>ctone</code> <code>date</code> <code>date_iso</code> <code>date_label</code> <code>download.hits</code> <code>download.href</code> <code>download.stext</code> <code>download_label</code> <code>ext.day</code> <code>ext.ends_text</code> <code>ext.is_author</code> <code>ext.is_closed</code> <code>ext.is_past</code> <code>ext.month</code> <code>ext.past_label</code> <code>ext.place</code> <code>ext.place_label</code> <code>ext.starts_iso</code> <code>ext.starts_label</code> <code>ext.starts_text</code> <code>ext.state_label</code> <code>ext.state_title</code> <code>ext.time</code> <code>head</code> <code>hits_label</code> <code>href</code> <code>id</code> <code>is_author</code> <code>is_category</code> <code>is_comm</code> <code>is_date</code> <code>is_event</code> <code>is_files</code> <code>is_live</code> <code>is_support</code> <code>is_views</code> <code>read_label</code> <code>title</code> <code>views</code> <code>views_label</code><br><b>Roh ausgegeben</b> <code>cicon_html</code> <code>fav_html</code> <code>fresh_html</code> <code>intro_html</code> <code>moder_html</code> <code>rating_html</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code></td></tr>
+<tr id="fragments-node-docs-card"><td><code>fragments/node/docs/card.html</code><br><b>Schlüssel</b> <code>chref</code> <code>cover</code> <code>ctitle</code> <code>date</code> <code>date_iso</code> <code>date_label</code> <code>href</code> <code>id</code> <code>intro</code> <code>is_category</code> <code>is_date</code> <code>title</code></td></tr>
+<tr id="fragments-node-download"><td><code>fragments/node/download.html</code><br><b>Schlüssel</b> <code>download_label</code> <code>items[].hits</code> <code>items[].href</code> <code>items[].intro</code> <code>items[].name</code> <code>items[].rhref</code> <code>items[].stext</code> <code>items[].title</code> <code>report_label</code> <code>token</code></td></tr>
+<tr id="fragments-node-faq-card"><td><code>fragments/node/faq/card.html</code><br><b>Schlüssel</b> <code>href</code> <code>id</code> <code>read_label</code> <code>title</code><br><b>Roh ausgegeben</b> <code>intro_html</code></td></tr>
+<tr id="fragments-node-gallery"><td><code>fragments/node/gallery.html</code><br><b>Schlüssel</b> <code>items[].href</code> <code>items[].name</code> <code>items[].title</code> <code>role_title</code></td></tr>
+<tr id="fragments-node-image"><td><code>fragments/node/image.html</code><br><b>Schlüssel</b> <code>items[].href</code> <code>items[].title</code> <code>role_title</code></td></tr>
+<tr id="fragments-node-link"><td><code>fragments/node/link.html</code><br><b>Schlüssel</b> <code>hits_label</code> <code>items[].hits</code> <code>items[].href</code> <code>items[].rhref</code> <code>items[].title</code> <code>report_label</code> <code>token</code> <code>visit_label</code></td></tr>
+<tr id="fragments-node-media-card"><td><code>fragments/node/media/card.html</code><br><b>Schlüssel</b> <code>cover</code> <code>date</code> <code>date_iso</code> <code>date_label</code> <code>fields.year.label_text</code> <code>fields.year.value_text</code> <code>href</code> <code>id</code> <code>is_date</code> <code>is_play</code> <code>title</code><br><b>Roh ausgegeben</b> <code>cicon_html</code></td></tr>
+<tr id="fragments-node-player"><td><code>fragments/node/player.html</code><br><b>Schlüssel</b> <code>items[].href</code> <code>items[].is_video</code> <code>items[].title</code> <code>poster</code> <code>role_title</code></td></tr>
+<tr id="fragments-node-tree"><td><code>fragments/node/tree.html</code><br><b>Schlüssel</b> <code>first</code> <code>is_after</code> <code>is_before</code> <code>items[].href</code> <code>items[].is_current</code> <code>items[].is_more</code> <code>items[].kids[].href</code> <code>items[].kids[].title</code> <code>items[].title</code> <code>next_href</code> <code>next_label</code> <code>next_title</code> <code>prev_href</code> <code>prev_label</code> <code>prev_title</code> <code>title</code> <code>toc_label</code> <code>trail[].href</code> <code>trail[].title</code></td></tr>
+<tr id="fragments-oauth-buttons"><td><code>fragments/oauth-buttons.html</code><br><b>Schlüssel</b> <code>providers[].href</code> <code>providers[].label</code> <code>providers[].prov</code> <code>title</code></td></tr>
+<tr id="fragments-opt-lamps"><td><code>fragments/opt-lamps.html</code><br><b>Schlüssel</b> <code>lamps[].cat</code> <code>lamps[].is_meter</code> <code>lamps[].label</code> <code>lamps[].left</code> <code>lamps[].note</code> <code>lamps[].tone</code> <code>lamps[].value</code></td></tr>
+<tr id="fragments-pager-keys"><td><code>fragments/pager-keys.html</code><br><b>Schlüssel</b> <code>arrows</code> <code>click</code> <code>close</code> <code>edge</code> <code>enter</code> <code>head</code> <code>is_desk</code> <code>is_win</code> <code>mark</code> <code>menu</code> <code>rmb</code> <code>span</code> <code>walk</code></td></tr>
+<tr id="fragments-pager-link"><td><code>fragments/pager-link.html</code><br><b>Schlüssel</b> <code>href</code> <code>icon_name</code> <code>is_dots</code> <code>is_far</code> <code>is_nav</code> <code>is_near</code> <code>key_name</code> <code>label</code> <code>push_url</code> <code>query</code> <code>rel</code> <code>target_id</code> <code>title</code></td></tr>
+<tr id="fragments-pager-rows"><td><code>fragments/pager-rows.html</code><br><b>Schlüssel</b> <code>range_text</code></td></tr>
+<tr id="fragments-pager"><td><code>fragments/pager.html</code><br><b>Schlüssel</b> <code>count</code> <code>is_list</code> <code>is_top</code> <code>overall</code> <code>page_label</code> <code>page_of</code> <code>range_text</code><br><b>Roh ausgegeben</b> <code>items</code> <code>next</code> <code>prev</code><br><b>Verwendet</b> <code>fragments/pager-keys.html</code> <code>fragments/pager-rows.html</code></td></tr>
+<tr id="fragments-pane-cap"><td><code>fragments/pane-cap.html</code><br><b>Schlüssel</b> <code>chips[].icon</code> <code>chips[].id</code> <code>chips[].is_live</code> <code>chips[].label</code> <code>chips[].title</code> <code>chips[].tone</code> <code>hint</code> <code>href</code> <code>icon</code> <code>id</code> <code>is_fold</code> <code>is_open</code> <code>is_plain</code> <code>level</code> <code>live_title</code> <code>meta</code> <code>meta_icon</code> <code>meta_tone</code> <code>plus_text</code> <code>title</code> <code>title_id</code><br><b>Roh ausgegeben</b> <code>title_html</code> <code>tools_html</code></td></tr>
+<tr id="fragments-pane"><td><code>fragments/pane.html</code><br><b>Schlüssel</b> <code>id</code> <code>is_debug</code> <code>is_fold</code> <code>is_open</code> <code>is_warn</code> <code>title</code><br><b>Roh ausgegeben</b> <code>content_html</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code></td></tr>
+<tr id="fragments-parser-block"><td><code>fragments/parser-block.html</code><br><b>Schlüssel</b> <code>id</code> <code>is_head</code> <code>is_para</code> <code>is_rule</code> <code>level</code><br><b>Roh ausgegeben</b> <code>content_html</code></td></tr>
+<tr id="fragments-parser-image"><td><code>fragments/parser-image.html</code><br><b>Schlüssel</b> <code>alt</code> <code>fallback</code> <code>missing</code> <code>src</code> <code>title</code></td></tr>
+<tr id="fragments-parser-inline"><td><code>fragments/parser-inline.html</code><br><b>Schlüssel</b> <code>is_break</code> <code>is_code</code> <code>is_del</code> <code>is_em</code> <code>is_mark</code> <code>is_strong</code> <code>is_strong_em</code><br><b>Roh ausgegeben</b> <code>content_html</code></td></tr>
+<tr id="fragments-parser-link"><td><code>fragments/parser-link.html</code><br><b>Schlüssel</b> <code>href</code> <code>is_blank</code> <code>label</code> <code>title</code><br><b>Roh ausgegeben</b> <code>label_html</code></td></tr>
+<tr id="fragments-parser-table"><td><code>fragments/parser-table.html</code><br><b>Schlüssel</b> <code>head[].align</code> <code>rows[].cells[].align</code><br><b>Roh ausgegeben</b> <code>head[].content_html</code> <code>rows[].cells[].content_html</code></td></tr>
+<tr id="fragments-popover"><td><code>fragments/popover.html</code><br><b>Schlüssel</b> <code>items[].has_value_text</code> <code>items[].label</code> <code>items[].value_text</code> <code>tip_id</code> <code>tip_label</code><br><b>Roh ausgegeben</b> <code>content_html</code> <code>items[].value</code></td></tr>
+<tr id="fragments-post-button"><td><code>fragments/post-button.html</code><br><b>Schlüssel</b> <code>action</code> <code>confirm_text</code> <code>icon_name</code> <code>is_act</code> <code>is_danger</code> <code>label</code> <code>title</code><br><b>Roh ausgegeben</b> <code>form_attr</code> <code>hidden</code></td></tr>
+<tr id="fragments-presentation-head"><td><code>fragments/presentation-head.html</code><br><b>Schlüssel</b> <code>icon</code> <code>is_build</code> <code>lead</code> <code>num</code> <code>state</code> <code>title</code> <code>toggle.is_on</code> <code>toggle.label</code> <code>toggle.name</code> <code>toggle.no</code> <code>toggle.yes</code> <code>tone</code></td></tr>
+<tr id="fragments-presentation-ring"><td><code>fragments/presentation-ring.html</code><br><b>Schlüssel</b> <code>deep</code> <code>icon</code> <code>inner</code> <code>is_danger</code> <code>is_info</code> <code>is_ok</code> <code>is_round</code> <code>is_sm</code> <code>is_warn</code> <code>label</code> <code>part</code> <code>unit</code> <code>value</code></td></tr>
+<tr id="fragments-presentation-site"><td><code>fragments/presentation-site.html</code><br><b>Schlüssel</b> <code>cat</code> <code>h</code> <code>has_cat</code> <code>name</code> <code>pos</code> <code>rate</code> <code>rating</code> <code>src</code> <code>w</code></td></tr>
+<tr id="fragments-presentation-stat"><td><code>fragments/presentation-stat.html</code><br><b>Schlüssel</b> <code>has_part</code> <code>label</code> <code>note</code> <code>part</code> <code>tone</code> <code>unit</code> <code>value</code></td></tr>
+<tr id="fragments-privat-focus"><td><code>fragments/privat-focus.html</code><br><b>Schlüssel</b> <code>head.id</code> <code>more</code> <code>more_href</code> <code>more_label</code> <code>slots[].acts[].confirm</code> <code>slots[].acts[].href</code> <code>slots[].acts[].icon</code> <code>slots[].acts[].is_reply</code> <code>slots[].acts[].target</code> <code>slots[].acts[].title</code> <code>slots[].author</code> <code>slots[].avatar</code> <code>slots[].href</code> <code>slots[].is_keep</code> <code>slots[].open</code> <code>slots[].snip</code> <code>slots[].stamp</code> <code>slots[].title</code> <code>slots[].tone</code> <code>slots[].when</code> <code>token</code><br><b>Verwendet</b> <code>fragments/pane-cap.html</code></td></tr>
+<tr id="fragments-privat-row"><td><code>fragments/privat-row.html</code><br><b>Schlüssel</b> <code>author</code> <code>avatar</code> <code>is_new</code> <code>is_oob</code> <code>is_open</code> <code>open_href</code> <code>open_post</code> <code>pick_label</code> <code>row_id</code> <code>snip</code> <code>stamp</code> <code>title</code> <code>token</code> <code>when</code><br><b>Roh ausgegeben</b> <code>actions_html</code> <code>author_html</code> <code>mark_html</code> <code>pick_html</code></td></tr>
+<tr id="fragments-privat-shelves"><td><code>fragments/privat-shelves.html</code><br><b>Schlüssel</b> <code>items[].badge</code> <code>items[].badge_id</code> <code>items[].count</code> <code>items[].current</code> <code>items[].free</code> <code>items[].full</code> <code>items[].href</code> <code>items[].icon</code> <code>items[].label</code> <code>items[].note</code> <code>items[].part</code> <code>items[].ring</code> <code>items[].tone</code> <code>nav_label</code></td></tr>
+<tr id="fragments-quick-edit"><td><code>fragments/quick-edit.html</code><br><b>Schlüssel</b> <code>ask_text</code> <code>back_label</code> <code>field</code> <code>id</code> <code>is_current</code> <code>is_mark</code> <code>is_oob</code> <code>kind</code> <code>leave_text</code> <code>mark_id</code> <code>root</code> <code>save_label</code> <code>stamp</code> <code>token</code><br><b>Roh ausgegeben</b> <code>editor_html</code> <code>mark_html</code> <code>text_html</code></td></tr>
+<tr id="fragments-radio"><td><code>fragments/radio.html</code><br><b>Schlüssel</b> <code>input_class</code> <code>input_id</code> <code>is_checked</code> <code>is_disabled</code> <code>is_required</code> <code>label_text</code> <code>name_attr</code> <code>value_attr</code><br><b>Roh ausgegeben</b> <code>input_attr</code> <code>label_html</code></td></tr>
+<tr id="fragments-rank"><td><code>fragments/rank.html</code><br><b>Schlüssel</b> <code>color</code> <code>marks[].icon_name</code> <code>marks[].is_lit</code> <code>title</code></td></tr>
+<tr id="fragments-rating-bar"><td><code>fragments/rating-bar.html</code><br><b>Schlüssel</b> <code>has_score</code> <code>is_live</code> <code>mid</code> <code>mod</code> <code>result</code> <code>root</code> <code>stars[].is_full</code> <code>stars[].is_half</code> <code>stars[].value</code> <code>target_id</code> <code>title</code> <code>token</code> <code>votes</code> <code>votes_title</code></td></tr>
+<tr id="fragments-rating-box"><td><code>fragments/rating-box.html</code><br><b>Roh ausgegeben</b> <code>content</code></td></tr>
+<tr id="fragments-rating-like"><td><code>fragments/rating-like.html</code><br><b>Schlüssel</b> <code>is_live</code> <code>lean</code> <code>mid</code> <code>mod</code> <code>rate1_title</code> <code>rate5_title</code> <code>result</code> <code>root</code> <code>target_id</code> <code>title</code> <code>token</code></td></tr>
+<tr id="fragments-repeat"><td><code>fragments/repeat.html</code><br><b>Schlüssel</b> <code>add_for</code> <code>add_label</code> <code>group_id</code> <code>rows[].is_empty</code><br><b>Roh ausgegeben</b> <code>rows[].content_html</code></td></tr>
+<tr id="fragments-search-form"><td><code>fragments/search-form.html</code><br><b>Schlüssel</b> <code>action</code> <code>is_block</code> <code>ok_label</code> <code>root</code> <code>search_label</code><br><b>Roh ausgegeben</b> <code>mod_html</code> <code>word_html</code></td></tr>
+<tr id="fragments-section"><td><code>fragments/section.html</code><br><b>Schlüssel</b> <code>anchor</code> <code>head</code> <code>is_frame</code> <code>is_slot</code> <code>no_desk</code> <code>no_phone</code> <code>pick</code><br><b>Roh ausgegeben</b> <code>body_html</code><br><b>Verwendet</b> <code>fragments/presentation-head.html</code></td></tr>
+<tr id="fragments-select-option"><td><code>fragments/select-option.html</code><br><b>Schlüssel</b> <code>is_hidden</code> <code>is_selected</code> <code>label_text</code> <code>value_attr</code></td></tr>
+<tr id="fragments-select-options"><td><code>fragments/select-options.html</code><br><b>Schlüssel</b> <code>options[].is_group</code> <code>options[].label_text</code> <code>options[].options[]</code><br><b>Verwendet</b> <code>fragments/select-option.html</code></td></tr>
+<tr id="fragments-select"><td><code>fragments/select.html</code><br><b>Schlüssel</b> <code>aria_label</code> <code>describedby</code> <code>is_account</code> <code>name_attr</code> <code>select_class</code> <code>selectid</code> <code>title</code><br><b>Roh ausgegeben</b> <code>select_attr</code><br><b>Verwendet</b> <code>fragments/select-options.html</code></td></tr>
+<tr id="fragments-session-row"><td><code>fragments/session-row.html</code><br><b>Schlüssel</b> <code>is_name_note</code> <code>module_text</code> <code>module_title</code> <code>name_link</code> <code>name_text</code> <code>name_title</code><br><b>Roh ausgegeben</b> <code>geo_html</code><br><b>Verwendet</b> <code>fragments/link.html</code></td></tr>
+<tr id="fragments-share"><td><code>fragments/share.html</code><br><b>Schlüssel</b> <code>share_title</code> <code>share_url</code></td></tr>
+<tr id="fragments-sitemap-rows"><td><code>fragments/sitemap-rows.html</code><br><b>Schlüssel</b> <code>href</code> <code>more</code> <code>rest</code> <code>rows[].href</code> <code>rows[].title</code><br><b>Roh ausgegeben</b> <code>rows[].fresh_html</code></td></tr>
+<tr id="fragments-span"><td><code>fragments/span.html</code><br><b>Schlüssel</b> <code>back_label</code> <code>back_text</code> <code>chip_tone</code> <code>class</code> <code>hx_swap</code> <code>icon_name</code> <code>id</code> <code>img_alt</code> <code>img_src</code> <code>is_alpha_letter</code> <code>is_back</code> <code>is_bold</code> <code>is_cab_badge</code> <code>is_card_reads</code> <code>is_danger</code> <code>is_dimmed</code> <code>is_geo_flag</code> <code>is_geo_ip</code> <code>is_geo_meta</code> <code>is_hidden</code> <code>is_highlight</code> <code>is_htmx</code> <code>is_line_break</code> <code>is_line_stack_item</code> <code>is_message_in</code> <code>is_message_out</code> <code>is_message_read</code> <code>is_message_save</code> <code>is_oob</code> <code>is_success</code> <code>is_views</code> <code>is_votes</code> <code>label</code> <code>request</code> <code>root</code> <code>target_id</code> <code>text</code> <code>title</code><br><b>Roh ausgegeben</b> <code>content_html</code></td></tr>
+<tr id="fragments-swap-oob"><td><code>fragments/swap-oob.html</code><br><b>Schlüssel</b> <code>id</code> <code>is_fill</code> <code>text</code></td></tr>
+<tr id="fragments-table-row"><td><code>fragments/table-row.html</code><br><b>Schlüssel</b> <code>cells[].class</code> <code>cells[].colspan</code> <code>cells[].href</code> <code>cells[].img_alt</code> <code>cells[].img_class</code> <code>cells[].img_src</code> <code>cells[].img_title</code> <code>cells[].is_avatar</code> <code>cells[].is_col_check</code> <code>cells[].is_faq_link</code> <code>cells[].is_num</code> <code>cells[].is_truncate</code> <code>cells[].link_class</code> <code>cells[].primary_text</code> <code>cells[].primary_title</code> <code>cells[].secondary_text</code> <code>cells[].stat.is_fail</code> <code>cells[].stat.is_on</code> <code>cells[].stat.is_wait</code> <code>cells[].stat.text</code> <code>cells[].text</code> <code>cells[].title</code> <code>id</code> <code>is_hidden</code><br><b>Roh ausgegeben</b> <code>cells[].content_html</code> <code>cells[].link_label_html</code> <code>cells[].prefix_html</code> <code>cells_html</code></td></tr>
+<tr id="fragments-table"><td><code>fragments/table.html</code><br><b>Schlüssel</b> <code>class</code> <code>headers[].class</code> <code>headers[].is_col_check</code> <code>headers[].is_col_half</code> <code>headers[].is_head_status</code> <code>headers[].is_num</code> <code>headers[].no_sort</code> <code>headers[].text</code> <code>is_form</code> <code>is_list</code> <code>open</code> <code>sortable</code> <code>title</code><br><b>Roh ausgegeben</b> <code>headers[].content_html</code> <code>rows_html</code></td></tr>
+<tr id="fragments-tabs-link"><td><code>fragments/tabs-link.html</code><br><b>Schlüssel</b> <code>href</code> <code>hx_get</code> <code>is_active</code> <code>label</code> <code>rel</code> <code>title</code><br><b>Roh ausgegeben</b> <code>label_html</code> <code>link_attr</code></td></tr>
+<tr id="fragments-tabs-panel"><td><code>fragments/tabs-panel.html</code><br><b>Schlüssel</b> <code>panel_id</code><br><b>Roh ausgegeben</b> <code>content_html</code></td></tr>
+<tr id="fragments-textarea"><td><code>fragments/textarea.html</code><br><b>Schlüssel</b> <code>aria_label</code> <code>cols_num</code> <code>describedby</code> <code>input_class</code> <code>input_id</code> <code>is_disabled</code> <code>is_readonly</code> <code>is_required</code> <code>labelledby</code> <code>name_attr</code> <code>placeholder_text</code> <code>rows_num</code> <code>value_text</code><br><b>Roh ausgegeben</b> <code>input_attr</code></td></tr>
+<tr id="fragments-title"><td><code>fragments/title.html</code><br><b>Schlüssel</b> <code>is_level_one</code> <code>is_level_two</code> <code>title</code><br><b>Roh ausgegeben</b> <code>content</code> <code>subtitle</code> <code>title_html</code></td></tr>
+<tr id="fragments-toast"><td><code>fragments/toast.html</code><br><b>Schlüssel</b> <code>undo_text</code></td></tr>
+<tr id="fragments-voting-view"><td><code>fragments/voting-view.html</code><br><b>Schlüssel</b> <code>is_lead</code> <code>percent</code> <code>pn</code> <code>text_safe</code> <code>votes</code> <code>votes_label</code><br><b>Roh ausgegeben</b> <code>text</code></td></tr>
+<tr id="fragments-window-body-confirm"><td><code>fragments/window-body-confirm.html</code></td></tr>
+<tr id="fragments-window-body-insert"><td><code>fragments/window-body-insert.html</code><br><b>Schlüssel</b> <code>align_label</code> <code>alignleft_label</code> <code>alignno_label</code> <code>alignright_label</code> <code>caption_label</code> <code>opts_id</code> <code>size_label</code> <code>sizefull_label</code> <code>sizethumb_label</code></td></tr>
+<tr id="fragments-window-body-qr"><td><code>fragments/window-body-qr.html</code></td></tr>
+<tr id="fragments-window-body-share"><td><code>fragments/window-body-share.html</code></td></tr>
+<tr id="fragments-window-body-shot"><td><code>fragments/window-body-shot.html</code><br><b>Schlüssel</b> <code>can_props</code> <code>can_walk</code> <code>next_text</code> <code>prev_text</code></td></tr>
+<tr id="fragments-window-foot-confirm"><td><code>fragments/window-foot-confirm.html</code><br><b>Schlüssel</b> <code>no_text</code> <code>yes_text</code></td></tr>
+<tr id="fragments-window-foot-insert"><td><code>fragments/window-foot-insert.html</code><br><b>Schlüssel</b> <code>close_label</code> <code>editor_id</code> <code>insert_label</code></td></tr>
+<tr id="fragments-window-foot-qr"><td><code>fragments/window-foot-qr.html</code><br><b>Schlüssel</b> <code>copy_text</code> <code>done_text</code></td></tr>
+<tr id="fragments-window-foot-shot"><td><code>fragments/window-foot-shot.html</code><br><b>Schlüssel</b> <code>acts[].icon</code> <code>acts[].is_load</code> <code>acts[].key</code> <code>acts[].name</code> <code>acts[].tone</code></td></tr>
+<tr id="fragments-window"><td><code>fragments/window.html</code><br><b>Schlüssel</b> <code>close_text</code> <code>close_url</code> <code>full_text</code> <code>has_sub</code> <code>icon_name</code> <code>is_flush</code> <code>is_static</code> <code>move_text</code> <code>restore_text</code> <code>size_class</code> <code>sub_text</code> <code>title_text</code> <code>tone_class</code> <code>win_class</code> <code>win_id</code><br><b>Roh ausgegeben</b> <code>bar_html</code> <code>body_html</code> <code>foot_html</code> <code>sub_attr</code> <code>win_attr</code></td></tr>
+</tbody></table></div>
+
+<h2 id="sections"><span>Abschnitte</span><a class="sl-anchor" href="#sections" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Templates der Abschnitte des Website-Baukastens. Ein Abschnitt erhält die Werte seiner Felder aus <code>sections/&lt;type&gt;.json</code>. Siehe <a href="/custom-themes.html#sections-of-the-site-builder">Abschnitte des Website-Baukastens</a>.</p>
+<div class="sl-table" data-name="sections"><table>
+<tbody>
+<tr id="sections-block"><td><code>sections/block.html</code><br><b>Roh ausgegeben</b> <code>block_html</code></td></tr>
+<tr id="sections-cta"><td><code>sections/cta.html</code><br><b>Schlüssel</b> <code>btn</code> <code>href</code> <code>href_ext</code> <code>is_build</code> <code>over</code> <code>text</code> <code>title</code></td></tr>
+<tr id="sections-embed"><td><code>sections/embed.html</code><br><b>Schlüssel</b> <code>focus</code> <code>height</code> <code>photo</code> <code>title</code> <code>url_frame</code> <code>url_host</code></td></tr>
+<tr id="sections-faq"><td><code>sections/faq.html</code><br><b>Schlüssel</b> <code>is_build</code> <code>items[].is_first</code> <code>items[].order_num</code> <code>items[].q</code> <code>open</code><br><b>Roh ausgegeben</b> <code>items[].a_html</code></td></tr>
+<tr id="sections-features"><td><code>sections/features.html</code><br><b>Schlüssel</b> <code>cols</code> <code>is_build</code> <code>items[].focus</code> <code>items[].icon</code> <code>items[].order_num</code> <code>items[].photo</code> <code>items[].text</code> <code>items[].title</code> <code>look_line</code> <code>tone</code></td></tr>
+<tr id="sections-feed"><td><code>sections/feed.html</code><br><b>Schlüssel</b> <code>date</code> <code>more</code> <code>rows[].all</code> <code>rows[].all_href</code> <code>rows[].cat</code> <code>rows[].href</code> <code>rows[].icon</code> <code>rows[].iso</code> <code>rows[].kind</code> <code>rows[].text</code> <code>rows[].title</code> <code>rows[].tone</code> <code>rows[].when</code> <code>view_list</code></td></tr>
+<tr id="sections-gallery"><td><code>sections/gallery.html</code><br><b>Schlüssel</b> <code>is_build</code> <code>items[].alt</code> <code>items[].caption</code> <code>items[].focus</code> <code>items[].order_num</code> <code>items[].photo</code> <code>over</code> <code>title</code></td></tr>
+<tr id="sections-hero"><td><code>sections/hero.html</code><br><b>Schlüssel</b> <code>accent</code> <code>alt</code> <code>btn</code> <code>btn2</code> <code>focus</code> <code>href</code> <code>href2</code> <code>href2_ext</code> <code>href_ext</code> <code>is_build</code> <code>is_first</code> <code>over</code> <code>photo</code> <code>pic</code> <code>text</code> <code>title</code> <code>title2</code></td></tr>
+<tr id="sections-html"><td><code>sections/html.html</code><br><b>Schlüssel</b> <code>is_build</code><br><b>Roh ausgegeben</b> <code>code_html</code></td></tr>
+<tr id="sections-item"><td><code>sections/item.html</code><br><b>Schlüssel</b> <code>more</code> <code>more_href</code><br><b>Roh ausgegeben</b> <code>text_html</code></td></tr>
+<tr id="sections-map"><td><code>sections/map.html</code><br><b>Schlüssel</b> <code>focus</code> <code>parts.address</code> <code>parts.email</code> <code>parts.phone</code> <code>photo</code> <code>point_frame</code> <code>side_right</code> <code>title</code></td></tr>
+<tr id="sections-media"><td><code>sections/media.html</code><br><b>Schlüssel</b> <code>alt</code> <code>btn</code> <code>focus</code> <code>href</code> <code>href_ext</code> <code>is_build</code> <code>photo</code> <code>side_right</code><br><b>Roh ausgegeben</b> <code>text_html</code></td></tr>
+<tr id="sections-prices"><td><code>sections/prices.html</code><br><b>Schlüssel</b> <code>is_build</code> <code>items[].btn</code> <code>items[].hot</code> <code>items[].href</code> <code>items[].href_ext</code> <code>items[].name</code> <code>items[].order_num</code> <code>items[].price</code> <code>items[].text</code> <code>items[].unit</code></td></tr>
+<tr id="sections-sites"><td><code>sections/sites.html</code><br><b>Schlüssel</b> <code>is_build</code> <code>over</code> <code>sites[]</code> <code>title</code> <code>total</code><br><b>Verwendet</b> <code>fragments/presentation-site.html</code></td></tr>
+<tr id="sections-stats"><td><code>sections/stats.html</code><br><b>Schlüssel</b> <code>is_build</code> <code>items[].label</code> <code>items[].order_num</code> <code>items[].unit</code> <code>items[].value</code> <code>tone</code></td></tr>
+<tr id="sections-steps"><td><code>sections/steps.html</code><br><b>Schlüssel</b> <code>is_build</code> <code>items[].order_num</code> <code>items[].text</code> <code>items[].title</code></td></tr>
+<tr id="sections-team"><td><code>sections/team.html</code><br><b>Schlüssel</b> <code>cols</code> <code>is_build</code> <code>items[].focus</code> <code>items[].name</code> <code>items[].order_num</code> <code>items[].photo</code> <code>items[].role</code> <code>items[].text</code></td></tr>
+<tr id="sections-text"><td><code>sections/text.html</code><br><b>Schlüssel</b> <code>is_build</code><br><b>Roh ausgegeben</b> <code>body_html</code></td></tr>
+<tr id="sections-video"><td><code>sections/video.html</code><br><b>Schlüssel</b> <code>caption</code> <code>focus</code> <code>is_build</code> <code>photo</code> <code>title</code> <code>url_file</code> <code>url_frame</code></td></tr>
+<tr id="sections-voices"><td><code>sections/voices.html</code><br><b>Schlüssel</b> <code>is_build</code> <code>items[].name</code> <code>items[].order_num</code> <code>items[].role</code> <code>items[].since</code> <code>items[].site</code> <code>items[].text</code> <code>over</code> <code>tone</code></td></tr>
+</tbody></table></div>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/template-api.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-layers"></use></svg></span><span class="sl-card-title">Template-API</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/page-rendering.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-layers"></use></svg></span><span class="sl-card-title">Seitenaufbau</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/template-reference.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

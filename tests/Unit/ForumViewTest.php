@@ -92,6 +92,39 @@ final class ForumViewTest extends TestCase
         $this->assertSame([303, 2, 1, false], $this->getRun()['pace']['third']);
     }
 
+    # The right of a category to moderate is the whole right: a member of its group reads the held topic, sees it in the list and replies where others only read
+    #[Test]
+    public function aGroupModeratorHoldsTheWholeRight(): void
+    {
+        $run = $this->getRun()['group'];
+        $this->assertSame([404, 404, 200], $run['held'], 'A held topic answers a guest, a member and a moderator of the group');
+        $this->assertSame([false, true], $run['list'], 'The list of the category shows the held topic to a member or hides it from the moderator');
+        $this->assertSame([0, 1], $run['shut'], 'A topic open only for reading took the reply of a member or refused the one of the moderator');
+    }
+
+    # Outside the pages of the forum the right is the same: the search finds a closed topic, the block of recent topics lists a held one, a vote and a favorite reach them
+    #[Test]
+    public function aGroupModeratorKeepsTheRightOutsideTheForum(): void
+    {
+        $run = $this->getRun()['group'];
+        $this->assertSame([false, true, false], $run['find'], 'The search shows a closed topic to a member, hides it from the moderator, or shows a held one');
+        $this->assertSame([false, true], $run['recent'], 'The block of recent topics shows a held topic to a member or hides it from the moderator');
+        $this->assertSame([[true, 404, 0], [true, 200, 1]], $run['rate'], 'A vote for a held topic was taken from a member or refused to the moderator');
+        $this->assertSame([[200, 0], [200, 1], true], $run['keep'], 'A closed topic became a favorite of a member, or not of the moderator, or is missing in the list');
+        $this->assertSame([false, true], $run['tile'], 'The tile of a closed section links it for a member or not for the moderator');
+    }
+
+    # A reply held for review mails nobody; the letter to the author of the topic leaves when a moderator opens the reply, by the list action and by the save of the form
+    #[Test]
+    public function aHeldReplyMailsTheAuthorOnApproval(): void
+    {
+        $run = $this->getRun()['group'];
+        $this->assertSame([1, 0, 0], $run['wait'], 'A held reply was not stored hidden, or it mailed the author of the topic');
+        $this->assertSame([1, 1], $run['move'], 'The approval by the list action did not open the reply or did not mail the author');
+        $this->assertSame(1, $run['paid'], 'The approval by the list action gave the author of the reply no points for it');
+        $this->assertSame([1, 2], $run['save'], 'The approval by the form did not open the reply or did not mail the author of its topic');
+    }
+
     # A category closed to a guest answers 403 and its page carries the name nowhere, while a member reads it
     #[Test]
     public function aClosedCategoryAnswers403WithoutItsName(): void

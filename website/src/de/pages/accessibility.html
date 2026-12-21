@@ -1,0 +1,53 @@
+<!--
+title: Barrierefreiheit
+nav: Barrierefreiheit
+head: SLAED CMS Barrierefreiheit: was das Theme aurora leistet
+description: Was das Theme aurora von SLAED CMS für Leser mit Tastatur, Screenreader oder weniger Bewegung leistet und was ihm noch fehlt.
+summary: Kontrast, Tastatur, Screenreader, Bewegung und Ton in aurora und was noch fehlt.
+lead: Aurora ist für Leser gebaut, die eine Tastatur, einen Screenreader oder weniger Bewegung nutzen. Diese Seite zeigt, was das Theme leistet und was noch nicht.
+icon: keyboard
+keys: barrierefreiheit, accessibility, wcag, kontrast, tastaturbedienung, fokus, screenreader, aria, reduzierte bewegung, sprunglink, skip link, hoher kontrast
+-->
+<h2>Was aurora leistet</h2>
+<table>
+  <thead><tr><th>Thema</th><th>Was ein Leser bekommt</th></tr></thead>
+  <tbody>
+    <tr><td>Kontrast</td><td>543 Paare aus Text und Hintergrund auf 17 Seiten und Zuständen der Website erfüllen WCAG AA, im hellen wie im dunklen Modus. Das sind 4,5 zu 1 und 3 zu 1 für großen Text.</td></tr>
+    <tr><td>Hell und dunkel</td><td>Der Schalter in der Kopfzeile wählt hell, dunkel oder die Einstellung des Systems. <a href="/design-tokens.html#colors-for-light-and-dark">So funktioniert es</a></td></tr>
+    <tr><td>Tastatur</td><td>Links und Bedienelemente zeigen einen Ring von 2 px in der Markenfarbe, sobald die Tastatur sie erreicht.</td></tr>
+    <tr><td>Fenster</td><td>Ein Fenster setzt den Fokus auf sein erstes Feld und gibt ihn danach an die Schaltfläche zurück, die es geöffnet hat. <kbd>Esc</kbd> schließt es.</td></tr>
+    <tr><td>Screenreader</td><td>Die Seite gliedert sich in <code>header</code>, <code>nav</code>, <code>main</code> und <code>footer</code>, und <code>&lt;html&gt;</code> nennt die Sprache. Eine Meldung wird vorgelesen, sobald sie erscheint.</td></tr>
+    <tr><td>Formulare</td><td>Ein Feld trägt seine Beschriftung, und der Hinweis darunter ist mit dem Feld verknüpft.</td></tr>
+    <tr><td>Icons und Bilder</td><td>Ein rein dekoratives Icon ist für Screenreader verborgen. Eine Schaltfläche, die nur ein Icon zeigt, hat einen Namen. Das Logo und die Markenzeichen tragen ihre Namen als Text.</td></tr>
+    <tr><td>Bewegung</td><td>Verlangt das System weniger Bewegung, halten die Animationen und das sanfte Scrollen an. <a href="/design-tokens.html#motion">So funktioniert es</a></td></tr>
+    <tr><td>Ton</td><td>Töne erklingen erst nach dem ersten Klick oder Tastendruck auf der Seite. Ein Benutzer schaltet jede Art von Ton im Profil ab.</td></tr>
+    <tr><td>Captcha</td><td>ALTCHA stellt kein Bilderrätsel. Der Browser löst eine kleine Aufgabe selbst.</td></tr>
+  </tbody>
+</table>
+<p>Ein Administrator hat außerdem <ui>Motion</ui> und <ui>Sound</ui> in den <a href="/admin-guide.html#options">Optionen</a> des Panels. Beide gelten für das Panel und die Website in diesem Browser. Das Panel hat den Link „Zum Inhalt springen“.</p>
+
+<h2>Was aurora noch nicht leistet</h2>
+<ul>
+  <li>Die Kopfzeile hat keinen Link „Zum Inhalt springen“. Wer die Tastatur nutzt, muss auf jeder Seite erst durch das Menü, um den Text zu erreichen.</li>
+  <li>Ein Gast kann die Töne nicht abschalten. Die Schalter liegen im Profil eines Benutzers.</li>
+  <li>Aurora hat keine eigenen Regeln für die erzwungenen Farben von Windows (Modus mit hohem Kontrast). Dort legt der Browser die Farben fest.</li>
+</ul>
+
+<h2>Sprunglink im eigenen Theme ergänzen</h2>
+<p>Der Hauptteil jedes Layouts von aurora ist <code>&lt;main id="content"&gt;</code>. Ein eigenes Theme kann am Anfang seiner Kopfzeile darauf verlinken:</p>
+<sample lang="html"><a class="sl-visually-hidden" href="#content">Skip to content</a></sample>
+<p>Die Klasse <code>sl-visually-hidden</code> blendet den Link optisch aus, Screenreader lesen ihn aber weiter vor. Ergänzen Sie eine Regel, die den Link bei Fokus zeigt. Für diesen Text hat die Website keine Konstante, schreiben Sie ihn also in der Sprache Ihrer Website.</p>
+
+<h2>Änderungen prüfen</h2>
+<ul>
+  <li>Gehen Sie die Seite nur mit <kbd>Tab</kbd> durch. Jedes Bedienelement muss den Ring zeigen und auf <kbd>Enter</kbd> oder <kbd>Leertaste</kbd> reagieren.</li>
+  <li>Schalten Sie im System weniger Bewegung ein und laden Sie die Seite neu. Nichts darf sich bewegen.</li>
+  <li>Prüfen Sie jede neue Farbe im hellen und im dunklen Modus. Text braucht 4,5 zu 1 gegenüber seinem Hintergrund, großer Text 3 zu 1.</li>
+</ul>
+
+<h2>Weiterlesen</h2>
+<cards>
+  <card href="/design-tokens.html">Die Farben und Skalen von aurora.</card>
+  <card href="/custom-themes.html">Ein eigenes Theme aus aurora erstellen.</card>
+  <card href="/look-and-branding.html">Das Logo, der Name und die Markenzeichen der Website.</card>
+</cards>

@@ -2068,9 +2068,10 @@ function act(): void {
         if ($pkey) [$key, $sel, $tab, $undo] = [$pkey, 'page:'.$pkey, 'page', true];
     } elseif ($act === 'page-text') {
         $src = getVar('post', 'text', 'raw', '');
-        $src = (is_string($src) && mb_check_encoding($src, 'UTF-8') && strlen($src) <= 65535) ? $src : '';
+        $long = is_string($src) && strlen($src) > 65535;
+        $src = (is_string($src) && !$long && mb_check_encoding($src, 'UTF-8')) ? $src : '';
         [$pkey, $title, $num] = setLayoutTextPage($lay, $types, $src);
-        if (!$pkey) $warn = _LAYOUT_FROMNONE;
+        if (!$pkey) $warn = $long ? sprintf(_ETEXTLONG, filterSize(65535)) : _LAYOUT_FROMNONE;
         else [$key, $sel, $tab, $undo, $text] = [$pkey, 'page:'.$pkey, 'page', true, sprintf(_LAYOUT_FROMDONE, $title, $num)];
     } elseif ($act === 'page-del') {
         $pkey = intval($bid);

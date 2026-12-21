@@ -1,0 +1,99 @@
+<!--
+title: Template-API
+nav: Template-API
+head: SLAED CMS Template-API: Partials, Fragmente, Seiten
+description: Das Markup eines Moduls von SLAED CMS über das Theme rendern: die Methoden von $tpl, Namen und Daten der Templates, Layout, Seitennavigation, Bausteine.
+summary: Die Methoden von $tpl, Namen und Daten der Templates, das Layout, die Seitennavigation und gemeinsame Fragmente.
+lead: Ein Modul gibt nie eigenes HTML aus. Es übergibt Daten an das Objekt $tpl, und das aktive Theme macht daraus Markup.
+icon: layers
+keys: Template API, gethtmlpart, gethtmlfrag, gethtmlpage, Template rendern PHP, Paginierung, Seitennavigation, pager, Theme Fragmente, Trennung von Logik und Markup
+-->
+<h2>Das Objekt $tpl</h2>
+<p>Das globale Objekt <code>$tpl</code> rendert die Templates des aktiven Themes. Es liest sie aus <code>public/templates/&lt;theme&gt;/</code> und hält die kompilierten Kopien in <code>storage/cache/templates/&lt;theme&gt;/</code>.</p>
+<table>
+  <thead><tr><th>Methode</th><th>Rendert</th></tr></thead>
+  <tbody>
+    <tr><td><code>getHtmlPart(string $name, array $data = [])</code></td><td><code>partials/&lt;name&gt;.html</code>: den Inhalt einer Seite oder einen größeren Teil</td></tr>
+    <tr><td><code>getHtmlFrag(string $name, array $data = [])</code></td><td><code>fragments/&lt;name&gt;.html</code>: ein kleines Stück, etwa einen Link oder eine Meldung</td></tr>
+    <tr><td><code>getHtmlSection(string $name, array $data = [], string $dir = '')</code></td><td><code>sections/&lt;name&gt;.html</code>: einen Abschnitt des Website-Baukastens. <code>$dir</code> ist der volle Pfad von <code>modules/&lt;name&gt;/sections</code>. Damit kommt der Abschnitt aus diesem Ordner, nicht aus dem Theme.</td></tr>
+    <tr><td><code>getHtmlPage(string $name, array $data = [], string $layout = 'app')</code></td><td><code>pages/&lt;name&gt;.html</code> in seinem Layout. Das Layout, das die Seite mit <code>extends</code> nennt, hat Vorrang, und <code>$layout</code> dient einer Seite, die keines nennt. <code>setFoot()</code> ruft die Methode für Sie auf.</td></tr>
+    <tr><td><code>checkTemplateFile(string $kind, string $name)</code></td><td>Nichts. Die Methode meldet, ob das Theme die Datei hat, etwa <code>checkTemplateFile('partials', 'notes')</code>.</td></tr>
+  </tbody>
+</table>
+<sample lang="php">function notes(): void {
+    global $tpl;
+    setHead(['title' => _NOTES]);
+    echo $tpl->getHtmlPart('notes', ['title' => _NOTES, 'rows' => getNotesRows()]);
+    setFoot();
+}</sample>
+<p>Das ganze Modul zu diesem Beispiel steht unter <a href="/creating-modules.html">Module erstellen</a>. Die Syntax in den Dateien steht unter <a href="/templates.html">Templates</a>.</p>
+
+<h2>Namen</h2>
+<ul>
+  <li>Ein Name besteht aus kleinen lateinischen Buchstaben, Ziffern und <code>-</code>: <code>notes</code>, <code>notes-view</code>.</li>
+  <li>Ein <code>/</code> führt in einen Unterordner: <code>notes/row</code> liest <code>partials/notes/row.html</code>.</li>
+  <li>Ein Name hat keine Endung, kein <code>..</code> und kein <code>/</code> am Anfang oder Ende.</li>
+</ul>
+<p>Ein falscher Name oder eine fehlende Datei liefert einen leeren String. Die Zeile <code>[Template]</code> mit Theme und Name landet in <code>error_php.log</code>. Ist <ui>Developer Mode?</ui> eingeschaltet, erscheint an der Stelle des fehlenden Teils eine Warnung.</p>
+
+<h2>Daten</h2>
+<ul>
+  <li>Schlüssel bestehen aus kleinen lateinischen Buchstaben, Ziffern und <code>_</code>, so wie das Template sie liest: <code>{{ title }}</code>.</li>
+  <li>Ein Wert ist ein String, eine Zahl, <code>true</code> oder <code>false</code> oder ein Array. Ein Objekt kommt als nichts an.</li>
+  <li><code>{{ key }}</code> maskiert den Wert. Ein Schlüssel mit fertigem Markup endet auf <code>_html</code> und wird als <code>{{{ key_html }}}</code> ausgegeben.</li>
+  <li>Übergeben Sie eine Liste als Array und lassen Sie das Template sie mit <code>{% for %}</code> durchlaufen. Kleben Sie kein HTML in PHP zusammen.</li>
+</ul>
+<sample lang="php">$rows = [];
+while ([$id, $title] = $db->getSqlRow($result)) {
+    $rows[] = ['url' => getSeoUrl(['name' => 'notes', 'id' => (int)$id]), 'title' => $title];
+}
+echo $tpl->getHtmlPart('notes', ['rows' => $rows, 'pager_html' => getTplPager(['count' => $total, 'limit' => $limit, 'mod' => 'notes'])]);</sample>
+<note kind="danger" title="Rohe Ausgabe vertraut Ihnen">Das Template gibt einen Wert <code>_html</code> unverändert aus. Legen Sie dort nur Markup ab, das <code>$tpl</code>, der Parser oder eine Funktion des Kerns erzeugt hat, nie einen Text eines Besuchers.</note>
+
+<h2>Werte für das Layout</h2>
+<p><code>setFoot()</code> setzt die Ausgabe des Moduls in das Layout des Themes. Zwei globale Variablen ändern, was das Layout erhält:</p>
+<table>
+  <thead><tr><th>Globale Variable</th><th>Verwendung</th></tr></thead>
+  <tbody>
+    <tr><td><code>$sitevars['key']</code></td><td>Fügt einen Wert für das Layout hinzu oder ersetzt einen. Setzen Sie ihn nach <code>setHead()</code> und vor <code>setFoot()</code>.</td></tr>
+    <tr><td><code>$sitepage</code></td><td>Der Name des Seiten-Templates in <code>pages/</code>: <code>home</code> auf der Startseite, <code>module</code> auf jeder anderen Seite.</td></tr>
+  </tbody>
+</table>
+<sample lang="php">global $sitevars;
+setHead(['title' => _NOTES]);
+$sitevars['has_own_title'] = true;</sample>
+<p>Auf der Startseite gibt aurora den Namen der Website als Überschrift aus. Mit <code>has_own_title</code> lässt es diese Überschrift weg, weil das Modul eine eigene ausgibt.</p>
+
+<h2>Die Seitennavigation</h2>
+<p><code>getTplPager()</code> baut die Seitenzahlen einer Liste. Die Funktion liest die aktuelle Seite aus <code>?page=</code> und liefert einen leeren String, wenn die Liste auf eine Seite passt.</p>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>count</code></td><td>Die Zahl der Zeilen der ganzen Liste</td></tr>
+    <tr><td><code>limit</code></td><td>Zeilen pro Seite. Ohne den Schlüssel gilt die Zahl aus den <a href="/configuration.html#lists-and-live-blocks">Einstellungen</a>.</td></tr>
+    <tr><td><code>mod</code></td><td>Das Modul der Links</td></tr>
+    <tr><td><code>url_extra</code></td><td>Weitere Schlüssel für die Links, etwa eine Kategorie</td></tr>
+    <tr><td><code>table</code>, <code>where</code>, <code>where_params</code></td><td>Statt <code>count</code>: Die Seitennavigation zählt die Zeilen selbst. <code>table</code> ist der Name nach dem Präfix, etwa <code>_notes</code>.</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>getPageRows($conf['notes'] ?? [])</code> liefert die Zeilen pro Seite: die Zahl, die das Modul unter <code>rows</code> speichert, oder die aus den <a href="/configuration.html#lists-and-live-blocks">Einstellungen</a>.</li>
+  <li>Eine Seitenzahl hinter der letzten Seite antwortet von selbst mit 404. Das Modul prüft sie nicht.</li>
+</ul>
+<sample lang="php">$limit = getPageRows($conf['notes'] ?? []);
+$page = getVar('get', 'page', 'num', 1);
+$result = $db->getSqlQuery('SELECT id, title FROM '.PREFIX_DB.'_notes ORDER BY id DESC LIMIT :off, :lim', ['off' => ($page - 1) * $limit, 'lim' => $limit]);</sample>
+
+<h2>Gemeinsame Bausteine</h2>
+<p>Ein Modul nutzt die Bausteine des Themes statt eigenen Markups. Dann ändert ein neues Theme sie für alle Module auf einmal.</p>
+<table>
+  <thead><tr><th>Baustein</th><th>Verwendung</th></tr></thead>
+  <tbody>
+    <tr><td><code>{% include 'fragments/empty.html' %}</code></td><td>Der leere Zustand einer Liste. Schlüssel: <code>title_text</code>, <code>text</code>, <code>icon_name</code> und <code>act_url</code> für eine Schaltfläche <ui>Add</ui>.</td></tr>
+    <tr><td><code>$tpl->getHtmlFrag('alert', ['type' => 'warn', 'text' => $text])</code></td><td>Eine Meldung auf der Seite. <code>text</code> wird als Markup ausgegeben, übergeben Sie also einen maskierten Text.</td></tr>
+    <tr><td><code>getTplTextarea()</code></td><td>Der Editor der Website für einen gespeicherten Text</td></tr>
+    <tr><td><code>getTplCategoryTrail('notes', $cid)</code></td><td>Der Pfad der Kategorien über einem Eintrag</td></tr>
+    <tr><td><code>$row += getTplEditMenu($edit, $del, $title, 'notes')</code></td><td>Das Menü eines Moderators an einer Zeile einer Liste: Bearbeiten, und Löschen als POST mit einem Token von <code>notes</code>. Fügen Sie es nur hinzu, wenn <code>is_moder('notes')</code> 1 liefert. Das Template gibt es mit <code>{% include 'fragments/dial.html' with row %}</code> aus.</td></tr>
+    <tr><td><code>setFlash($text)</code></td><td>Eine Meldung für die nächste Seite, etwa nach dem Speichern</td></tr>
+  </tbody>
+</table>

@@ -83,6 +83,11 @@ final class ForumRightTest extends TestCase
         $find = (string)file_get_contents(dirname(__DIR__, 2).'/modules/forum/search.php');
         $this->assertStringContainsString('getForumCats()', $find, 'The search handler of the forum reads topics past the rights of their category');
         $this->assertStringNotContainsString("f.status != '0' AND (f.title", $find);
+        $paths[] = ['core/system.php', 'getRatingService'];
+        foreach ($paths as [$file, $name]) {
+            $this->assertStringContainsString('getForumCats(true)', $this->getSource($file, $name), $name.'() opens a hidden topic past the right to moderate its category');
+        }
+        $this->assertStringContainsString('getForumCats(true)', $find, 'The search handler of the forum opens a closed topic past the right to moderate its category');
     }
 
     # A quote is taken only from the topic answered or one of its replies, and a pending or future reply only by a moderator

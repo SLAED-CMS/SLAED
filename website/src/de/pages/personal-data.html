@@ -1,0 +1,92 @@
+<!--
+title: Personenbezogene Daten und Cookies
+nav: Personenbezogene Daten
+head: Personenbezogene Daten und Cookies in SLAED CMS
+description: Was SLAED CMS über Besucher und Benutzer speichert: Cookies und Laufzeiten, IP-Adressen, Protokolle, E-Mails und was nach dem Löschen eines Kontos bleibt.
+summary: Cookies und ihre Laufzeit, wo und wie lange IP-Adressen gespeichert werden und was nach dem Löschen eines Kontos bleibt.
+lead: Ihre Website braucht eine eigene Datenschutzerklärung. Diese Seite zeigt, was SLAED über Besucher und Benutzer speichert, wo und wie lange.
+icon: fingerprint
+keys: dsgvo, datenschutz, datenschutzerklärung, cookie richtlinie, cookie einwilligung, cookie banner, ip adresse, anonymisieren, speicherdauer, konto löschen, recht auf löschung, personenbezogene daten
+-->
+<note kind="info" title="Fakten, keine Rechtsberatung">Die Seite beschreibt eine neue Installation von SLAED CMS mit ihren eigenen Modulen. Andere Module, eingebettete Videos und Ihre eigenen Skripte können mehr speichern oder senden.</note>
+
+<h2>Cookies</h2>
+<p>Die Website setzt nur eigene Cookies. Ihre Namen beginnen mit dem Wert der Einstellung <a href="/configuration.html#sessions-and-cookies">für die Cookies der Benutzer</a>, nach der Installation <code>slaed</code>.</p>
+<table>
+  <thead><tr><th>Cookie</th><th>Wer es erhält</th><th>Laufzeit</th><th>Was es tut</th></tr></thead>
+  <tbody>
+    <tr><td><code>PHPSESSID</code></td><td>Jeder Besucher</td><td>Bis der Browser geschlossen wird</td><td>Die Sitzung. Sie schützt die Formulare und hält einen Administrator angemeldet.</td></tr>
+    <tr><td><code>slaed-stats</code></td><td>Jeder Besucher außer Bots</td><td>1 Jahr</td><td>Eine Zufallszahl, die Zeiten des Besuchs, die Zahl der Seiten, das Land und ein Hash der Adresse. Die <a href="/statistics.html">Statistik</a> zählt damit Sitzungen.</td></tr>
+    <tr><td><code>slaed-language</code></td><td>Jeder Besucher einer mehrsprachigen Website</td><td>30 Tage</td><td>Die gewählte Sprache</td></tr>
+    <tr><td><code>slaed-account</code></td><td>Ein Benutzer, der sich anmeldet</td><td>30 Tage</td><td>Hält den Benutzer angemeldet. Es enthält die Nummer, den Nickname und einen Prüfwert, nie das Passwort.</td></tr>
+    <tr><td><code>slaed-mode</code></td><td>Ein Besucher, der das helle oder dunkle Farbschema wählt</td><td>1 Jahr</td><td>Die Wahl</td></tr>
+    <tr><td><code>slaed-view-…</code></td><td>Ein Besucher, der die Ansicht einer Liste wechselt</td><td>1 Jahr</td><td>Die Wahl</td></tr>
+    <tr><td><code>vo-…</code></td><td>Ein Besucher, der an einer Umfrage teilnimmt</td><td>30 Tage</td><td>Verhindert eine zweite Stimme</td></tr>
+    <tr><td><code>__Host-oauth-…</code></td><td>Ein Besucher, der sich mit Google oder Microsoft anmeldet</td><td>10 bis 15 Minuten</td><td>Schützt den Weg zum Dienst und zurück</td></tr>
+    <tr><td><code>slaed-banned</code></td><td>Ein gesperrter Besucher</td><td>Die Dauer der Sperre</td><td>Hält die Sperre für diesen Browser aufrecht</td></tr>
+  </tbody>
+</table>
+<p>Die Laufzeit von Anmeldung und Sprache bestimmt die Einstellung für das Anmelde-Cookie in den <ui>Preferences</ui>, nach der Installation 30 Tage. Administratoren erhalten einige weitere Cookies mit den Ansichten der Listen im Panel.</p>
+<p>Der Browser legt außerdem zwei Dinge in seinem eigenen Speicher ab. Der Editor sichert einen nicht gesendeten Text, bis der Tab geschlossen wird, und die Website merkt sich, welche Teile einer Seite eingeklappt sind. Beides verlässt das Gerät nicht.</p>
+<p>SLAED zeigt kein Fenster, das um Einwilligung in Cookies bittet. Ob Ihre Website eines braucht, hängt vom Recht Ihres Landes ab und davon, was Sie der Website hinzufügen. Die <a href="/privacy-policy.html">Datenschutzerklärung</a> dieser Dokumentation ist ein kurzes Beispiel für einen solchen Text.</p>
+
+<h2>IP-Adressen</h2>
+<p>Die Website speichert vollständige Adressen, und keine Einstellung kürzt sie.</p>
+<table>
+  <thead><tr><th>Wo</th><th>Wessen Adresse</th><th>Wie lange</th></tr></thead>
+  <tbody>
+    <tr><td>Tabelle <code>_users</code></td><td>Der letzte Besuch jedes Benutzers, mit dem Browser</td><td>So lange wie das Konto</td></tr>
+    <tr><td>Tabelle <code>_admins</code></td><td>Die letzte Anmeldung jedes Administrators</td><td>So lange wie das Konto</td></tr>
+    <tr><td>Tabelle <code>_session</code></td><td>Alle, die online sind</td><td>15 Minuten nach der letzten Seite</td></tr>
+    <tr><td>Tabelle <code>_login_log</code></td><td>Jeder Anmeldeversuch, mit dem Browser</td><td>90 Tage. Der Job <code>cachegc</code> löscht ältere Zeilen.</td></tr>
+    <tr><td>Tabellen <code>_nodes</code>, <code>_comment</code>, <code>_forum</code>, <code>_voting</code></td><td>Der Autor eines Beitrags, eines Kommentars, einer Forennachricht oder einer Umfrage</td><td>So lange wie der Text</td></tr>
+    <tr><td>Tabelle <code>_privat</code></td><td>Der Absender einer privaten Nachricht</td><td>So lange wie die Nachricht</td></tr>
+    <tr><td>Tabelle <code>_rating</code></td><td>Alle, die an einer Umfrage teilgenommen haben</td><td>30 Tage</td></tr>
+    <tr><td>Tabellen <code>_rating_votes</code> und <code>_rating_actors</code></td><td>Gäste, die etwas bewertet haben</td><td>Unbegrenzt</td></tr>
+    <tr><td>Datei <code>storage/counter/ips.log</code></td><td>Jeder Besucher des Tages. Die Datei <code>user.log</code> daneben enthält die Nicknames angemeldeter Benutzer.</td><td>Bis zum ersten Besuch des nächsten Tages</td></tr>
+    <tr><td>Dateien in <code>storage/logs/</code></td><td>Anfragen mit einem Fehler oder einem Angriff, die Aktionen der Administratoren</td><td>Bis Sie die Datei löschen</td></tr>
+  </tbody>
+</table>
+<p>Die Namen der Tabellen beginnen mit dem Präfix Ihrer Website. Der Webserver führt ein eigenes Protokoll mit Adressen, und dessen Aufbewahrung legt Ihr Hosting fest.</p>
+
+<h2>Konten, Nachrichten und E-Mail</h2>
+<ul>
+  <li><b>Ein Konto</b> enthält den Nickname, die E-Mail-Adresse, das Passwort als Hash und das Datum der Registrierung. Den Rest ergänzt der Benutzer im Profil: Website, Beruf, Wohnort, Interessen, Geburtstag, Geschlecht und eine Signatur.</li>
+  <li><b>Eine unbestätigte Registrierung</b> speichert den Nickname und die E-Mail-Adresse. Ihr Link gilt 24 Stunden. Die Website löscht die Zeile, wenn die nächste Person ein Konto aktiviert.</li>
+  <li><b>Eine Anmeldung mit Google oder Microsoft</b> speichert die Kontonummer beim Dienst und die zugehörige E-Mail-Adresse.</li>
+  <li><b>Private Nachrichten</b> werden als Klartext gespeichert. Sie verschwinden, wenn beide Seiten sie gelöscht haben.</li>
+  <li><b>Die Mail-Warteschlange</b> hält eine gesendete E-Mail 30 Tage und eine E-Mail eines Newsletters 3 Tage. Beide Zeiten legen Sie unter <a href="/mail.html#queue-limits">Mail</a> fest.</li>
+  <li><b>Eine Nachricht aus dem Kontaktformular</b> ist eine E-Mail. Sie enthält Name, E-Mail-Adresse, IP-Adresse und Browser des Absenders.</li>
+  <li><b>Ein Backup der Datenbank</b> enthält all das. Alte Kopien bleiben, bis Sie <a href="/scheduler.html#settings-in-the-file">ihre Zahl begrenzen</a>.</li>
+</ul>
+
+<h2>Wenn Sie einen Benutzer löschen</h2>
+<p>Sie löschen ein Konto unter <a href="/users.html#what-deleting-removes">Benutzer</a>. Ein Benutzer kann sein Konto auf der Website nicht selbst löschen. Nennen Sie deshalb in Ihrer Datenschutzerklärung, an wen er sich wenden kann.</p>
+<table>
+  <thead><tr><th>Wird gelöscht</th><th>Bleibt</th></tr></thead>
+  <tbody>
+    <tr><td>Das Konto mit E-Mail-Adresse, letzter IP-Adresse und Profil</td><td>Kommentare, ohne den Namen, aber mit der IP-Adresse</td></tr>
+    <tr><td>Der hochgeladene Avatar und die Adresse des Profils</td><td>Forennachrichten mit Nickname und IP-Adresse</td></tr>
+    <tr><td>Favoriten und die Verknüpfungen mit Google und Microsoft</td><td>Beiträge mit der IP-Adresse</td></tr>
+    <tr><td>Private Nachrichten in den Ordnern dieses Benutzers</td><td>Die Kopie einer Nachricht im Ordner der Gegenseite</td></tr>
+    <tr><td>Der Punktestand und die Verwarnungen</td><td>Zeilen des Anmeldeprotokolls für 90 Tage, Zeilen der Protokolle, E-Mails der Warteschlange und alte Backups</td></tr>
+  </tbody>
+</table>
+<p>Um auch die Texte zu entfernen, löschen Sie die Kommentare, Forennachrichten und Beiträge des Benutzers in ihren Bereichen, bevor Sie das Konto löschen.</p>
+
+<h2>Andere Server</h2>
+<p>Eine Seite der Website lädt von sich aus nichts von anderen Servern. Captcha, Statistik, Schriften und das Land einer Adresse arbeiten auf Ihrem Server. Diese Dinge erreichen jedoch einen anderen Server:</p>
+<ul>
+  <li><b>Anmeldung über Google oder Microsoft.</b> Der Besucher geht zur Seite des Dienstes und zurück.</li>
+  <li><b>Eingebettete Videos, Karten und Bilder anderer Websites.</b> Der Browser des Lesers lädt sie von dort.</li>
+  <li><b>Der Update-Dienst.</b> Der Server fragt einmal am Tag bei <code>slaed.net</code> an. <a href="/upgrade.html#settings-and-privacy">Was er sendet</a></li>
+  <li><b>Der Mailserver</b>, den Sie unter <a href="/mail.html#transport">Mail</a> festlegen.</li>
+</ul>
+
+<h2>Weniger speichern</h2>
+<ul>
+  <li>Schalten Sie unter <a href="/logs.html#which-logs-are-kept">Protokolle › Einstellungen</a> Protokolle aus, die Sie nicht lesen, und löschen Sie dort alte Archive.</li>
+  <li>Setzen Sie <code>keep</code> für die Backups der Datenbank.</li>
+  <li>Schalten Sie die <a href="/statistics.html">Statistik</a> aus. Dann setzt die Website kein Cookie <code>slaed-stats</code> und führt keine Liste der Besucher des Tages.</li>
+  <li>Finden Sie mit den Filtern unter <a href="/users.html#find-users">Benutzer</a> Konten, die seit Jahren niemand benutzt hat.</li>
+</ul>

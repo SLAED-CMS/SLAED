@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inhalte in SLAED CMS: Typen, Beiträge und Veröffentlichung</title>
+<meta name="description" content="Veröffentlichen Sie in SLAED CMS News, Seiten, Dateien, FAQ, Dokus und eigene Bereiche: Inhaltstypen, Zustände, Zeitplanung, Schnellbearbeitung und Helpdesk.">
+<link rel="canonical" href="https://slaed.de/content.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/content.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/content.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/content.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Inhalte und Inhaltstypen">
+<meta property="og:description" content="Veröffentlichen Sie in SLAED CMS News, Seiten, Dateien, FAQ, Dokus und eigene Bereiche: Inhaltstypen, Zustände, Zeitplanung, Schnellbearbeitung und Helpdesk.">
+<meta property="og:url" content="https://slaed.de/content.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-content.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Inhalte">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Inhalte und Inhaltstypen","image":"https://slaed.de/assets/img/social-content.jpg","description":"Veröffentlichen Sie in SLAED CMS News, Seiten, Dateien, FAQ, Dokus und eigene Bereiche: Inhaltstypen, Zustände, Zeitplanung, Schnellbearbeitung und Helpdesk.","url":"https://slaed.de/content.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Inhalte","item":"https://slaed.de/content.html"},{"@type":"ListItem","position":3,"name":"Inhalte"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/content.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Inhalte</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html" aria-current="page">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/content.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li><a href="/content.html">Inhalte</a></li>
+            <li aria-current="page">Inhalte</li>
+          </ol>
+        </nav>
+        <h1>Inhalte und Inhaltstypen</h1>
+        <p class="sl-lead">Der Bereich „Inhalte“ steuert alle Inhaltsbereiche der Website mit einem Kern: News, Seiten, Fragen und Antworten, Dateien, Medien, Links, Dokumentation, einen Helpdesk und jeden eigenen Bereich. Jeder solche Bereich ist ein Typ.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Inhalte</span></li>
+          <li><span class="sl-pill">8 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="9">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 09</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#the-words" data-part="1">Die Begriffe</a>
+            </li>
+            <li><a href="#the-ready-types" data-part="2">Die fertigen Typen</a>
+            </li>
+            <li><a href="#the-states-of-a-material" data-part="3">Die Zustände eines Beitrags</a>
+            </li>
+            <li><a href="#from-the-form-to-the-site" data-part="4">Vom Formular auf die Website</a>
+              <ol>
+                <li><a href="#notices" data-part="4">Benachrichtigungen</a></li>
+                <li><a href="#points" data-part="4">Punkte</a></li>
+                <li><a href="#display-period" data-part="4">Anzeigedauer</a></li>
+              </ol>
+            </li>
+            <li><a href="#write-a-material" data-part="5">Einen Beitrag schreiben</a>
+              <ol>
+                <li><a href="#the-address" data-part="5">Die Adresse</a></li>
+                <li><a href="#quick-edits-on-the-site" data-part="5">Schnellbearbeitung auf der Website</a></li>
+                <li><a href="#when-two-people-edit" data-part="5">Wenn zwei Personen bearbeiten</a></li>
+                <li><a href="#reports-about-broken-files" data-part="5">Meldungen über defekte Dateien</a></li>
+              </ol>
+            </li>
+            <li><a href="#create-your-own-type" data-part="6">Einen eigenen Typ anlegen</a>
+              <ol>
+                <li><a href="#start-from-a-profile" data-part="6">Mit einem Profil beginnen</a></li>
+                <li><a href="#give-it-a-name" data-part="6">Einen Namen vergeben</a></li>
+                <li><a href="#set-it-up-and-save" data-part="6">Einrichten und speichern</a></li>
+                <li><a href="#turn-it-on" data-part="6">Einschalten</a></li>
+                <li><a href="#the-tabs-of-a-type" data-part="6">Die Reiter eines Typs</a></li>
+                <li><a href="#resource-roles" data-part="6">Ressourcenrollen</a></li>
+                <li><a href="#clone-export-and-import" data-part="6">Klonen, exportieren und importieren</a></li>
+              </ol>
+            </li>
+            <li><a href="#extensions" data-part="7">Erweiterungen</a>
+            </li>
+            <li><a href="#limits" data-part="8">Grenzwerte</a>
+            </li>
+            <li><a href="#rights" data-part="9">Rechte</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="the-words"><span>Die Begriffe</span><a class="sl-anchor" href="#the-words" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Die Begriffe"><table>
+  <thead><tr><th>Begriff</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td>Typ</td><td>Ein Bereich der Website mit seinen Regeln. Er hat eine eigene Adresse, eigene Kategorien, Felder und Upload-Regeln. Ein Typ wird als Ganzes ein- und ausgeschaltet.</td></tr>
+    <tr><td>Beitrag</td><td>Ein Eintrag eines Typs: eine Nachricht, eine Seite, eine Datei, eine Frage, eine Support-Anfrage.</td></tr>
+    <tr><td>Ressource</td><td>Eine Datei oder ein Link, die in einer Rolle an einem Beitrag hängen: ein Titelbild, eine Galerie, ein Download, eine Quelle für den Player.</td></tr>
+    <tr><td>Erweiterung</td><td>Zusätzliches Verhalten eines Typs: ein Helpdesk, externe Quellen oder Termine.</td></tr>
+    <tr><td>Profil</td><td>Eine fertige Definition eines Typs als Ausgangspunkt für einen neuen.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="the-ready-types"><span>Die fertigen Typen</span><a class="sl-anchor" href="#the-ready-types" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Eine neue Installation legt sechzehn Typen an und schaltet sie ein, von News und Dateien bis zu Terminen und einem Helpdesk. Jeder hat eine eigene Adresse, etwa <code>/news</code> oder <code>/files</code>. <a href="/ready-types.html">Vorgefertigte Inhaltstypen</a></p>
+
+<h2 id="the-states-of-a-material"><span>Die Zustände eines Beitrags</span><a class="sl-anchor" href="#the-states-of-a-material" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Die Zustände eines Beitrags"><table>
+  <thead><tr><th>Zustand</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Entwurf</span></span></td><td>Gespeichert und nirgendwohin gesendet. Nur Moderatoren sehen ihn.</td></tr>
+    <tr><td><span class="sl-ui"><span>Wartet auf Prüfung</span></span></td><td>Gesendet, wartet auf einen Moderator.</td></tr>
+    <tr><td><span class="sl-ui"><span>Veröffentlicht</span></span></td><td>Besucher sehen ihn ab dem Veröffentlichungsdatum bis zum Enddatum, falls es eines gibt.</td></tr>
+    <tr><td><span class="sl-ui"><span>Deaktiviert</span></span></td><td>Von der Website genommen, aber aufbewahrt.</td></tr>
+    <tr><td><span class="sl-ui"><span>Im Papierkorb</span></span></td><td>Von allen Seiten entfernt. Seine Links und Dateien bleiben erhalten.</td></tr>
+  </tbody>
+</table></div>
+<p>Das Menü eines Beitrags im Panel und auf der Website ändert seinen Zustand: <span class="sl-ui"><span>Zu den Entwürfen</span></span>, <span class="sl-ui"><span>Zur Prüfung</span></span>, <span class="sl-ui"><span>Veröffentlichen</span></span>, <span class="sl-ui"><span>Deaktivieren</span></span>, <span class="sl-ui"><span>In den Papierkorb</span></span>. Es bietet nur die Wechsel aus dieser Tabelle an:</p>
+<div class="sl-table" data-name="Die Zustände eines Beitrags, 2"><table>
+  <thead><tr><th>Von</th><th>Nach</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Entwurf</span></span></td><td><span class="sl-ui"><span>Wartet auf Prüfung</span></span>, <span class="sl-ui"><span>Veröffentlicht</span></span>, <span class="sl-ui"><span>Im Papierkorb</span></span></td></tr>
+    <tr><td><span class="sl-ui"><span>Wartet auf Prüfung</span></span></td><td><span class="sl-ui"><span>Entwurf</span></span>, <span class="sl-ui"><span>Veröffentlicht</span></span>, <span class="sl-ui"><span>Im Papierkorb</span></span></td></tr>
+    <tr><td><span class="sl-ui"><span>Veröffentlicht</span></span></td><td><span class="sl-ui"><span>Wartet auf Prüfung</span></span>, <span class="sl-ui"><span>Deaktiviert</span></span>, <span class="sl-ui"><span>Im Papierkorb</span></span></td></tr>
+    <tr><td><span class="sl-ui"><span>Deaktiviert</span></span></td><td><span class="sl-ui"><span>Wartet auf Prüfung</span></span>, <span class="sl-ui"><span>Veröffentlicht</span></span>, <span class="sl-ui"><span>Im Papierkorb</span></span></td></tr>
+    <tr><td><span class="sl-ui"><span>Im Papierkorb</span></span></td><td><span class="sl-ui"><span>Deaktiviert</span></span></td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li>Ein veröffentlichter oder deaktivierter Beitrag wird nie wieder zum Entwurf. Bearbeiten Sie ihn direkt.</li>
+  <li>Ein Beitrag kehrt deaktiviert aus dem Papierkorb zurück. So wird nichts von selbst wieder öffentlich.</li>
+  <li>Um einen Beitrag zur Prüfung zu senden oder zu veröffentlichen, füllen Sie seine Pflichtfelder aus und hängen Sie die nötigen Ressourcen an. Ein Beitrag mit abgelaufenem Enddatum kann keines von beidem.</li>
+  <li>Ein Entwurf und ein deaktivierter Beitrag dürfen unvollständig bleiben.</li>
+</ul>
+<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">Löschen ist endgültig</p><p>Löschen entfernt den Beitrag mit seinen Kommentaren, Favoriten und Dateien und nimmt die Punkte dafür zurück. Wenn Sie ihn vielleicht noch brauchen, legen Sie ihn in den Papierkorb.</p></div></div>
+
+<h2 id="from-the-form-to-the-site"><span>Vom Formular auf die Website</span><a class="sl-anchor" href="#from-the-form-to-the-site" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Das Formular der Website speichert nie einen Entwurf. Ein Beitrag erhält sofort den Zustand <span class="sl-ui"><span>Veröffentlicht</span></span>, wenn eine dieser Bedingungen gilt:</p>
+<ul>
+  <li><span class="sl-ui"><span>Prüfung vor der Veröffentlichung</span></span> ist für den Typ ausgeschaltet.</li>
+  <li>Der Autor gehört zu einer Gruppe unter <span class="sl-ui"><span>Veröffentlichen ohne Prüfung</span></span>.</li>
+  <li>Der Autor moderiert den Typ.</li>
+</ul>
+<p>Sonst wartet er auf die Prüfung. Das sagt auch die Meldung nach dem Senden.</p>
+<h3 id="notices"><span>Benachrichtigungen</span><a class="sl-anchor" href="#notices" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<div class="sl-table" data-name="Benachrichtigungen"><table>
+  <thead><tr><th>Benachrichtigung auf dem Reiter <span class="sl-ui"><span>Einreichung</span></span></th><th>E-Mail geht</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Moderatoren über neue Beiträge zur Prüfung benachrichtigen</span></span></td><td>An jeden Administrator mit vollem Zugriff oder mit dem Recht für den Typ, wenn ein Beitrag aus dem Formular auf Prüfung wartet</td></tr>
+    <tr><td><span class="sl-ui"><span>Den Autor über die Entscheidung benachrichtigen</span></span></td><td>An den registrierten Autor, wenn ein Moderator über einen wartenden Beitrag entscheidet. Die E-Mail meldet die Veröffentlichung mit einem Link oder dass der Beitrag nicht angenommen wurde.</td></tr>
+  </tbody>
+</table></div>
+<p>Ein Administrator erhält diese E-Mails, solange in seinem Konto <span class="sl-ui"><span>E-Mails und Benachrichtigungen erhalten?</span></span> auf <span class="sl-ui"><span>Ja</span></span> steht. Auf einer mehrsprachigen Website erhalten sie nur die Administratoren der Sprache der Seite oder aller Sprachen.</p>
+<h3 id="points"><span>Punkte</span><a class="sl-anchor" href="#points" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Eine Veröffentlichung bringt dem Autor Punkte. Die Freigabe eines wartenden Beitrags bringt dem Moderator Punkte, außer der Beitrag ist sein eigener. <a href="/user-groups.html#points">Punkte</a></p>
+<p>Ein Beitrag mit einem Datum in der Zukunft erscheint an diesem Datum von selbst. Seine Punkte vergibt der Scheduler-Job <code>nodepublish</code>. Läuft der Scheduler nicht, warten sie.</p>
+<h3 id="display-period"><span>Anzeigedauer</span><a class="sl-anchor" href="#display-period" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p><span class="sl-ui"><span>Anzeigedauer, Tage</span></span> auf dem Reiter <span class="sl-ui"><span>Einreichung</span></span> nimmt einen Beitrag eines Autors nach so vielen Tagen von der Website. Der Wert liegt zwischen 0 und 3650, 0 bedeutet unbegrenzt. Die fertigen Typen <code>board</code> und <code>jobs</code> verwenden 30.</p>
+<ul>
+  <li>Das Enddatum wird gesetzt, wenn ein Beitrag eines Autors veröffentlicht wird, sofort oder nach der Prüfung. Das geschieht nur, wenn er noch keines hat.</li>
+  <li>Ein Beitrag, den ein Moderator anlegt, behält das Enddatum aus seinem Formular.</li>
+  <li>In einem Typ ohne <span class="sl-ui"><span>Geplante Veröffentlichung und Ablauf</span></span> behält eine Bearbeitung im Panel das Enddatum bei.</li>
+  <li>Der Autor sieht solche Beiträge im Benutzerbereich unter <span class="sl-ui"><span>Meine Beiträge</span></span>, mit dem Enddatum und <span class="sl-ui"><span>Sichtbar</span></span> oder <span class="sl-ui"><span>Verborgen</span></span>.</li>
+  <li><span class="sl-ui"><span>Verlängern</span></span> setzt das Ende neu, dieselbe Zahl von Tagen ab jetzt. Bei einer Veröffentlichung, die noch bevorsteht, zählen die Tage ab ihrem Datum.</li>
+  <li><span class="sl-ui"><span>Meine Beiträge</span></span> erscheint im Benutzerbereich, solange mindestens ein solcher Typ eingeschaltet ist.</li>
+</ul>
+
+<h2 id="write-a-material"><span>Einen Beitrag schreiben</span><a class="sl-anchor" href="#write-a-material" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Öffnen Sie <span class="sl-ui"><span>Hinzufügen</span></span>. Das Formular öffnet sich für den ersten Typ, den Sie moderieren. Über <span class="sl-ui"><span>Typ</span></span> im Kopf wechseln Sie zu einem anderen. Speichern Sie den Beitrag als <span class="sl-ui"><span>Entwurf</span></span>, <span class="sl-ui"><span>Wartet auf Prüfung</span></span> oder <span class="sl-ui"><span>Veröffentlicht</span></span>. Voreingestellt ist der Entwurf.</p>
+<figure class="sl-shot"><a class="sl-day" href="/assets/img/shots/material-form.webp?v=a9d0e344"><img src="/assets/img/shots/material-form.webp?v=a9d0e344" width="780" height="536" alt="Das Formular einer Nachricht: der Typ, der Titel, drei Kategorien mit markierter Hauptkategorie und die Einleitung im Editor" loading="lazy"></a><a class="sl-night" href="/assets/img/shots/material-form-night.webp?v=09db482c"><img src="/assets/img/shots/material-form-night.webp?v=09db482c" width="780" height="536" alt="Das Formular einer Nachricht: der Typ, der Titel, drei Kategorien mit markierter Hauptkategorie und die Einleitung im Editor" loading="lazy"></a><figcaption>Das Formular eines neuen Beitrags vom Typ News.</figcaption></figure>
+<ul>
+  <li>Der Titel ist Pflicht, höchstens 100 Zeichen.</li>
+  <li>Markieren Sie eine oder mehrere Kategorien. Die Hauptkategorie legt die Sprache des Beitrags fest und wer ihn lesen darf.</li>
+  <li>Einleitung und Text verwenden den Editor der Website. <a href="/writing.html">Schreiben und Formatieren</a></li>
+  <li>Jede Ressourcenrolle hat eine eigene Zeile mit einer Dateischaltfläche.</li>
+  <li>Das Veröffentlichungsdatum darf in der Zukunft liegen, wenn der Typ die Zeitplanung erlaubt. Der Beitrag erscheint dann von selbst.</li>
+</ul>
+<p>Ein in den Text eingefügtes Bild erhält eine Größe: <span class="sl-ui"><span>Miniaturansicht</span></span> verlinkt auf die volle Datei, <span class="sl-ui"><span>Volle Größe</span></span> zeigt das Bild selbst.</p>
+<h3 id="the-address"><span>Die Adresse</span><a class="sl-anchor" href="#the-address" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Bis zur ersten Veröffentlichung folgt die Adresse dem Titel, etwa <code>/files/responsive-theme</code>. Danach ändert sie nur noch das Adressfeld. Die alte Adresse leitet dann dauerhaft mit 301 auf die neue weiter. So funktionieren Links und Suchergebnisse weiter.</p>
+<h3 id="quick-edits-on-the-site"><span>Schnellbearbeitung auf der Website</span><a class="sl-anchor" href="#quick-edits-on-the-site" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Auf der Seite eines Beitrags bietet das Menü <span class="sl-ui"><span>Schnelle Bearbeitung</span></span> für Einleitung und Text an. Der Text wird direkt an Ort und Stelle zum Editor. <kbd>Strg</kbd> + <kbd>Enter</kbd> speichert, <kbd>Esc</kbd> kehrt zurück.</p>
+<ul>
+  <li>Ein Moderator des Typs bearbeitet so jeden Beitrag.</li>
+  <li>Ein Autor bearbeitet seinen eigenen Beitrag, veröffentlicht oder wartend auf Prüfung, bis 10 Minuten nach dem Anlegen. Die Zeit legen Sie unter <a href="#limits">Grenzwerte</a> fest.</li>
+  <li>Prüft der Typ Beiträge, schickt die Bearbeitung eines Autors den Beitrag zurück in die Prüfung.</li>
+  <li>Ein Typ mit einer <a href="#extensions">Erweiterung</a> hat keine Schnellbearbeitung.</li>
+</ul>
+<h3 id="when-two-people-edit"><span>Wenn zwei Personen bearbeiten</span><a class="sl-anchor" href="#when-two-people-edit" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Hat ein anderer Moderator den Beitrag gespeichert, während Sie ihn bearbeitet haben, schreibt Ihr Speichern nichts, sondern zeigt die abweichenden Teile. <span class="sl-ui"><span>Aktuelle Version öffnen</span></span> lädt die gespeicherte Fassung. <span class="sl-ui"><span>Mit meinen Daten fortfahren</span></span> überträgt Ihre Werte darauf, und beim nächsten Speichern werden sie geschrieben.</p>
+<h3 id="reports-about-broken-files"><span>Meldungen über defekte Dateien</span><a class="sl-anchor" href="#reports-about-broken-files" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Eine Rolle kann Besuchern erlauben, eine defekte Datei oder einen defekten Link zu melden. Offene Meldungen erscheinen über dem Bearbeitungsformular unter <span class="sl-ui"><span>Meldungen zu Ressourcen</span></span>. <span class="sl-ui"><span>Hilfreich</span></span> nimmt eine Meldung an und gibt ihrem Autor Punkte.</p>
+
+<h2 id="create-your-own-type"><span>Einen eigenen Typ anlegen</span><a class="sl-anchor" href="#create-your-own-type" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<ol class="sl-steps">
+  <li>
+    <h3 id="start-from-a-profile"><span>Mit einem Profil beginnen</span><a class="sl-anchor" href="#start-from-a-profile" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p>Öffnen Sie <span class="sl-ui"><span>Neuer Typ</span></span> und wählen Sie im Kopf ein <span class="sl-ui"><span>Profil</span></span> oder keines für ein leeres Formular.</p>
+  </li>
+  <li>
+    <h3 id="give-it-a-name"><span>Einen Namen vergeben</span><a class="sl-anchor" href="#give-it-a-name" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p>Der Name ist die Adresse des Bereichs: lateinische Kleinbuchstaben und Ziffern, höchstens 20, mit einem Buchstaben am Anfang, etwa <code>recipes</code>.</p>
+  </li>
+  <li>
+    <h3 id="set-it-up-and-save"><span>Einrichten und speichern</span><a class="sl-anchor" href="#set-it-up-and-save" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p>Gehen Sie die Reiter unten durch. Ein neuer Typ wird ausgeschaltet gespeichert.</p>
+  </li>
+  <li>
+    <h3 id="turn-it-on"><span>Einschalten</span><a class="sl-anchor" href="#turn-it-on" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p>Die Website prüft zuerst den Upload-Ordner <code>uploads/node/recipes</code>: PHP muss darin schreiben können.</p>
+  </li>
+</ol>
+<h3 id="the-tabs-of-a-type"><span>Die Reiter eines Typs</span><a class="sl-anchor" href="#the-tabs-of-a-type" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<div class="sl-table" data-name="Die Reiter eines Typs"><table>
+  <thead><tr><th>Reiter</th><th>Was er festlegt</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Generelle</span></span></td><td>Den Namen, den Titel, die Beschreibung und die <span class="sl-ui"><span>Erweiterung</span></span></td></tr>
+    <tr><td><span class="sl-ui"><span>Liste</span></span></td><td>Sortierung, Beiträge pro Seite, das Buchstabenregister, die <span class="sl-ui"><span>Erlaubte Listenansichten</span></span> (<span class="sl-ui"><span>Karten</span></span>, <span class="sl-ui"><span>Kompakt</span></span>, <span class="sl-ui"><span>Liste</span></span>, <span class="sl-ui"><span>Akkordeon</span></span>, <span class="sl-ui"><span>Kacheln</span></span>, <span class="sl-ui"><span>Seitenleiste</span></span>), den <span class="sl-ui"><span>Darstellungsmodus</span></span> und die Blockspalten</td></tr>
+    <tr><td><span class="sl-ui"><span>Funktionen</span></span></td><td>Kategorien, <a href="/comments.html">Kommentare</a>, <a href="/ratings.html">Bewertungen</a>, <a href="/favorites.html">Favoriten</a>, Umfragen, Startseite, Anheften, öffentliche Einreichung, Prüfung, Zeitplanung, ähnliche Beiträge, Baum</td></tr>
+    <tr><td><span class="sl-ui"><span>Einreichung</span></span></td><td><span class="sl-ui"><span>Wer einreichen darf</span></span>, <span class="sl-ui"><span>Veröffentlichen ohne Prüfung</span></span>, Benachrichtigungen und wie viele Tage ein Beitrag eines Autors angezeigt wird</td></tr>
+    <tr><td><span class="sl-ui"><span>Ressourcen</span></span></td><td>Die Rollen von Dateien und Links</td></tr>
+    <tr><td><span class="sl-ui"><span>Integrationen</span></span></td><td>Suche, RSS, die Sitemap und Blöcke</td></tr>
+  </tbody>
+</table></div>
+<div class="sl-table" data-name="Die Reiter eines Typs, 2"><table>
+  <thead><tr><th>Darstellungsmodus</th><th>Sieht aus wie</th></tr></thead>
+  <tbody>
+    <tr><td><code>default</code>, <code>article</code></td><td>Eine Liste von Artikeln</td></tr>
+    <tr><td><code>docs</code></td><td>Ein Inhaltsverzeichnis. Die Seite zeigt keinen Autor und keine Aufrufe.</td></tr>
+    <tr><td><code>faq</code></td><td>Fragen, die sich zu ihrer Antwort aufklappen</td></tr>
+    <tr><td><code>files</code></td><td>Karten mit Download-Schaltfläche, Größe und Zahl der Downloads</td></tr>
+    <tr><td><code>media</code></td><td>Kacheln mit Titelbild. Die Seite hat einen Player und eine Galerie.</td></tr>
+    <tr><td><code>support</code>, <code>event</code></td><td>Nur mit der gleichnamigen Erweiterung</td></tr>
+  </tbody>
+</table></div>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Gäste, die sofort veröffentlichen</p><p>Darf jeder einreichen und ist die Prüfung aus, veröffentlicht jeder Gast sofort. Ein solcher Typ lässt sich nur mit <span class="sl-ui"><span>Ich bestätige die direkte Veröffentlichung durch Gäste</span></span> speichern.</p></div></div>
+<h3 id="resource-roles"><span>Ressourcenrollen</span><a class="sl-anchor" href="#resource-roles" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Jede Rolle legt fest, welche Dateien ein Beitrag aufnimmt: Schlüssel, Titel, Arten, Dateiendungen, Größengrenze, Minimum und Maximum. Ihre Darstellung bestimmt, wie sie erscheint:</p>
+<div class="sl-table" data-name="Ressourcenrollen"><table>
+  <thead><tr><th>Darstellung</th><th>Zeigt</th></tr></thead>
+  <tbody>
+    <tr><td><code>image</code></td><td>Ein Bild</td></tr>
+    <tr><td><code>gallery</code></td><td>Eine Bildergalerie</td></tr>
+    <tr><td><code>download</code></td><td>Dateien zum Herunterladen, mit Zähler</td></tr>
+    <tr><td><code>player</code></td><td>Einen Player für Audio oder Video</td></tr>
+    <tr><td><code>link</code></td><td>Einen externen Link, einen pro Beitrag</td></tr>
+    <tr><td><code>none</code></td><td>Nichts: Die Datei wird aufbewahrt, etwa ein Poster für das Titelbild</td></tr>
+  </tbody>
+</table></div>
+<p>Das erste Bild der Rolle <code>poster</code>, sonst einer Bild- oder Galerierolle, ist das Titelbild der Karte. Es ist auch das Bild für soziale Netzwerke.</p>
+<h3 id="clone-export-and-import"><span>Klonen, exportieren und importieren</span><a class="sl-anchor" href="#clone-export-and-import" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p><span class="sl-ui"><span>Klonen</span></span>, <span class="sl-ui"><span>Export</span></span> und <span class="sl-ui"><span>Import</span></span> übertragen die Definition eines Typs als Datei <code>node-recipes.json</code>, ohne Beiträge und Dateien. Ein importierter oder geklonter Typ wird ausgeschaltet angelegt. Löschen lässt sich ein Typ nur, wenn er keine Beiträge, Kategorien und Dateien hat.</p>
+
+<h2 id="extensions"><span>Erweiterungen</span><a class="sl-anchor" href="#extensions" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Eine Erweiterung gibt einem Typ ein Verhalten, das Einstellungen nicht bieten können. Das Feld <span class="sl-ui"><span>Erweiterung</span></span> auf dem Reiter <span class="sl-ui"><span>Generelle</span></span> nimmt ihren Schlüssel auf.</p>
+<div class="sl-table" data-name="Erweiterungen"><table>
+  <thead><tr><th>Erweiterung</th><th>Bietet</th><th>Fertiger Typ</th></tr></thead>
+  <tbody>
+    <tr><td><code>support</code></td><td>Einen privaten Helpdesk für Anfragen</td><td><code>help</code></td></tr>
+    <tr><td><code>sync</code></td><td>Den Text eines Beitrags aus einem RSS- oder Atom-Feed</td><td><code>content</code></td></tr>
+    <tr><td><code>event</code></td><td>Termine mit Beginn, Ende und Ort</td><td><code>events</code></td></tr>
+  </tbody>
+</table></div>
+<p>Ihre Regeln, E-Mails und Scheduler-Jobs haben eine eigene Seite. <a href="/content-extensions.html">Erweiterungen der Inhaltstypen</a></p>
+
+<h2 id="limits"><span>Grenzwerte</span><a class="sl-anchor" href="#limits" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Reiter <span class="sl-ui"><span>Einstellungen</span></span> legt Grenzwerte für alle Typen fest:</p>
+<div class="sl-table" data-name="Grenzwerte"><table>
+  <thead><tr><th>Grenzwert</th><th>Standard</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Ressourcen eines Beitrags</span></span></td><td>100</td><td>Ressourcen aller Rollen zusammen. Keine Rolle darf mehr erlauben.</td></tr>
+    <tr><td><span class="sl-ui"><span>Beiträge pro Seite, höchstens</span></span></td><td>100</td><td>Die größte Seite einer Liste in jedem Typ</td></tr>
+    <tr><td><span class="sl-ui"><span>Beiträge pro Synchronisationsdurchlauf</span></span></td><td>500</td><td>Wie viele Beiträge auf einmal an Kommentare, ähnliche Beiträge und die Sitemap gehen. Das ist auch die Höchstzahl zusätzlicher Kategorien und ähnlicher Beiträge eines Beitrags.</td></tr>
+    <tr><td><span class="sl-ui"><span>Sekunden zwischen öffentlichen Einsendungen einer IP, 0 — ohne Grenze</span></span></td><td>60</td><td>Wie oft eine Adresse einen Beitrag über das Formular der Website senden darf. Moderatoren des Typs haben diese Grenze nicht.</td></tr>
+    <tr><td><span class="sl-ui"><span>Sekunden nach dem Anlegen, in denen der Autor sein Material schnell bearbeiten darf, 0 — der Autor bearbeitet nicht</span></span></td><td>600</td><td>Wie lange der Autor Einleitung und Text auf der Website schnell bearbeiten darf</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="rights"><span>Rechte</span><a class="sl-anchor" href="#rights" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li>Das Recht <code>node</code> verwaltet Typen, Import und Grenzwerte. Es gibt keinen Zugriff auf Beiträge.</li>
+  <li>Das Recht <code>node-news</code> moderiert die Beiträge des Typs <code>news</code>, und so weiter für jeden Typ.</li>
+  <li>Ein Administrator mit vollem Zugriff hat alle Rechte für alle Typen. <a href="/administrators.html">Administratoren</a></li>
+</ul>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/file-manager.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-folder2-open"></use></svg></span><span class="sl-card-title">Datei-Manager</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/ready-types.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-stack"></use></svg></span><span class="sl-card-title">Vorgefertigte Typen</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/content.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

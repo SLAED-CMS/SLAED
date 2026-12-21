@@ -412,6 +412,20 @@ For new PHP files:
 The site [slaed.info](https://slaed.info) is built from `website/src/pages/` with `php website/build.php`. Each of its pages has
 the link "Suggest an edit", which opens the source of that page.
 
+The German site [slaed.de](https://slaed.de) is built from `website/src/de/pages/` with `php website/build.php de`, after the
+English one. English is the source:
+
+- a German page has the name of its English page and follows it line by line, with the same tags in the same order
+- a label of the screen stays English inside `<ui>`: the build writes the German label of the system in its place
+- code, samples, addresses and the `id` of a heading stay as they are; the build gives a German heading the address of the
+  English one, so a link to a section is the same on both sites
+- `website/src/de/text.php` holds the German of the shell and the labels the system translates in two ways or not at all:
+  the key `Label` decides for every page, `page|Label` for one page, and `<ui as="German">Label</ui>` in the German page
+  for one place
+- a screenshot of `website/src/de/assets/` takes the place of the English file of the same name
+
+A change of an English page changes its German page in the same commit.
+
 When updating public documentation:
 
 - prefer code-backed claims

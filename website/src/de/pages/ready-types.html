@@ -1,0 +1,117 @@
+<!--
+title: Vorgefertigte Inhaltstypen
+nav: Vorgefertigte Typen
+head: SLAED CMS Inhaltstypen: Neuigkeiten, Dateien, Termine & mehr
+description: Die sechzehn Inhaltstypen einer neuen SLAED CMS Website: wofür jeder gedacht ist, wie er sich zeigt, seine Felder, seine Dateien und wer einreichen darf.
+summary: Die 16 Typen einer neuen Installation: wofür jeder gedacht ist, wie er sich zeigt, seine Felder, Dateien und Regeln.
+lead: Eine neue Installation legt sechzehn Inhaltstypen an und schaltet alle ein. Jeder ist ein fertiger Teil der Website und ein Profil, aus dem Sie einen neuen Typ starten.
+icon: stack
+keys: vorgefertigte Inhaltstypen, Inhaltsprofile, Neuigkeiten, news, Seiten, faq, Helpdesk, Witze, rss import, Linkkatalog, Dateiarchiv, Mediathek, Dokumentation, Fotogalerie, Portfolio, Kleinanzeigen, Rezensionen, Veranstaltungen, Termine, Stellenangebote, jobs
+-->
+<p>Die Begriffe Typ, Beitrag und Ressource erklärt die Seite <a href="/content.html">Inhalte</a>. Jede Einstellung auf dieser Seite liegt auf einem Reiter des Typs im Panel und lässt sich dort ändern.</p>
+
+<h2>Die sechzehn Typen</h2>
+<table>
+  <thead><tr><th>Typ</th><th>Zweck</th><th>Darstellungsmodus</th><th>Ansichten der Liste</th></tr></thead>
+  <tbody>
+    <tr><td><code>news</code></td><td>Neuigkeiten, mit Umfragen</td><td><code>article</code></td><td><ui>Cards</ui>, <ui>Compact</ui>, <ui>Tiles</ui></td></tr>
+    <tr><td><code>pages</code></td><td>Seiten</td><td><code>article</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>faq</code></td><td>Fragen und Antworten</td><td><code>faq</code></td><td><ui>Accordion</ui>, <ui>List</ui></td></tr>
+    <tr><td><code>help</code></td><td>Ein Support-Desk</td><td><code>support</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>jokes</code></td><td>Kurze Texte</td><td><code>default</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>content</code></td><td>Beiträge aus externen Quellen</td><td><code>article</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>links</code></td><td>Ein Linkkatalog</td><td><code>default</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>files</code></td><td>Ein Dateiarchiv</td><td><code>files</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>media</code></td><td>Eine Mediathek mit Player</td><td><code>media</code></td><td><ui>Tiles</ui></td></tr>
+    <tr><td><code>docs</code></td><td>Eine Dokumentation mit einem Baum von Abschnitten</td><td><code>docs</code></td><td><ui>List</ui>, <ui>Rail</ui></td></tr>
+    <tr><td><code>album</code></td><td>Fotoalben</td><td><code>default</code></td><td><ui>Tiles</ui>, <ui>Cards</ui></td></tr>
+    <tr><td><code>portfolio</code></td><td>Projekte</td><td><code>article</code></td><td><ui>Tiles</ui>, <ui>Cards</ui></td></tr>
+    <tr><td><code>board</code></td><td>Kleinanzeigen</td><td><code>default</code></td><td><ui>Cards</ui>, <ui>Compact</ui></td></tr>
+    <tr><td><code>reviews</code></td><td>Rezensionen mit Wertung</td><td><code>default</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>events</code></td><td>Veranstaltungen mit Beginn und Ort</td><td><code>event</code></td><td><ui>Cards</ui></td></tr>
+    <tr><td><code>jobs</code></td><td>Stellenangebote</td><td><code>default</code></td><td><ui>Cards</ui>, <ui>Compact</ui></td></tr>
+  </tbody>
+</table>
+<p>Jeder Typ hat eine eigene Adresse, etwa <code>/news</code> oder <code>/files</code>. Bietet ein Typ mehr als eine Ansicht, wechselt der Besucher sie selbst. Der Darstellungsmodus bestimmt, wie ein Beitrag aussieht. <a href="/content.html#the-tabs-of-a-type">Die Reiter eines Typs</a></p>
+
+<h2>Was eingeschaltet ist</h2>
+<p>Der Reiter <ui>Features</ui> der vorgefertigten Typen:</p>
+<table>
+  <thead><tr><th>Typen</th><th>Eingeschaltet</th></tr></thead>
+  <tbody>
+    <tr><td><code>news</code></td><td>Alles außer <ui>Tree</ui></td></tr>
+    <tr><td><code>pages</code>, <code>faq</code>, <code>jokes</code>, <code>links</code>, <code>files</code>, <code>media</code>, <code>album</code></td><td>Alles außer <ui>Polls</ui> und <ui>Tree</ui></td></tr>
+    <tr><td><code>content</code></td><td><ui>Categories</ui>, <ui>Comments</ui>, <ui>Rating</ui>, <ui>Favorites</ui>, <ui>Pinning</ui>, <ui>Scheduled publication and expiry</ui>, <ui>Related materials</ui></td></tr>
+    <tr><td><code>portfolio</code></td><td><ui>Categories</ui>, <ui>Favorites</ui>, <ui>Home page</ui>, <ui>Pinning</ui>, <ui>Scheduled publication and expiry</ui>, <ui>Related materials</ui></td></tr>
+    <tr><td><code>board</code>, <code>jobs</code></td><td><ui>Categories</ui>, <ui>Comments</ui>, <ui>Favorites</ui>, <ui>Pinning</ui>, <ui>Public submission</ui>, <ui>Review before publication</ui>, <ui>Scheduled publication and expiry</ui></td></tr>
+    <tr><td><code>events</code></td><td><ui>Categories</ui>, <ui>Comments</ui>, <ui>Favorites</ui>, <ui>Home page</ui>, <ui>Pinning</ui>, <ui>Public submission</ui>, <ui>Review before publication</ui></td></tr>
+    <tr><td><code>reviews</code></td><td><ui>Home page</ui>, <ui>Pinning</ui>, <ui>Public submission</ui>, <ui>Review before publication</ui></td></tr>
+    <tr><td><code>docs</code></td><td><ui>Categories</ui>, <ui>Favorites</ui>, <ui>Related materials</ui>, <ui>Tree</ui></td></tr>
+    <tr><td><code>help</code></td><td><ui>Categories</ui>, <ui>Comments</ui>, <ui>Public submission</ui></td></tr>
+  </tbody>
+</table>
+
+<h2>Wer einreichen darf</h2>
+<ul>
+  <li>Dreizehn Typen nehmen Beiträge über das Formular der Website an. <code>content</code>, <code>docs</code> und <code>portfolio</code> werden nur im Panel gefüllt.</li>
+  <li><ui>Who may submit</ui> steht auf <ui>Users</ui>, also darf jedes angemeldete Mitglied einreichen. In <code>reviews</code> steht es auf <ui>All</ui>, dort darf auch ein Gast eine Rezension schreiben.</li>
+  <li>Alle prüfen einen Beitrag, bevor er öffentlich wird, außer <code>help</code>. Eine Anfrage dort erscheint sofort, und nur ihr Autor und die Moderatoren sehen sie.</li>
+  <li>Beide Benachrichtigungen des Reiters <ui>Submission</ui> sind eingeschaltet, außer in <code>help</code>. Der Desk verschickt eigene E-Mails.</li>
+  <li>In <code>board</code> und <code>jobs</code> bleibt ein Beitrag eines Mitglieds 30 Tage auf der Website. Der Autor verlängert ihn im Benutzerbereich. <a href="/content.html#display-period">Anzeigedauer</a></li>
+</ul>
+
+<h2>Dateien eines Beitrags</h2>
+<p>Der Reiter <ui>Resources</ui> legt die Rollen von Dateien und Links fest. Erlaubte Formate und Größen kommen aus der Upload-Regel des Typs. <a href="/file-manager.html#upload-rules">Upload-Regeln</a></p>
+<table>
+  <thead><tr><th>Typen</th><th>Rollen</th></tr></thead>
+  <tbody>
+    <tr><td><code>news</code>, <code>events</code></td><td><ui>Cover</ui>, ein Bild. <ui>Gallery</ui>, bis zu 20 Bilder.</td></tr>
+    <tr><td><code>album</code></td><td><ui>Cover</ui>, ein Bild. <ui>Gallery</ui>, bis zu 100 Bilder.</td></tr>
+    <tr><td><code>portfolio</code></td><td><ui>Cover</ui>, ein Bild. <ui>Gallery</ui>, bis zu 30 Bilder.</td></tr>
+    <tr><td><code>board</code></td><td><ui>Cover</ui>, ein Bild. <ui>Gallery</ui>, bis zu 10 Bilder.</td></tr>
+    <tr><td><code>jobs</code></td><td><ui>Cover</ui>, ein Bild.</td></tr>
+    <tr><td><code>pages</code>, <code>faq</code></td><td><ui>Download</ui>, bis zu 10 Dateien oder Links.</td></tr>
+    <tr><td><code>files</code></td><td><ui>Cover</ui>, ein Bild. <ui>Download</ui>, 1 bis 10 Dateien oder Links.</td></tr>
+    <tr><td><code>links</code></td><td><ui>Cover</ui>, ein Bild. <ui>Link</ui>, genau eine Adresse, die kein anderer Beitrag des Typs hat.</td></tr>
+    <tr><td><code>media</code></td><td><ui>Poster</ui>, ein Bild für die Karte und den Player. <ui>Playback</ui>, 1 bis 10 Audio- oder Videodateien oder Links. <ui>Gallery</ui>, bis zu 30 Bilder. <ui>Download</ui>, bis zu 10 Dateien oder Links.</td></tr>
+    <tr><td><code>jokes</code>, <code>docs</code>, <code>help</code>, <code>reviews</code></td><td>Keine. Bilder und Dateien kommen über den Editor in den Text.</td></tr>
+    <tr><td><code>content</code></td><td>Keine. Der Text kommt aus der Quelle.</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Eine Rolle mit Minimum ist Pflicht: die Datei von <code>files</code>, die Adresse von <code>links</code> und die Quelle von <code>media</code>.</li>
+  <li>Bei <ui>Download</ui> und <ui>Link</ui> kann ein Besucher eine defekte Datei oder einen defekten Link melden.</li>
+  <li>Ein Mitglied, das kein Moderator ist, fügt einen externen Link nur zu einem Beitrag hinzu, der auf Prüfung wartet. Ein Beitrag, der sofort öffentlich würde, wird mit einem solchen Link nicht gespeichert.</li>
+</ul>
+
+<h2>Zusatzfelder</h2>
+<p>Sechs Typen haben eigene Felder. Sie liegen auf dem Reiter des Typs im Bereich <a href="/additional-fields.html">Zusatzfelder</a>.</p>
+<table>
+  <thead><tr><th>Typ</th><th>Felder</th></tr></thead>
+  <tbody>
+    <tr><td><code>files</code></td><td><ui>Version</ui>, <ui>Link</ui></td></tr>
+    <tr><td><code>media</code></td><td><ui>Alternative title</ui>, <ui>Year</ui>, <ui>Director</ui>, <ui>Cast</ui>, <ui>Creator</ui>, <ui>Running time</ui>, <ui>Language</ui>, <ui>Note</ui>, <ui>Format</ui>, <ui>Quality</ui>, <ui>Size</ui>, <ui>Release</ui></td></tr>
+    <tr><td><code>portfolio</code></td><td><ui>Client</ui>, <ui>Year</ui>, <ui>Link</ui>, <ui>Services</ui></td></tr>
+    <tr><td><code>board</code></td><td><ui>Price</ui> mit zwei Nachkommastellen, <ui>City</ui>, <ui>Phone</ui>, <ui>E-Mail</ui></td></tr>
+    <tr><td><code>jobs</code></td><td><ui>Salary</ui>, <ui>City</ui>, <ui>Employment</ui>, <ui>E-Mail</ui>, <ui>Link</ui></td></tr>
+    <tr><td><code>reviews</code></td><td><ui>Score</ui>, eine ganze Zahl von 1 bis 5</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Nur die Wertung einer Rezension ist Pflicht. Jedes andere Feld darf leer bleiben.</li>
+  <li><ui>Employment</ui> ist eine Liste aus <ui>Full-time</ui>, <ui>Part-time</ui> und <ui>Remote</ui>.</li>
+  <li>Ein Feld hat keine eigene Einstellung dafür, wer es sieht. Die Seite einer Anzeige oder eines Stellenangebots zeigt Telefon und E-Mail jedem, der sie lesen darf.</li>
+</ul>
+
+<h2>Suche und Feeds</h2>
+<p>Der Reiter <ui>Integrations</ui> nimmt einen Typ in <ui>Search</ui>, <ui>RSS channels</ui>, <ui>Sitemap</ui> und <ui>Blocks</ui> auf. Vierzehn Typen haben alle vier. <code>docs</code> hat keinen RSS-Kanal, und <code>help</code> hat keine der vier, weil seine Anfragen privat sind.</p>
+<p><ui>Page kind for search engines</ui> ist <code>news</code> in <code>news</code>, <code>website</code> in <code>links</code> und <code>help</code> und <code>article</code> in den übrigen Typen. <a href="/content-types.html#the-list-and-search-engines">Die Liste und Suchmaschinen</a></p>
+
+<h2>Ändern, ausschalten oder neu beginnen</h2>
+<ul>
+  <li>Ändern Sie einen vorgefertigten Typ auf seinen Reitern wie einen eigenen Typ. Sein Name, der Anfang seiner Adresse, ändert sich nie.</li>
+  <li><ui>Deactivate</ui> im Menü eines Typs auf dem Reiter <ui>Types</ui> nimmt ihn von der Website. Seine Beiträge und Einstellungen bleiben erhalten.</li>
+  <li>Ein Typ lässt sich nur löschen, wenn er keine Beiträge, Kategorien und Dateien hat.</li>
+  <li><ui>New type</ui> mit einem <ui>Profile</ui> im Kopf startet einen neuen Typ aus einem der sechzehn. <a href="/content-types.html#profiles">Profile</a></li>
+</ul>
+<p>Der Installer legt außerdem Kategorien für <code>news</code>, <code>files</code>, <code>docs</code> und <code>faq</code> an und fügt vier Neuigkeiten hinzu. <a href="/first-steps.html#keep-or-delete-the-sample-content">Beispielinhalte behalten oder löschen</a></p>

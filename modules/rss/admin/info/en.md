@@ -11,6 +11,7 @@ RSS is a standard web format for passing data between sites and news readers. RS
 * Your users subscribe to updates in the reader programs they like.
 
 ### Direct access to RSS
+
 The site serves its channels at the address:
 ```
 https://your_site/index.php?go=rss
@@ -34,12 +35,12 @@ There are two kinds of channels, and one form lists them. The field "Use" choose
 
 | Type | Description |
 |---|---|
-| **Standard channel** | The channel of your site. It is added to the `<head>` of pages so that search engines and readers find it. For that the output of channels on the pages of the site must be on in "Preferences" |
+| **Standard channel** | The channel of your site. A link to it is added to the service part of the page code (`<head>`), which the visitor does not see. Browsers, search engines and reader programs find the channel by it. For that the output of channels on the pages of the site must be on in "Preferences" |
 | **Third-party channel** | The channel of another site. It does not get into the `<head>` of pages |
 
 Channels of both kinds stand in the list "Read the information" on the page "RSS channels" of the site and in the account of a user.
 
-Each channel has its own window "RSS channel" with a number. The window holds three fields: "Name", "Address" and "Use". The field "Address" holds the full address of the channel with `http://` or `https://`. Before an address without them the site adds its own address and reads it as a page of its own site. The form holds 50 channels. The sign `|` and line breaks are removed from the name and the address on saving.
+Each channel has its own window "RSS channel" with a number. The window holds three fields: "Name", "Address" and "Use". The field "Address" holds the full address of the channel with `http://` or `https://`. Before an address without them the site adds its own address, both on the page "RSS channels" and in the code of pages. The form holds 50 channels. The sign `|` and line breaks are removed from the name and the address on saving.
 
 Managing the rows of the form:
 * To add a new channel, press **+** at the right in the header of the last one.
@@ -65,7 +66,7 @@ Four settings stand in the window "General". The button **Save** stands under th
 
 ## 4. Reading channels on the site
 
-The visitor chooses a channel in the list "Read the information" and presses "OK". A member of the site can also type an address of their own into the field "RSS/XML link", and a guest is not shown this field. The page shows the line "Information from the site" with the address of the source and the entries of the channel. An entry has a title, a date, a link and a text without formatting.
+The visitor chooses a channel in the list "Read the information" and presses "OK". A member of the site can also type an address of their own into the field "RSS/XML link", and a guest is not shown this field. The page shows the line "Information from the site" with the name of the source site and the entries of the channel. The name of the site is a link to the channel itself. An entry has a title, a date, a link and a text without formatting.
 
 The site itself reads the channel, so the address passes checks:
 
@@ -83,7 +84,7 @@ From one address of a visitor the site reads no more than 3 new channels in a ro
 
 ## Limits of number fields
 
-A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field gets the default value.
+A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. Both fields are required, and the browser does not send the form with an empty field.
 
 | Field | From | To |
 | --- | --- | --- |

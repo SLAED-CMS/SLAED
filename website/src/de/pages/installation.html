@@ -1,0 +1,128 @@
+<!--
+title: SLAED CMS installieren
+nav: Installation
+head: SLAED CMS 8.0 installieren · SLAED CMS Doku
+description: SLAED CMS 8.0 Schritt für Schritt installieren: Archiv laden und hochladen, die Website auf den Ordner public richten, Datenbank anlegen, Web-Installer starten.
+summary: Dateien hochladen, eine Datenbank anlegen und die sieben Schritte des Installers durchlaufen.
+lead: Der Web-Installer richtet die ganze Website für Sie ein. Sie laden die Dateien hoch, legen eine leere Datenbank an und beantworten im Browser ein paar Fragen.
+icon: download
+keys: installieren installation installer setup.php download herunterladen zip hochladen datenbank erster administrator
+-->
+<h2>Bevor Sie beginnen</h2>
+<p>Neu bei SLAED? <a href="/features.html">Funktionen</a> zeigt, was das System kann. Prüfen Sie vor dem Hochladen vier Dinge:</p>
+<ul>
+  <li>Ihr Hosting erfüllt die <a href="/requirements.html">Systemanforderungen</a>: PHP 8.4 oder neuer und MySQL 8.0.16+ oder MariaDB 10.5.2+.</li>
+  <li>Sie können in der Verwaltung Ihres Hostings eine Datenbank und einen Benutzer dafür anlegen.</li>
+  <li>Sie können Dateien mit einem FTP- oder SFTP-Programm oder mit dem Dateimanager des Hostings hochladen.</li>
+  <li>Sie können den Ordner wählen, den Ihre Domain öffnet. Dieser Ordner heißt Document Root (Stammverzeichnis der Website).</li>
+</ul>
+<note kind="warn" title="Version 8.0 ist im offenen Alphatest">Installieren Sie sie auf einer Testwebsite, nicht auf einer Live-Website.</note>
+<note kind="tip" title="Erst ansehen, dann installieren">Die <a href="https://demo.slaed.info/">öffentliche Demo</a> zeigt die Website und ihr <a href="https://demo.slaed.info/admin.php">Adminpanel</a>. Melden Sie sich mit dem Benutzernamen <code>demo</code> und dem Passwort <code>demo</code> an. Die Demo wird jede Stunde zurückgesetzt.</note>
+
+<h2 id="download">SLAED herunterladen</h2>
+<p>Jede Version erscheint als ein ZIP-Archiv von etwa 68 MB. Es enthält alles, was eine Website braucht, und nichts weiter.</p>
+<p><a class="sl-btn sl-btn-main sl-btn-big" href="https://slaed.net/slaed-8.0.0.zip"><ico download>SLAED CMS 8.0.0 herunterladen</a></p>
+<p>Entwickler können stattdessen das Repository klonen. Es enthält außerdem Tests und Werkzeuge, die im Archiv einer Version fehlen.</p>
+<sample lang="bash">
+git clone https://github.com/SLAED-CMS/SLAED.git
+</sample>
+
+<h2>Installation in sechs Schritten</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Dateien hochladen</h3>
+    <p>Entpacken Sie das Archiv auf Ihrem Computer und laden Sie seinen Inhalt auf den Server. Lassen Sie die Ordner, wie sie sind: <code>public/</code> muss neben <code>core/</code>, <code>config/</code> und den anderen bleiben.</p>
+  </li>
+  <li>
+    <h3>Document Root auf <code>public/</code> richten</h3>
+    <p>Stellen Sie in der Verwaltung Ihres Hostings den Ordner der Domain auf <code>public/</code> im hochgeladenen Projekt ein. Ein Browser darf diesen Ordner erreichen und sonst nichts. Einstellungen, Protokolle, Backups und hochgeladene Dateien bleiben außerhalb.</p>
+    <p>Ihr Hoster lässt Sie den Ordner nicht wählen? <a href="/web-server.html#shared-hosting">Webserver einrichten</a> zeigt die sicheren Möglichkeiten für Shared Hosting und für nginx.</p>
+  </li>
+  <li>
+    <h3>PHP in drei Ordnern schreiben lassen</h3>
+    <p>PHP muss in <code>config/</code>, <code>storage/</code> und <code>uploads/</code> Dateien anlegen können. Bei den meisten Shared-Hosting-Angeboten funktioniert das bereits. Meldet der Installer hier eine rote Zeile, lesen Sie <a href="/web-server.html#permissions">Zugriffsrechte</a>.</p>
+  </li>
+  <li>
+    <h3>Leere Datenbank anlegen</h3>
+    <p>Legen Sie eine Datenbank mit dem Zeichensatz <code>utf8mb4</code> an und einen Benutzer mit vollen Rechten darauf. Der Installer legt die Tabellen an, aber nicht die Datenbank selbst.</p>
+  </li>
+  <li>
+    <h3>Installer öffnen</h3>
+    <p>Öffnen Sie <code>https://your-site/setup.php</code> im Browser und durchlaufen Sie die sieben Schritte. Sie sind unten beschrieben.</p>
+  </li>
+  <li>
+    <h3>Adresse des Panels speichern</h3>
+    <p>Der letzte Schritt zeigt die Adresse des Adminpanels. Setzen Sie ein Lesezeichen. Die Website enthält keinen Link zum Panel, und die Datei des Panels bekommt einen zufälligen Namen.</p>
+  </li>
+</ol>
+<note kind="danger" title="Starten Sie den Installer direkt nach dem Hochladen">Bis er fertig ist, installiert die Website, wer <code>setup.php</code> zuerst öffnet. Am Ende löscht sich der Installer selbst.</note>
+
+<h2>Die Schritte des Installers</h2>
+<p>Oben im Installer verläuft eine Reihe von sieben Schritten. <ui>Next</ui> prüft Ihre Angaben und geht weiter. <ui>Back</ui> behält, was Sie eingegeben haben.</p>
+<shot name="installer" alt="Zwei Schritte des Installers: Server mit einem grünen Haken in jeder Zeile und Fertig mit der Adresse des Panels">Der Schritt Server mit lauter grünen Zeilen und der letzte Schritt mit der Adresse des Panels.</shot>
+
+<h3>Sprache</h3>
+<p>Wählen Sie die Sprache des Installers. Sie wird auch zur Standardsprache der Website. Die übrigen fünf Sprachen bleiben für Besucher verfügbar.</p>
+
+<h3>Server</h3>
+<p>Der Installer prüft den Server und markiert jede Zeile grün, gelb oder rot. Gelb ist nur eine Warnung. Solange eine Zeile rot ist, geht es nicht weiter.</p>
+<table>
+  <thead><tr><th>Zeile</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td>PHP und seine Version</td><td>PHP 8.4 oder neuer ist erforderlich.</td></tr>
+    <tr><td>mbstring</td><td>Die Erweiterung für Zeichenketten in UTF-8. Erforderlich.</td></tr>
+    <tr><td>PDO MySQL</td><td>Die Erweiterung für den Zugriff auf die Datenbank. Erforderlich.</td></tr>
+    <tr><td>JSON</td><td>Die Erweiterung für die Konfiguration und die Antworten. Erforderlich.</td></tr>
+    <tr><td>GD</td><td>Die Erweiterung für Bilder und Vorschaubilder. Erforderlich.</td></tr>
+    <tr><td>cURL</td><td>Die Erweiterung für Anfragen an andere Websites. Erforderlich.</td></tr>
+    <tr><td>Zip, Zlib</td><td>Die Erweiterungen für ZIP- und GZ-Archive und Backups. Optional. Ohne sie läuft die Website, aber Archive dieser Art bleiben ausgeschaltet.</td></tr>
+    <tr><td><code>config/</code>, <code>storage/</code>, <code>uploads/</code></td><td><ui>Writing allowed</ui> bedeutet, dass PHP dort Dateien anlegen kann.</td></tr>
+    <tr><td>HTTPS oder HTTP</td><td>Die Adresse, unter der die Website antwortet.</td></tr>
+    <tr><td>Document Root</td><td>Zeigt den Modus, den der Installer gefunden hat: <code>public/</code> oder das ganze Projekt.</td></tr>
+  </tbody>
+</table>
+
+<h3>Datenbank</h3>
+<p>Geben Sie die Verbindung zu Ihrer leeren Datenbank ein: <ui>Server</ui>, <ui>User</ui>, <ui>Password</ui> und <ui>Database name</ui>.</p>
+<p><ui>Table prefix</ui> ist mit einem zufälligen Wert vorbelegt, damit niemand die Namen der Tabellen erraten kann. Es darf lateinische Buchstaben, Ziffern und <code>_</code> enthalten, bis zu 32 Zeichen. Klicken Sie auf <ui>Check</ui>, um die Verbindung zu testen und sicherzugehen, dass noch keine Tabelle dieses Präfix trägt.</p>
+
+<h3>Website</h3>
+<ul>
+  <li><ui>Site name</ui> ist der Name Ihrer Website. Besucher sehen ihn im Titel des Browser-Tabs. Sie können ihn später unter <a href="/configuration.html">Einstellungen</a> ändern.</li>
+  <li><ui>Address</ui> wird aus Ihrer Anfrage übernommen. Ändern Sie sie nur, wenn die Website unter einer anderen Adresse laufen wird.</li>
+  <li><ui>Panel file</ui> ist der neue Name von <code>admin.php</code>. Ein zufälliger Name verbirgt die Adresse des Panels vor Bots.</li>
+</ul>
+
+<h3>Administrator</h3>
+<p>Legen Sie den ersten Administrator an: <ui>Nickname</ui>, <ui>E-Mail</ui>, <ui>Password</ui> und <ui>Repeat password</ui>. Weitere Administratoren fügen Sie später im Panel hinzu.</p>
+<p>Steht <ui>Account on the site</ui> auf <ui>Yes</ui>, entsteht zusätzlich ein Benutzerkonto mit demselben Nicknamen und Passwort. Sie brauchen es, um auf der Website als Benutzer zu schreiben. Klicken Sie auf <ui>Install</ui>, wenn alles ausgefüllt ist.</p>
+
+<h3>Installation</h3>
+<p>Ein Fortschrittsbalken zeigt den Ablauf. Der Installer schreibt die Konfiguration und legt die Tabellen an, dazu die Inhaltstypen mit Startbeiträgen, das Forum mit seinen Bereichen und ersten Themen sowie den Administrator. Lassen Sie den Tab offen, bis er fertig ist.</p>
+
+<h3>Fertig</h3>
+<p>Der letzte Schritt meldet die Version und die Anzahl der Tabellen, Module und Sprachen. Er zeigt die Adresse des Panels und die Schaltfläche <ui>Sign in to the panel</ui>. Der Installer hat <code>setup.php</code> und seinen Ordner <code>setup/</code> gelöscht.</p>
+
+<h2>Nach der Installation</h2>
+<ul>
+  <li>Melden Sie sich unter der Adresse aus dem letzten Schritt im Panel an. Haben Sie sie verloren, suchen Sie im Ordner <code>public/</code> die umbenannte Datei des Panels.</li>
+  <li>Der Installer hat den Anmeldeschutz bereits eingeschaltet. Passwörter werden als Hashes gespeichert.</li>
+  <li>Folgen Sie den <a href="/first-steps.html">Ersten Schritten</a>, um Ihre Website zu benennen, das Logo zu ändern und die erste Neuigkeit zu veröffentlichen.</li>
+  <li>Übergeben Sie auf einer Live-Website die Hintergrund-Jobs an den Cron des Systems, wie <a href="/scheduler.html">Scheduler und Backups</a> erklärt.</li>
+</ul>
+
+<h2>Wenn etwas schiefgeht</h2>
+<dl>
+  <dt>PHP darf hier nicht schreiben</dt>
+  <dd>PHP läuft unter einem anderen Konto als dem Besitzer der Dateien. Machen Sie dieses Konto zum Besitzer von <code>config/</code>, <code>storage/</code> und <code>uploads/</code>, oder geben Sie seiner Gruppe Schreibrechte. Siehe <a href="/web-server.html#permissions">Zugriffsrechte</a>.</dd>
+  <dt>Die Datenbank enthält bereits Tabellen mit dem Präfix</dt>
+  <dd>Eine neue Installation braucht eine leere Datenbank oder ein anderes Präfix.</dd>
+  <dt>Der Datenbankserver ist älter als erforderlich</dt>
+  <dd>Bitten Sie Ihren Hoster um MySQL 8.0.16+ oder MariaDB 10.5.2+. Empfohlen sind MySQL 8.4 oder MariaDB 10.11 und neuer.</dd>
+  <dt>Die Startseite öffnet sich, jede andere Seite antwortet mit 404</dt>
+  <dd>Der Server leitet die Adressen der Website nicht an <code>index.php</code> weiter. Schalten Sie <code>mod_rewrite</code> in Apache ein oder nutzen Sie den nginx-Block aus <a href="/web-server.html#nginx">Webserver einrichten</a>.</dd>
+  <dt>Der Installer meldet, dass die Website bereits installiert ist</dt>
+  <dd>Auf einer bereits installierten Website startet der Installer nicht. Löschen Sie <code>setup.php</code> und den Ordner <code>setup/</code> vom Server.</dd>
+  <dt>Der Ordner setup liegt noch auf dem Server</dt>
+  <dd>Er liegt außerhalb des Document Root und startet ohne <code>setup.php</code> nicht. Löschen Sie ihn bei Gelegenheit.</dd>
+</dl>

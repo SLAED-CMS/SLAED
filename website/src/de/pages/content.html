@@ -1,0 +1,203 @@
+<!--
+title: Inhalte und Inhaltstypen
+nav: Inhalte
+head: Inhalte in SLAED CMS: Typen, Beiträge und Veröffentlichung
+description: Veröffentlichen Sie in SLAED CMS News, Seiten, Dateien, FAQ, Dokus und eigene Bereiche: Inhaltstypen, Zustände, Zeitplanung, Schnellbearbeitung und Helpdesk.
+summary: Ein Kern für alle Bereiche: die 16 fertigen Typen, die Zustände eines Beitrags, das Formular, die Schnellbearbeitung und wie Sie einen eigenen Typ bauen.
+lead: Der Bereich „Inhalte“ steuert alle Inhaltsbereiche der Website mit einem Kern: News, Seiten, Fragen und Antworten, Dateien, Medien, Links, Dokumentation, einen Helpdesk und jeden eigenen Bereich. Jeder solche Bereich ist ein Typ.
+icon: file-earmark-text
+keys: inhaltstypen, eigene beitragstypen, news, seiten, faq, dateiarchiv, dokumentation, support tickets, termine, geplante veröffentlichung, entwurf, moderation
+-->
+<h2>Die Begriffe</h2>
+<table>
+  <thead><tr><th>Begriff</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td>Typ</td><td>Ein Bereich der Website mit seinen Regeln. Er hat eine eigene Adresse, eigene Kategorien, Felder und Upload-Regeln. Ein Typ wird als Ganzes ein- und ausgeschaltet.</td></tr>
+    <tr><td>Beitrag</td><td>Ein Eintrag eines Typs: eine Nachricht, eine Seite, eine Datei, eine Frage, eine Support-Anfrage.</td></tr>
+    <tr><td>Ressource</td><td>Eine Datei oder ein Link, die in einer Rolle an einem Beitrag hängen: ein Titelbild, eine Galerie, ein Download, eine Quelle für den Player.</td></tr>
+    <tr><td>Erweiterung</td><td>Zusätzliches Verhalten eines Typs: ein Helpdesk, externe Quellen oder Termine.</td></tr>
+    <tr><td>Profil</td><td>Eine fertige Definition eines Typs als Ausgangspunkt für einen neuen.</td></tr>
+  </tbody>
+</table>
+
+<h2>Die fertigen Typen</h2>
+<p>Eine neue Installation legt sechzehn Typen an und schaltet sie ein, von News und Dateien bis zu Terminen und einem Helpdesk. Jeder hat eine eigene Adresse, etwa <code>/news</code> oder <code>/files</code>. <a href="/ready-types.html">Vorgefertigte Inhaltstypen</a></p>
+
+<h2>Die Zustände eines Beitrags</h2>
+<table>
+  <thead><tr><th>Zustand</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Draft</ui></td><td>Gespeichert und nirgendwohin gesendet. Nur Moderatoren sehen ihn.</td></tr>
+    <tr><td><ui>Waiting for review</ui></td><td>Gesendet, wartet auf einen Moderator.</td></tr>
+    <tr><td><ui>Published</ui></td><td>Besucher sehen ihn ab dem Veröffentlichungsdatum bis zum Enddatum, falls es eines gibt.</td></tr>
+    <tr><td><ui>Disabled</ui></td><td>Von der Website genommen, aber aufbewahrt.</td></tr>
+    <tr><td><ui>In the trash</ui></td><td>Von allen Seiten entfernt. Seine Links und Dateien bleiben erhalten.</td></tr>
+  </tbody>
+</table>
+<p>Das Menü eines Beitrags im Panel und auf der Website ändert seinen Zustand: <ui>To drafts</ui>, <ui>Send to review</ui>, <ui>Publish</ui>, <ui>Disable</ui>, <ui>To the trash</ui>. Es bietet nur die Wechsel aus dieser Tabelle an:</p>
+<table>
+  <thead><tr><th>Von</th><th>Nach</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Draft</ui></td><td><ui>Waiting for review</ui>, <ui>Published</ui>, <ui>In the trash</ui></td></tr>
+    <tr><td><ui>Waiting for review</ui></td><td><ui>Draft</ui>, <ui>Published</ui>, <ui>In the trash</ui></td></tr>
+    <tr><td><ui>Published</ui></td><td><ui>Waiting for review</ui>, <ui>Disabled</ui>, <ui>In the trash</ui></td></tr>
+    <tr><td><ui>Disabled</ui></td><td><ui>Waiting for review</ui>, <ui>Published</ui>, <ui>In the trash</ui></td></tr>
+    <tr><td><ui>In the trash</ui></td><td><ui>Disabled</ui></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Ein veröffentlichter oder deaktivierter Beitrag wird nie wieder zum Entwurf. Bearbeiten Sie ihn direkt.</li>
+  <li>Ein Beitrag kehrt deaktiviert aus dem Papierkorb zurück. So wird nichts von selbst wieder öffentlich.</li>
+  <li>Um einen Beitrag zur Prüfung zu senden oder zu veröffentlichen, füllen Sie seine Pflichtfelder aus und hängen Sie die nötigen Ressourcen an. Ein Beitrag mit abgelaufenem Enddatum kann keines von beidem.</li>
+  <li>Ein Entwurf und ein deaktivierter Beitrag dürfen unvollständig bleiben.</li>
+</ul>
+<note kind="danger" title="Löschen ist endgültig">Löschen entfernt den Beitrag mit seinen Kommentaren, Favoriten und Dateien und nimmt die Punkte dafür zurück. Wenn Sie ihn vielleicht noch brauchen, legen Sie ihn in den Papierkorb.</note>
+
+<h2>Vom Formular auf die Website</h2>
+<p>Das Formular der Website speichert nie einen Entwurf. Ein Beitrag erhält sofort den Zustand <ui>Published</ui>, wenn eine dieser Bedingungen gilt:</p>
+<ul>
+  <li><ui>Review before publication</ui> ist für den Typ ausgeschaltet.</li>
+  <li>Der Autor gehört zu einer Gruppe unter <ui>Publish without review</ui>.</li>
+  <li>Der Autor moderiert den Typ.</li>
+</ul>
+<p>Sonst wartet er auf die Prüfung. Das sagt auch die Meldung nach dem Senden.</p>
+<h3>Benachrichtigungen</h3>
+<table>
+  <thead><tr><th>Benachrichtigung auf dem Reiter <ui>Submission</ui></th><th>E-Mail geht</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Notify moderators about new materials to review</ui></td><td>An jeden Administrator mit vollem Zugriff oder mit dem Recht für den Typ, wenn ein Beitrag aus dem Formular auf Prüfung wartet</td></tr>
+    <tr><td><ui>Notify the author about the decision</ui></td><td>An den registrierten Autor, wenn ein Moderator über einen wartenden Beitrag entscheidet. Die E-Mail meldet die Veröffentlichung mit einem Link oder dass der Beitrag nicht angenommen wurde.</td></tr>
+  </tbody>
+</table>
+<p>Ein Administrator erhält diese E-Mails, solange in seinem Konto <ui>Receive mail and notifications?</ui> auf <ui>Yes</ui> steht. Auf einer mehrsprachigen Website erhalten sie nur die Administratoren der Sprache der Seite oder aller Sprachen.</p>
+<h3>Punkte</h3>
+<p>Eine Veröffentlichung bringt dem Autor Punkte. Die Freigabe eines wartenden Beitrags bringt dem Moderator Punkte, außer der Beitrag ist sein eigener. <a href="/user-groups.html#points">Punkte</a></p>
+<p>Ein Beitrag mit einem Datum in der Zukunft erscheint an diesem Datum von selbst. Seine Punkte vergibt der Scheduler-Job <code>nodepublish</code>. Läuft der Scheduler nicht, warten sie.</p>
+<h3>Anzeigedauer</h3>
+<p><ui>Display period, days</ui> auf dem Reiter <ui>Submission</ui> nimmt einen Beitrag eines Autors nach so vielen Tagen von der Website. Der Wert liegt zwischen 0 und 3650, 0 bedeutet unbegrenzt. Die fertigen Typen <code>board</code> und <code>jobs</code> verwenden 30.</p>
+<ul>
+  <li>Das Enddatum wird gesetzt, wenn ein Beitrag eines Autors veröffentlicht wird, sofort oder nach der Prüfung. Das geschieht nur, wenn er noch keines hat.</li>
+  <li>Ein Beitrag, den ein Moderator anlegt, behält das Enddatum aus seinem Formular.</li>
+  <li>In einem Typ ohne <ui>Scheduled publication and expiry</ui> behält eine Bearbeitung im Panel das Enddatum bei.</li>
+  <li>Der Autor sieht solche Beiträge im Benutzerbereich unter <ui>My materials</ui>, mit dem Enddatum und <ui>Visible</ui> oder <ui>Hidden</ui>.</li>
+  <li><ui>Extend</ui> setzt das Ende neu, dieselbe Zahl von Tagen ab jetzt. Bei einer Veröffentlichung, die noch bevorsteht, zählen die Tage ab ihrem Datum.</li>
+  <li><ui>My materials</ui> erscheint im Benutzerbereich, solange mindestens ein solcher Typ eingeschaltet ist.</li>
+</ul>
+
+<h2>Einen Beitrag schreiben</h2>
+<p>Öffnen Sie <ui>Add</ui>. Das Formular öffnet sich für den ersten Typ, den Sie moderieren. Über <ui>Type</ui> im Kopf wechseln Sie zu einem anderen. Speichern Sie den Beitrag als <ui>Draft</ui>, <ui>Waiting for review</ui> oder <ui>Published</ui>. Voreingestellt ist der Entwurf.</p>
+<shot name="material-form" alt="Das Formular einer Nachricht: der Typ, der Titel, drei Kategorien mit markierter Hauptkategorie und die Einleitung im Editor">Das Formular eines neuen Beitrags vom Typ News.</shot>
+<ul>
+  <li>Der Titel ist Pflicht, höchstens 100 Zeichen.</li>
+  <li>Markieren Sie eine oder mehrere Kategorien. Die Hauptkategorie legt die Sprache des Beitrags fest und wer ihn lesen darf.</li>
+  <li>Einleitung und Text verwenden den Editor der Website. <a href="/writing.html">Schreiben und Formatieren</a></li>
+  <li>Jede Ressourcenrolle hat eine eigene Zeile mit einer Dateischaltfläche.</li>
+  <li>Das Veröffentlichungsdatum darf in der Zukunft liegen, wenn der Typ die Zeitplanung erlaubt. Der Beitrag erscheint dann von selbst.</li>
+</ul>
+<p>Ein in den Text eingefügtes Bild erhält eine Größe: <ui>Thumbnail</ui> verlinkt auf die volle Datei, <ui>Full size</ui> zeigt das Bild selbst.</p>
+<h3>Die Adresse</h3>
+<p>Bis zur ersten Veröffentlichung folgt die Adresse dem Titel, etwa <code>/files/responsive-theme</code>. Danach ändert sie nur noch das Adressfeld. Die alte Adresse leitet dann dauerhaft mit 301 auf die neue weiter. So funktionieren Links und Suchergebnisse weiter.</p>
+<h3>Schnellbearbeitung auf der Website</h3>
+<p>Auf der Seite eines Beitrags bietet das Menü <ui>Quick editing</ui> für Einleitung und Text an. Der Text wird direkt an Ort und Stelle zum Editor. <kbd>Strg</kbd> + <kbd>Enter</kbd> speichert, <kbd>Esc</kbd> kehrt zurück.</p>
+<ul>
+  <li>Ein Moderator des Typs bearbeitet so jeden Beitrag.</li>
+  <li>Ein Autor bearbeitet seinen eigenen Beitrag, veröffentlicht oder wartend auf Prüfung, bis 10 Minuten nach dem Anlegen. Die Zeit legen Sie unter <a href="#limits">Grenzwerte</a> fest.</li>
+  <li>Prüft der Typ Beiträge, schickt die Bearbeitung eines Autors den Beitrag zurück in die Prüfung.</li>
+  <li>Ein Typ mit einer <a href="#extensions">Erweiterung</a> hat keine Schnellbearbeitung.</li>
+</ul>
+<h3>Wenn zwei Personen bearbeiten</h3>
+<p>Hat ein anderer Moderator den Beitrag gespeichert, während Sie ihn bearbeitet haben, schreibt Ihr Speichern nichts, sondern zeigt die abweichenden Teile. <ui>Open the current version</ui> lädt die gespeicherte Fassung. <ui>Continue with my data</ui> überträgt Ihre Werte darauf, und beim nächsten Speichern werden sie geschrieben.</p>
+<h3>Meldungen über defekte Dateien</h3>
+<p>Eine Rolle kann Besuchern erlauben, eine defekte Datei oder einen defekten Link zu melden. Offene Meldungen erscheinen über dem Bearbeitungsformular unter <ui>Reports about resources</ui>. <ui>Useful</ui> nimmt eine Meldung an und gibt ihrem Autor Punkte.</p>
+
+<h2>Einen eigenen Typ anlegen</h2>
+<ol class="sl-steps">
+  <li>
+    <h3>Mit einem Profil beginnen</h3>
+    <p>Öffnen Sie <ui>New type</ui> und wählen Sie im Kopf ein <ui>Profile</ui> oder keines für ein leeres Formular.</p>
+  </li>
+  <li>
+    <h3>Einen Namen vergeben</h3>
+    <p>Der Name ist die Adresse des Bereichs: lateinische Kleinbuchstaben und Ziffern, höchstens 20, mit einem Buchstaben am Anfang, etwa <code>recipes</code>.</p>
+  </li>
+  <li>
+    <h3>Einrichten und speichern</h3>
+    <p>Gehen Sie die Reiter unten durch. Ein neuer Typ wird ausgeschaltet gespeichert.</p>
+  </li>
+  <li>
+    <h3>Einschalten</h3>
+    <p>Die Website prüft zuerst den Upload-Ordner <code>uploads/node/recipes</code>: PHP muss darin schreiben können.</p>
+  </li>
+</ol>
+<h3>Die Reiter eines Typs</h3>
+<table>
+  <thead><tr><th>Reiter</th><th>Was er festlegt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>General</ui></td><td>Den Namen, den Titel, die Beschreibung und die <ui>Extension</ui></td></tr>
+    <tr><td><ui>List</ui></td><td>Sortierung, Beiträge pro Seite, das Buchstabenregister, die <ui>Allowed views</ui> (<ui>Cards</ui>, <ui>Compact</ui>, <ui>List</ui>, <ui>Accordion</ui>, <ui>Tiles</ui>, <ui>Rail</ui>), den <ui>Display mode</ui> und die Blockspalten</td></tr>
+    <tr><td><ui>Features</ui></td><td>Kategorien, <a href="/comments.html">Kommentare</a>, <a href="/ratings.html">Bewertungen</a>, <a href="/favorites.html">Favoriten</a>, Umfragen, Startseite, Anheften, öffentliche Einreichung, Prüfung, Zeitplanung, ähnliche Beiträge, Baum</td></tr>
+    <tr><td><ui>Submission</ui></td><td><ui>Who may submit</ui>, <ui>Publish without review</ui>, Benachrichtigungen und wie viele Tage ein Beitrag eines Autors angezeigt wird</td></tr>
+    <tr><td><ui>Resources</ui></td><td>Die Rollen von Dateien und Links</td></tr>
+    <tr><td><ui>Integrations</ui></td><td>Suche, RSS, die Sitemap und Blöcke</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>Darstellungsmodus</th><th>Sieht aus wie</th></tr></thead>
+  <tbody>
+    <tr><td><code>default</code>, <code>article</code></td><td>Eine Liste von Artikeln</td></tr>
+    <tr><td><code>docs</code></td><td>Ein Inhaltsverzeichnis. Die Seite zeigt keinen Autor und keine Aufrufe.</td></tr>
+    <tr><td><code>faq</code></td><td>Fragen, die sich zu ihrer Antwort aufklappen</td></tr>
+    <tr><td><code>files</code></td><td>Karten mit Download-Schaltfläche, Größe und Zahl der Downloads</td></tr>
+    <tr><td><code>media</code></td><td>Kacheln mit Titelbild. Die Seite hat einen Player und eine Galerie.</td></tr>
+    <tr><td><code>support</code>, <code>event</code></td><td>Nur mit der gleichnamigen Erweiterung</td></tr>
+  </tbody>
+</table>
+<note kind="warn" title="Gäste, die sofort veröffentlichen">Darf jeder einreichen und ist die Prüfung aus, veröffentlicht jeder Gast sofort. Ein solcher Typ lässt sich nur mit <ui>I confirm direct publication by guests</ui> speichern.</note>
+<h3>Ressourcenrollen</h3>
+<p>Jede Rolle legt fest, welche Dateien ein Beitrag aufnimmt: Schlüssel, Titel, Arten, Dateiendungen, Größengrenze, Minimum und Maximum. Ihre Darstellung bestimmt, wie sie erscheint:</p>
+<table>
+  <thead><tr><th>Darstellung</th><th>Zeigt</th></tr></thead>
+  <tbody>
+    <tr><td><code>image</code></td><td>Ein Bild</td></tr>
+    <tr><td><code>gallery</code></td><td>Eine Bildergalerie</td></tr>
+    <tr><td><code>download</code></td><td>Dateien zum Herunterladen, mit Zähler</td></tr>
+    <tr><td><code>player</code></td><td>Einen Player für Audio oder Video</td></tr>
+    <tr><td><code>link</code></td><td>Einen externen Link, einen pro Beitrag</td></tr>
+    <tr><td><code>none</code></td><td>Nichts: Die Datei wird aufbewahrt, etwa ein Poster für das Titelbild</td></tr>
+  </tbody>
+</table>
+<p>Das erste Bild der Rolle <code>poster</code>, sonst einer Bild- oder Galerierolle, ist das Titelbild der Karte. Es ist auch das Bild für soziale Netzwerke.</p>
+<h3>Klonen, exportieren und importieren</h3>
+<p><ui>Clone</ui>, <ui>Export</ui> und <ui>Import</ui> übertragen die Definition eines Typs als Datei <code>node-recipes.json</code>, ohne Beiträge und Dateien. Ein importierter oder geklonter Typ wird ausgeschaltet angelegt. Löschen lässt sich ein Typ nur, wenn er keine Beiträge, Kategorien und Dateien hat.</p>
+
+<h2>Erweiterungen</h2>
+<p>Eine Erweiterung gibt einem Typ ein Verhalten, das Einstellungen nicht bieten können. Das Feld <ui>Extension</ui> auf dem Reiter <ui>General</ui> nimmt ihren Schlüssel auf.</p>
+<table>
+  <thead><tr><th>Erweiterung</th><th>Bietet</th><th>Fertiger Typ</th></tr></thead>
+  <tbody>
+    <tr><td><code>support</code></td><td>Einen privaten Helpdesk für Anfragen</td><td><code>help</code></td></tr>
+    <tr><td><code>sync</code></td><td>Den Text eines Beitrags aus einem RSS- oder Atom-Feed</td><td><code>content</code></td></tr>
+    <tr><td><code>event</code></td><td>Termine mit Beginn, Ende und Ort</td><td><code>events</code></td></tr>
+  </tbody>
+</table>
+<p>Ihre Regeln, E-Mails und Scheduler-Jobs haben eine eigene Seite. <a href="/content-extensions.html">Erweiterungen der Inhaltstypen</a></p>
+
+<h2>Grenzwerte</h2>
+<p>Der Reiter <ui>Preferences</ui> legt Grenzwerte für alle Typen fest:</p>
+<table>
+  <thead><tr><th>Grenzwert</th><th>Standard</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Resources of one material</ui></td><td>100</td><td>Ressourcen aller Rollen zusammen. Keine Rolle darf mehr erlauben.</td></tr>
+    <tr><td><ui>Materials per page, at most</ui></td><td>100</td><td>Die größte Seite einer Liste in jedem Typ</td></tr>
+    <tr><td><ui>Materials per synchronisation pass</ui></td><td>500</td><td>Wie viele Beiträge auf einmal an Kommentare, ähnliche Beiträge und die Sitemap gehen. Das ist auch die Höchstzahl zusätzlicher Kategorien und ähnlicher Beiträge eines Beitrags.</td></tr>
+    <tr><td><ui>Seconds between public submissions from one IP, 0 — no limit</ui></td><td>60</td><td>Wie oft eine Adresse einen Beitrag über das Formular der Website senden darf. Moderatoren des Typs haben diese Grenze nicht.</td></tr>
+    <tr><td><ui>Seconds after creation in which the author may quick edit an own material, 0 — the author does not edit</ui></td><td>600</td><td>Wie lange der Autor Einleitung und Text auf der Website schnell bearbeiten darf</td></tr>
+  </tbody>
+</table>
+
+<h2>Rechte</h2>
+<ul>
+  <li>Das Recht <code>node</code> verwaltet Typen, Import und Grenzwerte. Es gibt keinen Zugriff auf Beiträge.</li>
+  <li>Das Recht <code>node-news</code> moderiert die Beiträge des Typs <code>news</code>, und so weiter für jeden Typ.</li>
+  <li>Ein Administrator mit vollem Zugriff hat alle Rechte für alle Typen. <a href="/administrators.html">Administratoren</a></li>
+</ul>

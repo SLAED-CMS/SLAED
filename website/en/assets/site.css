@@ -328,6 +328,13 @@ a.sl-pill:hover {
   color: var(--sl-text-strong);
 }
 
+/* The link to the same page in the other language: its two letters stand where an icon would */
+.sl-lang {
+  font-size: var(--sl-font-small);
+  font-weight: var(--sl-weight-bold);
+  text-decoration: none;
+}
+
 /* Scheme switch: light, system, dark */
 .sl-seg {
   display: inline-flex;
@@ -2229,6 +2236,7 @@ h3:hover > .sl-anchor,
   .sl-tools .sl-seg,
   .sl-tools .sl-btn,
   .sl-tools .sl-gh,
+  .sl-tools .sl-lang,
   .sl-band-note {
     display: none;
   }

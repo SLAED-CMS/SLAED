@@ -1,0 +1,119 @@
+<!--
+title: Mail und Newsletter
+nav: Mail und Newsletter
+head: Mail in SLAED CMS: SMTP, Warteschlange, Newsletter, Bounces
+description: Richten Sie den Mailversand von SLAED CMS ein: PHP mail, Sendmail oder SMTP, die Warteschlange, Newsletter mit Probepartie, Bounces und der Abmeldelink.
+summary: SMTP und andere Transporte, die Mail-Warteschlange, Newsletter mit Probepartie, Bounces und Abmeldung.
+lead: Jede E-Mail der Website läuft durch eine Warteschlange: Aktivierungen, Links zum Passwort, Benachrichtigungen und Newsletter. Der Bereich Mail legt den Transport fest, versendet Newsletter und verfolgt die Adressen, an die keine Zustellung gelingt.
+icon: envelope-paper
+keys: smtp einstellungen, e-mail versand, newsletter, mailing, mailingliste, mail-warteschlange, bounces, unzustellbar, abmelden, sendmail, starttls, return-path, pop3
+access: full
+-->
+<h2>Wie die Website E-Mails versendet</h2>
+<p>Die Website versendet nie eine E-Mail, während eine Seite lädt. Jede E-Mail kommt in eine Warteschlange, und der Scheduler-Job <code>maildrain</code> stellt sie zu. Ein langsamer Mailserver lässt so nie einen Besucher warten.</p>
+<note kind="warn" title="Zwei Jobs müssen laufen">Ist <code>maildrain</code> aus, stauen sich die E-Mails in der Warteschlange. Ist <code>newsletter</code> aus, bleibt ein Newsletter in <ui>Preparing</ui> stehen. Der Bereich warnt vor beidem. <a href="/scheduler.html">Scheduler</a></note>
+<p>Der Bereich hat die Reiter <ui>Home</ui>, <ui>Add</ui>, <ui>Queue</ui>, <ui>Bounces</ui>, <ui>Transport</ui> und <ui>Preferences</ui>.</p>
+
+<h2>Transport</h2>
+<p>Legen Sie zuerst den Transport fest und senden Sie dann eine Test-E-Mail.</p>
+<h3>Nachricht</h3>
+<ul>
+  <li><ui>Sender name</ui>: Bleibt das Feld leer, gilt der Name der Website.</li>
+  <li><ui>Sender address</ui>: Bleibt das Feld leer, gilt die Administrator-E-Mail aus <ui>Preferences</ui>.</li>
+  <li><ui>Reply-To address</ui>: Bleibt das Feld leer, gilt der Absender der jeweiligen E-Mail.</li>
+  <li><ui>Main mail template</ui>: der Rahmen jeder E-Mail. Das Tag <code>[text]</code> markiert, wo der Text einer E-Mail steht. Entfernen Sie es nie.</li>
+</ul>
+<h3>Transport</h3>
+<table>
+  <thead><tr><th>Transport</th><th>Wann Sie ihn wählen</th></tr></thead>
+  <tbody>
+    <tr><td>PHP mail</td><td>Ihr Hosting versendet die E-Mails für Sie. Sie müssen nichts einstellen.</td></tr>
+    <tr><td>Sendmail</td><td>Der Server hat Sendmail. Geben Sie den <ui>Sendmail path</ui> ohne Argumente an.</td></tr>
+    <tr><td>SMTP</td><td>Sie haben ein Postfach bei einem Maildienst. Füllen Sie <ui>SMTP host</ui>, <ui>SMTP port</ui> (standardmäßig 587), <ui>Encryption</ui> (STARTTLS oder SSL/TLS), <ui>Authentication</ui>, Benutzer und Passwort aus.</td></tr>
+  </tbody>
+</table>
+<p>Ein leer gelassenes Passwortfeld behält das gespeicherte Passwort.</p>
+<h3>Testen</h3>
+<p>Speichern Sie zuerst das Formular. Geben Sie dann unter <ui>Test message</ui> eine Adresse ein und klicken Sie auf <ui>Send</ui>. Ohne Adresse geht der Test an den Administrator. Die Antwort <ui>The transport accepted the test message.</ui> bedeutet, dass die E-Mail verschickt wurde.</p>
+<h3>Grenzen der Warteschlange</h3>
+<ul>
+  <li><ui>Messages per drain run</ui>: standardmäßig 25.</li>
+  <li><ui>Messages per minute, 0 disables the limit</ui>: standardmäßig 60.</li>
+  <li><ui>Delivery attempts</ui>: standardmäßig 5, mit <ui>Retry delay, seconds</ui> von 300. Die Wartezeit verdoppelt sich nach jedem Fehlschlag, bis zu einem Tag.</li>
+  <li><ui>Keep delivered mail, days</ui>: 30, und <ui>Keep delivered mailings, days</ui>: 3.</li>
+</ul>
+<h3>Adressprüfung</h3>
+<p><ui>Check addresses before a mailing</ui> prüft die Schreibweise, frühere Bounces und ob die Domain existiert. Eine Prüfung, die nicht laufen kann, wird übersprungen, und die E-Mail geht trotzdem hinaus.</p>
+
+<h2>Newsletter</h2>
+<p>Ein Newsletter beschreibt seine Empfänger durch eine Regel, nicht durch eine Adressliste. Die Website zählt die Leser im Moment des Versands.</p>
+<ol class="sl-steps">
+  <li>
+    <h3>Schreiben</h3>
+    <p>Öffnen Sie <ui>Add</ui>. Schreiben Sie den Betreff, bis zu 50 Zeichen, und den Text. Der Text steht im Rahmen aller E-Mails, deshalb brauchen Sie weder Anrede noch Signatur.</p>
+  </li>
+  <li>
+    <h3>Empfänger wählen</h3>
+    <p><ui>Recipients</ui> zeigt, wie viele Benutzer gerade zu jeder Regel passen:</p>
+    <ul>
+      <li><ui>Subscribed users only</ui>: Benutzer, die in ihrem Profil Neuigkeiten abonniert haben. Das ist die Voreinstellung.</li>
+      <li><ui>Users seen within the last days</ui>: abonnierte Benutzer, die die Website innerhalb von <ui>Activity window, days</ui> besucht haben, standardmäßig 365.</li>
+      <li>Eine Gruppe oder eine Spezialgruppe: deren abonnierte Mitglieder.</li>
+      <li><ui>All users</ui>: jedes Konto, <b>auch wer den Newsletter abbestellt hat</b>. Nur für E-Mails, die jeder Benutzer bekommen muss.</li>
+    </ul>
+  </li>
+  <li>
+    <h3>Speichern oder starten</h3>
+    <p><ui>Save</ui> speichert einen Entwurf. <ui>Run</ui> speichert und startet den Newsletter nach einer Rückfrage mit der Zahl der Leser.</p>
+  </li>
+</ol>
+<h3>Die Probepartie</h3>
+<p>Ein großer Newsletter sendet zuerst eine kleine Probepartie: eine Adresse pro Maildomain, der Rest zufällig. Danach wartet er in <ui>Held</ui>. Sehen Sie sich die Bounces an und wählen Sie dann <ui>Send the rest of the audience</ui> oder <ui>Abort the mailing</ui>.</p>
+<p>Erreicht der Anteil der Hard Bounces die Grenze, stoppt der Newsletter von selbst.</p>
+<h3>Status</h3>
+<p><ui>Draft</ui> › <ui>Preparing</ui> › <ui>Canary</ui> › <ui>Held</ui> › <ui>Running</ui> › <ui>Done</ui>. Ein gestoppter Newsletter erhält den Status <ui>Aborted</ui>.</p>
+<ul>
+  <li><ui>Launch again</ui> sendet denselben Text noch einmal an alle Empfänger.</li>
+  <li><ui>Copy into a new mailing</ui> legt daraus einen neuen Entwurf an und behält die Ergebnisse des alten.</li>
+</ul>
+<h3>Abmeldung</h3>
+<p>Jede E-Mail eines Newsletters enthält einen persönlichen Link <ui>Unsubscribe from the newsletter</ui>. Sie enthält auch die Header für die Abmeldung mit einem Klick, sodass Gmail und andere Dienste ihre eigene Schaltfläche zeigen.</p>
+
+<h2>Die Warteschlange</h2>
+<p>Der Reiter <ui>Queue</ui> zeigt jede E-Mail der Website, die neueste zuerst. Vier Kacheln zählen <ui>Queued</ui>, <ui as="Zurückgehalten">Held</ui>, <ui>Accepted by the transport</ui> und <ui>Failed</ui>.</p>
+<ul>
+  <li>Nach einem vorübergehenden Fehler wartet eine E-Mail und versucht es erneut.</li>
+  <li>Eine E-Mail scheitert endgültig, wenn der Server sie ablehnt oder die Versuche aufgebraucht sind.</li>
+  <li><ui>Send again</ui> im Menü einer gescheiterten E-Mail stellt sie zurück in die Warteschlange.</li>
+</ul>
+
+<h2>Bounces</h2>
+<p>Der Reiter <ui>Bounces</ui> listet die Adressen, die keine E-Mails annehmen, mit Grund, Anzahl und Inhaber.</p>
+<ul>
+  <li>Eine Adresse fällt sofort aus den Newslettern heraus, wenn das Postfach nicht existiert, deaktiviert ist oder seine Domain keine E-Mails annimmt.</li>
+  <li>Andere Gründe werden gezählt. Die Adresse fällt nach <ui>Failures before an address leaves bulk audiences</ui> heraus, standardmäßig nach 2.</li>
+  <li>E-Mails wie die zur Passwortwiederherstellung gehen trotzdem an eine solche Adresse.</li>
+  <li><ui>Restore</ui> nimmt eine Adresse von der Liste, wenn der Benutzer meldet, dass das Postfach wieder funktioniert.</li>
+</ul>
+<p>Um die Konten hinter toten Adressen zu finden, wählen Sie <ui>Undeliverable</ui> in der Liste der Benutzer. <a href="/users.html">Benutzer</a></p>
+<h3>Bounce-Berichte einsammeln</h3>
+<p>Bei PHP mail oder Sendmail kommt ein Bounce erst später als E-Mail zurück. Die Website kann diese E-Mails selbst lesen:</p>
+<ol class="sl-steps">
+  <li><p>Legen Sie bei Ihrem Hosting ein <b>eigenes</b> Postfach an, etwa <code>bounces@example.com</code>. Die Website löscht alles, was sie dort liest.</p></li>
+  <li><p>Tragen Sie es auf dem Reiter <ui>Transport</ui> als <ui>Bounce address</ui> ein.</p></li>
+  <li><p>Füllen Sie <ui>POP3 server of the bounce mailbox</ui>, den Port, die Verschlüsselung, den Benutzernamen und das Passwort aus.</p></li>
+</ol>
+<p>Jeder Lauf von <code>maildrain</code> liest dann bis zu 50 E-Mails aus dem Postfach. Die Website vertraut nur Berichten über E-Mails, die sie selbst versendet hat, deshalb ändern Fälschungen und Abwesenheitsnotizen nichts.</p>
+
+<h2>Einstellungen</h2>
+<table>
+  <thead><tr><th>Einstellung</th><th>Standard</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Canary batch size</ui>, 0 schaltet die Probepartie ab</td><td>100</td></tr>
+    <tr><td><ui>Smallest audience that gets a canary</ui></td><td>500</td></tr>
+    <tr><td><ui>Failure evaluation window, messages</ui></td><td>100</td></tr>
+    <tr><td><ui>Hard failure rate that aborts a mailing, percent</ui></td><td>10</td></tr>
+    <tr><td><ui>Failures before an address leaves bulk audiences</ui></td><td>2</td></tr>
+    <tr><td><ui>Add the unsubscribe link</ui></td><td>Ja</td></tr>
+  </tbody>
+</table>

@@ -1,0 +1,224 @@
+<!--
+title: Admin-API
+nav: Admin-API
+head: Admin-API von SLAED CMS: Reiter, Listen und Formulare
+description: Bauen Sie den Bereich eines Moduls im Panel von SLAED CMS: Reiter, Listen mit Aktionen und Rückgängig, Formularzeilen, Meldungen und Hilfeseite, mit Beispielen.
+summary: Reiter, Listen mit Aktionen und Rückgängig, Formularzeilen, Meldungen und die Hilfeseite eines Bereichs.
+lead: Alle Bereiche des Panels sehen gleich aus. Ein Modul baut seinen Bereich mit denselben Bausteinen wie der Kern. So sieht er aus wie der Rest des Panels und funktioniert genauso.
+icon: window-stack
+keys: adminpanel api, admin-bereich, admin-liste, datentabelle, massenaktionen, löschen rückgängig, admin-formular, reiter, hilfeseite, php admin-oberfläche
+-->
+<h2>Der Rahmen eines Bereichs</h2>
+<p>Das Panel bindet <code>modules/&lt;name&gt;/admin/index.php</code> für einen Administrator mit vollem Zugriff oder mit den Rechten am Modul ein. Die Beispiele dieser Seite gehören zum Modul <code>notes</code> aus <a href="/creating-modules.html">Module erstellen</a>.</p>
+<ul>
+  <li>Jede Funktion des Bereichs beginnt mit <code>setHead()</code> und endet mit <code>setFoot()</code>.</li>
+  <li>Die Datei des Panels lässt sich umbenennen. Deshalb entsteht ein Link im Panel aus <code>$afile</code>: <code>$afile.'.php?name=notes'</code>.</li>
+  <li>Fehlt die erste Tabelle aus <code>sql/table.sql</code> noch, zeigt das Panel statt des Bereichs eine Warnung mit dem Weg zur Installation.</li>
+</ul>
+
+<h2>Ein kleiner Bereich</h2>
+<p>Diese Datei ist ein vollständiger Bereich. Sie speichert eine Einstellung und zeigt die Hilfe:</p>
+<sample lang="php"><?php
+if (!defined('ADMIN_FILE') || !is_admin_modul('notes')) die('Illegal file access');
+
+function notes(): void {
+    global $afile, $conf, $tpl;
+    setHead();
+    $cont = getTplAdminTabs([
+        'ops' => ['name=notes', 'name=notes&op=info'],
+        'tabs' => [_PREFERENCES, _MANUAL],
+    ]);
+    $rows = [[
+        'label_html' => _NOTES_SHOW,
+        'label_id' => $labid = getFieldIds('', 'show')['label'],
+        'field_html' => getTplRadioGroup(['labelledby' => $labid,
+            'name' => 'show',
+            'value' => (string)($conf['notes']['show'] ?? '1'),
+            'options' => [
+                ['value' => '1', 'label' => _YES],
+                ['value' => '0', 'label' => _NO],
+            ],
+        ]),
+    ]];
+    $body = $tpl->getHtmlPart('form', [
+        'action_url' => $afile.'.php?name=notes&op=save',
+        'hidden' => [['nameattr' => 'token', 'valueattr' => getSiteToken('notes')]],
+        'content_html' => $tpl->getHtmlFrag('pane', ['icon' => 'sliders', 'title' => _GENPREF,
+            'content_html' => $tpl->getHtmlPart('div', ['rows' => $rows])]),
+        'submit_label' => _SAVE,
+    ]);
+    echo $cont.$tpl->getHtmlPart('box', ['content_html' => $body]);
+    setFoot();
+}
+
+function save(): void {
+    global $afile;
+    $warn = !checkAdminPost('notes');
+    if (!$warn) $warn = !setConfigFile('notes.php', ['show' => getVar('post', 'show', 'num', 0)]);
+    setRedirect($afile.'.php?name=notes', false, 302, $warn ? _ERROR : _SUCCSAVE, $warn);
+}
+
+function info(): void {
+    setTplAdminInfoPage([
+        'ops' => ['name=notes', 'name=notes&op=info'],
+        'tabs' => [_PREFERENCES, _MANUAL],
+    ]);
+}
+
+switch ($op) {
+    default: notes(); break;
+    case 'save': save(); break;
+    case 'info': info(); break;
+}</sample>
+<ul>
+  <li>Die erste Zeile weist einen direkten Aufruf ab, ebenso einen Administrator ohne Rechte am Modul.</li>
+  <li>Das Formular trägt ein Token für den Geltungsbereich <code>notes</code>. <code>checkAdminPost('notes')</code> nimmt nur einen POST mit diesem Token an und schreibt die Aktion in das Protokoll des Panels.</li>
+  <li><code>setConfigFile()</code> speichert die Einstellungen. Siehe <a href="/creating-modules.html#settings">Einstellungen</a>.</li>
+  <li><code>setRedirect()</code> kehrt zum Bereich zurück und zeigt die Meldung.</li>
+</ul>
+
+<h2>Reiter</h2>
+<p><code>getTplAdminTabs()</code> zeichnet den Kopf des Bereichs: sein Symbol, seinen Namen, die Reiter und die Meldung der letzten Aktion.</p>
+<sample lang="php">$head = getTplAdminTabs([
+    'ops' => ['name=notes', 'name=notes&op=add', 'name=notes&op=info'],
+    'tabs' => [_HOME, _ADD, _MANUAL],
+    'tab' => 1,
+]);</sample>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>ops</code></td><td>Die Adresse jedes Reiters nach <code>?</code></td></tr>
+    <tr><td><code>tabs</code></td><td>Die Beschriftungen der Reiter in derselben Reihenfolge</td></tr>
+    <tr><td><code>tab</code></td><td>Die Nummer des offenen Reiters, ab 0</td></tr>
+    <tr><td><code>part</code></td><td>Die Nummern der Reiter, die ohne Neuladen der Seite geladen werden</td></tr>
+    <tr><td><code>subtitle_html</code></td><td>Markup unter dem Namen, etwa ein Suchfeld</td></tr>
+  </tbody>
+</table>
+<p>Name und Symbol des Bereichs stammen aus den Einstellungen des Moduls unter <a href="/modules.html">Module</a>.</p>
+
+<h2>Listen</h2>
+<p><code>getTplAdminList()</code> zeichnet die Tabelle eines Bereichs mit Seitenzahlen, der Wahl der Zeilen pro Seite, vier Ansichten und der Anzeige für eine leere Liste.</p>
+<sample lang="php">function notes(): void {
+    global $db, $afile;
+    setHead();
+    [$total] = $db->getSqlRow($db->getSqlQuery('SELECT COUNT(id) FROM '.PREFIX_DB.'_notes'));
+    $limit = getListLimit((int)$total);
+    $pages = max(1, (int)ceil($total / $limit));
+    $num = min(max(1, getVar('get', 'num', 'num', 1)), $pages);
+    $result = $db->getSqlQuery('SELECT id, title, time FROM '.PREFIX_DB.'_notes ORDER BY id DESC LIMIT :off, :lim',
+        ['off' => ($num - 1) * $limit, 'lim' => $limit]);
+    $head = [
+        ['content' => _ID, 'is_col_id' => true],
+        ['content' => _TITLE, 'is_col_title' => true],
+        ['content' => _DATE, 'is_col_date' => true],
+        ['content' => _FUNCTIONS, 'is_col_actions' => true, 'nosort' => true],
+    ];
+    $rows = [];
+    while ([$id, $title, $time] = $db->getSqlRow($result)) {
+        $rows[] = [
+            'name' => $title,
+            'cells' => [
+                ['is_col_id' => true, 'has_content_text' => true, 'content_text' => $id],
+                ['is_col_title' => true, 'has_content_text' => true, 'content_text' => $title],
+                ['is_col_date' => true, 'moment' => $time],
+                ['is_col_actions' => true, 'dial' => [
+                    ['href' => $afile.'.php?name=notes&op=add&id='.$id, 'icon_name' => 'pencil', 'title' => _FULLEDIT],
+                ]],
+            ],
+            'drop' => getTplPostAction(['name' => 'notes', 'op' => 'delete', 'id[]' => $id], 'trash', _ONDELETE),
+        ];
+    }
+    echo getTplAdminList([
+        'head_html' => getTplAdminTabs(['ops' => ['name=notes', 'name=notes&op=info'], 'tabs' => [_HOME, _MANUAL]]),
+        'head' => $head,
+        'rows' => $rows,
+        'href' => $afile.'.php?name=notes&',
+        'page' => $num,
+        'pages' => $pages,
+        'count' => (int)$total,
+        'limit' => $limit,
+        'add_url' => $afile.'.php?name=notes&op=add',
+    ]);
+    setFoot();
+}</sample>
+<h3>Schlüssel der Liste</h3>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>head_html</code></td><td>Der Kopf des Bereichs, meist aus <code>getTplAdminTabs()</code></td></tr>
+    <tr><td><code>head</code></td><td>Die Spalten: <code>content</code> ist die Beschriftung, ein Flag wie <code>is_col_title</code> bestimmt die Breite</td></tr>
+    <tr><td><code>rows</code></td><td>Die Zeilen, jede mit <code>name</code>, <code>cells</code> und, wenn sie sich löschen lässt, <code>drop</code></td></tr>
+    <tr><td><code>href</code>, <code>page</code>, <code>pages</code>, <code>count</code>, <code>limit</code></td><td>Die Seitenzahlen. <code>href</code> endet mit <code>&amp;</code>, die Liste hängt <code>num=</code> an.</td></tr>
+    <tr><td><code>add_url</code></td><td>Die Schaltfläche <ui>Add</ui> der leeren Liste</td></tr>
+    <tr><td><code>reset_url</code></td><td>Bei einer gefilterten Liste: Die leere Liste meldet, dass nichts gefunden wurde, und bietet an, den Filter zurückzusetzen</td></tr>
+  </tbody>
+</table>
+<p><code>getListLimit()</code> liefert die Zeilen pro Seite: die Wahl des Administrators unter der Liste oder die Zahl aus den <a href="/configuration.html#lists-and-live-blocks">Einstellungen</a>.</p>
+<h3>Schlüssel einer Zelle</h3>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Zeigt</th></tr></thead>
+  <tbody>
+    <tr><td><code>has_content_text</code> und <code>content_text</code></td><td>Einen Text, maskiert</td></tr>
+    <tr><td><code>content_html</code></td><td>Fertiges Markup</td></tr>
+    <tr><td><code>moment</code></td><td>Datum und Uhrzeit als Zeitstempel oder Text. Das Panel gibt sie in seinem Format aus.</td></tr>
+    <tr><td><code>stat</code></td><td>Eine Statusleuchte: <code>['is_on' =&gt; true]</code></td></tr>
+    <tr><td><code>dial</code></td><td>Die Aktionen der Zeile, jede mit <code>href</code>, <code>icon_name</code> und <code>title</code></td></tr>
+  </tbody>
+</table>
+<h3>Löschen mit Rückgängig</h3>
+<p>Eine Zeile mit <code>drop</code> erhält eine Löschaktion und ein Kontrollkästchen, die Liste ein Feld für Aktionen mit den markierten Zeilen. Löscht der Administrator, verschwinden die Zeilen sofort, und die Schaltfläche <ui>Undo</ui> bleibt 10 Sekunden lang stehen. Erst dann sendet das Panel den POST.</p>
+<sample lang="php">function delete(): void {
+    global $db, $afile;
+    $warn = !checkAdminPost('notes');
+    $ids = $warn ? [] : array_map('intval', getVar('post', 'id[]', 'num'));
+    foreach ($ids as $id) {
+        if (!$db->getSqlQuery('DELETE FROM '.PREFIX_DB.'_notes WHERE id = :id', ['id' => $id])) $warn = true;
+    }
+    setRedirect($afile.'.php?name=notes', false, 302, $warn ? _ERROR : _SUCCDELETE, $warn);
+}</sample>
+<p><code>getTplPostAction()</code> legt das Token des Moduls in das Formular, und <code>setRedirect()</code> beantwortet den verzögerten POST ohne Weiterleitung. Der Handler bleibt für eine Zeile und für viele derselbe.</p>
+
+<h2>Formulare</h2>
+<p>Ein Formular des Panels ist eine Liste von Zeilen in den Teilen <code>form</code>, <code>pane</code> und <code>div</code> des Themes. Eine Zeile hat links die Beschriftung und rechts das Feld.</p>
+<table>
+  <thead><tr><th>Schlüssel einer Zeile</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>label_html</code></td><td>Die Beschriftung</td></tr>
+    <tr><td><code>label_for</code></td><td>Die id des Feldes, zu dem die Beschriftung gehört</td></tr>
+    <tr><td><code>field_html</code></td><td>Das Feld</td></tr>
+    <tr><td><code>hint_html</code>, <code>hint_id</code></td><td>Ein Hinweis unter der Beschriftung</td></tr>
+    <tr><td><code>label_id</code></td><td>Die id der Beschriftung, für eine Gruppe von Optionsfeldern</td></tr>
+  </tbody>
+</table>
+<sample lang="php">$rows = [[
+    'label_for' => 'f-title',
+    'label_html' => _TITLE,
+    'field_html' => $tpl->getHtmlFrag('input', [
+        'itype' => 'text', 'name_attr' => 'title', 'input_id' => 'f-title',
+        'value_attr' => $title, 'is_required' => true, 'maxlength_num' => 255,
+    ]),
+]];</sample>
+<table>
+  <thead><tr><th>Funktion</th><th>Feld</th></tr></thead>
+  <tbody>
+    <tr><td><code>$tpl-&gt;getHtmlFrag('input', …)</code></td><td>Eine Textzeile, eine Zahl, eine Adresse oder ein Passwort</td></tr>
+    <tr><td><code>getTplRadioGroup()</code></td><td>Eine Auswahl aus wenigen Werten, etwa Ja und Nein</td></tr>
+    <tr><td><code>getTplTextarea()</code></td><td>Der Texteditor</td></tr>
+    <tr><td><code>getTplAddDateTime()</code></td><td>Ein Datum mit Uhrzeit</td></tr>
+    <tr><td><code>getFieldIds('', 'show')</code></td><td>Die ids eines Feldes, seiner Beschriftung und seines Hinweises, eindeutig auf der Seite</td></tr>
+  </tbody>
+</table>
+
+<h2>Meldungen</h2>
+<ul>
+  <li>Nach einer Aktion zeigt <code>setRedirect()</code> einen übergebenen Text unter den Reitern. Mit dem fünften Argument <code>true</code> erscheint er als Warnung.</li>
+  <li>Eine Liste von Formularfehlern erscheint über dem Formular: <code>$tpl-&gt;getHtmlFrag('alert', ['is_warn' =&gt; true, 'messages' =&gt; $errors])</code>.</li>
+</ul>
+
+<h2>Die Hilfeseite</h2>
+<p><code>setTplAdminInfoPage()</code> zeigt die Hilfe des Bereichs auf seinem letzten Reiter. Die Funktion liest <code>modules/&lt;name&gt;/admin/info/&lt;code&gt;.md</code> in der Sprache des Panels, etwa <code>de.md</code>. Fehlt diese Datei, zeigt sie <code>en.md</code> aus demselben Ordner. Fehlen beide, zeigt der Reiter <ui>No info</ui>.</p>
+<ul>
+  <li>Schreiben Sie die Hilfe mindestens auf Englisch. Eine Sprache ohne eigene Datei zeigt die englische Hilfe.</li>
+  <li>Die Hilfe beschreibt den Bereich so, wie er ist. Den Stil erklärt die Seite <a href="/writing.html">Schreiben mit Markdown</a>.</li>
+  <li>Ist <ui>Enable the help page editor?</ui> in den <a href="/configuration.html#panel">Einstellungen</a> eingeschaltet, bearbeitet ein Administrator mit vollem Zugriff die Hilfe direkt auf ihrem Reiter. Bearbeitet er die englische Hilfe, die für eine andere Sprache erscheint, speichert das Panel sie als Datei dieser Sprache. <code>en.md</code> bleibt unverändert.</li>
+</ul>

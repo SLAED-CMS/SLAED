@@ -1,0 +1,79 @@
+<!--
+title: Benutzergruppen und Punkte
+nav: Gruppen und Punkte
+head: SLAED CMS Benutzergruppen, Ränge und Punkte
+description: Benutzergruppen in SLAED CMS einrichten: eine Leiter von Rängen über Punkte, Spezialgruppen, Farben und Rangabzeichen, die Punkteregeln und das Journal.
+summary: Eine Leiter von Gruppen über Punkte, Spezialgruppen, Ränge, Farben und die Punkteregeln.
+lead: Gruppen geben Benutzern einen Rang und eine Farbe und können Module und Kategorien für einige von ihnen öffnen. Benutzer steigen mit Punkten eine Leiter von Gruppen hinauf, oder Sie nehmen sie in Spezialgruppen auf.
+icon: award
+keys: benutzergruppen, ränge, reputation, punkte, karma, gamification, spezialgruppe, moderatorengruppe, abzeichen
+access: full
+-->
+<h2>Zwei Arten von Gruppen</h2>
+<ul>
+  <li><b>Gruppen nach Punkten</b> bilden eine Leiter. Benutzer steigen sie von selbst hinauf, mit den Punkten, die sie für ihre Aktionen erhalten.</li>
+  <li><b>Spezialgruppen</b> sind für Personen, die Sie auswählen, etwa Moderatoren oder Partner. Es gilt keine Schwelle. Sie weisen eine Spezialgruppe im Formular des Benutzers unter <ui>Users</ui> zu. <a href="/users.html">Benutzer</a></li>
+</ul>
+<p>Jede Gruppe hat eine Farbe und einen Rang. Die Farbe färbt den Namen der Gruppe und den Ring um den Avatar. Der Rang ist eine Reihe von 1 bis 10 Zeichen unter dem Avatar im Forum, in Kommentaren, im Profil und im Benutzerblock.</p>
+<p>Ein Benutzer steht auf jeder Stufe der Leiter, deren Schwelle er erreicht hat. Die höchste Stufe bestimmt den Rang und die Farbe. Eine Spezialgruppe hat Vorrang vor der Leiter.</p>
+<note kind="info" title="0 Punkte heißt keine Gruppe nach Punkten">Ein Benutzer mit 0 Punkten steht auf keiner Stufe, auch nicht auf einer mit der Schwelle 0. Der erste Punkt stellt ihn darauf.</note>
+<h3>Was Gruppen beschränken können</h3>
+<p>Eine Regel gilt überall: Bei einer Spezialgruppe zählt die Mitgliedschaft, bei einer Gruppe nach Punkten die Schwelle. Nach Gruppe beschränken können Sie:</p>
+<ul>
+  <li>ein Modul, mit <ui>Users of the group</ui> unter <ui>Modules</ui>;</li>
+  <li>eine Kategorie, auf ihrem Reiter <ui>Access</ui>;</li>
+  <li>einen Inhaltstyp, mit <ui>Who may submit</ui> und <ui>Publish without review</ui>.</li>
+</ul>
+
+<h2>Die Liste der Gruppen</h2>
+<p>Der Reiter <ui>Home</ui> zeigt zwei Listen: <ui>Points ladder</ui> nach Schwelle und <ui>Special groups</ui> nach Größe. Jede Zeile zeigt die Schwelle, den Rang, den Namen in seiner Farbe und einen Link zu den Mitgliedern.</p>
+<p>Eine gelöschte Gruppe lässt sich nicht wiederherstellen. Ihre Mitglieder bleiben ohne sie auf der Website. Ein Modul, das auf sie beschränkt war, steht wieder allen Benutzern offen.</p>
+
+<h2>Eine Gruppe hinzufügen</h2>
+<p>Eine neue Gruppe kommt als nächste Stufe der Leiter, mit ausgefülltem Formular. Ihre Schwelle ist das Anderthalbfache der obersten Stufe, und ihr Rang hat ein Zeichen mehr. Sie müssen nur noch den Namen schreiben.</p>
+<h3>Rang</h3>
+<ul>
+  <li><ui>Ready rank</ui> bietet achtzehn Ränge. Ein Klick übernimmt einen davon in <ui>Own rank</ui>.</li>
+  <li><ui>Own rank</ui> legt das Symbol fest, <ui>Marks in all</ui>, wie viele davon <ui>Lit</ui> sind, und die <ui>Rank color</ui>. <ui>Same as the group color</ui> hält beide Farben gleich.</li>
+</ul>
+<p>Die Vorschau zeigt den Rang unter <ui>Light theme</ui> und <ui>Dark theme</ui>. Ein Kontrast unter 3:1 löst eine Warnung aus: Die Farbe wäre in einer der beiden Ansichten schwer zu erkennen.</p>
+<h3>Gruppe</h3>
+<ul>
+  <li><ui>Name</ui>, ein Pflichtfeld, und eine kurze Beschreibung.</li>
+  <li><ui>Group color</ui>: eines von vierzehn Farbmustern oder <ui>Own color</ui>.</li>
+  <li><ui>Special group</ui> macht die Gruppe zur Spezialgruppe und blendet die Schwelle aus.</li>
+  <li><ui>Points threshold</ui>: ab wie vielen Punkten ein Benutzer dazugehört. Der Hinweis zeigt, wo die Gruppe auf der Leiter stehen wird. Zwei Stufen können nicht dieselbe Schwelle haben.</li>
+</ul>
+
+<h2>Punkte</h2>
+<p>Der Reiter <ui>Points</ui> steuert die Punkte der ganzen Website. <ui>Enable counting of user points?</ui> mit <ui>No</ui> stoppt die Belohnungen und blendet den Punktestand und die Leiter auf der Website aus. Spezialgruppen erscheinen weiterhin. Der Zugang über die Leiter bleibt: Ein Modul, eine Kategorie oder ein Inhaltstyp lässt einen Benutzer weiterhin mit den Punkten ein, die er vorher erreicht hat.</p>
+<p>Jede der dreizehn Aktionen hat drei Zahlen:</p>
+<ul>
+  <li><ui>Points</ui>: die Belohnung für ein Ereignis, von 0 bis 1000. 0 schaltet die Belohnung aus.</li>
+  <li><ui>Period</ui>: ein Zeitfenster in Sekunden. Ein Tag hat 86400.</li>
+  <li><ui>Limit</ui>: wie viele Belohnungen ein Benutzer im Zeitraum erhält.</li>
+</ul>
+<p>Zeitraum und Limit gehören zusammen: beide 0 für keine Grenze oder beide über 0.</p>
+<p>Das sind die Zahlen nach der Installation. Ein Limit gilt jeweils für einen Zeitraum von einem Tag:</p>
+<table>
+  <thead><tr><th>Aktion</th><th>Punkte</th><th>Limit</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Publication of a material or a topic</ui></td><td>10</td><td>10</td></tr>
+    <tr><td><ui>Comment or reply</ui></td><td>5</td><td>30</td></tr>
+    <tr><td><ui>Counted download</ui></td><td>3</td><td>20</td></tr>
+    <tr><td><ui>Vote in a poll</ui></td><td>3</td><td>10</td></tr>
+    <tr><td><ui>Confirmed useful report</ui></td><td>3</td><td>5</td></tr>
+    <tr><td><ui>Counted view</ui>, <ui>Counted visit of an external link</ui>, <ui>Adding to favorites</ui>, <ui>Message or request</ui>, <ui>Recommendation of the site</ui>, <ui>Registration</ui>, <ui>Counted login</ui>, <ui>Completed moderator action</ui></td><td>0</td><td>Wird mit den Punkten gesetzt</td></tr>
+  </tbody>
+</table>
+<h3>Wann Punkte kommen und gehen</h3>
+<ul>
+  <li>Ein Ereignis wird einmal belohnt. Eine zweite Stimme in derselben Umfrage bringt nichts.</li>
+  <li>Ein Kommentar, ein Thema oder eine Forennachricht bringt Punkte, sobald der Eintrag zum ersten Mal sichtbar wird. Ein Eintrag, der auf einen Moderator wartet, wartet auch auf seine Punkte.</li>
+  <li>Wird ein Eintrag gelöscht, werden seine Punkte zurückgenommen. Beim Ausblenden nicht.</li>
+  <li><b>Gezählte Anmeldung</b> bringt einmal am Tag Punkte.</li>
+  <li>Gäste erhalten keine Punkte.</li>
+</ul>
+
+<h2>Journal</h2>
+<p>Der Reiter <ui>Journal</ui> listet jede Belohnung, jede Stornierung und jede Korrektur, die neuesten zuerst. Filtern Sie nach Benutzernummer, Typ und Datum. Die Zeilen lassen sich nie ändern oder löschen.</p>

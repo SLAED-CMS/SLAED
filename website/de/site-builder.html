@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website-Baukasten von SLAED CMS: Seiten, Abschnitte, Menüs</title>
+<meta name="description" content="Bauen Sie Seiten, Menüs, Kopf- und Fußzeile einer Website mit SLAED CMS visuell, ohne HTML. Änderungen warten im Entwurf, bis Sie sie veröffentlichen.">
+<link rel="canonical" href="https://slaed.de/site-builder.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/site-builder.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/site-builder.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/site-builder.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Website-Baukasten">
+<meta property="og:description" content="Bauen Sie Seiten, Menüs, Kopf- und Fußzeile einer Website mit SLAED CMS visuell, ohne HTML. Änderungen warten im Entwurf, bis Sie sie veröffentlichen.">
+<meta property="og:url" content="https://slaed.de/site-builder.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-panel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Adminpanel">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Website-Baukasten","image":"https://slaed.de/assets/img/social-panel.jpg","description":"Bauen Sie Seiten, Menüs, Kopf- und Fußzeile einer Website mit SLAED CMS visuell, ohne HTML. Änderungen warten im Entwurf, bis Sie sie veröffentlichen.","url":"https://slaed.de/site-builder.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Adminpanel","item":"https://slaed.de/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Website-Baukasten"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/site-builder.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Adminpanel</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html" aria-current="page">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/site-builder.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li><a href="/admin-guide.html">Adminpanel</a></li>
+            <li aria-current="page">Website-Baukasten</li>
+          </ol>
+        </nav>
+        <h1>Website-Baukasten</h1>
+        <p class="sl-lead">Der Website-Baukasten ändert ohne HTML alles, was die Website zeigt: die Abschnitte der Seiten, die Menüs, die Teile des Themes rund um den Inhalt und die Seitenblöcke.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Adminpanel</span></li>
+          <li><span class="sl-pill">8 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+          <li><a class="sl-pill" href="/administrators.html#permissions" title="Der Bereich steht einem Administrator mit vollem Zugriff offen">Nur mit vollem Zugriff</a></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="10">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 10</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#the-screen" data-part="1">Die Oberfläche</a>
+            </li>
+            <li><a href="#edit-right-on-the-page" data-part="2">Direkt auf der Seite bearbeiten</a>
+            </li>
+            <li><a href="#sections" data-part="3">Abschnitte</a>
+              <ol>
+                <li><a href="#actions-of-a-section" data-part="3">Aktionen eines Abschnitts</a></li>
+              </ol>
+            </li>
+            <li><a href="#pages" data-part="4">Seiten</a>
+              <ol>
+                <li><a href="#settings-of-a-page" data-part="4">Einstellungen einer Seite</a></li>
+                <li><a href="#show-the-draft-to-someone" data-part="4">Den Entwurf jemandem zeigen</a></li>
+                <li><a href="#the-page-of-a-module" data-part="4">Die Seite eines Moduls</a></li>
+                <li><a href="#the-page-404" data-part="4">Die Seite 404</a></li>
+              </ol>
+            </li>
+            <li><a href="#menus-and-parts-of-the-theme" data-part="5">Menüs und Teile des Themes</a>
+            </li>
+            <li><a href="#blocks" data-part="6">Blöcke</a>
+            </li>
+            <li><a href="#publish" data-part="7">Veröffentlichen</a>
+              <ol>
+                <li><a href="#publication-history" data-part="7">Verlauf der Veröffentlichungen</a></li>
+              </ol>
+            </li>
+            <li><a href="#move-a-layout-to-another-site" data-part="8">Ein Layout auf eine andere Website übertragen</a>
+            </li>
+            <li><a href="#recipes" data-part="9">Rezepte</a>
+              <ol>
+                <li><a href="#a-cover-above-the-list-of-materials" data-part="9">Ein Titelbereich über der Liste der Beiträge</a></li>
+                <li><a href="#a-contact-page" data-part="9">Eine Kontaktseite</a></li>
+                <li><a href="#a-notice-for-a-few-days" data-part="9">Ein Hinweis für ein paar Tage</a></li>
+                <li><a href="#a-page-404-with-the-search" data-part="9">Eine Seite 404 mit Suche</a></li>
+              </ol>
+            </li>
+            <li><a href="#keys" data-part="10">Tastenkürzel</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="the-screen"><span>Die Oberfläche</span><a class="sl-anchor" href="#the-screen" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Öffnen Sie <span class="sl-ui"><span>Website-Baukasten</span></span> über das Menü des Panels oder über das schwebende Menü. Der Baukasten füllt das ganze Fenster.</p>
+<figure class="sl-shot"><a class="sl-day" href="/assets/img/shots/site-builder.webp?v=38385a56"><img src="/assets/img/shots/site-builder.webp?v=38385a56" width="780" height="524" alt="Der Website-Baukasten: links die Struktur der Seite, in der Mitte die Seite selbst, rechts ein Hinweis und die Tastenkürzel, oben in der Leiste die Schaltfläche Veröffentlichen" loading="lazy"></a><a class="sl-night" href="/assets/img/shots/site-builder-night.webp?v=315c37e0"><img src="/assets/img/shots/site-builder-night.webp?v=315c37e0" width="780" height="524" alt="Der Website-Baukasten: links die Struktur der Seite, in der Mitte die Seite selbst, rechts ein Hinweis und die Tastenkürzel, oben in der Leiste die Schaltfläche Veröffentlichen" loading="lazy"></a><figcaption>Der Website-Baukasten mit der Startseite einer neuen Website.</figcaption></figure>
+<div class="sl-table" data-name="Die Oberfläche"><table>
+  <thead><tr><th>Ort</th><th>Was dort ist</th></tr></thead>
+  <tbody>
+    <tr><td>Obere Leiste</td><td>Die zu bearbeitende Seite, die Breite (Computer, Tablet, Smartphone), Rückgängig und Wiederholen, Werkzeuge für die Vorschau und rechts <span class="sl-ui"><span>Veröffentlichen</span></span></td></tr>
+    <tr><td>Links</td><td>Die Struktur mit den Reitern <span class="sl-ui"><span>Seite</span></span>, <span class="sl-ui"><span>Menüs</span></span> und <span class="sl-ui"><span>Theme</span></span></td></tr>
+    <tr><td>Mitte</td><td>Die Seite, wie ein Besucher sie nach dem Veröffentlichen sieht</td></tr>
+    <tr><td>Rechts</td><td>Die Einstellungen des ausgewählten Teils</td></tr>
+  </tbody>
+</table></div>
+<div class="sl-note" data-kind="info"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Alles landet zuerst im Entwurf</p><p>Jede Änderung wird sofort in einem Entwurf gespeichert. Die Website zeigt weiter die veröffentlichte Version, bis Sie auf <span class="sl-ui"><span>Veröffentlichen</span></span> klicken. Der Entwurf bleibt erhalten, wenn Sie das Panel verlassen.</p></div></div>
+<p>Eine grüne Anzeige <span class="sl-ui"><span>Veröffentlicht</span></span> bedeutet, dass der Entwurf der Website entspricht. Eine orange Anzeige <b>Entwurf · 3</b> zählt die wartenden Änderungen.</p>
+
+<h2 id="edit-right-on-the-page"><span>Direkt auf der Seite bearbeiten</span><a class="sl-anchor" href="#edit-right-on-the-page" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li><b>Zeigen</b> Sie mit der Maus auf einen Abschnitt, einen Menüpunkt oder einen Block, um seinen Umriss zu sehen.</li>
+  <li><b>Klicken</b> Sie darauf, um das Element auszuwählen. Seine Einstellungen öffnen sich rechts.</li>
+  <li><b>Doppelklicken</b> Sie auf einen Text, um ihn direkt zu bearbeiten. <kbd>Enter</kbd> speichert eine Zeile, <kbd>Strg</kbd> + <kbd>Enter</kbd> speichert einen längeren Text, <kbd>Esc</kbd> bricht ab.</li>
+</ul>
+<p>Ein ausgewählter Abschnitt hat in seiner Ecke eine Werkzeugleiste: ziehen, nach oben, nach unten, duplizieren, seinen Link kopieren, ausblenden und löschen. <span class="sl-ui"><span>Abschnitt hinzufügen</span></span> an seiner Unterkante fügt darunter einen neuen Abschnitt ein.</p>
+<p><span class="sl-ui"><span>Als Gast ansehen</span></span> zeigt die Seite so, wie ein nicht angemeldeter Besucher sie sieht.</p>
+
+<h2 id="sections"><span>Abschnitte</span><a class="sl-anchor" href="#sections" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Eine Seite ist eine Liste von Abschnitten. <span class="sl-ui"><span>Abschnitt hinzufügen</span></span> öffnet die Bibliothek. Sie hat folgende Gruppen:</p>
+<div class="sl-table" data-name="Abschnitte"><table>
+  <thead><tr><th>Gruppe</th><th>Abschnitte</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sl-ui"><span>Grundlagen</span></span></td><td>Titelbereich, Vorteile, Text und Bild, Text, Schritte, Handlungsaufruf</td></tr>
+    <tr><td><span class="sl-ui"><span>Medien</span></span></td><td>Galerie, Video und die Referenzen des Moduls Präsentation</td></tr>
+    <tr><td><span class="sl-ui"><span>Inhalte der Website</span></span></td><td>Inhalt des Moduls, Neueste Beiträge, Beitrag</td></tr>
+    <tr><td><span class="sl-ui"><span>Vertrauen</span></span></td><td>Zahlen, Kundenstimmen, Team</td></tr>
+    <tr><td><span class="sl-ui"><span>Kontakt</span></span></td><td>Fragen und Antworten, Tarife, Karte und Kontakte</td></tr>
+    <tr><td><span class="sl-ui"><span>Für Profis</span></span></td><td>Block der Website, Einbettung, Eigenes HTML</td></tr>
+  </tbody>
+</table></div>
+<p>Die Abschnitte kommen aus drei Quellen:</p>
+<ul>
+  <li>Das Theme beschreibt die meisten davon. Aurora beschreibt 17. Ein anderes Theme bringt einen eigenen Satz mit, und die Bibliothek ändert sich mit ihm.</li>
+  <li>Ein Modul bringt seine eigenen mit. <span class="sl-ui"><span>Neueste Beiträge</span></span> und <span class="sl-ui"><span>Beitrag</span></span> stammen aus dem Modul Inhalte, <span class="sl-ui"><span>Referenzen</span></span> aus dem Modul Präsentation.</li>
+  <li><span class="sl-ui"><span>Inhalt des Moduls</span></span> gehört zum Kern und steht in <span class="sl-ui"><span>Inhalte der Website</span></span> an erster Stelle. Eine Seite enthält diesen Abschnitt nur einmal.</li>
+</ul>
+<p>Ein eigenes Theme beschreibt seine Abschnitte so, wie <a href="/custom-themes.html#sections-of-the-site-builder">Eigene Themes</a> zeigt. Ein Modul tut das in seinem Ordner <code>sections/</code>, siehe <a href="/creating-modules.html#sections-of-the-site-builder">Module erstellen</a>. Die Daten, die jedes Template bekommt, stehen unter <a href="/builder-sections.html">Abschnitte des Baukastens</a>.</p>
+<p>Die Einstellungen eines Abschnitts haben drei Reiter:</p>
+<ul>
+  <li><span class="sl-ui"><span>Inhalt</span></span>: Texte, Links und Listen, etwa Karten, Schritte oder Fragen.</li>
+  <li><span class="sl-ui"><span>Aussehen</span></span>: das Bild, sein Fokuspunkt, Spalten, Farbton und weitere Schalter.</li>
+  <li><span class="sl-ui"><span>Anzeige</span></span>: wer den Abschnitt sieht, die Sprache, der Anzeigezeitraum, der Anker und die Geräte.</li>
+</ul>
+<p>Texte in Markdown öffnen sich im Editor Ihres Profils, mit Datei-Manager und Vorschau. Bilder kommen in den Ordner <code>uploads/layout/</code>.</p>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Eigenes HTML wird unverändert ausgegeben</p><p>Ein nicht geschlossenes Tag zerstört die ganze Seite. Nehmen Sie für gewöhnlichen Text den Abschnitt Text.</p></div></div>
+<h3 id="actions-of-a-section"><span>Aktionen eines Abschnitts</span><a class="sl-anchor" href="#actions-of-a-section" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><span class="sl-ui"><span>Duplizieren</span></span> setzt eine Kopie darunter.</li>
+  <li><span class="sl-ui"><span>Auf eine andere Seite kopieren</span></span> setzt eine Kopie ans Ende einer anderen Seite.</li>
+  <li><span class="sl-ui"><span>In meine Abschnitte speichern</span></span> legt den Abschnitt für jede Seite unter <span class="sl-ui"><span>Meine Abschnitte</span></span> in der Bibliothek ab. Alle Administratoren teilen sich diese Abschnitte.</li>
+  <li><span class="sl-ui"><span>Vor Besuchern verbergen</span></span> behält den Abschnitt im Entwurf, zeigt ihn aber nicht auf der Website.</li>
+</ul>
+
+<h2 id="pages"><span>Seiten</span><a class="sl-anchor" href="#pages" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Wählen Sie eine Seite in der oberen Leiste. Dieselbe Liste enthält die Module und Inhaltstypen ohne eigene Seite. <span class="sl-ui"><span>Neue Seite</span></span> am Ende der Liste legt eine Seite nach einer fertigen Vorlage an:</p>
+<div class="sl-table" data-name="Seiten"><table>
+  <thead><tr><th>Fertige Seite</th><th>Abschnitte</th></tr></thead>
+  <tbody>
+    <tr><td>Landingpage</td><td>Titelbereich, Vorteile, Zahlen, Referenzen, Kundenstimmen, Handlungsaufruf</td></tr>
+    <tr><td>Über uns</td><td>Titelbereich, Text und Bild, Team, Zahlen, Fragen und Antworten</td></tr>
+    <tr><td>Leistungen</td><td>Titelbereich, Vorteile, Schritte, Tarife, Handlungsaufruf</td></tr>
+    <tr><td>Portfolio</td><td>Titelbereich, Galerie, Kundenstimmen, Handlungsaufruf</td></tr>
+    <tr><td>Kontakt</td><td>Titelbereich, Karte und Kontakte, das Kontaktformular</td></tr>
+    <tr><td>Fragen und Antworten</td><td>Titelbereich, Fragen und Antworten, Handlungsaufruf</td></tr>
+    <tr><td>Neuigkeiten und Artikel</td><td>Titelbereich, Neueste Beiträge, Beitrag</td></tr>
+    <tr><td>Artikel</td><td>Titelbereich, ein ganzer Beitrag</td></tr>
+    <tr><td>Stellenangebote</td><td>Titelbereich, Text, Schritte, Handlungsaufruf</td></tr>
+    <tr><td>Videoseite</td><td>Titelbereich, Video, Text, Handlungsaufruf</td></tr>
+    <tr><td>Bald geöffnet</td><td>Titelbereich, Handlungsaufruf</td></tr>
+    <tr><td>Veranstaltung</td><td>Titelbereich, Schritte des Programms, Karte und Kontakte, Handlungsaufruf</td></tr>
+    <tr><td>Visitenkarte</td><td>Eine einseitige Website mit Ankern für das Menü</td></tr>
+    <tr><td>Aus einem Text</td><td>Ein Markdown-Dokument. <code># Title</code> wird zum Titelbereich, jedes <code>## Part</code> zu einem Abschnitt Text.</td></tr>
+    <tr><td>Leer</td><td>Keine Abschnitte</td></tr>
+  </tbody>
+</table></div>
+<h3 id="settings-of-a-page"><span>Einstellungen einer Seite</span><a class="sl-anchor" href="#settings-of-a-page" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ul>
+  <li><b>Titel</b>, bis zu 255 Zeichen.</li>
+  <li><b>Adresse</b> in lateinischen Buchstaben. Eine leere Adresse wird aus dem Titel gebildet.</li>
+  <li><b>Beschreibung für Suchmaschinen</b> und ein <b>Bild für soziale Netzwerke</b>.</li>
+  <li><b>In Suchmaschinen</b>: die Seite zeigen oder verbergen.</li>
+  <li><b>Für wen</b>: alle Besucher oder nur Benutzer. Ein Gast bekommt den Code 403 und einen Link zur Anmeldung.</li>
+  <li>Die Seiten- und Mittelblöcke der Seite.</li>
+</ul>
+<p>Die Startseite hat keine eigene Adresse. Ihre Beschreibung kommt aus <span class="sl-ui"><span>Einstellungen</span></span>.</p>
+<h3 id="show-the-draft-to-someone"><span>Den Entwurf jemandem zeigen</span><a class="sl-anchor" href="#show-the-draft-to-someone" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Die Schaltfläche <span class="sl-ui"><span>Vorschaulink</span></span> erstellt einen Link zum Entwurf der Seite. Er gilt 1, 7 oder 30 Tage und braucht keine Anmeldung.</p>
+<h3 id="the-page-of-a-module"><span>Die Seite eines Moduls</span><a class="sl-anchor" href="#the-page-of-a-module" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Wählen Sie ein Modul oder einen Inhaltstyp in der Liste der Seiten. Der Baukasten öffnet eine Seite mit dem Abschnitt <span class="sl-ui"><span>Inhalt des Moduls</span></span> dieses Moduls. Abschnitte darüber und darunter erscheinen nach <span class="sl-ui"><span>Veröffentlichen</span></span> unter der Adresse des Moduls.</p>
+<ul>
+  <li>Die Abschnitte erscheinen nur auf der Hauptseite des Moduls, etwa der Liste eines Inhaltstyps mit seinen Kategorien. Ein Beitrag, ein Formular und die anderen Seiten des Moduls erscheinen ohne sie.</li>
+  <li>Adresse, Beschreibung und Titel für Suchmaschinen bleiben die des Moduls. Die Einstellungen einer solchen Seite haben dafür keine Felder.</li>
+  <li>Die Seiten- und Mittelblöcke der Seite sind die Felder des Moduls unter <span class="sl-ui"><span>Module</span></span>. Der Link <span class="sl-ui"><span>Spalten des Moduls</span></span> in den Einstellungen der Seite öffnet sie.</li>
+  <li>Die Datensätze des Moduls bearbeiten Sie in seinem eigenen Bereich des Panels. Der Baukasten legt nur den Platz seiner Antwort und <span class="sl-ui"><span>Anzeige</span></span> fest.</li>
+  <li>Die Startseite und die Seite 404 antworten nie für ein Modul. Was die Startseite zeigt, steht unter <a href="/modules.html#the-module-of-the-home-page">Das Modul der Startseite</a>.</li>
+</ul>
+<h3 id="the-page-404"><span>Die Seite 404</span><a class="sl-anchor" href="#the-page-404" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Die Liste der Seiten enthält <span class="sl-ui"><span>Seite 404</span></span> mit der Adresse <span class="sl-ui"><span>Jede nicht gefundene Adresse · 404</span></span>. Jede Adresse, die die Website nicht findet, zeigt diese Seite, und die Antwort behält den Code 404.</p>
+<ul>
+  <li>Solange die Seite keinen Abschnitt hat, den der Besucher sieht, zeigt die Website ihre Standard-Fehlermeldung. Eine neue Website beginnt so.</li>
+  <li>Die Seite hat keine eigene Adresse, keine Beschreibung und keine eigene Zielgruppe. Ihr Titel wird, wenn er gesetzt ist, zum Titel des Browser-Tabs.</li>
+</ul>
+
+<h2 id="menus-and-parts-of-the-theme"><span>Menüs und Teile des Themes</span><a class="sl-anchor" href="#menus-and-parts-of-the-theme" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Reiter <span class="sl-ui"><span>Menüs</span></span> enthält die Menüs des Themes. Ein Menüpunkt hat einen Titel, <span class="sl-ui"><span>Führt zu</span></span>, <span class="sl-ui"><span>Für wen</span></span>, ein Icon und den Schalter für ein neues Fenster. <span class="sl-ui"><span>Eintrag hinzufügen</span></span> setzt einen neuen Punkt ans Ende. In aurora hat das Hauptmenü zwei Ebenen.</p>
+<p>Der Reiter <span class="sl-ui"><span>Theme</span></span> enthält die Teile, die das Theme rund um den Inhalt zeichnet. In aurora sind das das Logo und seine Unterzeile, das Versionsabzeichen, die Links der oberen Zeile, das Band vor der Fußzeile, die Kontakte, die Zeichen in der Fußzeile und die seitlichen Reiter.</p>
+<p>Farben, Schriften und Abstände gehören zum Theme und werden hier nicht geändert. Die Werte der Teile werden nach Schlüsseln gespeichert, sodass ein anderes Theme sie übernimmt.</p>
+
+<h2 id="blocks"><span>Blöcke</span><a class="sl-anchor" href="#blocks" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Struktur einer Seite listet die Blöcke nach Zonen: <span class="sl-ui"><span>Links</span></span>, <span class="sl-ui"><span>Rechts</span></span>, <span class="sl-ui"><span>Mitte oben</span></span>, <span class="sl-ui"><span>Mitte unten</span></span> und <span class="sl-ui"><span>Freie Blöcke</span></span>. Ziehen Sie einen Block innerhalb seiner Zone. Das Feld <span class="sl-ui"><span>Position</span></span> verschiebt ihn in eine andere Zone.</p>
+<p><span class="sl-ui"><span>Block hinzufügen</span></span> legt einen ausgeschalteten HTML-Block am Ende der rechten Zone an. Füllen Sie seinen Inhalt aus und schalten Sie ihn ein. Neue, geänderte und gelöschte Blöcke warten mit dem Entwurf auf die Veröffentlichung. <a href="/blocks.html">Mehr über Blöcke</a></p>
+
+<h2 id="publish"><span>Veröffentlichen</span><a class="sl-anchor" href="#publish" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p><span class="sl-ui"><span>Veröffentlichen</span></span> öffnet das Fenster <span class="sl-ui"><span>Vor dem Veröffentlichen</span></span> mit zwei Listen:</p>
+<ul>
+  <li><span class="sl-ui"><span>Was sich ändert</span></span>: neue, geänderte und gelöschte Seiten, Abschnitte, Menüpunkte und Blöcke.</li>
+  <li><span class="sl-ui"><span>Hinweise</span></span>: worüber ein Besucher stolpern würde, etwa ein Link auf eine fehlende Adresse, ein Bild ohne Beschreibung, ein Bild über 500 KB oder eine Schaltfläche ohne Link.</li>
+</ul>
+<p>Jede Zeile führt zu ihrer Stelle. Die Veröffentlichung schreibt alles auf einmal oder nichts.</p>
+<h3 id="publication-history"><span>Verlauf der Veröffentlichungen</span><a class="sl-anchor" href="#publication-history" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p><span class="sl-ui"><span>Verlauf der Veröffentlichungen</span></span> bewahrt die letzten zehn Veröffentlichungen mit Datum, Notiz und Autor auf. <span class="sl-ui"><span>In den Entwurf zurückholen</span></span> setzt den Entwurf auf den Stand dieser Version zurück. Sie können auch einen einzelnen Abschnitt daraus zurückholen.</p>
+
+<h2 id="move-a-layout-to-another-site"><span>Ein Layout auf eine andere Website übertragen</span><a class="sl-anchor" href="#move-a-layout-to-another-site" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Das Fenster <span class="sl-ui"><span>Einstellungen</span></span> des Baukastens hat <span class="sl-ui"><span>Datei herunterladen</span></span> und <span class="sl-ui"><span>Datei hochladen</span></span>. Die Datei ist JSON mit den Teilen des Themes, den Menüs und den Seiten samt Abschnitten. Ein Upload landet im Entwurf und lässt sich rückgängig machen. Die Datei muss auf <code>.json</code> enden und darf höchstens 1 MB groß sein.</p>
+
+<h2 id="recipes"><span>Rezepte</span><a class="sl-anchor" href="#recipes" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<h3 id="a-cover-above-the-list-of-materials"><span>Ein Titelbereich über der Liste der Beiträge</span><a class="sl-anchor" href="#a-cover-above-the-list-of-materials" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ol class="sl-steps">
+  <li><p>Wählen Sie den Inhaltstyp in der Liste der Seiten.</p></li>
+  <li><p>Fügen Sie den Abschnitt <span class="sl-ui"><span>Titelbereich</span></span> hinzu und verschieben Sie ihn über <span class="sl-ui"><span>Inhalt des Moduls</span></span>. Das geht mit <kbd>Alt</kbd> + <kbd>↑</kbd>.</p></li>
+  <li><p>Doppelklicken Sie auf seine Texte und schreiben Sie sie direkt. Klicken Sie dann auf <span class="sl-ui"><span>Veröffentlichen</span></span>.</p></li>
+</ol>
+<h3 id="a-contact-page"><span>Eine Kontaktseite</span><a class="sl-anchor" href="#a-contact-page" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ol class="sl-steps">
+  <li><p>Klicken Sie auf <span class="sl-ui"><span>Neue Seite</span></span> und wählen Sie <span class="sl-ui"><span>Kontakt</span></span>.</p></li>
+  <li><p>Füllen Sie im Reiter <span class="sl-ui"><span>Theme</span></span> die Felder <span class="sl-ui"><span>Adresse</span></span>, <span class="sl-ui"><span>Telefon</span></span> und <span class="sl-ui"><span>E-Mail</span></span> des Teils <span class="sl-ui"><span>Kontakt</span></span> aus. Der Abschnitt <span class="sl-ui"><span>Karte und Kontakte</span></span> zeigt sie an.</p></li>
+  <li><p>Tragen Sie den <span class="sl-ui"><span>Punkt auf der Karte</span></span> des Abschnitts als Breiten- und Längengrad ein, etwa <code>52.5200, 13.4050</code>.</p></li>
+  <li><p>Fügen Sie im Reiter <span class="sl-ui"><span>Menüs</span></span> einen Punkt hinzu, dessen <span class="sl-ui"><span>Führt zu</span></span> auf die Adresse der Seite zeigt. Klicken Sie dann auf <span class="sl-ui"><span>Veröffentlichen</span></span>.</p></li>
+</ol>
+<h3 id="a-notice-for-a-few-days"><span>Ein Hinweis für ein paar Tage</span><a class="sl-anchor" href="#a-notice-for-a-few-days" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ol class="sl-steps">
+  <li><p>Fügen Sie der Startseite den Abschnitt <span class="sl-ui"><span>Handlungsaufruf</span></span> hinzu. Tragen Sie seinen Text, seinen <span class="sl-ui"><span>Schaltfläche</span></span> und das Ziel unter <span class="sl-ui"><span>Führt zu</span></span> ein.</p></li>
+  <li><p>Setzen Sie im Reiter <span class="sl-ui"><span>Anzeige</span></span> die Felder <span class="sl-ui"><span>Anzeigen ab</span></span> und <span class="sl-ui"><span>Anzeigen bis</span></span>. Für einen Aufruf zur Registrierung stellen Sie <span class="sl-ui"><span>Für wen</span></span> auf <span class="sl-ui"><span>Nur anonyme Benutzer</span></span>.</p></li>
+  <li><p>Klicken Sie auf <span class="sl-ui"><span>Veröffentlichen</span></span>. Der Abschnitt erscheint und verschwindet nach seinen Daten, ohne weitere Veröffentlichung.</p></li>
+</ol>
+<h3 id="a-page-404-with-the-search"><span>Eine Seite 404 mit Suche</span><a class="sl-anchor" href="#a-page-404-with-the-search" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<ol class="sl-steps">
+  <li><p>Fügen Sie unter <a href="/blocks.html">Blöcke</a> einen Block mit dem <span class="sl-ui"><span>Datei-Name</span></span> <code>search.php</code> hinzu und setzen Sie den Haken bei <span class="sl-ui"><span>Freies Block</span></span>.</p></li>
+  <li><p>Wählen Sie <span class="sl-ui"><span>Seite 404</span></span> in der Liste der Seiten und fügen Sie einen <span class="sl-ui"><span>Text</span></span> hinzu, der sagt, dass die Seite nicht mehr existiert.</p></li>
+  <li><p>Fügen Sie den Abschnitt <span class="sl-ui"><span>Block der Website</span></span> hinzu und wählen Sie im Feld <span class="sl-ui"><span>Block</span></span> den neuen Block.</p></li>
+  <li><p>Fügen Sie einen <span class="sl-ui"><span>Handlungsaufruf</span></span> hinzu, dessen <span class="sl-ui"><span>Führt zu</span></span> auf <code>/</code> zeigt. Klicken Sie auf <span class="sl-ui"><span>Veröffentlichen</span></span> und öffnen Sie eine Adresse, die es nicht gibt.</p></li>
+</ol>
+
+<h2 id="keys"><span>Tastenkürzel</span><a class="sl-anchor" href="#keys" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Tastenkürzel"><table>
+  <thead><tr><th>Tasten</th><th>Aktion</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Strg</kbd> + <kbd>Z</kbd></td><td>Einen Schritt rückgängig machen</td></tr>
+    <tr><td><kbd>Strg</kbd> + <kbd>Umschalt</kbd> + <kbd>Z</kbd>, <kbd>Strg</kbd> + <kbd>Y</kbd></td><td>Einen Schritt wiederholen</td></tr>
+    <tr><td><kbd>Strg</kbd> + <kbd>D</kbd></td><td>Den ausgewählten Abschnitt duplizieren</td></tr>
+    <tr><td><kbd>Alt</kbd> + <kbd>↑</kbd>, <kbd>Alt</kbd> + <kbd>↓</kbd></td><td>Den ausgewählten Abschnitt nach oben oder unten verschieben</td></tr>
+    <tr><td><kbd>Entf</kbd></td><td>Den ausgewählten Abschnitt löschen. <kbd>Strg</kbd> + <kbd>Z</kbd> holt ihn zurück.</td></tr>
+    <tr><td><kbd>Strg</kbd> + <kbd>K</kbd></td><td>Alle Befehle</td></tr>
+    <tr><td><kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd></td><td>Vorschau im Vollbild</td></tr>
+  </tbody>
+</table></div>
+<p><span class="sl-ui"><span>Alle Befehle</span></span> in der oberen Leiste durchsucht Befehle, Abschnittstypen, Abschnitte, Menüs und Seiten.</p>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/configuration.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-gear"></use></svg></span><span class="sl-card-title">Einstellungen</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/look-and-branding.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></span><span class="sl-card-title">Aussehen und Branding</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/site-builder.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

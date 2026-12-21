@@ -1,0 +1,136 @@
+<!--
+title: SLAED CMS aktualisieren
+nav: Updates
+head: So aktualisieren Sie SLAED CMS im Adminpanel
+description: Aktualisieren Sie SLAED CMS im Adminpanel: neue Version finden, herunterladen, Testinstallation ausführen, installieren und bei Problemen zurückrollen.
+summary: Eine neue Version im Panel finden, herunterladen und installieren, mit Backup und Rettungscode.
+lead: SLAED aktualisiert sich selbst aus dem Adminpanel. Es prüft die Signatur jeder Version, sichert zuerst Ihre Website und kann alles zurückrollen.
+icon: arrow-repeat
+keys: Update, Upgrade, aktualisieren, neue Version, Release, Rollback, zurückrollen, Rettungscode, Backup, Signatur, Beta-Kanal, Stable-Kanal, Release-Schlüssel, Fingerabdruck, fingerprint
+access: full
+-->
+<h2>Wie eine neue Version zu Ihrer Website kommt</h2>
+<p>Einmal am Tag fragt Ihre Website den Update-Dienst unter <code>slaed.net</code> nach einer neuen Version. Gibt es eine, zeigt die Startseite des Panels <ui>Version … of SLAED CMS is available.</ui> Der Link <ui>Release notes</ui> im Banner öffnet die Beschreibung der Version.</p>
+<note kind="danger" title="Ein rotes Banner bedeutet eine Sicherheitskorrektur">Eine solche Version schließt Sicherheitslücken. Installieren Sie sie so bald wie möglich.</note>
+<p>Jede Version und jede Antwort des Dienstes ist mit dem Release-Schlüssel von SLAED signiert. Die Signatur entsteht auf dem Computer des Projektinhabers, nicht auf dem Server. Selbst ein gehacktes <code>slaed.net</code> kann Ihrer Website keine fremde Version unterschieben.</p>
+<h3>Kanäle</h3>
+<ul>
+  <li><b>Stable</b> ist für eine produktive Website. Die Version ist bereits getestet. Das ist die Voreinstellung.</li>
+  <li><b>Beta</b> ist für eine Testkopie Ihrer Website. Sie erhält Versionen früher, und diese können noch Fehler enthalten. Eine Website auf Beta erhält auch die Stable-Versionen.</li>
+</ul>
+<p>Eine neue Version erreicht die Websites schrittweise. Eine andere Website sieht sie vielleicht einen Tag vor Ihrer. Das ist kein Fehler.</p>
+
+<h2>Update in fünf Schritten</h2>
+<p>Alles geschieht in <ui>Updates</ui>.</p>
+<shot name="updates" alt="Der Bereich „Updates“: Version, Kanal, letzte Prüfung, gefundene Version und die Schaltflächen „Dateien abgleichen“ und „Nach Updates suchen“"><ui>Updates</ui> auf einer neuen Website, vor der ersten Suche.</shot>
+<ol class="sl-steps">
+  <li><h3>Die Version finden</h3><p>Klicken Sie auf <ui>Find updates</ui>. Die Zeile <ui>Version found</ui> zeigt die neue Version.</p></li>
+  <li><h3>Die Version herunterladen</h3><p>Klicken Sie auf <ui>Download</ui>. Die Website lädt das Archiv von <code>slaed.net</code> herunter, prüft es und entpackt es. Bei langsamem Hosting wird die Schaltfläche zu <ui>Continue download</ui>. Klicken Sie darauf, bis die Seite meldet, dass die Version heruntergeladen, geprüft und entpackt ist.</p></li>
+  <li><h3>Eine Testinstallation ausführen</h3><p>Klicken Sie auf <ui>Test installation</ui>. Sie ändert nichts. Sie zeigt, welche Dateien sich ändern, welche Schritte die Datenbank durchläuft und wie viel Platz nötig ist.</p></li>
+  <li><h3>Die Version installieren</h3><p>Klicken Sie auf <ui>Install</ui>. Die Seite zeigt einen <ui>Rescue code</ui> aus fünf Gruppen zu je vier Zeichen. Schreiben Sie ihn auf. Die Seite zeigt ihn nur einmal.</p></li>
+  <li><h3>Die Installation starten</h3><p>Klicken Sie auf <ui>Start the installation</ui>. Die Website schließt für Besucher, installiert die Version und öffnet wieder. Das dauert meist einige Sekunden bis zwei Minuten.</p></li>
+</ol>
+<p>Am Ende prüft sich die Website selbst. Die Zeile <ui>Last installation</ui> zeigt eine von drei Antworten:</p>
+<ul>
+  <li><ui>The site answers</ui>. Alles ist in Ordnung.</li>
+  <li><ui>The site does not answer (code …)</ui>. Kehren Sie zur vorherigen Version zurück und bitten Sie um Hilfe.</li>
+  <li><ui>No self-check</ui>. Manches Hosting erlaubt einer Website nicht, sich selbst abzufragen. Öffnen Sie Ihre Website in einem neuen Tab und sehen Sie sie sich an. Klicken Sie dann auf <ui>All is well</ui> oder <ui>Go back to the previous version</ui>.</li>
+</ul>
+<h3>Das Archiv selbst hochladen</h3>
+<p>Sie können das Archiv auch selbst von <code>slaed.net</code> herunterladen. Senden Sie es dann mit dem Formular <ui>Upload archive</ui>. Das Formular erscheint, nachdem <ui>Find updates</ui> eine Version gefunden hat.</p>
+<p>Die Website nimmt die Datei nur an, wenn sie Byte für Byte dem Archiv entspricht, das der Update-Dienst gerade anbietet. Ein großes Archiv kann die Upload-Grenzen Ihres Hostings überschreiten. Nutzen Sie dann <ui>Download</ui>.</p>
+
+<h2>Vor der Installation</h2>
+<ul>
+  <li><b>Eigene Änderungen.</b> Nach dem Download listet die Seite die Systemdateien, die Sie auf der Website geändert haben. Die Version ersetzt sie, und Ihre Änderungen gehen verloren. Sichern Sie sie vorher an einem anderen Ort. Die Installation startet nur mit gesetztem Häkchen bei <ui>Overwrite the files changed on this site</ui>.</li>
+  <li><b>Freier Speicherplatz.</b> Das Fenster <ui>Install</ui> zeigt, wie viel Platz die Installation braucht und wie viel frei ist. Ist der Platz knapp, bleibt die Schaltfläche gesperrt und nennt, wie viel Sie freigeben müssen. Verbirgt der Host den freien Platz, prüfen Sie ihn selbst und setzen Sie das Häkchen bei <ui>The free space is checked by hand</ui>.</li>
+  <li><b>Einstellungen sind sicher.</b> Die Dateien in <code>config/</code> und <code>public/robots.txt</code> gehören Ihrer Website. Eine Version ersetzt sie nie. Sie fügt nur neue Optionen hinzu.</li>
+  <li><b>Eine Website in <code>public_html</code>.</b> Bei <a href="/web-server.html#variant-3-the-root-is-fixed-and-its-parent-folder-is-yours">Variante 3</a> des Shared Hostings liegt der Inhalt von <code>public/</code> in <code>public_html</code>. Das Panel aktualisiert diesen Ordner nicht. Nutzen Sie stattdessen das <a href="#update-by-hand">Update von Hand</a>.</li>
+</ul>
+<note kind="info" title="Sprachdateien und Themes">Eine Version ersetzt die Sprachdateien und die Themes <code>admin</code> und <code>aurora</code> vollständig und ohne Rückfrage. Das betrifft auch Änderungen im Spracheditor oder im Dateimanager. Die alten Dateien bleiben im Backup der Installation.</note>
+
+<h2>Was während der Installation geschieht</h2>
+<p>Die Installation läuft in kurzen Schritten, deshalb kann das Zeitlimit des Hostings sie nicht abbrechen. Die Seiten dieser Schritte sind auf Englisch und haben nicht das Theme des Panels.</p>
+<ol>
+  <li>Die Website prüft die PHP-Version, die Schreibrechte, den freien Platz und die Datenbank.</li>
+  <li>Die Website schließt. Besucher sehen eine statische Seite mit dem Code 503. Der Scheduler führt keine Jobs aus.</li>
+  <li>Die Website sichert ihre Tabellen in der Datenbank.</li>
+  <li>Alte Dateien wandern ins Backup, neue Dateien nehmen ihren Platz ein.</li>
+  <li>Die Datenbank durchläuft die Schritte der neuen Version. Neue Optionen kommen in <code>config/</code> hinzu.</li>
+  <li>Die Website leert ihre Caches und öffnet wieder.</li>
+</ol>
+<h3>Der Browser wurde mittendrin geschlossen</h3>
+<p>Die Installation wartet bei ihrem letzten Schritt, und die Website bleibt geschlossen. Öffnen Sie die Adresse Ihrer Website mit <code>?rescue</code> am Ende, zum Beispiel <code>https://example.com/?rescue</code>. Geben Sie den Rettungscode ein. Der Pfeil setzt die Installation fort. Der Kreispfeil rollt sie zurück.</p>
+
+<h2 id="rollback">Rollback</h2>
+<p>Ein Rollback bringt die Dateien, die Einstellungen in <code>config/</code> und die Datenbank in ihren Zustand vor der Installation zurück.</p>
+<ul>
+  <li><b>Von selbst.</b> Schlägt ein Schritt der Installation fehl, rollt die Website von selbst zurück. Die Zeile <ui>Last rollback</ui> zeigt den Schritt und den Grund.</li>
+  <li><b>Mit dem Rettungscode.</b> Öffnet sich das Panel nicht, gehen Sie auf <code>https://example.com/?rescue</code> und geben Sie den Code ein. Bindestriche, Leerzeichen sowie Groß- und Kleinschreibung spielen keine Rolle.</li>
+  <li><b>Ohne den Code.</b> Code verloren? Legen Sie per FTP eine leere Datei <code>storage/update/client/rescue.now</code> auf den Server und öffnen Sie eine beliebige Seite der Website. Der FTP-Zugang beweist, dass Ihnen die Website gehört, deshalb startet das Rollback sofort.</li>
+</ul>
+<p>Nach einer erfolgreichen Installation bringt die Schaltfläche <ui>Go back to the previous version</ui> die Version zurück, die davor installiert war. Das funktioniert, solange das Backup der Installation aufbewahrt wird.</p>
+<note kind="warn" title="Die Rückkehr kostet neue Daten">Alles, was sich nach der Installation in der Datenbank und in den Einstellungen geändert hat, geht verloren: neue Beiträge, Benutzer, Kommentare und gespeicherte Einstellungen.</note>
+
+<h2>Dateien abgleichen</h2>
+<p>Die Schaltfläche <ui>Compare files</ui> prüft die Dateien Ihrer Website gegen die Liste der installierten Version. Sie ändert nichts und kontaktiert <code>slaed.net</code> nicht. Die Zeile <ui>Integrity</ui> zeigt <ui>Files intact</ui> oder <ui>Findings</ui>.</p>
+<p>Die Befunde kommen in drei Listen:</p>
+<ul>
+  <li><b>Geänderte Systemdateien.</b> Das ist Ihre Änderung, die Änderung eines Entwicklers oder ein Hack.</li>
+  <li><b>Fehlende Systemdateien.</b> Eine Datei der Version wurde gelöscht.</li>
+  <li><b>PHP-Dateien, die keine Version enthält,</b> in <code>admin/</code>, <code>core/</code>, <code>lang/</code> und <code>public/</code>. Eine solche Datei ist das erste Zeichen eines Hacks.</li>
+</ul>
+<p>Eine fremde PHP-Datei gefunden? Löschen Sie sie. Ändern Sie dann die Passwörter der Administratoren und der Datenbank.</p>
+<p>Module, Blöcke und Themes anderer Autoren gehören nicht zur Version, deshalb werden sie nicht geprüft. Eine aus git installierte Website hat keine Dateiliste und lässt sich nicht abgleichen.</p>
+
+<h2>Einstellungen und Datenschutz</h2>
+<p>Der Reiter <ui>Preferences</ui> in <ui>Updates</ui> hat vier Einstellungen:</p>
+<table>
+  <thead><tr><th>Einstellung</th><th>Was sie bewirkt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Channel</ui></td><td>Stable oder Beta.</td></tr>
+    <tr><td><ui>Check for a new version daily</ui></td><td>Ausgeschaltet fragt die Website nur, wenn Sie auf <ui>Find updates</ui> klicken.</td></tr>
+    <tr><td><ui>Report the domain to the master</ui></td><td>Die Domain hilft beim Support und bei persönlichen Hinweisen. <code>localhost</code>, IP-Adressen und Testzonen werden nie gesendet.</td></tr>
+    <tr><td><ui>Keep the backup of the last installation to go back</ui></td><td>Ausgeschaltet wird das Backup nach einer erfolgreichen Installation gelöscht, und Sie können im Panel nicht zurück.</td></tr>
+  </tbody>
+</table>
+<p>Die Prüfung spricht nur mit <code>https://slaed.net</code>. Sie sendet:</p>
+<ul>
+  <li>die <ui>Installation ID</ui>, 32 zufällige Zeichen, die Websites voneinander unterscheiden;</li>
+  <li>Version und Kanal von SLAED und die Nummer des letzten angenommenen Schlüsselwechsels;</li>
+  <li>die PHP-Version, Art und Version der Datenbank und drei Erweiterungen;</li>
+  <li>die Zahl der PHP- und Datenbankfehler seit der letzten Prüfung, nie ihren Text;</li>
+  <li>die Domain, sofern Sie das nicht ausgeschaltet haben;</li>
+  <li>einmalig Version und Schritt einer fehlgeschlagenen Installation.</li>
+</ul>
+<p>Sonst verlässt nichts die Website: keine Inhalte, keine Benutzer und keine Nachrichten. Der Dienst speichert keine IP-Adressen in seiner Datenbank.</p>
+<note kind="tip" title="Nennen Sie die Installations-ID in Support-Anfragen">Die ID steht auf dem Reiter „Home“ von <ui>Updates</ui>, mit einer Schaltfläche zum Kopieren. Mit ihr kann der Dienst Ihrer Website mit einem persönlichen Hinweis antworten.</note>
+
+<h2>Release-Schlüssel</h2>
+<p>Zwei Schlüssel signieren alles, was eine Website von <code>slaed.net</code> annimmt. Ihre öffentlichen Hälften sind in den Code von SLAED eingebaut.</p>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Signiert</th><th>Fingerabdruck</th></tr></thead>
+  <tbody>
+    <tr><td>Hauptschlüssel</td><td>Versionen und Hinweise</td><td><code>f842 cafa 9f62 d439 0079 5d48 1413 9fb2 127a dc1c de74 13e3 6b60 e137 ebee a574</code></td></tr>
+    <tr><td>Wiederherstellungsschlüssel</td><td>Nur Schlüsselwechsel</td><td><code>95e7 dc3c de9e 10a8 5583 7afd 67b3 1e30 6ac8 149e 64d2 64fa c57f 2b37 2655 b7d5</code></td></tr>
+  </tbody>
+</table>
+<p>Ein Fingerabdruck ist der SHA-256-Hash eines öffentlichen Schlüssels. Die README des <a href="https://github.com/SLAED-CMS/SLAED">Repositorys auf GitHub</a> zeigt dieselben zwei Zeilen.</p>
+<ul>
+  <li><b>Ein Schlüsselwechsel</b> kommt mit der Update-Prüfung, als Erklärung mit der Signatur des Wiederherstellungsschlüssels. Die Website übernimmt ihn selbst, und ein ersetzter Schlüssel kommt nie zurück.</li>
+  <li><b>Die privaten Schlüssel</b> liegen nie auf einem Server oder im Repository. Der Projektinhaber verwahrt sie.</li>
+  <li><b>Ohne die Erweiterung sodium</b> prüft die Website die Signaturen in reinem PHP. Das funktioniert nur mit 64-Bit-PHP.</li>
+</ul>
+<h3>Ein Archiv prüfen</h3>
+<p>Das Formular <ui>Upload archive</ui> des Panels führt die signierte Prüfung durch. Es nimmt nur das Archiv an, das die signierte Version nennt. Das ZIP, das GitHub unter seiner Schaltfläche <b>Code</b> anbietet, enthält die Quellen für Entwickler, keine Version.</p>
+
+<h2>Update von Hand</h2>
+<p>Sie können die Dateien einer neuen Version auch per FTP hochladen. Das ist der Notweg: Nur das Panel prüft die Signatur eines Archivs. Nehmen Sie das vollständige Archiv nur von <code>slaed.net</code>.</p>
+<ul>
+  <li>Laden Sie den Ordner <code>config/</code> nie hoch. Er enthält die Einstellungen Ihrer Website. Neue Einstellungen der Version gelangen so nicht in Ihre Dateien, und die Website nutzt ihre Standardwerte.</li>
+  <li>Laden Sie <code>public/robots.txt</code> nie hoch. Die Datei gehört Ihrer Website.</li>
+  <li>Laden Sie <code>public/admin.php</code> unter dem Namen Ihrer Panel-Datei hoch. Sonst entsteht ein zweiter Zugang zum Panel unter einem Namen, den jeder kennt.</li>
+  <li>Löschen Sie <code>public/setup.php</code> und den Ordner <code>setup/</code> nach dem Hochladen.</li>
+  <li>Öffnen Sie dann das Panel. Die Website antwortet mit 503, bis sich dort ein Administrator mit vollem Zugriff anmeldet und auf <ui>Apply database steps</ui> klickt. Das Panel sichert vorher die Datenbank.</li>
+  <li>Das Hochladen löscht keine Dateien, die die Version entfernt hat. <ui>Compare files</ui> zeigt danach fremde PHP-Dateien. Löschen Sie sie.</li>
+</ul>

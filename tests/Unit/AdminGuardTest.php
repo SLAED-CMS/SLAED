@@ -518,16 +518,18 @@ final class AdminGuardTest extends TestCase
     # Orders of the panel menu a page may post, each with the sections as the menu then lists them and the cookie the option keeps, null for a refusal
     public static function getMenuValues(): array
     {
-        $base = ['admins', 'blocks', 'config', 'account', 'forum'];
+        $base = ['admins', 'blocks', 'config', 'modules', 'account', 'forum'];
         return [
-            'none' => ['', $base, ''], 'dragged' => ['forum-blocks-account-config', ['blocks', 'config', 'admins', 'forum', 'account'], 'forum-blocks-account-config'],
-            'twice' => ['forum-forum', ['admins', 'blocks', 'config', 'forum', 'account'], 'forum'],
-            'gone' => ['ghost-forum', ['admins', 'blocks', 'config', 'forum', 'account'], 'ghost-forum'],
-            'word' => ['Forum-blocks', ['blocks', 'admins', 'config', 'account', 'forum'], null], 'long' => ['a-b-c-d-e-f', $base, null],
+            'none' => ['', $base, ''],
+            'dragged' => ['forum-blocks-account-config', ['blocks', 'config', 'admins', 'modules', 'forum', 'account'], 'forum-blocks-account-config'],
+            'twice' => ['forum-forum', ['admins', 'blocks', 'config', 'modules', 'forum', 'account'], 'forum'],
+            'gone' => ['ghost-forum', ['admins', 'blocks', 'config', 'modules', 'forum', 'account'], 'ghost-forum'],
+            'word' => ['Forum-blocks', ['blocks', 'admins', 'config', 'modules', 'account', 'forum'], null], 'long' => ['a-b-c-d-e-f-g-h', $base, null],
         ];
     }
 
     # The order of the panel menu is its administrator's cookie: the panel sections stay before the site ones, an unnamed section keeps its place after the named
+    # The probe switches off two panel sections: logs leaves the menu, the section of the modules stays, since it is where a section is switched on again
     #[Test]
     #[DataProvider('getMenuValues')]
     public function theMenuKeepsTheOrderOfItsAdministrator(string $value, array $list, ?string $kept): void

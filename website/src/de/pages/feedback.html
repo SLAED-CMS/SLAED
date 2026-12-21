@@ -1,0 +1,41 @@
+<!--
+title: Kontaktformular
+nav: Kontaktaufnahme
+head: SLAED CMS Kontaktaufnahme: Formular und Zustellung
+description: Richten Sie die Kontaktseite von SLAED CMS ein: Text über dem Formular, Empfänger der E-Mail, Prüfungen des Formulars und Zustellung der Mail.
+summary: Die Kontaktseite, die Empfänger der E-Mails, die Prüfungen des Formulars und die Zustellung über die Mail-Warteschlange.
+lead: Das Modul „Kontaktaufnahme“ ist die Kontaktseite der Website. Ein Besucher schreibt eine Nachricht, und sie landet im Postfach der Administration.
+icon: envelope-at
+keys: Kontaktformular, Kontaktseite, Kontakt aufnehmen, Feedback, E-Mail-Formular, Nachricht senden, Captcha
+-->
+<h2>Die Seite einrichten</h2>
+<p>Der Reiter <ui>Preferences</ui> hat zwei Einstellungen:</p>
+<ul>
+  <li><ui>Contact all administrators?</ui>: „Ja“ fügt dem Formular die Auswahl <ui>To</ui> hinzu, damit der Besucher den Administrator wählt. Nach der Installation ist die Option eingeschaltet.</li>
+  <li><ui>Contact information</ui>: der Text über dem Formular, etwa Öffnungszeiten, Telefonnummer und Adresse. Er wird in Markdown geschrieben. <a href="/writing.html">Schreiben mit Markdown</a></li>
+</ul>
+<p>Die Auswahl <ui>To</ui> zeigt die Administratoren, die in ihrem Profil <ui>Receive mail and notifications?</ui> eingeschaltet haben. Auf einer mehrsprachigen Website sieht ein Besucher die Administratoren seiner Sprache und alle ohne festgelegte Sprache.</p>
+<note kind="tip" title="Fragen aufteilen">Geben Sie technische Fragen an einen Administrator und Rechnungsfragen an einen anderen. Schalten Sie <ui>Contact all administrators?</ui> ein und prüfen Sie, ob jeder in seinem Profil eine funktionierende E-Mail-Adresse hat.</note>
+
+<h2>Das Formular</h2>
+<table>
+  <thead><tr><th>Feld</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><ui>To</ui></td><td>Der Administrator, der die E-Mail erhält. An erster Stelle steht der Name der Website, er schickt die E-Mail an die Adresse der Website. Erscheint nur, wenn die Option eingeschaltet ist und die Liste jemanden enthält.</td></tr>
+    <tr><td><ui>Your name</ui></td><td>Bis zu 25 Zeichen</td></tr>
+    <tr><td><ui>Your E-Mail</ui></td><td>Die Adresse für die Antwort</td></tr>
+    <tr><td><ui>Message</ui></td><td>Der Text, bis zu 65.535 Byte</td></tr>
+  </tbody>
+</table>
+<p>Bei einem angemeldeten Benutzer übernimmt das Formular Name und Adresse aus dem Profil. Ein Gast bekommt ein Captcha, wenn es mit <ui>Protect contact and recommend forms</ui> eingeschaltet ist. <a href="/security.html">Sicherheit</a></p>
+<p>Die Website prüft das ganze Formular auf einmal. Schlägt etwas fehl, listet sie alle Fehler auf und behält die Eingaben.</p>
+
+<h2>Die E-Mail</h2>
+<p>Sobald die E-Mail in der Warteschlange steht, antwortet die Seite mit <ui>Thank you, your message has been sent!</ui> und kehrt nach 5 Sekunden zur Startseite zurück.</p>
+<ul>
+  <li>Sie geht an den gewählten Administrator, sonst an <ui>Administrator E-Mail</ui> aus den allgemeinen Einstellungen.</li>
+  <li>Der Betreff besteht aus dem Namen der Website und dem Wort „Kontaktaufnahme“.</li>
+  <li>Der Text enthält Name, E-Mail-Adresse und Nachricht, danach die IP-Adresse und den Browser des Besuchers.</li>
+  <li>Die E-Mail kommt von der Adresse der Website. Als Antwortadresse ist die Adresse des Besuchers eingetragen, deshalb schreibt die Schaltfläche „Antworten“ Ihres Mailprogramms direkt an ihn.</li>
+</ul>
+<note kind="warn" title="Der Scheduler stellt die E-Mails zu">Die Website legt die E-Mail mit höchster Priorität in die Mail-Warteschlange. Der Job <code>maildrain</code> versendet sie. Läuft der Scheduler nicht, bleiben die E-Mails in der Warteschlange. <a href="/mail.html#the-queue">Die Mail-Warteschlange</a></note>

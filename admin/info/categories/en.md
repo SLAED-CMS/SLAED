@@ -1,15 +1,19 @@
 # Categories
 
-The module **Categories** creates topic branches (sections) with any depth of nesting. The forum uses categories to structure its topics, and so does every Node content type that has the feature "Categories" on. Only an administrator with full access opens this section.
+The module **Categories** creates topic branches (sections) with any depth of nesting. The forum uses categories to structure its topics, and so does every content type that has the feature "Categories" on. Only an administrator with full access opens this section.
 
-## Choosing a module
+---
+
+## 1. Choosing a module
+
 The list **Module** stands at the top right of the screen. By default **All modules** is chosen, and the list shows the categories of all modules, grouped by module. The categories of content are named by the module and the type, such as "Content - News", the others by the name of the module. Choosing one module limits the list to one group. Before adding, editing or sorting categories, make sure you work with the right module.
 
 On the tabs "Add", "Subcategory" and "Edit" this list has no item "All modules". Choosing a module there returns to the tab "Home" with the list of its categories. If "All modules" is chosen on "Home", these three tabs open for the forum.
 
-## Tabs of the module
+---
 
-### 1. Home
+## 2. Home
+
 The tab shows the list of categories, grouped by module. The title of each group is clickable: a click folds or opens the categories of the module (the arrow icons at the right show the state, and the browser remembers the choice). Inside a group the categories show as a tree: subcategories are indented under their parent with the branch `└`.
 
 **Columns of the table:**
@@ -28,7 +32,7 @@ A change of status and a deletion show in the table at once and reach the server
 
 While there are no categories, the words "No info" and the button "Add" stand in place of the table.
 
-**Changing the order** — hold the handle in the column "Position" and drag the category to its new place. Dragging works only among the neighbours under one parent inside their module, and subcategories move together with their parent. A target that is not allowed is highlighted red. The new order is saved at once (AJAX, without reloading the page), and the saved row flashes green.
+**Changing the order** — hold the handle in the column "Position" and drag the category to its new place. Dragging works only among the neighbours under one parent inside their module, and subcategories move together with their parent. A target that is not allowed is highlighted red. The new order is saved at once, without reloading the page, and the saved row flashes green.
 
 The button **Sorting** in the hint above the table numbers the positions of the categories anew by their current order. It works on the chosen module, and with "All modules" on each module. Press it when the numbers in the column "Position" are out of step.
 
@@ -38,13 +42,16 @@ The button **Sorting** in the hint above the table numbers the positions of the 
 > [!NOTE]
 > A subcategory moves under another parent not by dragging but through the field "Category" of the full editing (see the tab "Edit").
 
-### 2. Add
+---
+
+## 3. Add
+
 The form of a new root category. The settings are split into three inner tabs:
 
 **Inner tab "Category"**
 * **Enable?** — publish at once (Yes/No). A new form has "No" chosen, so the category is created switched off until you choose "Yes".
-* **Title** — the name of the category, a required field (language constants such as `_FORUM` may be used).
-* **Address** — the part of the path after the name of the module or type, such as `/files/moduli` or `/forum/obshchie-voprosy`. In a new category an empty field gives an address made from the title. While editing, an empty field keeps the current address. If the address is taken, a number is added to it, such as `-2` or `-3`. A new address replaces the old one, and the old one answers with a 301 redirect to the new one forever. The address of a deleted category answers 410, and no new category gets it. While editing, the hint under the field shows the full path.
+* **Title** — the name of the category, required, up to 100 characters. A language constant such as `_FORUM` may be typed in.
+* **Address** — the last word of the address of the category: Latin letters, digits and hyphens, such as `moduli`. The full address forms by itself: `/files/moduli` or `/forum/obshchie-voprosy`. In a new category an empty field gives an address made from the title. While editing, an empty field keeps the current address. If the address is taken, a number is added to it, such as `-2` or `-3`. A new address replaces the old one. The old one sends visitors and search engines to the new one forever (answer 301). The address of a deleted category answers "page deleted" (answer 410), and no new category gets it. While editing, the hint under the field shows the full path.
 * **Description** — a text that describes the branch (it shows in the header of the category on the site).
 * **Icon** — the name of an icon. Type it into the field or choose it with the button "Choose icon". The name consists of Latin letters, digits and hyphens. Another name is not saved, and the category stays without an icon.
 * **Module** — ties the new category to one module of the system.
@@ -57,7 +64,7 @@ Each right is a list of checkboxes: "All", "Users", the groups of the site and "
 
 **Inner tab "Forum"**
 > [!IMPORTANT]
-> The settings on this tab apply **ONLY to the module "Forum"** (`forum`). The system ignores these fields when categories of other modules are created.
+> The settings on this tab apply **ONLY to the module "Forum"**. The system ignores these fields when categories of other modules are created.
 > Here groups get the rights to:
 > * Create new topics (`May create`).
 > * Post replies (`May reply`).
@@ -67,7 +74,10 @@ Each right is a list of checkboxes: "All", "Users", the groups of the site and "
 >
 > If nothing is marked, everyone may create topics and reply, and only the administrator may edit, delete and moderate. The lists "May edit" and "May delete" have no item "All". The list "May moderate" holds only the special groups and "Administrator".
 
-### 3. Subcategory
+---
+
+## 4. Subcategory
+
 This tab repeats the form of a main category with one important addition:
 The first inner tab has the required field **Category**. Choose the parent there (a category or another subcategory) that the new entry is attached to.
 
@@ -78,7 +88,10 @@ If the module has no categories yet, the message "Not found any category for the
 > [!WARNING]
 > The nesting is set when a category is created. Decide at once what you add, a category or a subcategory. A subcategory can get another parent in the full editing. A root category cannot become a subcategory, and a subcategory cannot become a root one.
 
-### 4. Edit
+---
+
+## 5. Edit
+
 To edit, first choose the category or subcategory in the list and press the button "Edit". The action "Full editing" in the list on the tab "Home" opens the same form. A screen like the page of creation opens, split into the same three inner tabs. The button "Save" writes the changes.
 
 If the module has no categories yet, the same message "Not found any category for the module…" stands in place of the list.
@@ -86,7 +99,9 @@ If the module has no categories yet, the same message "Not found any category fo
 > [!TIP]
 > While a subcategory is edited, the field "Category" changes its parent. This way a subcategory with all its topics and content moves from one branch to another without losing data. A root category has no such field.
 
-**Answers of the panel on saving:**
+The button **Add** on the tab "Add" writes the category and opens the list of its module. The new category takes the last place. The answers of the panel are the same as on saving.
+
+**Answers of the panel on saving** (Node in them is the module "Content"):
 * "Changes were saved successfully." — the category is written.
 * "The title/name field is left empty!" — fill the field "Title".
 * "The category cannot be placed under itself or one of its subcategories, nothing was written." — choose another parent in the field "Category".
@@ -94,6 +109,3 @@ If the module has no categories yet, the same message "Not found any category fo
 * "The Node type … was changed by another save meanwhile, nothing was written. Reload the page and repeat the change." — someone saved the type at the same time as you.
 * "An error occurred while writing the file!" or "Error" — the server could not write the change, and the category stays as it was.
 * "Security token mismatch!" — the form is out of date. Reload the page and repeat.
-
-### 5. Help
-The standard tab of help. It shows the file of the language of the panel from `admin/info/categories/`, such as `en.md`.

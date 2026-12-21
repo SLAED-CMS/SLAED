@@ -1,0 +1,65 @@
+<!--
+title: Protokolle
+nav: Protokolle
+head: SLAED CMS Protokolle: Fehler, Angriffe, Aktionen, Logins
+description: Protokolle von SLAED CMS im Panel lesen: Fehler, Angriffe, Aktionen der Administratoren und jede Anmeldung, mit Filtern nach Stufe, Adresse und Datum.
+summary: Die Protokolldateien für Fehler, Angriffe und Aktionen, die Tabelle der Anmeldungen und welche Protokolle geführt werden.
+lead: Der Bereich Protokolle zeigt, was auf der Website geschehen ist: Fehler, abgewehrte Angriffe, jede Änderung im Panel und jeder Versuch, sich anzumelden.
+icon: journal-text
+keys: protokolle, logs, fehlerprotokoll, error log, php fehler, audit log, admin aktionen, anmeldeverlauf, fehlgeschlagene anmeldungen, angriffsprotokoll, log rotation
+access: full
+-->
+<h2>Protokolldateien</h2>
+<p>Der Reiter <ui>Home</ui> listet die Dateien in <code>storage/logs/</code> mit ihrer Größe und der Zeit des letzten Eintrags. Das Menü <b>…</b> bietet <ui>Show</ui>, <ui>Download</ui> und das Löschen. Ein gelöschtes Protokoll beginnt mit seinem nächsten Eintrag neu.</p>
+<table>
+  <thead><tr><th>Datei</th><th>Inhalt</th></tr></thead>
+  <tbody>
+    <tr><td><code>error_php.log</code>, <code>error_site.log</code>, <code>error_sql.log</code></td><td>Fehler von PHP, der Website und von Datenbankabfragen, jeweils mit der Anfrage</td></tr>
+    <tr><td><code>error_file.log</code></td><td>Fehlgeschlagene Dateioperationen</td></tr>
+    <tr><td><code>file.log</code></td><td>Dateiereignisse unterhalb eines Fehlers, etwa eine abgewiesene externe Adresse</td></tr>
+    <tr><td><code>hack.log</code>, <code>warn.log</code></td><td>Abgewehrte Anfragen und verdächtige Werte, die durchgelassen wurden</td></tr>
+    <tr><td><code>request.log</code></td><td>Jede Anfrage, solange das Protokoll eingeschaltet ist</td></tr>
+    <tr><td><code>admin.log</code></td><td>Jede Änderung im Panel und die Anmeldungen der Administratoren</td></tr>
+    <tr><td><code>user.log</code></td><td>Anmeldungen auf der Website</td></tr>
+    <tr><td><code>oauth.log</code></td><td>Anmeldungen über Google und Microsoft</td></tr>
+    <tr><td><code>database.log</code></td><td>Ausführungen auf dem Reiter <ui>Query</ui> unter <ui>Database</ui></td></tr>
+    <tr><td><code>filescan.log</code></td><td>Geänderte Dateien, die der Job <code>filescan</code> gefunden hat</td></tr>
+  </tbody>
+</table>
+<p>Ein Protokoll, das über sein Limit wächst, wandert in ein Archiv daneben, etwa <code>error_php_2026-12-01_03-15-00.log.zip</code>.</p>
+<note kind="info" title="Passwörter gelangen nie in die Protokolle">Der Wert jedes Feldes, dessen Name <code>pass</code>, <code>pwd</code>, <code>secret</code>, <code>token</code>, <code>key</code> oder <code>code</code> enthält, wird als <code>[masked]</code> geschrieben. Der Name des Feldes bleibt erhalten.</note>
+
+<h2>Protokoll lesen</h2>
+<p><ui>Show</ui> öffnet ein Protokoll als Tabelle, die neuesten Einträge zuerst, mit Datum, <ui>Level</ui>, <ui>Message</ui> und IP-Adresse. So filtern Sie es:</p>
+<ul>
+  <li><ui>Level</ui> zeigt die gewählte Stufe und alle höheren. Die Stufen lauten debug, info, notice, warning, error und critical.</li>
+  <li>Die IP-Adresse beschränkt die Tabelle auf eine Adresse.</li>
+  <li><ui>Date from</ui> und <ui>Date to</ui> geben einen Zeitraum an, beide Tage eingeschlossen.</li>
+</ul>
+<h3>Das Aktionsprotokoll</h3>
+<p>Das <ui>Action log</ui> zeigt Zeit, Administrator, Bereich, Aktion, Nummer des Datensatzes, Adresse und Ergebnis: <ui>Done</ui>, <ui>Refused</ui> oder <ui>Unfinished</ui>. Filtern Sie nach Bereich, um die Änderungen in einem Teil des Panels zu sehen.</p>
+<p>Jeder Bereich des Panels schreibt hinein, auch ein neuer, denn der Eintrag entsteht dort, wo das Formular-Token geprüft wird. Änderungen außerhalb des Panels fehlen darin, etwa Schnellbearbeitungen auf der Website oder Jobs des Schedulers.</p>
+
+<h2>Anmeldungen</h2>
+<p>Der Reiter <ui>Logins</ui> zeigt jeden Versuch, sich auf der Website oder im Panel anzumelden, mit Passwort oder über einen externen Dienst. Er speichert die Versuche in der Datenbank und ist immer eingeschaltet.</p>
+<ul>
+  <li>Filtern Sie nach Kontonummer, <ui>Role</ui> (Administrator oder Benutzer), Ergebnis, Anmeldeweg und Datum.</li>
+  <li>Die Ergebnisse lauten <ui>Signed in</ui>, <ui>Wrong name or password</ui> und <ui>Stopped by the protection</ui>.</li>
+  <li>Auch ein Versuch mit einem Namen, den es nicht gibt, wird gespeichert, dann ohne Konto.</li>
+</ul>
+<p>Benutzer sehen ihre eigenen Anmeldungen im Profil unter <ui>Login journal</ui>. Der Job <code>cachegc</code> löscht Einträge, die älter als 90 Tage sind.</p>
+
+<h2>Welche Protokolle geführt werden</h2>
+<p>Der Reiter <ui>Preferences</ui> schaltet Protokolle ein und aus:</p>
+<table>
+  <thead><tr><th>Schalter</th><th>Protokoll</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Enable error log?</ui></td><td><code>error_php.log</code>, <code>error_sql.log</code>, <code>error_site.log</code></td></tr>
+    <tr><td><ui>Keep statistics of attacks?</ui></td><td><code>hack.log</code></td></tr>
+    <tr><td><ui>Keep statistics of forbidden actions?</ui></td><td><code>warn.log</code></td></tr>
+    <tr><td><ui>Keep statistics of all incoming information?</ui></td><td><code>request.log</code>. Es wächst schnell: Schalten Sie es nur ein, solange Sie ein Problem untersuchen.</td></tr>
+    <tr><td><ui>Keep the log of administrator actions and logins?</ui></td><td><code>admin.log</code></td></tr>
+    <tr><td><ui>Keep statistics of user logins?</ui></td><td><code>user.log</code></td></tr>
+  </tbody>
+</table>
+<p>Die Protokolle für Dateien, OAuth und Änderungen an der Datenbank werden immer geführt. <ui>Maximum size of statistics files, in bytes</ui> legt die Größe fest, ab der ein Protokoll in ein Archiv wandert, nach der Installation 10 MB.</p>

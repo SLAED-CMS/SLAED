@@ -18,7 +18,7 @@ class FileManager {
     # The managed name format itself: the sanitized base, the random segment and the optional owner token, captured so one pattern answers both questions asked of a name
     private const NAMEPAT = '#^[a-zA-Z0-9_]+-[a-zA-Z0-9]{'.self::SALTLEN.'}(?:-([a-zA-Z0-9]+))?\.[a-zA-Z0-9]+$#';
     # Two megabytes of source is far past every shipped template and stylesheet, and a code editor handed more than that stops being usable in a browser
-    private const MAXEDIT = 2097152;
+    public const MAXEDIT = 2097152;
     private const LANGS = [
         'php' => 'php', 'html' => 'html', 'htm' => 'html', 'tpl' => 'html', 'css' => 'css', 'js' => 'js', 'json' => 'json',
         'sql' => 'sql', 'xml' => 'xml', 'xsl' => 'xml', 'txt' => 'text', 'md' => 'markdown', 'ini' => 'ini', 'log' => 'text', 'htaccess' => 'apache',

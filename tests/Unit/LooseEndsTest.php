@@ -94,6 +94,13 @@ final class LooseEndsTest extends TestCase
         $this->assertSame([['', 303], true, 1, null], $this->getRun()['term'], 'the form of a block with a running term cannot keep, change or drop it');
     }
 
+    # A block whose term ran out and which the site has not switched off yet is still stored as on: Activate in the list lifts the term all the same
+    #[Test]
+    public function activateLiftsATermThatRanOut(): void
+    {
+        $this->assertSame([true, 303, 1, null], $this->getRun()['lapsed'], 'Activate left the term of an expired block that was still stored as on');
+    }
+
     # The first administrator replaces the member of the same name: the address is stored plain, the own avatar of that member leaves, a shared one stays
     #[Test]
     public function theFirstAdministratorTakesTheAvatarOfTheReplacedMember(): void

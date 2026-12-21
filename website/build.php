@@ -4,11 +4,12 @@
 # License: MIT
 # Website: slaed.net
 
-# Builds the documentation site: php website/build.php writes every page, the sitemap, robots.txt, security.txt and the search index
-# into website/en, the folder that goes to the server as it is
+# Builds the documentation site: php website/build.php [en|de] writes every page, the sitemap, robots.txt, security.txt and the search index
+# into website/<language>, the folder that goes to the server as it is; English is the source and is built first, another language follows it page by page
 
 const DOC_SRC = __DIR__.'/src';
-const DOC_OUT = __DIR__.'/en';
+define('DOC_LANG', $argv[1] ?? 'en');
+define('DOC_OUT', __DIR__.'/'.DOC_LANG);
 const DOC_THEME = __DIR__.'/../public/templates';
 const DOC_ICONS = '/assets/icons.svg?v=@ICONS@';
 const DOC_PACE = 220;
@@ -19,6 +20,93 @@ const DOC_JSON = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG 
 # Escape a text for an element or an attribute
 function getSafeText(string $text): string {
     return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+# Return a text of the site in the language of the build: English as it is written, another language from src/<language>/text.php, where a missing text stops the build
+function getLangText(string $text): string {
+    static $list = null;
+    if (DOC_LANG === 'en') return $text;
+    $list ??= (require DOC_SRC.'/'.DOC_LANG.'/text.php')['text'];
+    return $list[$text] ?? throw new RuntimeException('No '.DOC_LANG.' text for "'.$text.'" in src/'.DOC_LANG.'/text.php');
+}
+
+# Map the English labels of the screen to the language of the build: the constants of the system that agree on one translation, the list of text.php before them
+function getUiMap(): array {
+    static $map = null;
+    if ($map !== null) return $map;
+    $root = dirname(__DIR__);
+    $read = function (string $file): array {
+        preg_match_all("#define\('([A-Z0-9_]+)',\s*'((?:[^'\\\\]|\\\\.)*)'\)#", is_file($file) ? (string)file_get_contents($file) : '', $hits);
+        return array_combine($hits[1], array_map('stripslashes', $hits[2]));
+    };
+    $dirs = array_merge([$root.'/lang', $root.'/admin/lang', $root.'/setup/lang'], glob($root.'/modules/*/lang') ?: [], glob($root.'/modules/*/admin/lang') ?: []);
+    $all = [];
+    foreach ($dirs as $dir) {
+        $into = $read($dir.'/'.DOC_LANG.'.php');
+        foreach ($read($dir.'/en.php') as $name => $text) {
+            if (isset($into[$name])) $all[$text][$into[$name]] = true;
+        }
+    }
+    $map = ['text' => [], 'twin' => []];
+    foreach ($all as $text => $list) {
+        if (count($list) === 1) $map['text'][$text] = (string)array_key_first($list);
+        else $map['twin'][$text] = array_map('strval', array_keys($list));
+    }
+    $map['text'] = (require DOC_SRC.'/'.DOC_LANG.'/text.php')['ui'] + $map['text'];
+    return $map;
+}
+
+# Write the labels of the screen of a page source in the language of the build: text.php may decide a label for one page under the key "page|label", the attribute as for one place
+function getUiBody(string $body, string $slug): string {
+    if (DOC_LANG === 'en') return $body;
+    $map = getUiMap()['text'];
+    $word = fn (string $item): string => $map[$slug.'|'.trim($item)] ?? $map[trim($item)] ?? trim($item);
+    $body = (string)preg_replace('#<ui as="([^"]+)">.*?</ui>#s', '<ui lang>$1</ui>', $body);
+    $body = (string)preg_replace_callback('#<ui>(.*?)</ui>#s', fn (array $hit): string => '<ui>'.implode(' › ', array_map($word, explode('›', $hit[1]))).'</ui>', $body);
+    return str_replace('<ui lang>', '<ui>', $body);
+}
+
+# Name every label of the screen a page quotes that has no single translation: unknown to the system, or translated in two ways, then text.php has to decide
+function checkUiList(array $list): array {
+    $errs = [];
+    if (DOC_LANG === 'en') return $errs;
+    $map = getUiMap();
+    foreach ($list as $slug => $page) {
+        preg_match_all('#<ui>(.*?)</ui>#s', $page['body'], $hits);
+        foreach ($hits[1] as $path) {
+            foreach (array_map('trim', explode('›', $path)) as $item) {
+                if (isset($map['text'][$slug.'|'.$item]) || isset($map['text'][$item])) continue;
+                $twin = isset($map['twin'][$item]) ? 'has several translations: '.implode(' | ', $map['twin'][$item]) : 'is no label of the system';
+                $errs[] = $page['url'].' label "'.$item.'" '.$twin;
+            }
+        }
+    }
+    return array_values(array_unique($errs));
+}
+
+# Return the addresses of the headings of the English page in their order: a page of another language takes them, so a link to a section holds in every language
+function getHeadIds(string $file): array {
+    if (DOC_LANG === 'en') return [];
+    if (!is_file(__DIR__.'/en/'.$file)) throw new RuntimeException('Build the English site first: no en/'.$file);
+    preg_match_all('#<h[23] id="([^"]+)">#', (string)file_get_contents(__DIR__.'/en/'.$file), $hits);
+    return $hits[1];
+}
+
+# Bring the files every language shares from the English folder into the folder of another language, its own files of src/<language>/assets in place of them
+function setSharedFiles(): void {
+    if (DOC_LANG === 'en') return;
+    $list = ['favicon.ico' => __DIR__.'/en/favicon.ico', 'favicon.svg' => __DIR__.'/en/favicon.svg', 'apple-touch-icon.png' => __DIR__.'/en/apple-touch-icon.png'];
+    foreach ([__DIR__.'/en/assets', DOC_SRC.'/'.DOC_LANG.'/assets'] as $base) {
+        if (!is_dir($base)) continue;
+        $walk = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($base, FilesystemIterator::SKIP_DOTS));
+        foreach ($walk as $item) $list['assets/'.str_replace('\\', '/', $walk->getSubPathname())] = $item->getPathname();
+    }
+    unset($list['assets/icons.svg']);
+    foreach ($list as $name => $file) {
+        $goal = DOC_OUT.'/'.$name;
+        if (!is_dir(dirname($goal))) mkdir(dirname($goal), 0777, true);
+        if (!is_file($goal) || md5_file($goal) !== md5_file($file)) copy($file, $goal);
+    }
 }
 
 # Return the markup of one icon of the sprite
@@ -43,7 +131,7 @@ function getDateList(): array {
     $out = [];
     $time = 0;
     $root = dirname(__DIR__);
-    $read = fn (string $task): array => explode("\n", trim((string)shell_exec('git -C '.escapeshellarg($root).' '.$task.' -- website/src/pages public/templates')));
+    $read = fn (string $task): array => explode("\n", trim((string)shell_exec('git -C '.escapeshellarg($root).' '.$task.' -- website/src public/templates')));
     foreach ($read('log --format=@%ct --name-only --no-renames') as $line) {
         if (str_starts_with($line, '@')) $time = (int)substr($line, 1);
         elseif ($line !== '') $out[$line] = ['last' => $out[$line]['last'] ?? $time, 'first' => $time];
@@ -64,11 +152,12 @@ function getFileDate(string $name, array $dates): array {
 
 # Read a page source: the front matter of its leading comment and the body below it
 function getPageSource(string $slug, array $dates): array {
-    $file = DOC_SRC.'/pages/'.$slug.'.html';
+    $dir = DOC_LANG === 'en' ? 'pages' : DOC_LANG.'/pages';
+    $file = DOC_SRC.'/'.$dir.'/'.$slug.'.html';
     if (!is_file($file)) throw new RuntimeException('No page source '.$file);
     $text = str_replace("\r\n", "\n", (string)file_get_contents($file));
     if (!preg_match('#^<!--\n(.*?)\n-->\n#s', $text, $hit)) throw new RuntimeException('No front matter in '.$file);
-    $date = getFileDate('website/src/pages/'.$slug.'.html', $dates);
+    $date = getFileDate('website/src/'.$dir.'/'.$slug.'.html', $dates);
     $page = ['slug' => $slug, 'time' => $date['last'], 'born' => $date['first'], 'body' => substr($text, strlen($hit[0]))];
     foreach (explode("\n", $hit[1]) as $line) {
         if (preg_match('#^([a-z]+):\s*(.*)$#', $line, $part)) $page[$part[1]] = trim($part[2]);
@@ -94,6 +183,7 @@ function getPageList(array $site, array $dates): array {
     foreach ($more as $item) {
         $page = getPageSource($item['slug'], $dates);
         $page['group'] = $item['group'];
+        $page['area'] = $item['group'] !== '' ? getLangText($item['group']) : '';
         $page['social'] = $item['slug'] === 'index' ? $site['social'] : $item['social'];
         $page['kind'] = $item['slug'] === 'index' ? 'home' : ($item['slug'] === '404' ? 'lost' : 'doc');
         $page['url'] = $item['slug'] === 'index' ? '/' : '/'.$item['slug'].'.html';
@@ -121,7 +211,7 @@ function getPathHtml(string $text): string {
 function getNoteHtml(string $text, string $kind, string $title): string {
     if (!isset(DOC_KINDS[$kind])) throw new RuntimeException('Unknown note kind '.$kind);
     $text = preg_match('#^<(?:p|ul|ol|div|pre)\b#', $text) ? $text : '<p>'.$text.'</p>';
-    $head = '<p class="sl-note-title">'.getSafeText($title !== '' ? $title : DOC_KINDS[$kind]).'</p>';
+    $head = '<p class="sl-note-title">'.getSafeText($title !== '' ? $title : getLangText(DOC_KINDS[$kind])).'</p>';
     return '<div class="sl-note" data-kind="'.$kind.'">'.getIconHtml(DOC_MARKS[$kind]).'<div class="sl-note-body">'.$head.$text.'</div></div>';
 }
 
@@ -150,12 +240,14 @@ function getRestHtml(string $title, string $body, array $list, array $site): str
         $url = $list[$slug]['url'];
         if ($url !== '/' && !str_contains($body, '<card href="'.$url.'"')) $html .= '<li><a href="'.$url.'">'.getSafeText($list[$slug]['nav']).'</a></li>';
     }
-    return '<ul class="sl-quick" aria-label="More pages: '.getSafeText($title).'"><li>More pages:</li>'.$html.'</ul>';
+    $more = getSafeText(getLangText('More pages'));
+    return '<ul class="sl-quick" aria-label="'.$more.': '.getSafeText(getLangText($title)).'"><li>'.$more.':</li>'.$html.'</ul>';
 }
 
 # Return the markup of a code sample: its language, a copy button and the escaped code
 function getSampleHtml(string $code, string $lang): string {
-    $copy = '<button class="sl-copy" type="button" data-done="Copied">'.getIconHtml('clipboard').'<span>Copy</span></button>';
+    [$done, $name] = [getSafeText(getLangText('Copied')), getSafeText(getLangText('Copy'))];
+    $copy = '<button class="sl-copy" type="button" data-done="'.$done.'">'.getIconHtml('clipboard').'<span>'.$name.'</span></button>';
     $bar = '<div class="sl-code-bar"><span>'.getSafeText($lang !== '' ? $lang : 'text').'</span>'.$copy.'</div>';
     return '<div class="sl-code">'.$bar.'<pre tabindex="0"><code>'.getSafeText(rtrim($code)).'</code></pre></div>';
 }
@@ -268,8 +360,9 @@ function getTemplateFill(string $body, array $dates): array {
             $id = str_replace('/', '-', substr($name, 0, -5));
             $cell = ['<code>'.getSafeText($name).'</code>'];
             $text = [];
-            foreach (['keys' => 'Keys', 'raw' => 'Printed raw', 'uses' => 'Uses'] as $key => $label) {
+            foreach (['keys' => 'Keys', 'raw' => 'Printed raw', 'uses' => 'Uses'] as $key => $word) {
                 if ($info[$key] === []) continue;
+                $label = getLangText($word);
                 $cell[] = '<b>'.$label.'</b> '.implode(' ', array_map(fn (string $val): string => '<code>'.getSafeText($val).'</code>', $info[$key]));
                 $text[] = $label.': '.implode(', ', $info[$key]).'.';
             }
@@ -283,20 +376,22 @@ function getTemplateFill(string $body, array $dates): array {
 }
 
 # Give every heading of the second and third level an address and a link to it, and collect the contents of the page
-function getHeadList(string $body): array {
+function getHeadList(string $body, array $ids = []): array {
     $toc = [];
     $seen = [];
-    $body = (string)preg_replace_callback('#<h([23])(?: id="([^"]+)")?>(.*?)</h\1>#s', function (array $hit) use (&$toc, &$seen): string {
+    $at = 0;
+    $body = (string)preg_replace_callback('#<h([23])(?: id="([^"]+)")?>(.*?)</h\1>#s', function (array $hit) use (&$toc, &$seen, &$at, $ids): string {
         $label = getPlainText($hit[3]);
-        $base = $hit[2] !== '' ? $hit[2] : getSlugText($label);
+        $base = $ids[$at++] ?? ($hit[2] !== '' ? $hit[2] : getSlugText($label));
         $id = $base;
         for ($num = 2; isset($seen[$id]); $num++) $id = $base.'-'.$num;
         $seen[$id] = true;
         if ($hit[1] === '2') $toc[] = ['id' => $id, 'label' => $label, 'subs' => []];
         elseif ($toc !== []) $toc[count($toc) - 1]['subs'][] = ['id' => $id, 'label' => $label];
-        $link = '<a class="sl-anchor" href="#'.$id.'" aria-label="Link to this section">'.getIconHtml('link-45deg').'</a>';
+        $link = '<a class="sl-anchor" href="#'.$id.'" aria-label="'.getSafeText(getLangText('Link to this section')).'">'.getIconHtml('link-45deg').'</a>';
         return '<h'.$hit[1].' id="'.$id.'"><span>'.$hit[3].'</span>'.$link.'</h'.$hit[1].'>';
     }, $body);
+    if ($ids !== [] && $at !== count($ids)) throw new RuntimeException('The page has '.$at.' headings, its English page has '.count($ids));
     return ['body' => $body, 'toc' => $toc];
 }
 
@@ -337,9 +432,9 @@ function getNavList(array $site, array $list, string $slug): array {
         $parts = [];
         foreach ($group['parts'] ?? ['' => $group['pages']] as $title => $pages) {
             $items = array_map(fn (string $item): array => ['url' => $list[$item]['url'], 'label' => $list[$item]['nav'], 'here' => $item === $slug], $pages);
-            $parts[] = ['title' => $title, 'items' => $items];
+            $parts[] = ['title' => $title !== '' ? getLangText((string)$title) : '', 'items' => $items];
         }
-        $nav[] = ['title' => $group['title'], 'icon' => $group['icon'], 'parts' => $parts];
+        $nav[] = ['title' => getLangText($group['title']), 'icon' => $group['icon'], 'parts' => $parts];
     }
     return $nav;
 }
@@ -349,17 +444,17 @@ function getFootList(array $site, array $list): array {
     $foot = [];
     foreach ($site['foot'] as $group) {
         $links = array_map(fn (string|array $item): array => is_array($item) ? $item : ['url' => $list[$item]['url'], 'label' => $list[$item]['nav']], $group['links']);
-        $foot[] = ['title' => $group['title'], 'links' => $links];
+        $foot[] = ['title' => getLangText($group['title']), 'links' => $links];
     }
     return $foot;
 }
 
 # Return the breadcrumbs of a page: the home, the group led by its first page, the page itself
 function getCrumbList(array $site, array $list, array $page): array {
-    $crumbs = [['url' => '/', 'label' => 'Docs']];
+    $crumbs = [['url' => '/', 'label' => getLangText('Docs')]];
     foreach ($site['groups'] as $group) {
         $first = getGroupPages($group)[0];
-        if ($group['title'] === $page['group'] && $first !== 'index') $crumbs[] = ['url' => $list[$first]['url'], 'label' => $group['title']];
+        if ($group['title'] === $page['group'] && $first !== 'index') $crumbs[] = ['url' => $list[$first]['url'], 'label' => getLangText($group['title'])];
     }
     $crumbs[] = ['url' => '', 'label' => $page['nav']];
     return $crumbs;
@@ -372,15 +467,15 @@ function getJsonData(array $site, array $page): array {
     $soft += ['softwareVersion' => $site['version'], 'license' => 'https://opensource.org/licenses/MIT', 'url' => 'https://slaed.net/'];
     $data = [];
     if ($page['kind'] === 'home') {
-        $data[] = ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => $site['name'], 'url' => $site['base'].'/', 'inLanguage' => 'en', 'publisher' => $org];
+        $data[] = ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => $site['name'], 'url' => $site['base'].'/', 'inLanguage' => DOC_LANG, 'publisher' => $org];
         $offer = ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD'];
-        $need = 'PHP 8.4 or newer, MySQL 8.0.16 or newer or MariaDB 10.5.2 or newer';
+        $need = getLangText('PHP 8.4 or newer, MySQL 8.0.16 or newer or MariaDB 10.5.2 or newer');
         $data[] = ['@context' => 'https://schema.org'] + $soft + ['downloadUrl' => $site['zip'], 'offers' => $offer, 'softwareRequirements' => $need, 'author' => $org];
     } elseif ($page['kind'] === 'doc' && $page['robots'] === '') {
         $part = ['@type' => 'WebSite', 'name' => $site['name'], 'url' => $site['base'].'/'];
         $born = date('Y-m-d', $page['born']);
         $last = date('Y-m-d', $page['time']);
-        $base = ['description' => $page['description'], 'url' => $page['canonical'], 'inLanguage' => 'en', 'isPartOf' => $part, 'dateModified' => $last];
+        $base = ['description' => $page['description'], 'url' => $page['canonical'], 'inLanguage' => DOC_LANG, 'isPartOf' => $part, 'dateModified' => $last];
         if (($page['type'] ?? '') === 'person') {
             $who = ['@type' => 'Person', 'name' => $page['title'], 'url' => $page['canonical'], 'description' => $page['summary'], 'affiliation' => $org];
             $data[] = ['@context' => 'https://schema.org', '@type' => 'ProfilePage', 'name' => $page['title'], 'dateCreated' => $born, 'mainEntity' => $who] + $base;
@@ -413,7 +508,7 @@ function setSearchIndex(array $site, array $list): string {
         if ($page['robots'] !== '') continue;
         $nums[$slug] = count($pages);
         $text = getPartList($page['body'], $nums[$slug]);
-        $pages[] = ['t' => $page['title'], 'u' => $page['url'], 'g' => $page['group'] !== '' ? $page['group'] : 'Docs', 'd' => $page['description']]
+        $pages[] = ['t' => $page['title'], 'u' => $page['url'], 'g' => $page['area'] !== '' ? $page['area'] : getLangText('Docs'), 'd' => $page['description']]
             + ['k' => trim($page['nav'].' '.($page['keys'] ?? '')), 'x' => trim(getPlainText($page['lead']).' '.$text['intro'])] + (isset($page['rank']) ? ['r' => 1] : []);
         if ($page['kind'] !== 'home') array_push($parts, ...$text['parts']);
         foreach ($page['more'] as $part) $parts[] = ['p' => $nums[$slug]] + $part;
@@ -461,7 +556,7 @@ function setRobotsFile(array $site): void {
 function setSecurityFile(array $site): void {
     $lines = array_map(fn (string $item): string => 'Contact: '.$item, $site['report']);
     array_push($lines, 'Expires: '.gmdate('Y-m-d', strtotime('+1 year')).'T00:00:00Z', 'Policy: '.$site['base'].'/security-policy.html');
-    array_push($lines, 'Preferred-Languages: en', 'Canonical: '.$site['base'].'/.well-known/security.txt');
+    array_push($lines, 'Preferred-Languages: '.(DOC_LANG === 'en' ? 'en' : DOC_LANG.', en'), 'Canonical: '.$site['base'].'/.well-known/security.txt');
     if (!is_dir(DOC_OUT.'/.well-known')) mkdir(DOC_OUT.'/.well-known');
     file_put_contents(DOC_OUT.'/.well-known/security.txt', implode("\n", $lines)."\n");
 }
@@ -511,23 +606,29 @@ function checkPageMeta(array $list): array {
 # Build the whole site and report what it wrote and what it found wrong
 function setSiteBuild(): int {
     $site = require DOC_SRC.'/site.php';
-    $site += ['year' => date('Y'), 'boot' => getBootText()];
+    if (!isset($site['langs'][DOC_LANG])) throw new RuntimeException('The site has no language "'.DOC_LANG.'": site.php names '.implode(', ', array_keys($site['langs'])));
+    $site += ['year' => date('Y'), 'boot' => getBootText(), 'base' => $site['langs'][DOC_LANG]['base']];
+    foreach (['name', 'short', 'stage'] as $key) $site[$key] = getLangText($site[$key]);
+    if (DOC_LANG !== 'en') $site['edit'] = str_replace('/src/pages/', '/src/'.DOC_LANG.'/pages/', $site['edit']);
+    if (!is_dir(DOC_OUT)) mkdir(DOC_OUT);
+    setSharedFiles();
     $site['css'] = '/assets/site.css?v='.getFileHash(DOC_OUT.'/assets/site.css');
     $site['js'] = '/assets/site.js?v='.getFileHash(DOC_OUT.'/assets/site.js');
     $dates = getDateList();
     $list = getPageList($site, $dates);
+    $miss = checkUiList($list);
     foreach ($list as $slug => $page) {
         $fill = getTemplateFill($page['body'], $dates);
-        $head = getHeadList(getBodyHtml($page['body'], $list, $site));
+        $head = getHeadList(getBodyHtml(getUiBody($page['body'], $slug), $list, $site), getHeadIds($page['file']));
         $text = getPlainText($head['body']);
         $page['body'] = getTableHtml($head['body'], $page['title']);
         $page['toc'] = $page['kind'] === 'doc' && count($head['toc']) > 1 ? $head['toc'] : [];
         $page['head'] ??= $page['title'].' · '.$site['short'];
         $page['lead'] ??= '';
-        $page['band'] ??= $page['group'];
+        $page['band'] ??= $page['area'];
         $page['canonical'] = $page['kind'] === 'lost' ? '' : $site['base'].$page['url'];
         $page['nav'] = $page['nav'] ?: $page['title'];
-        $page['words'] = str_word_count($text);
+        $page['words'] = DOC_LANG === 'en' ? str_word_count($text) : (int)preg_match_all('#[\pL\pN]+#u', $text);
         $page['fill'] = $fill['tags'];
         $page['more'] = $fill['parts'];
         $page['time'] = max($page['time'], $fill['time']);
@@ -542,12 +643,13 @@ function setSiteBuild(): int {
         $at = array_search($slug, $flow, true);
         $prev = $at !== false && $at > 0 ? $list[$flow[$at - 1]] : [];
         $next = $at !== false && $at < count($flow) - 1 ? $list[$flow[$at + 1]] : [];
-        $page['prev'] = $page['kind'] === 'doc' && $prev !== [] ? getCardHtml($prev['url'], '', '', 'Previous page', $list, 'prev') : '';
-        $page['next'] = $page['kind'] === 'doc' && $next !== [] ? getCardHtml($next['url'], '', '', 'Next page', $list, 'next') : '';
+        $page['prev'] = $page['kind'] === 'doc' && $prev !== [] ? getCardHtml($prev['url'], '', '', getLangText('Previous page'), $list, 'prev') : '';
+        $page['next'] = $page['kind'] === 'doc' && $next !== [] ? getCardHtml($next['url'], '', '', getLangText('Next page'), $list, 'next') : '';
         $page['crumbs'] = getCrumbList($site, $list, $page);
         $page['nav'] = getNavList($site, $list, $slug);
-        $read = max(1, (int)round($page['words'] / DOC_PACE)).' min read';
-        $page['pills'] = $page['kind'] === 'doc' && $page['robots'] === '' ? [$page['group'], $read, 'Updated '.date('j M Y', $page['time'])] : [];
+        $read = sprintf(getLangText('%d min read'), max(1, (int)round($page['words'] / DOC_PACE)));
+        $last = sprintf(getLangText('Updated %s'), date(getLangText('j M Y'), $page['time']));
+        $page['pills'] = $page['kind'] === 'doc' && $page['robots'] === '' ? [$page['area'], $read, $last] : [];
         $page['edit'] = $page['kind'] === 'doc' && $page['robots'] === '' ? $site['edit'].$slug.'.html' : '';
         $page['ld'] = getJsonData($site, $page);
         $page['body'] = strtr($page['body'], $page['fill']);
@@ -562,7 +664,7 @@ function setSiteBuild(): int {
     setRobotsFile($site);
     setSecurityFile($site);
     deleteStaleFiles($list);
-    $errs = array_merge(checkLinkList($list, $pages), checkPageMeta($list));
+    $errs = array_merge($miss, checkLinkList($list, $pages), checkPageMeta($list));
     foreach ($errs as $line) fwrite(STDERR, 'WARN '.$line."\n");
     echo count($pages).' pages written to '.DOC_OUT.', '.count($errs).' warnings'."\n";
     return $errs === [] ? 0 : 1;

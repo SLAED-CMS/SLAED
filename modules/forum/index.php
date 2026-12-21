@@ -24,7 +24,7 @@ function forumIcon(string $href, string $title, string $state, string $label = '
 function getForumSectionRow(array $val, string $mod, string $ulast): string {
     global $conf, $tpl;
     $open = (bool)$val[5];
-    $canmod = is_moder($conf['name']);
+    $canmod = is_moder($conf['name']) || is_acess((string)($val[16] ?? ''));
     $href = getSeoUrl(['name' => $mod, 'cat' => $val[0]]);
     $tlink = ($open || $canmod) ? $tpl->getHtmlFrag('link', ['href' => $href, 'title' => $val[2] ?: $val[1], 'label' => $val[1]])
         : htmlspecialchars($val[1], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -239,7 +239,7 @@ function forum(): void {
                         $lpars['locale'] = $locale;
                     }
                     $listnum = getPageRows($conf['forum'], 'listnum');
-                    $ordern = (is_moder($conf['name'])) ? "WHERE s.pid = '0'" : "WHERE s.pid = '0' AND s.time <= NOW() AND s.status != '0'";
+                    $ordern = $ismod ? "WHERE s.pid = '0'" : "WHERE s.pid = '0' AND s.time <= NOW() AND s.status != '0'";
                     $num = getVar('req', 'page', 'num') ?: 1;
                     $offset = (int)(($num - 1) * $listnum);
                     $query = $db->getSqlQuery(
@@ -266,7 +266,6 @@ function forum(): void {
                     $topicList = '';
                     $moder = '';
                     if ($db->getSqlRowCount($query) > 0) {
-                        $canmod = is_moder($conf['name']);
                         $pop = (int)$conf['forum']['pop'];
                         $slabels = [
                             'is_topic_moderated' => _TOPICM,
@@ -318,9 +317,9 @@ function forum(): void {
                             $lpath
                         ] = $db->getSqlRow($query)) {
                             $thref = getSeoUrl(['name' => $conf['name'], 'op' => 'view', 'id' => $id, 'route' => $tpath]);
-                            $state = getForumTopicState((int)$status, $time, $ltime, (int)$comments, $pop, $ulast, $canmod);
+                            $state = getForumTopicState((int)$status, $time, $ltime, (int)$comments, $pop, $ulast, $ismod);
                             $view = $state !== '' ? 1 : 0;
-                            $canlink = !($status == 1 && !$canmod);
+                            $canlink = !($status == 1 && !$ismod);
                             $slabel = $slabels[$state] ?? '';
                             $badge = $state ? $tpl->getHtmlFrag('inline-badge', ['title_text' => $slabel, 'label' => '', $state => true]) : '';
                             $tlink = $canlink ? $tpl->getHtmlFrag('link', ['href' => $thref, 'title' => $title, 'label_html' => $badge, 'label' => $title])
@@ -359,7 +358,7 @@ function forum(): void {
                         if ((int)$num > 1) setError(404);
                         $cont .= $tpl->getHtmlFrag('empty', []);
                     }
-                    $order = (is_moder($conf['name'])) ? "pid = '0' AND cid = '".$catid."'" : "pid = '0' AND cid = '".$catid."' AND time <= NOW() AND status != '0'";
+                    $order = $ismod ? "pid = '0' AND cid = '".$catid."'" : "pid = '0' AND cid = '".$catid."' AND time <= NOW() AND status != '0'";
                     $pnum = getTplPager([
                         'limit'     => $listnum,
                         'maxpg'     => getPageSpan($conf['forum']),
@@ -426,9 +425,15 @@ function view(): void {
     $users = [];
     $topic = getVar('req', 'id', 'num');
     $last = (filter_input(INPUT_GET, 'last', FILTER_DEFAULT) !== null) ? 1 : 0;
-    $ordern = (is_moder($conf['name'])) ? 'WHERE (id = :id1 OR pid = :id2)' : "WHERE (id = :id1 OR pid = :id2) AND time <= NOW() AND status != '0'";
     $opars = ['id1' => $topic, 'id2' => $topic];
-    [$numfor, $tstatus] = $db->getSqlRow($db->getSqlQuery('SELECT COUNT(id), MAX(CASE WHEN pid = 0 THEN status END) FROM '.PREFIX_DB.'_forum '.$ordern, $opars));
+    $open = "s.time <= NOW() AND s.status != '0'";
+    $sql = 'SELECT COUNT(s.id), SUM('.$open.'), MAX(CASE WHEN s.pid = 0 THEN s.status END), MAX(CASE WHEN s.pid = 0 AND '.$open.' THEN s.status END),'
+        .' MAX(CASE WHEN s.id = :id3 THEN c.pmod END)'
+        .' FROM '.PREFIX_DB.'_forum AS s LEFT JOIN '.PREFIX_DB.'_categories AS c ON (s.cid=c.id) WHERE (s.id = :id1 OR s.pid = :id2)';
+    [$nall, $nopen, $sall, $sopen, $pmod] = $db->getSqlRow($db->getSqlQuery($sql, $opars + ['id3' => $topic]));
+    $ismod = is_acess((string)$pmod);
+    $numfor = $ismod ? $nall : intval($nopen);
+    $tstatus = $ismod ? $sall : $sopen;
     if ($topic && $numfor > 0) {
         $fornum = getPageRows($conf['forum']);
         $numpages = max(1, (int)ceil($numfor / $fornum));
@@ -445,7 +450,7 @@ function view(): void {
             if ($numfor > $offset) $pos -= $offset;
         }
         $word = getVar('req', 'word', 'word');
-        $orderw = (is_moder($conf['name'])) ? 'WHERE (s.id = :id1 OR s.pid = :id2)' : "WHERE (s.id = :id1 OR s.pid = :id2) AND s.time <= NOW() AND s.status != '0'";
+        $orderw = $ismod ? 'WHERE (s.id = :id1 OR s.pid = :id2)' : "WHERE (s.id = :id1 OR s.pid = :id2) AND s.time <= NOW() AND s.status != '0'";
         $query = $db->getSqlQuery(
             'SELECT s.id, s.pid, s.cid, s.uid, s.name, s.title, s.time, s.body, s.field, s.comments, s.counter, s.score, s.ratings, s.ip, s.euid, s.eip, s.etime, s.status,'
                 .' c.title, c.pread, c.ppost, c.preply, c.pedit, c.pdelete, c.pmod, r.path FROM '.PREFIX_DB.'_forum AS s LEFT JOIN '.PREFIX_DB.'_categories AS c ON (s.cid=c.id)'
@@ -544,7 +549,6 @@ function view(): void {
         $isreply = is_acess((string)($rows[0][21] ?? ''));
         $isedit = is_acess((string)($rows[0][22] ?? ''));
         $isdelete = is_acess((string)($rows[0][23] ?? ''));
-        $ismod = is_acess((string)($rows[0][24] ?? ''));
         if (!$ismod) {
             if (!$isread) setError(403);
             elseif ($tstatus <= 1) setError(404);
@@ -610,7 +614,7 @@ function view(): void {
                 ])
                 : $tpl->getHtmlFrag('inline-badge', ['title_text' => sprintf(_ACINFOT, _NOTCAN), 'is_account_button' => true, 'is_dimmed' => true,
                     'icon_name' => 'plus-lg', 'label' => _OPEN]);
-            $areply = (is_moder($conf['name']) || ($isreply && $tstatus))
+            $areply = ($isreply && ($ismod || $tstatus > 2))
                 ? $tpl->getHtmlFrag('link', [
                     'href' => getSeoUrl(['name' => $conf['name'], 'op' => 'add', 'cat' => $rows[0][2], 'pid' => $topic]),
                     'title' => _TOPICREPLY,
@@ -677,7 +681,7 @@ function view(): void {
                 $fields = getTplViewFieldRows(['field' => $val[8], 'mod' => $conf['name']]);
                 $sig = (!empty($sig)) ? $tpl->getHtmlFrag('block-content', ['is_signature' => true, 'content' => getUserSign((string)$sig, intval($uid))]) : '';
                 $uitems = [];
-                if (is_moder($conf['name']) || ($isreply && $tstatus && $conf['forum']['qreply'])) {
+                if ($isreply && ($ismod || $tstatus > 2) && $conf['forum']['qreply']) {
                     $uitems[] = ['href' => '#', 'title' => _PERSONAL, 'icon_name' => 'reply', 'link_attr' => getTplEditorInsertAttr('name', $avname)];
                 }
                 if ($conf['forum']['privat'] && $conf['privat']['act'] && !empty($nick)) {
@@ -690,7 +694,7 @@ function view(): void {
                 if ($conf['forum']['web'] && !empty($site)) {
                     $uitems[] = ['href' => $site, 'title' => _DOWNLLINK, 'icon_name' => 'globe', 'is_blank' => true];
                 }
-                if (is_moder($conf['name']) || ($isreply && $tstatus)) {
+                if ($isreply && ($ismod || $tstatus > 2)) {
                     $qhref = getSeoUrl(['name' => $conf['name'], 'op' => 'add', 'cat' => $fcat, 'pid' => $topic, 'qid' => $fid]);
                     $uitems[] = ['href' => $qhref, 'title' => _QREPLY, 'icon_name' => 'chat-quote'];
                 }
@@ -766,7 +770,7 @@ function view(): void {
             $foot = $tpl->getHtmlFrag('forum-topic-view', ['atopic' => $atopic, 'areply' => $areply, 'pager' => $pnum,
                 'moder_html' => $ismod ? getForumModerBar((int)$rows[0][2], (int)$topic) : '']);
             $cont .= $ismod ? getForumModerForm($foot) : $foot;
-            if (is_moder($conf['name']) || ($isreply && $tstatus)) $cont .= quickreply($topic, $rows[0][2], $rows[0][5]);
+            if ($isreply && ($ismod || $tstatus > 2)) $cont .= quickreply($topic, $rows[0][2], $rows[0][5]);
         }
         echo $cont;
     setFoot();
@@ -846,7 +850,10 @@ function move(): void {
                 ['cid' => $fcid, 'topic' => $topic, 'uid' => $fuid, 'status' => $fwas] = getForumPlace((int)$val);
                 if ((int)$val && $fcid === (int)$catid) {
                     if ($tmove[0] == 's') {
+                        [$pwas] = $db->getSqlRow($db->getSqlQuery('SELECT status FROM '.PREFIX_DB.'_forum WHERE id = :val', ['val' => $val]));
                         $db->getSqlQuery('UPDATE '.PREFIX_DB.'_forum SET status = :tmove WHERE id = :val', ['tmove' => $move, 'val' => $val]);
+                        if ($topic !== (int)$val && $move && !$pwas) addForumNotice((int)$val);
+                        if ($topic !== (int)$val && $fuid && $move && !$pwas) $pnt->addEvent('comment', 'forum.topic', 'post:'.(int)$val, $fuid, ['mid' => $topic]);
                         if ($topic === (int)$val && $fuid && $move && !$fwas) $pnt->addEvent('publish', 'forum.topic', 'topic:'.$topic, $fuid, ['mid' => $topic]);
                         setForumLast((int)$catid, (int)$val);
                     } elseif ($tmove[0] == 'd') {
@@ -932,7 +939,7 @@ function add(): void {
             $qid = $qrow ? $qid : 0;
             $id = ($qid) ? $qid : $pid;
             [$ftitle, $ftext, $status] = $db->getSqlRow($db->getSqlQuery('SELECT title, body, status FROM '.PREFIX_DB.'_forum WHERE id = :id', ['id' => $id]));
-            $form = $isreply && (is_moder($conf['name']) || $fstatus > 2);
+            $form = $isreply && ($ismod || $fstatus > 2);
         } else {
             $form = true;
         }
@@ -1071,6 +1078,24 @@ function pmoder(int|string $status, int $subh): string {
     return $tpl->getHtmlFrag('select', ['name_attr' => 'status', 'options' => $opts, 'select_attr' => 'title="'._CHECKOP.'"']);
 }
 
+# Mail the author of a topic about a reply the visitors can read: a reply stored open, or one a moderator opens after review; one letter an hour for a topic
+function addForumNotice(int $post): void {
+    global $db, $conf, $tpl, $mailer;
+    if (!$conf['forum']['addmail']) return;
+    $row = $db->getSqlRow($db->getSqlQuery('SELECT pid, uid, name, status FROM '.PREFIX_DB.'_forum WHERE id = :id', ['id' => $post]));
+    $pid = intval($row['pid'] ?? 0);
+    if (!$pid || !intval($row['status'])) return;
+    $sql = 'SELECT f.uid, u.email, u.fsmail FROM '.PREFIX_DB.'_forum AS f LEFT JOIN '.PREFIX_DB.'_users AS u ON (u.id = f.uid) WHERE f.id = :pid';
+    $top = $db->getSqlRow($db->getSqlQuery($sql, ['pid' => $pid]));
+    if (!$top || intval($top['uid']) === intval($row['uid']) || !$top['email'] || !$top['fsmail']) return;
+    if (CaptchaStore::increment('fm:'.$pid, 3600) > 1) return;
+    $route = (new Route($db))->getRouteList('topic', [$pid])[$pid] ?? null;
+    $url = getPublicUrl(['name' => 'forum', 'op' => 'view', 'id' => $pid, 'route' => $route]).'#'.$post;
+    $link = $tpl->getHtmlFrag('link', ['href' => $url, 'title' => $url, 'label' => $url]);
+    $body = getMailFrame(sprintf(_ADDMAILF, $row['name'], $link));
+    $mailer->addQueue(['kind' => 'forum', 'email' => $top['email'], 'title' => $conf['sitename'].' - '._FORUM, 'body' => $body, 'sender' => $conf['adminmail'], 'prio' => 3]);
+}
+
 # A named post or topic brings its own category and topic through getForumPlace(); a new post waits out the interval of its address and member, a topic mails its author hourly
 function send(): void {
     global $db, $user, $conf, $stop, $tpl, $mailer, $pnt;
@@ -1136,6 +1161,7 @@ function send(): void {
                         );
                         $fsrc = ($ftop ? 'topic:' : 'post:').$id;
                         if ($uid && $status && !$fwas) $pnt->addEvent($ftop ? 'publish' : 'comment', 'forum.topic', $fsrc, (int)$uid, ['mid' => (int)$fpid]);
+                        if (!$ftop && $status && !$fwas) addForumNotice((int)$id);
                     } else {
                         $db->getSqlQuery(
                             'UPDATE '.PREFIX_DB.'_forum SET title = :subject, time = :ftime, body = :body, field = :field, euid = :postid, eip = :ip, etime = NOW() WHERE id = :id',
@@ -1156,7 +1182,7 @@ function send(): void {
                     $postid = '';
                     $status = ($conf['forum']['anonpost'] == 1) ? (($pid) ? 1 : 3) : 0;
                 }
-                $insert = $pid ? ($isreply && (is_moder($conf['name']) || $fstatus > 2)) : $istopic;
+                $insert = $pid ? ($isreply && ($ismod || $fstatus > 2)) : $istopic;
                 if ($insert) {
                     $catids = catids($conf['name'], $catid);
                     $open = $db->setSqlBegin();
@@ -1189,20 +1215,7 @@ function send(): void {
                         );
                         addForumCount($pid);
                         $db->getSqlQuery('UPDATE '.PREFIX_DB.'_categories SET posts = posts+1, lpost = :pid WHERE id IN ('.$catids.')', ['pid' => $pid]);
-                        if ($conf['forum']['addmail']) {
-                            [$muid] = $db->getSqlRow($db->getSqlQuery('SELECT uid FROM '.PREFIX_DB.'_forum WHERE id = :pid', ['pid' => $pid]));
-                            if ($postid != $muid) {
-                                [$mail, $fsmail] = $db->getSqlRow($db->getSqlQuery('SELECT email, fsmail FROM '.PREFIX_DB.'_users WHERE id = :muid', ['muid' => $muid]));
-                                if ($mail && $fsmail && CaptchaStore::increment('fm:'.$pid, 3600) <= 1) {
-                                    $froute = (new Route($db))->getRouteList('topic', [$pid])[$pid] ?? null;
-                                    $finurl = getPublicUrl(['name' => 'forum', 'op' => 'view', 'id' => $pid, 'route' => $froute]).'#'.$lpid;
-                                    $link = $tpl->getHtmlFrag('link', ['href' => $finurl, 'title' => $finurl, 'label' => $finurl]);
-                                    $subject = $conf['sitename'].' - '._FORUM;
-                                    $message = getMailFrame(sprintf(_ADDMAILF, $postname, $link));
-                                    $mailer->addQueue(['kind' => 'forum', 'email' => $mail, 'title' => $subject, 'body' => $message, 'sender' => $conf['adminmail'], 'prio' => 3]);
-                                }
-                            }
-                        }
+                        addForumNotice((int)$lpid);
                         if ($postid && $status) $pnt->addEvent('comment', 'forum.topic', 'post:'.$lpid, (int)$postid, ['mid' => (int)$pid]);
                     } else {
                         if (strtotime($ltime) > time()) {

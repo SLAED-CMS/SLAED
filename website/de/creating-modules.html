@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS Modul erstellen: Dateien, Seite, Panel, Texte</title>
+<meta name="description" content="Ein Modul für SLAED CMS Schritt für Schritt schreiben: Ordner und Dateien, Seite der Website, Bereich im Panel, Einstellungen, Texte und Tabellen.">
+<link rel="canonical" href="https://slaed.de/creating-modules.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/creating-modules.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/creating-modules.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/creating-modules.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Module erstellen">
+<meta property="og:description" content="Ein Modul für SLAED CMS Schritt für Schritt schreiben: Ordner und Dateien, Seite der Website, Bereich im Panel, Einstellungen, Texte und Tabellen.">
+<meta property="og:url" content="https://slaed.de/creating-modules.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-code.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Entwickler">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Module erstellen","image":"https://slaed.de/assets/img/social-code.jpg","description":"Ein Modul für SLAED CMS Schritt für Schritt schreiben: Ordner und Dateien, Seite der Website, Bereich im Panel, Einstellungen, Texte und Tabellen.","url":"https://slaed.de/creating-modules.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Entwickler","item":"https://slaed.de/architecture.html"},{"@type":"ListItem","position":3,"name":"Module erstellen"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/creating-modules.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Entwickler</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html" aria-current="page">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/creating-modules.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li><a href="/architecture.html">Entwickler</a></li>
+            <li aria-current="page">Module erstellen</li>
+          </ol>
+        </nav>
+        <h1>Module erstellen</h1>
+        <p class="sl-lead">Ein Modul ist ein Ordner in modules/. Diese Seite baut Schritt für Schritt ein kleines Modul für Notizen, mit denselben Dateien und Aufrufen wie die mitgelieferten Module.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Entwickler</span></li>
+          <li><span class="sl-pill">10 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="12">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 12</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#the-files-of-a-module" data-part="1">Die Dateien eines Moduls</a>
+            </li>
+            <li><a href="#the-page-of-the-site" data-part="2">Die Seite der Website</a>
+              <ol>
+                <li><a href="#the-templates-of-the-page" data-part="2">Die Templates der Seite</a></li>
+              </ol>
+            </li>
+            <li><a href="#addresses" data-part="3">Adressen eines Moduls</a>
+            </li>
+            <li><a href="#texts-in-six-languages" data-part="4">Texte in sechs Sprachen</a>
+            </li>
+            <li><a href="#the-section-of-the-panel" data-part="5">Der Bereich im Panel</a>
+            </li>
+            <li><a href="#settings" data-part="6">Einstellungen</a>
+            </li>
+            <li><a href="#tables" data-part="7">Tabellen</a>
+            </li>
+            <li><a href="#optional-files" data-part="8">Optionale Dateien</a>
+              <ol>
+                <li><a href="#search" data-part="8">Suche</a></li>
+                <li><a href="#scheduler-jobs" data-part="8">Scheduler-Jobs</a></li>
+                <li><a href="#a-service-of-the-api" data-part="8">Ein Dienst der API</a></li>
+                <li><a href="#sections-of-the-site-builder" data-part="8">Abschnitte des Website-Baukastens</a></li>
+              </ol>
+            </li>
+            <li><a href="#what-the-core-gives-a-module" data-part="9">Was der Kern einem Modul bietet</a>
+              <ol>
+                <li><a href="#tell-the-administrators" data-part="9">Die Administratoren benachrichtigen</a></li>
+                <li><a href="#award-points" data-part="9">Punkte vergeben</a></li>
+              </ol>
+            </li>
+            <li><a href="#what-a-module-cannot-do" data-part="10">Was ein Modul nicht kann</a>
+            </li>
+            <li><a href="#install-and-test" data-part="11">Installieren und testen</a>
+            </li>
+            <li><a href="#rules-worth-keeping" data-part="12">Bewährte Regeln</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="the-files-of-a-module"><span>Die Dateien eines Moduls</span><a class="sl-anchor" href="#the-files-of-a-module" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Website erkennt ein Modul an seinem Ordner. Der Ordner braucht <code>index.php</code> oder <code>admin/index.php</code>, jede andere Datei ist optional.</p>
+<div class="sl-table" data-name="Die Dateien eines Moduls"><table>
+  <thead><tr><th>Datei</th><th>Aufgabe</th></tr></thead>
+  <tbody>
+    <tr><td><code>index.php</code></td><td>Die Seite der Website</td></tr>
+    <tr><td><code>lang/en.php</code> und die anderen Sprachen</td><td>Die Texte der Seite</td></tr>
+    <tr><td><code>admin/index.php</code></td><td>Der Bereich im Panel</td></tr>
+    <tr><td><code>admin/lang/en.php</code> und die anderen Sprachen</td><td>Die Texte des Bereichs</td></tr>
+    <tr><td><code>admin/info/en.md</code></td><td>Die Hilfe auf dem Reiter <span class="sl-ui"><span>Hilfe</span></span> des Bereichs</td></tr>
+    <tr><td><code>sql/table.sql</code>, <code>sql/update.sql</code></td><td>Die Tabellen und spätere Änderungen ihrer Struktur</td></tr>
+    <tr><td><code>search.php</code></td><td>Die Einträge für die Suche der Website</td></tr>
+    <tr><td><code>scheduler.php</code></td><td>Jobs des Schedulers</td></tr>
+    <tr><td><code>api.php</code></td><td>Ein Dienst der REST-API</td></tr>
+    <tr><td><code>sections/</code></td><td>Abschnitte für den Website-Baukasten</td></tr>
+  </tbody>
+</table></div>
+<p>Benennen Sie den Ordner mit 2 bis 20 kleinen lateinischen Buchstaben und Ziffern, beginnend mit einem Buchstaben, etwa <code>notes</code>. Der Name ist der Schlüssel <code>name</code> jeder Anfrage und der Anfang der Adresse des Moduls.</p>
+
+<h2 id="the-page-of-the-site"><span>Die Seite der Website</span><a class="sl-anchor" href="#the-page-of-the-site" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Kern bindet <code>modules/notes/index.php</code> ein, wenn eine Anfrage das Modul nennt. Die Datei läuft im globalen Gültigkeitsbereich, sie sieht also <code>$op</code> und die gemeinsamen Objekte.</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>&lt;?php
+if (!defined(&#039;MODULE_FILE&#039;)) {
+    header(&#039;Location: ../../index.php&#039;);
+    exit;
+}
+
+function notes(): void {
+    global $db, $tpl;
+    $id = getVar(&#039;get&#039;, &#039;id&#039;, &#039;num&#039;, 0);
+    if ($id) {
+        note($id);
+        return;
+    }
+    setHead([&#039;title&#039; =&gt; _NOTES, &#039;kind&#039; =&gt; &#039;collection&#039;]);
+    $rows = [];
+    $result = $db-&gt;getSqlQuery(&#039;SELECT id, title, time FROM &#039;.PREFIX_DB.&#039;_notes ORDER BY time DESC LIMIT 20&#039;);
+    while ([$nid, $title, $time] = $db-&gt;getSqlRow($result)) {
+        $rows[] = [&#039;url&#039; =&gt; getSeoUrl([&#039;name&#039; =&gt; &#039;notes&#039;, &#039;id&#039; =&gt; $nid]), &#039;title&#039; =&gt; $title, &#039;time&#039; =&gt; $time];
+    }
+    echo $tpl-&gt;getHtmlPart(&#039;notes&#039;, [&#039;title&#039; =&gt; _NOTES, &#039;rows&#039; =&gt; $rows]);
+    setFoot();
+}
+
+function note(int $id): void {
+    global $db, $tpl, $prs;
+    $row = $db-&gt;getSqlRow($db-&gt;getSqlQuery(&#039;SELECT title, body FROM &#039;.PREFIX_DB.&#039;_notes WHERE id = :id&#039;, [&#039;id&#039; =&gt; $id]));
+    if (!$row) setError(404);
+    setHead([&#039;title&#039; =&gt; $row[&#039;title&#039;], &#039;kind&#039; =&gt; &#039;article&#039;]);
+    echo $tpl-&gt;getHtmlPart(&#039;notes-view&#039;, [&#039;title&#039; =&gt; $row[&#039;title&#039;], &#039;body_html&#039; =&gt; $prs-&gt;filterContent($row[&#039;body&#039;], true, &#039;notes&#039;)]);
+    setFoot();
+}
+
+switch ($op) {
+    default: notes(); break;
+}</code></pre></div>
+<ul>
+  <li>Die Schutzabfrage verhindert einen direkten Aufruf der Datei.</li>
+  <li><code>switch ($op)</code> wählt die Funktion. Der Standardzweig ist die Startseite des Moduls.</li>
+  <li><code>setHead()</code> nimmt den Titel und die Art der Seite und baut daraus den Kopf und die Meta-Tags für Suchmaschinen. <code>setFoot()</code> schließt die Seite ab. <a href="/page-rendering.html">Seitenaufbau</a> zeigt, was der Kern um den Inhalt herum ergänzt.</li>
+  <li><code>setError(404)</code> antwortet mit der Fehlerseite 404 der Website und bricht ab.</li>
+</ul>
+<p>Einen Text, den Benutzer schreiben, gibt der Parser mit <code>safe</code> auf <code>true</code> aus. Die Schlüssel von <code>setHead()</code> und des Parsers stehen unter <a href="/core-functions.html">Kernfunktionen</a>.</p>
+
+<h3 id="the-templates-of-the-page"><span>Die Templates der Seite</span><a class="sl-anchor" href="#the-templates-of-the-page" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>PHP übergibt Daten, und das Theme schreibt das HTML. Die beiden Templates des Beispiels liegen im Theme der Website: <code>public/templates/aurora/partials/notes.html</code> und <code>partials/notes-view.html</code>.</p>
+<div class="sl-code"><div class="sl-code-bar"><span>html</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>&lt;h1 class=&quot;sl-title&quot;&gt;{{ title }}&lt;/h1&gt;
+{% if rows %}
+&lt;ul class=&quot;sl-list&quot;&gt;
+  {% for row in rows %}
+  &lt;li&gt;&lt;a href=&quot;{{ row.url }}&quot;&gt;{{ row.title }}&lt;/a&gt;&lt;/li&gt;
+  {% endfor %}
+&lt;/ul&gt;
+{% else %}
+{% include &#039;fragments/empty.html&#039; %}
+{% endif %}</code></pre></div>
+<p>Ein Theme sucht Templates nur im eigenen Ordner, nie im Ordner eines Moduls. Liefern Sie sie deshalb so mit:</p>
+<ul>
+  <li>Kopieren Sie die Templates der Seite in <code>partials/</code> jedes Themes der Website. Ist <span class="sl-ui"><span>Wechsel des Themas erlauben?</span></span> unter <a href="/users.html#registration-sign-in-and-profile">Benutzer</a> eingeschaltet, kann ein Benutzer jedes davon wählen.</li>
+  <li>Kopieren Sie die Templates des Bereichs im Panel nach <code>public/templates/admin/</code>.</li>
+  <li>Beginnen Sie ihre Namen mit dem Namen des Moduls, wie in <code>notes-view.html</code>, oder legen Sie sie in einen Ordner wie <code>partials/notes/</code>. Dann kollidieren sie nicht mit den Dateien einer Version.</li>
+</ul>
+<p>Ein Update ändert nur die Dateien, die eine Version mitliefert, diese Templates bleiben also erhalten. Fehlt einem Theme eines davon, gibt es an dieser Stelle nichts aus und schreibt den Fehler in <code>error_php.log</code>. Ist <span class="sl-ui"><span>Entwicklermodus?</span></span> eingeschaltet, nennt die Seite stattdessen die fehlende Datei. Prüfen Sie mit <code>$tpl-&gt;checkTemplateFile('partials', 'notes')</code>, wenn das Modul mit jedem Theme funktionieren muss. Die Syntax steht unter <a href="/templates.html">Templates</a>.</p>
+
+<h2 id="addresses"><span>Adressen eines Moduls</span><a class="sl-anchor" href="#addresses" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die lesbaren Operationen, etwa <code>/forum/add</code>, sind eine Liste des Kerns, und diese enthält nur die mitgelieferten Module. Ein eigenes Modul arbeitet mit diesen Adressen:</p>
+<div class="sl-table" data-name="Adressen eines Moduls"><table>
+  <thead><tr><th>Seite</th><th>Adresse</th><th>Erzeugen mit</th></tr></thead>
+  <tbody>
+    <tr><td>Die Startseite des Moduls</td><td><code>/notes</code></td><td><code>getSeoUrl(['name' =&gt; 'notes'])</code></td></tr>
+    <tr><td>Ein Eintrag</td><td><code>/notes?id=5</code></td><td><code>getSeoUrl(['name' =&gt; 'notes', 'id' =&gt; 5])</code></td></tr>
+    <tr><td>Eine andere Operation</td><td><code>/index.php?name=notes&amp;op=edit</code></td><td><code>HOME_PATH.'index.php?name=notes&amp;op=edit'</code></td></tr>
+  </tbody>
+</table></div>
+<p>Eine Operation im Pfad, etwa <code>/notes/edit</code>, antwortet mit 404. Ein Formular sendet an die Startseite des Moduls und schickt <code>op</code> im Inhalt der Anfrage mit, aus dem Wert seiner Schaltfläche.</p>
+<ul>
+  <li><code>getSeoUrl()</code> mit <code>op</code> baut die Pfadform, bauen Sie die Adresse einer Operation daher von Hand, wie in der Tabelle.</li>
+  <li>Die kanonische Adresse einer Operationsseite wird genauso gebaut und führt zu 404. Geben Sie einer solchen Seite <code>robots</code> oder <code>canon</code> von <a href="/core-functions.html#keys-of-sethead">setHead()</a>.</li>
+  <li>Eine Seitenzahl hinter der letzten Seite antwortet mit 404. Zeichnen Sie die Seitennavigation einer Liste mit <a href="/template-api.html#the-pager"><code>getTplPager()</code></a>, sonst antwortet auch die zweite Seite mit 404.</li>
+</ul>
+
+<h2 id="texts-in-six-languages"><span>Texte in sechs Sprachen</span><a class="sl-anchor" href="#texts-in-six-languages" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Eine Sprachdatei definiert Konstanten. Die Seite lädt <code>lang/&lt;code&gt;.php</code> des Moduls, das Panel lädt <code>admin/lang/&lt;code&gt;.php</code>.</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>&lt;?php
+define(&#039;_NOTES&#039;, &#039;Notes&#039;);
+define(&#039;_NOTES_SHOW&#039;, &#039;Show the notes to guests?&#039;);</code></pre></div>
+<ul>
+  <li>Eine Konstante beginnt mit <code>_</code> und wird in Großbuchstaben geschrieben. Halten Sie sie bei höchstens 18 Zeichen.</li>
+  <li>Die Konstanten eines Moduls beginnen mit seinem Namen, etwa <code>_NOTES_</code>. Wörter wie <code>_YES</code>, <code>_NO</code> und <code>_SAVE</code> gibt es schon im Kern: Verwenden Sie diese.</li>
+  <li>Ein Template gibt eine Konstante mit bis zu 12 Zeichen aus, etwa <code>{{ _NOTES }}</code>.</li>
+  <li>Der Betreiber einer Website kann jeden Text im <a href="/language-editor.html">Spracheditor</a> ändern.</li>
+  <li>Das Menü benennt ein neues Modul mit der Konstante <code>_</code> plus seinem Ordnernamen in Großbuchstaben, hier <code>_NOTES</code>. Definieren Sie sie sowohl in <code>lang/</code> als auch in <code>admin/lang/</code>.</li>
+</ul>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Alle sechs Sprachen mitliefern</p><p>Die Website liest eine Datei: die der Sprache des Besuchers oder, wenn diese Datei fehlt, die ihrer Standardsprache. Eine Konstante, die die Datei nicht definiert, bricht die Seite mit einem Fehler ab. Liefern Sie <code>de</code>, <code>en</code>, <code>fr</code>, <code>pl</code>, <code>ru</code> und <code>uk</code> mit.</p></div></div>
+
+<h2 id="the-section-of-the-panel"><span>Der Bereich im Panel</span><a class="sl-anchor" href="#the-section-of-the-panel" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Das Panel bindet <code>modules/notes/admin/index.php</code> für einen Administrator mit vollem Zugriff oder mit Rechten für das Modul ein. Die Datei zeichnet ihre Reiter, Listen und Formulare mit den Bausteinen des Panels. <a href="/admin-api.html#a-small-section">Ein kleiner Bereich</a> mit einer Einstellung, ihrem Speichern und ihrer Hilfe steht kopierfertig unter Admin-API.</p>
+<p>Das Menü des Moduls im Panel bietet <span class="sl-ui"><span>Hilfe</span></span> an, das <code>op=info</code> öffnet. <span class="sl-ui"><span>Einstellungen</span></span> bietet es nur an, wenn <code>config/notes.php</code> existiert und der Bereich die Operation <code>config</code> hat.</p>
+
+<h2 id="settings"><span>Einstellungen</span><a class="sl-anchor" href="#settings" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p><code>setConfigFile('notes.php', $data)</code> schreibt <code>config/notes.php</code> und baut den Cache der Einstellungen neu auf. Das Modul liest sie als <code>$conf['notes']</code>.</p>
+<ul>
+  <li>Jeder Wert wird als String gespeichert, lesen Sie Zahlen daher über <code>intval()</code>.</li>
+  <li>Der Aufruf ersetzt das ganze Array der Datei. Übergeben Sie jeden Schlüssel, oder übergeben Sie das aktuelle Array als drittes Argument, um nicht gesendete Schlüssel zu behalten: <code>setConfigFile('notes.php', $data, $conf['notes'] ?? [])</code>.</li>
+  <li>Lesen Sie eine Einstellung mit Standardwert, etwa <code>$conf['notes']['show'] ?? '1'</code>. Eine Website, die das Formular noch nicht gespeichert hat, hat keine Datei.</li>
+</ul>
+
+<h2 id="tables"><span>Tabellen</span><a class="sl-anchor" href="#tables" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Die Tabellen eines Moduls legt der Bereich <a href="/modules.html#tables-of-a-module">Module</a> aus <code>sql/table.sql</code> an. Das Panel prüft die erste Tabelle der Datei. Solange sie fehlt, zeigt der Bereich des Moduls nur einen Hinweis, die Tabellen zu installieren.</p>
+<div class="sl-code"><div class="sl-code-bar"><span>sql</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>CREATE TABLE `{prefix}_notes` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `title` VARCHAR(255) NOT NULL DEFAULT &#039;&#039;,
+  `body` MEDIUMTEXT NOT NULL,
+  `time` DATETIME NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `time` (`time`)
+) ENGINE={engine} DEFAULT CHARSET={charset} COLLATE={collate};</code></pre></div>
+<p>Die Website ersetzt <code>{prefix}</code>, <code>{engine}</code>, <code>{charset}</code> und <code>{collate}</code> durch die Werte ihrer Datenbank. In PHP lautet der Name der Tabelle <code>PREFIX_DB.'_notes'</code>. Eine spätere Änderung der Struktur kommt in <code>sql/update.sql</code>.</p>
+
+<h2 id="optional-files"><span>Optionale Dateien</span><a class="sl-anchor" href="#optional-files" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<h3 id="search"><span>Suche</span><a class="sl-anchor" href="#search" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p><code>search.php</code> gibt eine Funktion zurück, die die Einträge des Moduls findet. Siehe <a href="/site-search.html#make-a-module-searchable">Ein Modul durchsuchbar machen</a>.</p>
+<h3 id="scheduler-jobs"><span>Scheduler-Jobs</span><a class="sl-anchor" href="#scheduler-jobs" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p><code>scheduler.php</code> deklariert Jobs und ihren Code. Der Kern führt sie nur aus, solange das Modul eingeschaltet ist.</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>&lt;?php
+if (!defined(&#039;FUNC_FILE&#039;)) die(&#039;Illegal file access&#039;);
+
+return [
+    &#039;notesclean&#039; =&gt; [&#039;title&#039; =&gt; &#039;Old notes&#039;, &#039;schedule&#039; =&gt; &#039;30 3 * * *&#039;, &#039;priority&#039; =&gt; &#039;30&#039;, &#039;lock_timeout&#039; =&gt; &#039;300&#039;,
+        &#039;run&#039; =&gt; static function (): array {
+            global $db;
+            $db-&gt;getSqlQuery(&#039;DELETE FROM &#039;.PREFIX_DB.&#039;_notes WHERE time &lt; NOW() - INTERVAL 1 YEAR&#039;);
+            return [&#039;status&#039; =&gt; &#039;success&#039;, &#039;message&#039; =&gt; &#039;Old notes removed&#039;];
+        }],
+];</code></pre></div>
+<p>Die Namen der Jobs gelten für die ganze Website. Beginnen Sie sie mit dem Namen des Moduls, wie in <code>notesclean</code>. Ein Job mit dem Namen eines Jobs des Kerns, etwa <code>backup</code> oder <code>sitemap</code>, läuft nie.</p>
+<p>Ein Job gibt <code>status</code> zurück, <code>success</code> oder <code>failed</code>, und eine kurze <code>message</code> für die Liste des Schedulers. Der Scheduler führt nur die Jobs seiner Liste aus, das Modul fügt seine Zeile daher einmal hinzu, etwa beim Speichern seiner Einstellungen:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>$data = $conf[&#039;scheduler&#039;];
+if (!isset($data[&#039;jobs&#039;][&#039;notesclean&#039;])) {
+    $data[&#039;jobs&#039;][&#039;notesclean&#039;] = getSchedulerJob(&#039;notesclean&#039;, [&#039;title&#039; =&gt; &#039;Old notes&#039;, &#039;schedule&#039; =&gt; &#039;30 3 * * *&#039;,
+        &#039;priority&#039; =&gt; &#039;30&#039;, &#039;lock_timeout&#039; =&gt; &#039;300&#039;, &#039;active&#039; =&gt; &#039;1&#039;, &#039;manual&#039; =&gt; &#039;1&#039;, &#039;settings&#039; =&gt; []]);
+    ksort($data[&#039;jobs&#039;]);
+    setConfigFile(&#039;scheduler.php&#039;, $data);
+}</code></pre></div>
+<h3 id="a-service-of-the-api"><span>Ein Dienst der API</span><a class="sl-anchor" href="#a-service-of-the-api" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p><code>api.php</code> deklariert Aktionen der REST-API. Siehe <a href="/rest-api.html">REST-API</a>.</p>
+<h3 id="sections-of-the-site-builder"><span>Abschnitte des Website-Baukastens</span><a class="sl-anchor" href="#sections-of-the-site-builder" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p><code>sections/&lt;type&gt;.json</code> beschreibt einen Abschnitt, und <code>sections/&lt;type&gt;.html</code> zeichnet ihn, wenn das Theme kein eigenes Template hat. <code>sections/&lt;type&gt;.php</code> kann eine Funktion zurückgeben, die dem Template seine Daten liefert. Siehe <a href="/builder-sections.html">Abschnitte des Baukastens</a>.</p>
+
+<h2 id="what-the-core-gives-a-module"><span>Was der Kern einem Modul bietet</span><a class="sl-anchor" href="#what-the-core-gives-a-module" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Ein eigenes Modul nutzt die Dienste der mitgelieferten Module. Übergeben Sie den Namen des Moduls, wo ein Aufruf einen Geltungsbereich verlangt.</p>
+<div class="sl-table" data-name="Was der Kern einem Modul bietet"><table>
+  <thead><tr><th>Bedarf</th><th>Aufruf</th><th>Details</th></tr></thead>
+  <tbody>
+    <tr><td>Ein Formular, das Daten ändert</td><td><code>getSiteToken('notes')</code>, <code>checkSitePost('notes')</code></td><td><a href="/security-api.html#tokens-of-forms">Formular-Tokens</a></td></tr>
+    <tr><td>Ein Captcha für Gäste</td><td><code>getCaptcha('notes')</code>, <code>checkCaptcha('notes')</code></td><td><a href="/security-api.html#the-captcha">Das Captcha</a></td></tr>
+    <tr><td>Die Rechte eines Moderators</td><td><code>is_moder('notes')</code></td><td><a href="/security-api.html#rights">Rechte</a></td></tr>
+    <tr><td>Bearbeiten und Löschen an einer Zeile</td><td><code>getTplEditMenu()</code></td><td><a href="/template-api.html#shared-pieces">Gemeinsame Bausteine</a></td></tr>
+    <tr><td>Eine E-Mail</td><td><code class="sl-name">$mailer-&gt;addQueue()</code></td><td><a href="/core-functions.html#mail">E-Mail</a></td></tr>
+    <tr><td>Eine E-Mail an die Administratoren</td><td><code>addAdminMail()</code></td><td><a href="#tell-the-administrators">Unten</a></td></tr>
+    <tr><td>Punkte für eine Aktion</td><td><code class="sl-name">$pnt-&gt;addEvent()</code></td><td><a href="#award-points">Unten</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="tell-the-administrators"><span>Die Administratoren benachrichtigen</span><a class="sl-anchor" href="#tell-the-administrators" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>addAdminMail(true, &#039;notes&#039;, $name, _NOTES);</code></pre></div>
+<p>Die E-Mail nennt den Autor und meldet, dass im Modul Notes ein neuer Beitrag erschienen ist. Sie geht an jeden Administrator, bei dem <span class="sl-ui"><span>E-Mails und Benachrichtigungen erhalten?</span></span> eingeschaltet ist.</p>
+<p>Ein Administrator mit vollem Zugriff erhält sie immer, jeder andere nur mit Rechten für das Modul. Das erste Argument entscheidet, ob die E-Mail überhaupt verschickt wird, übergeben Sie dort also eine Einstellung des Moduls.</p>
+
+<h3 id="award-points"><span>Punkte vergeben</span><a class="sl-anchor" href="#award-points" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>global $pnt;
+$pnt-&gt;addEvent(&#039;publish&#039;, &#039;notes&#039;, &#039;note:&#039;.$nid, $uid);</code></pre></div>
+<ul>
+  <li>Das erste Argument ist eine Aktion des Reiters <a href="/user-groups.html#points">Punkte</a>. Die Schlüssel folgen seiner Liste: <code>publish</code>, <code>comment</code>, <code>view</code>, <code>download</code>, <code>visit</code>, <code>poll</code>, <code>favorite</code>, <code>message</code>, <code>recommend</code>, <code>register</code>, <code>login</code>, <code>report</code>, <code>moderate</code>.</li>
+  <li>Der Reiter legt die Punktzahl, den Zeitraum und das Limit fest. Ein Modul kann keine eigene Aktion hinzufügen.</li>
+  <li>Der Geltungsbereich <code>notes</code> und die Quelle <code>note:5</code> benennen das Ereignis im Journal. Dasselbe Ereignis eines Benutzers bringt nur einmal Punkte.</li>
+  <li><code>$uid</code> ist die ID eines angemeldeten Benutzers. Gäste erhalten nichts.</li>
+</ul>
+<p>Nehmen Sie die Punkte zurück, wenn der Eintrag gelöscht wird:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>$rid = $pnt-&gt;getEventId(&#039;publish&#039;, &#039;notes&#039;, &#039;note:&#039;.$nid, $uid);
+$done = $rid !== false &amp;&amp; (!$rid || $pnt-&gt;addEvent(&#039;publish&#039;, &#039;notes&#039;, &#039;reverse:&#039;.$rid, $uid, [&#039;rid&#039; =&gt; $rid]));</code></pre></div>
+<p><code>getEventId()</code> funktioniert nur innerhalb einer offenen Transaktion. Führen Sie beide Aufrufe in der Transaktion des Löschens aus, und rollen Sie sie zurück, wenn <code>$done</code> gleich <code>false</code> ist. Siehe <a href="/database-api.html#transactions">Transaktionen</a>.</p>
+
+<h2 id="what-a-module-cannot-do"><span>Was ein Modul nicht kann</span><a class="sl-anchor" href="#what-a-module-cannot-do" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Kern hat keine Hooks oder Events. Ein Modul erreicht die Website nur über seine eigenen Dateien, und manche Teile des Kerns sind geschlossene Listen.</p>
+<div class="sl-table" data-name="Was ein Modul nicht kann"><table>
+  <thead><tr><th>Grenze</th><th>Ausweg</th></tr></thead>
+  <tbody>
+    <tr><td>Es kann die Seiten des Kerns oder anderer Module nicht ändern.</td><td>Zeigen Sie seinen Inhalt an anderer Stelle mit einem Block oder einem <a href="#sections-of-the-site-builder">Abschnitt des Website-Baukastens</a>.</td></tr>
+    <tr><td>Der Schlüssel <code>go</code> nimmt keinen Wert eines Moduls an.</td><td>Antworten Sie über eine Operation des Moduls. Geben Sie dort das Fragment oder das XML aus, ohne <code>setHead()</code> und <code>setFoot()</code>.</td></tr>
+    <tr><td>Keine lesbaren Operationen wie <code>/notes/edit</code>.</td><td>Verwenden Sie <code>op</code> im Query-String: <a href="#addresses">Adressen eines Moduls</a>.</td></tr>
+    <tr><td>Keine Kommentare, Bewertungen, Favoriten, Umfragen oder Kategorien. Sie funktionieren mit Inhaltstypen und einigen mitgelieferten Modulen.</td><td>Legen Sie die Einträge stattdessen in einem Inhaltstyp ab: <a href="/content-types.html">Inhaltstypen</a>.</td></tr>
+    <tr><td>Kein RSS-Feed. Die Feeds der Website kommen aus Inhaltstypen.</td><td>Geben Sie das XML über eine Operation des Moduls aus. Tragen Sie seine Adresse als <span class="sl-ui"><span>Standardkanal</span></span> in <a href="/rss.html#channels-in-the-list">RSS-Kanäle</a> ein.</td></tr>
+    <tr><td>Nur seine Startseite kommt in <code>sitemap.xml</code>, solange das Modul allen Besuchern offensteht und in <a href="/sitemap.html#what-goes-into-the-map">Sitemap</a> ausgewählt ist.</td><td>Ein Inhaltstyp trägt jeden Beitrag in die Sitemap ein.</td></tr>
+    <tr><td>Die Website lädt Blöcke nur aus <code>blocks/</code>.</td><td>Liefern Sie den Block als Datei in <code>blocks/</code> mit. Er darf Code aus dem Ordner des Moduls einbinden.</td></tr>
+    <tr><td>Ein Theme liest Templates nur aus seinem eigenen Ordner.</td><td>Kopieren Sie sie in jedes Theme: <a href="#the-templates-of-the-page">Die Templates der Seite</a>.</td></tr>
+    <tr><td>Keine eigenen Aktionen für Punkte.</td><td>Verwenden Sie eine der dreizehn Aktionen: <a href="#award-points">Punkte vergeben</a>.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="install-and-test"><span>Installieren und testen</span><a class="sl-anchor" href="#install-and-test" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<ol class="sl-steps">
+  <li><p>Kopieren Sie den Ordner auf dem Server nach <code>modules/</code>.</p></li>
+  <li><p>Öffnen Sie <span class="sl-ui"><span>Module</span></span> im Panel. Die Liste meldet das neue Modul, ausgeschaltet.</p></li>
+  <li><p>Legen Sie die Tabellen mit <span class="sl-ui"><span>Datenbanktabellen installieren</span></span> im Menü <b>…</b> des Moduls an.</p></li>
+  <li><p>Schalten Sie das Modul ein und öffnen Sie <code>/notes</code>.</p></li>
+</ol>
+
+<h2 id="rules-worth-keeping"><span>Bewährte Regeln</span><a class="sl-anchor" href="#rules-worth-keeping" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li>Lesen Sie Eingaben nur über <code>getVar()</code>. Siehe <a href="/security-api.html">Sicherheits-API</a>.</li>
+  <li>Jedes Formular, das Daten ändert, trägt ein Token und prüft es beim Eingang.</li>
+  <li>Setzen Sie Werte in SQL nur als Platzhalter ein. Siehe <a href="/database-api.html">Datenbank-API</a>.</li>
+  <li>Halten Sie das HTML im Theme. PHP übergibt die Daten. Siehe <a href="/template-api.html">Template-API</a>.</li>
+  <li>Bauen Sie Links mit <code>getSeoUrl()</code>. Nur die Adresse einer Operation wird von Hand geschrieben: siehe <a href="#addresses">Adressen eines Moduls</a>.</li>
+</ul>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/performance.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-speedometer2"></use></svg></span><span class="sl-card-title">Performance</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/admin-api.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-stack"></use></svg></span><span class="sl-card-title">Admin-API</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/creating-modules.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

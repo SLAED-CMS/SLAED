@@ -1,0 +1,90 @@
+<!--
+title: Erste Schritte nach der Installation
+nav: Erste Schritte
+head: Erste Schritte nach der Installation von SLAED CMS
+description: Nach der Installation von SLAED CMS: im Panel anmelden, die Website benennen, das Aussehen ändern, die erste Nachricht veröffentlichen, die Sicherheit prüfen.
+summary: Im Panel anmelden, die Website benennen, ihr Aussehen ändern, die erste Nachricht veröffentlichen und die Hintergrundjobs prüfen.
+lead: Die Website funktioniert direkt nach der Installation. Sie hat bereits Bereiche, Menüs und Beispielinhalte. Mit sechs kurzen Schritten machen Sie sie zu Ihrer eigenen.
+icon: signpost-split
+keys: nach der installation, adresse adminpanel, anmelden, login, name der website, zeitzone, logo, erste nachricht, beispielinhalte
+-->
+<h2>Im Panel anmelden</h2>
+<p>Der letzte Schritt des Installers zeigt die Adresse des Panels, zum Beispiel <code>https://example.com/k7m2q.php</code>. Der Installer hat der Datei <code>admin.php</code> einen zufälligen Namen gegeben. So kann niemand die Adresse erraten.</p>
+<note kind="warn" title="Setzen Sie jetzt ein Lesezeichen">Die Website enthält keinen Link zum Panel. Ohne die Adresse können Sie sich nicht anmelden.</note>
+<p>Öffnen Sie die Adresse und geben Sie <ui>Nickname</ui> und <ui>Password</ui> ein. Klicken Sie dann auf <ui>Sign in</ui>.</p>
+<p>Administratoren und Benutzer der Website haben getrennte Konten. Im Installer konnten Sie auch ein Konto auf der Website mit demselben Nickname und Passwort anlegen. Dann meldet Sie dieses Paar auch auf der Website an.</p>
+<h3>Adresse des Panels verloren?</h3>
+<p>Öffnen Sie den Ordner <code>public/</code> auf dem Server mit einem FTP-Programm oder dem Dateimanager Ihres Hostings. Das Panel ist die PHP-Datei neben <code>index.php</code>.</p>
+<p>Nach fünf Fehlversuchen mit einem Nickname sperrt das Panel die Anmeldung von Ihrer Adresse für 15 Minuten. Es meldet dann <ui>Too many failed attempts. Please try again in 15 minutes.</ui></p>
+
+<h2>Das Panel erkunden</h2>
+<p>Die Startseite des Panels zeigt den Zustand der Website und eine Karte für jeden Bereich. Innerhalb eines Bereichs steht dieselbe Liste im Menü links. Sie hat drei Gruppen:</p>
+<ul>
+  <li><ui>Administrator</ui> enthält die Systembereiche, etwa <ui>Preferences</ui>, <ui>Site builder</ui> und <ui>Security</ui>.</li>
+  <li><ui>Modules</ui> enthält die Module der Website, etwa das Forum und die Suche.</li>
+  <li><ui>Content types</ui> enthält die Bereiche der Website mit Beiträgen, etwa <ui>News</ui> und <ui>Files</ui>.</li>
+</ul>
+<p>Das Feld <ui>Find a section</ui> über dem Menü findet einen Bereich nach seinem Namen. <kbd>Strg</kbd> + <kbd>K</kbd> öffnet den <ui>Quick jump</ui> auf jedem Bildschirm des Panels.</p>
+<note kind="tip" title="Kommen Sie nicht weiter?">Der letzte Reiter eines Bereichs, <ui>Help</ui>, erklärt seine Ansichten und Einstellungen. Die Seiten unter <b>Adminpanel</b> im Menü dieser Dokumentation beschreiben die Bereiche des Panels einzeln.</note>
+
+<h2>Die Website benennen</h2>
+<p>Öffnen Sie <ui>Preferences › General</ui> und füllen Sie die wichtigsten Felder aus:</p>
+<ul>
+  <li><ui>Site name</ui> ist der Name Ihrer Website.</li>
+  <li><ui>Description</ui> ist eine kurze Zeile über die Website. Der Titel der Startseite und der RSS-Feed zeigen sie.</li>
+  <li><ui>Administrator E-Mail</ui> ist der Absender der E-Mails der Website. Auch Sicherheitshinweise gehen an diese Adresse.</li>
+  <li><ui>Global system time</ui> ist die Zeitzone. Website und Panel zeigen Datumsangaben in dieser Zeitzone.</li>
+</ul>
+<p>Der Reiter <ui>Localization</ui> legt die Hauptsprache der Website fest. Klicken Sie unten auf dem Reiter auf <ui>Save</ui>.</p>
+<p>Ihre Website läuft über HTTPS? Dann schalten Sie <ui>Always use HTTPS (redirect from http)?</ui> auf dem Reiter <ui>Redirects</ui> ein. Tun Sie das erst, wenn HTTPS bereits funktioniert. Sonst öffnet sich die Website nicht mehr. <a href="/configuration.html">Alle Einstellungen</a></p>
+
+<h2>Das Aussehen ändern</h2>
+<p>Der <ui>Site builder</ui> richtet das Aussehen ein, ohne dass Sie Dateien bearbeiten. Die Seite Ihrer Website steht in der Mitte des Bildschirms, die Einstellungen stehen rechts.</p>
+<ul>
+  <li><b>Kopfzeile</b>: das Logo, das Motto und das Abzeichen rechts.</li>
+  <li><b>Menüs</b>: die Einträge des Hauptmenüs und des unteren Menüs, ihre Reihenfolge und Symbole.</li>
+  <li><b>Fußzeile</b>: Adresse, Telefon, E-Mail und die Links zu sozialen Netzwerken.</li>
+  <li><b>Seiten</b>: welche Abschnitte und Blöcke die Startseite und die anderen Seiten zeigen.</li>
+</ul>
+<p>Jede Änderung landet zuerst in einem Entwurf. Besucher sehen die alte Fassung, bis Sie auf <ui>Publish</ui> klicken. So können Sie Dinge ausprobieren, ohne Angst, die Website zu beschädigen.</p>
+<p>Die Schaltfläche <ui>Pick a ready page</ui> bietet fertige Seiten an, etwa eine Landingpage oder eine Kontaktseite. <a href="/site-builder.html">So funktioniert der Website-Baukasten</a></p>
+
+<h2>Die erste Nachricht veröffentlichen</h2>
+<ol class="sl-steps">
+  <li><p>Öffnen Sie im Menü des Panels <ui>Content types › News</ui>.</p></li>
+  <li><p>Klicken Sie auf <ui>Add</ui>.</p></li>
+  <li><p>Schreiben Sie einen Titel, eine kurze Einleitung für die Liste und den vollständigen Text. Der Text ist Markdown: <code>**bold**</code>, <code>## Heading</code>, <code>- item</code>. Sie arbeiten lieber mit Schaltflächen? Wählen Sie den Editor TOAST UI unter <ui>Options › Editor</ui>.</p></li>
+  <li><p>Wählen Sie neben <ui>Save</ui> den Zustand <ui>Published</ui> und speichern Sie. Voreingestellt ist <ui>Draft</ui>, den nur Moderatoren sehen.</p></li>
+</ol>
+<p>Die Rubriken der Bereiche stehen unter <ui>Categories</ui>. Benennen Sie die fertigen um, löschen Sie sie oder fügen Sie eigene hinzu. <a href="/writing.html">So formatieren Sie einen Text</a></p>
+
+<h2>Sicherheit und Hintergrundjobs prüfen</h2>
+<p>Der Installer hat das Panel bereits umbenannt, den Anmeldeschutz eingeschaltet und sich selbst gelöscht. Einige Einstellungen hängen von Ihrem Server ab. Prüfen Sie sie am ersten Tag.</p>
+<ul>
+  <li><ui>Security</ui>: der Anmeldeschutz und das Captcha. <a href="/security.html">Sicherheitseinstellungen</a></li>
+  <li><ui>Scheduler</ui>: das Backup der Datenbank, der Selbsttest und die Suche nach Updates. <a href="/scheduler.html">Der Scheduler</a></li>
+  <li><ui>Updates</ui>: neue Versionen von SLAED. Das Panel installiert sie, nachdem es ihre Signatur geprüft hat. <a href="/upgrade.html">So funktionieren Updates</a></li>
+  <li><ui>Mail</ui>: wie die Website ihre E-Mails versendet. <a href="/mail.html">E-Mail-Einstellungen</a></li>
+</ul>
+<p>Solange kein System-Cron eingerichtet ist, laufen die Hintergrundjobs, wenn Besucher die Website aufrufen. Übergeben Sie sie auf einer Live-Website an Cron. Dann hängen Backups und Prüfungen nicht von Besuchern ab.</p>
+<p>Solange es noch kein Backup der Datenbank gibt, erinnert Sie das Panel daran.</p>
+
+<h2>Beispielinhalte behalten oder löschen</h2>
+<shot name="site-home" alt="Die Startseite einer neuen Website: der Kopfbereich mit Menü und Suche, eine Liste von Nachrichten und die Seitenblöcke mit den Sprachen und der Navigation">Die Startseite einer neuen Website direkt nach der Installation.</shot>
+<p>Der Installer hat die Website mit Inhalten gefüllt, damit Sie sehen, wie sie funktioniert:</p>
+<ul>
+  <li><a href="/ready-types.html">16 Inhaltstypen</a>, von News und Dateien bis zu einer Galerie und Stellenangeboten;</li>
+  <li>Rubriken für News, Dateien, Dokumentation sowie Fragen und Antworten;</li>
+  <li>ein Forum mit einigen Themen und Zugriffsrechten;</li>
+  <li>Menüs, eine Fußzeile und Seitenblöcke;</li>
+  <li>vier Nachrichten, die erklären, wo Sie anfangen.</li>
+</ul>
+<p>All das sind gewöhnliche Inhalte. Ändern oder löschen Sie sie im Panel. Einen Inhaltstyp, den Sie nicht brauchen, schalten Sie auf dem Reiter <ui>Types</ui> unter <ui>Content</ui> aus. <a href="/content.html">Mehr über Inhaltstypen</a></p>
+
+<h2>Wie es weitergeht</h2>
+<cards>
+  <card href="/admin-guide.html"></card>
+  <card href="/configuration.html"></card>
+  <card href="/site-builder.html"></card>
+  <card href="/content.html"></card>
+</cards>

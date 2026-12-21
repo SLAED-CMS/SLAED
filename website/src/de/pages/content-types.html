@@ -1,0 +1,227 @@
+<!--
+title: Inhaltstypen für Entwickler
+nav: Inhaltstypen
+head: SLAED CMS Inhaltstypen für Entwickler: Profile und Code
+description: Inhaltstypen von SLAED CMS im Code: wo ein Typ liegt, die Profildatei, Zusatzfelder, die Templates eines Typs und Beiträge aus PHP lesen.
+summary: Wo ein Typ liegt, Profildateien, Zusatzfelder, Templates eines Typs und Beiträge in PHP.
+lead: Ein Inhaltstyp ist Konfiguration, kein Code. Sie legen ihn im Panel an, geben ihn als Profildatei weiter, gestalten ihn mit Templates des Themes und lesen seine Beiträge aus PHP.
+icon: collection
+keys: eigener Inhaltstyp, Inhaltsmodell, node, Typprofil, json export, eigene Felder, Zusatzfelder, Theme Templates für Inhalte, Inhalte lesen php
+-->
+<p>Wie Sie einen Typ im Panel anlegen, steht unter <a href="/content.html">Inhalte</a>. Diese Seite beschreibt, was dahinter steckt.</p>
+
+<h2>Wo ein Typ liegt</h2>
+<p>Ein Typ hat einen Namen, etwa <code>reviews</code>. Mit dem Namen beginnt jede Adresse des Typs: <code>/reviews</code>, <code>/reviews/&lt;category&gt;</code>, <code>/reviews/&lt;material&gt;</code>. Der Name steht fest, sobald der Typ angelegt ist.</p>
+<table>
+  <thead><tr><th>Teil</th><th>Ort</th></tr></thead>
+  <tbody>
+    <tr><td>Der Datensatz des Typs</td><td>Die Tabelle <code>_node_types</code></td></tr>
+    <tr><td>Seine Einstellungen</td><td><code>config/node.php</code>, Schlüssel <code>types</code></td></tr>
+    <tr><td>Seine Zusatzfelder</td><td><code>config/fields.php</code></td></tr>
+    <tr><td>Seine Upload-Regel</td><td><code>config/uploads.php</code>, Dateien in <code>uploads/node/&lt;name&gt;</code></td></tr>
+    <tr><td>Seine Bewertungsregel</td><td><code>config/ratings.php</code></td></tr>
+    <tr><td>Seine Beiträge</td><td>Die Tabelle <code>_nodes</code>, eine gemeinsame Nummerierung für alle Typen</td></tr>
+    <tr><td>Das Recht, ihn zu moderieren</td><td>Der Schlüssel <code>node-&lt;name&gt;</code> eines Administrators</td></tr>
+  </tbody>
+</table>
+<p>Das Panel schreibt all das zusammen. Ändern Sie einen Typ im Panel, nie von Hand in den Dateien.</p>
+<h3>Regeln für den Namen</h3>
+<ul>
+  <li>Kleine lateinische Buchstaben und Ziffern, bis zu 20 Zeichen, am Anfang ein Buchstabe.</li>
+  <li>Nicht der Name eines Moduls, eines Ordners der Website oder ein Systemname wie <code>admin</code> oder <code>uploads</code>.</li>
+  <li>Der Name eines gelöschten Typs wird nie wieder vergeben, denn seine alten Adressen bleiben im Adressregister.</li>
+</ul>
+
+<h2>Profile</h2>
+<p>Ein Profil ist ein Typ in einer JSON-Datei. Die 16 fertigen Typen der Installation stammen aus den Profilen in <code>modules/node/profiles/</code>. Die Schaltfläche <ui>Export</ui> eines Typs im Panel erzeugt eine solche Datei. Mit <ui>Import</ui> legen Sie daraus einen Typ auf einer anderen Website an.</p>
+<sample lang="json">{
+    "format": "slaed.node",
+    "version": 1,
+    "type": {
+        "name": "reviews",
+        "title": "_REVIEWS",
+        "intro": "",
+        "ext": "",
+        "sort": 140,
+        "settings": { "list": {}, "view": {}, "form": [], "workflow": {}, "admin": {}, "features": {}, "assets": {}, "integrations": {}, "ext": {} },
+        "fields": {},
+        "uploads": [],
+        "rating": []
+    }
+}</sample>
+<ul>
+  <li><code>settings</code> enthält die Reiter des Typs im Panel: Liste, Ansicht, Formular, Veröffentlichung, Funktionen wie Kommentare oder Kategorien, Ressourcen und Integrationen.</li>
+  <li><code>fields</code>, <code>uploads</code> und <code>rating</code> sind die Zusatzfelder, die Upload-Regel und die Bewertungsregel.</li>
+  <li>Ein Titel darf eine Konstante mit <code>_</code> sein. Sie muss in <code>lang/</code> der Website definiert sein.</li>
+</ul>
+<p>Um einen Typ an andere Websites weiterzugeben, bauen Sie ihn im Panel, exportieren ihn und geben die Datei weiter. Sie enthält keinen Code und keine Beiträge. Ein importierter Typ wird ausgeschaltet angelegt.</p>
+
+<h2>Zusatzfelder</h2>
+<p>Ein Feld ergänzt jeden Beitrag des Typs um einen Wert, etwa einen Preis oder eine Wertung.</p>
+<sample lang="json">"fields": {
+    "stars": {
+        "title": "_NODE_SCORE",
+        "intro": "",
+        "type": "int",
+        "default": null,
+        "options": {"min": 1, "max": 5},
+        "req": true,
+        "multi": false,
+        "active": true,
+        "sort": 10
+    }
+}</sample>
+<table>
+  <thead><tr><th>Typ</th><th>Wert</th></tr></thead>
+  <tbody>
+    <tr><td><code>text</code>, <code>textarea</code></td><td>Eine Zeile oder ein längerer Text</td></tr>
+    <tr><td><code>select</code></td><td>Ein Schlüssel aus einer Liste, mit <code>multi</code> auch mehrere</td></tr>
+    <tr><td><code>bool</code></td><td>Ja oder nein</td></tr>
+    <tr><td><code>int</code>, <code>decimal</code></td><td>Eine ganze Zahl oder eine Zahl mit fester Anzahl Nachkommastellen in <code>scale</code></td></tr>
+    <tr><td><code>date</code>, <code>datetime</code></td><td>Ein Datum oder ein Datum mit Uhrzeit</td></tr>
+    <tr><td><code>email</code>, <code>url</code></td><td>Eine E-Mail-Adresse oder eine Webadresse</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Ein Feldname besteht aus kleinen lateinischen Buchstaben, Ziffern und <code>_</code>, bis zu 32 Zeichen. Behalten Sie ihn bei, sobald Werte darunter gespeichert sind.</li>
+  <li><code>min</code> und <code>max</code> zählen bei Texten die Zeichen, bei Zahlen und Datumsangaben den Wert und bei einer Mehrfachliste die gewählten Einträge.</li>
+  <li>Ein ausgeschaltetes Feld verschwindet aus Formular und Seite. Seine gespeicherten Werte bleiben erhalten.</li>
+</ul>
+<p>Dieselben Felder dienen auch den Benutzerkonten und dem Forum. Siehe <a href="/additional-fields.html">Zusatzfelder</a>.</p>
+
+<h2>Templates eines Typs</h2>
+<p>Ein Typ hat keine eigenen Templates. Alle Typen teilen sich die Templates von Node im Theme:</p>
+<table>
+  <thead><tr><th>Datei</th><th>Zeigt</th></tr></thead>
+  <tbody>
+    <tr><td><code>partials/node/list.html</code></td><td>Die Liste der Beiträge</td></tr>
+    <tr><td><code>partials/node/view.html</code></td><td>Einen einzelnen Beitrag</td></tr>
+    <tr><td><code>partials/node/head.html</code>, <code>hints.html</code></td><td>Den Kopf einer Liste und ihre Hinweise</td></tr>
+    <tr><td><code>fragments/node/card.html</code>, <code>block.html</code></td><td>Einen Beitrag in einer Liste und in einem Block</td></tr>
+    <tr><td><code>fragments/node/image.html</code>, <code>gallery.html</code>, <code>download.html</code>, <code>player.html</code>, <code>link.html</code>, <code>tree.html</code></td><td>Bilder, Dateien, Medien, Links und den Baum einer Dokumentation</td></tr>
+  </tbody>
+</table>
+<p>Der <ui>Display mode</ui> eines Typs wählt einen eigenen Satz: <code>article</code>, <code>docs</code>, <code>faq</code>, <code>files</code>, <code>media</code>, <code>support</code> oder <code>event</code>. Eine Datei in <code>partials/node/&lt;mode&gt;/</code> oder <code>fragments/node/&lt;mode&gt;/</code> ersetzt für diesen Modus die gleichnamige Basisdatei. Ein Modus ohne diese Datei nutzt die Basisdatei. <code>head.html</code> und <code>hints.html</code> werden nie ersetzt.</p>
+<h3>Was ein Template erhält</h3>
+<p>Die Karte und die Seite eines Beitrags erhalten dieselben Schlüssel dazu:</p>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Enthält</th></tr></thead>
+  <tbody>
+    <tr><td><code>id</code>, <code>type</code>, <code>href</code></td><td>Die Nummer des Beitrags, den Namen seines Typs und seine Adresse</td></tr>
+    <tr><td><code>title</code>, <code>intro</code>, <code>intro_html</code></td><td>Den Titel sowie die Einleitung als reinen Text und als HTML</td></tr>
+    <tr><td><code>body_html</code></td><td>Den Text als HTML, nur auf der Seite</td></tr>
+    <tr><td><code>author</code>, <code>ahref</code></td><td>Den Namen des Autors und die Adresse des Profils. Ein Gast als Autor hat keine Adresse.</td></tr>
+    <tr><td><code>ctitle</code>, <code>chref</code></td><td>Die Hauptkategorie und ihre Adresse</td></tr>
+    <tr><td><code>date</code>, <code>date_iso</code>, <code>mtime_iso</code></td><td>Das Veröffentlichungsdatum als Text und im ISO-Format sowie die letzte Änderung im ISO-Format</td></tr>
+    <tr><td><code>views</code>, <code>comnum</code>, <code>rating</code>, <code>ratings</code></td><td>Die Aufrufe, die Kommentare, die Durchschnittsbewertung und die Zahl der Stimmen</td></tr>
+    <tr><td><code>fields</code></td><td>Die ausgefüllten Zusatzfelder, jedes mit <code>label_text</code>, <code>value_text</code>, <code>value_html</code> und <code>value_href</code></td></tr>
+    <tr><td><code>assets</code></td><td>Die Ressourcen nach Rolle, jede mit <code>href</code>, <code>name</code>, <code>title</code>, <code>mime</code>, <code>stext</code>, <code>width</code>, <code>height</code> und <code>islink</code></td></tr>
+    <tr><td><code>ext</code></td><td>Die Werte der Erweiterung, etwa <code>ext.state_label</code> einer Anfrage oder <code>ext.starts_text</code> eines Termins</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>is_date</code>, <code>is_author</code>, <code>is_category</code> und <code>is_views</code> folgen der Einstellung <ui>Show in the list</ui> des Typs.</li>
+  <li><code>is_docs</code>, <code>is_faq</code>, <code>is_files</code>, <code>is_media</code>, <code>is_support</code> und <code>is_event</code> geben den Darstellungsmodus an.</li>
+  <li>Eine Karte erhält außerdem <code>cover</code>, die Adresse ihres ersten Bildes, und <code>download</code>, die erste Datei oder den ersten Link zum Herunterladen.</li>
+  <li>Die Seite erhält außerdem <code>fields_html</code>, <code>assets_html</code>, <code>files_html</code>, <code>rels_html</code>, <code>poll_html</code> und <code>tree_html</code>, fertig zur Ausgabe.</li>
+  <li>Auch die Schaltflächen kommen fertig: <code>fav_html</code>, <code>rating_html</code> und <code>moder_html</code>, das Menü eines Moderators.</li>
+</ul>
+<p>Ein Schlüssel auf <code>_html</code> enthält HTML und wird mit drei geschweiften Klammern ausgegeben. Jeder andere Schlüssel wird mit zwei ausgegeben. <a href="/templates.html#output">Ausgabe</a></p>
+
+<h2>Beiträge in PHP</h2>
+<p>Der Block <code>node.php</code> und der Abschnitt <ui>Latest materials</ui> des Website-Baukastens zeigen die neuesten Beiträge ohne Code. Ein Modul, das dasselbe braucht, liest sie über den Kern:</p>
+<sample lang="php">global $tpl, $prs, $fld;
+[$types, $list] = getNodeFeed(['type' => ['news'], 'mode' => 'last', 'limit' => 5], ['mod' => 'notes']);
+$view = new NodeView($prs, $fld);
+$items = '';
+foreach ($list as $node) {
+    $type = $types[$node->tid];
+    $items .= $tpl->getHtmlFrag(getNodeTplName('fragments', 'block', $type), $view->getNodeView($type, $node, 'card'));
+}</sample>
+<ul>
+  <li><code>type</code> listet die Namen der Typen auf oder bleibt für alle Typen leer. <code>mode</code> ist <code>last</code> für die neuesten Beiträge oder <code>home</code> für die Beiträge, die für die Startseite markiert sind.</li>
+  <li><code>limit</code> ist die Zahl der Beiträge. Es gibt nie mehr zurück, als <ui>Materials per page</ui> eines gelesenen Typs erlaubt.</li>
+  <li>Ein Typ wird nur gelesen, wenn <ui>Blocks</ui> unter seinen <ui>Integrations</ui> eingeschaltet ist.</li>
+  <li>Das Lesen beachtet die Rechte des Besuchers: Unveröffentlichte Beiträge, gesperrte Kategorien und andere Sprachen kommen nie zurück.</li>
+  <li>Das zweite Argument nennt den Aufrufer im Protokoll, falls das Lesen fehlschlägt.</li>
+</ul>
+<p>Ein <code>$node</code> trägt die gespeicherten Werte: <code>id</code>, <code>title</code>, <code>intro</code>, <code>pubdate</code>, <code>views</code> und die Zusatzfelder in <code>fields</code>. Für vollständiges Lesen mit Filtern liefert <code>getNodeReader()</code> den Reader, den das Modul Node selbst nutzt.</p>
+
+<h2>Die Liste und Suchmaschinen</h2>
+<h3>Die Adresse einer Liste</h3>
+<p>Eine Liste nimmt ihre Filter aus den Parametern ihrer Adresse, etwa <code>/news?order=views&amp;dir=desc</code>:</p>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Nimmt an</th></tr></thead>
+  <tbody>
+    <tr><td><code>page</code></td><td>Die Nummer der Seite</td></tr>
+    <tr><td><code>order</code></td><td><code>published</code> sowie <code>updated</code>, <code>title</code>, <code>views</code> oder <code>rating</code>, wenn <ui>Allowed sorts</ui> sie enthält</td></tr>
+    <tr><td><code>dir</code></td><td><code>asc</code> oder <code>desc</code></td></tr>
+    <tr><td><code>let</code></td><td>Einen Buchstaben oder eine Ziffer, wenn der Typ <ui>Letter index</ui> nutzt</td></tr>
+    <tr><td><code>new</code>, <code>fav</code></td><td><code>1</code> für die Beiträge seit dem letzten Besuch eines Mitglieds bzw. für seine Favoriten</td></tr>
+    <tr><td><code>archive</code></td><td><code>1</code> für vergangene Termine, nur in einem Typ mit der Erweiterung <code>event</code></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Auf einen Wert, den die Liste nicht annimmt, antwortet sie mit 400, etwa auf eine unbekannte Sortierung, einen Buchstaben ohne Index oder <code>archive</code> außerhalb von Terminen.</li>
+  <li>Ein Typ mit der Erweiterung <code>event</code> antwortet auf <code>order</code> und <code>dir</code> mit 400. Seine Liste richtet sich immer nach dem Beginn der Termine.</li>
+  <li>Eine Seite hinter der letzten antwortet mit 404, ebenso eine Kategorie, die der Typ nicht hat oder die der Besucher nicht öffnen darf.</li>
+  <li>Die Standardsortierung und die Standardrichtung des Typs leiten mit 301 auf die Adresse ohne diese Parameter um.</li>
+  <li>Die Liste eines Support-Desks antwortet einem Gast mit 403.</li>
+  <li>Die Ansicht, die ein Besucher wählt, bleibt ein Jahr lang im Cookie <code>slaed-view-&lt;name&gt;</code> gespeichert.</li>
+</ul>
+<h3>Was Suchmaschinen erhalten</h3>
+<table>
+  <thead><tr><th>Seite</th><th>Robots</th><th>Kanonische Adresse</th></tr></thead>
+  <tbody>
+    <tr><td>Eine Liste oder Kategorie, jede ihrer Seiten</td><td><code>index, follow</code></td><td>Die Adresse des Typs oder der Kategorie mit der Seite</td></tr>
+    <tr><td>Die erste Seite des Typs, den die Startseite zeigt</td><td><code>index, follow</code></td><td>Die Wurzel der Website</td></tr>
+    <tr><td>Eine Liste mit <code>order</code>, <code>dir</code>, <code>let</code>, <code>new</code> oder <code>fav</code></td><td><code>noindex, follow</code></td><td>Keine</td></tr>
+    <tr><td>Ein Beitrag</td><td><code>index, follow</code></td><td>Die Adresse des Beitrags</td></tr>
+    <tr><td>Jede Seite eines Support-Desks</td><td><code>noindex, nofollow</code></td><td>Keine</td></tr>
+  </tbody>
+</table>
+<p><ui>Page kind for search engines</ui> auf dem Reiter <ui>Integrations</ui> legt die Seitenart eines Beitrags fest. Eine Liste ist immer eine Sammlung.</p>
+<table>
+  <thead><tr><th>Seitenart</th><th>Schema.org</th><th>Open Graph</th></tr></thead>
+  <tbody>
+    <tr><td><code>website</code></td><td><code>WebPage</code></td><td><code>website</code></td></tr>
+    <tr><td><code>article</code></td><td><code>Article</code></td><td><code>article</code></td></tr>
+    <tr><td><code>news</code></td><td><code>NewsArticle</code></td><td><code>article</code></td></tr>
+    <tr><td>Eine Liste</td><td><code>CollectionPage</code></td><td><code>website</code></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Die Beschreibung eines Beitrags besteht aus den ersten 160 Zeichen seiner Einleitung.</li>
+  <li>Eine Liste übernimmt die Beschreibung ihres Typs. Eine Kategorieseite hat keine.</li>
+  <li>Das Bild für soziale Netzwerke ist das Titelbild des Beitrags oder, wenn er keines hat, das Bild der Website.</li>
+  <li>Die Open-Graph-Tags brauchen <ui>Enable Open Graph?</ui>, die Schema.org-Daten brauchen <ui>Enable Schema.org?</ui>. <a href="/configuration.html#markup">Markup</a></li>
+</ul>
+
+<h2>Erweiterungen</h2>
+<p>Das meiste Verhalten ergibt sich aus Einstellungen und Feldern. Drei Typen brauchen eigenen Code, und der Kern bringt ihn als Erweiterungen mit:</p>
+<table>
+  <thead><tr><th>Erweiterung</th><th>Fügt hinzu</th></tr></thead>
+  <tbody>
+    <tr><td><code>support</code></td><td>Private Anfragen mit Antworten, Status und Prioritäten</td></tr>
+    <tr><td><code>sync</code></td><td>Beiträge, die aus einem RSS- oder Atom-Feed geladen und aktualisiert werden</td></tr>
+    <tr><td><code>event</code></td><td>Beginn, Ende und Ort eines Termins, kommende Termine zuerst</td></tr>
+  </tbody>
+</table>
+<p>Wie jede davon für den Betreiber einer Website funktioniert, steht unter <a href="/content-extensions.html">Erweiterungen der Inhaltstypen</a>.</p>
+<h3>Der Vertrag</h3>
+<p>Eine Erweiterung ist eine Klasse, die das Interface <code>NodeExtension</code> aus <code>core/classes/node/extension.php</code> umsetzt. Sie hat zehn Methoden:</p>
+<table>
+  <thead><tr><th>Methode</th><th>Aufgabe</th></tr></thead>
+  <tbody>
+    <tr><td><code>filterNodeConfig()</code></td><td>Prüft die Einstellungen, die die Erweiterung von ihrem Typ braucht, und verweigert ein Speichern, das sie verletzt</td></tr>
+    <tr><td><code>filterNodeData()</code></td><td>Prüft die Werte der Erweiterung in einem Beitrag, bevor er geschrieben wird</td></tr>
+    <tr><td><code>getNodeScope()</code></td><td>Schränkt jedes Lesen des Typs ein, etwa auf die eigenen Anfragen eines Mitglieds</td></tr>
+    <tr><td><code>getNodeOrder()</code></td><td>Legt die Reihenfolge der Liste fest, etwa den nächsten Termin zuerst</td></tr>
+    <tr><td><code>checkNodeAction()</code></td><td>Verbietet über die Regeln des Kerns hinaus einen Kommentar, eine Stimme, einen Favoriten, einen Download oder eine Meldung. Was der Kern abgelehnt hat, erlaubt sie nie.</td></tr>
+    <tr><td><code>updateNodeAction()</code></td><td>Reagiert auf eine erfolgte Aktion, etwa eine Antwort, die den Status einer Anfrage ändert</td></tr>
+    <tr><td><code>addNodeData()</code>, <code>updateNodeData()</code>, <code>deleteNodeData()</code></td><td>Schreiben und entfernen die Datensätze der Erweiterung in der Transaktion des Beitrags</td></tr>
+    <tr><td><code>getNodeData()</code></td><td>Liest die Daten der Erweiterung für eine ganze Seite von Beiträgen auf einmal</td></tr>
+  </tbody>
+</table>
+<p>Die Liste der Erweiterungen ist geschlossen. Die Zuordnung in <code>core/classes/node/ext/load.php</code> nennt die drei, eine vierte wäre also eine Änderung des Kerns. Ein Update des Systems ersetzt diese Datei. <a href="/upgrade.html">SLAED CMS aktualisieren</a></p>
+<p>Die Erweiterung eines Typs lässt sich nur ändern, solange der Typ ausgeschaltet ist und keine Beiträge hat.</p>

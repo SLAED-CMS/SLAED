@@ -1,0 +1,157 @@
+<!--
+title: Einstellungen
+nav: Einstellungen
+head: SLAED CMS Einstellungen: Website, SEO, Sprache und Cache
+description: Einstellungen von SLAED CMS: Name und Adresse der Website, SEO und Weiterleitungen, Sprachen und GeoIP, Zensur, Ersetzungen, Cache und Editoren.
+summary: Name und Adresse der Website, SEO, Weiterleitungen, Sprachen, Zensur, Ersetzungen, Cache und Editoren.
+lead: Der Bereich Einstellungen enthält die Grundkonfiguration der Website und des Panels: Name und Adresse, Suchmaschinen, Sprachen, Cache und Editoren.
+icon: gear
+keys: konfiguration, einstellungen, name der website, website url, zeitzone, timezone, wartungsmodus, https weiterleitung, www weiterleitung, open graph, schema.org, mehrsprachig, geoip, cache, editor
+access: full
+-->
+<h2>So funktioniert der Bereich</h2>
+<p>Die Einstellungen verteilen sich auf Reiter: <ui>General</ui>, <ui>SEO</ui>, <ui>Localization</ui>, <ui>Censorship</ui> und <ui>Optimization</ui>. Eine einzige Schaltfläche <ui>Save</ui> unten speichert alle. <ui>Replacements</ui> ist eine eigene Seite mit eigenem Formular.</p>
+<ul>
+  <li><b>Eine Einstellung finden.</b> Das Feld <ui>Find a setting</ui> in der Kopfzeile durchsucht die Namen aller Felder. Ein Treffer öffnet seinen Reiter und setzt den Cursor in das Feld. Die Taste <kbd>/</kbd> springt in das Suchfeld.</li>
+  <li><b>Prüfungen.</b> Ein falscher Wert verhindert das Speichern. Eine Übersicht oben verlinkt jedes falsche Feld, auch auf anderen Reitern. Ein Punkt markiert einen Reiter mit Änderungen.</li>
+  <li><b>Die Rückmeldung.</b> Nach erfolgreichem Speichern erscheint <ui>Changes were saved successfully.</ui>, und derselbe Reiter öffnet sich.</li>
+</ul>
+<p>Die Einstellungen für ausgehende E-Mails stehen unter <ui>Mail › Transport</ui>. <a href="/mail.html">Mail-Einstellungen</a></p>
+
+<h2>Allgemein</h2>
+<h3>Website</h3>
+<table>
+  <thead><tr><th>Feld</th><th>Was es festlegt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Site name</ui></td><td>Der Name der Website. Pflichtfeld, bis zu 255 Zeichen.</td></tr>
+    <tr><td><ui>Site URL</ui></td><td>Die vollständige Adresse mit Schema, etwa <code>https://example.com</code>. Lesen Sie vor einer Änderung <a href="/moving.html#domain">Domain wechseln</a>.</td></tr>
+    <tr><td><ui>Description</ui></td><td>Eine kurze Zeile über die Website. Pflichtfeld. Der Titel der Startseite zeigt sie, wenn sie höchstens 60 Zeichen lang ist. Auch der RSS-Feed zeigt sie.</td></tr>
+    <tr><td><ui>Administrator E-Mail</ui></td><td>Der Absender der E-Mails der Website. Sicherheitshinweise gehen an diese Adresse.</td></tr>
+    <tr><td><ui>Home page module</ui></td><td>Was die Startseite zeigt. Sind mehrere markiert, zeigt sie zufällig eines davon, das dem Besucher offensteht.</td></tr>
+    <tr><td><ui>Global system time</ui></td><td>Die Zeitzone. Website und Panel zeigen Datum und Uhrzeit in dieser Zone.</td></tr>
+    <tr><td><ui>Close the site for maintenance?</ui></td><td>Der Wartungsmodus. Besucher sehen eine Meldung und den Code 503. Ein angemeldeter Administrator sieht die Website wie gewohnt.</td></tr>
+  </tbody>
+</table>
+<h3>Erscheinungsbild</h3>
+<ul>
+  <li><ui>Theme</ui> ist das Theme der Website aus dem Ordner <code>public/templates/</code>.</li>
+  <li>Das Logo der Website ist eine Datei aus dem Ordner <code>images/logos/</code> des Themes.</li>
+  <li><ui>User editor</ui> ist der Texteditor für Besucher und Benutzer. Jeder Administrator wählt einen eigenen Editor. <a href="#editors">Editoren</a></li>
+  <li><ui>Syntax highlighting of code</ui> legt fest, wie Codeblöcke in Texten eingefärbt werden.</li>
+</ul>
+<h3>Sitzungen und Cookies</h3>
+<p>Hier stehen die Namen der Cookies für Benutzer und der Sitzungen für Administratoren. Dazu kommen die Lebensdauer des Anmelde-Cookies in Tagen und die Zeit, in der ein Besucher als online gilt. Ist <ui>Enable visitor sessions?</ui> eingeschaltet, zählt der Benutzerblock die Besucher online.</p>
+<h3>Listen und Live-Blöcke</h3>
+<p>Vier Zahlen bestimmen die Seiten aller Listen:</p>
+<ul>
+  <li>Zeilen auf einer Seite der Website, Standard 15;</li>
+  <li>Seitenzahlen in der Seitennavigation der Website, Standard 8;</li>
+  <li>Zeilen auf einer Seite des Panels, Standard 50;</li>
+  <li>Seitenzahlen in der Seitennavigation des Panels, Standard 10.</li>
+</ul>
+<p>Ein Modul oder ein Inhaltstyp kann für die Website eine eigene Zahl von Zeilen festlegen. Drei Intervalle bestimmen, wie oft sich die Live-Teile aktualisieren:</p>
+<table>
+  <thead><tr><th>Intervall</th><th>Standard</th><th>Was sich aktualisiert</th></tr></thead>
+  <tbody>
+    <tr><td>Live-Blöcke der Website</td><td>10 s</td><td>Die Blöcke für Benutzer und Umfragen. 0 schaltet die Aktualisierung ab.</td></tr>
+    <tr><td>Live-Blöcke des Panels</td><td>10 s</td><td><ui>System state</ui> auf der Startseite, Monitoring und Statistik.</td></tr>
+    <tr><td>Benachrichtigungen</td><td>60 s</td><td>Die Glocke, die Warteschlangen und der Zähler der privaten Nachrichten.</td></tr>
+  </tbody>
+</table>
+<h3>Panel</h3>
+<ul>
+  <li><ui>Administrator notes</ui> ist ein Notizblock, den alle Administratoren auf der Startseite des Panels sehen.</li>
+  <li>Ein Link zu einem Dienst, der IP-Adressen prüft. Jede IP in den Listen wird zu einem Link auf diesen Dienst.</li>
+  <li>Ist <ui>Enable the help page editor?</ui> eingeschaltet, bearbeitet ein Administrator mit vollem Zugriff die Hilfe eines Bereichs auf dessen Reiter <ui>Help</ui>.</li>
+</ul>
+<h3>Debugging</h3>
+<ul>
+  <li>Das Debug-Panel zeigt die Leistung, die Daten der Anfrage und die Datenbankabfragen. Wählen Sie, wer es sieht: alle Besucher oder nur Administratoren.</li>
+  <li><ui>Show the page generation speed?</ui> ergänzt in der Fußzeile die Zeit der Seite und die Zahl der Abfragen.</li>
+  <li><ui>Developer Mode?</ui> macht jede Änderung an einem Stil oder Skript sofort sichtbar. Lassen Sie ihn auf einer Live-Website ausgeschaltet.</li>
+</ul>
+
+<h2>SEO</h2>
+<h3>Titel und Beschreibung</h3>
+<ul>
+  <li><ui>Title separator</ui>, etwa <code>-</code> oder <code>|</code>.</li>
+  <li><ui>Use long titles?</ui> Eingeschaltet enthält der Titel einer Seite den Beitrag, die Kategorie, das Modul und den Namen der Website. Ausgeschaltet nur den Namen der Seite.</li>
+</ul>
+<p>Lesbare Adressen und kanonische Links brauchen keine Einstellungen. Jede Seite hat eine Adresse, und jede andere Form davon antwortet mit einer Weiterleitung 301. Seiten einer Suche antworten mit <code>noindex, follow</code>.</p>
+<h3>Weiterleitungen</h3>
+<ul>
+  <li><ui>Always use HTTPS (redirect from http)?</ui> leitet jede Anfrage über <code>http</code> auf <code>https</code> um. Die Option versteht den Header <code>X-Forwarded-Proto</code> eines Proxys.</li>
+  <li><ui>Single site domain (redirect www to main)?</ui> leitet jeden anderen Host auf den Host aus <ui>Site URL</ui> um, zum Beispiel <code>www.example.com</code> auf <code>example.com</code>.</li>
+</ul>
+<p>Beide Weiterleitungen erledigt die Website selbst. Sie brauchen keine Regeln in <code>.htaccess</code> oder nginx. Nach der Installation sind beide ausgeschaltet.</p>
+<note kind="danger" title="HTTPS erst einschalten, wenn es funktioniert">Ohne funktionierendes Zertifikat öffnen sich Website und Panel nicht mehr. Jede Anfrage geht dann an <code>https</code>.</note>
+<h3>Auszeichnung</h3>
+<ul>
+  <li><ui>Enable Open Graph?</ui> ergänzt die Tags für Vorschaukarten in sozialen Netzwerken: Name der Website, Sprache, Titel, Beschreibung, Bild, Typ und Adresse.</li>
+  <li><ui>Open Graph Template</ui> ergänzt eigene Tags <code>&lt;meta property="og:…"&gt;</code> oder ersetzt Standard-Tags.</li>
+  <li><ui>Enable Schema.org?</ui> ergänzt strukturierte Daten für Suchmaschinen: die Seite, auf der Startseite die Website und den Pfad zur Seite.</li>
+  <li>Das Schema.org-Template ergänzt eigene Objekte in Blöcken <code>&lt;script type="application/ld+json"&gt;</code>.</li>
+</ul>
+<p>Beide Templates nehmen Platzhalter wie <code>[site]</code>, <code>[title]</code>, <code>[desc]</code>, <code>[img]</code> und <code>[url]</code> an. Die vollständige Liste steht unter jedem Feld. Ein Template mit unbekanntem Platzhalter wird nicht gespeichert.</p>
+
+<h2>Lokalisierung</h2>
+<h3>Sprache</h3>
+<ul>
+  <li><ui>Default language</ui> ist die Hauptsprache.</li>
+  <li><ui>Enable multilingual features?</ui> lässt Besucher die Sprache wechseln. Ein Beitrag mit festgelegter Sprache erscheint nur in dieser Sprache. Die Texte der Oberfläche ändern Sie im <a href="/language-editor.html">Spracheditor</a>.</li>
+  <li><ui>Show flags instead of a drop-down list?</ui></li>
+  <li>Die automatische Sprachwahl schickt einen Erstbesucher in die Sprache seines Landes. Sie braucht die Ländererkennung weiter unten. Suchbots werden nie umgeleitet.</li>
+</ul>
+<h3>GeoIP</h3>
+<p>Die Website ermittelt das Land eines Besuchers aus lokalen MaxMind-Datenbanken in <code>storage/geoip/</code>. Sie sendet keine Anfragen an andere Server.</p>
+<ul>
+  <li><ui>Detect visitor country by IP?</ui> ist der Hauptschalter. Davon hängen die Flaggen in den Listen, die automatische Sprachwahl und die Länder in der Statistik ab.</li>
+  <li>Eine Test-IP zeigt, was die Datenbanken über eine Adresse wissen.</li>
+</ul>
+<p>Die Website speichert vollständige IP-Adressen, und keine Einstellung von GeoIP verbirgt oder kürzt sie. Sie liegen in den Protokollen und bei Konten, Sitzungen, Anmeldungen, Beiträgen, Kommentaren, Forennachrichten, privaten Nachrichten, Umfragestimmen und Bewertungen von Gästen.</p>
+
+<h2>Zensur</h2>
+<p>Die Zensur ersetzt verbotene Wörter in den Texten von Besuchern und Benutzern. Texte von Administratoren bleiben unverändert.</p>
+<ul>
+  <li><ui>Censorship mode</ui> schaltet den Filter ein oder aus.</li>
+  <li>Die Ersetzung, etwa <code>***</code>, bis zu 10 Zeichen.</li>
+  <li><ui>Forbidden words</ui>, durch Kommas ohne Leerzeichen getrennt.</li>
+</ul>
+<p>Ein Wort wird auch innerhalb anderer Wörter ersetzt. Lateinische Buchstaben passen unabhängig von Groß- und Kleinschreibung. Kyrillische Buchstaben passen nur in derselben Schreibung, tragen Sie also beide Formen ein.</p>
+
+<h2>Ersetzungen</h2>
+<p>Regeln, die beim Anzeigen der Seite ein Wort im Text durch einen anderen Text oder HTML ersetzen, zum Beispiel durch einen Link. Jeder Inhaltstyp hat eigene Regeln, bis zu 50. Sie gelten für die Texte des Typs, seine Kommentare und seine Textfelder.</p>
+<ul>
+  <li><b>Wort</b> ist das, was gesucht wird. Ein Punkt steht für ein beliebiges Zeichen. Das Wort behält nur Buchstaben, Ziffern, Leerzeichen und die Zeichen <code>% &amp; / . : ; _ - =</code>. Alle anderen entfernt das Speichern.</li>
+  <li><b>Inhalt</b> ist der Text oder das HTML, das an seine Stelle tritt. Lassen Sie ihn nie leer.</li>
+</ul>
+<p>Das Zeichen <code>|</code> trennt die Regeln und wird deshalb in beiden Feldern abgelehnt. Die Regeln laufen von oben nach unten, und jede Regel sieht das Ergebnis der vorherigen.</p>
+<note kind="warn" title="Regeln fügen HTML ohne Prüfung ein">Deshalb ist die Seite nur für einen Administrator mit vollem Zugriff offen. Eine Regel greift auch innerhalb anderer Wörter: <code>paid</code> ersetzt einen Teil von <code>unpaid</code>.</note>
+
+<h2>Optimierung</h2>
+<p>Das Fenster <ui>Cache</ui> zeigt, wie viele Dateien der Cache enthält und wie groß sie sind.</p>
+<ul>
+  <li><ui>Cache parsed content?</ui> speichert das fertige HTML langer Texte. Ändern sich Text oder Einstellungen, wird die alte Kopie von selbst nicht mehr verwendet.</li>
+  <li><ui>Clear</ui> löscht alle Dateien des Caches auf einmal. Die Website erstellt sie bei den nächsten Anfragen neu. Speichern Sie vorher Ihre Änderungen im Formular.</li>
+  <li>Der Scheduler-Job <code>cachegc</code> löscht Cache-Dateien, die älter als einen Tag sind, standardmäßig um 03:45 Uhr.</li>
+</ul>
+<p>Das Fenster <ui>Styles and scripts</ui> listet die Stile und Skripte der Website, durch Kommas getrennt. <code>[theme]</code> steht für das aktuelle Theme.</p>
+<note kind="warn" title="Kommas statt Zeilenumbrüchen">Ein Zeilenumbruch statt eines Kommas verbindet zwei Einträge zu einem. Ein Eintrag ohne passende Datei wird ohne Warnung übersprungen.</note>
+
+<h2>Wiederherstellung</h2>
+<p>Einstellungen werden in mehreren Schritten gespeichert. Bricht ein Speichervorgang ab, warnt der Bereich: <ui>A configuration operation was interrupted. New configuration saves are refused until it is restored.</ui> Bis dahin speichert kein Formular mit Einstellungen.</p>
+<p>Öffnen Sie den Reiter <ui>Recovery</ui> und klicken Sie auf <ui>Restore configuration</ui>. Die Website setzt die Dateien entweder auf den Stand vor dem Vorgang zurück oder schließt ihn ab. Kann sie das nicht entscheiden, nennt der Reiter den Grund. Prüfen Sie dann die Dateien in <code>storage/backup/config</code> von Hand.</p>
+
+<h2 id="editors">Inhaltseditoren</h2>
+<p>Den Editor der Benutzer legen Sie unter <ui>General</ui> fest. Jeder Administrator wählt einen Editor in seinem Profil unter <ui>Administration</ui> oder in den <ui>Options</ui> des Panels. Die Wahl gilt in jedem Modul. Nach der Installation schreiben Benutzer in TOAST UI und Administratoren in Plain Plus.</p>
+<table>
+  <thead><tr><th>Editor</th><th>Wer</th><th>Speichert</th></tr></thead>
+  <tbody>
+    <tr><td>Plain Plus</td><td>Benutzer und Administratoren</td><td>Markdown. HTML erscheint als Text.</td></tr>
+    <tr><td>TOAST UI</td><td>Benutzer und Administratoren</td><td>Markdown, geschrieben im Markdown-Modus oder im visuellen Modus</td></tr>
+    <tr><td>CodeMirror</td><td>Benutzer und Administratoren</td><td>Markdown mit Hervorhebung und Suche</td></tr>
+    <tr><td>TinyMCE</td><td>Nur Administratoren</td><td>Fertiges HTML</td></tr>
+    <tr><td>CKEditor</td><td>Nur Administratoren</td><td>Fertiges HTML</td></tr>
+  </tbody>
+</table>
+<p>Ein Wechsel des Editors betrifft nur neue Speichervorgänge. Gespeicherte Texte erscheinen weiterhin korrekt, denn jeder Text läuft durch denselben Parser. Die Schnellbearbeitung auf den Seiten der Website nutzt immer den Editor der Benutzer. <a href="/writing.html">Schreiben mit Markdown</a></p>

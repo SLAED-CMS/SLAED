@@ -1,0 +1,105 @@
+<!--
+title: Monitoring
+nav: Monitoring
+head: Monitoring in SLAED CMS: Serverzustand, Last und Prüfungen
+description: Serverzustand einer Website mit SLAED CMS: Prozessor, Speicher, Festplatte, Traffic, PHP, Datenbank, Sicherheitsereignisse und Prüfungen der Statusleuchte.
+summary: Der Zustand des Servers auf einer Seite, die Statusleuchte mit ihren Prüfungen und das Cockpit auf der Startseite des Panels.
+lead: Der Bereich „Monitoring“ zeigt den Zustand des Servers auf einer Seite: Prozessor, Speicher, Festplatte und Netzwerk, PHP und die Datenbank sowie Sicherheitsereignisse. Schauen Sie ab und zu hinein. Dann sehen Sie ein Problem, bevor es zum Ausfall wird.
+icon: activity
+keys: server monitoring, serverzustand, cpu last, speicherauslastung, speicherplatz, opcache, php erweiterungen, uptime, systemprüfung
+access: full
+-->
+
+<h2>Die Statusleuchte</h2>
+<p>Das Cockpit <ui>Server state</ui> oben hat vier Ringe: Prozessor, Speicher, Festplatte und OPcache-Treffer. Zeigen Sie auf einen Ring, um die Details zu sehen. In der Mitte steht eine Leuchte mit Puls. Ihre Zahl gibt die Seiten von Website und Panel pro Minute in der letzten Stunde an.</p>
+<shot name="monitoring" alt="Der Bereich „Monitoring“: vier Ringe um eine grüne Leuchte, darunter fünf Kennzahlen und das Diagramm von Netzwerk, Prozessor und Speicher">Das Cockpit und das Fenster <ui>Traffic and load</ui> auf einem Testserver.</shot>
+<table>
+  <thead><tr><th>Farbe</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td>Grün</td><td>Alle Prüfungen bestanden.</td></tr>
+    <tr><td>Blau</td><td>Ruhig: Alle Prüfungen bestanden, aber weniger als 20 Seiten in der Stunde.</td></tr>
+    <tr><td>Gelb</td><td>Etwas braucht Aufmerksamkeit.</td></tr>
+    <tr><td>Rot</td><td>Ein Ausfall.</td></tr>
+  </tbody>
+</table>
+<p>Zeigen Sie auf die Leuchte oder klicken Sie darauf, um die ausgelösten Prüfungen unter <ui>Awaiting attention</ui> zu sehen, die roten zuerst.</p>
+<h3>Was die Statusleuchte prüft</h3>
+<table>
+  <thead><tr><th>Prüfung</th><th>Gelb</th><th>Rot</th></tr></thead>
+  <tbody>
+    <tr><td>Prozessor</td><td>ab 75 %</td><td>ab 90 %</td></tr>
+    <tr><td>Speicher</td><td>ab 75 %</td><td>ab 90 %</td></tr>
+    <tr><td>Festplatte</td><td>ab 80 %</td><td>ab 95 %</td></tr>
+    <tr><td>OPcache</td><td>aus oder unter 80 % Treffer</td><td>—</td></tr>
+    <tr><td>Datenbankverbindungen</td><td>ab 75 % von <code>max_connections</code></td><td>ab 90 %</td></tr>
+    <tr><td>InnoDB-Puffer</td><td>kleiner als die Datenbank</td><td>—</td></tr>
+    <tr><td>PHP-Speicher</td><td>Spitze ab 75 % von <code>memory_limit</code></td><td>ab 90 %</td></tr>
+    <tr><td>Seitenerzeugung</td><td>über 0,5 s im Mittel der Stunde</td><td>über 2 s</td></tr>
+    <tr><td>PHP-Version</td><td>ihr Support ist beendet</td><td>—</td></tr>
+    <tr><td>Datenbank und Webserver</td><td>der Support der Datenbank ist beendet</td><td>—</td></tr>
+    <tr><td>HTTPS / HTTP/2</td><td>die Website läuft nicht unter <code>https://</code> oder nicht mit HTTP/2</td><td>—</td></tr>
+    <tr><td>PHP-Erweiterungen</td><td>eine empfohlene fehlt</td><td>eine erforderliche fehlt</td></tr>
+    <tr><td>Uptime</td><td>der Server wurde vor weniger als einer Stunde neu gestartet</td><td>—</td></tr>
+  </tbody>
+</table>
+<p>Die Support-Daten liefert SLAED CMS mit, und sie ändern sich mit jeder Version.</p>
+
+<h2>Live-Aktualisierung</h2>
+<p>Das Cockpit und <ui>Traffic and load</ui> aktualisieren sich selbst, solange der Tab auf dem Bildschirm ist. Das Intervall legt <ui>Live blocks of the panel, seconds (10–300)</ui> in den <a href="/configuration.html#lists-and-live-blocks">Einstellungen</a> fest, standardmäßig 10 Sekunden. <ui>Pause</ui> hält einen Teil der Seite an, <ui>Resume</ui> holt sofort frische Daten.</p>
+<p><ui>Traffic and load</ui> zeigt ausgehenden und eingehenden Traffic, Prozessor und Speicher: aktuell, als Spitze und im Durchschnitt. Das Diagramm hält 30 Messpunkte.</p>
+
+<h2>Die Fenster</h2>
+<table>
+  <thead><tr><th>Fenster</th><th>Was es zeigt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Server and PHP</ui></td><td>Das System, den Webserver, HTTPS, die Einstellungen von PHP und OPcache</td></tr>
+    <tr><td><ui>Software</ui></td><td>Die Versionen von SLAED CMS, PHP, der Datenbank und des Webservers</td></tr>
+    <tr><td><ui>OPcache</ui></td><td>Ob OPcache arbeitet, wie viele Skripte es vorhält und wie oft es sie fertig vorfindet</td></tr>
+    <tr><td><ui>Database and request</ui></td><td>Den Server, die Größe, die Verbindungen und wie viel vom InnoDB-Puffer die Datenbank belegt. Einzelne Tabellen stehen unter <a href="/database.html">Datenbank</a>.</td></tr>
+    <tr><td><ui>Security</ui></td><td>Die letzten 24 Stunden: fehlgeschlagene Anmeldungen am Panel, das letzte Protokollereignis und Datenbankfehler</td></tr>
+    <tr><td><ui>Storage</ui></td><td>Die Größe von Uploads, Backups, Protokollen und Cache sowie das Datum des letzten Backups</td></tr>
+    <tr><td><ui>Disk</ui></td><td>Belegten und freien Platz, mit <ui>Low on space</ui> unter 10 % frei</td></tr>
+    <tr><td><ui>Limits</ui></td><td>Das Speicherlimit, das Zeitlimit und die Upload-Größen von PHP</td></tr>
+    <tr><td><ui>Site</ui></td><td>Den größten Upload, ob die Website geöffnet ist, ob Statistik, Newsletter und Cache eingeschaltet sind, und die Zahl der Nachrichten und Dateien</td></tr>
+    <tr><td><ui>PHP extensions</ui></td><td><ui>Required by SLAED</ui>, <ui>Recommended</ui>, <ui>Other loaded</ui> und <ui>Off</ui></td></tr>
+  </tbody>
+</table>
+<p>Eine Zeile, die der Server nicht gemeldet hat, zeigt <ui>No info</ui>.</p>
+<table>
+  <thead><tr><th>Gruppe</th><th>Erweiterungen</th></tr></thead>
+  <tbody>
+    <tr><td>Für SLAED erforderlich</td><td>ctype, curl, filter, gd, json, mbstring, PDO, pdo_mysql, session</td></tr>
+    <tr><td>Empfohlen</td><td>dom, fileinfo, intl, OPcache, openssl, Phar, sodium, zip, zlib</td></tr>
+  </tbody>
+</table>
+<note kind="warn" title="Protokolle und Cache im Blick behalten">Wachsen ihre Ordner schnell, leeren Sie den Cache in den <a href="/configuration.html#optimization">Einstellungen</a> und löschen Sie alte Protokolle unter <a href="/logs.html">Protokolle</a>. Sonst füllen sie das Kontingent des Hostings.</note>
+
+<h2>Das Cockpit auf der Startseite</h2>
+<p>Die Startseite des Panels hat ein eigenes Cockpit, <ui>System state</ui>. Die Ringe sind dieselben, aber seine Leuchte prüft SLAED selbst mit 16 Prüfungen. Jede Zeile seiner Übersicht führt zu der Stelle, an der Sie die Ursache beheben.</p>
+<table>
+  <thead><tr><th>Prüfung</th><th>Gelb</th><th>Rot</th></tr></thead>
+  <tbody>
+    <tr><td>Ordnerschutz</td><td>seit einem Tag kein Selbsttest oder eine unklare Antwort</td><td>ein Dienstordner ist aus dem Netz erreichbar</td></tr>
+    <tr><td>Installationsdatei</td><td><code>setup.php</code> liegt im Stammverzeichnis der Website</td><td>—</td></tr>
+    <tr><td>PHP-, Website- und Dateifehler</td><td>ab 1 pro Tag</td><td>ab 100 pro Tag</td></tr>
+    <tr><td>Datenbankfehler</td><td>ab 1 pro Tag</td><td>ab 10 pro Tag</td></tr>
+    <tr><td>Festplatte</td><td>über 75 % belegt</td><td>unter 10 % frei</td></tr>
+    <tr><td>Backup</td><td>älter als sein Limit, oder Backups sind aus</td><td>gar kein Backup</td></tr>
+    <tr><td>Fehlgeschlagene Anmeldungen</td><td>ab 20 fehlgeschlagenen Anmeldungen am Panel pro Tag</td><td>—</td></tr>
+    <tr><td>Sicherheitsereignisse</td><td>ab 1 pro Tag</td><td>—</td></tr>
+    <tr><td>Scheduler</td><td>ein Job ist mehr als eine Stunde verspätet</td><td>—</td></tr>
+    <tr><td>HTTPS</td><td>die Adresse der Website beginnt nicht mit <code>https://</code></td><td>—</td></tr>
+    <tr><td>OPcache</td><td>aus</td><td>—</td></tr>
+    <tr><td>PHP-Version</td><td>unter 8.5.0</td><td>—</td></tr>
+    <tr><td>E-Mail</td><td>eine E-Mail wartet länger als eine Stunde in der Warteschlange</td><td>—</td></tr>
+    <tr><td>Updates</td><td>eine neue Version ist erschienen</td><td>die Version behebt Sicherheitslücken</td></tr>
+  </tbody>
+</table>
+<p>Ein Backup oder ein Selbsttest, der auf einer neuen Website noch nicht gelaufen ist, zeigt eine blaue Markierung und wartet auf den ersten Lauf. Das ist kein Ausfall.</p>
+
+<h2>Notizen für Administratoren</h2>
+<p>Ist <ui>Enable the help page editor?</ui> in den <a href="/configuration.html#panel">Einstellungen</a> eingeschaltet, enthält der Reiter <ui>Help</ui> des Bereichs Ihre eigenen Notizen: Kontakte zum Hosting, Wartungsschritte, Pfade zu Protokollen. Die Notizen werden für die Sprache des Panels gespeichert.</p>
+<note kind="danger" title="Kein Ort für Passwörter">Jeder Administrator mit vollem Zugriff sieht diese Notizen.</note>
+
+<h2>Auf Shared Hosting</h2>
+<p>Die Website liest Prozessor, Netzwerk und Festplatte aus dem System: unter Linux aus den Dateien in <code>/proc/</code>, unter Windows mit einem PowerShell-Aufruf. Shared Hosting sperrt <code>/proc/</code> oft. Die Diagramme für Prozessor und Netzwerk bleiben dann bei 0 %. Das ist eine Grenze des Hostings, kein Fehler der Website.</p>

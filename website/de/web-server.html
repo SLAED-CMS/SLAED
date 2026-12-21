@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache, nginx und Shared Hosting für SLAED CMS</title>
+<meta name="description" content="Das Document Root auf public/ richten, Apache, LiteSpeed oder nginx einrichten, eine Variante für Shared Hosting wählen und PHP Schreibrechte geben.">
+<link rel="canonical" href="https://slaed.de/web-server.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/web-server.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/web-server.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/web-server.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Webserver einrichten">
+<meta property="og:description" content="Das Document Root auf public/ richten, Apache, LiteSpeed oder nginx einrichten, eine Variante für Shared Hosting wählen und PHP Schreibrechte geben.">
+<meta property="og:url" content="https://slaed.de/web-server.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-start.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Einstieg">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Webserver einrichten","image":"https://slaed.de/assets/img/social-start.jpg","description":"Das Document Root auf public/ richten, Apache, LiteSpeed oder nginx einrichten, eine Variante für Shared Hosting wählen und PHP Schreibrechte geben.","url":"https://slaed.de/web-server.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Webserver einrichten"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/web-server.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Einstieg</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html" aria-current="page">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/web-server.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li aria-current="page">Webserver einrichten</li>
+          </ol>
+        </nav>
+        <h1>Webserver einrichten</h1>
+        <p class="sl-lead">Nur der Ordner public/ von SLAED darf aus dem Web erreichbar sein. Diese Seite zeigt, wie Sie das auf Ihrem eigenen Server und beim Shared Hosting einrichten.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Einstieg</span></li>
+          <li><span class="sl-pill">5 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="5">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 05</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#only-public-is-open-to-the-web" data-part="1">Nur public/ ist im Web offen</a>
+            </li>
+            <li><a href="#root-on-public" data-part="2">Document Root auf public/</a>
+              <ol>
+                <li><a href="#apache-and-litespeed" data-part="2">Apache und LiteSpeed</a></li>
+                <li><a href="#nginx" data-part="2">nginx</a></li>
+                <li><a href="#another-web-server" data-part="2">Ein anderer Webserver</a></li>
+              </ol>
+            </li>
+            <li><a href="#shared-hosting" data-part="3">Shared Hosting</a>
+              <ol>
+                <li><a href="#variant-1-you-can-choose-the-document-root" data-part="3">Variante 1. Sie können das Document Root wählen</a></li>
+                <li><a href="#variant-2-the-root-is-fixed-and-the-server-is-apache-or-litespeed" data-part="3">Variante 2. Das Document Root ist fest, und der Server ist Apache oder LiteSpeed</a></li>
+                <li><a href="#variant-3-the-root-is-fixed-and-its-parent-folder-is-yours" data-part="3">Variante 3. Das Document Root ist fest, und sein übergeordneter Ordner gehört Ihnen</a></li>
+              </ol>
+            </li>
+            <li><a href="#permissions" data-part="4">Zugriffsrechte</a>
+            </li>
+            <li><a href="#check-the-result" data-part="5">Das Ergebnis prüfen</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="only-public-is-open-to-the-web"><span>Nur public/ ist im Web offen</span><a class="sl-anchor" href="#only-public-is-open-to-the-web" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Eine Version von SLAED hat mehrere Ordner. Der Browser darf nur einen davon erreichen, <code>public/</code>. Er enthält die Einstiegsdateien, die Themes und die Plugins.</p>
+<p>Alles andere bleibt außerhalb:</p>
+<div class="sl-table" data-name="Nur public/ ist im Web offen"><table>
+  <thead><tr><th>Ordner</th><th>Was er enthält</th></tr></thead>
+  <tbody>
+    <tr><td><code>core/</code>, <code>admin/</code>, <code>modules/</code></td><td>Den Code des Systems</td></tr>
+    <tr><td><code>config/</code></td><td>Die Einstellungen und das Passwort der Datenbank</td></tr>
+    <tr><td><code>storage/</code></td><td>Den Cache, die Protokolle und die Backups der Datenbank</td></tr>
+    <tr><td><code>uploads/</code></td><td>Jede Datei, die Benutzer und Administratoren hochladen</td></tr>
+    <tr><td><code>setup/</code></td><td>Den Installer. Er löscht sich am Ende selbst.</td></tr>
+  </tbody>
+</table></div>
+<p>Hochgeladene Bilder öffnen sich trotzdem im Browser. Die Website liefert sie selbst unter <code>/uploads/…</code> aus und prüft jede Anfrage. Private Dateien, etwa Anhänge privater Nachrichten, öffnen sich nur für diejenigen, die sie sehen dürfen.</p>
+<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">Öffnen Sie bei nginx nie das ganze Projekt</p><p>nginx und IIS lesen keine <code>.htaccess</code>. Zeigt das Document Root auf das ganze Projekt, liefern sie die Protokolle, die Backups und die privaten Uploads an jeden aus. Auf einem solchen Server ist nur das Document Root auf <code>public/</code> sicher.</p></div></div>
+
+<h2 id="root-on-public"><span>Document Root auf public/</span><a class="sl-anchor" href="#root-on-public" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Das ist die empfohlene Einrichtung für jeden Server. Richten Sie das Document Root (Stammverzeichnis der Website) Ihrer Domain auf den Ordner <code>public</code> im Projekt, zum Beispiel <code>/var/www/slaed/public</code>.</p>
+<h3 id="apache-and-litespeed"><span>Apache und LiteSpeed</span><a class="sl-anchor" href="#apache-and-litespeed" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Die Datei <code>public/.htaccess</code> enthält alle Regeln. Der Server braucht zwei Dinge:</p>
+<ul>
+  <li>Das Modul <code>mod_rewrite</code> ist eingeschaltet.</li>
+  <li>Die Website erlaubt <code>.htaccess</code>-Dateien mit <code>AllowOverride All</code>.</li>
+</ul>
+<h3 id="nginx"><span>nginx</span><a class="sl-anchor" href="#nginx" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>nginx liest keine <code>.htaccess</code>. Die Version enthält die Datei <code>nginx.conf.example</code> mit einem fertigen <code>server</code>-Block. Kopieren Sie ihn in die Konfiguration Ihrer Website und ändern Sie drei Zeilen:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>nginx</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>server_name example.com;
+root /var/www/slaed/public;
+fastcgi_pass unix:/run/php/php8.4-fpm.sock;</code></pre></div>
+<ul>
+  <li><code>server_name</code> ist Ihre Domain.</li>
+  <li><code>root</code> ist der Ordner <code>public</code> Ihres Projekts.</li>
+  <li><code>fastcgi_pass</code> ist der Socket oder die Adresse von PHP-FPM 8.4 auf Ihrem Server.</li>
+</ul>
+<p>Den Rest erledigt der Block. Er leitet jede Adresse an <code>index.php</code>, liefert <code>/uploads/</code> über die Website aus und sperrt die Dateien der Themes. Ist PHP nicht erreichbar, zeigen die Fehler 502 und 504 die statische Seite <code>error.html</code>.</p>
+<p>Prüfen Sie die Datei und laden Sie nginx neu:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>bash</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>nginx -t &amp;&amp; nginx -s reload</code></pre></div>
+<h3 id="another-web-server"><span>Ein anderer Webserver</span><a class="sl-anchor" href="#another-web-server" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>IIS, Caddy und andere Server brauchen eine Regel, die Sie von Hand schreiben. Jeder Pfad, der keine Datei und kein Ordner ist, geht an <code>index.php</code>.</p>
+<p>Ohne diese Regel öffnet sich die Startseite, und jede andere Seite zeigt den 404-Fehler des Servers. Jede Seite von SLAED hat eine lesbare Adresse, etwa <code>/news/</code>, und keine Einstellung schaltet sie ab.</p>
+
+<h2 id="shared-hosting"><span>Shared Hosting</span><a class="sl-anchor" href="#shared-hosting" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Beim Shared Hosting können Sie die Serverkonfiguration oft nicht bearbeiten. Nehmen Sie die erste Variante, die Ihr Hosting erlaubt.</p>
+<h3 id="variant-1-you-can-choose-the-document-root"><span>Variante 1. Sie können das Document Root wählen</span><a class="sl-anchor" href="#variant-1-you-can-choose-the-document-root" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Die meisten Hosting-Panels erlauben das, zum Beispiel cPanel für Addon-Domains und Subdomains, Plesk und ISPmanager.</p>
+<ol class="sl-steps">
+  <li><p>Laden Sie das Projekt in einen eigenen Ordner hoch, zum Beispiel <code>slaed/</code>.</p></li>
+  <li><p>Setzen Sie im Hosting-Panel das Document Root der Domain auf <code>slaed/public</code>.</p></li>
+</ol>
+<p>Das ist dieselbe sichere Einrichtung wie auf Ihrem eigenen Server.</p>
+<h3 id="variant-2-the-root-is-fixed-and-the-server-is-apache-or-litespeed"><span>Variante 2. Das Document Root ist fest, und der Server ist Apache oder LiteSpeed</span><a class="sl-anchor" href="#variant-2-the-root-is-fixed-and-the-server-is-apache-or-litespeed" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Das Document Root ist ein Ordner, den Sie nicht ändern können, etwa <code>public_html</code> oder <code>www</code>. Laden Sie das ganze Projekt dort hinein.</p>
+<p>Die Datei <code>.htaccess</code> auf der obersten Ebene des Projekts leitet jede Anfrage nach <code>public/</code> weiter. Eine Adresse wie <code>/config/db.php</code> antwortet mit der Seite „Nicht gefunden“.</p>
+<p>Ohne <code>mod_rewrite</code> lehnt diese Datei jede Anfrage ab. Die Website öffnet sich nicht, aber auch nichts Privates. Der Installer zeigt diese Variante als Warnung in der Zeile <span class="sl-ui"><span>Dokumentstamm</span></span>.</p>
+<h3 id="variant-3-the-root-is-fixed-and-its-parent-folder-is-yours"><span>Variante 3. Das Document Root ist fest, und sein übergeordneter Ordner gehört Ihnen</span><a class="sl-anchor" href="#variant-3-the-root-is-fixed-and-its-parent-folder-is-yours" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Das ist die klassische cPanel-Struktur <code>/home/&lt;user&gt;/public_html</code>.</p>
+<ol class="sl-steps">
+  <li><p>Laden Sie das Projekt in Ihren Home-Ordner hoch, den übergeordneten Ordner von <code>public_html</code>.</p></li>
+  <li><p>Verschieben Sie den Inhalt von <code>public/</code> nach <code>public_html</code> und löschen Sie den leeren Ordner <code>public/</code>.</p></li>
+</ol>
+<p>Jetzt liegen <code>core/</code>, <code>config/</code>, <code>storage/</code> und <code>uploads/</code> neben <code>public_html</code>, nie darin. Die Einstiegsdateien finden das Projekt im übergeordneten Ordner ihres eigenen Ordners, deshalb darf dieser Ordner beliebig heißen.</p>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Das Panel aktualisiert public_html nicht</p><p>Ein Update aus dem Panel schreibt in den Ordner <code>public/</code> des Projekts. Die Einstiegsdateien und die Themes in <code>public_html</code> bleiben alt. Nehmen Sie bei Apache oder LiteSpeed Variante 2. Andernfalls <a href="/upgrade.html#update-by-hand">aktualisieren Sie von Hand</a> und legen den Inhalt von <code>public/</code> in <code>public_html</code>.</p></div></div>
+
+<h2 id="permissions"><span>Zugriffsrechte</span><a class="sl-anchor" href="#permissions" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>PHP legt Dateien in drei Ordnern an: <code>config/</code>, <code>storage/</code> und <code>uploads/</code>. Es reicht nicht, die Dateien darin beschreibbar zu machen. Eine Version enthält keine <code>config/db.php</code>, und jedes Speichern der Einstellungen ersetzt eine Datei über eine temporäre Datei.</p>
+<p>Bei den meisten Shared-Hosting-Angeboten läuft PHP unter Ihrem eigenen Konto. Dann muss sich nichts ändern.</p>
+<p>Die Dateien wurden vielleicht unter einem anderen Konto hochgeladen als dem, unter dem PHP läuft. Dann nennt der Installer das Konto von PHP in einer fehlgeschlagenen Zeile seines Schritts <span class="sl-ui"><span>Server</span></span>. Machen Sie dieses Konto zum Eigentümer der Ordner, oder geben Sie ihrer Gruppe Schreibrechte:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>bash</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code># Make the account of PHP the owner
+chown -R &lt;php-account&gt; config/ storage/ uploads/
+
+# Or, when that account is in the group of the folders
+chmod -R 775 config/ storage/ uploads/</code></pre></div>
+<p>Der Dateimanager eines Hosting-Panels kann das meist auch ohne Kommandozeile.</p>
+<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">777 vermeiden</p><p>Nutzen Sie <code>777</code> nur, wenn der Hoster keinen anderen Weg lässt. Damit darf jedes Konto auf dem Server in diese Ordner schreiben.</p></div></div>
+
+<h2 id="check-the-result"><span>Das Ergebnis prüfen</span><a class="sl-anchor" href="#check-the-result" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Öffnen Sie Ihre Website im Browser und hängen Sie <code>/config/db.php</code> an ihre Adresse an. Sie müssen die Seite „Nicht gefunden“ sehen, nie einen Download oder eine leere Seite.</p>
+<p>Die Website prüft das auch selbst. Das Projekt und die Ordner <code>config/</code>, <code>storage/</code>, <code>uploads/</code> und <code>admin/info/</code> enthalten eine Datei <code>check.txt</code> mit zufälligem Text. Einmal pro Stunde ruft der Scheduler-Job <code>selfcheck</code> jede davon über das Web ab. Liefert der Server eine davon aus, zeigt die Startseite des Panels eine Warnung mit ihrer Adresse.</p>
+<p>Das letzte Ergebnis mit Datum steht auf dem ersten Reiter von <span class="sl-ui"><span>Sicherheit</span></span>. <a href="/security.html">Mehr über die Sicherheitseinstellungen</a></p>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/installation.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg></span><span class="sl-card-title">Installation</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/first-steps.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-signpost-split"></use></svg></span><span class="sl-card-title">Erste Schritte</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/web-server.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

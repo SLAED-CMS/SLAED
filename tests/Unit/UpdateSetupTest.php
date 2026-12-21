@@ -237,6 +237,35 @@ final class UpdateSetupTest extends TestCase
         }
     }
 
+    # A new site takes no menu item of the shipped layout that leads to another site, and every item it keeps has a title in the language of the installation
+    #[Test]
+    public function aNewSiteKeepsNoOutsideMenuLink(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $code = (string)file_get_contents($root.'/setup/index.php');
+        $from = strpos($code, 'function getSetupItems(');
+        $this->assertNotFalse($from, 'The installer lost getSetupItems()');
+        if (!function_exists('getSetupItems')) eval(substr($code, $from, strpos($code, "\n}\n", $from) - $from + 3));
+        preg_match_all('/(\d+) => \[/', substr($code, $at = (int)strpos($code, 'function getSetupMenu('), strpos($code, "\n}\n", $at) - $at), $ids);
+        $menus = (array)(require $root.'/config/layout.php')['layout']['menus'];
+        $walk = static function (array $items) use (&$walk): array {
+            $out = [];
+            foreach ($items as $item) $out = array_merge($out, [[(int)$item['id'], (string)$item['href']]], $walk((array)$item['kids']));
+            return $out;
+        };
+        $far = 0;
+        foreach ($menus as $name => $items) {
+            $far += count(array_filter($walk((array)$items), static fn (array $one): bool => str_starts_with($one[1], 'http')));
+            foreach ($walk(getSetupItems((array)$items, [])) as [$id, $href]) {
+                $this->assertStringStartsNotWith('http', $href, 'The menu '.$name.' of a new site leads to another site');
+                $this->assertContains((string)$id, $ids[1], 'The item '.$id.' of the menu '.$name.' has no title in the language of the installation');
+            }
+        }
+        $this->assertGreaterThan(0, $far, 'The shipped layout holds no outside menu link, so the check proves nothing');
+        $kid = ['id' => 2, 'href' => '//x.test', 'kids' => []];
+        $this->assertSame([['id' => 1, 'href' => '/a', 'kids' => []]], getSetupItems([['id' => 1, 'href' => '/a', 'kids' => [$kid]]], []));
+    }
+
     # A repeat after the mark modules reads the _modules table of 6.2 no more: forum, which the owner switched on between the runs, stays on, the rights stay names
     # The answer says the switches were carried by the first run
     #[Test]

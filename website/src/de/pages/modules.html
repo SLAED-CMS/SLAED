@@ -1,0 +1,139 @@
+<!--
+title: Module
+nav: Module
+head: SLAED CMS Module: Bereiche einschalten, Zugriff festlegen
+description: Module einer Website mit SLAED CMS verwalten: ein- und ausschalten, Zugriff festlegen, Blöcke und Icons wählen, ein Modul aus einem Ordner installieren.
+summary: Module ein- und ausschalten, festlegen, wer sie sieht, ihre Blöcke und Icons wählen und neue Module installieren.
+lead: Ein Modul ist ein Teil der Website, etwa das Forum, die Suche oder das Kontaktformular. Der Bereich Module schaltet sie ein und aus und bestimmt, wer sie öffnen darf.
+icon: puzzle
+keys: modul installieren, modul aktivieren, modul deaktivieren, modulzugriff, berechtigungen, zugriffsrechte, modultabellen, fremdes modul, third-party module
+access: full
+-->
+<h2>Die Liste der Module</h2>
+<p>Der Reiter „Home“ listet alle Module der Website. Der Filter <ui>Type</ui> zeigt <ui>All</ui>, nur die Module der Website oder nur die Bereiche des Panels.</p>
+<table>
+  <thead><tr><th>Spalte</th><th>Was sie zeigt</th></tr></thead>
+  <tbody>
+    <tr><td>Name</td><td>Der Titel des Moduls mit einem Icon seiner Art.</td></tr>
+    <tr><td>Modul</td><td>Der Systemname, also der Name seines Ordners.</td></tr>
+    <tr><td>Zugriff</td><td>Wer das Modul sieht: <ui>All visitors</ui>, <ui>Registered users only</ui> oder <ui>Administrators only</ui>.</td></tr>
+    <tr><td>Gruppe</td><td>Die Benutzergruppe, für die das Modul offen ist, falls es eine gibt.</td></tr>
+    <tr><td><ui>Status</ui></td><td>Ein oder aus.</td></tr>
+  </tbody>
+</table>
+<p>Das Menü <b>…</b> einer Zeile schaltet ein Modul ein oder aus. Die Änderung wirkt nach 10 Sekunden, und <ui>Undo</ui> nimmt sie zurück. Derselbe Schalter steht im Menü jedes Bereichs im Panel.</p>
+<p>Ein ausgeschalteter Bereich des Panels verschwindet von der Startseite des Panels, aus dem Seitenmenü, dem schwebenden Menü und dem Schnellzugriff. Ein Administrator mit vollem Zugriff öffnet ihn weiterhin über seine Adresse und schaltet ihn in dieser Liste wieder ein. Der Bereich <ui>Modules</ui> hat keinen Schalter.</p>
+
+<h2>Modul installieren</h2>
+<p>Kopieren Sie den Ordner des Moduls auf dem Server nach <code>modules/</code>. Öffnen Sie dann <ui>Modules</ui>. Der Bereich findet den neuen Ordner und meldet <ui>New modules found</ui>.</p>
+<ul>
+  <li>Ein Modul der Website wird ausgeschaltet hinzugefügt. Schalten Sie es ein, wenn es bereit ist.</li>
+  <li>Ein Bereich des Panels wird eingeschaltet hinzugefügt.</li>
+  <li>Ein Ordner, der auf dem Server fehlt, verschwindet mit seinen Einstellungen aus der Liste: <ui>Deleted modules</ui>.</li>
+  <li><ui>Duplicate modules found</ui> bedeutet, dass ein Bereich des Panels und ein Modul denselben Namen haben. Benennen Sie eines davon um.</li>
+</ul>
+<h3>Tabellen eines Moduls</h3>
+<p>Viele Module speichern ihre Daten in eigenen Tabellen. Drei Aktionen im Menü <b>…</b> verwalten sie:</p>
+<ul>
+  <li><ui>Install database tables</ui> legt die Tabellen an. Die Aktion erscheint, solange das Modul keine Tabellen hat.</li>
+  <li><ui>Delete database tables</ui> löscht die Tabellen mit allen Daten. Das lässt sich nicht rückgängig machen.</li>
+  <li><ui>Update database tables</ui> aktualisiert ihre Struktur, wenn das Modul <code>sql/update.sql</code> mitbringt.</li>
+</ul>
+<p>Jede Aktion fragt zuerst nach und meldet dann jede Tabelle mit <code>OK</code> oder einem Fehler. Solange die Tabellen fehlen, zeigt der Bereich des Moduls im Panel nur einen Hinweis, sie zu installieren.</p>
+
+<h2>Einstellungen eines Moduls</h2>
+<p>Öffnen Sie das Menü <b>…</b> eines Moduls und wählen Sie <ui>Full editing</ui>.</p>
+<table>
+  <thead><tr><th>Feld</th><th>Was es festlegt</th></tr></thead>
+  <tbody>
+    <tr><td>Sprache</td><td>Die Sprachkonstante des Titels, etwa <code>_NEWS</code>. Menü und Navigation zeigen ihren Text.</td></tr>
+    <tr><td><ui>Icon</ui></td><td>Ein Icon aus Bootstrap Icons. <ui>Choose icon</ui> öffnet ein Fenster mit Suche.</td></tr>
+    <tr><td><ui>Status</ui></td><td>Ein oder aus. Die Adresse eines ausgeschalteten Moduls antwortet Besuchern mit 404. Administratoren mit Rechten darauf öffnen es weiterhin.</td></tr>
+    <tr><td><ui>Who can see this?</ui></td><td>Alle Besucher, nur Benutzer oder nur Administratoren. Ein Gast sieht anstelle eines Moduls für Benutzer eine Einladung zur Registrierung.</td></tr>
+    <tr><td><ui>Users of the group</ui></td><td>Beschränkt ein Modul für Benutzer auf eine einzige Gruppe. Eine Sondergruppe lässt ihre Mitglieder ein, eine Gruppe nach Punkten jeden Benutzer mit mindestens ihren Punkten und mehr als 0.</td></tr>
+    <tr><td><ui>Side blocks</ui>, <ui>Centre blocks</ui></td><td>Welche Blöcke die Seiten des Moduls zeigen, zum Beispiel <ui>Left and right</ui> oder keine.</td></tr>
+    <tr><td><ui>Show in the modules block?</ui></td><td>Ob der Modulblock der Website auf das Modul verlinkt.</td></tr>
+  </tbody>
+</table>
+<p>Klicken Sie auf <ui>Save</ui>. Die Liste öffnet sich wieder mit demselben Filter.</p>
+<note kind="info" title="Wo die Einstellungen liegen">Die Liste der Module und ihre Einstellungen liegen in der Datei <code>config/modules.php</code>, nicht in der Datenbank. PHP muss diese Datei schreiben können.</note>
+
+<h2>Was ein Besucher sieht</h2>
+<table>
+  <thead><tr><th>Fall</th><th>Antwort</th></tr></thead>
+  <tbody>
+    <tr><td>Das Modul ist ausgeschaltet</td><td>404</td></tr>
+    <tr><td><ui>Administrators only</ui></td><td>403 mit <ui>Sorry, this section of the site is for administrators only.</ui></td></tr>
+    <tr><td><ui>Registered users only</ui>, ein Gast</td><td>403 mit einer Einladung zur Registrierung und Anmeldung</td></tr>
+    <tr><td><ui>Registered users only</ui>, ein Benutzer außerhalb der Gruppe</td><td>403 mit dem Namen der Gruppe, für die das Modul offen ist</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Eine Seite mit 403 trägt den Titel <ui>Access denied</ui>.</li>
+  <li>Ein Administrator mit vollem Zugriff oder mit Rechten auf das Modul öffnet es in jedem Fall.</li>
+  <li>Der Modulblock verlinkt ein Modul für Benutzer auch für Gäste. Ein Modul für Administratoren erscheint dort nur für sie.</li>
+</ul>
+
+<h2>Das Modul der Startseite</h2>
+<p>Die Startseite zeigt ein Modul oder einen Inhaltstyp. Wählen Sie ihn unter <ui>Home page module</ui> in den <a href="/configuration.html#general">Einstellungen</a>.</p>
+<ul>
+  <li>Sind mehrere gewählt, zeigt jeder Besuch zufällig eines davon, und zwar unter denen, die der Besucher öffnen darf.</li>
+  <li>Darf der Besucher keines davon öffnen, antwortet das erste wie unter seiner eigenen Adresse. Ein ausgeschaltetes Modul ergibt 404, ein für den Besucher gesperrtes Modul 403.</li>
+</ul>
+<p>Im <a href="/site-builder.html">Website-Baukasten</a> enthält die Startseite den Abschnitt <ui>Module content</ui>. Sein Feld <ui>Module</ui> bestimmt, was dort steht:</p>
+<ul>
+  <li><ui>Home</ui> übernimmt das Modul aus <ui>Home page module</ui>.</li>
+  <li>Ein Modul oder ein Inhaltstyp aus der Liste steht stattdessen dort.</li>
+  <li>Ohne diesen Abschnitt zeigt die Startseite nur ihre übrigen Abschnitte.</li>
+</ul>
+
+<h2>Mitgelieferte Module</h2>
+<p>Eine neue Website hat elf Module. Alle sind eingeschaltet und für alle Besucher offen, außer <ui>Recommend</ui>, das für registrierte Benutzer gedacht ist.</p>
+<table>
+  <thead><tr><th>Modul</th><th>Adresse</th><th>Blöcke</th><th>Was es tut</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/content.html">Inhalte</a>, <code>node</code></td><td>Jeder Inhaltstyp hat seine eigene, etwa <code>/news</code></td><td><code>node.php</code></td><td>Alle Inhaltstypen: Nachrichten, Seiten, Dateien, eine Galerie und mehr.</td></tr>
+    <tr><td><a href="/forum.html">Forum</a>, <code>forum</code></td><td><code>/forum</code></td><td><code>forum.php</code>, <code>center_forum.php</code></td><td>Ein Forum mit Themen, Beiträgen und Zugriffsrechten.</td></tr>
+    <tr><td><a href="/users.html">Benutzer</a>, <code>account</code></td><td><code>/account</code>, Profile unter <code>/users/</code></td><td><code>login.php</code>, <code>user_info.php</code></td><td>Registrierung, Anmeldung, Profile und das Konto eines Benutzers mit seinen <a href="/private-messages.html">privaten Nachrichten</a>.</td></tr>
+    <tr><td><a href="/site-search.html">Suche</a>, <code>search</code></td><td><code>/search</code></td><td><code>search.php</code></td><td>Die Suche der Website.</td></tr>
+    <tr><td><a href="/surveys.html">Umfragen</a>, <code>voting</code></td><td><code>/voting</code></td><td><code>voting.php</code></td><td>Umfragen auf einer eigenen Seite oder bei Beiträgen.</td></tr>
+    <tr><td><a href="/feedback.html">Kontaktaufnahme</a>, <code>contact</code></td><td><code>/contact</code></td><td>—</td><td>Ein Kontaktformular, das E-Mails an die Administration sendet.</td></tr>
+    <tr><td><a href="/rss.html">RSS-Kanäle</a>, <code>rss</code></td><td><code>/rss</code></td><td>—</td><td>Die RSS-Feeds der Website.</td></tr>
+    <tr><td><a href="/sitemap.html">Sitemap</a>, <code>sitemap</code></td><td><code>/sitemap</code></td><td>—</td><td>Die Datei <code>sitemap.xml</code> und die Seite der Sitemap.</td></tr>
+    <tr><td><a href="/users.html#top-users">Top-Benutzer</a>, <code>users</code></td><td><code>/users</code></td><td>—</td><td>Die Benutzer, geordnet nach ihren Punkten.</td></tr>
+    <tr><td><a href="#recommend">Seite empfehlen</a>, <code>recommend</code></td><td><code>/recommend</code></td><td>—</td><td>Ein Formular, um die Website einem Freund zu empfehlen.</td></tr>
+    <tr><td><a href="#presentation">Präsentation</a>, <code>presentation</code></td><td><code>/presentation</code></td><td><code>img.php</code></td><td>Eine Seite, die Ihren Besuchern SLAED CMS vorstellt.</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Die Spalte Modul der Liste zeigt den Namen des Ordners, etwa <code>account</code>.</li>
+  <li>Die Blöcke sind Dateien in <code>blocks/</code>. Platzieren Sie sie unter <a href="/blocks.html">Blöcke</a> auf Seiten.</li>
+  <li>Die Suche der Website findet das Forum, die Umfragen und die Inhaltstypen mit eingeschalteter Suche.</li>
+  <li>Top-Benutzer, Seite empfehlen und Präsentation haben keinen Bereich im Panel. Ihre Einstellungen sind ihre Zeile in dieser Liste und die gemeinsamen Einstellungen unten.</li>
+</ul>
+
+<h3>Seite empfehlen</h3>
+<p>Das Formular <code>/recommend</code> sendet einem Freund eine E-Mail mit dem Namen und der Adresse der Website.</p>
+<ul>
+  <li>Ein Gast sieht den Link im Modulblock und auf der Seite des Moduls eine Einladung zur Registrierung.</li>
+  <li>Das Formular fragt nach <ui>Your name</ui>, <ui>Your E-Mail</ui>, <ui>Your friend's name</ui> und <ui>Your friend's E-Mail</ui>. Bei einem Benutzer sind die ersten beiden Felder schon ausgefüllt.</li>
+  <li>Die E-Mail läuft über die Warteschlange von <a href="/mail.html">Mail</a>. Die Antwort des Freundes geht an den Absender.</li>
+  <li>Ein Benutzer erhält für <b>Empfehlung der Website</b> die Punkte, die auf dem Reiter <a href="/user-groups.html#points">Punkte</a> stehen.</li>
+  <li>Ist das Formular für alle Besucher offen, verlangt es von Gästen das Captcha, solange <ui>Protect contact and recommend forms</ui> unter <a href="/security.html#captcha">Sicherheit</a> eingeschaltet ist.</li>
+</ul>
+
+<h3>Präsentation</h3>
+<p>Die Seite <code>/presentation</code> stellt Ihren Besuchern SLAED CMS in zwölf Szenen vor: Module, Geschwindigkeit, Schutz, Geschichte, damit gebaute Websites und mehr. Schalten Sie das Modul in der Liste aus, wenn Ihre Besucher es nicht brauchen.</p>
+<p>Viele Zahlen sind Live-Daten Ihrer Website:</p>
+<ul>
+  <li>die Besucher online und die Besuche von heute, solange <ui>Enable statistics?</ui> unter <a href="/statistics.html">Statistik</a> eingeschaltet ist;</li>
+  <li>die Zeit, die Abfragen und der Speicher der Seite selbst;</li>
+  <li>die Versionen von PHP, der Datenbank und SLAED CMS;</li>
+  <li>die Benutzer, Kategorien, Blöcke, Beiträge und Module der Website.</li>
+</ul>
+<p>Die Szenen, die Abläufe und die Verhältnisse sind eine Vorführung, und einige davon sagen das auf der Seite. Das Diagramm über 30 Tage zeichnet die Tage vor der ersten Zählung Ihrer Website. Die Kurve der Stunden mischt Ihre Besuche mit einem typischen Tag.</p>
+<p>Auf Ihrer Website meldet die Szene <ui>Development</ui>, dass der Verlauf der Commits nicht verfügbar ist.</p>
+<p>Die Galerie der Websites, das Markenarchiv, die Grundsätze und die Rezensionen stammen aus <code>config/presentation.php</code> und dem Ordner <code>uploads/presentation/</code>. Bearbeiten Sie sie dort. Die Rezensionen sind auf Russisch.</p>
+<p>Der Abschnitt <ui>Showcase</ui> des <a href="/site-builder.html">Website-Baukastens</a> setzt die Galerie auf eine beliebige Seite. Die Blockdatei <code>img.php</code> zeigt ihre Bilder.</p>
+
+<p>Möchten Sie ein eigenes Modul schreiben? <a href="/creating-modules.html">Module erstellen</a></p>

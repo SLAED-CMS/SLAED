@@ -11,9 +11,11 @@ The section **Ratings** sets where and how visitors rate from 1 to 5, and shows 
 
 On the tab "Home" each area has its own block of settings. A block is folded: its header shows the name of the area, the interval and the marks of the settings that are on. A click on the header or on the sign "+" at its right opens the block, and the browser remembers the choice.
 
-* **Users** — the rating of a profile.
+* **Account** — the rating of the profile of a user.
 * **Forum** — the rating of a whole topic: the buttons stand only at its first post.
-* **Content types** — one block for each type of Node.
+* **Content - the name of the type**, such as "Content - News" — one block for each content type.
+
+The list "Target" on the tab "Ratings" names the areas with the same names.
 
 > [!IMPORTANT]
 > The content type must have the feature **Rating** on in its settings in the section *Content*. While it is off, the type has no rating, whatever the settings here say.
@@ -44,6 +46,7 @@ The visitor sees a refusal in place of the rating:
 * "The rated item was not found." — the item does not exist or is closed to this visitor.
 * "Rating is temporarily unavailable here: the rule of this section is broken." — the settings of the area in the configuration file are damaged. Open the tab "Home" and save the settings again.
 * "The rating was not saved, please try again." — a write failed.
+* "This request was already accepted with another value." — one and the same press arrived twice with different ratings, and the first one counts.
 
 ---
 
@@ -56,7 +59,7 @@ The tab **Ratings** shows the votes, newest first.
 * **Target** — the service name of the area and the number of the item after the sign `#`. For users the area is `account`, for the forum `forum`, for content `node.` with the name of the type.
 * **Voter** — who voted: `u:` and the number of the user, or `g:` and the IP address of a guest.
 * **Value** — the rating from 1 to 5.
-* **Status** — a green tick at a valid vote. An annulled vote shows the words "The vote is annulled.", the date, the number of the administrator after the sign `#` and the reason.
+* **Status** — an icon: a green tick at a valid vote, a grey crossed circle at an annulled one. A hint on hover over the icon of an annulled vote shows the words "The vote is annulled.", the date, the number of the administrator after the sign `#` and the reason.
 * **Options** — a menu with the item **Annul**. An annulled vote has no such item.
 
 **Filter.** The list "Target" picks the area: "All" or one of the areas. The choice applies at once. The field "No." narrows the list to one item and works only together with a chosen area. When nothing matches, the list says "Nothing found" and offers the button "Reset filter". When there are no votes at all, it says "No info".

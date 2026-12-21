@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="de" data-table="Tabelle" data-sprite="/assets/icons.svg?v=332e301b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAED CMS Architektur: Ordner, Einstiegsdateien und Anfragen</title>
+<meta name="description" content="So ist SLAED CMS aufgebaut: Ordner eines Projekts, Einstiegsdateien, der Weg einer Anfrage bis zur Seite und die gemeinsamen Objekte des Kerns.">
+<link rel="canonical" href="https://slaed.de/architecture.html">
+<link rel="alternate" hreflang="en" href="https://slaed.info/architecture.html">
+<link rel="alternate" hreflang="de" href="https://slaed.de/architecture.html">
+<link rel="alternate" hreflang="x-default" href="https://slaed.info/architecture.html">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SLAED CMS Dokumentation">
+<meta property="og:title" content="Architektur">
+<meta property="og:description" content="So ist SLAED CMS aufgebaut: Ordner eines Projekts, Einstiegsdateien, der Weg einer Anfrage bis zur Seite und die gemeinsamen Objekte des Kerns.">
+<meta property="og:url" content="https://slaed.de/architecture.html">
+<meta property="og:image" content="https://slaed.de/assets/img/social-code.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SLAED CMS Dokumentation: Entwickler">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slaed_cms">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/magistral.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
+<script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
+<script src="/assets/site.js?v=6b4a7d23" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Architektur","image":"https://slaed.de/assets/img/social-code.jpg","description":"So ist SLAED CMS aufgebaut: Ordner eines Projekts, Einstiegsdateien, der Weg einer Anfrage bis zur Seite und die gemeinsamen Objekte des Kerns.","url":"https://slaed.de/architecture.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Entwickler","item":"https://slaed.de/architecture.html"},{"@type":"ListItem","position":3,"name":"Architektur"}]}</script>
+</head>
+<body>
+<a class="sl-skip" href="#main">Zum Inhalt springen</a>
+<header class="sl-top">
+  <div class="sl-wrap">
+    <button class="sl-act sl-menu" type="button" aria-controls="sl-side" aria-expanded="false"
+      aria-label="Navigation öffnen" data-open="Navigation öffnen" data-close="Navigation schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-list"></use></svg></button>
+    <a class="sl-brand" href="/">
+      <img class="sl-day" src="/assets/img/logo.svg" width="98" height="30" alt="SLAED CMS">
+      <img class="sl-night" src="/assets/img/logo-band.svg" width="97" height="30" alt="SLAED CMS"><span>Doku</span>
+    </a>
+    <button class="sl-find" type="button" data-search title="Doku durchsuchen" aria-keyshortcuts="Control+K Meta+K">
+      <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg><span>Doku durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd>
+    </button>
+    <div class="sl-tools">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/architecture.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </div>
+</header>
+<section class="sl-band" aria-labelledby="sl-band-title">
+  <div class="sl-wrap">
+    <p class="sl-band-title" id="sl-band-title">Entwickler</p>
+    <p class="sl-band-note">8.0.0 Phoenix</p>
+  </div>
+</section>
+<div class="sl-page">
+  <nav class="sl-side" id="sl-side" aria-label="Dokumentation">
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-rocket-takeoff"></use></svg>Einstieg</p>
+      <ul class="sl-nav-list">
+        <li><a href="/">Einführung</a></li>
+        <li><a href="/requirements.html">Anforderungen</a></li>
+        <li><a href="/installation.html">Installation</a></li>
+        <li><a href="/web-server.html">Webserver einrichten</a></li>
+        <li><a href="/first-steps.html">Erste Schritte</a></li>
+        <li><a href="/upgrade.html">Updates</a></li>
+        <li><a href="/moving.html">Website umziehen</a></li>
+        <li><a href="/troubleshooting.html">Fehlerbehebung</a></li>
+        <li><a href="/features.html">Funktionen</a></li>
+        <li><a href="/under-the-hood.html">Unter der Haube</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-window-sidebar"></use></svg>Adminpanel</p>
+      <p class="sl-nav-part">Website</p>
+      <ul class="sl-nav-list">
+        <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+        <li><a href="/configuration.html">Einstellungen</a></li>
+        <li><a href="/site-builder.html">Website-Baukasten</a></li>
+        <li><a href="/look-and-branding.html">Aussehen und Branding</a></li>
+        <li><a href="/blocks.html">Blöcke</a></li>
+        <li><a href="/modules.html">Module</a></li>
+        <li><a href="/categories.html">Kategorien</a></li>
+        <li><a href="/additional-fields.html">Zusatzfelder</a></li>
+        <li><a href="/language-editor.html">Spracheditor</a></li>
+      </ul>
+      <p class="sl-nav-part">Benutzer</p>
+      <ul class="sl-nav-list">
+        <li><a href="/users.html">Benutzer</a></li>
+        <li><a href="/user-groups.html">Gruppen und Punkte</a></li>
+        <li><a href="/administrators.html">Administratoren</a></li>
+        <li><a href="/personal-data.html">Personenbezogene Daten</a></li>
+        <li><a href="/comments.html">Kommentare</a></li>
+        <li><a href="/ratings.html">Bewertungen</a></li>
+        <li><a href="/favorites.html">Favoriten</a></li>
+        <li><a href="/private-messages.html">Private Nachrichten</a></li>
+        <li><a href="/mail.html">Mail und Newsletter</a></li>
+      </ul>
+      <p class="sl-nav-part">Wartung</p>
+      <ul class="sl-nav-list">
+        <li><a href="/security.html">Sicherheit</a></li>
+        <li><a href="/scheduler.html">Scheduler</a></li>
+        <li><a href="/database.html">Datenbank</a></li>
+        <li><a href="/logs.html">Protokolle</a></li>
+        <li><a href="/monitoring.html">Monitoring</a></li>
+        <li><a href="/statistics.html">Statistik</a></li>
+        <li><a href="/file-manager.html">Datei-Manager</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-collection"></use></svg>Inhalte</p>
+      <ul class="sl-nav-list">
+        <li><a href="/content.html">Inhalte</a></li>
+        <li><a href="/ready-types.html">Vorgefertigte Typen</a></li>
+        <li><a href="/content-extensions.html">Erweiterungen</a></li>
+        <li><a href="/writing.html">Schreiben</a></li>
+        <li><a href="/forum.html">Forum</a></li>
+        <li><a href="/surveys.html">Umfragen</a></li>
+        <li><a href="/site-search.html">Website-Suche</a></li>
+        <li><a href="/rss.html">RSS</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+        <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-code-slash"></use></svg>Entwickler</p>
+      <p class="sl-nav-part">Kern</p>
+      <ul class="sl-nav-list">
+        <li><a href="/architecture.html" aria-current="page">Architektur</a></li>
+        <li><a href="/core-functions.html">Kernfunktionen</a></li>
+        <li><a href="/database-api.html">Datenbank-API</a></li>
+        <li><a href="/security-api.html">Sicherheits-API</a></li>
+        <li><a href="/rest-api.html">REST-API</a></li>
+        <li><a href="/performance.html">Performance</a></li>
+      </ul>
+      <p class="sl-nav-part">Module</p>
+      <ul class="sl-nav-list">
+        <li><a href="/creating-modules.html">Module erstellen</a></li>
+        <li><a href="/admin-api.html">Admin-API</a></li>
+        <li><a href="/block-development.html">Blockentwicklung</a></li>
+        <li><a href="/content-types.html">Inhaltstypen</a></li>
+      </ul>
+      <p class="sl-nav-part">Themes</p>
+      <ul class="sl-nav-list">
+        <li><a href="/templates.html">Templates</a></li>
+        <li><a href="/template-api.html">Template-API</a></li>
+        <li><a href="/template-reference.html">Template-Referenz</a></li>
+        <li><a href="/page-rendering.html">Seitenaufbau</a></li>
+        <li><a href="/custom-themes.html">Eigene Themes</a></li>
+        <li><a href="/builder-sections.html">Baukasten-Abschnitte</a></li>
+        <li><a href="/design-tokens.html">Design-Tokens</a></li>
+        <li><a href="/accessibility.html">Barrierefreiheit</a></li>
+      </ul>
+    </div>
+    <div class="sl-nav-group">
+      <p class="sl-nav-title"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg>Über SLAED</p>
+      <ul class="sl-nav-list">
+        <li><a href="/support.html">Support</a></li>
+        <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+        <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+        <li><a href="/privacy-policy.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="sl-side-more">
+      <div class="sl-seg" role="group" aria-label="Farbschema">
+        <button type="button" data-scheme="light" aria-pressed="false" aria-label="Hell" title="Hell"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-sun"></use></svg></button>
+        <button type="button" data-scheme="system" aria-pressed="true" aria-label="System" title="System"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-circle-half"></use></svg></button>
+        <button type="button" data-scheme="dark" aria-pressed="false" aria-label="Dunkel" title="Dunkel"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-moon-stars"></use></svg></button>
+      </div>
+      <a class="sl-act sl-lang" href="https://slaed.info/architecture.html" lang="en" hreflang="en" title="English">EN</a>
+      <a class="sl-act sl-gh" href="https://github.com/SLAED-CMS/SLAED" aria-label="SLAED CMS auf GitHub" title="SLAED CMS auf GitHub">
+        <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>      </a>
+      <a class="sl-btn sl-btn-main" href="/installation.html#download"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-download"></use></svg>Download</a>
+    </div>
+  </nav>
+  <div class="sl-scrim"></div>
+  <main class="sl-main" id="main">
+    <article class="sl-doc">
+      <header class="sl-head">
+        <nav class="sl-crumbs" aria-label="Brotkrumen">
+          <ol>
+            <li><a href="/">Doku</a></li>
+            <li><a href="/architecture.html">Entwickler</a></li>
+            <li aria-current="page">Architektur</li>
+          </ol>
+        </nav>
+        <h1>Architektur</h1>
+        <p class="sl-lead">SLAED CMS ist reines PHP ohne Framework. Ein Front Controller nimmt jede Seite der Website entgegen, der Kern lädt einmal pro Anfrage, und ein Modul gibt seine Seite über das Theme aus.</p>
+        <ul class="sl-meta">
+          <li><span class="sl-pill sl-pill-main">Entwickler</span></li>
+          <li><span class="sl-pill">7 Min. Lesezeit</span></li>
+          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+        </ul>
+      </header>
+      <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="12">
+        <details open>
+          <summary>Auf dieser Seite <span class="sl-toc-count">01 / 12</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-down"></use></svg></summary>
+          <div class="sl-toc-bar"><i></i></div>
+          <ol>
+            <li><a href="#the-shape" data-part="1">Der Aufbau</a>
+            </li>
+            <li><a href="#folders-of-a-project" data-part="2">Ordner eines Projekts</a>
+            </li>
+            <li><a href="#entry-files" data-part="3">Einstiegsdateien</a>
+            </li>
+            <li><a href="#the-path-of-a-request" data-part="4">Der Weg einer Anfrage</a>
+              <ol>
+                <li><a href="#light-paths-first" data-part="4">Zuerst die leichten Pfade</a></li>
+                <li><a href="#the-core-starts" data-part="4">Der Kern startet</a></li>
+                <li><a href="#the-address-is-read" data-part="4">Die Adresse wird gelesen</a></li>
+                <li><a href="#the-module-is-chosen" data-part="4">Das Modul wird gewählt</a></li>
+                <li><a href="#access-is-checked" data-part="4">Der Zugriff wird geprüft</a></li>
+                <li><a href="#the-page-is-printed" data-part="4">Die Seite wird ausgegeben</a></li>
+                <li><a href="#the-key-go" data-part="4">Der Schlüssel go</a></li>
+              </ol>
+            </li>
+            <li><a href="#request-keys" data-part="5">Schlüssel der Anfrage</a>
+            </li>
+            <li><a href="#readable-addresses" data-part="6">Lesbare Adressen</a>
+            </li>
+            <li><a href="#shared-objects" data-part="7">Gemeinsame Objekte</a>
+            </li>
+            <li><a href="#settings" data-part="8">Einstellungen</a>
+            </li>
+            <li><a href="#code-on-demand" data-part="9">Code bei Bedarf</a>
+            </li>
+            <li><a href="#modules-blocks-and-the-layout" data-part="10">Module, Blöcke und das Layout</a>
+            </li>
+            <li><a href="#storage" data-part="11">Speicher</a>
+            </li>
+            <li><a href="#read-next" data-part="12">Weiterlesen</a>
+            </li>
+          </ol>
+        </details>
+        <script>if (!matchMedia('(min-width: 1281px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+      </nav>
+      <div class="sl-prose">
+<h2 id="the-shape"><span>Der Aufbau</span><a class="sl-anchor" href="#the-shape" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Kern ist prozedurales PHP mit gemeinsamem Zustand. Es gibt kein Framework, keinen Service-Container und keine Middleware-Kette. Eine Anfrage durchläuft diese Schritte:</p>
+<ol>
+  <li>Eine Einstiegsdatei in <code>public/</code> bereitet die Anfrage vor.</li>
+  <li><code>core/system.php</code> lädt die Einstellungen, die Sicherheitsschicht, die Datenbank und das Theme.</li>
+  <li>Der Router wählt ein Modul, einen Bereich des Panels, einen Hilfsaufruf oder den Scheduler.</li>
+  <li>Das Modul liest seine Daten, ruft <code>setHead()</code> auf, gibt seinen Inhalt aus und ruft <code>setFoot()</code> auf.</li>
+  <li><code>setFoot()</code> setzt die Seite über das Theme zusammen.</li>
+</ol>
+
+<h2 id="folders-of-a-project"><span>Ordner eines Projekts</span><a class="sl-anchor" href="#folders-of-a-project" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Nur <code>public/</code> ist aus dem Web erreichbar. Alle anderen Ordner liegen daneben, deshalb erreicht ein Browser nie den Code, die Einstellungen oder die Uploads.</p>
+<div class="sl-table" data-name="Ordner eines Projekts"><table>
+  <thead><tr><th>Ordner</th><th>Inhalt</th></tr></thead>
+  <tbody>
+    <tr><td><code>public/</code></td><td>Das Document Root (Stammverzeichnis der Website): die Einstiegsdateien, <code>.htaccess</code>, <code>robots.txt</code>, <code>error.html</code>, die Themes in <code>templates/</code> und die Skripte in <code>plugins/</code></td></tr>
+    <tr><td><code>core/</code></td><td>Der Kern: Bootstrap, Sicherheit, Benutzer, Templates, Parser, Datenbank, Hilfsfunktionen des Panels</td></tr>
+    <tr><td><code>config/</code></td><td>Die Einstellungen, eine Datei pro Bereich</td></tr>
+    <tr><td><code>modules/</code></td><td>Die Module, je ein Ordner</td></tr>
+    <tr><td><code>admin/</code></td><td>Das Panel: seine eigenen Bereiche, Texte und Hilfe</td></tr>
+    <tr><td><code>blocks/</code></td><td>Die Dateiblöcke</td></tr>
+    <tr><td><code>lang/</code></td><td>Die Texte der Website in sechs Sprachen</td></tr>
+    <tr><td><code>storage/</code></td><td>Was die Website selbst schreibt: Cache, Protokolle, Backups, Zähler, die Sitemap</td></tr>
+    <tr><td><code>uploads/</code></td><td>Die Dateien von Benutzern und Redakteuren</td></tr>
+    <tr><td><code>setup/</code></td><td>Der Installer. Er löscht sich selbst, wenn die Installation abgeschlossen ist.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="entry-files"><span>Einstiegsdateien</span><a class="sl-anchor" href="#entry-files" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Einstiegsdateien"><table>
+  <thead><tr><th>Datei</th><th>Aufgabe</th></tr></thead>
+  <tbody>
+    <tr><td><code>public/index.php</code></td><td>Jede Seite der Website, die Dateien öffentlicher Upload-Ordner und die REST-API unter <code>/api/</code></td></tr>
+    <tr><td><code>public/admin.php</code></td><td>Das Panel. Der Installer und der Bereich „Sicherheit“ können ihm einen anderen Namen geben.</td></tr>
+    <tr><td><code>public/setup.php</code></td><td>Der Installer. Er wird mit <code>setup/</code> gelöscht.</td></tr>
+  </tbody>
+</table></div>
+<p>Jeder Einstieg definiert <code>BASE_DIR</code>, den Ordner des Projekts, und <code>PUBLIC_DIR</code>, den Ordner <code>public/</code>. Lesen Sie Pfade aus diesen Konstanten und schreiben Sie nie einen Ordner von Hand aus.</p>
+<p>Jeder Einstieg durchläuft vor dem Kern <code>core/gate.php</code>. Diese Schranke kennt drei Fälle:</p>
+<ul>
+  <li><b>Eine Installation läuft.</b> Solange <code>storage/update/client/apply.lock</code> existiert, antwortet jede Anfrage mit 503 und <code>Retry-After: 600</code>. Keine Anfrage sieht halb kopierte Dateien. Die REST-API antwortet in ihrer JSON-Hülle mit dem Code <code>maintenance</code>. Nur der nächste Schritt der Installation mit seinem Token und die Rettungsseite kommen durch. Siehe <a href="/upgrade.html#rollback">Rollback</a>.</li>
+  <li><b>Die Datenbank wartet auf ihre Schritte.</b> Das passiert, wenn der Code neuer ist als der letzte in <code>config/update.php</code> vermerkte Schritt, etwa nach einem Upload per FTP. Das Panel öffnet sich dann in einem leichten Modus. Es lässt nur einen Administrator mit vollem Zugriff ein und führt die Schritte nach einem Backup der Datenbank mit <span class="sl-ui"><span>Datenbankschritte anwenden</span></span> aus. Bis dahin antwortet jede andere Anfrage mit 503.</li>
+  <li><b>Nichts wartet.</b> Die Anfrage geht weiter zum Kern.</li>
+</ul>
+
+<h2 id="the-path-of-a-request"><span>Der Weg einer Anfrage</span><a class="sl-anchor" href="#the-path-of-a-request" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<ol class="sl-steps">
+  <li>
+    <h3 id="light-paths-first"><span>Zuerst die leichten Pfade</span><a class="sl-anchor" href="#light-paths-first" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p><code>public/index.php</code> beantwortet eine Adresse unter <code>uploads/</code>, bevor der Kern startet. Ein Pfad unter <code>api/</code> startet einen leichten Kern ohne Theme, Templates, Sitzung und Benutzer und antwortet in JSON.</p>
+  </li>
+  <li>
+    <h3 id="the-core-starts"><span>Der Kern startet</span><a class="sl-anchor" href="#the-core-starts" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p><code>core/system.php</code> liest die Einstellungen, dann verbindet <code>core/security.php</code> die Datenbank, prüft Sperren und startet die Sitzung des Besuchers.</p>
+  </li>
+  <li>
+    <h3 id="the-address-is-read"><span>Die Adresse wird gelesen</span><a class="sl-anchor" href="#the-address-is-read" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p>Ein lesbarer Pfad wie <code>/news/internet</code> wird in Wörter zerlegt, bevor die Datenbank gefragt wird. Das Adressregister macht daraus die Schlüssel <code>name</code>, <code>op</code>, <code>id</code> und <code>cat</code>.</p>
+  </li>
+  <li>
+    <h3 id="the-module-is-chosen"><span>Das Modul wird gewählt</span><a class="sl-anchor" href="#the-module-is-chosen" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p><code>name</code> nennt den Ordner in <code>modules/</code>. Ohne ihn läuft die Startseite. Sie zeigt das Modul der Startseite aus dem Layout. Fehlt es, zeigt sie ein zufälliges Modul aus <span class="sl-ui"><span>Modul auf der Hauptseite</span></span> in den <a href="/configuration.html#general">Einstellungen</a>, und zwar eines, das der Besucher öffnen darf.</p>
+  </li>
+  <li>
+    <h3 id="access-is-checked"><span>Der Zugriff wird geprüft</span><a class="sl-anchor" href="#access-is-checked" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p>Ein ausgeschaltetes Modul antwortet mit 404. Ein Modul für Mitglieder oder Administratoren antwortet anderen Besuchern mit 403 und nennt den Grund. Inhaltstypen von Node laufen über <code>modules/node/index.php</code>.</p>
+  </li>
+  <li>
+    <h3 id="the-page-is-printed"><span>Die Seite wird ausgegeben</span><a class="sl-anchor" href="#the-page-is-printed" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+    <p>Das Modul ruft <code>setHead()</code> auf, gibt seinen Inhalt aus und ruft <code>setFoot()</code> auf. Der Kern fügt ringsum die Blöcke, die Menüs und die Teile des Themes hinzu. Siehe <a href="/page-rendering.html">Seitenaufbau</a>.</p>
+  </li>
+</ol>
+
+<h3 id="the-key-go"><span>Der Schlüssel go</span><a class="sl-anchor" href="#the-key-go" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
+<p>Der Schlüssel <code>go</code> lenkt <code>index.php</code> von den Seiten weg. Diese Werte begegnen Ihnen:</p>
+<div class="sl-table" data-name="Der Schlüssel go"><table>
+  <thead><tr><th>Wert</th><th>Was antwortet</th></tr></thead>
+  <tbody>
+    <tr><td><code>1</code></td><td>Aufrufe der Website aus dem Browser: Kommentare, Bewertungen, private Nachrichten, schnelle Bearbeitung</td></tr>
+    <tr><td><code>3</code></td><td>Der Lauf des Schedulers</td></tr>
+    <tr><td><code>4</code></td><td>Uploads aus dem Editor</td></tr>
+    <tr><td><code>5</code></td><td>Aufrufe des Panels aus dem Browser</td></tr>
+    <tr><td><code>rss</code></td><td>Die RSS-Kanäle</td></tr>
+    <tr><td><code>search</code></td><td>Die OpenSearch-Beschreibung der Website</td></tr>
+    <tr><td><code>captcha</code></td><td>Die Aufgabe des Captchas</td></tr>
+    <tr><td><code>file</code></td><td>Eine Datei, deren Ordner nicht öffentlich ist, nach einer Prüfung der Rechte</td></tr>
+  </tbody>
+</table></div>
+<p>Ein Aufruf mit einer Zahl als <code>go</code>, der Daten ändert, braucht ein Token. Siehe <a href="/security-api.html">Sicherheits-API</a>.</p>
+
+<h2 id="request-keys"><span>Schlüssel der Anfrage</span><a class="sl-anchor" href="#request-keys" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-table" data-name="Schlüssel der Anfrage"><table>
+  <thead><tr><th>Schlüssel</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>name</code></td><td>Das Modul</td></tr>
+    <tr><td><code>op</code></td><td>Die Operation des Moduls. Ist er leer, nimmt das Panel <code>show</code>.</td></tr>
+    <tr><td><code>file</code></td><td>Eine andere Datei des Moduls als <code>index.php</code></td></tr>
+    <tr><td><code>id</code>, <code>cat</code>, <code>uname</code></td><td>Der Beitrag, die Kategorie oder der Benutzer der Seite</td></tr>
+    <tr><td><code>page</code></td><td>Die Seitennummer einer Liste</td></tr>
+  </tbody>
+</table></div>
+<p>Lesen Sie jeden Schlüssel über <code>getVar()</code>, nie aus <code>$_GET</code> oder <code>$_POST</code>. Auf einer Seite der Website kommen die Schlüssel meist aus dem lesbaren Pfad, und <code>getVar()</code> sieht sie auch dort.</p>
+
+<h2 id="readable-addresses"><span>Lesbare Adressen</span><a class="sl-anchor" href="#readable-addresses" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Jede Seite der Website hat eine lesbare Adresse. Die Adressen sind immer eingeschaltet, keine Einstellung schaltet sie ab.</p>
+<ul>
+  <li>Alle Adressen liegen in einer Tabelle, <code>_routes</code> nach dem Präfix der Website. Sie ordnet einen Pfad einem Beitrag, einer Kategorie, einem Benutzer oder einer Seite zu, nie Code.</li>
+  <li>Jede andere Form derselben Seite antwortet mit einer Weiterleitung 301 auf ihre Adresse.</li>
+  <li>Eine einmal vergebene Adresse zeigt nie auf eine andere Seite.</li>
+  <li>Aufrufe des Browsers, Feeds, das Panel und <code>file=</code> behalten Adressen mit Query-String.</li>
+</ul>
+<p>Bauen Sie eine Adresse mit <code>getSeoUrl()</code> und setzen Sie nie eine von Hand zusammen. Ein Link zu einem Beitrag, einem Thema, einem Benutzer oder einer Umfrage übergibt seinen Pfad aus dem Register. Eine Liste liest ihn mit einem <code>LEFT JOIN</code> auf <code>_routes</code> in ihrer eigenen Abfrage:</p>
+<div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>$url = getSeoUrl([&#039;name&#039; =&gt; &#039;forum&#039;, &#039;op&#039; =&gt; &#039;view&#039;, &#039;id&#039; =&gt; $tid, &#039;route&#039; =&gt; $path]);</code></pre></div>
+<p>Ein Aufruf mit <code>op=view</code> und einer <code>id</code>, aber ohne <code>route</code>, wird mit seinem Aufrufer in das Fehlerprotokoll der Website geschrieben.</p>
+<p>Die lesbaren Operationen sind eine Liste des Kerns, und sie enthält nur die mitgelieferten Module. Ein eigenes Modul antwortet unter seiner lesbaren Startadresse, etwa <code>/notes</code>. Seine anderen Seiten behalten eine Adresse mit Query-String, etwa <code>/index.php?name=notes&amp;op=view&amp;id=5</code>.</p>
+
+<h2 id="shared-objects"><span>Gemeinsame Objekte</span><a class="sl-anchor" href="#shared-objects" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Der Kern erzeugt einige Objekte einmal pro Anfrage. Module erreichen sie mit <code>global</code>.</p>
+<div class="sl-table" data-name="Gemeinsame Objekte"><table>
+  <thead><tr><th>Objekt</th><th>Was es ist</th></tr></thead>
+  <tbody>
+    <tr><td><code>$conf</code></td><td>Alle Einstellungen, zusammengeführt aus <code>config/</code></td></tr>
+    <tr><td><code>$db</code></td><td>Die Datenbank. Siehe <a href="/database-api.html">Datenbank-API</a>.</td></tr>
+    <tr><td><code>$tpl</code></td><td>Die Template-Engine des aktiven Themes. Siehe <a href="/template-api.html">Template-API</a>.</td></tr>
+    <tr><td><code>$prs</code></td><td>Der Parser für Markdown und SLAED-Tags</td></tr>
+    <tr><td><code>$user</code></td><td>Das angemeldete Mitglied</td></tr>
+    <tr><td><code>$admin</code></td><td>Der angemeldete Administrator</td></tr>
+    <tr><td><code>$afile</code></td><td>Der Name der Datei des Panels, nach der Installation <code>admin</code></td></tr>
+  </tbody>
+</table></div>
+<p>Diese globalen Variablen gehören zum Vertrag. Fügen Sie ohne triftigen Grund keine neuen hinzu.</p>
+
+<h2 id="settings"><span>Einstellungen</span><a class="sl-anchor" href="#settings" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Jede Datei in <code>config/</code> gibt ein Array unter ihrem eigenen Namen zurück. <code>config/contact.php</code> füllt <code>$conf['contact']</code>, und <code>config/global.php</code> füllt die oberste Ebene von <code>$conf</code>.</p>
+<p>Viele Dateien bei jeder Anfrage zu lesen wäre langsam. Deshalb kompiliert die Website sie in eine Datei, <code>config/local.php</code>, und liest nur diese.</p>
+<ul>
+  <li>Ein Speichern im Panel schreibt die Quelldatei und die kompilierte Datei gemeinsam über <code>setConfigFile()</code>.</li>
+  <li>Eine von Hand bearbeitete Datei wirkt erst, nachdem <code>config/local.php</code> gelöscht wurde. Die Website baut sie bei der nächsten Anfrage neu.</li>
+  <li><code>config/local.php</code> wird nie von Hand bearbeitet.</li>
+</ul>
+<p>Der Installer erzeugt die Dateien einer Website, etwa <code>config/db.php</code> mit der Verbindung zur Datenbank. Die übrigen kommen mit der Version als Standardwerte.</p>
+<p>Die kompilierte Datei enthält auch, was auf jeder Seite Zeit kosten würde. Das sind die Versionen der Styles und Skripte, die Dateien jedes Themes, die Größe des Logos und die Daten für Suchmaschinen.</p>
+
+<h2 id="code-on-demand"><span>Code bei Bedarf</span><a class="sl-anchor" href="#code-on-demand" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Eine Anfrage lädt nur den Code und die Texte, die sie braucht.</p>
+<ul>
+  <li><b>Texte.</b> Jede Anfrage lädt die Texte der Website aus <code>lang/</code>. Ein Modul lädt seine eigenen Texte mit <code>getLang()</code> nur, wenn es läuft, und das Panel ergänzt <code>admin/lang/</code>. Jede Datei wird einmal pro Anfrage geladen.</li>
+  <li><b>Klassen von Node.</b> <code>core/classes/node/load.php</code> ordnet jede der 14 Klassen von Node ihrer Datei zu. Eine Klasse wird geladen, wenn der Code sie zum ersten Mal benutzt. Ein Name außerhalb der Zuordnung lädt nichts.</li>
+</ul>
+
+<h2 id="modules-blocks-and-the-layout"><span>Module, Blöcke und das Layout</span><a class="sl-anchor" href="#modules-blocks-and-the-layout" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<ul>
+  <li><b>Ein Modul</b> ist ein Ordner in <code>modules/</code>. Seine Seite ist <code>index.php</code>, sein Bereich im Panel ist <code>admin/index.php</code>. Siehe <a href="/creating-modules.html">Module erstellen</a> und <a href="/admin-api.html">Admin-API</a>.</li>
+  <li><b>Ein Block</b> ist eine Zeile der Blocktabelle, manchmal mit einer Datei in <code>blocks/</code>. Der Kern gibt Blöcke in vier Zonen aus: links, rechts, Mitte und unten, wie <a href="/page-rendering.html#the-zones-of-blocks">Die Zonen der Blöcke</a> zeigt. Ein freier Block wird mit <code>[block=42]</code> in einem Text oder mit <code>{% freeblock 42 %}</code> in einem Template platziert.</li>
+  <li><b>Das Layout</b> ist die Datei <code>config/layout.php</code>. Sie enthält die Seiten des Website-Baukastens, ihre Abschnitte, die Menüs und die Teile des Themes. Das Theme bestimmt, welche Abschnitte es gibt. Siehe <a href="/custom-themes.html">Eigene Themes</a>.</li>
+</ul>
+
+<h2 id="storage"><span>Speicher</span><a class="sl-anchor" href="#storage" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<p>Diese Ordner schreibt die Website selbst. Sie enthalten Daten, keinen Quellcode, deshalb legen Sie dort nie eigenen Code ab.</p>
+<div class="sl-table" data-name="Speicher"><table>
+  <thead><tr><th>Ordner</th><th>Was die Website dort ablegt</th></tr></thead>
+  <tbody>
+    <tr><td><code>storage/cache/</code></td><td>Kompilierte Templates, gerenderte Texte und Sperren</td></tr>
+    <tr><td><code>storage/logs/</code></td><td>Die Protokolle und den Zustand jedes Scheduler-Jobs</td></tr>
+    <tr><td><code>storage/backup/</code></td><td>Backups der Datenbank und der Einstellungen</td></tr>
+    <tr><td><code>storage/layout/</code></td><td>Den Entwurf und den Verlauf des Website-Baukastens</td></tr>
+    <tr><td><code>storage/sitemap/</code></td><td>Die Teile der Sitemap</td></tr>
+    <tr><td><code>storage/counter/</code>, <code>storage/captcha/</code></td><td>Zähler der Besucher und der Anmeldeversuche</td></tr>
+    <tr><td><code>storage/geoip/</code></td><td>Die Datenbanken, die das Land einer Adresse ermitteln</td></tr>
+  </tbody>
+</table></div>
+<p>Eine Datei eines öffentlichen Upload-Ordners wird unter <code>uploads/&lt;folder&gt;/&lt;name&gt;</code> ausgeliefert. Jeder andere Ordner öffnet sich nur über das Modul, dem er gehört, und dieses prüft zuerst die Rechte. Die Adresse eines Uploads liefert <code>getUploadUrl()</code>.</p>
+
+<h2 id="read-next"><span>Weiterlesen</span><a class="sl-anchor" href="#read-next" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
+<div class="sl-cards">
+  <a class="sl-card" href="/creating-modules.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-box-seam"></use></svg></span><span class="sl-card-title">Module erstellen</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Schreiben Sie Schritt für Schritt ein eigenes Modul.</span></a>
+  <a class="sl-card" href="/core-functions.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-braces"></use></svg></span><span class="sl-card-title">Kernfunktionen</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Die Funktionen des Kerns, die Sie am häufigsten aufrufen.</span></a>
+  <a class="sl-card" href="/templates.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-file-earmark-code"></use></svg></span><span class="sl-card-title">Templates</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Wie ein Theme Daten in HTML verwandelt.</span></a>
+  <a class="sl-card" href="/performance.html"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-speedometer2"></use></svg></span><span class="sl-card-title">Performance</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Wie Sie eine langsame Seite messen.</span></a>
+</div>
+      </div>
+      <footer class="sl-doc-foot">
+        <nav class="sl-pager" aria-label="Vorherige und nächste Seite">
+          <a class="sl-card" href="/feedback.html" rel="prev"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-envelope-at"></use></svg></span><span class="sl-card-title">Kontaktaufnahme</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-left"></use></svg></span><span class="sl-card-text">Vorherige Seite</span></a>
+          <a class="sl-card" href="/core-functions.html" rel="next"><span class="sl-card-icon"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-braces"></use></svg></span><span class="sl-card-title">Kernfunktionen</span><span class="sl-card-go"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-arrow-right"></use></svg></span><span class="sl-card-text">Nächste Seite</span></a>
+        </nav>
+        <div class="sl-help">
+          <p>Etwas unklar? Fragen Sie in den <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</p>
+          <a href="https://github.com/SLAED-CMS/SLAED/blob/master/website/src/de/pages/architecture.html"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-pencil-square"></use></svg>Änderung vorschlagen</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</div>
+<footer class="sl-foot">
+  <div class="sl-wrap sl-foot-grid">
+    <div class="sl-foot-brand">
+      <div class="sl-foot-about">
+        <img src="/assets/img/logo-band.svg" width="112" height="35" alt="SLAED CMS" loading="lazy">
+        <p>Ein freies Open-Source-System, mit dem Sie Websites bauen und im Browser verwalten.</p>
+      </div>
+      <p class="sl-foot-release">
+        <span class="sl-pill sl-pill-main">Version 8.0.0 «Phoenix»</span>
+        <span class="sl-pill">Offene Alpha</span>
+      </p>
+      <ul class="sl-foot-social">
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED" aria-label="GitHub" title="GitHub">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-github"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://github.com/SLAED-CMS/SLAED/discussions" aria-label="GitHub Discussions" title="GitHub Discussions">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chat-dots"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@SLAED-CMS" aria-label="YouTube" title="YouTube">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-youtube"></use></svg>          </a>
+        </li>
+        <li>
+          <a href="https://x.com/slaed_cms" aria-label="X" title="X">
+            <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-twitter-x"></use></svg>          </a>
+        </li>
+      </ul>
+      <div class="sl-madein" title="Eingetragene Marke SLAED in Deutschland">
+        <img src="/assets/img/flag-de.svg" alt="Offizielle Eintragung der Marke SLAED in Deutschland" width="63" height="42" loading="lazy">
+        <span>Made<br>in<br>Germany</span>
+      </div>
+    </div>
+    <nav class="sl-foot-map" aria-label="Bereiche">
+      <div>
+        <h2>Einstieg</h2>
+        <ul>
+          <li><a href="/requirements.html">Anforderungen</a></li>
+          <li><a href="/installation.html">Installation</a></li>
+          <li><a href="/web-server.html">Webserver einrichten</a></li>
+          <li><a href="/first-steps.html">Erste Schritte</a></li>
+          <li><a href="/upgrade.html">Updates</a></li>
+          <li><a href="/features.html">Funktionen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Adminpanel</h2>
+        <ul>
+          <li><a href="/admin-guide.html">Panel-Grundlagen</a></li>
+          <li><a href="/configuration.html">Einstellungen</a></li>
+          <li><a href="/site-builder.html">Website-Baukasten</a></li>
+          <li><a href="/modules.html">Module</a></li>
+          <li><a href="/users.html">Benutzer</a></li>
+          <li><a href="/security.html">Sicherheit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Inhalte</h2>
+        <ul>
+          <li><a href="/content.html">Inhalte</a></li>
+          <li><a href="/writing.html">Schreiben</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li><a href="/surveys.html">Umfragen</a></li>
+          <li><a href="/site-search.html">Website-Suche</a></li>
+          <li><a href="/feedback.html">Kontaktaufnahme</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Entwickler</h2>
+        <ul>
+          <li><a href="/architecture.html">Architektur</a></li>
+          <li><a href="/creating-modules.html">Module erstellen</a></li>
+          <li><a href="/templates.html">Templates</a></li>
+          <li><a href="/custom-themes.html">Eigene Themes</a></li>
+          <li><a href="/core-functions.html">Kernfunktionen</a></li>
+          <li><a href="/rest-api.html">REST-API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Über SLAED</h2>
+        <ul>
+          <li><a href="https://slaed.net/">slaed.net</a></li>
+          <li><a href="https://demo.slaed.info/">Demo</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/security-policy.html">Sicherheitsrichtlinie</a></li>
+          <li><a href="/eduard-laas.html">Eduard Laas</a></li>
+          <li><a href="/privacy-policy.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sl-foot-tech">
+      <h2>Gebaut mit</h2>
+      <ul class="sl-tiles">
+        <li>
+          <a href="https://www.php.net/" title="PHP">
+            <img src="/assets/img/tech/php.svg" alt="PHP" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/php-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://mariadb.org/" title="MySQL / MariaDB">
+            <img src="/assets/img/tech/mysql.svg" alt="MySQL / MariaDB" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/mysql-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://htmx.org/" title="htmx">
+            <img src="/assets/img/tech/htmx.svg" alt="htmx" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/htmx-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" title="HTML5">
+            <img src="/assets/img/tech/html5.svg" alt="HTML5" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/html5-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" title="CSS3">
+            <img src="/assets/img/tech/css.svg" alt="CSS3" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/css-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" title="JavaScript">
+            <img src="/assets/img/tech/javascript.svg" alt="JavaScript" width="74" height="74" loading="lazy">
+            <img src="/assets/img/tech/javascript-color.svg" alt="" width="74" height="74" loading="lazy">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-foot-base">
+    <div class="sl-wrap">
+      <p>© 2005–2026 SLAED. Veröffentlicht unter der MIT-Lizenz.</p>
+      <p>Dokumentation für SLAED CMS 8.0.0 «Phoenix»</p>
+    </div>
+  </div>
+</footer>
+<p class="sl-live" role="status"></p>
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=64020feb">
+  <div class="sl-search-bar">
+    <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
+      aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <form method="dialog"><button class="sl-act" type="submit" aria-label="Suche schließen"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-x-lg"></use></svg></button></form>
+  </div>
+  <p class="sl-hits-note" aria-live="polite" data-top="Beliebte Seiten" data-none="Nichts gefunden für „%s“. Versuchen Sie ein anderes Wort."
+    data-part="Keine Seite enthält alle diese Wörter. Diese kommen am nächsten."
+    data-fail="Die Suche konnte nicht laden. Prüfen Sie die Verbindung und versuchen Sie es erneut."></p>
+  <div class="sl-hits" id="sl-hits" role="listbox" aria-label="Ergebnisse"></div>
+  <div class="sl-search-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Bewegen</span>
+    <span><kbd>Enter</kbd> Öffnen</span>
+    <span><kbd>Esc</kbd> Schließen</span>
+    <a class="sl-search-more" href="/search.html">Suchseite</a>
+  </div>
+</dialog>
+</body>
+</html>

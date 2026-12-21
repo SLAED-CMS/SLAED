@@ -1,0 +1,141 @@
+<!--
+title: REST-API
+nav: REST-API
+head: SLAED CMS REST-API: Adressen, Antworten und eigene Dienste
+description: Die REST-API von SLAED CMS: Adressen, die JSON-Hülle, Fehlercodes, Limits und Einstellungen, und wie ein Modul einen eigenen Dienst anbietet.
+summary: Adressen, die JSON-Hülle, Fehlercodes, Limits, Einstellungen und Dienste von Modulen.
+lead: Die Website antwortet unter /api/ mit JSON. Ein Modul bietet dort seine Daten an, indem es einen Dienst deklariert: eine Datei mit der Liste seiner Aktionen und eine mit den Funktionen dahinter.
+icon: plug
+keys: rest api, json api, api endpunkt, api endpoint, api versionierung, rate limit, cors, api fehlercodes, php api modul
+-->
+<h2>Adressen</h2>
+<p>Jede Aktion der API hat eine Adresse aus drei Teilen: der Version, dem Dienst und der Aktion.</p>
+<sample lang="text">GET https://example.com/api/v1/system/ping</sample>
+<sample lang="json">{"ok":true,"data":{},"meta":{"id":"…","ver":"v1","ms":12,"now":1797193293256}}</sample>
+<p>Zwei Aktionen des Dienstes <code>system</code> bringt jede Website mit:</p>
+<table>
+  <thead><tr><th>Aktion</th><th>Antwortet mit</th></tr></thead>
+  <tbody>
+    <tr><td><code>/api/v1/system/ping</code></td><td>Einem leeren Erfolg: Die API läuft</td></tr>
+    <tr><td><code>/api/v1/system/schema</code></td><td>Jedem Dienst mit seinen Aktionen, Methoden und Parametern, gebaut aus den Deklarationen</td></tr>
+  </tbody>
+</table>
+<p>Derzeit bedient die API öffentliche Aktionen: Daten, die ein Gast ohnehin auf der Website sehen darf. Aktionen für Clients mit einem Schlüssel gehören noch nicht zur API. Eine Aktion, die einen Schlüssel braucht, antwortet mit 401.</p>
+
+<h2>Antworten</h2>
+<p>Jede Antwort ist eine JSON-Hülle. <code>meta</code> enthält die ID der Anfrage, die Version, die Dauer der Arbeit und die Zeit des Servers. <code>ms</code> ist in Millisekunden angegeben, <code>now</code> ist die Unix-Zeit in Millisekunden.</p>
+<p>Der Header <code>X-Request-Id</code> der Antwort wiederholt die ID. Ein Client darf im selben Header eine eigene ID senden, 8 bis 32 Buchstaben, Ziffern und Bindestriche. Die Antwort und das Protokoll der Website tragen dann diese ID.</p>
+<sample lang="json">{"ok":false,"error":{"code":"no_route","message":"Not found","details":{}},"meta":{"id":"…","ver":"v1","ms":9,"now":1797193293256}}</sample>
+<table>
+  <thead><tr><th>Status</th><th>Code</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td>400</td><td><code>bad_request</code></td><td>Der Body ist kein JSON-Objekt</td></tr>
+    <tr><td>401</td><td><code>no_auth</code></td><td>Die Aktion braucht einen Schlüssel</td></tr>
+    <tr><td>403</td><td><code>no_scope</code></td><td>Dem Schlüssel fehlt das Recht, oder der Ursprung der Seite ist nicht erlaubt</td></tr>
+    <tr><td>404</td><td><code>no_route</code></td><td>Dienst, Aktion oder Datensatz existiert nicht</td></tr>
+    <tr><td>405</td><td><code>no_method</code></td><td>Die Aktion erwartet eine andere HTTP-Methode</td></tr>
+    <tr><td>409</td><td><code>conflict</code></td><td>Die Anfrage passt nicht zum aktuellen Stand der Daten</td></tr>
+    <tr><td>413</td><td><code>too_large</code></td><td>Der Body ist größer, als die Aktion annimmt</td></tr>
+    <tr><td>422</td><td><code>invalid</code></td><td>Ein Parameter fehlt oder ist falsch. <code>details.param</code> nennt ihn.</td></tr>
+    <tr><td>429</td><td><code>too_many</code></td><td>Zu viele Anfragen. <code>Retry-After</code> nennt die Sekunden bis zum nächsten Versuch.</td></tr>
+    <tr><td>503</td><td><code>maintenance</code>, <code>disabled</code></td><td>Die API oder der Dienst ist ausgeschaltet</td></tr>
+    <tr><td>500</td><td><code>internal</code></td><td>Ein Fehler auf dem Server. Die Antwort enthält keine Einzelheiten.</td></tr>
+  </tbody>
+</table>
+<p>Die <code>message</code> ist ein kurzer englischer Text. Ein Client zeigt anhand des <code>code</code> seinen eigenen Text.</p>
+
+<h2>Einstellungen</h2>
+<p>Die API hat keinen Bereich im Panel. Ihre Schalter liegen in <code>config/api.php</code>. Nach einer Änderung müssen Sie <a href="/architecture.html#settings"><code>config/local.php</code> löschen</a>.</p>
+<table>
+  <thead><tr><th>Schlüssel</th><th>Nach der Installation</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>active</code></td><td>1</td><td>0 schaltet die ganze API aus</td></tr>
+    <tr><td><code>maint</code></td><td>0</td><td>1 antwortet mit <code>maintenance</code> für jeden Dienst außer <code>system</code></td></tr>
+    <tr><td><code>off</code></td><td>leer</td><td>Ausgeschaltete Dienste oder Aktionen, etwa <code>notes</code> oder <code>notes/list</code></td></tr>
+    <tr><td><code>cors</code></td><td>leer</td><td>Andere Websites, deren Seiten die API aufrufen dürfen, etwa <code>https://app.example.com</code></td></tr>
+    <tr><td><code>limits.flood</code>, <code>limits.burst</code></td><td>60, 30</td><td>Anfragen pro Minute von einer Adresse und wie viele davon auf einmal kommen dürfen</td></tr>
+    <tr><td><code>limits.size</code></td><td>65536</td><td>Der größte Body einer Anfrage in Bytes</td></tr>
+  </tbody>
+</table>
+<p>Eine Seite Ihrer eigenen Website darf die API immer aufrufen. Eine Seite einer anderen Website erhält 403, außer ihr Ursprung steht in <code>cors</code>.</p>
+
+<h2>Ein Dienst eines Moduls</h2>
+<p>Ein Modul <code>notes</code> bietet mit zwei Dateien den Dienst <code>notes</code> an. Der Dienst arbeitet, solange das Modul eingeschaltet ist.</p>
+<h3>Die Deklaration</h3>
+<sample lang="php"><?php
+// modules/notes/api.php
+if (!defined('FUNC_FILE')) die('Illegal file access');
+
+return [
+    'title' => 'Notes',
+    'scopes' => [],
+    'events' => [],
+    'actions' => [
+        'list' => ['method' => 'GET', 'auth' => 'public', 'cache' => 60, 'call' => 'getNotesApiList',
+            'params' => ['limit' => ['num', 50, 'def' => 10]]],
+        'item' => ['method' => 'GET', 'auth' => 'public', 'call' => 'getNotesApiItem',
+            'params' => ['id' => ['num']]],
+    ],
+];</sample>
+<p>Die Datei gibt nur das Array zurück. Sie führt keine Abfrage aus und definiert keine Funktion. Eine Deklaration mit einem falschen Schlüssel wird ganz abgelehnt, und der Grund landet in <code>error_php.log</code>.</p>
+<table>
+  <thead><tr><th>Schlüssel einer Aktion</th><th>Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>method</code></td><td><code>GET</code> oder <code>POST</code></td></tr>
+    <tr><td><code>call</code></td><td>Die Funktion, die antwortet</td></tr>
+    <tr><td><code>auth</code></td><td><code>public</code> für eine Aktion ohne Schlüssel. Nur eine <code>GET</code>-Aktion darf öffentlich sein, und nur für Daten, die die Website Gästen zeigt.</td></tr>
+    <tr><td><code>params</code></td><td>Die Parameter: ein Typ, seine Grenze und <code>def</code> für einen optionalen Parameter</td></tr>
+    <tr><td><code>ver</code></td><td>Die Versionen, in denen die Aktion antwortet, etwa <code>[1, 2]</code>. Ohne den Schlüssel gilt <code>[1]</code>.</td></tr>
+    <tr><td><code>cache</code></td><td>Sekunden, die ein Browser oder ein Proxy die Antwort behalten darf</td></tr>
+    <tr><td><code>size</code></td><td>Der größte Body in Bytes, wenn der Standardwert nicht passt</td></tr>
+    <tr><td><code>reply</code></td><td><code>file</code>, um statt JSON eine gespeicherte Datei zu senden</td></tr>
+  </tbody>
+</table>
+<h3>Parametertypen</h3>
+<table>
+  <thead><tr><th>Typ</th><th>Nimmt an</th><th>Grenze</th></tr></thead>
+  <tbody>
+    <tr><td><code>num</code></td><td>Eine ganze Zahl ab 0</td><td>Der größte Wert</td></tr>
+    <tr><td><code>word</code></td><td>Lateinische Buchstaben, Ziffern, <code>_</code> und <code>-</code>, bis zu 64 Zeichen</td><td>Eine Liste erlaubter Wörter</td></tr>
+    <tr><td><code>text</code></td><td>Ein Text ohne Steuerzeichen</td><td>Die größte Länge, ohne Angabe 255</td></tr>
+    <tr><td><code>json</code></td><td>Ein Objekt oder eine Liste</td><td>—</td></tr>
+    <tr><td><code>ver</code></td><td>Eine Version wie <code>8.0.1</code></td><td>—</td></tr>
+    <tr><td><code>hex</code></td><td>Hexadezimale Ziffern in Kleinbuchstaben</td><td>Die genaue Länge</td></tr>
+    <tr><td><code>host</code></td><td>Ein Domainname</td><td>—</td></tr>
+  </tbody>
+</table>
+<p>Eine GET-Aktion liest ihre Parameter aus der Adresse, eine POST-Aktion aus dem JSON-Body. Ein Parameter, den die Aktion nicht deklariert, wird verworfen.</p>
+<h3>Die Handler</h3>
+<sample lang="php"><?php
+// modules/notes/common.php
+if (!defined('FUNC_FILE')) die('Illegal file access');
+
+function getNotesApiList(array $in, ApiClient $cli): array {
+    global $db;
+    $rows = [];
+    $result = $db->getSqlQuery('SELECT id, title FROM '.PREFIX_DB.'_notes ORDER BY id DESC LIMIT :lim', ['lim' => $in['limit']]);
+    while ([$id, $title] = $db->getSqlRow($result)) {
+        $rows[] = ['id' => (int)$id, 'title' => $title];
+    }
+    return ['items' => $rows];
+}
+
+function getNotesApiItem(array $in, ApiClient $cli): array {
+    global $db;
+    $row = $db->getSqlRow($db->getSqlQuery('SELECT id, title, body FROM '.PREFIX_DB.'_notes WHERE id = :id', ['id' => $in['id']]));
+    if (!$row) throw new ApiError('no_route');
+    return ['id' => (int)$row['id'], 'title' => $row['title'], 'body' => $row['body']];
+}</sample>
+<ul>
+  <li>Ein Handler liest nur <code>$in</code>, nie <code>getVar()</code> oder <code>$_GET</code>. Die Werte dort haben die Prüfung ihrer Typen bestanden.</li>
+  <li>Er gibt ein Array zurück, und die API packt es in die Hülle. Er gibt nie selbst etwas aus, sendet keine Header und beendet das Skript nicht.</li>
+  <li>Einen Fehler meldet er mit <code>throw new ApiError('&lt;code&gt;')</code> und einem Code aus der Tabelle oben.</li>
+  <li>Die API lädt kein Theme und keine Sitzung, deshalb baut ein Handler kein HTML.</li>
+</ul>
+<p>Nach dem Hochladen listet <code>/api/v1/system/schema</code> den neuen Dienst, und <code>/api/v1/notes/list?limit=5</code> antwortet.</p>
+
+<h2>Versionen</h2>
+<ul>
+  <li>Eine Aktion von <code>v1</code> behält ihre Felder und Parameter. Ein neues Feld oder ein optionaler Parameter darf hinzukommen.</li>
+  <li>Eine Änderung, mit der ein bestehender Client nicht mehr funktionieren würde, wird zu einer neuen Aktion mit eigenem Namen und <code>'ver' =&gt; [2]</code>. Sie antwortet unter <code>/api/v2/</code>, die alte bleibt unter <code>/api/v1/</code>.</li>
+</ul>

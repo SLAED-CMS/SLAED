@@ -1,0 +1,95 @@
+<!--
+title: Zusatzfelder
+nav: Zusatzfelder
+head: Zusatzfelder in SLAED CMS für Profile, Themen und Inhalte
+description: Ergänzen Sie Profile, Forenthemen und Inhaltstypen in SLAED CMS ohne Code um eigene Felder: Text, Zahlen, Datum, Listen, Schalter, E-Mail und Links.
+summary: Eigene Felder in Profilen, Forenthemen und Inhaltstypen, mit Typen, Grenzen und Prüfungen.
+lead: Zusatzfelder ergänzen die Formulare der Website um Ihre eigenen Fragen, ohne Code oder Templates anzufassen. Eine Telefonnummer im Profil, ein Preis im Katalog, ein Datum für eine Veranstaltung.
+icon: input-cursor-text
+keys: zusatzfelder, eigene felder, benutzerdefinierte felder, profilfelder, formularfelder, meta-felder, feldtypen, pflichtfeld, custom fields
+access: full
+-->
+<h2>Wo Felder erscheinen</h2>
+<p>Jeder Reiter des Bereichs enthält die Felder eines Formulars, bis zu 256 Felder pro Reiter:</p>
+<ul>
+  <li><ui>Account</ui>: das Profil eines Benutzers;</li>
+  <li><ui>Forum</ui>: die Themen des Forums;</li>
+  <li>ein Reiter pro Inhaltstyp, etwa Neuigkeiten oder Dateien.</li>
+</ul>
+<p>Eine einzige Schaltfläche <ui>Save</ui> speichert alle Reiter. Ist eine Definition fehlerhaft, wird nichts gespeichert. Das Formular behält Ihre Werte und nennt den ersten Fehler.</p>
+
+<h2>Ein Feld einrichten</h2>
+<p>Jedes Feld ist ein zugeklappter Block. Seine Kopfzeile zeigt Titel, Typ, Schlüssel und Position. Klicken Sie darauf, um die Einstellungen zu öffnen. Der letzte Block fügt ein neues Feld hinzu.</p>
+<table>
+  <thead><tr><th>Einstellung</th><th>Was sie festlegt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Key</ui></td><td>Der Name, unter dem die Werte gespeichert werden: ein kleiner lateinischer Buchstabe, dann Buchstaben, Ziffern oder <code>_</code>, bis zu 32 Zeichen. Nach dem ersten Speichern ändert er sich nicht mehr.</td></tr>
+    <tr><td><ui>Title</ui></td><td>Die Beschriftung im Formular, Pflichtangabe. Ein Wert, der mit <code>_</code> beginnt, ist eine Sprachkonstante aus <code>lang/</code>.</td></tr>
+    <tr><td><ui>Description</ui></td><td>Ein Hinweis unter dem Feld, bis zu 1000 Zeichen.</td></tr>
+    <tr><td><ui>Type</ui></td><td>Die Art des Feldes, siehe unten. Nach dem ersten Speichern ändert er sich nicht mehr.</td></tr>
+    <tr><td><ui>Default value</ui></td><td>Der Wert eines neuen Eintrags. Er muss die Prüfungen des Feldes bestehen.</td></tr>
+    <tr><td><ui>Lower limit</ui>, <ui>Upper limit</ui></td><td>Der erlaubte Bereich. Beide Grenzen gehören dazu, eine leere Grenze bedeutet: keine Grenze.</td></tr>
+    <tr><td><ui>Digits after the point</ui></td><td>Nur für eine Dezimalzahl, von 1 bis 18.</td></tr>
+    <tr><td><ui>Options</ui></td><td>Nur für eine Liste: Schlüssel, Titel und Position jeder Option, bis zu 256.</td></tr>
+    <tr><td><ui>Required</ui></td><td>Das Formular lehnt einen leeren Wert ab.</td></tr>
+    <tr><td><ui>Allow several values</ui></td><td>Nur für eine Liste.</td></tr>
+    <tr><td><ui>Enable?</ui></td><td>Ein inaktives Feld ist ausgeblendet, seine Werte bleiben erhalten.</td></tr>
+    <tr><td><ui>Position</ui></td><td>Die Reihenfolge im Formular. Bei gleicher Position entscheidet der Schlüssel.</td></tr>
+  </tbody>
+</table>
+<note kind="warn" title="Mit dem Feld gehen seine Werte verloren">Das Feld verschwindet sofort aus dem Formular. Seine gespeicherten Werte verschwinden, sobald das zugehörige Profil, Thema oder der Beitrag das nächste Mal gespeichert wird.</note>
+
+<h2>Typen und Grenzen</h2>
+<table>
+  <thead><tr><th>Typ</th><th>Bedeutung der Grenzen</th></tr></thead>
+  <tbody>
+    <tr><td><ui>One line</ui></td><td>Die Anzahl der Zeichen, höchstens 4096</td></tr>
+    <tr><td><ui>Text area</ui></td><td>Die Anzahl der Zeichen, höchstens 262144</td></tr>
+    <tr><td><ui>Drop-down list</ui></td><td>Die Anzahl der gewählten Optionen, höchstens 64, nur bei mehreren Werten</td></tr>
+    <tr><td><ui>Switch: yes or no</ui></td><td>Keine Grenzen</td></tr>
+    <tr><td><ui>Whole number</ui></td><td>Der Wert selbst</td></tr>
+    <tr><td><ui>Decimal number</ui></td><td>Der Wert selbst, mit Punkt als Dezimaltrennzeichen</td></tr>
+    <tr><td><ui>Date: year-month-day</ui></td><td>Das Datum, geschrieben als <code>2026-01-31</code></td></tr>
+    <tr><td><ui>Date: year-month-day hours:minutes</ui></td><td>Datum und Uhrzeit, geschrieben als <code>2026-01-31 18:30:00</code></td></tr>
+    <tr><td><ui>E-Mail</ui></td><td>Die Anzahl der Zeichen, höchstens 254</td></tr>
+    <tr><td><ui>Link</ui></td><td>Die Anzahl der Zeichen, höchstens 2048</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Die <ui>Upper limit</ui> eines Textes, einer E-Mail, eines Links oder einer Liste kann die Grenze des jeweiligen Typs nur senken. Sie beginnt bei 1, die untere Grenze bei 0.</li>
+  <li>Eine ganze Zahl liegt zwischen -9223372036854775808 und 9223372036854775807.</li>
+  <li>Eine Dezimalzahl hat bis zu 65 Ziffern, die Nachkommastellen eingeschlossen.</li>
+  <li>Der Titel eines Feldes und der Titel einer Option fassen jeweils bis zu 255 Zeichen.</li>
+  <li>Alle Werte eines Profils, Themas oder Beitrags belegen zusammen höchstens 1 MB. Wird das überschritten, lehnt das Formular den größten Wert ab.</li>
+</ul>
+<h3>Meldungen des Formulars</h3>
+<p>Das Formular zeigt den Grund unter dem Feld an, das es ablehnt:</p>
+<table>
+  <thead><tr><th>Meldung</th><th>Wann</th></tr></thead>
+  <tbody>
+    <tr><td><ui>This field must be filled in.</ui></td><td>Ein Pflichtfeld ist leer.</td></tr>
+    <tr><td><ui>The value has the wrong format.</ui></td><td>Der Wert ist keine Zahl, kein Datum, keine E-Mail-Adresse oder kein Link in der richtigen Form.</td></tr>
+    <tr><td><ui>The value is not among the allowed options.</ui></td><td>Die gewählte Option steht nicht in der Liste oder ist ausgeschaltet.</td></tr>
+    <tr><td><ui>The value is below the allowed minimum.</ui></td><td>Der Wert oder seine Länge liegt unter der unteren Grenze.</td></tr>
+    <tr><td><ui>The value is above the allowed maximum.</ui></td><td>Der Wert oder seine Länge liegt über der oberen Grenze oder der Grenze seines Typs.</td></tr>
+    <tr><td><ui>The value has the wrong structure.</ui></td><td>Das Formular hat etwas anderes als einen Wert gesendet, etwa eine Liste in einem einzeiligen Feld.</td></tr>
+  </tbody>
+</table>
+
+<h2>Eine Fehlermeldung lesen</h2>
+<p>Eine Ablehnung sieht so aus: <ui>The definitions were refused, first error: account: field1.options.max</ui>. Vor dem ersten Doppelpunkt steht der Reiter: <code>account</code>, <code>forum</code> oder <code>node.</code> mit dem Namen eines Inhaltstyps. Danach folgen der Schlüssel des Feldes und der fehlerhafte Teil:</p>
+<table>
+  <thead><tr><th>Endung</th><th>Prüfung</th></tr></thead>
+  <tbody>
+    <tr><td>nur der Schlüssel</td><td>Der Schlüssel verstößt gegen die Regeln, ist leer oder kommt auf dem Reiter doppelt vor.</td></tr>
+    <tr><td><code>.title</code>, <code>.intro</code></td><td>Der Titel oder die Beschreibung.</td></tr>
+    <tr><td><code>.sort</code></td><td>Die Position. Sie muss eine ganze Zahl sein.</td></tr>
+    <tr><td><code>.default</code></td><td>Der Standardwert besteht die Prüfungen des Feldes nicht.</td></tr>
+    <tr><td><code>.req</code></td><td>Ein inaktives Feld ist als Pflichtfeld markiert.</td></tr>
+    <tr><td><code>.multi</code></td><td>Mehrere Werte sind für ein Feld erlaubt, das keine Liste ist.</td></tr>
+    <tr><td><code>.options.min</code>, <code>.options.max</code></td><td>Die untere oder die obere Grenze.</td></tr>
+    <tr><td><code>.options.scale</code></td><td>Die Nachkommastellen.</td></tr>
+    <tr><td><code>.options.items</code></td><td>Die Optionen einer Liste. Ein Schlüssel dahinter nennt die Option.</td></tr>
+  </tbody>
+</table>
+<p>Alle Felder liegen in <code>config/fields.php</code>: die der Profile, des Forums und jedes Inhaltstyps. Der Export eines Inhaltstyps nimmt seine Felder mit.</p>

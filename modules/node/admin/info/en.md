@@ -1,6 +1,6 @@
-# Content (Node)
+# Content
 
-The section **Content** serves all content sections of the site with one core: news, pages, questions and answers, files, a media library, links, documentation, a help desk and any other sections you create yourself. Each such section is a **type**. A type gets its own public address `index.php?name=<type name>`, its own categories, additional fields, upload and rating rules, and its own look on the site.
+The section **Content** serves all content sections of the site with one core. These are news, pages, questions and answers, files, a media library, links, documentation, a help desk and any other sections you create yourself. Each such section is a **type**. A type gets its own public address `index.php?name=<type name>`, its own categories, additional fields, upload and rating rules, and its own look on the site.
 
 > [!TIP]
 > A new section is easiest to start from a shipped profile: it already holds the display mode, the features, the resource roles and the fields for the task. The sixteen profiles are listed in part 5.
@@ -99,14 +99,14 @@ A published material with a future date appears on the site by itself when the d
 A file inserted into the text through the editor gets into the text as the tag `[attach=…]` with the file name, the alignment and a caption, and the editor puts it in itself. For an image the insert window offers a size: **Thumbnail**, a small preview with a link to the full file, or **Full size**, the image itself in the text (the tag gets `size=full`).
 
 > [!NOTE]
-> The folder `uploads/node/<type>` lies outside the document root and is not in the list of open folders, so its files have no direct address: a published material gives them through a checked address, and only someone who may see the material itself gets the file.
+> The folder `uploads/node/<type>` lies outside the document root and is not in the list of open folders, so its files have no direct address. A published material gives a file through a checked address. Only someone who may see the material itself gets the file.
 
 ### Quick editing on the site
 
-On the page of a material the action menu holds the items **Quick editing: Introduction** and **Quick editing: Text**. The text turns into an editor right in place. "Save" (or Ctrl+Enter) writes it and shows the result, and "Back" (or Esc) returns the former view without a request, with unsaved changes confirmed first.
+On the page of a material the action menu holds the items **Quick editing: Introduction** and **Quick editing: Text**. The text turns into an editor right in place. "Save" (or Ctrl+Enter) writes it and shows the result. "Back" (or Esc) returns the former view without a request, with unsaved changes confirmed first.
 
 * **A moderator of the type** sees these items before full editing and edits the material in any state.
-* **An author** with an account edits their own published material on its page until the limit from "Preferences" (part 7), counted from the creation, has run out. A 0 in this limit closes quick editing for authors. An author does not edit a material written by a guest.
+* **An author** with an account edits their own published material on its page until the limit from "Preferences" (part 7), counted from the creation, has run out. The value 0 in this limit closes quick editing for authors. An author does not edit a material written by a guest.
 * An edit of a **published** material by its author sends it back **to review** if moderation is on in the type and the group of the author is not in "Publish without review" (part 4). The author sees the saved text and a message about the sending to moderation, and until the approval the material is not shown on the site. A repeated approval neither adds nor takes off the points for the publication, and the moderator gets no points for it.
 * Quick editing changes only the introduction or the text: the categories, fields, resources and poll stay as they were. The title is edited only in the full form.
 * Types with an extension of their own (for example, a help desk) have no quick editing.
@@ -134,15 +134,15 @@ After the decision the panel writes "The report has been decided." and returns t
 
 ## 4. Types
 
-The tabs **Types**, **New type**, **Import** and **Preferences** are visible to an administrator with full access and to an administrator with the right `node`.
+The tabs **Types**, **New type**, **Import** and **Preferences** are visible to an administrator with full access and to an administrator with the right "Node types and their settings".
 
-The tab **Types** shows the number, address, title, view, version and status of each type. The row menu holds "Full editing", "View on site" for a type that is on, and "Categories" for a type with categories. After them come "Additional fields", "Clone", "Export", "Activate" or "Deactivate", and "Delete".
+The tab **Types** shows a table with the columns "No.", "Address", "Title", "View", "Version", "Status" and "Options". The column "Address" holds the name of the type, and the column "View" holds its display mode, such as `article`. The lamp in the column "Status" turns the type on and off. The row menu holds "Full editing", "View on site" for a type that is on, and "Categories" for a type with categories. After them come "Additional fields", "Clone", "Export", "Activate" or "Deactivate", and "Delete".
 
 ### The life of a type
 
 * **A new type** is created **disabled**: check the settings and turn it on. You can start it from scratch or from a shipped profile.
 * **Name** — the address of the section of lower-case Latin letters and digits, up to 20 characters, starting with a letter. The panel does not take the name of a site module, of a system folder, or a name already taken.
-* **Turning on** checks the upload folder of the type `uploads/node/<type>`: PHP must be able to write to it, and it must be closed to direct access from the browser. The site closes it itself: the folder lies outside the document root `public/`, and a request to it by address is refused. Before turning on, a self-check confirms this: it requests the control file `uploads/check.txt` at the address of the site, and the type turns on only if the server did not give it. If the file was given or the site did not answer, the type stays off.
+* **Turning on** checks the upload folder of the type `uploads/node/<type>`: PHP must be able to write to it, and it must be closed to direct access from the browser. The site closes it itself: the folder lies outside the document root `public/`, and a request to it by address is refused. Before turning on, the site checks this itself: it requests the control file `uploads/check.txt` at its own address. The type turns on only if the server did not give the file. If the file was given or the site did not answer, the type stays off, and the panel writes "The type … was not switched on: the web server does not refuse direct access to its upload directory or the directory is not writable."
 * **Cloning**, **export** and **import** carry the type definition in the file `node-<name>.json`, without materials and files. "Clone" asks for a "New name" and creates a disabled copy of the type. Import takes a `.json` file of no more than 1 MB and always creates a new disabled type. A filled-in field "New name" replaces the name from the file.
 * **Deletion** is possible only for a type without materials, categories and uploaded files. Together with the type its empty folder `uploads/node/<type>` goes, and the right `node-<type>` is taken from all administrators. If files lie in the folder, the panel says so and deletes nothing. Delete or move the files in the section "File Manager" and repeat.
 * **Records of removed sections** — comments and favorites left from sections that no longer exist. They are shown as a separate block on the tab "Types" with a delete button. A type with the same name cannot be created until these records are deleted.
@@ -170,11 +170,11 @@ A new type can start from a shipped profile: the selector **Profile** in the hea
 
 **List.**
 
-* **Allowed sorts** — which orders a visitor may choose: newest, updated, by title, popular and best. At least one must be ticked.
+* **Allowed sorts** — which orders a visitor may choose. These are the checkboxes "New", "Updated", "Title", "Popular" and "Best". At least one must be ticked.
 * **Default sort** and **Sort direction**. The default sort must be among the allowed ones.
 * **Materials per page** — no more than the limit from "Preferences" (part 7).
 * **Letter index** — a filter by the first letter of the title.
-* **Show in the list** — the category, the author, the date, the number of views.
+* **Show in the list** — the checkboxes "Category", "Posted by" (the author), "Date" and "Reads" (the number of views).
 * **Allowed views** — in which views a visitor may see the list: "Cards", "Compact", "List", "Accordion", "Tiles", "Rail". If more than one view is allowed, a switch appears in the header of the list on the site. The site remembers the choice of a visitor for a year.
 * **Default view** — the view the list gets until a visitor chooses. It is always among the allowed ones.
 
@@ -190,7 +190,7 @@ A new type can start from a shipped profile: the selector **Profile** in the hea
 | `support` | only for the extension `support`: the state and priority of a request, the form of closing and reopening |
 | `event` | only for the extension `event`: the date of the event in large print, like a calendar sheet, the time, the end and the place |
 
-The cover of a card is the first image of the role `poster`, and if there is none, the first image of a role in the mode `image` or `gallery`. The same cover goes to social networks as the picture of the page.
+The cover of a card is the first image of the role `poster`, and if there is none, the first image of a role with the display `image` or `gallery`. The same cover goes to social networks as the picture of the page.
 
 **Side blocks** and **Centre blocks** are two lists under the mode. They set which block columns show on the pages of the type, that is in the list, in a category and on the page of a material. Side blocks take the values "Left and right", "Left only", "Right only" or "Off". Centre blocks take the values "Top and bottom", "Top only", "Bottom only" or "Off". Each type has its own columns, and a new type gets "Right only" and "Top and bottom". What stands in the columns is set by the section **Blocks**.
 
@@ -229,22 +229,22 @@ The cover of a card is the first image of the role `poster`, and if there is non
 * **Role** — a key of lower-case Latin letters, digits and `_`, starting with a letter, up to 50 characters;
 * **Title** and **description**;
 * **Display** — how the role shows on the site (the table below);
-* **Kinds** — file, image, audio, video;
+* **Kinds** — the checkboxes `file` (a file), `image` (an image), `audio` (audio), `video` (video);
 * **File extensions** — separated by commas;
 * **Size limit** in bytes;
 * **Minimum** and **maximum** of resources of this role for one material, with the maximum no less than 1 and no less than the minimum;
 * **Sorting** — the order of the role;
 * **External links** — allow a link in place of an uploaded file;
-* **Reports** — allow visitors to report a resource that does not work, only in the modes `download` and `link`;
+* **Reports** — allow visitors to report a resource that does not work, only with the display `download` and `link`;
 * **Active** — the role works.
 
 | Display | What it shows | Kinds |
 |---|---|---|
-| `image` | one image | image |
-| `gallery` | a gallery of images | image |
+| `image` | one image | `image` |
+| `gallery` | a gallery of images | `image` |
 | `download` | files to download with a counter | any |
-| `player` | a player | audio, video |
-| `link` | an external link | file |
+| `player` | a player | `audio`, `video` |
+| `link` | an external link | `file` |
 | `none` | nothing: the resource is kept but not shown (for example, a poster for the cover) | any |
 
 A type has one role in the mode `link`. It has "External links" on, "Maximum" equal to 1, and "File extensions" and "Size limit, bytes" empty. One and the same address cannot be given to two materials of the type.
@@ -286,7 +286,7 @@ A new installation creates and turns on sixteen types from the profiles of the s
 
 A type with the extension `support` is a closed system of requests. A request is a material, the correspondence is comments, and the categories are departments. Only its author and the moderators of the type see a request, and guests cannot open the section. A user creates a request on the site, so the panel tab "Add" has no help desk types.
 
-The list of materials of such a type opens as the **support queue**. To the right of the title stand the publication **type** and **status**, as in the usual list, and a third field, **Request**, with the values "Waiting", "Answered", "Closed" or all. A click on the column header sorts by priority and by assignee. By default the queue shows the published requests that wait for an answer of support. With another publication status the request field is "all" by default. Urgent ones come first, and among equal ones those that wait longer.
+The list of materials of such a type opens as the **support queue**. To the right of the title stand the publication **type** and **status**, as in the usual list, and a third field, **Request**, with the values "Waiting", "Answered", "Closed" or all. A click on the column header sorts by priority and by assignee. The columns of the queue are "No.", "Title", "Posted by", "Request", "Priority", "Assignee", "Activity" and "Options". The row menu holds "Working card of the request" and "Detailed view", which opens the request on the site. By default the queue shows the published requests that wait for an answer of support. With another publication status the request field is "all" by default. Urgent ones come first, and among equal ones those that wait longer.
 
 The item "Working card of the request" in the row menu of the queue opens the card. Under the card stand the text of the request and the correspondence. The answers are given on the page of the request on the site, which the title above the text opens. Saving the card checks its version. If the card was changed in the meantime, the panel writes nothing and asks to open the current record.
 
@@ -296,17 +296,19 @@ The **working card** of a request sets:
 * **State** — "Waiting" (the move is on support), "Answered" (the move is on the author) or "Closed". An answer of the author moves the request to "Waiting", and an answer of support to "Answered". The author on the site sees the same states as a full phrase: "Waiting for support", "Waiting for the author";
 * **Priority** — low, normal, high, urgent.
 
+The row **Last activity** in the card is only shown.
+
 The author can close their request and open it again. A closed request takes no new answer until it is opened again. If mail is on for the type, the subscribed administrators with the right to the type learn about a new request. The assignee gets a letter about an answer of the author, and the author about an answer of support. The letter holds no text of the answer, only a link. If no assignee is set, all subscribed administrators with the right to the type learn about an answer of the author.
 
 > [!IMPORTANT]
-> A help desk type requires: categories, comments and public submission on. The other features, all integrations and the resource roles off. Only registered users or groups may submit, and the display mode is `support`. A type with other settings is not saved.
+> A help desk type requires these settings. Categories, comments and public submission are on. The other features, all integrations and the resource roles are off. Only registered users or groups may submit. The display mode is `support`. A type with other settings is not saved.
 
 ### External sources (`sync`)
 
-For a type with the extension `sync` the text of a material comes from an RSS or Atom feed. In the form of a material the fields **Source of the text (RSS or Atom)** and **Check period, seconds** stand in place of the text. The period is set from 300 seconds (5 minutes) to 31536000 (a year), and 0 means a manual check only. Only a moderator sets the source, so public submission is off for such a type.
+For a type with the extension `sync` the text of a material comes from an RSS or Atom feed. In the form of a material the fields **Source of the text (RSS or Atom)** and **Check period, seconds** stand in place of the text. The period is set from 300 seconds (5 minutes) to 31536000 (a year), and 0 means a manual check only. In a new material the field holds 3600, that is an hour. Only a moderator sets the source, so public submission is off for such a type.
 
-* The background job `nodesync` of the scheduler checks the sources every 5 minutes. In one run it takes no more than "Items per run" sources whose time has come. The job skips the sources of a type that is off and of materials in the trash.
-* The button **Check the source now** stands under the edit form of the material, in the source block, and checks it at once.
+* The background job `nodesync` of the scheduler checks the sources every 5 minutes. In one run it takes only the sources whose time has come. The setting "Items per run" of this job in the section "Scheduler" limits their number, from 1 to 50. The job skips the sources of a type that is off and of materials in the trash.
+* The button **Check the source now** stands under the edit form of the material, in the source block, and checks it at once. The panel answers "The text has been updated from the source.", "The source has not changed." or "The source was not checked: the material changed meanwhile or is in the trash." If the source could not be read, the answer is "The source could not be read (…), the previous text is kept."
 * If the material was changed or moved to the trash while the check was going on, the new text is not written.
 
 > [!NOTE]
@@ -314,7 +316,7 @@ For a type with the extension `sync` the text of a material comes from an RSS or
 
 ### Events (`event`)
 
-For a type with the extension `event` each material is an event. In the form of a material, in the panel and on the site, three fields stand under the categories: **Start** (required), **End** (later than the start, can stay empty) and **Place** (up to 255 characters).
+For a type with the extension `event` each material is an event. In the form of a material, in the panel and on the site, three fields stand under the categories. These are **Start** (required), **End** (later than the start, can stay empty) and **Place** (up to 255 characters).
 
 * The list of the type shows only **upcoming** events, the nearest first. An event stays upcoming until its end has passed, and without an end until the end of the day of the start. An event already started and not finished stands first in the list.
 * The button **Archive** in the header of the list shows past events, the new ones on top. A second press returns to the upcoming ones.
@@ -334,11 +336,11 @@ The tab **Preferences** sets the system limits for all types:
 |---|---|---|
 | Resources of one material | 100 | how many resources of all roles one material can have. It is the ceiling for the maximum of each role |
 | Materials per page, at most | 100 | the largest page size of a list in any type |
-| Materials per synchronisation pass | 500 | how many materials Node passes to the common subsystems (comments, related materials, the sitemap) in one pass. It is also how many additional categories and links one material can have |
+| Materials per synchronisation pass | 500 | how many materials at a time the site processes when it updates the comments, the related materials and the sitemap. The same number limits how many additional categories and links one material can have |
 | Seconds between public submissions from one IP, 0 — no limit | 60 | how often one address may send materials through the form on the site. The limit does not concern moderators of the type |
 | Seconds after creation in which the author may quick edit an own material, 0 — the author does not edit | 600 | how long after the creation the author has quick editing of the introduction and the text on the site |
 
-The first row of the form, "Format version", only shows the value and is not edited. The limit fields take whole numbers. The two periods in seconds take values from 0, and the other limits from 1. The panel does not save a number outside these limits.
+The first row of the form, "Format version", only shows the value and is not edited. The limit fields take whole numbers. The two periods in seconds take values from 0, and the other limits from 1. A number has at most nine digits. Otherwise the panel answers "The limits were not saved: enter whole numbers, 0 or more for the periods and 1 or more for the rest." and writes nothing.
 
 > [!NOTE]
 > The saving is refused as a whole if at least one type does not fit into the new limits, and the message names this type. First correct the settings of this type, then lower the limit.
@@ -347,8 +349,10 @@ The first row of the form, "Format version", only shows the value and is not edi
 
 ## 8. Rights
 
-* **node** — managing types, import and the Node settings. It gives no rights to materials. Only `node-<type>` opens the list, editing and states.
-* **node-<type>** — moderating the materials of this type: the list, editing, states, reports, the support queue, quick editing on the site in any state of the material.
+The rights are given in the form of an administrator in the section "Administration", with checkboxes in the list of modules. They are labeled like this:
+
+* **"Node types and their settings"** (the right `node`) — managing types, import and the settings. It gives no rights to materials. Only the right to a type opens the list, editing and states.
+* **The title of the type**, such as "News" (the right `node-<type>`) — moderating the materials of this type: the list, editing, states, reports, the support queue, quick editing on the site in any state of the material.
 * **The author** of a material with an account gets no rights in the panel. On the site they have only quick editing of the introduction and the text of their own material within the period from "Preferences" (part 7). The details are in part 3, "Quick editing on the site".
 
 > [!NOTE]

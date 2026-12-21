@@ -1,0 +1,129 @@
+<!--
+title: Grundlagen des Adminpanels
+nav: Panel-Grundlagen
+head: SLAED CMS Adminpanel: Menü, Startseite, Listen, Tasten
+description: So funktioniert das Adminpanel von SLAED CMS: Menü, Schnellzugriff, Startseite mit Systemzustand, Listen mit Rückgängig, schwebendes Menü und Tastatur.
+summary: Menü, Schnellzugriff, Startseite, Listen mit Rückgängig, schwebendes Menü und die Tasten des Panels.
+lead: Das Panel von SLAED sieht in jedem Bereich gleich aus und funktioniert überall gleich. Lernen Sie es hier einmal kennen. Danach behandelt jede Bereichsseite nur ihre eigenen Einstellungen.
+icon: window-sidebar
+keys: Adminpanel, Admin-Bereich, Dashboard, Backend, Verwaltung, Schnellzugriff, Strg K, ctrl k, Tastenkürzel, Tastatur, schwebendes Menü, rückgängig
+-->
+<h2>Die Kopfzeile und das Menü</h2>
+<p>Das Logo in der Kopfzeile führt zur Startseite des Panels. Jeder Administrator sieht die Links <ui>Home</ui>, <ui>Site</ui>, <ui>Account</ui> und <ui>Sign out</ui>. Ein Administrator mit vollem Zugriff sieht außerdem <ui>Blocks</ui>, <ui>Modules</ui> und <ui>Categories</ui>.</p>
+<p>In einem Bereich listet das Menü links jeden Bereich auf, den Sie öffnen dürfen. Auf der Startseite erscheinen dieselben Bereiche als Karten. Beide haben drei Gruppen:</p>
+<ul>
+  <li><ui>Administrator</ui> enthält die Systembereiche. Nur ein Administrator mit vollem Zugriff sieht diese Gruppe.</li>
+  <li><ui>Modules</ui> enthält die Module der Website.</li>
+  <li><ui>Content types</ui> enthält die Bereiche der Website mit Beiträgen.</li>
+</ul>
+<p>Eine Zahl an einem Eintrag zeigt die Warteschlange dieses Bereichs, etwa neue Benutzer oder zu prüfende Kommentare. Ziehen Sie einen Eintrag an seinem Symbol, um die Reihenfolge zu ändern. Die Reihenfolge bleibt in diesem Browser gespeichert.</p>
+<p>Das Feld <ui>Find a section</ui> über dem Menü grenzt die Liste schon beim Tippen ein. Mit <ui>Fold the menu</ui> daneben wird das Menü zu einer schmalen Spalte aus Symbolen.</p>
+<h3>Das Menü eines Bereichs</h3>
+<p>Die Schaltfläche <b>…</b> an einem Eintrag öffnet sein Menü. Fahren Sie mit der Maus über ein Symbol, um seinen Namen zu sehen.</p>
+<ul>
+  <li><ui>Full editing</ui> öffnet das Modul in <ui>Modules</ui>.</li>
+  <li><ui>Preferences</ui> und <ui>Categories</ui> öffnen die Einstellungen und Rubriken des Moduls, sofern es welche hat.</li>
+  <li><ui>View on site</ui> öffnet das Modul auf der Website.</li>
+  <li><ui>Help</ui> öffnet die Hilfe des Bereichs.</li>
+  <li><ui>Pin to the floating menu</ui> sowie <ui>Deactivate</ui> oder <ui>Activate</ui>.</li>
+</ul>
+<p>Der Reiter <ui>Help</ui> eines Bereichs erklärt dessen Ansichten und Einstellungen in der Sprache des Panels. Eine Sprache ohne eigene Hilfe zeigt die englische Hilfe.</p>
+
+<note kind="tip" title="Das Panel in der Demo ausprobieren">Öffnen Sie das <a href="https://demo.slaed.info/admin.php">Panel der öffentlichen Demo</a> und melden Sie sich mit dem Benutzernamen <code>demo</code> und dem Passwort <code>demo</code> an. Die Demo wird jede Stunde zurückgesetzt.</note>
+
+<h2>Schnellzugriff</h2>
+<p><kbd>Strg</kbd> + <kbd>K</kbd>, auf dem Mac <kbd>Cmd</kbd> + <kbd>K</kbd>, öffnet in jeder Ansicht den <ui>Quick jump</ui>. Tippen Sie einen Teil eines Namens oder einige seiner Buchstaben der Reihe nach ein, wählen Sie mit den Pfeiltasten und drücken Sie <kbd>Enter</kbd>.</p>
+<shot name="quick-jump" alt="Das Fenster „Schnellzugriff“ mit den eingetippten Buchstaben mon. Es listet die Bereiche Administration, Monitoring und Dokumentation">Der <ui>Quick jump</ui> findet Aktionen und Bereiche über wenige Buchstaben.</shot>
+<ul>
+  <li><b>Aktionen</b>: das Menü einklappen, Theme oder Bewegung umschalten, die Optionen oder die Hilfe öffnen.</li>
+  <li><b>Bereiche</b>: jeder Bereich, der Ihnen offensteht.</li>
+  <li><b>Einstellungen</b>: jedes Feld des Formulars auf Seiten mit dem Feld <ui>Find a setting</ui>, etwa <ui>Preferences</ui>.</li>
+</ul>
+
+<h2>Optionen</h2>
+<p>Die Schaltfläche <ui>Options</ui> in der Kopfzeile öffnet Ihre persönlichen Einstellungen. Jede Änderung gilt sofort.</p>
+<table>
+  <thead><tr><th>Einstellung</th><th>Was sie bewirkt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Theme</ui></td><td>Hell, wie im System oder dunkel.</td></tr>
+    <tr><td><ui>Motion</ui></td><td>Ist die Option aus, stoppt das Panel alle Animationen. Dasselbe tut es, wenn Ihr System weniger Bewegung verlangt.</td></tr>
+    <tr><td><ui>Sound</ui></td><td>Kurze Töne bei Meldungen und Ereignissen. Standardmäßig an.</td></tr>
+    <tr><td><ui>Screensaver</ui></td><td>Nach wie vielen Minuten Ruhe das Panel seinen Bildschirmschoner zeigt.</td></tr>
+    <tr><td><ui>Floating menu</ui> und <ui>Menu on the site</ui></td><td>Ob das schwebende Menü im Panel und auf der Website erscheint.</td></tr>
+    <tr><td><ui>Menu position</ui></td><td>Der Bildschirmrand für das schwebende Menü.</td></tr>
+    <tr><td><ui>Editor</ui></td><td>Der Texteditor, den Sie im Panel verwenden.</td></tr>
+    <tr><td><ui>Language</ui></td><td>Die Sprache des Panels und der Website in diesem Browser. Die Einstellung erscheint auf einer Website mit mehreren Sprachen.</td></tr>
+  </tbody>
+</table>
+<p>Theme, Bewegung, Menüs und Sprache werden in Cookies dieses Browsers gespeichert. Der Editor wird in Ihrem Administratorkonto gespeichert.</p>
+
+<h2>Die Startseite</h2>
+<shot name="panel-home" alt="Die Startseite des Panels: links die Warteschlangen, daneben der Systemzustand mit vier Ringen und einer Lampe, darunter die Karten der Bereiche">Die Startseite des Panels, wie ein Administrator mit vollem Zugriff sie sieht.</shot>
+<p>Oben stehen Meldungen: eine neue Version von SLAED, Hinweise des Update-Dienstes und die <ui>Administrator notes</ui>, die alle Administratoren sehen.</p>
+<p>Ein Administrator mit vollem Zugriff sieht darunter den <ui>System state</ui>. Vier Ringe zeigen die Prozessorlast, den Arbeitsspeicher, die Festplatte und die Treffer von OPcache. Eine Lampe fasst sechzehn Prüfungen zusammen:</p>
+<table>
+  <thead><tr><th>Zustand</th><th>Wann</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Stable state</ui></td><td>Alle Prüfungen sind in Ordnung.</td></tr>
+    <tr><td><ui>Needs attention</ui></td><td>Einige Prüfungen geben Warnungen aus.</td></tr>
+    <tr><td><ui>Failure</ui></td><td>Mindestens eine Prüfung schlägt fehl.</td></tr>
+    <tr><td><ui>Lull</ui></td><td>Alle Prüfungen sind in Ordnung, aber die Website hatte in der letzten Stunde weniger als 20 Seitenaufrufe.</td></tr>
+  </tbody>
+</table>
+<p>Klicken Sie auf die Lampe, um die Liste der Probleme mit Links zu den Bereichen zu sehen. Die Seite <a href="/monitoring.html">Monitoring</a> erklärt jeden Ring und jede Prüfung.</p>
+<p>Darunter folgen die Karten der Module und der Inhaltstypen. Eine Karte zeigt, wer das Modul auf der Website sieht: <ui>All visitors</ui>, <ui>Registered users only</ui> oder <ui>Administrators only</ui>. Die Lampe an ihrem Symbol zeigt, ob das Modul eingeschaltet ist.</p>
+
+<h2>Die Glocke und die Warteschlangen</h2>
+<p>Die Glocke in der Kopfzeile zählt alles, was auf eine Entscheidung wartet: neue Benutzer, zu prüfende Kommentare und Beiträge sowie Support-Anfragen. Fahren Sie mit der Maus darüber, um die Warteschlangen zu sehen. Der Block <ui>Awaiting attention</ui> auf der Startseite zeigt dieselben Warteschlangen.</p>
+<p>Die Zahlen aktualisieren sich von selbst, standardmäßig einmal pro Minute. Solange der Browser-Tab verborgen ist, steht die Zahl der neuen Einträge in seinem Titel.</p>
+
+<h2>Listen</h2>
+<p>Alle Listen des Panels funktionieren gleich.</p>
+<ul>
+  <li><b>Filter.</b> Die Felder über einer Liste ändern sie ohne Neuladen. Der Filter bleibt in der Adresse, sodass Sie ihn als Lesezeichen speichern können.</li>
+  <li><b>Ansicht.</b> Standard, voll, kompakt oder Karten. Auf dem Smartphone sind die Zeilen immer Karten.</li>
+  <li><b>Sortierung.</b> Klicken Sie auf den Kopf einer Spalte. Jede Liste merkt sich ihre Sortierung.</li>
+  <li><b>Zeilen pro Seite.</b> Klicken Sie in der Seitennavigation auf die Spanne, etwa <code>1–25</code>, und wählen Sie eine Zahl.</li>
+  <li><b>Datumsangaben</b> erscheinen als relative Zeit. Fahren Sie mit der Maus darüber, um die genaue Zeit zu sehen.</li>
+</ul>
+<h3>Rückgängig statt Rückfrage</h3>
+<p>Das Löschen einer Zeile oder das Ändern ihres Status geschieht sofort. Unten erscheint eine Meldung mit <ui>Undo</ui> und einem Countdown. Die Aktion erreicht den Server nach 10 Sekunden oder wenn Sie die Seite verlassen.</p>
+<p>Vor Aktionen, die sich nicht rückgängig machen lassen oder vieles betreffen, fragt das Panel weiterhin nach. Beispiele sind das Leeren oder Löschen von Datenbanktabellen, das Löschen eines Administrators oder einer Gruppe und das Stoppen eines Newsletters.</p>
+<h3>Viele Zeilen auf einmal</h3>
+<p>Setzen Sie das Häkchen am Ende einer Zeile. Die Leiste <ui>Marked</ui> unten bietet die Aktionen dieser Liste an, etwa <ui>Activate</ui>, <ui>Deactivate</ui> oder Löschen. Wenn Sie die ganze Seite markieren, bietet das Panel an, alle Zeilen des Filters zu markieren. Dann arbeitet es schrittweise, mit Fortschrittsbalken und Pause.</p>
+
+<h2>Formulare</h2>
+<p>Ein Formular prüft ein Feld, wenn Sie es verlassen und wenn Sie speichern wollen. Ein Formular mit Fehlern wird nicht gesendet. Eine Übersicht oben verlinkt jedes fehlerhafte Feld, auch auf verborgenen Reitern.</p>
+<p>Wenn Sie eine Seite mit ungespeicherten Änderungen verlassen, fragt das Panel: <ui>The changes are not saved. Leave without saving?</ui></p>
+
+<h2>Das schwebende Menü</h2>
+<p>Eine kleine Leiste am Bildschirmrand. Sie funktioniert im Panel und auf der Website, wo nur ein angemeldeter Administrator sie sieht.</p>
+<ul>
+  <li>Das Zeichen von SLAED führt zur Startseite des Panels.</li>
+  <li><ui>This page in the panel</ui> öffnet die Bearbeitung der Seite, die Sie gerade auf der Website ansehen.</li>
+  <li>Die Schaltfläche <ui>Site builder</ui>.</li>
+  <li>Bis zu acht angeheftete Bereiche.</li>
+  <li><ui>Quick jump</ui> im Panel sowie die Warteschlangen und <ui>All panel sections</ui> auf der Website.</li>
+</ul>
+<p>Ziehen Sie das Menü an seinem Griff an eine beliebige Stelle. Mit der Tastatur setzen Sie den Fokus auf den Griff und verwenden die Pfeiltasten. <kbd>Pos1</kbd> bringt es an seinen Rand zurück.</p>
+
+<h2>Die Sitzung</h2>
+<p>Die Sitzung eines Administrators endet nach einer Zeit ohne Aktionen. Die Zeit legen Sie in <ui>Security › Preferences</ui> fest, standardmäßig 60 Minuten. Ist <code>session.gc_maxlifetime</code> von PHP kürzer, gilt diese Zeit. In einem Standard-PHP sind das 24 Minuten.</p>
+<p>Zwei Minuten vor dem Ende erscheint das Fenster <ui>The session is ending</ui> mit einem Countdown. <ui>Extend the session</ui> startet die Zeit neu. Wenn Sie sich erneut anmelden, öffnet das Panel denselben Bereich.</p>
+<note kind="warn" title="Ungespeicherte Daten gehen verloren">Wenn die Sitzung endet, gehen die Änderungen eines geöffneten Formulars verloren.</note>
+
+<h2>Tastenkürzel</h2>
+<p>Tasten ohne <kbd>Strg</kbd> funktionieren, solange der Cursor in keinem Feld steht und kein Fenster offen ist.</p>
+<table>
+  <thead><tr><th>Tasten</th><th>Wo</th><th>Aktion</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Strg</kbd> + <kbd>K</kbd></td><td>Überall</td><td>Schnellzugriff</td></tr>
+    <tr><td><kbd>[</kbd></td><td>Überall außer auf dem Smartphone</td><td>Menü ein- oder ausklappen</td></tr>
+    <tr><td><kbd>/</kbd></td><td>Überall</td><td>Zum Suchfeld der Seite springen</td></tr>
+    <tr><td><kbd>J</kbd>, <kbd>K</kbd></td><td>Liste</td><td>Nächste und vorherige Zeile</td></tr>
+    <tr><td><kbd>X</kbd></td><td>Liste</td><td>Zeile markieren</td></tr>
+    <tr><td><kbd>E</kbd></td><td>Liste</td><td>Zeile bearbeiten</td></tr>
+    <tr><td><kbd>←</kbd>, <kbd>→</kbd></td><td>Liste mit Seiten</td><td>Vorherige und nächste Seite</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Fenster, Menü auf dem Smartphone</td><td>Schließen</td></tr>
+  </tbody>
+</table>

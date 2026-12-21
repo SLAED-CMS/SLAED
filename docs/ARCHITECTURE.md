@@ -282,7 +282,8 @@ Run, in parts (`getSetupParts()`), each its own POST:
   without the accounts of slaed.net, so no new site mails or names the vendor as itself), the rename of `admin.php` to the panel name, `security.php`
   (`afile`), `db.php`, and `deleteSetupTypes()` removing the Node types of the
   shipped `config/node.php` with their package. `setSetupTexts()` then writes the texts of
-  the release in the language of the installation: the menus, the tagline, the tabs and the
+  the release in the language of the installation: the menus, without an item that leads to
+  another site, the tagline, the tabs and the
   social links of `config/layout.php`, whose contacts give way to the address of the site and
   the mail of the administrator, its version plate switched off, the season line titled with
   the name of the site and the links of the technology tiles removed; the contacts of the site
@@ -622,7 +623,8 @@ fields `getBlockSpec()` both forms read: the title cut, the file of `blocks/`, t
 the text, the term capped, a feed that fails at a new address refused, and a system block
 (`bkey` set) never deleted and never given another kind. The edit form always carries the
 term field: left empty it keeps a running term, as `getVar()` hands the writer `null`, `0`
-takes the term off and a number sets a new one from the day of the save. A value of `which` is a
+takes the term off and a number sets a new one from the day of the save. A save that leaves
+the block on lifts a term that has run out. A value of `which` is a
 module, a Node type or `page-<number>`, a page of the site builder (`getBlockPlaces()`
 lists them, `getBlockStray()` the values no page answers); a page holding a module slot
 answers to the name of its module.
@@ -1797,7 +1799,9 @@ the requests behind it. The help of the panel is `admin/info/panel/ru.md`, opene
   for a logged administrator: the panel always prints it and hides it under `data-sl-dock-off`, the site neither prints
   it nor loads `dock.js` while `dock-site-off` is set. `getAdminSectionList()` is the
   one check of the sections an administrator may open, read by the menu and the home of the panel, the pins and "Все
-  разделы" (`go=5&op=getAdminSectionData`); `getAdminPageLink()` answers "Эта страница в панели". A Node type is a
+  разделы" (`go=5&op=getAdminSectionData`); `getAdminPageLink()` answers "Эта страница в панели". A panel section
+  that is switched off is left out of that list and still opens by its address, and `modules` is never left out, as
+  it is where a section is switched on again. A Node type is a
   section of its own, keyed by its name, opening `name=node&type=<name>` and carrying its queue; the home, the menu and
   "Все разделы" show the types as a group "Типы материалов" after the site modules and apart from them, since a type is no module,
   and a type is turned on and off only in the types of Node. A module

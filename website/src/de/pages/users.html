@@ -1,0 +1,127 @@
+<!--
+title: Benutzer
+nav: Benutzer
+head: SLAED CMS Benutzer: Konten, Registrierung und Anmeldung
+description: Benutzerkonten in SLAED CMS verwalten: suchen, filtern, anlegen, Punkte und Verwarnungen, Registrierung, Avatare, Anmeldung mit Google oder Microsoft.
+summary: Konten, Registrierung, Avatare, Punkte, Verwarnungen und Anmeldung mit Google oder Microsoft.
+lead: Der Bereich Benutzer verwaltet die Konten der Menschen Ihrer Website. Er legt auch die Regeln für Registrierung, Anmeldung, Profile und Avatare fest.
+icon: people
+keys: benutzerverwaltung, mitglieder, registrierung, registrieren, aktivierung, passwort vergessen, passwort zurücksetzen, avatar, punkte, verwarnungen, sperren, oauth, google login, microsoft login, inaktive benutzer löschen
+-->
+<h2>Die Benutzerliste</h2>
+<p>Der Reiter <ui>Home</ui> listet jeden registrierten Benutzer mit <ui>Nickname</ui>, IP-Adresse, E-Mail und Registrierungsdatum. Das Symbol <b>(i)</b> vor einem Benutzernamen zeigt mehr: den letzten Besuch, die Spezialgruppe, die Website, die Punkte.</p>
+<h3>Benutzer finden</h3>
+<p>Die Schnellsuche sucht in einem Feld: Benutzername, Nummer, E-Mail, IP-Adresse, Link zu einer Website oder Punkte. Mit <ui>Points</ui> findet sie Benutzer mit mindestens so vielen Punkten. Fünf Filter grenzen die Liste ein und wirken zusammen mit der Suche:</p>
+<ul>
+  <li><b>E-Mail</b>: <ui>Undeliverable</ui> zeigt nur die Benutzer, deren Mails zurückkommen.</li>
+  <li><ui>Last visit</ui>: vor mehr als einem, 5 oder 10 Jahren oder nie.</li>
+  <li><ui>Contribution</ui>: Kommentare, Forennachrichten und Beiträge zusammen. Keine, bis 5 oder bis 20.</li>
+  <li><ui>Points</ui>: bis 100, 500 oder 1000.</li>
+  <li><ui>Special group</ui>: die Mitglieder einer Spezialgruppe.</li>
+</ul>
+<h3>Viele Benutzer auf einmal bearbeiten</h3>
+<p>Markieren Sie die Zeilen, oder markieren Sie den Tabellenkopf, um die ganze Seite zu wählen. Wählen Sie dann unten eine Aktion und klicken Sie auf <ui>OK</ui>. Die Aktion startet nach 10 Sekunden, <ui>Undo</ui> bricht sie ab.</p>
+<p>Ist eine ganze Seite markiert, markiert <ui>Mark all</ui> über der Tabelle jede Zeile der aktuellen Suche. Die Aktion läuft dann in Portionen von 100 Zeilen. <ui>Pause</ui> hält sie an und setzt sie fort.</p>
+<note kind="tip" title="Verwaiste Konten aufräumen">Wählen Sie bei der E-Mail <ui>Undeliverable</ui>, bei <ui>Last visit</ui> mehr als 5 Jahre und bei <ui>Contribution</ui> keine. Markieren Sie alle Zeilen und wählen Sie Löschen.</note>
+<h3>Was das Löschen entfernt</h3>
+<p>Das Konto, seine Favoriten, seine Anmeldeverknüpfungen mit anderen Diensten, die Adresse seines Profils und seinen hochgeladenen Avatar. Kommentare bleiben ohne den Namen des Autors auf der Website. Private Nachrichten verschwinden aus den Ordnern des gelöschten Benutzers. Die Gegenseite behält sie. Die vollständige Liste steht unter <a href="/personal-data.html#when-you-delete-a-user">Personenbezogene Daten</a>.</p>
+<h3>Aktionen einer Zeile</h3>
+<ul>
+  <li><ui>Full editing</ui> öffnet das Formular des Benutzers. Die Taste <kbd>E</kbd> auf einer Zeile tut dasselbe.</li>
+  <li><ui>OAuth links</ui> listet die Dienste, mit denen sich der Benutzer anmeldet.</li>
+  <li><ui>Ban IP address</ui> öffnet <ui>Security</ui> mit der letzten Adresse des Benutzers im Formular.</li>
+</ul>
+<p>Die Tasten <kbd>J</kbd> und <kbd>K</kbd> wechseln zwischen den Zeilen, <kbd>X</kbd> markiert eine Zeile.</p>
+
+<h2>Einen Benutzer anlegen oder bearbeiten</h2>
+<p>Der Reiter <ui>Add</ui> registriert einen Benutzer von Hand. Pflicht sind <ui>Nickname</ui>, E-Mail und das Passwort zweimal. Das Formular hat fünf Fenster:</p>
+<table>
+  <thead><tr><th>Fenster</th><th>Felder</th></tr></thead>
+  <tbody>
+    <tr><td><ui>User</ui></td><td>Benutzername bis 25 Zeichen, E-Mail, Passwort, <ui>Rank</ui>, <ui>Special group</ui> und das Registrierungsdatum</td></tr>
+    <tr><td>Profil</td><td>Website, Beruf, Wohnort, Interessen, Geburtstag, Geschlecht, Zusatzfelder und <ui>Signature</ui>. Leeren Sie den Namen der Avatar-Datei, um den Avatar zu entfernen.</td></tr>
+    <tr><td>Einstellungen</td><td>E-Mail für andere zeigen, Neuigkeiten per Mail, Theme, Sprache und ein persönliches Menü</td></tr>
+    <tr><td><ui>Points and warnings</ui></td><td>Der Punktestand, fünf Verwarnungen und die Prüfung der Nachrichten durch einen Moderator</td></tr>
+    <tr><td><ui>Notice</ui></td><td>Eine E-Mail an den Benutzer mit dem neuen Passwort</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><b>Profiladresse.</b> Sie wird aus dem Benutzernamen gebildet, etwa <code>/users/anna</code>. Ein neuer Benutzername verschiebt sie. Die alte Adresse antwortet dauerhaft mit einer Weiterleitung 301.</li>
+  <li><b>Punkte.</b> Ändern Sie den Punktestand mit <ui>Change of the balance, with a sign</ui>, etwa <code>50</code> oder <code>-20</code>, und geben Sie einen Grund an. Das Punkteprotokoll hält die Änderung mit Ihrem Namen fest.</li>
+  <li><b>Verwarnungen.</b> Eine Verwarnung ist ein kurzer Text für den Benutzer, etwa „Flooding im Wetterthema“. Das Profil zeigt die Verwarnungen.</li>
+  <li><b>Moderation.</b> Ist <ui>Have a moderator check the user's messages?</ui> eingeschaltet, wartet jede Nachricht des Benutzers auf einen Moderator.</li>
+  <li><b>Persönliches Menü.</b> <ui>Enable the personal menu?</ui> zeigt die eigenen Links des Benutzers, in Markdown geschrieben, in einem Seitenblock.</li>
+  <li><b>Benachrichtigung.</b> Die E-Mail geht nur mit einem neuen Passwort hinaus. <code>[login]</code> wird zum Benutzernamen, <code>[pass]</code> zum Passwort.</li>
+</ul>
+
+<h2>Neue Registrierungen</h2>
+<p>Der Reiter <ui>New</ui> enthält die Registrierungen, die noch nicht aktiviert sind. Ein Besucher aktiviert seine mit dem Link aus der E-Mail.</p>
+<ul>
+  <li><b>Aktivieren</b> macht aus einer Registrierung von Hand ein Konto.</li>
+  <li><b>Löschen</b> entfernt sie, etwa eine Spam-Registrierung.</li>
+</ul>
+<p>Eine Registrierung gilt 24 Stunden. Bis sie entfernt ist, bleiben ihr Benutzername und ihre E-Mail belegt. Löschen Sie sie, um beide sofort freizugeben.</p>
+
+<h2>Registrierung und Anmeldung</h2>
+<p>Der Reiter <ui>Preferences</ui> hat zwei Fenster. Eine Schaltfläche <ui>Save</ui> speichert beide.</p>
+<h3>Registrierung, Anmeldung und Profil</h3>
+<table>
+  <thead><tr><th>Einstellung</th><th>Was sie bewirkt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Enable registration of new users?</ui></td><td>Mit <ui>No</ui> nimmt die Website keine neuen Registrierungen an. Ein Administrator kann weiterhin Benutzer anlegen.</td></tr>
+    <tr><td><ui>Register without E-Mail confirmation?</ui></td><td>Mit <ui>Yes</ui> funktioniert das Konto direkt nach dem Formular. Mit <ui>No</ui> erhält der Besucher eine E-Mail mit einem Link, der 24 Stunden gilt.</td></tr>
+    <tr><td><ui>Require users to accept the rules on registration?</ui></td><td>Zeigt Ihre Regeln im Registrierungsformular, mit einem Häkchen zum Akzeptieren.</td></tr>
+    <tr><td><ui>Minimum password length</ui></td><td>Von 3 bis 10 Zeichen. Ein Passwort, das das System erzeugt, hat mindestens 12 Zeichen.</td></tr>
+    <tr><td><ui>Identify the user by the last IP address?</ui></td><td>Die Anmeldung gilt nur von der Adresse, von der aus sie erfolgte. Benutzer in Mobilfunknetzen müssten sich oft neu anmelden.</td></tr>
+    <tr><td><ui>Allow changing the theme?</ui></td><td>Lässt Benutzer in ihrem Profil ein Theme wählen.</td></tr>
+    <tr><td><ui>Show profiles to registered users only?</ui></td><td>Gäste können keine Profile öffnen.</td></tr>
+    <tr><td><ui>Greeting for guests</ui></td><td>Felder für Benutzername und Passwort in der Kopfzeile oder ein Link zum Anmelden und Registrieren.</td></tr>
+    <tr><td><ui>Forbidden names</ui>, <ui>Forbidden E-Mail addresses</ui></td><td>Listen, durch Kommas getrennt. Verglichen wird ein ganzer Name oder eine ganze Adresse, eine Maildomain lässt sich so also nicht sperren.</td></tr>
+  </tbody>
+</table>
+<h3>Avatar</h3>
+<ul>
+  <li><ui>Allow uploading avatars to the server?</ui> Mit <ui>No</ui> wählen Benutzer aus der Galerie fertiger Avatare.</li>
+  <li>Der Ordner der Avatare in <code>uploads/</code>, standardmäßig <code>avatars</code>.</li>
+  <li>Die erlaubten Formate, etwa <code>jpg,jpeg,gif,png</code>.</li>
+  <li>Die größte Datei in MB, standardmäßig 5. Ein größeres Bild wird auf die größte Breite und Höhe verkleinert, standardmäßig 256 Pixel.</li>
+  <li><ui>Directory quota</ui>, die Gesamtgröße des Ordners, standardmäßig 512 MB.</li>
+</ul>
+<p>Ein alter Avatar wird von der Festplatte gelöscht, wenn ein Benutzer einen neuen hochlädt, einen fertigen wählt oder gelöscht wird.</p>
+<p>Die Zahl der Zeilen auf einer Seite der Listen legen Sie in den <ui>Preferences</ui> der Website fest. <a href="/configuration.html#lists-and-live-blocks">Listen und Live-Blöcke</a></p>
+
+<h2>Ein vergessenes Passwort</h2>
+<p>Benutzer setzen ihr Passwort selbst zurück. Der Link <ui>Lost your password?</ui> im Anmeldeformular öffnet <ui>Password recovery</ui>. Der Benutzer gibt die E-Mail-Adresse des Kontos ein und erhält eine E-Mail mit einem Link. Der Link öffnet ein Formular für ein neues Passwort.</p>
+<ul>
+  <li>Der Link gilt ein bis zwei Stunden. Ein neues Passwort macht ihn sofort ungültig.</li>
+  <li>Die Website gibt für jede Adresse dieselbe Antwort, so erfährt niemand, wer ein Konto hat.</li>
+  <li>Eine E-Mail-Adresse erhält höchstens 3 E-Mails pro Stunde. Eine IP-Adresse darf 10-mal pro Stunde anfragen.</li>
+  <li>Die E-Mail läuft über die Warteschlange von <a href="/mail.html#the-queue">E-Mail</a>. Kommt sie nicht an, siehe <a href="/troubleshooting.html#mail">E-Mail und Hintergrund-Jobs</a>.</li>
+</ul>
+<p>Sie können ein Passwort auch selbst setzen. Öffnen Sie den Benutzer mit <ui>Full editing</ui>, geben Sie das neue Passwort zweimal ein und senden Sie es mit der E-Mail des Fensters <ui>Notice</ui>.</p>
+
+<h2>Anmeldung mit Google oder Microsoft</h2>
+<p>Besucher können sich mit ihrem Google- oder Microsoft-Konto anmelden und registrieren. Die Website erhält nie das Passwort des Mailkontos. Die Schaltflächen <ui>Sign in via</ui> erscheinen von selbst, sobald mindestens ein Dienst eingerichtet ist. Einrichten kann sie nur ein Administrator mit vollem Zugriff, unter <ui>Security</ui> auf dem Reiter <b>OAuth</b>. <a href="/security.html">Sicherheit</a></p>
+<ul>
+  <li><b>Erste Anmeldung.</b> Der Besucher verknüpft den Dienst einmalig über das Passwort der Website mit einem bestehenden Konto oder legt ein neues Konto an. Ein neues Konto setzt eine eingeschaltete Registrierung voraus.</li>
+  <li><b>Kein Passwort.</b> Ein so angelegtes Konto hat kein Passwort. Der Benutzer kann eines über <ui>Password recovery</ui> setzen.</li>
+  <li><b>Verknüpfungen.</b> Der Benutzer verwaltet sie in seinem Profil, auf dem Reiter <ui>External services</ui>. Die letzte Anmeldemöglichkeit lässt sich dort nicht entfernen.</li>
+</ul>
+<p>Ein Administrator sieht die Verknüpfungen eines Benutzers mit <ui>OAuth links</ui> und kann jede davon entfernen. Jede Anmeldung, jede Verknüpfung und jeder Fehler landet in <code>storage/logs/oauth.log</code>.</p>
+
+<h2>Zurücksetzen für alle</h2>
+<p>Der Reiter <ui>Reset</ui> löscht die Punkte, die Signaturen oder die Verwarnungen <b>aller</b> Benutzer auf einmal. Jeder Schalter steht zu Beginn auf <ui>No</ui>. Wählen Sie <ui>Yes</ui>, wo Sie zurücksetzen möchten, und klicken Sie auf <ui>Save</ui>.</p>
+<note kind="danger" title="Zurücksetzen lässt sich nicht rückgängig machen">Die Website kann gelöschte Punkte, Verwarnungen oder Signaturen nicht wiederherstellen.</note>
+
+<h2>Top-Benutzer</h2>
+<p>Das Modul Top-Benutzer listet jedes Mitglied unter <code>/users</code>, nach Punkten absteigend. Es hat keinen Bereich im Panel.</p>
+<ul>
+  <li><ui>Sorting</ui> ordnet die Liste nach <ui>Points</ui>, <ui>Registration</ui>, <ui>Last visit</ui> oder <ui>Nickname</ui>. Die Schaltfläche daneben wechselt zwischen <ui>Ascending</ui> und <ui>Descending</ui>.</li>
+  <li>Das Feld <ui>Find a member</ui> nimmt einen Teil des Benutzernamens an. <ui>Group</ui> zeigt die Mitglieder einer Stufe der Leiter.</li>
+  <li><ui>List view</ui> wechselt zwischen <ui>Podium</ui>, <ui>Cards</ui> und <ui>Steps</ui>. Die Website merkt sich die Wahl ein Jahr lang.</li>
+  <li><ui>Podium</ui> stellt die drei Führenden oben auf die erste Seite, solange die Liste nach Punkten absteigend sortiert ist. <ui>Steps</ui> gruppiert die Mitglieder der Seite nach ihrer Stufe.</li>
+  <li>Das Fenster <ui>Rules</ui> listet die Aktionen, die Punkte bringen, mit ihren Punkten und Limits. Das Fenster <ui>Statistics</ui> zählt die Mitglieder jeder Gruppe.</li>
+  <li>Ein angemeldetes Mitglied sieht das Fenster <ui>Your place</ui>: seinen Platz, seine Punkte und die Punkte, die ihm zur nächsten Gruppe fehlen.</li>
+</ul>
+<p>Die Adressen <code>/users/rules</code> und <code>/users/stats</code> öffnen die Seite mit dem jeweiligen Fenster.</p>
+<p>Die Leiter stammt aus <a href="/user-groups.html">Benutzergruppen</a>. Ist <ui>Enable counting of user points?</ui> ausgeschaltet, blendet die Seite die Punkte und die Fenster <ui>Rules</ui> und <ui>Your place</ui> aus. Auch die Leiter verschwindet. <ui>Group</ui> und die Ansicht <ui>Steps</ui> entfallen, und <ui>Statistics</ui> zählt nur die Spezialgruppen. Einen Rang und eine Farbe gibt einem Mitglied dann nur eine Spezialgruppe. Eine Seite enthält so viele Mitglieder, wie <ui>Entries per page of the site</ui> in den <a href="/configuration.html#lists-and-live-blocks">Einstellungen</a> vorgibt.</p>

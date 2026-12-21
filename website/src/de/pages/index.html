@@ -1,0 +1,114 @@
+<!--
+title: SLAED CMS Dokumentation
+nav: Einführung
+head: SLAED CMS Dokumentation · Version 8.0 „Phoenix“
+description: Dokumentation zu SLAED CMS 8.0 „Phoenix“: das freie Open-Source-CMS installieren, die Website im Browser führen, eigene Module und Themes bauen.
+summary: Was SLAED CMS ist und wo Sie mit dem Lesen beginnen.
+band: Alles Große ist einfach
+icon: house
+keys: Startseite Start Überblick Einführung Dokumentation
+-->
+<section class="sl-hero" aria-labelledby="top">
+  <div>
+    <p class="sl-meta"><span class="sl-pill sl-pill-main">Version 8.0.0 „Phoenix“</span> <span class="sl-pill">Offene Alpha</span></p>
+    <h1 id="top">SLAED CMS <em>Dokumentation</em></h1>
+    <p class="sl-hero-lead">SLAED ist ein freies, modulares Open-Source-System, mit dem Sie Websites erstellen und im Browser verwalten. Diese Anleitungen zeigen, wie Sie es installieren, Ihre Website einrichten und eigene Module und Themes bauen.</p>
+    <div class="sl-hero-acts">
+      <button class="sl-find sl-find-big" type="button" data-search aria-keyshortcuts="Control+K Meta+K"><ico search><span>Dokumentation durchsuchen</span><kbd data-keys aria-hidden="true">Strg K</kbd></button>
+      <a class="sl-btn sl-btn-main sl-btn-big" href="/installation.html"><ico rocket-takeoff>SLAED installieren</a>
+      <a class="sl-btn sl-btn-big" href="https://demo.slaed.info/"><ico arrow-up-right>Demo ausprobieren</a>
+    </div>
+    <ul class="sl-quick" aria-label="Beliebte Seiten">
+      <li>Beliebt:</li>
+      <li><a href="/requirements.html">Anforderungen</a></li>
+      <li><a href="/first-steps.html">Erste Schritte</a></li>
+      <li><a href="/site-builder.html">Website-Baukasten</a></li>
+      <li><a href="/upgrade.html">Updates</a></li>
+      <li><a href="/creating-modules.html">Module erstellen</a></li>
+    </ul>
+  </div>
+  <div class="sl-console">
+    <p class="sl-console-head"><span>Schnellstart</span><span class="sl-console-dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+    <ol>
+      <li><span>01</span>ZIP herunterladen<b>68 MB</b></li>
+      <li><span>02</span>Auf den Server hochladen<b>FTP</b></li>
+      <li><span>03</span>Website auf public/ richten<b>Root</b></li>
+      <li><span>04</span>Leere Datenbank anlegen<b>utf8mb4</b></li>
+      <li><span>05</span>/setup.php öffnen<b>7 Schritte</b></li>
+      <li><span>06</span>Im Panel anmelden<b>Fertig</b></li>
+    </ol>
+  </div>
+  <ul class="sl-facts">
+    <li class="sl-fact"><b>PHP 8.4+</b><span>Läuft auf gewöhnlichem Hosting mit MySQL oder MariaDB</span></li>
+    <li class="sl-fact"><b>16</b><span>Inhaltstypen ab Werk: Neuigkeiten, Artikel, Dateien, Galerie und mehr</span></li>
+    <li class="sl-fact"><b>6</b><span>Sprachen für Website und Panel</span></li>
+    <li class="sl-fact"><b>MIT</b><span>Freie Lizenz und offener Quellcode auf GitHub</span></li>
+  </ul>
+</section>
+
+<note kind="warn" title="Version 8.0 ist im offenen Alphatest">Testen Sie sie auf einer Testwebsite, nicht auf einer produktiven Website. Melden Sie Ihre Funde in <a href="https://github.com/SLAED-CMS/SLAED/discussions">GitHub Discussions</a>.</note>
+
+<section class="sl-sec" aria-labelledby="start">
+  <div class="sl-sec-head"><span class="sl-sec-num">01</span><span class="sl-sec-icon"><ico rocket-takeoff></span><h2 id="start">Einstieg</h2><p>Vom Download bis zur ersten Seite</p></div>
+  <cards>
+    <card href="/requirements.html"></card>
+    <card href="/installation.html"></card>
+    <card href="/web-server.html"></card>
+    <card href="/first-steps.html"></card>
+    <card href="/upgrade.html"></card>
+    <card href="/features.html"></card>
+  </cards>
+  <rest group="Get started">
+</section>
+
+<section class="sl-sec" aria-labelledby="panel">
+  <div class="sl-sec-head"><span class="sl-sec-num">02</span><span class="sl-sec-icon"><ico window-sidebar></span><h2 id="panel">Website betreiben</h2><p>Alles wird im Adminpanel eingerichtet, ohne Code</p></div>
+  <cards>
+    <card href="/admin-guide.html"></card>
+    <card href="/configuration.html"></card>
+    <card href="/site-builder.html"></card>
+    <card href="/blocks.html"></card>
+    <card href="/modules.html"></card>
+    <card href="/categories.html"></card>
+    <card href="/users.html"></card>
+    <card href="/security.html"></card>
+    <card href="/scheduler.html"></card>
+  </cards>
+  <rest group="Admin panel">
+</section>
+
+<section class="sl-sec" aria-labelledby="content">
+  <div class="sl-sec-head"><span class="sl-sec-num">03</span><span class="sl-sec-icon"><ico collection></span><h2 id="content">Inhalte veröffentlichen</h2><p>Neuigkeiten, Artikel, Dateien, ein Forum und Umfragen</p></div>
+  <cards>
+    <card href="/content.html"></card>
+    <card href="/ready-types.html"></card>
+    <card href="/writing.html"></card>
+    <card href="/forum.html"></card>
+    <card href="/surveys.html"></card>
+    <card href="/site-search.html"></card>
+  </cards>
+  <rest group="Content">
+</section>
+
+<section class="sl-sec" aria-labelledby="build">
+  <div class="sl-sec-head"><span class="sl-sec-num">04</span><span class="sl-sec-icon"><ico code-slash></span><h2 id="build">Mit SLAED entwickeln</h2><p>Für Entwickler von Modulen und Themes</p></div>
+  <cards>
+    <card href="/architecture.html"></card>
+    <card href="/creating-modules.html"></card>
+    <card href="/templates.html"></card>
+    <card href="/custom-themes.html"></card>
+    <card href="/database-api.html"></card>
+    <card href="/rest-api.html"></card>
+  </cards>
+  <rest group="Developers">
+</section>
+
+<section class="sl-sec" aria-labelledby="help">
+  <div class="sl-sec-head"><span class="sl-sec-num">05</span><span class="sl-sec-icon"><ico question-circle></span><h2 id="help">Hilfe erhalten</h2><p>Fragen, Fehlerberichte und Sicherheitsprobleme</p></div>
+  <cards>
+    <card href="/troubleshooting.html"></card>
+    <card href="/support.html"></card>
+    <card href="https://github.com/SLAED-CMS/SLAED/discussions" icon="chat-dots" title="GitHub Discussions">Stellen Sie Fragen auf Englisch und teilen Sie Ihre Ideen mit anderen Benutzern.</card>
+  </cards>
+  <rest group="About">
+</section>

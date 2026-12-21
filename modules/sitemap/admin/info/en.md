@@ -23,9 +23,9 @@ The same job builds the map on schedule. At each run it looks into the settings.
 
 What the build does:
 
-- writes the file `sitemap.xml` to the root of the site
-- writes the address of the map into `robots.txt`
-- prepares the data of the page "Sitemap", if it is on in the settings
+* writes the file `sitemap.xml` to the root of the site
+* writes the address of the map into `robots.txt`
+* prepares the data of the page "Sitemap", if it is on in the settings
 
 ---
 
@@ -43,7 +43,11 @@ The template is attached to the map when it is built. For this the XSL setting m
 
 ## 3. Preferences
 
-The form consists of five windows: **Contents** (the modules, the content types and which links to generate), **Map file** (the automatic generation, its interval, XSL, the map on the site and the number of category pages in it), **Update frequency**, **Priority** and **Modification date**.
+The form consists of five windows:
+
+* **Contents** — the modules, the content types and which links to write into the map.
+* **Map file** — the automatic generation and its interval, the XSL template, the map on the site and the number of category pages in it.
+* **Update frequency**, **Priority** and **Modification date** — four fields each: for the home page, modules, categories and publications.
 
 | Parameter | Description |
 |---|---|
@@ -54,7 +58,7 @@ The form consists of five windows: **Contents** (the modules, the content types 
 | **Priority** | The importance of pages in indexing. The recommended scale: Home → `1.0`, Sections → `0.9`, Categories → `0.8`, Publications → `0.7`. With `0` the attribute is not written to the file |
 | **Interval between updates of the map file, in hours** | How often the system regenerates the file automatically |
 | **Generate and update the map file automatically?** | "Yes" lets the scheduler job rebuild the map on schedule. With "No" only the button "Update" builds the map |
-| **To specify the last modified date** of the home page, modules, categories or publications | Whether to add the attribute `lastmod` to a URL (optional). For the home page, modules and categories it is the day the map was built, and for publications the date of the publication itself |
+| **To specify the last modified date** of the home page, modules, categories or publications | Whether to add the attribute `lastmod` to a URL (optional). For the home page, modules and categories it is the day the map was built. For a content entry it is the day of its last edit. For a forum topic and a poll it is the day of publication, and for a user profile the day of the last visit |
 | **Use the XSL design template for the map file?** | Whether to attach the visual template from the tab "Template" |
 | **Create a plain site map to view on the site?** | Build the data of the page "Sitemap". It holds the sections, their categories and the fresh pages of each category. The module `sitemap` shows the page, so turn it on in the section "Modules". With "No" the page data are not updated, and it shows what was gathered at the last build with "Yes" |
 | **Pages of a category in the map on the website** | How many fresh pages to show in each category. The link "More" adds the rest right on the map page, 50 rows per press. 5 by default |
@@ -63,7 +67,7 @@ The tick of a content type is written into the settings of the type itself. If t
 
 ---
 
-## The page "Sitemap" on the site
+## 4. The page "Sitemap" on the site
 
 The page shows the sections of the site in windows. The window of a section holds its categories. A category unfolds with a press and shows its fresh pages, and the link "More" adds the rest. Pages without a category stand in the window at once.
 
@@ -71,7 +75,7 @@ The header of the page holds the numbers of sections, categories and pages and t
 
 ---
 
-## Setting up robots.txt
+## 5. Setting up robots.txt
 
 The build of the map writes the line with the address of the map into `public/robots.txt` itself:
 
@@ -85,8 +89,12 @@ You can edit `robots.txt` in the section **File Manager** → the tab **System**
 
 ---
 
+## 6. What gets into the map
+
 > [!IMPORTANT]
 > Links in the sitemap are generated **only for modules active for viewing by all visitors**. Check the visibility settings of modules in the section "Modules". Categories closed to guests do not get into the map.
+
+On a multilingual site the map takes the categories of the main language of the site and the categories without a language. Content in the categories of other languages does not get into the map.
 
 > [!NOTE]
 > **Technical limits of the format.** One map file holds 50 000 addresses. When there are more addresses, the build splits the map into the files `sitemap-1.xml`, `sitemap-2.xml` and so on, and `sitemap.xml` becomes their index. A part of 10 MB or more is compressed into `.gz`, if the server can do it.
@@ -95,7 +103,7 @@ You can edit `robots.txt` in the section **File Manager** → the tab **System**
 
 ## Limits of number fields
 
-A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field gets the default value.
+A number field of the settings takes only a number within its limits. The form does not save text, a minus or a number outside the limits. It names the field and its limits, and all settings stay as they were. An empty field gets the default value. It is 1 hour in the field "Interval between updates of the map file, in hours" and 5 in the field "Pages of a category in the map on the website".
 
 | Field | From | To |
 | --- | --- | --- |

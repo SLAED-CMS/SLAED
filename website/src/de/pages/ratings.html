@@ -1,0 +1,49 @@
+<!--
+title: Bewertungen
+nav: Bewertungen
+head: Bewertungen in SLAED CMS: Sterne, Stimmen und Journal
+description: Bewertungen in SLAED CMS einrichten: wo Besucher von 1 bis 5 bewerten, wie oft, ob auch Gäste, und wie Sie eine Stimme im Journal annullieren.
+summary: Wo Besucher von 1 bis 5 bewerten, wie oft, ob Gäste es dürfen, und das Journal der Stimmen.
+lead: Besucher bewerten Beiträge, Forenthemen und Profile von 1 bis 5. Der Bereich Bewertungen legt die Regeln für jeden Ort fest und führt das Journal der Stimmen.
+icon: star-half
+keys: bewertung, bewertungen, sterne, stimmen, sternebewertung, like, inhalte bewerten, abstimmungsintervall, stimme annullieren, rating
+access: full
+-->
+<h2>Wo bewertet wird</h2>
+<p>Beiträge zeigen fünf Sterne. Profile und Forenthemen zeigen zwei Schaltflächen: <ui>Bad</ui> gibt 1 und <ui>Excellent</ui> gibt 5. Bewertungen bringen keine Punkte.</p>
+<p>Der Reiter <ui>Home</ui> hat für jeden Ort einen Block mit Einstellungen:</p>
+<ul>
+  <li><ui>Users</ui>: die Bewertung eines Profils;</li>
+  <li><ui>Forum</ui>: die Bewertung eines ganzen Themas, mit Schaltflächen nur an der ersten Nachricht;</li>
+  <li>jeder Inhaltstyp mit einem eigenen Block.</li>
+</ul>
+<note kind="info" title="Zuerst die Bewertung des Inhaltstyps einschalten">Ein Inhaltstyp zeigt Bewertungen nur, wenn <ui>Rating</ui> in seinen eigenen Einstellungen eingeschaltet ist. <a href="/content.html">Inhalte</a></note>
+
+<h2>Einstellungen eines Ortes</h2>
+<table>
+  <thead><tr><th>Einstellung</th><th>Was sie bewirkt</th></tr></thead>
+  <tbody>
+    <tr><td><ui>Rating enabled</ui></td><td><ui>No</ui> stoppt neue Stimmen. Die Bewertung bleibt sichtbar.</td></tr>
+    <tr><td><ui>Interval between votes, in days</ui></td><td>Wie lange ein Besucher wartet, bevor er dasselbe noch einmal bewerten kann. 0 bedeutet keine Wartezeit.</td></tr>
+    <tr><td><ui>Rating only on the detailed view</ui></td><td>Mit <ui>Yes</ui> zeigen Listen die Bewertung nur an. Besucher stimmen auf der Seite des Beitrags ab.</td></tr>
+    <tr><td><ui>Rating by guests</ui></td><td>Erlaubt Besuchern, ohne Anmeldung zu bewerten.</td></tr>
+  </tbody>
+</table>
+<p>Nach der Installation sind Bewertungen überall eingeschaltet, das Intervall beträgt 30 Tage, und Gäste dürfen bewerten. Inhaltstypen nehmen Stimmen nur auf der Seite des Beitrags an. Eine einzige Schaltfläche <ui>Save</ui> speichert alle Blöcke.</p>
+<h3>Wer bewerten darf</h3>
+<ul>
+  <li>Die Website erkennt einen Benutzer am Konto und einen Gast an der IP-Adresse.</li>
+  <li>Niemand bewertet das eigene Profil oder den eigenen Beitrag.</li>
+  <li>Nur vorhandene, veröffentlichte Beiträge lassen sich bewerten.</li>
+</ul>
+
+<h2>Das Journal der Stimmen</h2>
+<p>Der zweite Reiter listet die Stimmen, die neuesten zuerst: Datum, <ui>Target</ui>, <ui>Voter</ui> und <ui>Value</ui>.</p>
+<ul>
+  <li>Das Ziel besteht aus dem Ort und der Nummer des Beitrags, etwa <code>forum#12</code> oder <code>node.news#40</code>.</li>
+  <li>Der Teilnehmer ist <code>u:</code> mit der Nummer eines Benutzers oder <code>g:</code> mit der IP-Adresse eines Gastes.</li>
+</ul>
+<p>Filtern Sie das Journal nach Ziel. Das Feld für die Nummer grenzt es dann auf einen Beitrag ein.</p>
+<h3>Eine Stimme annullieren</h3>
+<p><ui>Annul</ui> im Menü einer Stimme öffnet ein Formular mit <ui>Reason of the annulment</ui>. Der Grund ist Pflicht, bis zu 255 Zeichen reiner Text. Der Wert der Stimme fällt aus der Bewertung des Beitrags heraus.</p>
+<p>Die Zeile bleibt im Journal, mit dem Datum, Ihrer Nummer und dem Grund. Das Intervall des Teilnehmers läuft weiter.</p>

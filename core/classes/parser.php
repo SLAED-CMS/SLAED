@@ -662,6 +662,8 @@ class Parser {
                  ? str_replace('[width]',  (string)$wd, $tmp)
                  : str_replace('[width]',  (string)($conf['uploads']['width'] ?? '500'), $tmp);
             $tmp = str_replace('[twidth]', (string)$twd, $tmp);
+            $thg = ($pic && (int)$wd > 0) ? max(1, (int)round((int)$hg * (int)$twd / (int)$wd)) : ($conf['uploads']['height'] ?? '500');
+            $tmp = str_replace('[theight]', (string)$thg, $tmp);
             $tmp = (!empty($hg) && (int)$hg)
                  ? str_replace('[height]', (string)$hg, $tmp)
                  : str_replace('[height]', (string)($conf['uploads']['height'] ?? '500'), $tmp);

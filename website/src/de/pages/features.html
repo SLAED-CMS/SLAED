@@ -1,0 +1,110 @@
+<!--
+title: Funktionen von SLAED CMS
+nav: Funktionen
+head: SLAED CMS Funktionen: Inhalte, Baukasten, Panel, Sicherheit
+description: Was SLAED CMS kann: Inhaltstypen, ein visueller Website-Baukasten, Markdown, lesbare Adressen, signierte Updates, eingebaute Statistik, Scheduler und REST-API.
+summary: Inhaltstypen, der Website-Baukasten, Markdown, lesbare Adressen, signierte Updates und die Werkzeuge des Panels.
+lead: Ein Überblick über das, was SLAED CMS ab Werk kann. Jeder Teil verweist auf eine eigene Seite mit den Details.
+icon: stars
+keys: funktionen, features, überblick, möglichkeiten, was kann slaed, cms vergleich
+-->
+<h2>Inhalte jeder Art</h2>
+<p>Nachrichten, Seiten, Dateien, eine Galerie sowie Fragen und Antworten leben in einem Modul, <ui>Content</ui>. Jeder Bereich der Website ist ein <b>Inhaltstyp</b> mit eigener Liste, eigener Detailansicht, eigenen Rubriken und Regeln.</p>
+<ul>
+  <li>Eine Website startet mit <a href="/ready-types.html">16 Typen aus fertigen Profilen</a>.</li>
+  <li>Das Panel legt weitere Typen aus einem Profil oder von Grund auf an. Ein Typ lässt sich klonen, exportieren und importieren.</li>
+  <li>Ein Beitrag hat einen von fünf Zuständen: <ui>Draft</ui>, <ui>Waiting for review</ui>, <ui>Published</ui>, <ui>Disabled</ui> oder <ui>In the trash</ui>.</li>
+  <li>Ein Beitrag lässt sich für ein Datum in der Zukunft zur Veröffentlichung planen.</li>
+  <li>Dateien hängen nach ihrer Rolle an einem Beitrag: als Titelbild, Galerie oder Download.</li>
+</ul>
+<p><a href="/content.html">Inhalte und Inhaltstypen</a></p>
+
+<h2>Der Website-Baukasten</h2>
+<p>Der <ui>Site builder</ui> gestaltet das Aussehen der Website ohne HTML. Sie sehen die Seite in der Mitte und ändern sie rechts.</p>
+<ul>
+  <li>Er bearbeitet die Abschnitte von Seiten, zwei Menüs, die Kopfzeile, die Fußzeile und die Seitenblöcke.</li>
+  <li>Jede Änderung landet in einem Entwurf. Besucher sehen sie erst nach <ui>Publish</ui>.</li>
+  <li>Fertige Seiten, etwa eine Landingpage oder eine Kontaktseite, sind nur einen Klick entfernt.</li>
+  <li>Der Verlauf behält die letzten zehn Veröffentlichungen. Jede davon lässt sich zurück in den Entwurf holen.</li>
+</ul>
+<p><a href="/site-builder.html">So funktioniert der Website-Baukasten</a></p>
+
+<h2>Markdown für jeden Text</h2>
+<p>Texte schreiben Sie in Markdown nach den Regeln von CommonMark und GitHub Flavored Markdown. Tabellen, Aufgabenlisten und Durchstreichen funktionieren wie auf GitHub. Einige Tags von SLAED können, was Markdown nicht kann, etwa Reiter oder Text, den nur angemeldete Benutzer sehen. <a href="/writing.html">Schreiben mit Markdown</a></p>
+
+<h2>Lesbare Adressen</h2>
+<p>Jede Seite hat eine lesbare Adresse, etwa <code>/files/modules</code>. Jede andere Form derselben Adresse führt mit einer dauerhaften Weiterleitung 301 dorthin. Die Adresse einer gelöschten Seite antwortet mit 410.</p>
+<p>Die Adresse eines Beitrags entsteht beim Veröffentlichen aus seinem Titel. Ändern Sie die Adresse später, führt die alte Adresse weiterhin zur Seite.</p>
+
+<h2>Leicht für den Server</h2>
+<p>Eine Seite von slaed.net für Gäste kostet den Server 19 bis 45 ms und 15 bis 27 Datenbankabfragen. Statistik, E-Mail und Backups laufen nach der Antwort oder im Scheduler, daher wartet kein Besucher darauf. <a href="/under-the-hood.html">Unter der Haube</a></p>
+
+<h2>Updates aus dem Panel</h2>
+<p>Das Panel findet neue Versionen, lädt sie herunter und installiert sie. Jede Version ist signiert, und die Website prüft die Signatur, bevor sie auch nur eine Datei verwendet.</p>
+<p>Die Installation sichert zuerst die Datenbank und die Dateien. Schlägt ein Schritt fehl, setzt die Website alles von selbst zurück. <a href="/upgrade.html">So funktionieren Updates</a></p>
+
+<h2>Themes</h2>
+<p><b>aurora</b> ist das Theme der Website, <b>admin</b> das Theme des Panels.</p>
+<ul>
+  <li>Beide haben einen hellen, einen dunklen und einen Systemmodus. Beide halten ihre Bewegung an, wenn das System weniger Bewegung verlangt.</li>
+  <li>Text erfüllt in beiden Modi beider Themes den Kontrast nach WCAG AA.</li>
+  <li>Jede Farbe und jede Größe von aurora ist einer von 467 Design-Tokens. Ein eigenes Theme ändert die Werte und behält die Komponenten.</li>
+  <li>Logo, Name, Menüs und die Teile des Themes ändern Sie im Panel, ohne Code.</li>
+  <li>Die Kopfzeile von aurora wechselt mit der Jahreszeit, und sieben kurze Töne kündigen Hinweise und Nachrichten an.</li>
+</ul>
+<p><a href="/custom-themes.html">Eigene Themes</a>, <a href="/design-tokens.html">Design-Tokens</a>, <a href="/look-and-branding.html">Aussehen und Branding</a>, <a href="/accessibility.html">Barrierefreiheit</a></p>
+
+<h2>Das Panel</h2>
+<ul>
+  <li><kbd>Strg</kbd> + <kbd>K</kbd> öffnet den <ui>Quick jump</ui> zu jedem Bereich, jeder Aktion und jeder Einstellung.</li>
+  <li>Die Glocke zeigt, was auf eine Entscheidung wartet: neue Benutzer, Kommentare und Beiträge zur Prüfung.</li>
+  <li>Ein schwebendes Menü mit Ihren angehefteten Bereichen funktioniert im Panel und auf der Website.</li>
+  <li>Jeder Bereich erklärt sich selbst auf seinem Reiter <ui>Help</ui>.</li>
+  <li>Fast alles lässt sich mit der Tastatur bedienen.</li>
+</ul>
+<p><a href="/admin-guide.html">Grundlagen des Adminpanels</a></p>
+
+<h2>Eingebaute Werkzeuge</h2>
+<table>
+  <thead><tr><th>Bereich</th><th>Was er tut</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/scheduler.html">Scheduler</a></td><td>Führt Hintergrund-Jobs aus: E-Mail, Newsletter, geplante Veröffentlichung, die Sitemap, Backups und Prüfungen.</td></tr>
+    <tr><td><a href="/statistics.html">Statistik</a></td><td>Webanalyse ohne externe Skripte. Sie zählt Besuche in Dateien, nicht in der Datenbank.</td></tr>
+    <tr><td><a href="/monitoring.html">Monitoring</a></td><td>Der Zustand des Servers und der Website.</td></tr>
+    <tr><td><a href="/mail.html">Mail</a></td><td>Newsletter, die Mail-Warteschlange, tote Adressen und der Transport ausgehender E-Mails.</td></tr>
+    <tr><td><a href="/logs.html">Protokolle</a></td><td>Ereignisse des Systems und jeder Anmeldeversuch.</td></tr>
+    <tr><td><a href="/file-manager.html">Datei-Manager</a></td><td>Dateien der Module, Systemdateien und Regeln für Uploads.</td></tr>
+  </tbody>
+</table>
+
+<h2>Sicherheit</h2>
+<ul>
+  <li>Das Panel liegt unter einer zufälligen Adresse, die der Installer anlegt.</li>
+  <li>Das Captcha ALTCHA arbeitet auf der Website selbst, ohne externe Dienste.</li>
+  <li>Besucher können sich mit Google und Microsoft anmelden.</li>
+  <li>Die Website prüft jede Stunde, dass nichts außerhalb von <code>public/</code> aus dem Web erreichbar ist.</li>
+  <li>Zu viele fehlgeschlagene Anmeldungen sperren die Anmeldung für 15 Minuten.</li>
+</ul>
+<p><a href="/security.html">Sicherheitseinstellungen</a>, <a href="/personal-data.html">Personenbezogene Daten und Cookies</a></p>
+
+<h2>Community</h2>
+<ul>
+  <li><a href="/user-groups.html">Punkte</a> belohnen Benutzer für ihre Aktionen. Gruppen nach Punkten bilden eine Rangfolge, in der Benutzer von selbst aufsteigen.</li>
+  <li><a href="/ratings.html">Bewertungen</a> von 1 bis 5 haben an jeder Stelle eigene Regeln.</li>
+  <li><a href="/additional-fields.html">Zusatzfelder</a> ergänzen die Formulare der Website ohne Code um eigene Felder.</li>
+  <li><a href="/favorites.html">Favoriten</a> erlauben Benutzern, sich Beiträge und Forenthemen zu merken.</li>
+  <li><a href="/comments.html">Kommentare</a> unter Beiträgen und Umfragen haben verschachtelte Antworten, eine Warteschlange für Moderatoren und Limits gegen Spam.</li>
+  <li>Das <a href="/forum.html">Forum</a>, <a href="/surveys.html">Umfragen</a> und <a href="/private-messages.html">private Nachrichten</a> gehören zum System.</li>
+</ul>
+
+<h2>Sprachen</h2>
+<p>Website und Panel sprechen sechs Sprachen: Englisch, Deutsch, Französisch, Polnisch, Russisch und Ukrainisch. Der <ui>Language editor</ui> ändert jeden Text der Oberfläche aus dem Panel. <a href="/language-editor.html">Spracheditor</a></p>
+
+<h2>Für Entwickler</h2>
+<ul>
+  <li>Code für PHP 8.4 mit typisierten Funktionen und einer Datenbankschicht auf PDO mit Prepared Statements.</li>
+  <li>Eine REST-API unter <code>/api/v1/</code> mit einem Live-Schema. Module ergänzen eigene Dienste.</li>
+  <li>Eine Template-Engine, die standardmäßig jeden ausgegebenen Wert maskiert.</li>
+  <li>Keine Abhängigkeiten von Composer zur Laufzeit.</li>
+</ul>
+<p><a href="/architecture.html">Wie SLAED aufgebaut ist</a></p>
