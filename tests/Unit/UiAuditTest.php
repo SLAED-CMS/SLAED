@@ -9,8 +9,7 @@ use PHPUnit\Framework\TestCase;
 # The own test of tools/ui-audit.php: each classifier is held against a fixture whose answer is known by reading the fixture, not by running the tool
 final class UiAuditTest extends TestCase
 {
-    # Every count the theme work is judged on comes out of the tool, so a wrong classifier writes a plausible baseline number everything downstream trusts
-    # Fixtures read by hand caught the hue-first colour split and the context-blind duplicate counter while the plan was being drafted
+    # A wrong classifier writes a plausible baseline count that everything downstream trusts, so fixtures read by hand hold the tool
     public static function setUpBeforeClass(): void
     {
         require_once dirname(__DIR__, 2).'/tools/ui-audit.php';
@@ -25,6 +24,7 @@ final class UiAuditTest extends TestCase
         return getTextModel([$path => $text], $api ? $path : '');
     }
 
+    # The spacing ladder is in pixels, so a percentage gap has no step while a percentage width is still a size
     #[Test]
     public function testAPercentageGapIsAProportionAndNotARhythmStep(): void
     {
@@ -33,6 +33,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame(['13px', '40%'], $raw, 'the spacing ladder is measured in pixels, so a percentage gap has no step; a percentage width is still a size decision');
     }
 
+    # The preferred value of clamp() is a rate, while both arguments of min() stay decisions
     #[Test]
     public function testTheMiddleOfAClampIsARateAndNotADecision(): void
     {
@@ -44,6 +45,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame(['28px', '48px', '62vh', '460px'], $raw, $why);
     }
 
+    # var() cannot be written in a @font-face descriptor, so nothing there is a decision
     #[Test]
     public function testADescriptorBlockHoldsNoDecision(): void
     {
@@ -56,6 +58,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame('.sl-one', $bare['sites'][0]['sel']);
     }
 
+    # var() cannot be written in the initial value of @property, so it is no decision
     #[Test]
     public function testARegisteredPropertyIsNoDecisionAndItsInheritDeclaresNothing(): void
     {
@@ -65,6 +68,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame(['--sl-own', '--sl-d-part'], array_column($model['scoped'], 'name'), 'only a name written from outside CSS that says inherit leaves the list');
     }
 
+    # A repeated body of one declaration is need, and 1px and solid are structure rather than decisions
     #[Test]
     public function testCountsThreeLiteralsAndReadsTheRepeatedBodyAsNeed(): void
     {
@@ -77,6 +81,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame(1, $dup['need']);
     }
 
+    # A name is unmet only when nothing declares it, and every read of it is reported because each drops its own declaration
     #[Test]
     public function testOnlyANameMetByNothingIsReportedAsUnmet(): void
     {
@@ -85,6 +90,7 @@ final class UiAuditTest extends TestCase
         $this->assertCount(2, $unmet['--sl-missing'], 'both reads of the one unmet name are reported, because each drops its own declaration');
     }
 
+    # A body repeated across media contexts is a rule per context and not a duplicate
     #[Test]
     public function testTwoIdenticalBodiesInDifferentMediaAreNotDuplicates(): void
     {
@@ -93,6 +99,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame(0, $dup['blocks']);
     }
 
+    # A body of one declaration is one property reaching one token, not a group to merge
     #[Test]
     public function testABodyOfOneDeclarationIsNeedAndNotRepetition(): void
     {
@@ -103,6 +110,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame(0, $dup['split'], 'one fixture is one file, so nothing here is spread across two');
     }
 
+    # A declaration holding both a token and a literal counts as half done
     #[Test]
     public function testValuesReachedThroughATokenAreNotCounted(): void
     {
@@ -112,6 +120,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame(3, $count['tokenised']);
     }
 
+    # A literal ratio or colour inside color-mix() is a decision, while a mix of two tokens is tokenised
     #[Test]
     public function testAColourMixIsJudgedByWhatIsInsideIt(): void
     {
@@ -125,6 +134,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame('mix', $count['sites'][0]['kind'], 'the ratio carries its own kind, so its replacement names a mix token');
     }
 
+    # light-dark() and color-mix() must not change the kind of a colour token
     #[Test]
     public function testAColourStaysAColourWhateverFunctionCarriesIt(): void
     {
@@ -134,6 +144,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame('length', getValueKind('24px'));
     }
 
+    # Zero, auto, hairlines, circles, track lists and CSS triangles are structure and never counted
     #[Test]
     public function testStructureIsNeverADecision(): void
     {
@@ -141,6 +152,7 @@ final class UiAuditTest extends TestCase
         $this->assertCount(0, $count['sites'], 'zero, auto, 100%, a hairline, a circle, a track list, a placement and a CSS triangle are all structure');
     }
 
+    # A box-shadow is tokenised as a whole, so its offsets are not counted apart
     #[Test]
     public function testAShadowIsOneDecisionNotOnePerOffset(): void
     {
@@ -148,6 +160,7 @@ final class UiAuditTest extends TestCase
         $this->assertCount(1, $count['sites'], 'the whole box-shadow is tokenised at once, so its offsets are not counted apart');
     }
 
+    # A shadow reading its colour or geometry from tokens must keep the kind, or one name holds two kinds across themes
     #[Test]
     public function testAShadowIsStillAShadowWhenItsPartsArriveThroughTokens(): void
     {
@@ -161,6 +174,7 @@ final class UiAuditTest extends TestCase
         $this->assertNotSame('shadow', getValueKind($api['--sl-also-not']), 'one length is a length, never a shadow');
     }
 
+    # line-height 1 and opacity 0 are neutral, and a value read from a token is not bare
     #[Test]
     public function testBareNumbersAreFoundAndNeutralOnesAreNot(): void
     {
@@ -170,6 +184,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame(['line-height' => 1, 'font-weight' => 1, 'opacity' => 1, 'z-index' => 1], $bare['byprop']);
     }
 
+    # Each violation proposes its replacement token, with a keyword reaching the same step as its number
     #[Test]
     public function testEveryViolationNamesTheTokenThatReplacesIt(): void
     {
@@ -181,6 +196,7 @@ final class UiAuditTest extends TestCase
         $this->assertStringContainsString('--sl-z-', $fix['z-index']);
     }
 
+    # 10px sits on its own step of the spacing ladder, so the proposed token changes nothing
     #[Test]
     public function testPaddingSnapsToTheNearestLadderStep(): void
     {
@@ -190,6 +206,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame('var(--sl-space-4)', $fix['padding'], '10px sits on its own step, so nothing moves');
     }
 
+    # HSL saturation reads 100 on a near white, so chroma decides what is neutral
     #[Test]
     public function testACoolNearWhiteIsANeutralAndNotABlue(): void
     {
@@ -202,6 +219,7 @@ final class UiAuditTest extends TestCase
         $this->assertContains('--sl-primary-strong', $blue);
     }
 
+    # A ramp step without a role cannot be reversed for the dark scheme
     #[Test]
     public function testEveryStepOfARampCarriesARole(): void
     {
@@ -213,6 +231,7 @@ final class UiAuditTest extends TestCase
         }
     }
 
+    # Only the tokens above the marker of the theme file are API
     #[Test]
     public function testTheMarkerEndsTheApiBlock(): void
     {
@@ -236,9 +255,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame(['--sl-stray', '--sl-time-scale', '--sl-local'], array_column($model['scoped'], 'name'));
     }
 
-    # One declaration per row with the answer read off the row, not off the tool
-    # This table caught `z-index: 0` being swallowed by the neutral-value allowlist before the bare-number rule could see it
-    # A stacking context is a decision, and the count was quietly four low in admin and eight in aurora
+    # The answers are read off the CSS and not off the tool; z-index 0 is a stacking decision the neutral allowlist can swallow
     public static function getDeclCases(): array
     {
         return [
@@ -278,6 +295,7 @@ final class UiAuditTest extends TestCase
         ];
     }
 
+    # Each row of the table yields exactly the count it states
     #[Test]
     #[DataProvider('getDeclCases')]
     public function testOneDeclarationCountsWhatTheRowSays(string $css, int $want): void
@@ -296,6 +314,7 @@ final class UiAuditTest extends TestCase
         ];
     }
 
+    # The CSS walker finds exactly the rules of each case
     #[Test]
     #[DataProvider('getParserCases')]
     public function testTheWalkerFindsExactlyTheRulesThatAreThere(string $css, int $want): void
@@ -303,6 +322,7 @@ final class UiAuditTest extends TestCase
         $this->assertCount($want, getTextModel(['case.css' => $css])['rules'], $css);
     }
 
+    # Losing one of the nested contexts would merge rules that never meet
     #[Test]
     public function testNestedAtRulesKeepBothContexts(): void
     {
@@ -311,6 +331,7 @@ final class UiAuditTest extends TestCase
         $this->assertStringContainsString('media', $rule['ctx'], 'a body compared across contexts is not a duplicate, so losing one merges rules that never meet');
     }
 
+    # The second declaration of a name silently wins and nothing else would say so
     #[Test]
     public function testOneNameDeclaredTwiceIsReported(): void
     {
@@ -321,6 +342,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame('#207fb6', $clash[0]['now']);
     }
 
+    # The token grammar names the broken law and lets registered roles, components and data tokens pass
     #[Test]
     public function testTheGrammarNamesEachLawItBreaks(): void
     {
@@ -337,6 +359,7 @@ final class UiAuditTest extends TestCase
         $this->assertStringContainsString('5 segments', implode(' ', $why['--sl-login-dropdown-form-margin-left']));
     }
 
+    # The kinds that tell a clash of one name apart are colour, shadow, gradient and length
     #[Test]
     public function testOneNameHoldingTwoKindsIsCaught(): void
     {
@@ -346,6 +369,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame('length', getValueKind('28px'));
     }
 
+    # A class written against a template tag is used, while the head or tail of a longer name is not
     #[Test]
     public function testAClassTouchingATemplateTagIsStillAUse(): void
     {
@@ -357,6 +381,7 @@ final class UiAuditTest extends TestCase
         $this->assertFalse(isClassUsed('sl-bar', $text), 'only ever the tail of a longer name');
     }
 
+    # Split strings are folded before the markup scan, and a regular expression or a feed element is no markup
     #[Test]
     public function testTheMarkupScanFoldsConcatenationsAndIgnoresWhatOnlyLooksLikeMarkup(): void
     {
@@ -366,6 +391,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame(2, $hits['tag'], 'the closing div and td; a regular expression and a feed element are neither');
     }
 
+    # Only the last segment of a key decides whether a raw output says it is markup
     #[Test]
     public function testARawOutputCountsUnlessItsKeyEndsInHtml(): void
     {
@@ -391,6 +417,7 @@ final class UiAuditTest extends TestCase
         $this->assertSame(substr_count($code, '$this->getRaw('), checkRawKeys([$path => $text])['all'], 'the audit and the engine disagree on what a raw output is');
     }
 
+    # The contrast ratio follows WCAG, checked on black and white and the muted grey of the page
     #[Test]
     public function testContrastIsMeasuredByTheWcagFormula(): void
     {
@@ -399,6 +426,7 @@ final class UiAuditTest extends TestCase
         $this->assertEqualsWithDelta(4.83, getContrastRatio([107, 114, 128], [255, 255, 255]), 0.02, 'the muted grey holds AA against the page, and only just');
     }
 
+    # The CSS walker keeps the media context and the line of the fixture for every rule
     #[Test]
     public function testTheCssWalkerKeepsMediaContextAndLineNumbers(): void
     {

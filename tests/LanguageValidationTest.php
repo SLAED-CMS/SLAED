@@ -2,7 +2,7 @@
 
 use PHPUnit\Framework\TestCase;
 
-# Validates the language files: sprintf placeholders, translation completeness, syntax, encoding and presence of every language
+# Validates the language files: sprintf placeholders, translation completeness and presence of every language; their syntax and encoding are held by PhpFileFormatTest
 class LanguageValidationTest extends TestCase
 {
     private static string $basePath;
@@ -10,6 +10,7 @@ class LanguageValidationTest extends TestCase
     private static array $languageFiles = [];
     private static array $constants = [];
 
+    # Scan and parse the language files once for every test of the class
     public static function setUpBeforeClass(): void
     {
         self::$basePath = dirname(__DIR__);
@@ -61,7 +62,8 @@ class LanguageValidationTest extends TestCase
         foreach (self::$languageFiles as $fileInfo) {
             $content = file_get_contents($fileInfo['path']);
 
-            preg_match_all('/define\s*\(\s*["\']([^"\']+)["\']\s*,\s*["\'](.*)["\']\s*\)/Us', $content, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+            $rule = '/define\s*\(\s*["\']([^"\']+)["\']\s*,\s*(?|\'((?:[^\'\\\\]|\\\\.)*)\'|"((?:[^"\\\\]|\\\\.)*)")\s*\)/s';
+            preg_match_all($rule, $content, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
 
             foreach ($matches as $match) {
                 $constName = $match[1][0];
@@ -84,30 +86,38 @@ class LanguageValidationTest extends TestCase
         }
     }
 
-    # Checks sprintf placeholders: a space after % is an error; a lone % without a placeholder is only inspected, since it may be plain text
+    # Answers the sprintf placeholders of one value as a sorted list per plural form, the forms with the same list once, since the locales have two or three of them
+    private static function getValueMarks(string $value): array
+    {
+        $forms = [];
+        foreach (explode('|', str_replace('%%', '', $value)) as $form) {
+            preg_match_all('/%(?:\d+\\\\?\$)?[+-]?\d*(?:\.\d+)?[sdfu](?!\p{L})/u', $form, $hits);
+            $list = str_replace('\\', '', $hits[0]);
+            sort($list);
+            $forms[implode(' ', $list)] = true;
+        }
+        ksort($forms);
+        return array_keys($forms);
+    }
+
+    # A value carries exactly the placeholders of its Russian original: a lost one drops a word of the page, an added one stops the request with an ArgumentCountError
     public function testSprintfPlaceholders(): void
     {
+        $this->assertSame(['%1$s %2$d'], self::getValueMarks('%2\$d of %1$s, 100%% done'));
+        $this->assertSame(['%d'], self::getValueMarks('%d day|%d days'));
         $errors = [];
-
-        foreach (self::$constants as $fileKey => $constants) {
+        foreach (self::$constants as $key => $constants) {
+            $orig = self::$constants[dirname($key).'/ru'] ?? [];
             foreach ($constants as $name => $info) {
-                $value = $info['value'];
-
-                if (preg_match('/% \d+\\\?\$[sdf]/', $value)) {
-                    $errors[] = sprintf(
-                        "%s:%d - константа '%s' содержит некорректный плейсхолдер (пробел после %%)",
-                        str_replace(self::$basePath.DIRECTORY_SEPARATOR, '', $info['file']),
-                        $info['line'],
-                        $name
-                    );
-                }
+                $file = str_replace(self::$basePath.DIRECTORY_SEPARATOR, '', $info['file']).':'.$info['line'].' '.$name;
+                if (preg_match('/% \d+\\\\?\$[sdf]/', $info['value'])) $errors[] = $file.' - пробел после %';
+                if (!isset($orig[$name])) continue;
+                $want = self::getValueMarks($orig[$name]['value']);
+                $have = self::getValueMarks($info['value']);
+                if ($want !== $have) $errors[] = $file.' - плейсхолдеры ['.implode('|', $have).'], в ru ['.implode('|', $want).']';
             }
         }
-
-        $this->assertEmpty(
-            $errors,
-            "Найдены ошибки в плейсхолдерах sprintf:\n".implode("\n", $errors)
-        );
+        $this->assertSame([], $errors, "Ошибки в плейсхолдерах sprintf:\n".implode("\n", $errors));
     }
 
     # Compares the constant sets per directory against Russian (or the first language) as reference and lists at most 20 problems
@@ -139,15 +149,8 @@ class LanguageValidationTest extends TestCase
                 $missing = array_diff($referenceConstants, $constants);
                 $extra = array_diff($constants, $referenceConstants);
 
-                foreach ($missing as $const) {
-                    $errors[] = sprintf(
-                        "%s/%s.php - отсутствует константа '%s' (есть в %s)",
-                        $dir,
-                        $lang,
-                        $const,
-                        $referenceLang
-                    );
-                }
+                foreach ($missing as $const) $errors[] = $dir.'/'.$lang.".php - отсутствует константа '".$const."' (есть в ".$referenceLang.')';
+                foreach ($extra as $const) $errors[] = $dir.'/'.$lang.".php - лишняя константа '".$const."' (нет в ".$referenceLang.')';
             }
         }
 
@@ -160,55 +163,6 @@ class LanguageValidationTest extends TestCase
         $this->assertEmpty(
             $errors,
             "Найдены неполные переводы:\n".implode("\n", $errors)
-        );
-    }
-
-    # Checks the syntax of every language file with php -l
-    public function testLanguageFileSyntax(): void
-    {
-        $errors = [];
-
-        foreach (self::$languageFiles as $fileInfo) {
-            $output = [];
-            $returnCode = 0;
-            exec('php -l "'.$fileInfo['path'].'" 2>&1', $output, $returnCode);
-
-            if ($returnCode !== 0) {
-                $errors[] = sprintf(
-                    '%s - синтаксическая ошибка: %s',
-                    str_replace(self::$basePath.DIRECTORY_SEPARATOR, '', $fileInfo['path']),
-                    implode(' ', $output)
-                );
-            }
-        }
-
-        $this->assertEmpty(
-            $errors,
-            "Найдены синтаксические ошибки:\n".implode("\n", $errors)
-        );
-    }
-
-    # Checks that language files are valid UTF-8 and carry no BOM
-    public function testLanguageFilesEncoding(): void
-    {
-        $errors = [];
-
-        foreach (self::$languageFiles as $fileInfo) {
-            $content = file_get_contents($fileInfo['path']);
-            $relative = str_replace(self::$basePath.DIRECTORY_SEPARATOR, '', $fileInfo['path']);
-
-            if (!mb_check_encoding($content, 'UTF-8')) {
-                $errors[] = "$relative - некорректная кодировка (не UTF-8)";
-            }
-
-            if (substr($content, 0, 3) === "\xEF\xBB\xBF") {
-                $errors[] = "$relative - содержит BOM";
-            }
-        }
-
-        $this->assertEmpty(
-            $errors,
-            "Проблемы с кодировкой:\n".implode("\n", $errors)
         );
     }
 

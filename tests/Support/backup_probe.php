@@ -188,8 +188,7 @@ function getProbeCompress(): array {
     return $out;
 }
 
-# Publication: two runs never collide, an existing name is never replaced, and a publication that cannot link fails the whole run instead of producing something
-# The run closes on a candidate that exists but cannot be linked anywhere, where the publisher has to give up after its bounded number of attempts
+# Runs never collide or replace an existing name, and a candidate that cannot be linked fails the run after a bounded number of attempts
 function getProbePublish(): array {
     $out = [];
     $one = getProbeBackup(['compress' => 'none'])->addDatabaseBackup();
@@ -451,8 +450,7 @@ function getProbeGrant(): array {
     return $out;
 }
 
-# Run preflight as the given account, optionally with one role activated, and report what the privilege contract decided
-# The connection is proven with a raw handle first, because the project facade turns a failed connect into a rendered error page and would end this process
+# The connection is proven with a raw handle first, because the facade renders an error page on a failed connect and ends the process
 function getProbeGrantRun(string $user, string $role = ''): array {
     global $conf;
     try {
@@ -482,8 +480,7 @@ function getProbeVendor(): string {
     return (stripos($vers, 'mariadb') !== false ? 'mariadb ' : 'mysql ').$vers;
 }
 
-# Apply the produced artifact to an empty database and compare what came back
-# It compares ordered checksums for keyed tables and a hash multiset for the unordered one, so duplicate rows are verified rather than collapsed
+# Compare ordered checksums of keyed tables and a hash multiset of the unordered one, so duplicate rows are not collapsed
 function getProbeRestore(): array {
     global $conf;
     $res = getProbeBackup(['compress' => 'none'])->addDatabaseBackup();
@@ -531,8 +528,7 @@ function getProbeTableState(PDO $pdo): array {
     return $out;
 }
 
-# The release gate: take the newest artifact the site itself produced, restore it into an empty database and prove the result is the database it was made from
-# The site database is only ever read here; everything written goes into the disposable schema, which is dropped again
+# Restore the newest artifact of the site into a disposable schema, reading the site database only
 function getProbeGate(): array {
     global $conf;
     $live = new Database($conf['db']['host'], $conf['db']['uname'], $conf['db']['pass'], $conf['db']['name'], $conf['db']['collate']);
@@ -572,8 +568,7 @@ function getProbeGate(): array {
     return $out;
 }
 
-# Apply one dump statement by statement, the way a client reading the file line by line does
-# The whole file cannot be sent as one packet: a real dump exceeds max_allowed_packet long before any single statement does
+# Apply the dump statement by statement, because the whole file exceeds max_allowed_packet
 function addProbeRestore(PDO $pdo, string $text): int {
     $num = 0;
     foreach (explode(';'."\n", $text) as $one) {
@@ -599,8 +594,7 @@ function getProbeSchemaState(PDO $pdo): array {
     return $out;
 }
 
-# Compare the actual rows of the smaller tables as canonical hash multisets, so duplicates and values are verified rather than counted
-# Nothing is excluded here: the live site keeps writing while this runs, so the differing tables are reported and the caller decides which of them a running site fully explains
+# Exclude nothing, because the live site keeps writing and the caller decides which differing tables that explains
 function getProbeDataDiff(PDO $one, PDO $two, array $names): array {
     $bad = [];
     $seen = 0;

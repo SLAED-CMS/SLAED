@@ -22,6 +22,7 @@ namespace Tests\Unit {
 
     final class AdminPreviewBridgeFlowTest extends TestCase
     {
+        # Reset the globals the bridge reads, so no test sees the state of another
         protected function setUp(): void
         {
             $GLOBALS['__test_theme'] = 'admin';
@@ -44,6 +45,7 @@ namespace Tests\Unit {
             ];
         }
 
+        # The preview renders through the partial of the admin theme
         #[Test]
         public function previewHappyPathUsesNewAdminPartial(): void
         {
@@ -65,6 +67,7 @@ namespace Tests\Unit {
             $this->assertStringContainsString('Text three', $html);
         }
 
+        # A theme that does not exist renders an empty string instead of failing
         #[Test]
         public function previewMissingThemeReturnsEmptyHtml(): void
         {
@@ -80,6 +83,7 @@ namespace Tests\Unit {
             $this->assertSame('', $html);
         }
 
+        # Every mapped value of the view reaches the rendered preview
         #[Test]
         public function previewPreservesExpectedMappedValues(): void
         {
@@ -99,6 +103,7 @@ namespace Tests\Unit {
             $this->assertStringContainsString('Body three', $html);
         }
 
+        # The bodies of the preview are HTML and must not be escaped
         #[Test]
         public function previewPartialHandlesHtmlContentCorrectly(): void
         {

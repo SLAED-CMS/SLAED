@@ -17,9 +17,7 @@ final class UpdateConfigTest extends TestCase
 
     private static array $probe = [];
 
-    # A 6.2 site keeps each setting in config/config_<name>.php as a variable of its own; every old source leaves config/, because the runtime includes each file there
-    # The probe tests/Support/update_probe.php lifts the functions out of update.php by name and drives them on a scratch site, never the stand configuration
-    # Run the probe once in its configuration mode and memoize the report for every test in this class
+    # The runtime includes each file of config/, so every old 6.2 source has to leave it, checked on a scratch site
     private function getRun(): array
     {
         if (self::$probe === []) {
@@ -35,10 +33,7 @@ final class UpdateConfigTest extends TestCase
         return self::$probe;
     }
 
-    # The values of the site go over the shipped source, its old version is not carried, the release keeps its asset list, the site stays closed, a language name becomes its code
-    # The start module of the panel is a setting the release dropped, so the one the site stored never reaches the carried source
-    # A start module or a theme that left the tree falls back to the shipped value, a logo the theme holds stays, and seo wins over the global of 6.2
-    # The 6.2 key forum names the area of config/forum.php, which global.php would shadow in the merged configuration, so it is not carried
+    # The 6.2 key forum is not carried, because global.php would shadow config/forum.php in the merged configuration
     #[Test]
     public function theSiteValuesGoOverTheRelease(): void
     {
@@ -87,8 +82,7 @@ final class UpdateConfigTest extends TestCase
         $this->assertStringContainsString($text, $run['text']);
     }
 
-    # The two positional formats that changed after 6.2: an upload rule loses its retired eighth field and gets the guest limit at the user one
-    # An address ban turns ip and octet count into CIDR and one that is no 6.2 address ban is dropped and named, a rule without twelve fields and member bans stay
+    # Upload rules and address bans are the positional formats that changed after 6.2
     #[Test]
     public function theChangedFormatsAreRewritten(): void
     {

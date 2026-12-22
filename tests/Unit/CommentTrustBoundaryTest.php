@@ -71,9 +71,7 @@ final class CommentTrustBoundaryTest extends TestCase
         }
     }
 
-    # The stored write path decides the status from the resolved mode, and the request handler feeds it nothing but the module key, the target id and the idempotency key
-    # The contract reads the Comment class and its request handlers together, and the CommentMode enum replaced the bare acomm comparisons it once read
-    # The function filter_input() cannot be driven from CLI, so a full addComment() round trip belongs to the browser checks in docs/TESTS.md
+    # Read from the source, as filter_input() cannot be driven from CLI; the full round trip is a browser check of docs/TESTS.md
     #[Test]
     public function addCommentTakesModeFromServer(): void
     {

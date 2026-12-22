@@ -17,8 +17,7 @@ final class LoginLogTest extends TestCase
 
     private static string $work = '';
 
-    # The probe tests/Support/login_probe.php boots the real core with both login switches off and works in a disposable schema it drops again
-    # Run the probe once and memoize its report for every test in this class
+    # Run the login probe once with both login switches off on a disposable schema and memoize its report
     private function getRun(string $name): array
     {
         if (self::$probe === []) {

@@ -253,7 +253,7 @@ A template is compiled into PHP and kept in `storage/cache/templates/<theme>/`. 
 > [!CAUTION]
 > The engine does not cut an opening PHP tag in a theme file: such code runs when the page is shown. An error in a template stops the pages that print it.
 
-After an edit of a style or a script of a theme, delete `config/local.php` or save any settings in the panel: the system takes the file version in the address from there.
+After an edit of a style or a script of a theme, delete `config/local.php` or save any settings in the panel. Visitors receive a copy of the file without comments, and the system updates it only at this moment.
 
 ### Themes at an update
 
@@ -541,7 +541,7 @@ Options All -ExecCGI -Indexes -Includes +FollowSymLinks
 Compression and browser cache terms are already on in the standard `.htaccess`, and for Nginx they are in `nginx.conf.example`. Each address of a style or a script the system prints carries the version of its content: `templates/aurora/assets/css/theme.css?v=0a5af6e4ae`. The browser keeps such a file for a year and does not ask the server again, and a changed file gets a new address. Everything else static is kept for a week and then checked with the server. Pages of the site are never cached.
 
 > [!IMPORTANT]
-> The versions of the addresses come from the config cache `config/local.php`. If a file of a theme or a plugin was replaced, delete `config/local.php` or save any settings in the panel. Otherwise the page keeps printing the old version, and returning visitors stay with the old file.
+> The versions of the addresses come from the config cache `config/local.php`. If a file of a theme or a plugin was replaced, delete `config/local.php` or save any settings in the panel. Otherwise the page keeps printing the old version, and visitors stay with the old file.
 
 ### Memory for images
 

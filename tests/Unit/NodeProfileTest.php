@@ -35,9 +35,7 @@ final class NodeProfileTest extends TestCase
         return json_decode((string)file_get_contents(self::getRoot().'/modules/node/profiles/'.$name.'.json'), true, 64, JSON_THROW_ON_ERROR);
     }
 
-    # The installation is driven by tests/Support/install_probe.php over real HTTP on a copy of the release with a disposable MariaDB database
-    # The probe covers the installer, the panel, the public pages, private support and the external source of content
-    # Run the installation probe in one mode and answer its report; a probe that cannot create its database is a failure, not a skip
+    # Run the installation probe over real HTTP on a disposable database; a probe that cannot create it is a failure, not a skip
     private function getProbe(string $mode): array
     {
         $script = dirname(__DIR__).'/Support/install_probe.php';
@@ -64,8 +62,7 @@ final class NodeProfileTest extends TestCase
         return array_map(fn($v) => [$v['mode'], $v['kinds'], $v['min'], $v['max'], $v['canlink'], $v['report'], $v['sort']], $prof['type']['settings']['assets']);
     }
 
-    # The shipped files are in the canonical export form: the exact envelope and keys, the name of the file, the canonical JSON of the export and empty rules
-    # The settings follow docs/NODE.md (Types), and a create fills the empty upload and rating rules with the rules of the site
+    # A shipped profile must be in the canonical export form with empty rules, which a create fills with the rules of the site
     #[Test]
     public function theProfilesShipInTheExportFormat(): void
     {
@@ -166,8 +163,7 @@ final class NodeProfileTest extends TestCase
         foreach ($bare as $name) $this->assertSame([], self::getProfile($name)['type']['fields'], $name);
     }
 
-    # Every label constant of the profiles - type titles, role titles and field titles - is defined in the site language of all six locales
-    # The panel checks every such label while it creates a type, and the site shows it
+    # The panel checks each label constant while it creates a type, so all six locales must define it
     #[Test]
     public function everyLabelOfTheProfilesIsDefinedInSixLanguages(): void
     {
@@ -186,14 +182,7 @@ final class NodeProfileTest extends TestCase
         }
     }
 
-    # The clean installation through the seven stops of setup.php: the release carries no config/db.php, the first page opens and writes the one-time token
-    # The run goes part by part, and the marks of config/update.php appear only after the last statement of insert.sql, before the administrator part creates any type
-    # The site stop proposes the Russian site name, the closing stop names the panel, deletes setup.php and the token, and the panel opens in the language of the first stop
-    # The first part drops the types the shipped configuration and an earlier installation left in the tree, with their four areas
-    # The administrator part creates the administrator with a site account of the same password and turns every profile into an active type through the one import path
-    # The last part, a request of its own, builds the sitemap over those types with the Sitemap line of robots.txt, and the site starts with the variable analyzer off
-    # The sixteen types carry every shared area and directory and the starter news, the mark is gone, and the recovery form of the panel creates nothing more
-    # Every type, the starter news, the site account and the seed of node.sql and insert.sql carry their first path, the seed in the order of the registry
+    # A clean run of setup.php starts without config/db.php and makes an active type of every shipped profile through the one import path
     #[Test]
     #[Group('release')]
     public function aCleanInstallationCreatesTheShippedTypes(): void
@@ -258,8 +247,7 @@ final class NodeProfileTest extends TestCase
         $this->assertSame([2, false], $run['notice']);
     }
 
-    # A Russian installation keeps the shipped texts: the menus but for an item with an outside link, the words and links of the theme, the panel note and the fields
-    # The mail and the contact page sign with the name, the address and the mail of the site, and every link of the menus, the tabs and the version plate opens for a guest
+    # A Russian installation keeps the shipped texts, except menu items with an outside link, and every link opens for a guest
     #[Test]
     #[Group('release')]
     public function aRussianInstallationKeepsTheShippedTexts(): void
@@ -276,10 +264,7 @@ final class NodeProfileTest extends TestCase
         $this->assertSame(200, $seed['home'][0], 'The home page does not open');
     }
 
-    # An English installation holds no Russian word and no {_NAME} in the menus, the theme, the mail, the note of the panel, the contact page and the fields
-    # The blocks, the rubrics, the forum, the starter news and every path are English too, and every link of the menus, the tabs and the version plate opens for a guest
-    # The menu items, the tabs and the version plate follow the rubrics to their English paths, and the home page shows no Russian word
-    # Its browser still holds the language cookie of an earlier Russian site, which must not reach the part with the core or the proposed site name
+    # An English installation holds no Russian word, even when the browser still keeps the language cookie of an earlier Russian site
     #[Test]
     #[Group('release')]
     public function anEnglishInstallationSpeaksEnglish(): void
@@ -305,8 +290,7 @@ final class NodeProfileTest extends TestCase
         $this->assertSame('Welcome to SLAED CMS', end($run['starter'])['title']);
     }
 
-    # The installed site keeps setup.php shut: a copy put back answers a visit and a part of the run with the refusal, shows no form and no token and stays in place
-    # A config/db.php whose database does not answer counts as installed too; nothing is written, and only that refused connection is logged
+    # A config/db.php whose database does not answer counts as installed too, so a restored setup.php stays refused
     #[Test]
     #[Group('release')]
     public function theInstalledSiteKeepsTheInstallerShut(): void
@@ -317,11 +301,7 @@ final class NodeProfileTest extends TestCase
         $this->assertSame(['error_php' => 0, 'error_sql' => 1, 'error_site' => 0], $run['logs']);
     }
 
-    # The installer over real HTTP refuses on the stop the answer came from and writes nothing: a POST without the token of its browser, a part without a run
-    # The database stop refuses a wrong password with its reason and never prints a password, refuses a taken prefix and one outside its grammar, and names a free one
-    # The site stop refuses an empty name, an address that is no http or https home, and a panel named outside its grammar or after another file of the root
-    # The administrator stop refuses what the panel refuses; Install refuses a pending journal and a config/security.php PHP cannot write, before the database is asked
-    # A run whose data file fails hands the form back with the reason and writes no mark; the permissions of the files it rewrote stay, and only the wrong password is logged
+    # Every refusal of the installer over real HTTP happens on its own stop, writes nothing and never prints a password
     #[Test]
     #[Group('release')]
     public function theInstallerRefusesBeforeItWrites(): void
@@ -345,8 +325,7 @@ final class NodeProfileTest extends TestCase
         $this->assertSame(['error_php' => 0, 'error_sql' => 1, 'error_site' => 0], $run['logs'], 'Only the refused connection is logged, in the journal of the database');
     }
 
-    # A profile the installation cannot finish - here a user file in uploads/node/jokes it refuses to take over - is named on the closing stop and in the site log with its step
-    # The other fifteen types and the four starter news are created all the same, and the mark is gone
+    # A profile that cannot be finished, here over a user file in its folder, is named and logged while the other types are still created
     #[Test]
     #[Group('release')]
     public function aFailedProfileIsNamedAndTheOthersAreCreated(): void
@@ -445,8 +424,7 @@ final class NodeProfileTest extends TestCase
         $this->assertSame([200, 303, '', 0, null, ['cover', 'download'], ['release', 'site']], $run['soft']);
     }
 
-    # The showcase of news for the guest: a category of the panel with eleven materials, two pages and a refused third, the category list with one page of cards
-    # The list, its second page, the category and a material each carry a canonical address
+    # A guest pages through a category, a second list page and a material, each with a canonical address
     #[Test]
     #[Group('release')]
     public function theGuestPagesThroughCategoriesAndPages(): void
@@ -462,8 +440,7 @@ final class NodeProfileTest extends TestCase
         $this->assertSame(array_map(fn($v) => $home.$v, $want), $run['canon']);
     }
 
-    # The installation writes no PHP or SQL error; the site log holds only the refusals the checks provoke and the failed checks of the local feed address
-    # The site log also holds the journal of the published type changes of the run, thirty-two of them the import and the activation of the sixteen profiles
+    # No PHP or SQL error is logged, and the site log holds only the provoked refusals, the failed feed checks and the type changes
     #[Test]
     #[Group('release')]
     public function theInstallationLogsOnlyWhatTheChecksProvoke(): void

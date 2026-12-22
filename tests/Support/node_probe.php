@@ -68,8 +68,7 @@ final class ProbeHoldDb extends Database {
     public string $match = '_node_assets WHERE id = :id FOR UPDATE';
     public bool $early = false;
 
-    # Run the statement and call the hold once around the first statement that carries the match, before it when early and after it otherwise
-    # By default the hold comes right after a report decision locked its resource row, and early means right before the statement runs
+    # Call the hold once around the first matching statement, before it when early and after it otherwise
     public function getSqlQuery(string $query = '', array $params = []): PDOStatement|false {
         $hold = ($this->hold !== null && str_contains($query, $this->match)) ? $this->hold : null;
         if ($hold !== null) $this->hold = null;
@@ -637,9 +636,7 @@ final class ProbeOther implements NodeExtension {
 }
 PHPCODE;
 
-# Put a copy of the reader into scratch next to a copy of the extension factory whose closed map names the probe extension, and load the reader from there
-# The reader is copied byte for byte and the factory gains one key in its map line, so the probe reads with the shipped code and a test implementation
-# The shipped sync extension is copied beside the factory as well, because the copy loads the file of a key from its own directory
+# The shipped reader runs from a scratch copy beside a factory whose map gains the probe extension, with the sync extension it loads from its own folder
 function addProbeReader(string $dir): array {
     $real = BASE_DIR.'/core/classes/node';
     if (!is_dir($dir.'/ext')) mkdir($dir.'/ext', 0777, true);
@@ -879,8 +876,7 @@ function getProbeRights(): array {
     return $out;
 }
 
-# The category filter: main and extra categories without doubles, the right of the filtered category and of the main category of each material
-# A link that repeats the main category, which the writer never stores, still lists and counts its material once: the two parts of the read are disjoint by their own conditions
+# A link repeating the main category, which the writer never stores, must still list and count its material once
 function getProbeCategory(PDO $pdo): array {
     $out = [];
     foreach ([['guest', 1], ['clara', 1], ['guest', 2], ['anna', 2], ['guest', 5], ['guest', 8], ['moder', 4], ['guest', 999]] as [$who, $cid]) {
@@ -1151,8 +1147,7 @@ function getProbeSitemap(): array {
     return $out;
 }
 
-# The author numbers of a selection per type equal what its list reads, favorites count only for their own type and material, a mixed and a single selection agree
-# One statement answers them, and the category counts of a type are read for its administrators alone
+# The author counts of a selection must equal what its list reads, with favorites counted only for their own type and material
 function getProbeAuthor(PDO $pdo): array {
     $favs = [[3, 101, 'news'], [4, 101, 'news'], [3, 104, 'news'], [3, 201, 'docs'], [3, 301, 'files'], [5, 101, 'forum'], [5, 201, 'news']];
     $st = $pdo->prepare('INSERT INTO '.PREFIX_DB.'_favorites (uid, fid, modul) VALUES (?, ?, ?)');
@@ -1299,10 +1294,7 @@ function deleteProbeTree(string $dir): void {
     rmdir($dir);
 }
 
-# Put the service run on clean scratch: the configuration of the stand with the empty Node registry of the release, so the stand types leave all four shared areas
-# The write window is off, since every material of the run comes from one address; no folder of the upload root carries a guard file
-# Below the root of the types files holds an empty thumb directory alone and pages keeps an old file inside thumb
-# Two folders of the upload root share a name with a type, Faq in another case and avatars as it is: a type lives below the root of the types and never meets them
+# Old upload folders sharing a name with a type, one in another case, are planted on purpose, as a type lives below the root of the types
 function addProbeScratch(string $work): void {
     foreach (['svc', 'svcbackup', 'svccache', 'svcuploads', 'logs'] as $dir) deleteProbeTree($work.'/'.$dir);
     foreach (['svc', 'logs', 'svcuploads/node/files/thumb', 'svcuploads/node/pages/thumb', 'svcuploads/Faq', 'svcuploads/avatars'] as $dir) mkdir($work.'/'.$dir, 0777, true);
@@ -1323,8 +1315,7 @@ function addProbeScratch(string $work): void {
     file_put_contents($work.'/svcuploads/avatars/face.png', 'kept');
 }
 
-# Serve the scratch uploads through the light path of core/stream.php and point the site at it, so switching a type on gets a real answer
-# The server is the built-in one with tests/Support/web_probe.php as router; it ends with the probe, and the flag file open of the scratch root switches its rule off
+# Serve scratch uploads through core/stream.php and point the site there, so switching a type on gets a real answer
 function addProbeWeb(): void {
     global $conf;
     $work = $GLOBALS['probework'];
@@ -1332,7 +1323,7 @@ function addProbeWeb(): void {
     $sock = stream_socket_server('tcp://127.0.0.1:0');
     $port = (int)substr((string)strrchr((string)stream_socket_get_name($sock, false), ':'), 1);
     fclose($sock);
-    $env = getenv() + ['SLAED_WEB_ROOT' => $work, 'SLAED_WEB_UPLOADS' => UPLOADS_DIR];
+    $env = array_filter(getenv(), is_string(...), ARRAY_FILTER_USE_KEY) + ['SLAED_WEB_ROOT' => $work, 'SLAED_WEB_UPLOADS' => UPLOADS_DIR];
     $log = ['file', $work.'/web.log', 'a'];
     $proc = proc_open([PHP_BINARY, '-S', '127.0.0.1:'.$port, __DIR__.'/web_probe.php'], [1 => $log, 2 => $log], $pipes, $work, $env);
     register_shutdown_function(static function () use ($proc): void {
@@ -1440,8 +1431,7 @@ function getProbeSvcRights(): array {
     return $out;
 }
 
-# Names: the grammar, the reserved and system names, a module, a key of a shared area, a category and a user file of an earlier owner are refused
-# A name a folder of the upload root carries, as it is or in another case, is accepted, because the folder of a type lies below the root of the types
+# A name that an upload root folder carries is accepted on purpose, because the folder of a type lies below the root of the types
 function getProbeSvcNames(): array {
     $srv = getProbeService('boss');
     $bad = ['', str_repeat('a', 21), '1abc', 'News', 'новости', 'a-b', 'a_b', 'node', 'admin', 'uploads', 'con', 'lpt9', 'account', 'forum', 'all', 'dir', 'media', 'pages'];
@@ -1881,8 +1871,7 @@ PHPCODE;
 # A one pixel PNG, the smallest image the file layer measures
 const PROBEPNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
-# Put copies of the reader and the writer into scratch next to a factory whose closed map names the recording extension, and load both from there
-# Both files are copied byte for byte, so the run writes with the shipped code; the factory gains one key in its map line
+# The shipped reader and writer run from scratch copies beside a factory whose closed map also names the recording extension
 function addProbeWriter(string $dir): array {
     $real = BASE_DIR.'/core/classes/node';
     if (!is_dir($dir.'/ext')) mkdir($dir.'/ext', 0777, true);
@@ -1920,8 +1909,7 @@ function addProbeMatRows(PDO $pdo): void {
         .' VALUES (4, \'legacy\', \'legacy@probe.test\', \'hash-legacy\', 0, \'news,forum\', \'127.0.0.1\')');
 }
 
-# The categories of the material run, which exist only once their types do, because a new type refuses a name that categories still carry
-# Every one is shown to everybody but Hidden, whose view right admits only the second group while its post right is open
+# Categories come after their types, as a new type refuses a name categories still carry; Hidden is open to post but shown to the second group only
 function addProbeMatCats(PDO $pdo): void {
     $pre = PREFIX_DB.'_';
     $pdo->exec('DELETE FROM '.$pre.'categories');
@@ -2131,8 +2119,9 @@ function getProbeMatCreate(): array {
         NodeStatus::Draft
     )));
     $out['pending'] = getProbeCall(fn(): ?array => getProbeNode(getProbeWriter('anna')->addNode($news, getProbeIn(['cid' => 12]), NodeStatus::Pending)));
+    $out['clock'] = [getProbeClock()];
     $out['direct'] = getProbeCall(fn(): ?array => getProbeNode(getProbeWriter('boris')->addNode($news, getProbeIn(['cid' => 10]), NodeStatus::Published)));
-    $out['clock'] = getProbeClock();
+    $out['clock'][] = getProbeClock();
     $out['award'] = getProbePoints('publish', 'node:'.($out['direct']['value']['id'] ?? 0));
     $out['filedraft'] = getProbeCall(fn(): ?array => getProbeNode(getProbeWriter('root')->addNode($files, getProbeIn(), NodeStatus::Draft)));
     $link = [getProbeAsset(null, 'file', 'download', 'https://example.com/g.zip')];
@@ -2207,8 +2196,7 @@ function getProbeReach(NodeType $type, NodeStatus $want, array $over = []): Node
     return $node;
 }
 
-# Quick edit of one text: who may edit, the author window, a material without an account, the move back to moderation and the award of the next approval
-# Then the version, an equal text and the repeat of a stored save without a write, the room, a foreign attachment, a type with an extension and the sets left alone
+# Quick edit of one text, covering who may edit, the author window, the return to moderation and what writes nothing
 function getProbeMatText(): array {
     [$news, $hook] = [getProbeMatType('news'), getProbeMatType('hook')];
     $root = getProbeWriter('root');
@@ -2444,8 +2432,7 @@ function getProbeMatFiles(): array {
     return $out;
 }
 
-# The file of an attachment: a stored material grants the names its own text carries to whoever may read it, the preview grants the files of the visitor or of a moderator
-# Every refusal answers the same empty string; a crafted key, a name of another material, another type, a closed material and the background context open nothing
+# A stored text grants its own files to its readers and a preview the visitor's or a moderator's; every refusal answers the same empty string
 function getProbeMatAttach(): array {
     [$news, $files] = [getProbeMatType('news'), getProbeMatType('files')];
     $root = NODE_DIR.'/news';
@@ -2961,8 +2948,7 @@ function getProbeMatLeft(): array {
     return $out;
 }
 
-# Lifetime: a direct publication of an author and an approval take the lifetime of the type, an own one of a moderator and a type without one none
-# An edit without schedule keeps the end, the author extends only an own published material, a repeat sets the end again, and only the author reads the expired one
+# An author's publication and an approval take the lifetime of the type, but a moderator's own publication never expires
 function getProbeMatTerm(): array {
     $srv = getProbeService('boss');
     $flow = ['access' => 'user', 'groups' => [], 'publish' => [2], 'notify' => ['pending' => false, 'result' => false], 'lifetime' => 30];
@@ -3021,8 +3007,7 @@ function getProbeMatTerm(): array {
     return $out;
 }
 
-# Integrity: the comments of a deleted material go with it and their awards are compensated inside its transaction, and a failed comment step keeps the material
-# One link twice cannot reach the writer, an expired material is not published, a closed points configuration delivers the job, and a moderator reads any state
+# Comments go with their material and their awards are compensated in the same transaction, and a failed comment step keeps the material
 function getProbeMatIntegrity(): array {
     [$news, $links, $hook] = [getProbeMatType('news'), getProbeMatType('links'), getProbeMatType('hook')];
     $pre = PREFIX_DB.'_';
@@ -3085,8 +3070,7 @@ function getProbeLines(string $text): int {
     return $num;
 }
 
-# Integrity of the delete: a delete whose compensation Point refuses keeps the material with its comments and the journal, a closed points setup deletes and logs
-# The comment writes run in child processes of a registered user and of the main administrator
+# A delete whose compensation Point refuses keeps material, comments and journal, while a closed points setup deletes and logs
 function getProbeMatAward(): array {
     global $conf;
     $news = getProbeMatType('news');
@@ -3110,8 +3094,7 @@ function getProbeMatAward(): array {
     return $out;
 }
 
-# The comment writes of one visitor in a child process: a registered user comments on a material gone or closed between the check and the lock, and on an open one
-# A comment also goes through a points unit that loses its savepoint; the main administrator publishes a pending comment of a gone material and one of a live material
+# Comment writes of one visitor in a child process, against a material gone or closed between the check and the lock
 function getProbeMatComm(string $who): array {
     global $conf;
     $news = getProbeMatType('news');
@@ -3153,8 +3136,7 @@ function getProbeMatComm(string $who): array {
     return $out;
 }
 
-# Categories: a parent below the category itself or on a stored loop is refused, a deletion takes the whole subtree or nothing and leaves no orphaned subcategory
-# A category of the forum that still holds topics never becomes a category of a type
+# A parent inside the category's own branch is refused, a subtree is deleted whole or not at all, and a forum category with topics stays
 function getProbeMatBranch(): array {
     $news = getProbeMatType('news');
     $pre = PREFIX_DB.'_';
@@ -3185,8 +3167,7 @@ function getProbeMatBranch(): array {
     return $out;
 }
 
-# Locks: a moderator decides the report of a resource while a child deletes its material; the decision holds the resource, the child reaches its own locks meanwhile
-# The child waits at the resource before any account, so neither side ends in a deadlock and the decision, its award and the deletion all land
+# A report decision holds the resource while a child deletes the material; the child waits there before any account, so neither deadlocks
 function getProbeMatCross(): array {
     global $conf;
     $links = getProbeMatType('links');
@@ -3212,8 +3193,7 @@ function getProbeMatCross(): array {
     return $out;
 }
 
-# Model: a feature stays on while the type holds its data, a new external address of a visitor goes to moderation, a hidden category takes no post
-# An own report earns no report award, a file replaced by a link starts without metadata and hits, and the count of a profile follows the rule of its feed
+# A feature stays on while the type holds its data, and a visitor's new external address goes to moderation
 function getProbeMatModel(): array {
     [$news, $docs, $files] = [getProbeMatType('news'), getProbeMatType('docs'), getProbeMatType('files')];
     $pre = PREFIX_DB.'_';
@@ -3300,8 +3280,7 @@ function getProbeMatModel(): array {
     return $out;
 }
 
-# Snapshots: a delete of a material with an extension locks the comments before its first plain read
-# So a comment another connection edits right before that lock is taken over and not refused as changed since the last read under innodb_snapshot_isolation
+# The delete locks the comments before its first plain read, or innodb_snapshot_isolation refuses a comment edited just before the lock
 function getProbeMatSnap(): array {
     global $conf;
     require_once $GLOBALS['probework'].'/mclass/ext/load.php';

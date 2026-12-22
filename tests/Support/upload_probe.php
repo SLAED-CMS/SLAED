@@ -4,7 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the Upload class of batches 3 and 4 in docs/UPLOAD-2026.md
+# CLI probe for the Upload class, its local and its remote half
 # It boots the real core like index.php, one scenario per process, and drives the class against a disposable upload root it fills itself
 # Nothing under the site upload tree is read or written - the root, the lock directory, the source files and the logs of every run live below the scratch root the caller passed
 $probework = (string)($argv[2] ?? '');
@@ -111,6 +111,7 @@ class ProbeUpload extends Upload {
 
 # The build the fallback plan is about: the magic database is gone while GD, cURL, zlib, the archive extension and every other native capability of this machine stay available
 class BlindUpload extends ProbeUpload {
+    # No magic database, so the fallback plan of the upload is driven
     protected function getTypeReader(): ?finfo {
         return null;
     }
@@ -177,8 +178,7 @@ function addProbeImage(string $path, string $ext, int $wid, int $hei): string {
     return $done && is_file($path) ? $path : '';
 }
 
-# Return one structurally complete body of the requested non-image format: every container carries the blocks, sizes and checksums its own validator walks
-# A magic signature alone is no fixture any more - the fallback of a build without libmagic reads the whole structure, so a fixture that only starts right would prove nothing
+# Structurally complete bodies, since the fallback without libmagic validates the whole file and not only its signature
 function getProbeBody(string $ext): string {
     return match ($ext) {
         'pdf' => "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Count 0>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n",
@@ -310,8 +310,7 @@ function addProbeFile(string $ext, string $name = '', int $wid = 40, int $hei = 
     return ['name' => $file, 'tmp_name' => $path, 'size' => (int)filesize($path), 'error' => UPLOAD_ERR_OK];
 }
 
-# A real PNG whose IHDR is complete and whose pixel data is gone: the cut sits at byte 33, the first byte after the header chunk, so it holds for any image size
-# The libmagic library still reports image/png and getimagesize() the full size, so only a real decode refuses it; a shorter cut is caught by the header read
+# Cut after the PNG header at byte 33, so both MIME and size checks pass and only a real decode refuses it
 function addProbeBroken(): array {
     $file = addProbeFile('png');
     if ($file === []) return [];
@@ -520,8 +519,7 @@ function getProbeFaulty(): array {
     return $out;
 }
 
-# Containers longer than the bounded walk of their validator: a real archive of many members passes, and the structure the walk does reach still answers for the file
-# Every accepted case here was refused before the walks learned to end behind their bound, so each of them is the regression guard of one validator
+# Containers longer than the bounded walk of their validator must still pass
 function getProbeBulky(): array {
     $free = str_repeat(pack('N', 8).'free', 400);
     $ftyp = getProbeBox('ftyp', 'isom'.pack('N', 512).'isom'.'isomiso2');
@@ -648,8 +646,7 @@ function getProbeWriteRun(): array {
     return addProbeRun($upl, addProbeFile('png'), getProbeRule());
 }
 
-# The stored name grammar: the owner suffix, the sanitized base and the fixed random segment
-# The owner is a token rather than a number: a digit string is what a member and a file stored before the widening carry, and a session token is what a guest carries
+# The owner in a stored name is a token, digits for a member or older files and a session token for a guest
 function getProbeNaming(): array {
     $out = [];
     foreach (['none' => null, 'guest' => '0', 'user' => '42', 'token' => 'a1b2c3d4e5f6a7b8', 'dirty' => 'a b/c-9', 'empty' => ''] as $key => $own) {
@@ -871,9 +868,7 @@ function getProbeLockKey(string $dir): string {
     return (string)(new ReflectionMethod('FileManager', 'getLockKey'))->invoke(null, $dir);
 }
 
-# One queue for the whole project: the file layer holds the lock of a destination, and an upload of another process into the same directory waits instead of publishing beside it
-# The upload service takes its lock through FileManager as well, so the two open one lock file; a protocol of its own would leave a second name and serialize nothing
-# With a subdirectory the parent holds the root of the upload area files and the child publishes below it, which is the upload that runs during the deletion of a type
+# Upload and FileManager share one lock file, so a parallel upload waits instead of publishing beside it
 function getProbeQueue(string $sub = ''): array {
     addProbeRoot();
     if ($sub !== '') mkdir($GLOBALS['proot'].'/files/'.$sub, 0777, true);
@@ -906,8 +901,7 @@ function getProbeQueue(string $sub = ''): array {
     return $out + ['free' => $free, 'dir' => CACHE_DIR.'/locks/uploads', 'want' => $want, 'locks' => getProbeLockList()];
 }
 
-# Two types are two upload areas: while the parent holds the folder of one type below NODE_DIR, an upload of another process into another type gets through at once
-# The root of the types is no area of its own, so neither writer opens its lock; the child is given a bounded time, and a child that waits is released rather than awaited
+# The types root takes no lock, so an upload into one type never waits for another
 function getProbeTypeArea(): array {
     addProbeRoot();
     foreach (['node/news', 'node/docs'] as $dir) mkdir($GLOBALS['proot'].'/'.$dir, 0777, true);
@@ -1024,8 +1018,7 @@ function getProbeRemoteUrl(): array {
     return $out;
 }
 
-# Address policy: every resolved address is validated before a connection, and one non-public address anywhere in the answer refuses the host
-# The scenarios share one log for the whole process, so what the address policy recorded is read back once at the end
+# One non-public address anywhere in the DNS answer must refuse the whole host
 function getProbeRemoteDns(): array {
     addProbeRoot();
     $body = getProbeSource('png');
@@ -1171,9 +1164,7 @@ function getProbeRuleKeys(): array {
     return array_values(array_diff(array_keys(getUploadRuleData('nosuchmodule')), ['ok', 'error', 'dir', 'path']));
 }
 
-# The resolver and the serializer against the shipped configuration: no double can answer this, because the whole point is that the real records survive the round trip
-# A rule one field short normalises on the first write instead of round tripping: the key order is completed, no stored value changes, and every later write reproduces the string
-# The file config/uploads.php also holds the scalars typ, dir, width and height, which are not module records and are excluded by the pipe that every record carries
+# Only the shipped records can prove the resolver round trip, where a short rule is normalised on its first write
 function getProbeResolver(): array {
     global $conf;
     $out = ['records' => [], 'keys' => getProbeRuleKeys()];
@@ -1206,10 +1197,7 @@ function getProbeResolver(): array {
     return $out;
 }
 
-# The place resolver answered against the shipped configuration: the field place is compared field for field with the array the module assembled by hand before batch 1
-# The attachment place must still answer exactly what getUploadRuleData() answers, because <mod>.attach is that helper and not a second reading of the same configuration
-# The upload switch is flipped and restored, because the shipped record has it open and a rule that never read the setting would answer alike on it
-# The first registered type of the stand answers its folder through every builder of the rule, beside a type the registry does not carry yet and a module
+# The upload switch is flipped here, since a rule that never read it would answer alike on the open shipped record
 function getProbePlace(): array {
     global $conf;
     $hand = [
@@ -1263,8 +1251,7 @@ function getProbePlace(): array {
     return $out;
 }
 
-# The accessor is the only place that names the upload root, so it is read back off the instance it builds; the lock directory is no property of this class any more
-# The decoder list travels with it, because the fail closed branch of getDecodeError() is only unreachable while this build has every one of them
+# Every image decoder must be present, else the fail closed branch of getDecodeError() becomes reachable
 function getProbeService(): array {
     $one = getUploadService();
     $two = getUploadService();

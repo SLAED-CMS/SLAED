@@ -1,5 +1,5 @@
 <?php
-# Holds the file format of every PHP file (UTF-8 without BOM, LF, a final newline) and the comment and line rules of .rules/global.md
+# Holds the file format of every PHP file (syntax, UTF-8 without BOM, LF, a final newline) and the comment and line rules of .rules/code.md
 
 use PHPUnit\Framework\TestCase;
 
@@ -14,7 +14,10 @@ class PhpFileFormatTest extends TestCase
         "\xC3\xA2\xE2\x80\x9E\xE2\x80\x93", "\xC3\x90", "\xC3\x91",
     ];
     private const MAXLINE = 180;
+    private const FREEFILE = '#^(admin/modules/[^/]+\.php|modules/[^/]+/(admin/)?index\.php)$#';
+    private const HEADWORDS = [T_ATTRIBUTE, T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_FINAL, T_ABSTRACT];
 
+    # Collect the PHP files of the tree once for the class
     public static function setUpBeforeClass(): void
     {
         self::$basePath = dirname(__DIR__);
@@ -39,7 +42,7 @@ class PhpFileFormatTest extends TestCase
         $files = [];
         foreach (self::$phpFiles as $file) {
             $rel = str_replace(DIRECTORY_SEPARATOR, '/', substr($file, strlen(self::$basePath) + 1));
-            if (!preg_match('#^((core|modules|blocks|admin|setup|templates|tests|tools)/|[^/]+$)#', $rel) || str_contains($rel, '/lang/')) continue;
+            if (!preg_match('#^((core|modules|blocks|admin|setup|public|tests|tools)/|[^/]+$)#', $rel) || str_contains($rel, '/lang/')) continue;
             $files[$rel] = $file;
         }
         return $files;
@@ -51,6 +54,22 @@ class PhpFileFormatTest extends TestCase
         return self::$tokens[$file] ??= token_get_all(file_get_contents($file));
     }
 
+    # The parser of PHP reads every file of the tree in this process, which finds the errors of a grammar at the cost of no php -l
+    public function testPhpFilesSyntax(): void
+    {
+        $this->assertGreaterThan(300, count(self::$phpFiles), 'Файлы PHP не найдены');
+        $errors = [];
+        foreach (self::$phpFiles as $file) {
+            try {
+                token_get_all(file_get_contents($file), TOKEN_PARSE);
+            } catch (ParseError $err) {
+                $errors[] = str_replace(self::$basePath.DIRECTORY_SEPARATOR, '', $file).':'.$err->getLine().' - '.$err->getMessage();
+            }
+        }
+        $this->assertSame([], $errors, "Синтаксические ошибки:\n".implode("\n", $errors));
+    }
+
+    # PHP files are UTF-8 without BOM
     public function testPhpFilesEncoding(): void
     {
         $errors = [];
@@ -63,6 +82,7 @@ class PhpFileFormatTest extends TestCase
         $this->assertEmpty($errors, "Проблемы с кодировкой:\n".implode("\n", $errors));
     }
 
+    # PHP files hold none of the known mojibake fragments
     public function testPhpFilesMojibake(): void
     {
         $errors = [];
@@ -78,6 +98,7 @@ class PhpFileFormatTest extends TestCase
         $this->assertEmpty($errors, "Проблемы с крякозябрами:\n".implode("\n", $errors));
     }
 
+    # PHP files end their lines with LF and end with one
     public function testPhpFilesLineEndings(): void
     {
         $errors = [];
@@ -90,55 +111,72 @@ class PhpFileFormatTest extends TestCase
         $this->assertEmpty($errors, "Проблемы с окончаниями строк:\n".implode("\n", $errors));
     }
 
+    # No comment wraps onto a following comment line
     public function testPhpCommentsSingleLine(): void
     {
         $errors = [];
         foreach (self::getCodeFiles() as $rel => $file) {
             foreach (self::getWrappedComments(self::getFileTokens($file)) as $line) $errors[] = "$rel:$line - комментарий продолжает предыдущую строку #";
         }
-        $this->assertEmpty($errors, "Перенесённые комментарии (.rules/global.md, Comments):\n".implode("\n", $errors));
+        $this->assertEmpty($errors, "Перенесённые комментарии (.rules/code.md, Comments):\n".implode("\n", $errors));
     }
 
+    # No comment stands inside a function body
     public function testPhpCommentsOutsideBodies(): void
     {
         $errors = [];
         foreach (self::getCodeFiles() as $rel => $file) {
             foreach (self::getBodyComments(self::getFileTokens($file)) as $line) $errors[] = "$rel:$line - комментарий внутри тела функции или блока";
         }
-        $this->assertEmpty($errors, "Комментарии внутри тел (.rules/global.md, Comments):\n".implode("\n", $errors));
+        $this->assertEmpty($errors, "Комментарии внутри тел (.rules/code.md, Comments):\n".implode("\n", $errors));
     }
 
+    # Comments keep the form of .rules/code.md
     public function testPhpCommentsForm(): void
     {
         $errors = [];
         foreach (self::getCodeFiles() as $rel => $file) {
             foreach (self::getCommentFaults(self::getFileTokens($file)) as [$line, $fault]) $errors[] = "$rel:$line - $fault";
         }
-        $this->assertEmpty($errors, "Форма комментариев (.rules/global.md, Comments):\n".implode("\n", $errors));
+        $this->assertEmpty($errors, "Форма комментариев (.rules/code.md, Comments):\n".implode("\n", $errors));
     }
 
+    # Every named function carries one comment line; the entry files of a module and of the panel may go without, but never with more
+    public function testFunctionsCarryOneComment(): void
+    {
+        $errors = [];
+        foreach (self::getCodeFiles() as $rel => $file) {
+            $free = preg_match(self::FREEFILE, $rel) === 1;
+            foreach (self::getHeadFaults(self::getFileTokens($file), $free) as [$line, $fault]) $errors[] = "$rel:$line - $fault";
+        }
+        $this->assertEmpty($errors, "Строка над функцией (.rules/code.md, Comments):\n".implode("\n", $errors));
+    }
+
+    # A class carries at most one comment line
     public function testClassCommentsSingleLine(): void
     {
         $errors = [];
         foreach (self::getCodeFiles() as $rel => $file) {
             foreach (self::getClassComments(self::getFileTokens($file)) as $line) $errors[] = "$rel:$line - над классом больше одной строки комментария";
         }
-        $this->assertEmpty($errors, "Комментарии над классами (.rules/global.md, Comments):\n".implode("\n", $errors));
+        $this->assertEmpty($errors, "Комментарии над классами (.rules/code.md, Comments):\n".implode("\n", $errors));
     }
 
+    # Lines of the code folders and root files stay within the limit
     public function testPhpLineLength(): void
     {
         $errors = [];
         foreach (self::$phpFiles as $file) {
             $rel = str_replace(DIRECTORY_SEPARATOR, '/', substr($file, strlen(self::$basePath) + 1));
-            if (!preg_match('#^((core|modules|blocks|admin|setup|templates|tests|tools|lang)/|[^/]+$)#', $rel)) continue;
+            if (!preg_match('#^((core|modules|blocks|admin|setup|public|tests|tools|lang)/|[^/]+$)#', $rel)) continue;
             foreach (self::getLongLines(file_get_contents($file), str_contains($rel, '/lang/') || str_starts_with($rel, 'lang/')) as $line) {
                 $errors[] = "$rel:$line - строка длиннее ".self::MAXLINE.' символов';
             }
         }
-        $this->assertEmpty($errors, "Длинные строки (.rules/global.md, Purpose):\n".implode("\n", $errors));
+        $this->assertEmpty($errors, "Длинные строки (.rules/code.md, Style):\n".implode("\n", $errors));
     }
 
+    # SQL comments end with no period
     public function testSqlCommentsWithoutPeriod(): void
     {
         $errors = [];
@@ -147,15 +185,17 @@ class PhpFileFormatTest extends TestCase
                 if (preg_match('/^\s*#.*\.\s*$/', $text)) $errors[] = substr($file, strlen(self::$basePath) + 1).':'.($i + 1).' - комментарий кончается точкой';
             }
         }
-        $this->assertEmpty($errors, "Точки в SQL-комментариях (.rules/global.md, Comments):\n".implode("\n", $errors));
+        $this->assertEmpty($errors, "Точки в SQL-комментариях (.rules/code.md, Comments):\n".implode("\n", $errors));
     }
 
+    # The wrap check reports a comment that continues the line above
     public function testWrappedCommentIsDetected(): void
     {
         $code = "<?php\n# Reads the list of materials of one type,\n# ordered by date\n# Returns an empty array on failure\nfunction getList(): array { return []; }\n";
         $this->assertSame([3], self::getWrappedComments(token_get_all($code)));
     }
 
+    # The body check reports comments inside functions and closures but not beside classes or namespaces
     public function testBodyCommentIsDetected(): void
     {
         $code = "<?php\n# Holds the list\nclass Box\n{\n    # The rows\n    private array \$rows = [];\n\n"
@@ -166,18 +206,31 @@ class PhpFileFormatTest extends TestCase
         $this->assertSame([4], self::getBodyComments(token_get_all("<?php\nnamespace App;\nfunction getBox(): int {\n    # inside\n    return 1;\n}\n")));
     }
 
+    # The form check reports slashes, doc blocks, a closing period and non-ASCII text
     public function testCommentFaultsAreDetected(): void
     {
         $code = "<?php\n#[Attribute]\n// slashes\n/** doc */\n# Ends with a period.\n# Комментарий\n# Fine one\n";
         $this->assertSame([3, 4, 5, 6], array_column(self::getCommentFaults(token_get_all($code)), 0));
     }
 
+    # A blank line parts a comment from its function, an attribute does not, and a function inside another one or a control block needs no line
+    public function testFunctionHeadIsDetected(): void
+    {
+        $code = "<?php\n# One\n# Two\nfunction getA() {}\nfunction getB() { return function () {}; }\n# Far\n\nfunction getC() {}\nclass One {\n    # Fine\n    #[Test]\n"
+            ."    #[Data([1, 2])]\n    public static function getD() {}\n    public function &getE() { return new class { public function getF() {} }; }\n}\n"
+            ."if (true) {\n    function getG() {}\n}\n";
+        $this->assertSame([4, 5, 8, 14], array_column(self::getHeadFaults(token_get_all($code), false), 0));
+        $this->assertSame([4], array_column(self::getHeadFaults(token_get_all($code), true), 0));
+    }
+
+    # The class check reports the class under two comment lines only
     public function testClassCommentIsDetected(): void
     {
         $code = "<?php\n# One\n# Two\nfinal class First {}\n\n# Only one\nclass Second { public function getName(): string { return self::class; } }\n\$x = new class {};\n";
         $this->assertSame([4], self::getClassComments(token_get_all($code)));
     }
 
+    # A long define() line is allowed in a language file and reported elsewhere
     public function testLongLineIsDetected(): void
     {
         $long = str_repeat('x', self::MAXLINE);
@@ -227,6 +280,46 @@ class PhpFileFormatTest extends TestCase
             }
         }
         return $lines;
+    }
+
+    # Answer [line, fault] for a named function with several comment lines above it or, unless $free, with none; inside a function or a control block none can stand
+    private static function getHeadFaults(array $tokens, bool $free): array
+    {
+        $faults = [];
+        $stack = [];
+        $kind = $prev = null;
+        $rows = $attr = 0;
+        $fresh = true;
+        foreach ($tokens as $i => $token) {
+            [$type, $text, $line] = is_array($token) ? $token : [$token, $token, 0];
+            if ($type === T_WHITESPACE) {
+                if (substr_count($text, "\n") > 1) $rows = 0;
+                $fresh = str_contains($text, "\n");
+                continue;
+            }
+            if ($type === T_COMMENT) {
+                $rows = $fresh ? $rows + 1 : 0;
+                continue;
+            }
+            if ($type === T_ATTRIBUTE || ($attr > 0 && $type === '[')) $attr++;
+            elseif ($attr > 0 && $type === ']') $attr--;
+            elseif ($attr === 0 && $type === T_FUNCTION) {
+                $next = array_values(array_filter(array_slice($tokens, $i + 1, 4), fn($v) => !is_array($v) || $v[0] !== T_WHITESPACE));
+                if (is_array($next[0]) && $next[0][1] === '&') array_shift($next);
+                if (is_array($next[0]) && $prev !== T_USE) {
+                    if ($rows > 1) $faults[] = [$line, 'над функцией '.$next[0][1].' больше одной строки'];
+                    elseif ($rows === 0 && !$free && !in_array('code', $stack, true)) $faults[] = [$line, 'над функцией '.$next[0][1].' нет строки'];
+                }
+            }
+            if ($attr === 0 && $type !== ']' && !in_array($type, self::HEADWORDS, true)) $rows = 0;
+            if (in_array($type, [T_CLASS, T_INTERFACE, T_TRAIT, T_ENUM], true) && $prev !== T_DOUBLE_COLON || $type === T_NAMESPACE) $kind = 'class';
+            elseif ($type === T_CURLY_OPEN || $type === T_DOLLAR_OPEN_CURLY_BRACES) $stack[] = 'string';
+            elseif ($type === '{') [$stack[], $kind] = [$kind ?? 'code', null];
+            elseif ($type === '}') array_pop($stack);
+            elseif ($type === ';') $kind = null;
+            $prev = $type;
+        }
+        return $faults;
     }
 
     # Answer [line, fault] for every comment that is not a # line, ends with a period or is not written in English

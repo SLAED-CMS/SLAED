@@ -7,6 +7,7 @@ class ErrorPageContractTest extends TestCase
 {
     private static string $basePath;
 
+    # Every test reads files under the repository root
     public static function setUpBeforeClass(): void
     {
         self::$basePath = dirname(__DIR__);

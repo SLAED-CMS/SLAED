@@ -90,8 +90,7 @@ final class FileManagerEditTest extends TestCase
         return new FileManager($mode, self::$root);
     }
 
-    # Read one repository file once per run
-    # The route side is proven off the sources, since a handler needs an administrative session and the shape of the route matters, not the reply of one run
+    # The route side is read off the sources, since a handler needs an administrative session
     private function getFile(string $path): string
     {
         if (isset(self::$files[$path])) return self::$files[$path];
@@ -357,8 +356,7 @@ final class FileManagerEditTest extends TestCase
         $this->assertMatchesRegularExpression('#if \(!\$pass\) setRedirect\(#', $body, 'A request that failed the token check still reaches the write');
     }
 
-    # An open editor guards the work it holds: every way out asks first, the question comes from a language constant and a save is not treated as a way out
-    # The editor is the one window frame filled by core/admin.php, so the marks the guard reads are written there
+    # Every way out of an editor with unsaved work asks first, while a save is not a way out
     #[Test]
     public function theOpenEditorGuardsUnsavedWork(): void
     {

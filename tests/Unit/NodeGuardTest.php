@@ -15,10 +15,7 @@ final class NodeGuardTest extends TestCase
 
     private static array $probe = [];
 
-    # The probe runs the disposable database and scratch configuration of the integrations with a select field of accounts and a favorite worth points
-    # It adds a hostile title and intro, forum topics and shelves, and real HTTP requests of the main administrator, a poll administrator and a user
-    # The child mode guardext asks the service directly where no screen reaches it
-    # Run the probe once in its guard mode and memoize the run; every admin write of it has to leave the PHP and SQL logs empty
+    # Run the guard probe once on a disposable database; every admin write of it must leave the PHP and SQL logs empty
     private function getRun(): array
     {
         if (self::$probe === []) {
@@ -36,8 +33,7 @@ final class NodeGuardTest extends TestCase
         return self::$probe;
     }
 
-    # Search prints the title of a Node material as text and renders an intro without trusted tags in the safe mode, so neither markup reaches the page
-    # A trusted [usehtml] block of the intro gives the snippet its text but never the content of its script and style blocks
+    # Search must never print markup of a Node title or intro, nor the script and style content of a trusted block
     #[Test]
     public function searchPrintsNodeTextAsText(): void
     {

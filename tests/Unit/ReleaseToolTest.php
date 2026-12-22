@@ -15,6 +15,7 @@ final class ReleaseToolTest extends TestCase
     private static string $work = '';
     private static array $run = [];
 
+    # Build the scratch repository history once for the class
     public static function setUpBeforeClass(): void
     {
         require_once BASE_DIR.'/core/classes/update.php';
@@ -24,6 +25,7 @@ final class ReleaseToolTest extends TestCase
         self::setScenario();
     }
 
+    # Remove the scratch repository after the class
     public static function tearDownAfterClass(): void
     {
         self::deleteTree(self::$work);

@@ -134,8 +134,7 @@ final class PointOwnersTest extends TestCase
         }
     }
 
-    # The lock order of docs/NODE.md (The single lock order): the rows of an extension and of a discussion come before the accounts of Point
-    # An operation that moves several accounts locks all of them by ascending id before its first event, so two operations never take them crosswise
+    # Accounts are locked after the rows and by ascending id (docs/NODE.md), so two operations never take them crosswise
     #[Test]
     public function theAccountsAreLockedAfterTheRowsAndBeforeTheFirstEvent(): void
     {
@@ -152,8 +151,7 @@ final class PointOwnersTest extends TestCase
         $this->checkOrder($this->getBody($com, 'deleteComment'), ['$this->setNodeCount(', '$this->updateTargetPoints('], 'deleteComment');
     }
 
-    # The two screens that print the labels build the constant name from the action, which is why no search by name finds a reader
-    # The labels are read through constant('_POINTS_'.strtoupper($name)), so a dictionary cleanup that misses this file takes a live label for an unused one
+    # The labels are read through a name built from the action, so no search finds their reader and a cleanup could drop them
     #[Test]
     public function theLabelsAreReadByActionName(): void
     {

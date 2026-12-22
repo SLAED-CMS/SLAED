@@ -5,8 +5,8 @@
 # Website: slaed.net
 
 # The web server of PublicTreeTest, run as the router of the built-in server `php -S -t public/` with the scratch root in SLAED_WEB_ROOT, a server whose document root is public/
-# A file of the document root is served as it is and any other address outside uploads/ answers 404, which is what a server rooted at public/ answers for the rest of the project
-# An address under uploads/ runs the entry public/index.php over the scratch upload root, and the files the request loaded go to files.json, so the test sees the core never booted
+# A file of the document root is served as it is and any other address outside uploads/ and assets/ answers 404, as a server rooted at public/ does for the rest of the project
+# An address under uploads/ or assets/ runs the entry public/index.php over the scratch upload root, and the files it loaded go to files.json, so the test sees the core never boots
 # The directory is served by the stand as well, so anything but the built-in server gets a plain 404 before a single line of it runs
 if (PHP_SAPI !== 'cli-server') {
     http_response_code(404);
@@ -21,7 +21,7 @@ if ($lroot === '' || !is_dir($lroot)) {
     http_response_code(500);
     exit;
 }
-if (!str_starts_with($lpath, '/uploads/')) {
+if (!str_starts_with($lpath, '/uploads/') && !str_starts_with($lpath, '/assets/')) {
     if (!in_array('..', explode('/', $lpath), true) && is_file($lpub.$lpath) && pathinfo($lpath, PATHINFO_EXTENSION) !== 'php') return false;
     http_response_code(404);
     exit;

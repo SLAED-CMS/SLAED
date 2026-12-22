@@ -10,11 +10,13 @@ use PHPUnit\Framework\TestCase;
 # The getFieldIds() helper is the one owner of the three ids a form row needs, held on its own because every IDREF downstream derives from it
 class FieldIdsTest extends TestCase
 {
+    # Load the helpers that hold getFieldIds()
     public static function setUpBeforeClass(): void
     {
         if (!function_exists('getFieldIds')) require_once dirname(__DIR__, 2).'/core/helpers.php';
     }
 
+    # The answer holds the input, label and hint ids
     #[Test]
     public function testAnswerCarriesTheThreeKeys(): void
     {
@@ -31,8 +33,7 @@ class FieldIdsTest extends TestCase
         }
     }
 
-    # The caption of a radio group, the name of an editor and the hint of a control all derive from the id, so a wrong id breaks every IDREF quietly
-    # An aria-labelledby that resolves to nothing computes an empty name while the attribute stays visibly in place
+    # An aria-labelledby that resolves to nothing computes an empty name while the attribute stays in place, so companions derive from the id
     #[Test]
     public function testCompanionsAreDerivedFromTheId(): void
     {
@@ -41,6 +42,7 @@ class FieldIdsTest extends TestCase
         $this->assertSame('f-dump-skip-hint', $ids['hint']);
     }
 
+    # A hand-written id is returned as given, even twice
     #[Test]
     public function testDuplicateIdIsNotDeduplicated(): void
     {
@@ -54,6 +56,7 @@ class FieldIdsTest extends TestCase
         $this->assertSame('f-title', getFieldIds('f-title', 'clickable')['input'], 'A seed overrode an id that already exists');
     }
 
+    # A minted id carries its seed and differs on every call
     #[Test]
     public function testMintedIdCarriesTheSeedAndIsUnique(): void
     {
@@ -63,6 +66,7 @@ class FieldIdsTest extends TestCase
         $this->assertNotSame($one, $two, 'Two rows of the same shape were handed the same minted id');
     }
 
+    # The label and hint of a minted id follow it, and an underscore becomes a hyphen
     #[Test]
     public function testMintedCompanionsFollowTheMintedId(): void
     {
@@ -72,12 +76,14 @@ class FieldIdsTest extends TestCase
         $this->assertSame($ids['input'].'-hint', $ids['hint']);
     }
 
+    # Without a seed the id is minted as f-field-N
     #[Test]
     public function testMintFallsBackWhenNoSeedIsNamed(): void
     {
         $this->assertMatchesRegularExpression('#^f-field-\d+$#', getFieldIds('')['input']);
     }
 
+    # Every minted id is reachable by a CSS selector
     #[Test]
     public function testEveryMintedIdIsAValidHtmlName(): void
     {

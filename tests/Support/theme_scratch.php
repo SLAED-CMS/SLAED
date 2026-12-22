@@ -32,19 +32,20 @@ function setScratchTree(string $from, string $to): void {
     }
 }
 
-# Remove a scratch theme, refusing any path that is not one of ours: the guard is the name this file writes, not the caller's word
-# The guard is asked once, of the root, and the walk below it carries none: a check that has to pass for every nested directory refuses the first one
-# That would leave the tree half removed, which is how a copy outlives the test that made it
+# Remove a scratch theme by the name this file writes, out of templates/ in one step first: a request of a parallel probe hashes its files one by one and logs each lost one
 function deleteScratchTheme(string $path): bool {
     $safe = str_replace('\\', '/', $path);
     if (!preg_match('#/templates/scratch-([0-9a-f]{8})$#', $safe, $name) || !is_dir($path)) return false;
-    deleteScratchTree($path);
+    $gone = dirname(__DIR__, 2).'/storage/cache/gone-'.$name[1];
+    set_error_handler(static fn(): bool => true);
+    for ($i = 0; $i < 40 && !rename($path, $gone); $i++) usleep(50000);
+    restore_error_handler();
+    deleteScratchTree(is_dir($gone) ? $gone : $path);
     deleteScratchCache($name[1]);
     return !is_dir($path);
 }
 
-# Remove the compiled templates of a scratch theme, which the engine writes beside every other theme's and nothing else ever reads again
-# The copy is removed by name, so the cache under that name outlives it: every run of either gate left half a megabyte behind before this
+# The copy is removed by name, so its compiled templates would stay in the cache after every gate run
 function deleteScratchCache(string $name): void {
     $root = dirname(__DIR__, 2).'/storage/cache/templates/scratch-'.$name;
     if (preg_match('#/scratch-[0-9a-f]{8}$#', $root) && is_dir($root)) deleteScratchTree($root);
@@ -59,10 +60,7 @@ function deleteScratchTree(string $path): void {
     rmdir($path);
 }
 
-# Repaint every colour of the API block by turning its hue half way round and then pulling it back to the relative luminance it had
-# Hue alone does not hold a contrast ratio: the three channels carry different weight, so the same HSL lightness in orange is brighter than in blue
-# The colour #111827 turned to #272011 gains half again as much luminance
-# Luminance is what a ratio is made of, so a repaint that holds it holds every pair the etalon measured, in both halves of light-dark() without a browser
+# A turned hue keeps no contrast by itself, so each colour is pulled back to its old relative luminance
 function setScratchPalette(string $file): void {
     $text = str_replace("\r\n", "\n", (string)file_get_contents($file));
     $mark = strpos($text, getContract()['marker']);

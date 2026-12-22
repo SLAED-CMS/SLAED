@@ -26,8 +26,7 @@ function getProbeThemes(array $list): array {
     return $out;
 }
 
-# Point one account at one theme and answer with the theme it was pointed at before, which is what lets the caller put it back
-# The function getTheme() reads the column of the signed-in visitor before the site default, the one lever that selects a theme without editing the configuration
+# getTheme() prefers the signed-in visitor's column, so a theme is selected per account and the old value returned to be put back
 function setUserThemeName(string $user, string $theme): array {
     global $db;
     $row = $db->getSqlRow($db->getSqlQuery('SELECT id, theme FROM '.PREFIX_DB.'_users WHERE name = :name', [':name' => $user]));

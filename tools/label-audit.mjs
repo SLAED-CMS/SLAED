@@ -32,7 +32,7 @@ import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getProbeAnswer, setSeededState, deleteSeededState, setSession } from './ui-probe.mjs';
+import { getProbeAnswer, setSeededState, deleteSeededState, setAssetCopies, setSession } from './ui-probe.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const conf = JSON.parse(readFileSync(join(root, 'tools/ui-shots.json'), 'utf8'));
@@ -310,6 +310,7 @@ let seed = { cookies: [], sown: [] };
 let walked = 0;
 
 try {
+  setAssetCopies();
   // Three lookers, because the tree renders three different sets of form rows: `guest` signs in nowhere and is the
   // only one shown the login, registration and lost-password forms; `site` is a member; `admin` is the panel
   for (const kind of ['guest', 'site', 'admin']) {

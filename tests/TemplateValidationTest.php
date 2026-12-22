@@ -2,19 +2,18 @@
 
 use PHPUnit\Framework\TestCase;
 
-# Validates the templates: placeholders, conditionals, HTML structure, required files, theme independence, references, styles and encoding
+# Validates the templates: conditionals, HTML structure, required files, theme independence, references, styles and encoding
 class TemplateValidationTest extends TestCase
 {
     private static string $basePath;
     private static string $templatesPath;
     private static array $templates = [];
-    private static array $knownPlaceholders = [];
 
+    # Scan the templates of the tree once for the class
     public static function setUpBeforeClass(): void
     {
         self::$basePath = dirname(__DIR__);
         self::$templatesPath = self::$basePath.'/public/templates';
-        self::loadKnownPlaceholders();
         self::scanTemplates();
     }
 
@@ -49,27 +48,6 @@ class TemplateValidationTest extends TestCase
         if (str_starts_with($path, 'blocks/') || preg_match('#^modules/[^/]+/index\.php$#', $path)) return $front;
         if (preg_match('#^templates/([^/]+)/#', $path, $match)) return [$match[1]];
         return [];
-    }
-
-    # Loads the placeholders known from core/classes/template.php and adds the standard ones
-    private static function loadKnownPlaceholders(): void
-    {
-        $templateFile = self::$basePath.'/core/classes/template.php';
-        if (!file_exists($templateFile)) return;
-
-        $content = file_get_contents($templateFile);
-
-        preg_match_all('/\{\s*%\s*(\w+)\s*%\s*\}/', $content, $matches);
-        self::$knownPlaceholders = array_unique($matches[1]);
-
-        $standard = [
-            'theme', 'lang', 'sitename', 'logo', 'homeurl', 'slogan',
-            'home', 'account', 'news', 'admin', 'search', 'login',
-            'logout', 'register', 'profile', 'settings', 'messages',
-            'title', 'content', 'text', 'name', 'date', 'time',
-            'user', 'email', 'url', 'id', 'avatar', 'comment'
-        ];
-        self::$knownPlaceholders = array_unique(array_merge(self::$knownPlaceholders, $standard));
     }
 
     # Collects the html, htm, tpl and php files under templates/
@@ -219,6 +197,7 @@ class TemplateValidationTest extends TestCase
         );
     }
 
+    # Admin and every frontend theme carry their own layouts, pages, partials, fragments and CSS
     public function testThemeRuntimeContractsAreIndependent(): void
     {
         $errors = [];
@@ -233,6 +212,7 @@ class TemplateValidationTest extends TestCase
         $this->assertEmpty($errors, "Нарушен самостоятельный runtime-контракт темы:\n".implode("\n", $errors));
     }
 
+    # Windows paths normalise to the repository form and each emitter is tied to the themes it renders
     public function testRelativePathNormalizationAndEmitterClassification(): void
     {
         $base = str_replace('/', '\\', self::$basePath);
@@ -245,6 +225,7 @@ class TemplateValidationTest extends TestCase
         $this->assertSame(['admin'], self::getThemesForPath('modules/forum/admin/index.php', $front));
     }
 
+    # Every template named by a concrete reference exists
     public function testConcreteTemplateReferencesExist(): void
     {
         $errors = [];
@@ -322,6 +303,7 @@ class TemplateValidationTest extends TestCase
         );
     }
 
+    # No theme references the files of another theme
     public function testThemesDoNotReferenceOtherThemeAssets(): void
     {
         $errors = [];
@@ -344,6 +326,7 @@ class TemplateValidationTest extends TestCase
         $this->assertEmpty($errors, "Обнаружена межтемовая зависимость:\n".implode("\n", $errors));
     }
 
+    # Runtime HTML never names the directory of its own theme
     public function testRuntimeHtmlDoesNotHardcodeItsThemeDirectory(): void
     {
         $errors = [];
@@ -431,20 +414,18 @@ class TemplateValidationTest extends TestCase
         $this->assertGreaterThan(10, count(self::$templates), 'Найдено слишком мало шаблонов');
     }
 
-    # A compiled template written in place under LOCK_EX made a parallel include fail with errno=13 on Windows; both writers go through a temporary file and a rename
-    # Both writers compile under compile.lock with a second freshness check, because Windows also refuses a rename over a file another request includes
+    # Compiled templates are renamed into place under compile.lock and the asset copies like them, because Windows fails includes and renames over a file in use
     public function testCompiledTemplatesAreRenamedIntoPlace(): void
     {
         $code = (string)file_get_contents(self::$basePath.'/core/classes/template.php');
         $this->assertDoesNotMatchRegularExpression('/file_put_contents\([^;]*LOCK_EX/', $code, 'A compiled template is still written in place under a lock');
-        $this->assertSame(2, substr_count($code, "bin2hex(random_bytes(6)).'.tmp'"), 'A writer of compiled code skips the temporary file');
-        $this->assertSame(2, substr_count($code, 'rename($temp, '), 'A temporary file is not renamed into place');
+        $this->assertSame(3, substr_count($code, "bin2hex(random_bytes(6)).'.tmp'"), 'A writer of compiled code or of a copy skips the temporary file');
+        $this->assertSame(3, substr_count($code, 'rename($temp, '), 'A temporary file is not renamed into place');
         $this->assertSame(2, substr_count($code, "/compile.lock', 'c')"), 'A writer compiles without the lock of the theme');
         $this->assertSame(2, substr_count($code, 'clearstatcache(true, '), 'A writer does not check again once it holds the lock');
     }
 
-    # The select fragment of the site read input_id and the admin one selectid, so a caller naming one key left the other theme without an id and its label pointing nowhere
-    # Both fragments read selectid, and no caller of the select fragment names input_id
+    # Both select fragments read selectid, because a second key name left one theme without an id and its label pointing nowhere
     public function testSelectFragmentsShareTheirIdKey(): void
     {
         foreach (['admin', 'aurora'] as $theme) {
@@ -488,8 +469,7 @@ class TemplateValidationTest extends TestCase
         $this->assertSame([], $errors, 'A caller glues the options of a select in PHP instead of passing the array options');
     }
 
-    # A button glued to the text of an alert wrapped under a long sentence at the left and wore the bevel of a form button
-    # Every action of a panel alert stands in its slot acts_html, and both alert fragments draw that slot after the body
+    # Alert actions stand in the slot acts_html after the body, because a button glued to the text wraps badly
     public function testAlertActionsStandInTheirSlot(): void
     {
         foreach (['admin', 'aurora'] as $theme) {

@@ -25,11 +25,13 @@ namespace Tests\Unit {
 
         private array $keep = [];
 
+        # Remember the globals the tests overwrite
         protected function setUp(): void
         {
             foreach (['conf', 'tpl', 'locale', '__test_theme', '__test_is_user'] as $name) $this->keep[$name] = $GLOBALS[$name] ?? null;
         }
 
+        # Put the overwritten globals back
         protected function tearDown(): void
         {
             foreach ($this->keep as $name => $value) $GLOBALS[$name] = $value;

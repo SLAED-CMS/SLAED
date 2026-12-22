@@ -9,24 +9,29 @@ const CHLOG_COMMIT_END = 'COMMIT_END';
 const CHLOG_DEFAULT_CACHE_TTL = 900;
 const CHLOG_MAX_LIMIT = 2000;
 
+# Escape a text for HTML
 function chlogEsc(string $str): string {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
 
+# Hold a number between two bounds
 function chlogClamp(int $value, int $min, int $max): int {
     return max($min, min($value, $max));
 }
 
+# Whether a text is a real calendar date of the form YYYY-MM-DD
 function chlogValdate(string $date): bool {
     if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) return false;
     $dt = DateTime::createFromFormat('Y-m-d', $date);
     return $dt && $dt->format('Y-m-d') === $date;
 }
 
+# The source of the commits: github, or local for any other value
 function chlogSource(string $source): string {
     return $source === 'github' ? 'github' : 'local';
 }
 
+# The filters trimmed, a date that is none emptied
 function chlogNormalizeFilters(array $filters): array {
     $author = trim((string)($filters['author'] ?? ''));
     $file = trim((string)($filters['file'] ?? ''));
@@ -57,6 +62,7 @@ function chlogReadFilters(string $scope = 'get'): array {
     ]);
 }
 
+# The settings of the changelog with their defaults and bounds
 function chlogGetConfig(array $conf): array {
     $cfg = $conf['changelog'] ?? [];
     return [
@@ -98,6 +104,7 @@ function chlogCanonicalRedirect(string $name, array $filters, int $page): void {
     setRedirect(getSeoUrl(array_map('rawurlencode', $want)));
 }
 
+# The commits that match the search, the author and the days
 function chlogFilterCommits(array $commits, array $filters): array {
     $search = (string)($filters['search'] ?? '');
     $author = (string)($filters['author'] ?? '');
@@ -117,6 +124,7 @@ function chlogFilterCommits(array $commits, array $filters): array {
     return $out;
 }
 
+# The commits of the configured source under the filters, with their number and the error of the source
 function chlogLoadCommits(array $conf, array $filters, string $gitdir = ''): array {
     $config = chlogGetConfig($conf);
     $filters = chlogNormalizeFilters($filters);
@@ -159,6 +167,7 @@ function chlogLoadCommits(array $conf, array $filters, string $gitdir = ''): arr
     ];
 }
 
+# One page of the commits with the numbers of the pager; a page out of range becomes the nearest one
 function chlogPaginate(array $commits, int $page, int $perpage): array {
     $total = count($commits);
     $pages = max(1, (int)ceil($total / max($perpage, 1)));
@@ -174,6 +183,7 @@ function chlogPaginate(array $commits, int $page, int $perpage): array {
     ];
 }
 
+# The date and time of a commit in the format of the site
 function chlogFormatDate(string $date): string {
     $dt = DateTime::createFromFormat('Y-m-d H:i', $date);
     if ($dt === false) {
@@ -183,6 +193,7 @@ function chlogFormatDate(string $date): string {
     return $dt ? $dt->format('H:i d.m.Y') : chlogEsc($date);
 }
 
+# The day of a commit in the format of the site
 function chlogFormatDay(string $date): string {
     $dt = DateTime::createFromFormat('Y-m-d', $date);
     if ($dt === false) {
@@ -192,6 +203,7 @@ function chlogFormatDay(string $date): string {
     return $dt ? $dt->format('d.m.Y') : chlogEsc($date);
 }
 
+# Group the commits by their day, today and yesterday by name; the commits arrive newest first
 function chlogGroupCommitsByDate(array $commits): array {
     $grouped = [];
     $lastdate = '';
@@ -219,6 +231,7 @@ function chlogGroupCommitsByDate(array $commits): array {
     return $grouped;
 }
 
+# Render the changed files of one commit, or nothing when the settings hide them
 function chlogRenderCommitStats(array $commit, bool $showStats, bool $showFiles): string {
     global $tpl;
     if (!$showStats || empty($commit['files']) || !is_array($commit['files'])) {
@@ -253,6 +266,7 @@ function chlogRenderCommitStats(array $commit, bool $showStats, bool $showFiles)
     ]);
 }
 
+# Render the list of commits, the searched word marked
 function chlogRenderCommits(array $commits, array $options = []): string {
     global $tpl, $prs;
     $showStats = !empty($options['showstat']);
@@ -294,6 +308,7 @@ function chlogRenderCommits(array $commits, array $options = []): string {
     return $html;
 }
 
+# The commits as a file to download, Markdown for md and plain text for any other format
 function chlogBuildExport(array $commits, string $format): string {
     $format = $format === 'md' ? 'md' : 'txt';
 
@@ -328,11 +343,13 @@ function chlogBuildExport(array $commits, string $format): string {
     return $out;
 }
 
+# Read a cached answer whatever its age, null without one; a stale window still serves the refresh and the error case
 function chlogReadCache(string $key): ?array {
     $cache = json_decode(Cache::getBody(Cache::getFile(['changelog', $key], 'json')), true);
     return (is_array($cache) && isset($cache['meta'], $cache['data'])) ? $cache : null;
 }
 
+# Read a cached answer that has not expired, null otherwise
 function chlogGetCache(string $key): ?array {
     $cache = chlogReadCache($key);
     if ($cache === null) return null;
@@ -345,6 +362,7 @@ function chlogGetCache(string $key): ?array {
     ];
 }
 
+# Store an answer with its lifetime and the validators a conditional request sends back
 function chlogSetCache(string $key, mixed $data, string $url = '', string $etag = '', string $lastmod = ''): void {
     $ttl = CHLOG_DEFAULT_CACHE_TTL;
 
@@ -370,6 +388,7 @@ function chlogSetCache(string $key, mixed $data, string $url = '', string $etag 
     Cache::setBody(Cache::getFile(['changelog', $key], 'json'), $json);
 }
 
+# Whether no filter but the file is set, the case in which a cached window can be refreshed instead of read anew
 function chlogPlainFilters(array $filters): bool {
     return empty($filters['author']) && empty($filters['since']) && empty($filters['until']) && (string)($filters['search'] ?? '') === '';
 }
@@ -384,6 +403,7 @@ function chlogHashSet(array $commits): array {
     return $set;
 }
 
+# The commits of GitHub: the fresh cache, a refresh of the stale window, or the window read anew
 function chlogGhFetch(string $owner, string $repo, array $filters, int $limit, string $token, string &$error): array {
     $cachekey = "ghfetch_$owner/$repo/$limit/".md5(json_encode($filters));
     $wanted = chlogClamp($limit, 1, CHLOG_MAX_LIMIT);
@@ -397,6 +417,7 @@ function chlogGhFetch(string $owner, string $repo, array $filters, int $limit, s
     return chlogGhRebuild($owner, $repo, $filters, $wanted, $token, $cachekey, $error);
 }
 
+# Read the whole window of commits from GitHub page by page and cache it
 function chlogGhRebuild(string $owner, string $repo, array $filters, int $wanted, string $token, string $cachekey, string &$error): array {
     $allcom = [];
     $maxpages = (int)ceil($wanted / 100);
@@ -465,6 +486,7 @@ function chlogGhCollectNew(string $owner, string $repo, array $filters, int $wan
     return [$fresh, -1];
 }
 
+# The address of one page of commits at the API of GitHub
 function chlogGhUrl(string $owner, string $repo, array $filters, int $perpage, int $page): string {
     $url = "https://api.github.com/repos/$owner/$repo/commits?per_page=$perpage&page=$page";
     if (!empty($filters['author'])) $url .= '&author='.urlencode($filters['author']);
@@ -473,6 +495,7 @@ function chlogGhUrl(string $owner, string $repo, array $filters, int $perpage, i
     return $url;
 }
 
+# Ask the API of GitHub once; with the stored ETag an unchanged window answers 304 without a body
 function chlogGhRequest(string $url, string $token, string $etag, string &$error): array {
     $headers = [
         'User-Agent: '.SL_AGENT.' (Changelog)',
@@ -503,6 +526,7 @@ function chlogGhRequest(string $url, string $token, string $etag, string &$error
     return ['code' => $code, 'etag' => $tag, 'head' => $head, 'body' => substr($response, $hsize)];
 }
 
+# Turn an answer of GitHub into commits, or put the reason of a refusal into $error
 function chlogGhResult(array $resp, array $filters, string &$error): array {
     $code = (int)($resp['code'] ?? 0);
     $body = (string)($resp['body'] ?? '');
@@ -541,12 +565,14 @@ function chlogGhResult(array $resp, array $filters, string &$error): array {
     return chlogGhParse($data, $filters);
 }
 
+# Read and parse one page of commits from GitHub
 function chlogGhPage(string $owner, string $repo, array $filters, int $perpage, int $page, string $token, string &$error): array {
     $resp = chlogGhRequest(chlogGhUrl($owner, $repo, $filters, $perpage, $page), $token, '', $error);
     if ($error !== '' || $resp === []) return [];
     return chlogGhResult($resp, $filters, $error);
 }
 
+# Turn the commits of the API into the rows of the changelog; the search is applied here, as the API has none
 function chlogGhParse(array $data, array $filters): array {
     $commits = [];
     $search = $filters['search'] ?? '';
@@ -632,6 +658,7 @@ function chlogGitFetch(string $gitdir, array $filters, int $limit, string &$erro
     return $commits;
 }
 
+# Run a command of git log and nothing else, and only where exec() is allowed
 function chlogExecGit(string $cmd, array &$out, int &$code): void {
     $out = [];
     $code = 1;
@@ -641,6 +668,7 @@ function chlogExecGit(string $cmd, array &$out, int &$code): void {
     exec($cmd, $out, $code);
 }
 
+# Turn the lines of git log into the rows of the changelog with the files of each commit
 function chlogGitParse(array $lines): array {
     $commits = [];
     $curcom = null;

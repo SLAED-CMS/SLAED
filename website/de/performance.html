@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=6b4a7d23" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Performance","image":"https://slaed.de/assets/img/social-code.jpg","description":"Eine Website mit SLAED CMS schnell machen: OPcache, ein echter Cron, die Caches der Website, statische Dateien mit langer Lebensdauer und zuerst messen.","url":"https://slaed.de/performance.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Performance","image":"https://slaed.de/assets/img/social-code.jpg","description":"Eine Website mit SLAED CMS schnell machen: OPcache, ein echter Cron, die Caches der Website, statische Dateien mit langer Lebensdauer und zuerst messen.","url":"https://slaed.de/performance.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-22","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Entwickler","item":"https://slaed.de/architecture.html"},{"@type":"ListItem","position":3,"name":"Performance"}]}</script>
 </head>
 <body>
@@ -201,7 +201,7 @@
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Entwickler</span></li>
           <li><span class="sl-pill">6 Min. Lesezeit</span></li>
-          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+          <li><span class="sl-pill">Aktualisiert am 22.12.2026</span></li>
         </ul>
       </header>
       <nav class="sl-toc" aria-label="Auf dieser Seite" data-parts="8">
@@ -291,6 +291,7 @@
 <h2 id="static-files"><span>Statische Dateien</span><a class="sl-anchor" href="#static-files" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <ul>
   <li>Die Adresse jedes Stylesheets und Skripts trägt die Version seines Inhalts, etwa <code>theme.css?v=0a5af6e4ae</code>. Der Webserver lässt den Browser eine solche Datei ein Jahr lang behalten.</li>
+  <li>Besucher erhalten die Stylesheets und Skripte der Website ohne Kommentare. Die Website schreibt diese Kopien nach <code>public/assets/</code>, wenn sie die Einstellungen kompiliert. Kommentare in Ihrem Theme kosten also nichts. Kann PHP dort nicht schreiben, liefert die Website die Dateien unverändert aus.</li>
   <li>Eine geänderte Datei erhält eine neue Adresse, sobald im Panel Einstellungen gespeichert werden, und Besucher laden sie bei ihrer nächsten Seite. Ist <span class="sl-ui"><span>Entwicklermodus?</span></span> eingeschaltet, folgt die Adresse der Datei sofort.</li>
   <li>Schriften, Bilder und andere Dateien ohne Version werden eine Woche lang behalten und über ihr <code>ETag</code> geprüft.</li>
   <li>Skripte laden mit <code>defer</code>: parallel, und sie laufen der Reihe nach, sobald die Seite gelesen ist.</li>
@@ -497,7 +498,7 @@
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=930d8ed8">
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=99f311f6">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

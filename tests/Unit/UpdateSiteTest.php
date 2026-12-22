@@ -17,12 +17,7 @@ final class UpdateSiteTest extends TestCase
 
     private static array $probe = [];
 
-    # The fixture tests/Fixtures/update62 holds the CREATE TABLE statements of all 33 tables a real 6.2 site dumped, a small invented seed and the 6.2 configuration files
-    # The 6.2 tables of jokes and media, which that site lacked, join the fixture in the shape of the 6.2 installer
-    # The probe tests/Support/install_probe.php in its update mode loads it into a disposable MariaDB database and serves a copy of the release around it
-    # Over real HTTP update.php opens without a login, its run is refused by the preflight, stopped by a broken schema file, then runs three times
-    # The result is compared with a clean installation, two guests vote in one poll, the panel and Node are walked, and a last run follows a deleted material
-    # The fixture tests/Fixtures/update62early is an earlier 6.2 site with narrower and signed columns the same update brings to the same clean schema
+    # Load a real 6.2 dump from tests/Fixtures/update62 into a disposable database and run update.php over HTTP
     public static function setUpBeforeClass(): void
     {
         require_once BASE_DIR.'/core/version.php';
@@ -71,9 +66,7 @@ final class UpdateSiteTest extends TestCase
         $this->assertLessThanOrEqual($to, $stamp, 'update.php wrote NOW() after the run ended in the zone of the site');
     }
 
-    # The fixture loads, the page of the first stage offers the run and writes nothing, the preflight refuses a MyISAM table without touching a file
-    # A broken schema file stops before any unit
-    # A registry stop before the mark modules leaves config/modules.php alone, and the next run, over a broken schema file, reads the 6.2 table as the first and writes the mark
+    # A refused or stopped update must leave files and data usable for the next run
     #[Test]
     public function theUpdateRefusesBeforeItWritesAnything(): void
     {
@@ -93,9 +86,7 @@ final class UpdateSiteTest extends TestCase
         $this->assertSame([2, true, true, true], $run['twins'], 'An address held by two accounts did not stop the run before the schema file with both accounts named');
     }
 
-    # The schema file runs on the tables of a real 6.2 site without a failed statement on the first run, every unit finishes, and the repeats change nothing
-    # The attachment unit turns the forum address of a file the folder holds and leaves a missing one in the post and in the message, which the text unit then writes as Markdown
-    # The tables of the modules gone for good and the empty source tables of Node leave on the first run; a source table with rows waits for the second stage
+    # The schema file runs on real 6.2 tables without a failed statement, and repeats change nothing
     #[Test]
     public function aRealSiteFinishesOnTheFirstRun(): void
     {
@@ -118,8 +109,7 @@ final class UpdateSiteTest extends TestCase
         $this->assertSame($want, $run['first']['attach'], 'The attachment unit did not turn the address of a file its folder holds, or turned a missing one');
     }
 
-    # The times of 6.2 take their forms: a refresh stamp is a number the feed unit sets to 0, a unix expiry of a block is a moment, none is NULL, repeats keep them
-    # The first schema run converts in the release zone of a site without its own, Europe/Berlin, at the offset its connection carries today
+    # A 6.2 site without its own zone is converted in Europe/Berlin, and repeats keep the values
     #[Test]
     public function theTimesOfASiteTakeTheirForms(): void
     {
@@ -168,10 +158,7 @@ final class UpdateSiteTest extends TestCase
         $this->assertSame($last['before'], $last['after']);
     }
 
-    # The second stage carries the 6.2 tables of the removed modules into Node: the schema file gave them the 8.0 names the migration reads
-    # The news, the file, the joke and the film of the fixture and the rows the probe adds - three news and a help request - become materials of their types
-    # The film keeps its own columns in the extra fields of the media profile and its two web links as downloads, the ed2k link stays behind with a note
-    # The joke and the film keep their ratings, and every carried table is dropped after its data step; a table with a row its manifest lacks stays with a note
+    # A carried table is dropped after its data step, but one with a row its manifest lacks is kept with a note
     #[Test]
     public function theSecondStageCarriesTheModulesOfASite(): void
     {
@@ -194,10 +181,7 @@ final class UpdateSiteTest extends TestCase
         $this->assertSame([200, 1, ['jokes']], $this->getRun()['stale'], 'A table with a row the manifest never carried was dropped or not named once');
     }
 
-    # The second stage gives every entity its first address in the fixed order of the migration, hubs before pages and each group by ascending id
-    # The category General takes the clean name before the news of the same title, and the forum section A topic before the topic
-    # A news waiting for approval, one dated in the future and the request of the private type help get none; a repeat adds nothing
-    # The first stage dropped the empty tables of pages, faq, links and content, so the migration made no type faq and links
+    # First addresses are given in a fixed order, so hubs and categories take the clean names first
     #[Test]
     public function theSecondStageFillsTheRegistry(): void
     {
@@ -215,9 +199,7 @@ final class UpdateSiteTest extends TestCase
         $this->assertSame(3, $runs, 'The second stage did not run twice and once more over a stale table, so the repeat proves nothing');
     }
 
-    # The panel stays myadm.php, now the shipped loader in place of the one of 6.2
-    # The language and the address of the 6.2 site survive an update asked on another host; config/db.php takes the collation of the release and no dead key of 6.2
-    # The blocks of removed modules are switched off with their names while a block of the owner stays, and the switches of the owner survive the repeat
+    # The update must not overwrite the panel name, language, address or block switches of the owner
     #[Test]
     public function theSiteKeepsWhatItOwns(): void
     {
@@ -260,8 +242,7 @@ final class UpdateSiteTest extends TestCase
         }
     }
 
-    # The earlier schema reaches the clean one: its negative balance becomes 0 and is counted once, before the schema file of the first run that stops
-    # An account without an address, a comment without an author and a long module name pass strict mode, every unit finishes and the repeats change nothing
+    # An earlier 6.2 site with narrower and signed columns passes strict mode into the same schema
     #[Test]
     public function anEarlierSiteReachesTheCleanSchema(): void
     {

@@ -19,9 +19,7 @@ final class UpdatePointsTest extends TestCase
 
     private static array $probe = [];
 
-    # The probe tests/Support/update_probe.php lifts the functions out of update.php by name into an isolated CLI process on a disposable schema and scratch site
-    # The manifest, the snapshot, the mark and the configuration of the stand are never touched
-    # Run the probe once and memoize its report for every test in this class
+    # The probe runs on a disposable schema and scratch site, so the data and configuration of the stand are never touched
     private function getRun(string $name): array
     {
         if (self::$probe === []) {
@@ -89,8 +87,7 @@ final class UpdatePointsTest extends TestCase
         }
     }
 
-    # A snapshot that no longer matches its manifest before the unit is verified and a points scope of another shape both stop the unit without a mark
-    # A verified unit whose snapshot the clean finish deleted only writes its lost mark
+    # A changed snapshot or points scope stops the unit, while a verified unit only rewrites its lost mark
     #[Test]
     public function aBrokenSourceLeavesNoMark(): void
     {
@@ -102,9 +99,7 @@ final class UpdatePointsTest extends TestCase
         $this->assertStringContainsString('not a valid points scope', $run['scope']['text']);
     }
 
-    # The preflight refuses a server that lacks CHECK or the RENAME COLUMN and RENAME INDEX of the schema file
-    # It also refuses a table of a points, ratings or Node transaction on another engine
-    # It runs before the update writes a single file or renames the panel, and the run closes the site right after it
+    # The preflight runs before any file or panel change, as the site is closed right after it
     #[Test]
     public function thePreflightRefusesBeforeAnythingChanges(): void
     {

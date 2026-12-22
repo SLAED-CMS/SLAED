@@ -43,7 +43,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getProbeAnswer, setSeededState, deleteSeededState, setSession } from './ui-probe.mjs';
+import { getProbeAnswer, setSeededState, deleteSeededState, setAssetCopies, setSession } from './ui-probe.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const conf = JSON.parse(readFileSync(join(root, 'tools/ui-shots.json'), 'utf8'));
@@ -102,6 +102,7 @@ function setCachesEmpty() {
     if (!existsSync(full)) continue;
     for (const item of readdirSync(full)) rmSync(join(full, item), { recursive: true, force: true });
   }
+  setAssetCopies();
 }
 
 // The files of one state in a capture: its picture and the snapshot of its DOM
@@ -198,7 +199,8 @@ async function getStableShot(page, report, name, need) {
 }
 
 // The DOM of one state as lines: the box, the paint and the text of every rendered element in document order, and the
-// paths of every file the state loaded. A masked element is hidden and a dropped one has no box, so neither is in it.
+// paths of every file the state loaded, a copy without comments by the path of its source. A masked element is hidden and
+// a dropped one has no box, so neither is in it.
 // Digits of a text are read as zeros: the stand prints what it measured of itself in many places - milliseconds, shares,
 // counts - and a figure that changes without moving a box is the request and not the tree; the box and the paint still count.
 // The text is kept whole as a hash, so a change at the end of a long paragraph counts, and a picture by its address and a
@@ -242,7 +244,7 @@ async function getDomShot(page) {
     const add = (url) => {
       try {
         const one = new URL(url, location.href);
-        if (one.origin === location.origin) res.add(decodeURIComponent(one.pathname).replace(home, ''));
+        if (one.origin === location.origin) res.add(decodeURIComponent(one.pathname).replace(home, '').replace(/^assets\/(?=templates\/|plugins\/)/, ''));
       } catch {
         return;
       }
@@ -388,7 +390,7 @@ function getPublicState() {
   const walk = (dir) => {
     for (const one of readdirSync(dir, { withFileTypes: true })) {
       const full = join(dir, one.name);
-      if (one.isSymbolicLink()) continue;
+      if (one.isSymbolicLink() || full === join(base, 'assets')) continue;
       if (one.isDirectory()) {
         walk(full);
         continue;

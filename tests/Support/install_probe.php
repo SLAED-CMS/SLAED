@@ -51,10 +51,7 @@ function deleteInstallTree(string $dir): void {
     rmdir($dir);
 }
 
-# Copy the release into scratch: every tracked or new file git does not ignore, without the documentation, the tests and the tools, and the empty storage
-# A tracked configuration source is taken as committed, because the stand writes its own types and settings into the working copies
-# The committed node, fields, uploads and ratings carry the types of the stand, which a clean installation takes out and an update keeps only with a type table row
-# The file config/db.php is ignored by git and so absent, as in a release, and the installer has to create it
+# Copy the release into scratch with tracked config as committed, because the stand writes its own types and settings into the working copies
 function addInstallTree(string $site): int {
     $list = explode("\0", (string)shell_exec('git -C '.escapeshellarg(BASE_DIR).' ls-files -co --exclude-standard -z'));
     $num = 0;
@@ -86,8 +83,7 @@ function getInstallAccount(string $row): string {
     return base64_encode($uid.':'.$name.':'.hash_hmac('sha256', $hash, hash_hmac('sha256', 'user', $data['security']['secret'])));
 }
 
-# The router of both servers, whose document root is public/ of the copy: static files are served as they are, every other path reaches index.php as the server rules send it
-# The entry stubs of the copy are required with the account the checks name in X-Probe-User or X-Probe-Admin put where the core reads it
+# Write the router of both servers, which puts the account named in X-Probe-User or X-Probe-Admin where the core reads it
 function setInstallRouter(string $site): void {
     $code = <<<'PHP'
 <?php
@@ -107,8 +103,7 @@ PHP;
     file_put_contents($site.'/probe_router.php', $code."\n");
 }
 
-# The database server the probe works on: the one of the site configuration, or another server the environment names in SLAED_PROBE_DB as host|user|password
-# That is how the release is installed on a second server kind; the name of the site database is kept, so it can never be the disposable one
+# SLAED_PROBE_DB names another server as host|user|password, but the site database name stays and so can never be the disposable one
 function getInstallCred(): array {
     $dbc = (require BASE_DIR.'/config/db.php')['db'];
     $env = (string)getenv('SLAED_PROBE_DB');
@@ -151,8 +146,7 @@ function getInstallPort(): int {
     return $port;
 }
 
-# Start one built-in server over the copy with its router and wait until it answers
-# OPcache revalidates on every request: the probe rewrites the configuration of the copy between requests, and a file cached two seconds more serves old values
+# OPcache revalidates on every request, because the probe rewrites the config of the copy and a file cached two seconds longer serves old values
 function addInstallServer(string $site, int $port): mixed {
     $log = ['file', dirname($site).'/server-'.$port.'.log', 'a'];
     $cmd = [PHP_BINARY, '-d', 'opcache.revalidate_freq=0', '-S', '127.0.0.1:'.$port, '-t', $site.'/public', $site.'/probe_router.php'];
@@ -285,8 +279,7 @@ function getInstallNamed(array $ans, string $lang): string {
     return preg_match('#\bvalue="([^"]*)"#', $tag, $hit) ? html_entity_decode($hit[1], ENT_QUOTES, 'UTF-8') : '';
 }
 
-# Post at most $max parts of the run as the driver of admin-ui.js does, stopping at the one that answers that no part follows, and read after each what the copy holds
-# The row of a part: the per cent, whether another part follows, whether config/update.php carries the mark node, and the Node types of the prefix (-1 before the table)
+# Drive the run part by part as admin-ui.js does, each row holding per cent, more parts, the mark node and the Node types (-1 before the table)
 function getInstallParts(PDO $pdo, string $pref, int $max = 60): array {
     $out = [];
     $sql = 'SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = \''.$pref.'_node_types\'';
@@ -314,8 +307,7 @@ function getInstallMuted(callable $run): array {
     return $out;
 }
 
-# The texts of the release the configuration of the copy holds: the menu items as id => [title, link, who], the words and links of the theme, the mail signature
-# Beside them the note of the panel, the contact page and the account and forum fields as title, default and option titles
+# Read the texts of the release that the configuration of the copy holds
 function getInstallTexts(): array {
     $lay = getInstallConf('layout')['layout'] ?? [];
     $glob = getInstallConf('global');
@@ -340,8 +332,7 @@ function getInstallTexts(): array {
         'contact' => getInstallConf('contact')['contact']['info'] ?? '', 'fields' => $fields];
 }
 
-# The seed the installation left beside the texts the release shipped, with the status a guest gets on every link of the menu items shown to a guest
-# The tabs and the version plate are visited too, the blocks, rubrics and forum posts of insert.sql and node.sql are read, and so is every Cyrillic word of the home page
+# Read the seed beside the shipped texts, with the status a guest gets on every menu link and every Cyrillic word of the home page
 function getInstallSeed(PDO $pdo, array $ship): array {
     $now = getInstallTexts();
     $open = array_filter($now['menu'], fn(array $v): bool => $v[2] === '0');
@@ -358,11 +349,7 @@ function getInstallSeed(PDO $pdo, array $ship): array {
     return ['ship' => $ship, 'now' => $now, 'codes' => $codes, 'rows' => $rows, 'home' => $home];
 }
 
-# The clean installation through the seven stops of setup.php in one browser session: the first page hands out the token, the stops take the answers, Install starts the run
-# The parts of the run are posted one by one, and the closing stop names the panel and deletes the installer; fail leaves a user file in uploads/node/jokes before the run
-# Its first part drops the types the shipped configuration and an earlier installation left in the tree, with their four areas
-# Then the shipped types, their four shared areas, their directories and the starter material are read, and a request of the recovery form of the panel creates nothing
-# The browser of an English installation still holds the language cookie of an earlier Russian site on this host, as curl stores the one the core sets
+# Run the clean installation in one browser session, whose English run still holds the language cookie of an earlier Russian site on this host
 function getInstallSetup(PDO $pdo, string $base): array {
     global $iguard, $isite, $ifail, $itoken, $iwork, $ilang;
     $none = !is_file($isite.'/config/db.php');
@@ -448,13 +435,7 @@ function getInstallSetup(PDO $pdo, string $base): array {
     return $out;
 }
 
-# The installer refuses before it writes, each refusal on the stop it came from and in English: a POST without the token of this browser and a part without a run
-# The database stop refuses a wrong password with its reason and without the password, a taken prefix and one outside its grammar; a free prefix is named free
-# The site stop refuses an empty name, an address that is no http or https home, and a panel name outside its grammar or naming another file of the root
-# The administrator stop refuses a nickname, an address or passwords the panel would refuse and never prints the password back
-# Install refuses a pending journal and a config/security.php PHP cannot write; those refusals leave config/, the panel and the token as they were
-# A run whose data file fails under a free prefix hands the form back with the reason and writes no mark
-# The permissions of global.php and security.php stay the ones the owner set although the failed run rewrote both
+# The installer refuses before it writes, so a refusal leaves config/, the panel file and the token as they were
 function getInstallRefuse(PDO $pdo, array $ans): array {
     global $isite, $itoken;
     $ans[0] = ['lang' => 'en'];
@@ -529,8 +510,7 @@ function getInstallRefuse(PDO $pdo, array $ans): array {
     return $out;
 }
 
-# The installed site keeps the installer shut: a copy of setup.php and setup/ put back answers a visit and a part of the run with the refusal, without a form or a token
-# It writes nothing and deletes nothing, itself neither; a database of config/db.php that does not answer counts as installed too, so a site whose server is down stays shut
+# A database that does not answer counts as installed too, so a site whose server is down stays shut to the installer
 function getInstallLock(): array {
     global $isite, $itoken;
     $was = getInstallFiles();
@@ -638,8 +618,7 @@ function addInstallNode(array $who, string $type, array $form): array {
     return [$page['code'], $done['code'], $id, $note];
 }
 
-# Each type but help: the public list, a published material written through the panel with what its roles and fields demand, the stored row, its public page
-# A draft stays out of reach of the guest, content stores its source instead of a body, and an event carries the start that keeps it in the upcoming list
+# Write one material of each type but help through the panel and read its stored row and public page
 function getInstallTypes(PDO $pdo, array $who): array {
     $more = [
         'content' => ['source' => 'http://127.0.0.1/feed.xml', 'refresh' => '300'],
@@ -704,8 +683,7 @@ function getInstallCanon(string $html): string {
     return preg_match('#<link[^>]+rel="canonical"[^>]+href="([^"]+)"#', $html, $hit) ? html_entity_decode($hit[1]) : '';
 }
 
-# The showcase of news for the guest: a category made on the category screen of the panel, eleven materials in it written through the panel form
-# It reads the second page of the list, the category list, the page past the end, and the canonical address of the list, the category and a material
+# Fill a news category past one page to check the lists, the page past the end and the canonical addresses
 function getInstallShowcase(PDO $pdo, array $who): array {
     $page = getInstallReply($who['admin'], 'GET', 'admin.php?name=categories&op=add&modul=news');
     $made = getInstallReply($who['admin'], 'POST', 'admin.php', ['name' => 'categories', 'op' => 'addsave', 'modul' => 'news', 'title' => 'Probe category',
@@ -729,8 +707,7 @@ function getInstallShowcase(PDO $pdo, array $who): array {
     ];
 }
 
-# The external material of content: the stored source, the manual check through the panel refused by the transport for a local address with the failure counted
-# The scheduled job of the panel then picks the due source up and counts the next failure
+# Check the external source of content by hand and by the scheduled job, where a local address is refused and counted as a failure
 function getInstallSync(PDO $pdo, array $who, int $id): array {
     $src = fn(): array => array_map('strval', $pdo->query('SELECT url, refresh, fails, error FROM '.IPREF.'_node_sync WHERE nid = '.$id)->fetch(PDO::FETCH_ASSOC) ?: []);
     $out = ['stored' => $src()];
@@ -745,10 +722,7 @@ function getInstallSync(PDO $pdo, array $who, int $id): array {
     return $out;
 }
 
-# Put the configuration of a 6.2 site over the copy: every configuration source the given revision tracked, as it was committed there
-# The sources that revision did not have stay as the release ships them, the way an upgraded site keeps its own config/ beside the new files
-# A directory in place of the revision is the config/ of a real 6.2 site: its config_<name>.php sources go beside the release
-# Its db.php is written the way 6.2 wrote it, as the variable $confdb, with the disposable database in it
+# A directory in place of the revision is the config/ of a real 6.2 site, whose db.php is written the way 6.2 wrote it, as $confdb
 function setInstallOld(string $site, string $rev, string $base = ''): int {
     if (is_dir($rev)) {
         $num = 0;
@@ -800,7 +774,6 @@ function addInstallFresh(PDO $pdo, string $pref): int {
     return count($pdo->query('SHOW TABLES')->fetchAll());
 }
 
-# The structure of the installer tables in one database: engine and collation, columns by name, indexes with their columns, foreign keys and checks;
 # MySQL names the table of a check only in TABLE_CONSTRAINTS, where the name of a check is unique in the schema
 function getInstallShape(PDO $pdo, string $base, string $pref): array {
     $out = [];
@@ -865,10 +838,6 @@ function getInstallLeft(PDO $pdo): array {
     return $out;
 }
 
-# What one run of the update left: the rows update.php reported as failed, the closed site, the marks, the reconciled registry, the converted sources
-# It also reads the manifests of the three units, the balances and the Node tables, whether config/local.php is gone, the panel file, the site language and address
-# The tables of the removed modules the site still holds come from getInstallLeft()
-# Then come the blocks of removed modules and files switched off, the Node types taken out of the configuration, the switches of the owner and the post and message of update62
 # The counter of _nodes comes from SHOW CREATE TABLE, because MySQL 8 answers SHOW TABLE STATUS from cached statistics
 function getInstallAfter(PDO $pdo, array $page): array {
     global $isite;
@@ -960,8 +929,7 @@ function getInstallFiles(): array {
     return $out;
 }
 
-# The field definitions and the value sources a site recorded in the snapshot of its own field update: the definitions go over config/fields.php of the copy
-# The areas they do not name stay as the revision had them
+# Put the field definitions of the snapshot over config/fields.php, so the areas they do not name stay as the revision had them
 function setInstallDefs(string $snap): bool {
     global $isite;
     $defs = json_decode((string)file_get_contents($snap.'/definitions.json'), true)['source'] ?? null;
@@ -994,21 +962,7 @@ function setInstallSources(PDO $pdo, string $snap): array {
     return $out;
 }
 
-# The standard update of a real 6.2 site: its dump in a disposable database under its own prefix, its configuration from the revision given, the release code around it
-# From the snapshot of its own field update come the definitions it never committed; the 6.2 loader myadm.php is still in the root, and config_security.php names it
-# The address of the 6.2 site points at the second server while update.php is asked on the first
-# The forum folder of the copy gets the one file the post of update62 shows, because the delivery ships no upload of a post
-# The first stage of update.php opens without a login on a 6.2 site: its page offers the run and writes nothing, the run is refused by the preflight first
-# A 6.2 table _modules the registry cannot read stops the run before the schema without the mark modules, so the next run, over a broken schema file, is the first
-# The sources the site corrected are put back only when the field unit refused them; the owner switches forum and the newsletter job, and three blocks appear
-# Then it is asked to finish and asked once more for the repeat, and the structure is compared with a clean installation
-# Two guests vote in one poll with the statement of core/system.php, and the first super administrator signs in from the probe address as the session check demands
-# The panel, the content profile and the public side of Node are walked
-# Then a material is created and deleted and the update runs again, which must not bring the counter of _nodes back to the one of the deleted material
-# A help request joins the 6.2 tables before the first run, because the first stage drops an empty source table
-# Last three news and a forum section are added, and the main administrator runs the second stage twice
-# The materials the old module tables became are read with their types, the extra fields, resources and ratings of the film and the joke, and the tables left
-# The registry is read with the title of each entity, and a jokes table with a row the manifest never carried meets one more run of the second stage
+# Run the standard update on a real 6.2 dump and repeat it, which must not bring the counter of _nodes back to a deleted material
 function getInstallUpgrade(PDO $pdo, string $base, string $dump, string $rev, string $snap): array {
     global $iguard, $iport, $isite;
     $out = ['config' => setInstallOld($isite, $rev, $base), 'dump' => addInstallDump($base, $dump), 'guard' => 'http://127.0.0.1:'.$iguard];

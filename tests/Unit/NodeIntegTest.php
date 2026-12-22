@@ -21,10 +21,7 @@ final class NodeIntegTest extends TestCase
         return str_replace('\\', '/', dirname(__DIR__, 2));
     }
 
-    # The probe runs the disposable database and scratch configuration of the base route probe with news carrying rating, favorites, poll, home and all four integrations
-    # Docs carry search, sitemap and blocks; real HTTP requests come from guests, users and administrators
-    # The child mode integext runs the sitemap generator and puts the map of the stand back byte for byte
-    # Run the probe once in its integ mode and memoize the run; the one SQL error allowed is the refusal of the probe trigger that proves the rollback of a vote
+    # Runs the route probe once in its integ mode, where the one SQL error allowed is the trigger that proves a vote rollback
     private function getRun(): array
     {
         if (self::$probe === []) {
@@ -59,8 +56,7 @@ final class NodeIntegTest extends TestCase
         $this->assertSame([false, false], $run['docsview'], 'A type without rating or poll shows them');
     }
 
-    # A related card is a light target without a view count, so it shows no empty chip of views; the view keeps its rating and poll
-    # The support view belongs to the type of the support extension alone, so a standard type that chooses it is refused on read and its material answers 404
+    # A standard type that chooses the support view is refused on read, and its material answers 404
     #[Test]
     public function theSupportViewBelongsToItsExtension(): void
     {

@@ -21,10 +21,7 @@ final class NodeSyncTest extends TestCase
         return str_replace('\\', '/', dirname(__DIR__, 2));
     }
 
-    # The probe runs the base disposable database and configuration with two types of the extension, content active and feeds disabled
-    # Real HTTP requests of the administrators reach the form, the manual check and the scheduler
-    # The child mode syncext boots the core and asks NodeSync with a scripted transport of Feed, so no request reaches the network
-    # Run the probe once in its sync mode and memoize the run; a probe that cannot create its database or start its server is a failure, not a skip
+    # Run the probe once and memoize it, where a probe that cannot create its database or start its server is a failure, not a skip
     private function getRun(): array
     {
         if (self::$probe === []) {
@@ -42,8 +39,7 @@ final class NodeSyncTest extends TestCase
         return self::$probe;
     }
 
-    # The administrative form of an external material takes the address and the period of its source instead of a body; a posted body is dropped
-    # The address is stored in the canonical form Feed requests, a source with a period is due at once and a manual one never
+    # An external material takes a source address and period instead of a body, and a source with a period is due at once while a manual one never is
     #[Test]
     public function theFormStoresOneSourceInsteadOfABody(): void
     {
@@ -59,8 +55,7 @@ final class NodeSyncTest extends TestCase
         $this->assertSame([422, 422, 422, 422, 404, 0], $run['bad'], 'A period out of range, a foreign scheme, credentials, a missing source or a foreign moderator was accepted');
     }
 
-    # A new period alone keeps the validators and the history and moves the next check from the last one; a new address forgets both and is due at once
-    # The body a form sends is never stored
+    # A new period keeps validators and history, but a new address forgets both and is due at once
     #[Test]
     public function anEditKeepsOrClearsTheValidatorsByWhatChanged(): void
     {
@@ -181,8 +176,7 @@ final class NodeSyncTest extends TestCase
         $this->assertSame([true, true, true], $run['live'], 'The list did not show a changed intro at once, or the page misses the new text');
     }
 
-    # The stage keeps its files and contracts: the closed factory hands Feed to sync alone, the class never calls the writer of Node, Feed shares one normalizer
-    # The system job nodesync is registered in all four places with the same settings
+    # The closed factory hands Feed to sync alone, sync never calls the Node writer and the job nodesync is registered in all four places
     #[Test]
     public function theStageFilesKeepTheirContract(): void
     {

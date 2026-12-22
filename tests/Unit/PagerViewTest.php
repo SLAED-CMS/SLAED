@@ -31,6 +31,7 @@ final class PagerViewTest extends TestCase
         };
     }
 
+    # Define the pager constants and swap in a template engine of its own, keeping the previous one
     public static function setUpBeforeClass(): void
     {
         if (!function_exists('getTplPagerView')) require_once dirname(__DIR__, 2).'/core/helpers.php';
@@ -42,6 +43,7 @@ final class PagerViewTest extends TestCase
         $GLOBALS['tpl'] = self::getTemplate();
     }
 
+    # Put the previous template engine back
     public static function tearDownAfterClass(): void
     {
         $GLOBALS['tpl'] = self::$was;

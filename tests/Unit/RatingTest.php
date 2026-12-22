@@ -18,11 +18,7 @@ final class RatingTest extends TestCase
 
     private static array $probe = [];
 
-    # The probe tests/Support/rating_probe.php boots the real core in an isolated CLI process and drives the class through trusted test adapters
-    # Its disposable schema is built from the shipped DDL, so the same run executes the three tables of setup/sql/table.sql
-    # The cache directory, the counters and the logs live in scratch, every persistent result is read by a connection of its own
-    # Concurrency is made of real processes
-    # Run the probe once and memoize its report for every test in this class
+    # Run the rating probe once on a schema built from the shipped DDL, so the tables of table.sql are executed too
     private function getProbe(): array
     {
         if (self::$probe !== []) return self::$probe;
@@ -49,8 +45,7 @@ final class RatingTest extends TestCase
         return 'Rating';
     }
 
-    # The class stands alone: no points, no node, no request, no template, no configuration writer and no clock of PHP are reachable from it
-    # The core loads Point on every request, so only the source scan and an untouched balance prove this class leaves points alone
+    # The core loads Point on every request, so only a source scan and an untouched balance prove this class leaves points alone
     #[Test]
     public function theClassImportsNothingItDoesNotOwn(): void
     {

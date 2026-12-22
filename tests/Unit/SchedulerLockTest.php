@@ -5,7 +5,7 @@ namespace Tests\Unit;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-# Batch 4 of docs/BACKUP-2026.md: the lock protocol and the request boundary of the scheduler
+# The lock protocol and the request boundary of the scheduler
 final class SchedulerLockTest extends TestCase
 {
     # The raw answer of each probe run, kept before any assertion so a failed probe is not started again by the next test
@@ -13,10 +13,7 @@ final class SchedulerLockTest extends TestCase
 
     private static array $probe = [];
 
-    # The probe tests/Support/scheduler_probe.php boots the real core with LOGS_DIR in scratch and declares its own jobs in memory, so no site configuration is written
-    # It starts a real second process wherever the protocol needs a contended lock, since an operating system lock cannot be contested inside one process
-    # The route scenario drives the live site over HTTP
-    # Run one probe scenario in a fresh process and memoize its report
+    # Jobs live in memory so no site config is written, and contention uses a second process because one cannot contest its lock
     private function getProbe(string $mode): array
     {
         if (isset(self::$probe[$mode])) return self::$probe[$mode];
@@ -30,8 +27,7 @@ final class SchedulerLockTest extends TestCase
         return self::$probe[$mode] = $data;
     }
 
-    # Read one admin handler as source, which is how the POST contract of the four admin entry points is asserted
-    # Each test that asserts a handler at source level states so rather than presenting itself as a request test
+    # The POST contract of an admin handler is asserted on its source, not through a request
     private function getSource(string $name): string
     {
         $code = (string)file_get_contents(dirname(__DIR__, 2).'/admin/modules/scheduler.php');
@@ -118,8 +114,7 @@ final class SchedulerLockTest extends TestCase
         $this->assertFalse($data['locked'], 'The run did not release its lock');
     }
 
-    # A scheduled run asks the schedule again while holding the lock
-    # The verdict that selected it was formed before the lock existed, and another process may have acted on it since
+    # The schedule is asked again under the lock, because another process may have run the job since it was selected
     #[Test]
     public function aCoveredSlotIsNotRunTwice(): void
     {
@@ -132,8 +127,7 @@ final class SchedulerLockTest extends TestCase
         $this->assertTrue($data['slotstale'], 'The barrier answers no regardless of state, which would block every scheduled run');
     }
 
-    # One cron call runs every due job once in priority order instead of only the first, so a job due every minute cannot keep the jobs behind it waiting
-    # A job another process holds is passed over and the rest of the call still runs
+    # One cron call runs every due job, so a job due every minute cannot starve the jobs behind it
     #[Test]
     public function oneCallRunsEveryDueJobOnce(): void
     {

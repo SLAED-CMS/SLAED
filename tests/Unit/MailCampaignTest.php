@@ -13,6 +13,7 @@ require_once BASE_DIR.'/core/classes/pdo.php';
 # A statement double, because Database returns PDOStatement|false and PDOStatement cannot be built
 final class MailCampStatement extends PDOStatement
 {
+    # The parent constructor is skipped, so the double needs no engine
     public function __construct()
     {
     }
@@ -25,10 +26,12 @@ final class MailCampDatabase extends \Database
     public array $rows = [];
     public string $refuse = '';
 
+    # The parent constructor is skipped, so no connection is opened
     public function __construct()
     {
     }
 
+    # Record the statement with its parameters and refuse it when it holds the text of $refuse
     public function getSqlQuery(string $query = '', array $params = []): PDOStatement|false
     {
         $this->sql[] = ['query' => $query, 'pars' => $params];
@@ -36,23 +39,27 @@ final class MailCampDatabase extends \Database
         return new MailCampStatement();
     }
 
+    # Hand out the next supplied row, or null once none is left
     public function getSqlRow(PDOStatement|int $query_id = 0): ?array
     {
         $row = array_shift($this->rows);
         return is_array($row) ? $row : null;
     }
 
+    # Hand out the next supplied set of rows, or false once none is left
     public function getSqlRows(PDOStatement|int $query_id = 0): array|false
     {
         $rows = array_shift($this->rows);
         return is_array($rows) ? $rows : false;
     }
 
+    # Report one affected row for every statement
     public function getSqlAffected(): int|false
     {
         return 1;
     }
 
+    # The double offers no transaction and answers false
     public function setSqlBegin(): bool
     {
         return false;
@@ -68,6 +75,7 @@ final class MailCampDatabase extends \Database
 # The mail campaign half that needs no engine: failure taxonomy, address normaliser, verification ladder and the statements of the campaign state machine
 final class MailCampaignTest extends TestCase
 {
+    # Load the mail classes and define the constants they read without booting the core
     public static function setUpBeforeClass(): void
     {
         require_once BASE_DIR.'/core/classes/logger.php';
@@ -78,8 +86,7 @@ final class MailCampaignTest extends TestCase
         if (!defined('_HASH')) define('_HASH', 'Hash');
     }
 
-    # Build a Mail service over a recording database, a mail section and a campaign policy section
-    # A resuming expansion, a sample that parks its campaign and a release that frees the rest need a real database and are asserted in MailDrainTest
+    # A resumed expansion, a parked sample and a release of the rest need a real database and are asserted in MailDrainTest
     private function getMail(MailCampDatabase $db, array $conf = [], array $rule = []): \Mail
     {
         return new \Mail($db, ['sitename' => 'SLAED CMS', 'mail' => $conf, 'newsletter' => $rule]);

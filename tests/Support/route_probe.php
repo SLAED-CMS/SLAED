@@ -37,6 +37,7 @@
 # The argument ladder runs the groups by points: no step of the threshold 0 at 0 points, the ladder of points switched off, a topic approved from the moderator bar
 # The argument refuse runs the refusals: a contact message past its room, a number field of the settings forms and the status of the pages of setExit()
 # The argument loose runs the loose ends of the live test: a journal page past the last, a legacy name in the file window, a forged moderation and forms of the panel
+# The argument sweep opens every section of the panel, every module and every block once and names the page that wrote an error
 # The argument gate runs the closed site of a code newer than its step mark: every entry at 503, the light mode of the panel, its login and steps, then the notices and settings
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
@@ -77,7 +78,7 @@ function deleteRouteTree(string $dir): void {
     }
     if (!is_dir($dir)) return;
     foreach (scandir($dir) ?: [] as $one) if ($one !== '.' && $one !== '..') deleteRouteTree($dir.'/'.$one);
-    rmdir($dir);
+    for ($i = 0; $i < 40 && !rmdir($dir); $i++) usleep(50000);
 }
 
 # Write one scratch configuration source in the shape getConfig() reads
@@ -142,8 +143,7 @@ function getRouteFeatures(array $on): array {
     return $out;
 }
 
-# The scratch configuration: the sources of the stand with the disposable database, the address of the probe server, the page cache on, news as the start page
-# It registers three types: news with categories, public submission under review and two roles, docs without submission, and the disabled off
+# Scratch configuration of the probe server, built from the sources of the stand with the disposable database in place of its own
 function addRouteConfig(string $work, string $base, int $port): void {
     foreach (glob(BASE_DIR.'/config/*.php') ?: [] as $file) if (basename($file) !== 'local.php') copy($file, $work.'/config/'.basename($file));
     $data = require BASE_DIR.'/config/db.php';
@@ -182,8 +182,7 @@ function addRouteConfig(string $work, string $base, int $port): void {
     setRouteFile($work.'/config/ratings.php', $rate);
 }
 
-# The rows of the disposable database: a group, four accounts, five administrators, two categories of news and one of help, the four types, their materials and resources
-# The account helper is a site account and the subscribed administrator of help at once; root and moder are subscribed as well, so a notice to a wrong reader shows up
+# One account is both a site account and a subscribed admin, and root and moder subscribe too, so a notice to a wrong reader shows up
 function addRouteRows(PDO $pdo): void {
     $pre = RPREF.'_';
     $pdo->exec('INSERT INTO '.$pre.'groups (id, name, intro, points, extra) VALUES (1, \'club\', \'\', 0, 1)');
@@ -243,19 +242,33 @@ function addRouteFiles(string $work): void {
     file_put_contents($work.'/upload.png', $png);
 }
 
-# Start the built-in server with the route router on a free port and wait until it answers
-# OPcache revalidates on every request: the probe rewrites the scratch configuration between requests, and a file cached for two seconds more would serve the old values
+# Start the route server with OPcache, up to three times; a numeric name ParaTest may leave in the environment is dropped, as Windows refuses a process with it
 function addRouteServer(string $work, int $port): mixed {
-    $env = getenv() + ['SLAED_ROUTE_ROOT' => $work];
+    $env = array_filter(getenv(), is_string(...), ARRAY_FILTER_USE_KEY) + ['SLAED_ROUTE_ROOT' => $work];
     $log = ['file', $work.'/server.log', 'a'];
-    $cmd = [PHP_BINARY, '-d', 'opcache.revalidate_freq=0', '-S', '127.0.0.1:'.$port, '-t', PUBLIC_DIR, BASE_DIR.'/tests/Support/route_web.php'];
-    $proc = proc_open($cmd, [1 => $log, 2 => $log], $pipes, BASE_DIR, $env);
-    set_error_handler(static fn(): bool => true);
-    for ($i = 0; $i < 50 && !($test = stream_socket_client('tcp://127.0.0.1:'.$port, $no, $err, 1)); $i++) usleep(100000);
-    restore_error_handler();
-    if (!$test) throw new RuntimeException('The route server did not start');
-    fclose($test);
-    return $proc;
+    $load = extension_loaded('Zend OPcache') ? [] : ['-d', 'zend_extension=opcache'];
+    foreach (['enable_cli=1', 'file_cache=', 'cache_id=slaed'.$port, 'revalidate_freq=0', 'validate_timestamps=1'] as $one) array_push($load, '-d', 'opcache.'.$one);
+    $cmd = [PHP_BINARY, ...$load, '-S', '127.0.0.1:'.$port, '-t', PUBLIC_DIR, BASE_DIR.'/tests/Support/route_web.php'];
+    for ($run = 0; $run < 3; $run++) {
+        $test = false;
+        $stat = ['running' => false, 'exitcode' => -1];
+        set_error_handler(static fn(int $no, string $text): bool => (bool)file_put_contents($work.'/server.log', $text."\n", FILE_APPEND));
+        $proc = proc_open($cmd, [1 => $log, 2 => $log], $pipes, BASE_DIR, $env);
+        set_error_handler(static fn(): bool => true);
+        for ($i = 0; $i < 15 && $proc && !$test && ($stat = proc_get_status($proc))['running']; $i++) {
+            $test = stream_socket_client('tcp://127.0.0.1:'.$port, $no, $err, 1);
+            if (!$test) usleep(100000);
+        }
+        restore_error_handler();
+        restore_error_handler();
+        if ($test) {
+            fclose($test);
+            return $proc;
+        }
+        if ($stat['running']) proc_terminate($proc);
+        $proc ? proc_close($proc) : sleep(1);
+    }
+    throw new RuntimeException('The route server did not start, exit code '.$stat['exitcode'].': '.substr((string)file_get_contents($work.'/server.log'), -500));
 }
 
 # One free local port
@@ -423,8 +436,7 @@ function getRouteAttach(): array {
     ];
 }
 
-# The structured resources: an image shown without counting, a download counted before a whole body or a range from zero only, an external visit counted before its redirect
-# An external image address is shown by its page itself, with no redirect at all
+# An external image address is shown by its page itself, with no redirect at all, unlike a download or a visit
 function getRouteAssets(PDO $pdo): array {
     $img = getRouteReply('', 'GET', 'index.php?name=news&op=asset&id=1');
     $out = ['image' => [$img['code'], $img['head']['content-type'] ?? '', getRouteHits($pdo, 1)]];
@@ -567,9 +579,7 @@ function getRouteAdmin(PDO $pdo): array {
     return $out;
 }
 
-# The type screens of the manager: create, export, import under a new name, the limits and the deletion; switching a type off closes its public list
-# A limit save that cannot write its source answers 500, and one refused by an unfinished operation of the journal answers 409; neither changes the stored limits
-# The source is made unwritable by a directory in the place of its temporary file, and the one warning that failure is expected to leave is taken out of the PHP log
+# A directory in place of the temporary file makes the config unwritable, and the one warning expected from it leaves the PHP log
 function getRouteTypes(PDO $pdo, string $work): array {
     $has = fn(string $name): int => (int)$pdo->query('SELECT COUNT(*) FROM '.RPREF.'_node_types WHERE name = '.$pdo->quote($name))->fetchColumn();
     $form = getRouteReply('boss', 'GET', 'admin.php?name=node&op=type');
@@ -632,8 +642,7 @@ function getRouteTypes(PDO $pdo, string $work): array {
     return $out;
 }
 
-# The data contract of the view preparer on the materials of the probe, read in a child process that boots the core on the scratch configuration and database
-# Every mode answers exactly the keys of docs/NODE.md (NodeView keys); a target answers them empty; the resources carry no source, report or reporter; foreign pairs are refused
+# The view preparer runs in a child on the scratch configuration and its data has to match docs/NODE.md, leaking no source or reporter
 function getRouteViewData(): array {
     global $db, $prs, $fld;
     $keys = ['id', 'type', 'mode', 'href', 'title', 'intro', 'intro_html', 'body_html', 'author', 'ahref', 'ctitle', 'chref', 'date', 'date_iso', 'mtime_iso', 'views', 'comnum',
@@ -714,8 +723,7 @@ function getRouteCall(Closure $work): array {
     }
 }
 
-# The class NodeSupport asked directly with explicit contexts: the configuration it accepts, the maps it checks, the scope of each reader, the closed actions
-# It also reports the refusals of its commands and a write of the core that its hooks take back as a whole
+# NodeSupport is asked directly with explicit contexts, including a write of the core that its hooks take back as a whole
 function getRouteExtData(): array {
     global $db, $conf, $fld, $pnt;
     $root = new NodeContext(0, [], 1, [], true, true, '127.0.0.1', '');
@@ -766,8 +774,7 @@ function getRouteExtData(): array {
     return $out;
 }
 
-# The comments of Node and the private requests of support over real HTTP: the guest refusal, the requests of two owners and their notices
-# The replies of the owner and the staff move the waiting side and the counter; every reader keeps privacy, the owner closes and reopens, operators get a card and a queue
+# Private support requests over real HTTP, where every reader has to keep the privacy of the two owners
 function getRouteSupport(PDO $pdo): array {
     global $rwork;
     $pre = RPREF.'_';
@@ -957,8 +964,7 @@ function addRouteSyncTypes(PDO $pdo, string $work): void {
     setRouteFile($work.'/config/scheduler.php', $data);
 }
 
-# One source row of the probe as whole numbers and texts; the due time is measured from the last check (gap) and from the last change of the material (lag)
-# Both are written by the clock of the site, because the session of the probe may run in another time zone than the connection of the site
+# Due times are measured by the clock of the site, because the session of the probe may run in another time zone than the site's
 function getRouteSource(PDO $pdo, int $nid): array {
     $sql = 'SELECT s.url, s.refresh, s.etag, s.modified, s.fails, s.error, s.checked IS NOT NULL AS seen, s.synced IS NOT NULL AS done, s.due IS NULL AS never,'
         .' TIMESTAMPDIFF(SECOND, s.checked, s.due) AS gap, TIMESTAMPDIFF(SECOND, n.updated, s.due) AS lag FROM '.RPREF.'_node_sync AS s'
@@ -970,9 +976,7 @@ function getRouteSource(PDO $pdo, int $nid): array {
     return $row;
 }
 
-# The external materials over real HTTP: the administrative form takes a source instead of a body, a new period keeps the validators and a new address drops them
-# The manual check refuses what it must and keeps the text on a failure, the public page never shows the source, the scheduler carries and runs nodesync with its limit
-# The child mode syncext then drives NodeSync with a scripted transport, and the page cache has to drop the old text of a material once the child changed it
+# External materials over real HTTP, then NodeSync with a scripted transport, after which the page cache has to drop the old text
 function getRouteSync(PDO $pdo, string $work): array {
     $pre = RPREF.'_';
     $code = fn(string $who, string $path, string $method = 'GET'): int => getRouteReply($who, $method, $path)['code'];
@@ -1072,8 +1076,7 @@ function getRouteSync(PDO $pdo, string $work): array {
     return $out;
 }
 
-# NodeSync asked directly in a child process with explicit contexts and a scripted transport of Feed: the input it accepts, what each reader gets, the background queue
-# The results of a fetch are new text, 304, the same text, an error, a concurrent change of either side and a text the column cannot hold
+# NodeSync asked directly in a child with explicit contexts and a scripted Feed transport, so every fetch result can be forced
 function getRouteSyncData(): array {
     global $db, $conf, $fld, $pnt;
     require_once BASE_DIR.'/core/classes/node/ext/load.php';
@@ -1203,8 +1206,7 @@ function getRouteHold(string $work): array {
         'index.php?name=news')['code'], $early];
 }
 
-# The integrations on two types: news rates, keeps favorites, links a poll, marks home materials and feeds search, RSS, sitemap and blocks
-# The type docs feeds search, sitemap and blocks without RSS, rating or favorites; a poll, a home mark and three instances of the file block node.php are seeded
+# News takes every integration while docs stays without RSS, rating and favorites, so both sides of each integration are measured
 function addRouteIntegTypes(PDO $pdo, string $work): void {
     $pre = RPREF.'_';
     $data = require $work.'/config/node.php';
@@ -1372,9 +1374,7 @@ function getRouteInteg(PDO $pdo, string $work): array {
     return $out;
 }
 
-# The sitemap of the child: the generator runs against the files of the tree, so the maps and robots.txt of the stand are kept byte for byte and put back afterwards
-# Two warm runs, at the configured limits.syncbatch and at 100, answer how many statements more the smaller cursor batches of Node cost
-# A multilingual map lists a category of the site language and leaves out one of another language, which a visitor without a language cookie gets as not found
+# The sitemap generator writes into the tree itself, so the maps and robots.txt of the stand are kept byte for byte and restored
 function getRouteIntegData(): array {
     global $db, $conf;
     $keep = [];
@@ -1433,8 +1433,7 @@ function getRouteIntegData(): array {
     }
 }
 
-# The seed of the guards on top of the integrations: the marks of the data update with its step marks, a select field of accounts, a favorite worth points and a limit of two
-# It adds a hostile Node title, a script in an intro, three forum topics on a shelf of the site language, the poll screen for docsman and forum shelves of two languages
+# Seeds hostile values such as a script in an intro on top of the integration rows for the guard checks
 function addRouteGuardRows(PDO $pdo, string $work): void {
     $pre = RPREF.'_';
     $steps = (is_file($work.'/config/update.php') ? require $work.'/config/update.php' : [])['update']['steps'] ?? [];
@@ -1586,9 +1585,7 @@ function getRouteGuard(PDO $pdo, string $work): array {
     return $out;
 }
 
-# The integrity over real HTTP: a manual point correction applies once per form and is checked before the profile is written
-# A block save that fails in its last statement takes its parameter back
-# The main administrator annuls votes of a disabled material, a type without rating and a disabled type
+# A failed write must leave nothing half done, as a block save failing in its last statement takes its parameter back
 function getRouteIntact(PDO $pdo, string $work): array {
     $pre = RPREF.'_';
     $out = [];
@@ -1703,8 +1700,7 @@ function getRouteIntact(PDO $pdo, string $work): array {
     return $out;
 }
 
-# The service side in a child that boots the core, where only a main administrator reaches the category screen: a moderator of docs creates a category of docs
-# The moderator is refused one of news without a row, and an administrator context without the right of polls is refused a poll before any statement
+# The service side runs in a child that boots the core, because over HTTP only a main administrator reaches the category screen
 function getRouteGuardData(): array {
     global $db, $fld;
     $ctx = fn(array $mods): NodeContext => new NodeContext(0, [], 4, $mods, false, false, '127.0.0.1', '');
@@ -1721,9 +1717,7 @@ function getRouteGuardData(): array {
     return $out;
 }
 
-# The public form on the integration types: news open to guests under review, an inactive and a link role beside its two, the write window of one minute
-# News gets a rule without guest upload and with two files a request, the materials of the stand older than the window, and a published title with an ampersand
-# For the categories and links of the form news gets the tree, a scheduled material 107, a members-only category Secret, a category Lobby for every writer and a shown Open
+# Opens news to guest submission under limits and seeds categories with different rights for the checks of the public form
 function addRouteSecureTypes(PDO $pdo, string $work): void {
     $pre = RPREF.'_';
     $data = require $work.'/config/node.php';
@@ -1767,8 +1761,7 @@ function getRouteAltcha(string $who): string {
     return '';
 }
 
-# The public form: the upload right, the role and request limits of a file, the write window, the captcha of a guest, the closed category and search
-# Then come the categories the form offers, related and parent links to materials the writer may not read, the escaped title of the pending notice, the profile import
+# The public form must not offer or link anything the writer may not read, and it holds the upload, write window and captcha limits
 function getRouteSecure(PDO $pdo, string $work): array {
     $pre = RPREF.'_';
     $count = fn(string $table): int => (int)$pdo->query('SELECT COUNT(*) FROM '.$pre.$table)->fetchColumn();
@@ -1852,8 +1845,7 @@ function getRouteSecure(PDO $pdo, string $work): array {
     return $out;
 }
 
-# The document tree: docs gets the tree and related links, two branches under Guide, a pending root Hidden with the published child Orphan
-# The plain root Doc one of the shared rows stands beside them, with one related link of Config, so the view reads its related cards as well
+# A pending root with a published child is seeded on purpose, so a hidden parent can be told apart from a missing one
 function addRouteTreeTypes(PDO $pdo, string $work): void {
     $pre = RPREF.'_';
     $data = require $work.'/config/node.php';
@@ -1888,9 +1880,7 @@ function getRouteTreeNav(string $html): array {
     ];
 }
 
-# The document tree over real requests: the branch, the trail and the neighbours of the reading order, a pending parent that stays hidden
-# It also reads the pending root itself for the moderator of docs, a type without the tree and one escaping of a title
-# The child treeext counts the statements before and after the type outgrows one batch of getNodeTree()
+# The tree is read with a type outgrowing one batch of getNodeTree(), where the statement count is compared before and after
 function getRouteTree(PDO $pdo): array {
     global $rwork;
     $page = fn(string $who, int $id): array => getRouteReply($who, 'GET', 'index.php?name=docs&op=view&id='.$id);
@@ -1938,8 +1928,7 @@ function getRouteTreeData(): array {
     return ['view' => $view, 'tree' => $db->qnum - $num, 'items' => array_column($data['items'] ?? [], 'title'), 'next' => $data['next_title'] ?? ''];
 }
 
-# The display modes: news on article, docs on docs, and three more types - faq, files with a cover and a download role, media with a poster
-# Media also has a player source, a gallery and the field year; two materials each, one media material with a poster and one with a gallery image only
+# Gives each display mode a type, with one media material that has only a gallery image and no poster
 function addRouteModeTypes(PDO $pdo, string $work): void {
     $pre = RPREF.'_';
     $data = require $work.'/config/node.php';
@@ -2017,8 +2006,7 @@ function getRouteModeOrder(string $html, array $marks): array {
     return array_keys($pos);
 }
 
-# The display modes over real requests: every list and one view of each type, read back by the classes of its mode; article keeps the base set beside the head, part and foot
-# The related cards of a media material come in the grid of its mode as well
+# Each list and view is read back by the classes of its mode, and article keeps the base set beside its head, part and foot
 function getRouteModes(PDO $pdo): array {
     $pdo->exec('INSERT INTO '.RPREF.'_node_relations (nid, rid, type, sort) VALUES (701, 702, \'related\', 0)');
     $get = fn(string $path): array => getRouteReply('', 'GET', $path);
@@ -2046,8 +2034,7 @@ function getRouteModes(PDO $pdo): array {
     return $out;
 }
 
-# The views of a list over real requests: the switch offers the views of the type, and a POST with its own token sets the view of the visitor and returns to the list
-# A view the type does not offer, the token of another form and a cookie outside the views leave the view as it was or the first one; a type of one view draws no switch
+# A view the type does not offer or the token of another form must not change the view of the visitor
 function getRouteLooks(): array {
     $get = fn(string $path, string $who = 'looker', array $head = []): array => getRouteReply($who, 'GET', $path, [], $head);
     $read = fn(string $html): array => [preg_match_all('#name="view" value="([a-z]+)"#', $html, $all) ? $all[1] : [],
@@ -2070,8 +2057,7 @@ function getRouteLooks(): array {
     return $out;
 }
 
-# The live list over real requests: an htmx request gets the part alone headed by the title of the list, a plain one the whole page, and both vary by that header
-# The part is the history element of its swaps with its boosted regions; "Show more" links the next page, and the last page has none
+# An htmx request gets the list part alone and a plain one the whole page, so both answers vary by that header
 function getRouteLive(): array {
     $get = fn(string $path, array $head = []): array => getRouteReply('', 'GET', $path, [], $head);
     $title = fn(string $html): string => preg_match('#<title>(.*?)</title>#s', $html, $hit) ? $hit[1] : '';
@@ -2089,8 +2075,7 @@ function getRouteLive(): array {
         'marks' => [str_contains($first, 'hx-history-elt hx-history="false"'), substr_count($first, 'hx-boost="true"')],
     ];
 }
-# The types of the routes and feeds: docs sorted by title without the publication sort, in a feed and a block of its own, news in a feed with an attachment in an introduction
-# News also has a material in a category named by a language constant, and the site has a slogan the start page must show
+# Seeds a category named by a language constant and a slogan, which the feeds and the start page have to resolve
 function addRouteSeoTypes(PDO $pdo, string $work): void {
     $pre = RPREF.'_';
     $data = require $work.'/config/node.php';
@@ -2112,10 +2097,7 @@ function addRouteSeoTypes(PDO $pdo, string $work): void {
         .' (61, \'\', \'Stale seo block\', \'\', \'\', \'c\', 2, 1, 0, 0, \'\', \'node.php\', 0, NULL, \'d\', \'rss\', \'{"type":["off"],"mode":"last","limit":2}\')');
 }
 
-# The canonical route answers: canonical addresses beside foreign parameters, the description of the start page, a category named by a constant in view and feed
-# Then the date order of the docs block and feed, a page past the end with the default sort, the feeds without rss and the alternate link, absolute description addresses
-# The channel head of news by category and reader, its tag answered 304 and a closed or unknown category refused
-# Last the whole correspondence of a support card with twenty root messages and a branch of six replies
+# Canonical addresses, descriptions, feeds and their 304 are checked against requests that carry foreign parameters
 function getRouteSeo(PDO $pdo, string $work): array {
     global $rport;
     $pre = RPREF.'_';
@@ -2210,9 +2192,7 @@ function getRouteSeo(PDO $pdo, string $work): array {
     return $out;
 }
 
-# The setup of the head run before the server starts: docs is the faq type of the header marquee, a guest may submit news, anna keeps one favorite
-# A mixed Node block of home materials on the feeds page has nothing to list, because no type has the home feature
-# News offers favorites and a feed, anna was last here on the second of January, and one news waits for its publication in 2030
+# Runs before the server starts and leaves a home block with nothing to list, because no type has the home feature
 function addRouteHeadTypes(PDO $pdo, string $work): void {
     $pre = RPREF.'_';
     $data = require $work.'/config/node.php';
@@ -2230,9 +2210,7 @@ function addRouteHeadTypes(PDO $pdo, string $work): void {
         .' VALUES (70, \'\', \'Empty head block\', \'\', \'\', \'c\', 1, 1, 0, 0, \'\', \'node.php\', 0, NULL, \'d\', \'rss\', \'{"type":[],"mode":"home","limit":5}\')');
 }
 
-# The route answers of notices and the page cache: a page past the reader bound, the notice after a submission once and the list cached after it, the notice after a report once
-# The header marquee shows the latest faq material, a closed category stays out of the banner and the breadcrumb, and the start page keeps its canonical address
-# Letters keep the category, an empty block is left out, and the favorites are read without a token in their address
+# Notices must not stay in the page cache, and favorites are read without a token in their address
 function getRouteHead(): array {
     global $rport;
     $site = 'http://127.0.0.1:'.$rport;
@@ -2279,8 +2257,7 @@ function getRouteHead(): array {
     return $out;
 }
 
-# The header of a Node list read back from its markup in the order of its controls: the sorts, the direction, the personal filters, the reset, the feed, the form
-# The count is the digits of the count chip, the personal filters add their own numbers; the category tiles and the letters are read apart
+# Reads the list header back from its markup in the order of the controls, so a moved control shows up
 function getRouteHeadRead(string $html): array {
     if (!preg_match('#<header class="sl-node-head".*?</header>#s', $html, $hit)) return ['hrefs' => [], 'chips' => [], 'html' => '', 'count' => ''];
     $dom = new DOMDocument();
@@ -2298,9 +2275,7 @@ function getRouteHeadRead(string $html): array {
     return ['hrefs' => $hrefs, 'chips' => [implode(' ', preg_split('/\D+/', $count, -1, PREG_SPLIT_NO_EMPTY)), ...$list($sort.'[2]/a/b')], 'html' => $hit[0], 'count' => $count];
 }
 
-# The header of the news list: the sorts, the direction, the reset and the feed of a guest, the personal links of anna and the filters each link keeps
-# Then the counts of the header by reader and the one cache file of the type: its entries, its moment of the next publication and its drop by a write
-# The previous visit of anna stays the one her session found, though her first answer moves the column; a guest's personal filter narrows nothing
+# The previous visit of anna stays the one her session found, though her first answer moves the column
 function getRouteHeadBar(PDO $pdo, string $work): array {
     $get = fn(string $path, string $who = ''): array => getRouteReply($who, 'GET', $path);
     $bar = fn(string $html): string => html_entity_decode(getRouteHeadRead($html)['html']);
@@ -2380,8 +2355,7 @@ function getRouteSeoData(): array {
     return ['feeds' => array_keys(getRssFeeds())];
 }
 
-# The quick edit of one comment of anna on an open material, driven over the two routes as anna, boris and the main administrator with the page token of each
-# Every exchange reports its status, and every save what the row holds after it, so the order under the lock is measured rather than claimed
+# Each save reports what the row holds afterwards, so the order under the lock is measured rather than claimed
 function getRouteQuick(PDO $pdo, string $work): array {
     $pre = RPREF.'_';
     $when = (new DateTime('now', new DateTimeZone((require $work.'/config/global.php')['gtime'])))->format('Y-m-d H:i:s');
@@ -2447,8 +2421,7 @@ function getRouteQuick(PDO $pdo, string $work): array {
     return $out;
 }
 
-# The quick edit of the published material 101 of anna: her own entry on the page, a save that sends it back to moderation with its note, the repeat and the conflict
-# Then the moderator in the dial before the editor, a stranger, a field the kind does not carry, and the list whose cards offer no quick edit
+# A quick edit of a published material sends it back to moderation, and the list cards offer no quick edit
 function getRouteQuickNode(PDO $pdo, string $when, Closure $head): array {
     $pre = RPREF.'_';
     $pdo->prepare('UPDATE '.$pre.'nodes SET created = ? WHERE id = 101')->execute([$when]);
@@ -2627,8 +2600,7 @@ function getRouteForum(PDO $pdo, string $work): array {
     return $out;
 }
 
-# The pace of the forum over real requests: a second reply inside the interval is refused with its text kept, an edit never waits, and a topic mails its author once an hour
-# Each answer is the status, the replies of the topic and the letters to its author so far; the third reply is sent with the interval off
+# The forum interval refuses a fast reply with its text kept, never an edit, and a topic mails its author once an hour
 function getRoutePace(PDO $pdo, string $work): array {
     $pre = RPREF.'_';
     $conf = require $work.'/config/forum.php';
@@ -2654,9 +2626,7 @@ function getRoutePace(PDO $pdo, string $work): array {
     return $out;
 }
 
-# A moderator by the right of a category, anna of the group club: the held topic, a reply in a topic open only for reading, and the letter that waits for the approval
-# Runs after getRoutePace(), which leaves the letters on and the interval off; clara is a member whose posts are held for review
-# The search, the block of recent topics, a vote and a favorite ask the same right outside the pages of the forum
+# Needs getRoutePace() to run first, which leaves the letters on and the reply interval off
 function getRouteGroupMod(PDO $pdo): array {
     $pre = RPREF.'_';
     $pdo->exec('INSERT INTO '.$pre.'categories (id, modul, title, intro, pview, pread, ppost, preply, pedit, pdelete, pmod, lang) VALUES'
@@ -2759,8 +2729,7 @@ function getRouteProfile(PDO $pdo): array {
     return $out;
 }
 
-# A refused save of the public form and of the panel takes back the file it stored, a preview keeps it for the save that follows, a saved replacement removes the old file
-# An avatar leaves when its member uploads another, takes a preset or is deleted; a picture another member carries, a legacy name and the preset itself stay
+# A refused save takes back its stored file, while a preview keeps it and a picture another member carries stays
 function getRouteLeave(PDO $pdo, string $work): array {
     $pre = RPREF.'_';
     $conf = require $work.'/config/fields.php';
@@ -3536,9 +3505,7 @@ function getRouteNumbers(string $html, string $op): array {
     return [];
 }
 
-# The feed page over real requests: a guest reads the feeds of the settings alone, a member a typed address too, and nobody without the token of the form
-# The cabinet of a member reads a feed the same way: by a post with the token of its form, never by an address of a link
-# Each number is the count of outcomes kept so far; the hosts lie under .invalid, so a fetch that was let through keeps its refusal and one that was stopped keeps nothing
+# The hosts lie under .invalid, so a fetch that was let through keeps its refusal and one that was stopped keeps nothing
 function getRouteFeeds(string $work): array {
     $data = require $work.'/config/rss.php';
     $data['rss'] = array_replace($data['rss'], ['use' => '1', 'rss' => 'Listed|https://feed.example.invalid/listed.xml|1||']);
@@ -3796,8 +3763,7 @@ function addRouteAddressConf(PDO $pdo, string $work): void {
     if (is_file($work.'/config/local.php')) unlink($work.'/config/local.php');
 }
 
-# The writers of the registry of addresses over real requests: each gives, moves and marks gone the paths of its entity inside its own transaction
-# A trigger then refuses every path with a word starting fail, and each writer must leave neither its entity nor a route row behind; the refusals it logs are counted apart
+# A trigger refuses every path word starting fail, and a failed writer must leave neither its entity nor a route row behind
 function getRouteWriters(PDO $pdo, string $work): array {
     $pre = RPREF.'_';
     $one = fn(string $sql): mixed => $pdo->query($sql)->fetchColumn();
@@ -3968,8 +3934,7 @@ function getRouteWriters(PDO $pdo, string $work): array {
     return $out;
 }
 
-# The registry of the parse run, written by hand: every type, a material with a current and a former path, a category, a section, a topic, a profile and a poll
-# Gone are one material of news and the deleted type recipes with a material of its own; the forum of the address run holds the section and the topic
+# The registry is written by hand, with a gone material and a deleted type, so the resolution of dead paths is measured too
 function addRouteParseConf(PDO $pdo, string $work): void {
     $pre = RPREF.'_';
     addRouteAddressConf($pdo, $work);
@@ -3984,8 +3949,7 @@ function addRouteParseConf(PDO $pdo, string $work): void {
     foreach ($rows as $row) $st->execute($row);
 }
 
-# The resolution of a path over real requests: the status, the title and the canonical address, which the core builds from getVar('get', ...) of the route keys
-# The pages of the decided address table, every row of the grammar, the cut of a path no address can have, and the keys of a path over the same keys of the query
+# The canonical address is built from the route keys of the path, which win over the same keys of the query
 function getRouteParse(): array {
     global $rport;
     $site = 'http://127.0.0.1:'.$rport.'/';
@@ -4168,8 +4132,7 @@ function getRouteGate(PDO $pdo, string $work): array {
     return $out;
 }
 
-# The modules of the router run, in modules/ for the run only: apiprobe declares every case, apibroken a key action without scope, apiidle stays inactive
-# No configuration but the scratch one names them, so the stand never routes to them, and they are removed when the probe ends, whatever it ended with
+# The probe modules exist in modules/ only for the run and are removed however it ends, so the stand never routes to them
 function addRouteApiConf(string $work): void {
     $mods = ['apiprobe', 'apibroken', 'apiidle'];
     register_shutdown_function(static function () use ($mods): void {
@@ -4305,9 +4268,7 @@ function getRouteApi(string $work): array {
     return $out;
 }
 
-# The master run: the real module master, active in the scratch configuration only, its tables in the disposable database, its folder in the scratch update root
-# Its inbox/ holds releases and notes signed with the test keys of tests/Fixtures/update, the factory keys of the run by UPDATE_KEYS
-# Among them a forged archive, a recovery signature and an expired manifest
+# The inbox holds releases signed with the test keys of tests/Fixtures/update, among them a forged archive and an expired manifest
 function addRouteMasterConf(PDO $pdo, string $work): void {
     $sql = getSqlbatch((string)file_get_contents(BASE_DIR.'/modules/master/sql/table.sql'));
     if ($sql['error'] !== '') throw new RuntimeException('modules/master/sql/table.sql does not split');
@@ -4515,8 +4476,7 @@ function addRouteMasterRows(PDO $pdo): void {
     $pdo->exec('INSERT INTO '.$pre.'stat (day, chan, ver, php, db, sites) VALUES (CURDATE() - INTERVAL 400 DAY, \'stable\', \'8.0.0\', \'8.4\', \'mariadb 10.11\', 1)');
 }
 
-# The child masterext: the two jobs through the scheduler adapter of the core, run twice, and the adapter without the module; then what they left
-# Last the owner returns the paused release: the failures before the return no longer pause it, the ones after it do
+# The jobs run twice, and after the owner returns a paused release only the later failures may pause it again
 function getRouteMasterData(): array {
     global $conf, $db;
     $out = ['clean' => addSchedulerSystemJob('masterclean'), 'watch' => addSchedulerSystemJob('masterwatch'), 'again' => addSchedulerSystemJob('masterwatch')];
@@ -5226,8 +5186,7 @@ function getRouteSpots(string $html, array $titles): array {
     return $out;
 }
 
-# The events over real HTTP: the forms of the panel and of a member write the start, the end and the place, a refused input stores nothing and names its field
-# The list shows the upcoming events nearest first and the archive the past ones newest first, with no sort of its own, and a past event keeps its page
+# Upcoming events list nearest first and the archive newest first, with no sort of their own, and a past event keeps its page
 function getRouteEvent(PDO $pdo): array {
     $pre = RPREF.'_';
     $count = fn(): int => (int)$pdo->query('SELECT COUNT(*) FROM '.$pre.'nodes WHERE tid = 7')->fetchColumn();
@@ -5335,6 +5294,59 @@ function getRouteEventData(): array {
     return $out;
 }
 
+# The site of the sweep: every module on and open to all, the changelog read from the local repository, one poll, and every file of blocks/ as a block of every page
+function addRouteSweepConf(PDO $pdo, string $work): void {
+    $data = require $work.'/config/modules.php';
+    foreach ($data['modules'] as $name => $row) $data['modules'][$name] = array_replace($row, ['active' => '1', 'view' => '0', 'group' => '0']);
+    setRouteFile($work.'/config/modules.php', $data);
+    $data = require $work.'/config/changelog.php';
+    $data['changelog'] = array_replace($data['changelog'], ['source' => 'local', 'ghowner' => '', 'ghrepo' => '', 'ghtoken' => '']);
+    setRouteFile($work.'/config/changelog.php', $data);
+    $pdo->exec('INSERT INTO '.RPREF.'_voting (id, modul, title, body, answer, time, enddate, status) VALUES'
+        .' (1, \'\', \'Sweep poll\', \'One|Two\', \'0|0\', NOW() - INTERVAL 1 DAY, NOW() + INTERVAL 30 DAY, 1)');
+    $pdo->exec('DELETE FROM '.RPREF.'_blocks');
+    $st = $pdo->prepare('INSERT INTO '.RPREF.'_blocks (id, bkey, title, content, url, bpos, weight, status, refresh, time, lang, bfile, view, action, which, param)'
+        .' VALUES (?, \'\', ?, \'\', \'\', ?, ?, 1, 0, 0, \'\', ?, 0, \'d\', \'all\', \'\')');
+    foreach (glob(BASE_DIR.'/blocks/*.php') ?: [] as $num => $file) {
+        $name = basename($file, '.php');
+        $st->execute([$num + 1, 'Sweep '.$name, str_starts_with($name, 'center') ? 'c' : 'r', $num + 1, $name.'.php']);
+    }
+}
+
+# Every section of the panel by its reading operations, every module by its front page and the page with every block, each with its status and the first error line it wrote
+function getRouteSweep(string $work): array {
+    $read = ['add', 'banlist', 'config', 'dead', 'edit', 'fileadd', 'filecode', 'fileedit', 'info', 'journal', 'live', 'logins', 'logview', 'mailconf', 'oauthkeys', 'oauthlist',
+        'passwd', 'points', 'queue', 'replace', 'reports', 'service', 'show', 'subadd', 'sysfiles', 'theme', 'toplist', 'tplconfig', 'types', 'votes'];
+    $out = ['panel' => [], 'site' => [], 'blocks' => [], 'bad' => []];
+    $ask = static function (string $who, string $path) use ($work, &$out): array {
+        $rep = getRouteReply($who, 'GET', $path);
+        foreach (['error_php.log', 'error_sql.log'] as $name) {
+            $file = $work.'/logs/'.$name;
+            if (!is_file($file)) continue;
+            $out['bad'][$who.' '.$path] = substr((string)file_get_contents($file), 0, 400);
+            unlink($file);
+        }
+        return $rep;
+    };
+    foreach (array_merge(glob(BASE_DIR.'/admin/modules/*.php') ?: [], glob(BASE_DIR.'/modules/*/admin/index.php') ?: []) as $file) {
+        $name = str_contains($file, '/admin/modules/') ? basename($file, '.php') : basename(dirname($file, 2));
+        preg_match_all('/^    case \'(\w+)\':/m', (string)strstr((string)file_get_contents($file), "\nswitch (\$op) {"), $hits);
+        foreach (['', ...array_intersect($hits[1], $read)] as $op) {
+            $rep = $ask('root', 'admin.php?name='.$name.(($op === '') ? '' : '&op='.$op));
+            $out['panel'][$name][$op] = [$rep['code'], str_contains($rep['body'], '</html>')];
+        }
+    }
+    foreach (glob(BASE_DIR.'/modules/*/index.php') ?: [] as $file) {
+        $name = basename(dirname($file));
+        foreach (['', 'anna'] as $who) $out['site'][$name][] = $ask($who, 'index.php?name='.$name)['code'];
+    }
+    foreach (['', 'anna', 'root'] as $who) {
+        $body = $ask($who, 'index.php?name=news')['body'];
+        foreach (glob(BASE_DIR.'/blocks/*.php') ?: [] as $one) $out['blocks'][basename($one, '.php')][] = str_contains($body, 'Sweep '.basename($one, '.php'));
+    }
+    return $out;
+}
+
 # The child favhold of the intact run holds the account of anna with one more favorite for two seconds, as a parallel request at the limit does before its commit
 if (($argv[2] ?? '') === 'favhold') {
     $hpdo = getRoutePdo((string)($argv[3] ?? ''));
@@ -5393,6 +5405,7 @@ try {
     if (($argv[2] ?? '') === 'page') addRoutePageConf($rpdo, $rwork);
     if (($argv[2] ?? '') === 'blocks') addRouteBlockConf($rpdo, $rwork);
     if (($argv[2] ?? '') === 'publish') addRoutePublishConf($rpdo, $rwork);
+    if (($argv[2] ?? '') === 'sweep') addRouteSweepConf($rpdo, $rwork);
     $rproc = addRouteServer($rwork, $rport);
     if (($argv[2] ?? '') === 'serve') {
         fwrite(STDERR, 'serving on '.$rport.' with '.$rbase."\n");
@@ -5451,6 +5464,8 @@ try {
         $report['runs']['page'] = getRoutePage($rwork);
     } elseif (($argv[2] ?? '') === 'blocks') {
         $report['runs']['blocks'] = getRouteBlocks($rpdo);
+    } elseif (($argv[2] ?? '') === 'sweep') {
+        $report['runs']['sweep'] = getRouteSweep($rwork);
     } elseif (($argv[2] ?? '') === 'home') {
         $report['runs']['home'] = getRouteHome($rwork);
     } elseif (($argv[2] ?? '') === 'ladder') {

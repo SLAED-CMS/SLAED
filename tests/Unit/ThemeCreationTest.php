@@ -21,10 +21,7 @@ namespace Tests\Unit {
         private static string $name = '';
         private static string $path = '';
 
-        # The etalon is copied under a name nothing else uses, and only the API block of its base.css is repainted
-        # The contract asks every audit count at zero, every etalon contrast held, the runtime file list met and every template compiling with no undefined token
-        # This is the static half; the rendering half is node tools/ui-shots.mjs --newtheme, which walks tools/ui-shots.json against a scratch theme of its own
-        # Both halves build and remove that theme through one lifecycle, tests/Support/theme_scratch.php, because a lifecycle spelled twice drifts into two
+        # A new theme is the etalon with only the API block of base.css repainted, built by the lifecycle that the visual walk shares
         public static function setUpBeforeClass(): void
         {
             self::$root = dirname(__DIR__, 2);
@@ -50,6 +47,7 @@ namespace Tests\Unit {
             return getTextModel($list, 'public/templates/'.self::$name.'/assets/css/base.css');
         }
 
+        # The copy must differ from the etalon only inside the API block, or it no longer proves that editing one block is enough
         #[Test]
         public function theCopyIsTheEtalonWithOneBlockRepainted(): void
         {
@@ -65,6 +63,7 @@ namespace Tests\Unit {
             $this->assertNotSame(substr($was, 0, strpos($was, $mark)), substr($now, 0, strpos($now, $mark)), 'the palette did not actually change, so this test proves nothing');
         }
 
+        # A new theme must start with no audit finding and no undefined token
         #[Test]
         public function everyAuditCountOfTheNewThemeIsAtZero(): void
         {
@@ -81,9 +80,7 @@ namespace Tests\Unit {
             $this->assertCount(0, $model['clash'], 'the copy declares one name twice, where the second silently wins');
         }
 
-        # Every pair the walk recorded for the etalon, re-measured after the same repaint the API block took
-        # The registry stores the colour it resolved rather than the name that gave it, so a repainted theme cannot be looked up in it
-        # The repaint is a function of a colour, so each recorded colour put through it tells whether the palette clears AA where these two colours really meet
+        # The registry keeps resolved colours, so each recorded pair is put through the same repaint and measured again
         #[Test]
         public function theRepaintHoldsEveryContrastTheEtalonHeld(): void
         {
@@ -122,6 +119,7 @@ namespace Tests\Unit {
             return [hexdec(substr($now, 0, 2)), hexdec(substr($now, 2, 2)), hexdec(substr($now, 4, 2))];
         }
 
+        # The runtime must accept the copy and refuse a missing theme, or its acceptance proves nothing
         #[Test]
         public function theRuntimeAcceptsTheNewThemeAsAPackage(): void
         {
@@ -162,13 +160,14 @@ namespace Tests\Unit {
             $cmd = escapeshellarg(PHP_BINARY).' '.escapeshellarg(dirname(__DIR__).'/Support/theme_probe.php').' assets '.escapeshellarg($work);
             foreach ($list as $one) $cmd .= ' '.escapeshellarg((string)$one);
             $out = (string)shell_exec($cmd.' 2>&1');
+            array_map(unlink(...), glob($work.'/logs/*') ?: []);
+            array_map(rmdir(...), array_filter([$work.'/logs', $work], is_dir(...)));
             $said = json_decode($out, true);
             $this->assertIsArray($said, 'the theme probe did not answer JSON: '.$out);
             return $said;
         }
 
-        # The skeleton is the union of two lists that are not the same list, so it is checked against both of them rather than against itself
-        # An entry nobody demands is one nobody dares delete, and a demand nobody listed is one a new theme discovers at runtime
+        # The skeleton is checked against both lists of demands, so it neither lists an unused file nor misses one found only at runtime
         #[Test]
         public function theSkeletonNamesExactlyWhatTheGatesDemand(): void
         {
@@ -199,6 +198,7 @@ namespace Tests\Unit {
             }
         }
 
+        # Every shipped theme must carry each file the skeleton requires of its kind
         #[Test]
         public function bothEtalonsCarryTheWholeSkeleton(): void
         {
@@ -214,6 +214,7 @@ namespace Tests\Unit {
             }
         }
 
+        # Every fragment and partial of the copy must compile and leave no placeholder unresolved
         #[Test]
         public function everyTemplateOfTheNewThemeCompiles(): void
         {
@@ -236,6 +237,7 @@ namespace Tests\Unit {
             $this->assertSame([], $bad, "a template of the copied theme does not compile:\n".implode("\n", $bad));
         }
 
+        # A custom property written inline by a template must be registered as data in the contract
         #[Test]
         public function everyTokenTheTemplatesWriteIsRegisteredAsData(): void
         {

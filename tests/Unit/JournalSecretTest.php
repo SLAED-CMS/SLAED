@@ -17,8 +17,7 @@ final class JournalSecretTest extends TestCase
 
     private static array $dirs = [];
 
-    # The probe tests/Support/journal_probe.php boots the real core with its configuration and LOGS_DIR in scratch and the request journal and both login reports on
-    # Run one probe scenario in a fresh process and memoize its report
+    # The probe keeps configuration and LOGS_DIR in scratch and switches the request journal and login reports on
     private function getProbe(string $mode): array
     {
         if (isset(self::$probe[$mode])) return self::$probe[$mode];

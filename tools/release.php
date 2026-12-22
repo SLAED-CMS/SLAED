@@ -103,8 +103,7 @@ function getConfigArray(string $text): array {
     return is_array($data) ? $data : [];
 }
 
-# A module the tag holds whose folder export-ignore keeps out of the archive loses its row in config/modules.php of the archive, so no site lists a module it lacks
-# The row is cut out of the generated text, and the result must return the same array without those keys, or the build stops
+# A module export-ignore keeps out of the archive loses its config/modules.php row, and a result differing in anything else stops the build
 function setArchiveModules(string $tag, string $file): array {
     $zip = new ZipArchive();
     if ($zip->open($file) !== true) setFailExit('git archive wrote no zip for '.$tag);

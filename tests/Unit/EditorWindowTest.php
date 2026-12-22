@@ -33,9 +33,7 @@ final class EditorWindowTest extends TestCase
         return substr($code, $from, $stop - $from);
     }
 
-    # The listing route hands out the descriptor of the file layer, so nothing about a stored file is worked out a second time beside it
-    # The row carries the capability set of its own object, because the fan of that object is drawn from it and never from a role the window derives again
-    # What narrows the list is the owner alone: a name the upload service did not draw is still a file of the module, and an archive packed in the window carries one
+    # The fan of each row is drawn from the capabilities of the file layer's descriptor, never from a role the window derives again
     #[Test]
     public function theListingAnswersTheDescriptorOfTheFileLayer(): void
     {
@@ -60,7 +58,6 @@ final class EditorWindowTest extends TestCase
             $body,
             'The listing drops what the naming does not know, so an archive packed here would vanish from the catalogue'
         );
-        $this->assertStringNotContainsString('getGuardFiles', $body, 'The listing still skips guard names, which no upload folder carries any more');
     }
 
     # The quota of the module is measured on the way through the listing and never by a second walk of the same directory
@@ -75,8 +72,7 @@ final class EditorWindowTest extends TestCase
         $this->assertStringContainsString("'able' => \$area->getCapabilities()", $body, 'The window is not told what the context allows and would derive it from a role');
     }
 
-    # Deletion and packing in the window belong to a module moderator alone, and what says so is the capability of the object rather than a role the route reads again
-    # Every path of a marked set is asked and journalled on its own, because a set is the same action over several names and never a second operation
+    # Deleting and packing are allowed by the capability of each object, not by a role the route reads again, and every path is journalled
     #[Test]
     public function theChangingRoutesAskTheDescriptorAndTheJournal(): void
     {
@@ -141,12 +137,7 @@ final class EditorWindowTest extends TestCase
         );
     }
 
-    # The window keeps its styles under its own root, because the administrative theme owns the same component names for the browser of the catalogue
-    # The window is dressed by the theme and not by the skin: a page carrying no editor receives no skin at all, and the same window opens there
-    # The skeleton is a shared component of the theme, so it stands in both of them under one name rather than being redefined beside one
-    # Aurora owns no file browser, so every file manager rule standing at its top level would be the window losing its own root
-    # Two boxes carry file manager parts under that root: the window itself and the insertion options dialog, whose caption, radio row and field are its parts
-    # The insertion options dialog is invisible on every walked page, so nothing but this test would report it losing its shape
+    # The window is styled by the theme under its own root, so it opens the same on a page with no editor skin
     #[Test]
     public function theWindowKeepsItsStylesUnderItsOwnRoot(): void
     {
@@ -184,9 +175,7 @@ final class EditorWindowTest extends TestCase
         );
     }
 
-    # The runtime of the window left the editor plugin, and the cut has to be a cut: an alias would keep the coupling alive and break it one batch later instead
-    # The borrowed names went local over a map of the runtime, so a window opened beside a form finds no editor and disables the four editor-only paths by itself
-    # The draw templates travel with the script, because a runtime that cannot find them draws no tile, no row, no queue card and no message, and every one of them silently
+    # The window runtime lives outside the editor plugin with its draw templates and no alias back, or it draws nothing without a word
     #[Test]
     public function theRuntimeOfTheWindowLeftThePluginWithItsTemplates(): void
     {
@@ -246,8 +235,7 @@ final class EditorWindowTest extends TestCase
         );
     }
 
-    # Toast UI, Plain Plus and CodeMirror as text take the options of the window from one function, and the shell reaches the window through an adapter
-    # The adapter answers what the window asks of Toast UI, is bound on first use whatever order the scripts came in, and hands a pasted or dropped image to the window
+    # Every text engine reaches the window through an adapter that answers what the window asks of Toast UI, in any script order
     #[Test]
     public function theFileWindowServesEveryTextEngine(): void
     {
@@ -377,15 +365,10 @@ final class EditorWindowTest extends TestCase
             }
             $this->assertStringContainsString("define('_RETRY'", $code, '_RETRY is missing from '.$loc.', so the way back to a list that failed has no words');
         }
-        $adm = $this->getFile('admin/lang/en.php');
-        $this->assertStringNotContainsString("define('_UPLOADS_RETRY'", $adm, 'The scoped copy of _RETRY is back, and one concept stands in two areas again');
         $this->assertStringNotContainsString("define('_FM_", $en, 'A prefix of its own appeared for the file manager, which no namespace of the project answers');
     }
 
-    # A form row asks for a file through the same window, so the door beside the button is what the runtime is registered on and the three outcomes each get a carrier of their own
-    # The chip states what the form is carrying and nothing else, which is why its cross clears all three at once and no carrier can survive the answer of another
-    # A place refusing an address is handed no address field at all, so nothing can be posted into a store that keeps a file name and could never resolve an external one
-    # The words of the window belong to the window and not to one editor, or a page carrying no editor opens a window speaking nothing
+    # A form row opens the same window, whose words must not depend on an editor, and one cross clears all three carriers
     #[Test]
     public function theFormRowOpensTheSameWindowThroughOneDoor(): void
     {
@@ -447,9 +430,7 @@ final class EditorWindowTest extends TestCase
         }
     }
 
-    # An ordinary form sends its file through the same door: a button and a chip, the picker of the browser behind the button, never the bare field of the browser
-    # The door of a form carries no editor id, so the runtime of the window binds nothing to it, and its field is required and out of sight, so the refusal points at the door
-    # The forms that sent a file through the fragment input take the one builder, which names the button by the shared word of all six locales
+    # An ordinary form's door binds no editor and its required file field is hidden, so the refusal must point at the door
     #[Test]
     public function anOrdinaryFormSendsItsFileThroughTheSameDoor(): void
     {

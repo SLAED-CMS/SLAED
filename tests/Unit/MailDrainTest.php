@@ -13,8 +13,7 @@ final class MailDrainTest extends TestCase
 
     private static array $probe = [];
 
-    # Run one scenario of tests/Support/mail_probe.php, which boots the real core in an isolated CLI process, and memoize its report for every test
-    # The probe drives the class against a disposable schema built from the live one, so the site queue stays untouched and the schema drops even on a crash
+    # One scenario of tests/Support/mail_probe.php per process on a disposable schema, so the site queue stays untouched
     private function getProbe(string $mode): array
     {
         if (isset(self::$probe[$mode])) return self::$probe[$mode];
@@ -144,8 +143,7 @@ final class MailDrainTest extends TestCase
         $this->assertSame([4, 1, 2, 'dsn', '5.7.1'], $this->getProbe('mailbounce')['camp']);
     }
 
-    # The bounce mailbox is read over POP3: a wrong password and a session broken mid-message count nothing and delete nothing, so the next run reads the same reports once
-    # A whole session reads every message, counts only the believable failure, deletes everything it read and commits the deletions with QUIT
+    # A broken POP3 session counts and deletes nothing, so the next run reads the same reports once
     #[Test]
     public function theBounceMailboxIsReadOnceAndEmptied(): void
     {
@@ -291,8 +289,7 @@ final class MailDrainTest extends TestCase
         $this->assertTrue($data['failold'], 'A failed row was pruned, and it is what the admin view exists to show');
     }
 
-    # A drain run delivers what it claimed and marks every row with what the relay answered
-    # Delivery runs against tests/Support/mail_relay.php, a loopback SMTP sink, so a message is verified as the relay received it
+    # Delivery goes to the loopback sink tests/Support/mail_relay.php, so a message is checked as the relay got it
     #[Test]
     public function theDrainDeliversWhatWasQueued(): void
     {

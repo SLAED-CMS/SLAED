@@ -5,7 +5,7 @@ namespace Tests\Unit;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-# The plan docs/UPLOAD-FILEINFO-PLAN-2026.md: the upload half of a PHP build without the Fileinfo extension
+# The upload half of a PHP build without the Fileinfo extension
 final class UploadFallbackTest extends TestCase
 {
     # The raw answer of each probe run, kept before any assertion so a failed probe is not started again by the next test
@@ -23,10 +23,7 @@ final class UploadFallbackTest extends TestCase
     # The only pairs whose bodies really are one and the same format, so a body of the one is a valid file of the other and may not be counted as a substitution
     private const ALIAS = ['jpg' => ['jpeg'], 'jpeg' => ['jpg'], 'ogg' => ['oga'], 'oga' => ['ogg'], 'opus' => ['ogg', 'oga']];
 
-    # The probe tests/Support/upload_probe.php drives the class through a subclass whose type reader is gone while GD, cURL, zlib and the archive extension stay
-    # The structural fallback is then the only thing left to judge a file by
-    # Every fixture is a real file of its format with the blocks, sizes and checksums its container defines; a bare opening signature is a rejection case
-    # Run one probe scenario in a fresh process and memoize its report
+    # The subclass has no type reader, so only the structural fallback judges a file and a bare signature must be refused
     private function getProbe(string $mode): array
     {
         if (isset(self::$probe[$mode])) return self::$probe[$mode];

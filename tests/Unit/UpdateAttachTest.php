@@ -56,9 +56,7 @@ final class UpdateAttachTest extends TestCase
         }
     }
 
-    # An image becomes the full-size form with its alignment and its alternative text as the title; a link around its thumb becomes the thumbnail form
-    # A link around another image keeps the image alone in full size, a link becomes an attachment titled by its label, a bare link or one labelled by its address titled title
-    # The Markdown image, link, linked thumb and autolink take the forms of [img] and [url], and the folders of the forum and the private messages convert like a module's
+    # A link around the thumb becomes the thumbnail form, while a link around another image keeps the image alone
     #[Test]
     public function everyFormOfTheOwnFolderBecomesAnAttachment(): void
     {
@@ -96,8 +94,7 @@ final class UpdateAttachTest extends TestCase
             'The parser does not read every converted attachment');
     }
 
-    # A missing file, a name outside the attachment grammar, a sub folder, another folder, another host and a link around markup stay exactly as they were
-    # An image inside a link to elsewhere stays, because an attachment is a link of its own, and code and raw blocks keep the examples they quote
+    # An image linked elsewhere stays, because an attachment is a link of its own, and code blocks keep their examples
     #[Test]
     public function anAddressThatCannotBeAnAttachmentStays(): void
     {
@@ -141,8 +138,7 @@ final class UpdateAttachTest extends TestCase
         $this->assertSame('<img src="./uploads/news/check.gif">', $this->getText('<img src="./uploads/news/check.gif">', 7), 'A source outside [usehtml] was rewritten');
     }
 
-    # An address into the 6.2 folder of another type points at the material that carries the name, its thumb at the thumb; a name no material carries keeps its address
-    # A quoted example, another host and an address that only ends in the folder path stay, and so does a name outside the attachment grammar; a forum file reaches its post
+    # An address into the 6.2 folder of another type points at the material that carries the file name
     #[Test]
     public function aFileOfAnotherOwnerLeavesThroughItsMaterial(): void
     {

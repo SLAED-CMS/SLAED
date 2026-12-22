@@ -124,7 +124,7 @@ function getLayoutView(array $lay): Layout {
     return new Layout($lay, (string)($conf['theme'] ?? ''), true, true);
 }
 
-# The pick of the screen: page:<n>, sec:<n>, part:<key>, menu:<key>, menu:<key>:<n> or blk:<id>; anything else is no pick
+# The pick of the screen: page:<n>, sec:<n>, part:<key>, menu:<key>, menu:<key>:<n>, blk:<id> or blk:n<id> of an unpublished block; anything else is no pick
 function getLayoutPick(): string {
     $sel = getVar('req', 'sel', 'raw', '');
     $mask = '/^(?:page:[1-9][0-9]{0,9}|sec:[1-9][0-9]{0,9}|part:[a-z][a-z0-9]{0,31}|menu:[a-z][a-z0-9]{0,31}(?::[1-9][0-9]{0,9})?|blk:n?[1-9][0-9]{0,9})$/D';

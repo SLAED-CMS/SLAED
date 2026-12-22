@@ -10,8 +10,7 @@ final class CommentTransportTest extends TestCase
 {
     private static array $src = [];
 
-    # Return the source of one function, from its signature to its closing brace at the given indentation
-    # These cases read the transport out of the handlers, the form and the shared script; stored rows are in CommentStateTest, the HTTP round in docs/TESTS.md
+    # These cases read the transport from the source; stored rows are in CommentStateTest and the HTTP round in docs/TESTS.md
     private function getSource(string $file, string $name, string $pad = ''): string
     {
         $key = $file.'::'.$name;
@@ -70,6 +69,7 @@ final class CommentTransportTest extends TestCase
         $this->assertStringNotContainsString('token=', $this->getFile('public/templates/aurora/fragments/quick-edit.html'), 'The quick editor still builds a token into its url');
     }
 
+    # The form keeps a plain action beside its request key and token
     #[Test]
     public function theFormCarriesItsKeyItsTokenAndAPlainAction(): void
     {

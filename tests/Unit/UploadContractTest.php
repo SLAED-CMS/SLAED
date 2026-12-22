@@ -5,7 +5,7 @@ namespace Tests\Unit;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-# Batches 3 and 4 of docs/UPLOAD-2026.md: the local and the remote half of the Upload class
+# The local and the remote half of the Upload class
 final class UploadContractTest extends TestCase
 {
     # The raw answer of each probe run, kept before any assertion so a failed probe is not started again by the next test
@@ -14,10 +14,7 @@ final class UploadContractTest extends TestCase
     private static array $probe = [];
     private const CANON = ['7z', 'avif', 'flac', 'gif', 'gz', 'jpeg', 'jpg', 'm4a', 'mp3', 'mp4', 'oga', 'ogg', 'opus', 'pdf', 'png', 'rar', 'tar', 'wav', 'webm', 'webp', 'zip'];
 
-    # The probe tests/Support/upload_probe.php boots the real core with writable directories in scratch, one scenario per process on a disposable upload root
-    # An HTTP upload, a controlled clock or a refusing filesystem go through the protected seams of the probe subclass; the type map meets the local libmagic build
-    # The remote scenarios answer the DNS and cURL seams from a scripted zone and reply chain, so every rejected range and redirect is reached without a socket
-    # Run one probe scenario in a fresh process and memoize its report
+    # One scenario of tests/Support/upload_probe.php per fresh process, where scripted DNS and cURL seams need no socket
     private function getProbe(string $mode): array
     {
         if (isset(self::$probe[$mode])) return self::$probe[$mode];
@@ -294,8 +291,7 @@ final class UploadContractTest extends TestCase
         $this->assertStringNotContainsString('getImageCanvas(', $body, 'The bounds check decodes an image it is about to scale, so the pixels are held twice');
     }
 
-    # The stored name grammar: the owner suffix, the sanitized base and a base that sanitizes to nothing
-    # The owner is a token and not a number: a guest owns their uploads by a session token, and a digit string stays valid so a file stored before the widening keeps resolving
+    # A digit string stays a valid owner, so a file stored under a member number keeps resolving
     #[Test]
     public function theStoredNameFollowsTheOwnerGrammar(): void
     {
@@ -496,11 +492,7 @@ final class UploadContractTest extends TestCase
         }
     }
 
-    # Every resolved address is validated before a connection, one non-public address anywhere in the answer refuses the host, and the alias chain is bounded
-    # A host the policy refused answers its own code, so an operator reading the log can tell a private target apart from a prefix this build does not know yet
-    # Refused are every IPv6 range the IANA registry marks as not globally reachable, each one a prefix an earlier revision of the block list let through
-    # Reserved space is refused by absence from the delegated prefixes: site-local, outside 2000::/3, the returned 6bone block and a gap between two registry entries
-    # A lookup that found nothing is not a refusal and keeps the generic code: an unknown host, an alias loop and a chain over the limit
+    # A refused host has its own code, so a log reader can tell a private target from an unknown prefix
     #[Test]
     public function onlyPubliclyRoutableAddressesAreConnectedTo(): void
     {
@@ -525,8 +517,7 @@ final class UploadContractTest extends TestCase
         }
     }
 
-    # The prefix list is maintained by hand between releases, so every member is held to the shape the policy can match at all
-    # A prefix that is not aligned to its own length silently covers a different block than the operator meant, and one outside 2000::/3 would widen the policy past global unicast
+    # The hand kept prefix list must stay aligned and inside 2000::/3, or it covers another block than meant
     #[Test]
     public function everyShippedPrefixIsAlignedGlobalUnicast(): void
     {

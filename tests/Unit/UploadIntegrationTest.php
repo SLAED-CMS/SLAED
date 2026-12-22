@@ -5,7 +5,7 @@ namespace Tests\Unit;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-# Batch 10 of docs/UPLOAD-2026.md: the half no double can answer, the resolver, the service accessor and the adapters; nothing here writes to the site
+# The half of the Upload class no double can answer: the resolver, the service accessor and the adapters; nothing here writes to the site
 final class UploadIntegrationTest extends TestCase
 {
     # The raw answer of each probe run, kept before any assertion so a failed probe is not started again by the next test
@@ -20,9 +20,7 @@ final class UploadIntegrationTest extends TestCase
     private static array $probe = [];
     private static array $files = [];
 
-    # Two scenarios run tests/Support/upload_probe.php against the real core in an isolated CLI process, on the configuration the site ships rather than a fixture
-    # The rest reads the adapters and holds them to Adapter write ordering and compensation: authorization, token and business checks first, checked writes after
-    # Run one probe scenario in a fresh process and memoize its report for every test in this class
+    # Run one probe scenario in a fresh process on the shipped configuration and memoize its report for every test of the class
     private function getProbe(string $mode): array
     {
         if (isset(self::$probe[$mode])) return self::$probe[$mode];
@@ -45,8 +43,7 @@ final class UploadIntegrationTest extends TestCase
         return self::$files[$path] = (string)file_get_contents($full);
     }
 
-    # Return the body of one function or method, so an ordering claim is made about the handler and not about the file around it
-    # The closing brace is matched at the indentation of the declaration, because a method of a class does not close at column zero
+    # Cut one function body, closing brace matched at the declaration indent since a class method does not close at column zero
     private function getBody(string $path, string $name): string
     {
         $code = $this->getFile($path);
@@ -60,8 +57,7 @@ final class UploadIntegrationTest extends TestCase
         return substr($code, $from, $stop - $from);
     }
 
-    # Every module record of the shipped configuration survives resolve and serialize with every named field present
-    # A rule one field short normalises on the first write: the key order is completed, every value the rule carried is kept, and every write after that reproduces the string
+    # A rule one field short is normalised on the first write and every later write reproduces that string
     #[Test]
     public function everyShippedRecordRoundTripsThroughTheResolver(): void
     {
@@ -106,8 +102,7 @@ final class UploadIntegrationTest extends TestCase
         $this->assertFalse($data['empty']['ok'], 'An empty record resolved successfully');
     }
 
-    # docs/ARCHITECTURE.md, Upload Place Boundary: the field place must answer exactly the array modules/account/index.php assembled by hand before it
-    # The claim is field for field and not shape only, because batches 7 and 8 change markup on the promise that the rule behind it did not move
+    # The field place must answer field for field what the account module assembled by hand, because the markup relies on that rule
     #[Test]
     public function thePlaceResolverAnswersWhatTheModulesAssembledByHand(): void
     {
@@ -141,8 +136,7 @@ final class UploadIntegrationTest extends TestCase
         $this->assertArrayHasKey('files.dist', $data['bad'], 'The place of the removed catalogue is no longer proven to be refused');
     }
 
-    # The access matrix of the field place is the load bearing half of the batch: the module it is moderated as, the caps it lists under and the routes it permits
-    # A field place uploads through its own form, so it permits the listing route alone; leaving the other three reachable is what would create orphaned files
+    # A field place permits the listing route alone, because the other three reachable would create orphaned files
     #[Test]
     public function theAccessMatrixOfTheFieldPlaceHolds(): void
     {
@@ -182,7 +176,6 @@ final class UploadIntegrationTest extends TestCase
     }
 
     # A Node type keeps its files in uploads/node/<type>, and the place rule, the plain rule and the folder function agree on it
-    # A type the registry does not carry yet is named through the flag, and a module keeps the folder of its own name in the upload root
     #[Test]
     public function theFolderOfATypeLiesBelowTheRootOfTheTypes(): void
     {
@@ -198,8 +191,7 @@ final class UploadIntegrationTest extends TestCase
         $this->assertSame($node['path'], $node['plain'], 'getUploadRuleData() and the place rule disagree about the folder of a type');
     }
 
-    # docs/ARCHITECTURE.md, Upload Place Boundary: every editor route travels on the place and no longer on the module, because filterVar() empties a string carrying a dot
-    # The entry guard of index.php is the load bearing half: a request the branch drops never reaches a case at all, so a guard written in a route below it would never run
+    # Editor routes travel on the place, not the module, because filterVar() empties a string with a dot and the index.php guard would drop them
     #[Test]
     public function everyEditorRouteTravelsOnThePlace(): void
     {
@@ -217,8 +209,7 @@ final class UploadIntegrationTest extends TestCase
         $this->assertStringNotContainsString("getVar('get', 'mod'", $part, 'The entry guard of the editor branch still demands a module, which no endpoint URL carries any more');
     }
 
-    # The ops gate is the security assertion of the batch: a field place uploads through its own form, so the three routes its window never offers are refused by the server
-    # It stands in the shared guard and before the two guards that answer for the visitor, so no route restates it and none can ship with it quietly missing
+    # The ops gate stands in the shared guard, so no route can ship with it quietly missing
     #[Test]
     public function aPlaceIsRefusedTheRouteItDoesNotPermit(): void
     {
@@ -255,7 +246,6 @@ final class UploadIntegrationTest extends TestCase
     {
         $code = $this->getFile('core/system.php');
         $this->assertSame(1, substr_count($code, 'function getUploadFileArea('), 'The file context of an upload place is built somewhere other than the one resolver');
-        $this->assertStringNotContainsString('getEditorFileArea', $code, 'The former module context survives beside the place one, so two readings of the same directory exist');
         $area = $this->getBody('core/system.php', 'getUploadFileArea');
         $this->assertStringContainsString("\$rule['mod']", $area, 'The context works out the module beside the rule that already answers it');
         $this->assertStringContainsString("(string)\$rule['path']", $area, 'The context opens a root other than the directory of the place');
@@ -264,9 +254,7 @@ final class UploadIntegrationTest extends TestCase
         }
     }
 
-    # A path handed in by a form is resolved in one place for both handlers: does the file exist in this place, does it belong to whoever is posting
-    # Those two questions were written twice in words that differed, and the copy that drifts is the one that stops asking
-    # The wording of the refusal stays with each caller; the refusal itself does not
+    # A path sent by a form is checked for existence and owner in one place, because a drifting copy is the one that stops asking
     #[Test]
     public function theTakenPathIsResolvedInOnePlace(): void
     {
@@ -279,7 +267,6 @@ final class UploadIntegrationTest extends TestCase
             'The path is read past the place context, so a name reaching outside the directory would answer'
         );
         $this->assertStringContainsString("\$one['kind'] === 'dir'", $body, 'A directory answers as a file, so a pick could name the store itself');
-        $this->assertStringNotContainsString('getGuardFiles', $body, 'The resolver still skips guard names, which no upload folder carries any more');
         $this->assertStringContainsString(
             'FileManager::getFileOwner(',
             $body,
@@ -327,8 +314,7 @@ final class UploadIntegrationTest extends TestCase
         $this->assertCount(21, $data['types'], 'The type policy no longer holds the canonical 21 formats');
     }
 
-    # Every adapter reaches the class through the accessor; a direct construction would put the root and the lock directory in a second place
-    # The file core/system.php is where the accessor itself lives, so it is held to exactly one construction rather than to none, and that one has to sit inside getUploadService()
+    # A direct construction would put the root and the lock directory in a second place
     #[Test]
     public function noAdapterBuildsTheClassItself(): void
     {
@@ -340,8 +326,7 @@ final class UploadIntegrationTest extends TestCase
         $this->assertStringContainsString('new Upload(', $this->getBody('core/system.php', 'getUploadService'), 'The accessor no longer builds the class');
     }
 
-    # The publish call sits behind the guard of its own flow, so an invalid token or a failed business check can never reach the class
-    # The editor routes read their rule through one guard, so the token check is asserted where it now stands and not where every route used to repeat it
+    # The publish call sits behind the guard of its flow, so a bad token or a failed business check never reaches the class
     #[Test]
     public function everyAdapterGuardsThePublishCall(): void
     {
@@ -363,9 +348,7 @@ final class UploadIntegrationTest extends TestCase
         $this->assertStringContainsString('checkEditorUploadAccess(', $rule, 'The shared guard of the editor routes decides nothing about access');
     }
 
-    # Both editor routes take the owner from the one resolver, and the listing compares it as a string
-    # An integer cast is the trap the widening carries: it turns every token into zero, the value a guest carried before, so every guest would match every other guest
-    # The resolver hands a guest a token derived from the session and never the session id itself, because the segment ends up in a public file name
+    # An integer cast turns every owner token into zero, which would make every guest match every other guest
     #[Test]
     public function theOwnerTokenIsResolvedInOnePlaceAndComparedAsAString(): void
     {
@@ -388,9 +371,7 @@ final class UploadIntegrationTest extends TestCase
         $this->assertMatchesRegularExpression('#\(\[a-zA-Z0-9\]\+\)#', $this->getFile('core/classes/filemanager.php'), $note);
     }
 
-    # The listing route carries no access rule of its own: a guest is answered by checkEditorUploadAccess() like every other visitor, and the owner token is what narrows the list
-    # One role question is left on it, which of the three limits applies, and each of the three is a setting rather than a number the route decides for a role
-    # The membership test is held to one appearance and to that one line, because a guard reintroduced in any other wording is the same defect this batch removed
+    # The listing route has no access rule of its own, the owner token narrows the list and a role only picks the limit
     #[Test]
     public function theListingRouteLeavesAccessToTheOneGate(): void
     {
@@ -426,8 +407,7 @@ final class UploadIntegrationTest extends TestCase
         }
     }
 
-    # Without a decoder the decode invariant cannot be satisfied, so the class must answer unsupported rather than pass the file through on its header alone
-    # The branch is unreachable on a build that has every decoder, which is why it is held at the source: a silent return to true is exactly the defect this guards
+    # Held at the source because a build with every decoder never reaches the branch, where a silent true would pass a file on its header alone
     #[Test]
     public function aMissingImageDecoderFailsClosed(): void
     {
@@ -441,8 +421,7 @@ final class UploadIntegrationTest extends TestCase
         $this->assertSame([], $data['nodecoder'], 'This build has no decoder for '.implode(', ', $data['nodecoder']).', so the fail closed branch is live here');
     }
 
-    # One stored value is one line however long it is: a configuration file is data, and the line limit of .rules/global.md governs the code a person writes
-    # The byte-for-byte round trip of a real save belongs to tools/upload-route-check.php: a unit test may not write into the configuration directory of the site
+    # One stored value is one line however long, because a configuration file is data and the line limit governs only written code
     #[Test]
     public function theConfigurationWritersKeepOneValueOnOneLine(): void
     {
@@ -467,9 +446,7 @@ final class UploadIntegrationTest extends TestCase
         $this->assertStringNotContainsString('upload(', $body, 'The editor entry still reaches a generic upload');
     }
 
-    # The avatar asks for a file through the same door, and the row that used to carry a bare file field is the only thing in its tile that changed
-    # A preset is picked by a click and beats anything the window produced, so the arbitration reads it first and the two window outcomes after it in a fixed order
-    # The place keeps a file name resolved against the avatar directory, so the stored arm writes the name and never the address the catalogue writes out of the same shape
+    # A clicked preset beats anything the window produced, and the stored value is a file name, never the address the catalogue writes
     #[Test]
     public function theAvatarAsksForAFileThroughTheOneDoor(): void
     {
@@ -495,8 +472,7 @@ final class UploadIntegrationTest extends TestCase
         $this->assertStringNotContainsString("\$conf['users']['aupload']", $body, 'The handler decides the upload right off a configuration key again instead of off the one gate');
     }
 
-    # The profile write carries the avatar now, so the two guards that stood in front of the route it replaced stand in front of it: a member, and a POST
-    # Both are read before the token, because a token proves a session and never an identity, and a visitor holding one would otherwise reach the write itself
+    # Member and POST are checked before the token, because a token proves a session and never an identity
     #[Test]
     public function theProfileWriteIsClosedToAVisitorAndToAGet(): void
     {

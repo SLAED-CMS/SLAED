@@ -95,7 +95,7 @@ set, short lowercase variables). Node adds:
 A type name matches `^[a-z][a-z0-9]{0,19}$` and is fixed at creation. `NodeService` refuses:
 
 - the reserved names `node`, `admin`, `index`, `setup`, `core`, `config`, `storage`, `templates`, `plugins`,
-  `uploads`, `tools`, `tests`, `vendor` and the Windows device names `con`, `prn`, `aux`, `nul`,
+  `assets`, `uploads`, `tools`, `tests`, `vendor` and the Windows device names `con`, `prn`, `aux`, `nul`,
   `com1`-`com9`, `lpt1`-`lpt9`;
 - the name of an existing module: a folder `modules/<name>/` always, a key of `$conf['modules']` unless it is one
   of the nine names `news`, `pages`, `faq`, `help`, `jokes`, `content`, `links`, `files`, `media`
@@ -408,10 +408,9 @@ Every foreign key spells `ON UPDATE RESTRICT` and its `ON DELETE` explicitly; no
 
 **Outside the conventions.** The names of columns are not one vocabulary (`modul` and `scope`, `time` and `created`,
 `typ`, `ordern`): every name is read across the code, and unifying them is a refactor of its own. `_rating` stays the
-vote guard of `_voting` beside the `_rating_*` tables. `InsertValidationTest` sees only an insert with a column list
-inside one literal; the positional inserts — `insert.sql`, the block save of `admin/modules/blocks.php`, the first
-administrator of `admin/index.php`, `setup.php`, the favourites of `core/user.php` — are checked by hand when a
-column changes.
+vote guard of `_voting` beside the `_rating_*` tables. `InsertValidationTest` reads every insert, a positional one by
+the number of its values; an insert whose column list is built at run time (`_categories`, the block save of
+`core/admin.php`, `_oauth_temp`, `public/update.php`) is checked by hand when a column changes.
 
 **Versions.** The floor is MariaDB 10.5.2+ (`RENAME COLUMN`, `RENAME INDEX`, enforced `CHECK`) and MySQL 8.0.16+,
 checked by `getSetupProbe()` and `checkUpdateBase()`. MySQL 8.4 and MariaDB 10.11 or newer are recommended: MySQL 8.0,

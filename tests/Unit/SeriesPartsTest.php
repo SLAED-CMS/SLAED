@@ -17,6 +17,7 @@ final class SeriesPartsTest extends TestCase
 {
     private static Template $view;
 
+    # Load the admin theme engine that renders the fragments under test
     public static function setUpBeforeClass(): void
     {
         if (!class_exists('Template', false)) require_once dirname(__DIR__, 2).'/core/classes/template.php';
@@ -30,6 +31,7 @@ final class SeriesPartsTest extends TestCase
         return \Dom\HTMLDocument::createFromString('<!doctype html><html><body>'.self::$view->getHtmlFrag($name, $data).'</body></html>', LIBXML_NOERROR);
     }
 
+    # The panel window draws only the parts its data names and escapes the title
     #[Test]
     public function windowTakesIconMetaAndTwoHalves(): void
     {
@@ -49,6 +51,7 @@ final class SeriesPartsTest extends TestCase
         $this->assertNotNull($full->querySelector('.sl-pane-two > div > #two'));
     }
 
+    # A window folds behind its plus button and keeps the label escaped
     #[Test]
     public function windowFoldsUnderItsPlusOrShowsTheNextOne(): void
     {
@@ -71,6 +74,7 @@ final class SeriesPartsTest extends TestCase
         $this->assertNull($bare->querySelector('.sl-pane-fold, .sl-pane-fact, .sl-pane-chips, [data-sl-toggle-head], [data-sl-toggle]'));
     }
 
+    # A metric tile shows the direction of its change on the tile and on the delta
     #[Test]
     public function aTileCarriesItsChangeBesideItsNote(): void
     {
@@ -125,6 +129,7 @@ final class SeriesPartsTest extends TestCase
         $this->assertSame('2', $state->querySelector('[data-sl-cockpit-loud]:not([hidden]) > [data-sl-cockpit-n]')->textContent);
     }
 
+    # The window ground draws no grid of its own, and rows choose their split by the side content
     #[Test]
     public function groundHoldsItsWindowsAloneAndRowsTheirs(): void
     {
@@ -136,6 +141,7 @@ final class SeriesPartsTest extends TestCase
         $this->assertNotNull(self::getPart('pane-row', ['content_html' => '<p id="in"></p>'])->querySelector('.sl-pane-trio > #in'));
     }
 
+    # A tile without a tone or an icon must not draw an empty dot or icon
     #[Test]
     public function tileDrawsDotAndIconOnlyWithTheirKeys(): void
     {
@@ -154,6 +160,7 @@ final class SeriesPartsTest extends TestCase
         $this->assertSame('<7', $tiles[1]->querySelector('.sl-metric-value')->textContent);
     }
 
+    # The script animates the raw number, so it is kept apart from the formatted text
     #[Test]
     public function figureOfATileKeepsItsValueApartFromItsText(): void
     {
@@ -164,6 +171,7 @@ final class SeriesPartsTest extends TestCase
         $this->assertNull($tiles[1]->querySelector('[data-sl-figure]'));
     }
 
+    # The series host passes its JSON unchanged to the script and stays empty on the server
     #[Test]
     public function partOfTheEngineCarriesItsDataWhole(): void
     {
@@ -175,6 +183,7 @@ final class SeriesPartsTest extends TestCase
         $this->assertFalse(self::getPart('series', ['kind' => 'week', 'json' => '{}'])->querySelector('[data-sl-series]')->hasAttribute('id'));
     }
 
+    # Every value kind of the list is escaped
     #[Test]
     public function listEscapesEveryKindOfValue(): void
     {
@@ -208,6 +217,7 @@ final class SeriesPartsTest extends TestCase
         $this->assertNull($rows[0]->querySelector('.sl-chip'));
     }
 
+    # The button of a cut value takes a default accessible name when no label is given
     #[Test]
     public function markOfCutValueNamesItselfWithoutALabel(): void
     {
@@ -216,6 +226,7 @@ final class SeriesPartsTest extends TestCase
         $this->assertSame('tooltip', $doc->querySelector('.sl-tip > .sl-float-panel')->getAttribute('role'));
     }
 
+    # The meter exposes its share to assistive technology and draws its tone
     #[Test]
     public function meterIsAMeterWithItsShareAndTone(): void
     {
@@ -229,6 +240,7 @@ final class SeriesPartsTest extends TestCase
         $this->assertNull(self::getPart('meter', ['label' => 'Disk', 'value' => '1%', 'pct' => 1, 'tone' => 'ok'])->querySelector('.sl-meter-note'));
     }
 
+    # Missing data renders no empty items
     #[Test]
     public function aListWithoutItsKeysRendersEmpty(): void
     {
@@ -238,6 +250,7 @@ final class SeriesPartsTest extends TestCase
         $this->assertNull(self::getPart('ext', ['groups' => [['label' => 'Bare']]])->querySelector('.sl-ext-chip, .sl-ext-note'));
     }
 
+    # Each extension chip is marked by its state, and a lost one is explained in a note
     #[Test]
     public function extensionsMarkEveryChipAndSayWhatIsLost(): void
     {
@@ -259,6 +272,7 @@ final class SeriesPartsTest extends TestCase
         $this->assertNotNull($groups[1]->querySelector('.sl-ext-chip.sl-ext-off'));
     }
 
+    # The site theme has its own pane window with the same data keys as the panel
     #[Test]
     public function siteWindowTakesChipsToolsAndFold(): void
     {
@@ -304,6 +318,7 @@ final class SeriesPartsTest extends TestCase
         $this->assertNotNull($shut->querySelector('.sl-pane-fold:not(.sl-is-open)'));
     }
 
+    # The head of the voices window is editable only in the builder
     #[Test]
     public function voicesSectionWritesTheHeadOfTheWindow(): void
     {

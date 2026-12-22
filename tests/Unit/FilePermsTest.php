@@ -27,6 +27,7 @@ final class FilePermsTest extends TestCase
         mkdir(self::$dir);
     }
 
+    # Give the scratch paths their rights back before removing them, since a test may leave one closed
     public static function tearDownAfterClass(): void
     {
         foreach (glob(self::$dir.'/*') ?: [] as $path) {
@@ -46,6 +47,7 @@ final class FilePermsTest extends TestCase
         return $path;
     }
 
+    # Permission bits of a path, read past the stat cache
     private function getMode(string $path): int
     {
         clearstatcache(true, $path);

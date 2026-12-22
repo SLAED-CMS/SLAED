@@ -4,7 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for batch 6 of docs/EDITOR-UPLOADS-2026.md: the room a field has and the write guard that holds a text to it
+# CLI probe for the length of an editor text: the room a field has and the write guard that holds a text to it
 # It boots the real core like index.php, so the room table, Parser::EMBEDMAX and the shipped locale files answer the way a request would rather than the way a fixture would
 # The caller hands the store names it read off the call sites in a file, because scanning the tree belongs to the test and a Windows shell strips the quotes out of an argument
 # Nothing under the site tree is read or written: every scenario is one call into checkEditorTextRoom(), which measures a string and never stores one
@@ -31,8 +31,7 @@ function getProbeRooms(array $list): array {
     return $out;
 }
 
-# Every refusal the guard can answer and every text it has to pass, each named after the property it proves
-# The Cyrillic pair decides whether the guard works at all on the sites this project serves: a character count lets cyrover through and the database answers ERROR 1406
+# The Cyrillic pair matters, since counting characters lets cyrover through and the database answers ERROR 1406
 function getProbeGuard(): array {
     $text = 65535;
     $half = intdiv($text, 2);

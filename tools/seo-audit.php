@@ -24,6 +24,7 @@ if (!function_exists('curl_init')) {
     exit(2);
 }
 
+# Fetch a page with redirects followed and no certificate check
 function getSeoAuditPage(string $url): array {
     $ch = curl_init($url);
     curl_setopt_array($ch, [

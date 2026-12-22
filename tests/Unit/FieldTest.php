@@ -138,6 +138,7 @@ final class FieldTest extends TestCase
         }
     }
 
+    # Field definition sets that must be refused, each with the path of the part at fault
     public static function getBrokenSets(): array
     {
         $item = ['title' => 'A', 'active' => true, 'sort' => 1];
@@ -234,6 +235,7 @@ final class FieldTest extends TestCase
         $this->getValue($rule, $input);
     }
 
+    # Submitted values for each field type and what the check is expected to make of them
     public static function getValueCases(): array
     {
         $text = self::getRule();

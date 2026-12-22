@@ -13,8 +13,7 @@ final class CommentWriteTest extends TestCase
 
     private static array $probe = [];
 
-    # Run one write probe per author kind, driving the class against live rows in a transaction it always rolls back, and memoize its report
-    # The function filter_input() cannot be driven from CLI, so the token, the HTMX response and the moderator paths of edit and status belong to the browser checks
+    # filter_input() cannot be driven from CLI, so the token, the HTMX response and moderator edit and status stay browser checks
     private function getProbe(string $mode): array
     {
         if (isset(self::$probe[$mode])) return self::$probe[$mode];
@@ -59,8 +58,7 @@ final class CommentWriteTest extends TestCase
         $this->assertGreaterThan(1, $seen, 'Only '.$seen.' of the two targets are writable here');
     }
 
-    # Each module increments its own target counter by one and awards its own points slot
-    # A module with no writable target on this installation is reported as target 0 and carries no delta, so it is passed over the way the row scenario passes it over
+    # A module without a writable target on the installation reports target 0 and is passed over
     #[Test]
     public function everyModuleMovesItsOwnCounterAndSlot(): void
     {

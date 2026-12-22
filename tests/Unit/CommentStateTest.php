@@ -13,8 +13,7 @@ final class CommentStateTest extends TestCase
 
     private static array $probe = [];
 
-    # Run one scenario of tests/Support/contract_probe.php per process and memoize its report for every test in this class
-    # The probe signs in as the administrator before the core boots, since isAdmin() memoizes its first verdict, and always rolls its transaction back
+    # One process per scenario, because isAdmin() memoizes its first verdict, so the probe signs in before the core boots
     private function getProbe(string $mode): array
     {
         if (isset(self::$probe[$mode])) return self::$probe[$mode];
@@ -132,8 +131,7 @@ final class CommentStateTest extends TestCase
         $this->assertFalse($data['gone']['status']);
     }
 
-    # Deleting a hidden comment moves no counter, because a hidden comment is not counted, and compensates exactly the award its first publication earned
-    # Hiding moves no points any more, so the removal is the one moment the award is taken back, once and by the amount of the origin event
+    # Hiding moves no points, so deleting a hidden comment takes back its award exactly once and touches no counter
     #[Test]
     public function deletingAHiddenCommentCompensatesItsAwardOnce(): void
     {
@@ -183,8 +181,7 @@ final class CommentStateTest extends TestCase
         $this->assertSame($data['sort'][0], $data['sort'][1], 'Two reads of one list with equal timestamps answered different orders');
     }
 
-    # The format half needs no database and calls the parser directly
-    # The stored format decides how a body renders: plain recognizes no Markdown construct, markdown does, and an empty column renders as markdown
+    # The stored format decides the rendering, with plain reading no Markdown and an empty column rendering as markdown
     #[Test]
     public function theStoredFormatDecidesTheRendering(): void
     {

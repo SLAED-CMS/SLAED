@@ -25,6 +25,9 @@
 # Written by the scheduler job sitemap when the site turns it on; a shipped copy would carry the addresses of the stand
 /public/sitemap.xml
 
+# The copies of the stylesheets and scripts without comments, which a site writes itself when it compiles config/local.php
+/public/assets/
+
 
 # Database configs (contains passwords)
 /config/db.php

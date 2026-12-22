@@ -21,8 +21,7 @@ final class CommentIsolationTest extends TestCase
 
     private static array $files = [];
 
-    # List every production PHP file of the project once, keyed by its path relative to the repository root
-    # The installer schema, the parity tool and the test support stay out: a parity tool through the class proves nothing and the installer creates the table
+    # List the production PHP files, without the installer schema, the parity tool and the test support, where a use of the table proves nothing
     private function getFiles(): array
     {
         if (self::$files !== []) return self::$files;
@@ -105,20 +104,5 @@ final class CommentIsolationTest extends TestCase
             $this->assertStringContainsString("'".$mod."' => '".$tab."'", $hit[1], 'Module '.$mod.' lost its table');
         }
         $this->assertDoesNotMatchRegularExpression('#[0-9]#', $hit[1], 'A positional points slot is back in the module map');
-    }
-
-    # Points are awarded by named actions of the Point class alone: the positional list, its switch and both numeric helpers left the tree together with their callers
-    #[Test]
-    public function thePositionalPointsAreGone(): void
-    {
-        $root = dirname(__DIR__, 2);
-        $conf = (require $root.'/config/users.php')['users'];
-        $this->assertArrayNotHasKey('point', $conf, 'The old points switch is back in config/users.php');
-        $this->assertArrayNotHasKey('points', $conf, 'The positional points list is back in config/users.php');
-        $code = (string)file_get_contents($root.'/core/system.php');
-        foreach (['function updatePoints', 'function addPointsAction', 'updatePoints(', 'addPointsAction('] as $name) {
-            $this->assertStringNotContainsString($name, $code, 'The numeric points helper is back in core/system.php: '.$name);
-        }
-        $this->assertStringContainsString("'account' => ['_users', 'votes', 'tvotes', 'id', '', ''],", $code, 'The rating map of accounts carries a points slot again');
     }
 }

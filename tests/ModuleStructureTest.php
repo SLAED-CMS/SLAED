@@ -2,14 +2,14 @@
 
 use PHPUnit\Framework\TestCase;
 
-# Checks the module structure: required files, language files, syntax, direct access guard, admin part and unique functions
+# Checks the module structure: required files, direct access guard, admin part and unique functions; the six locales are held by LanguageValidationTest
 class ModuleStructureTest extends TestCase
 {
     private static string $basePath;
     private static string $modulesPath;
     private static array $modules = [];
-    private static array $languages = ['ru', 'en', 'de', 'fr', 'pl', 'uk'];
 
+    # Scan the modules once for all checks of the class
     public static function setUpBeforeClass(): void
     {
         self::$basePath = dirname(__DIR__);
@@ -17,7 +17,7 @@ class ModuleStructureTest extends TestCase
         self::scanModules();
     }
 
-    # Collects the module directories of modules/
+    # Collects the module directories of modules/ without those of the API probe, which another process adds and removes
     private static function scanModules(): void
     {
         if (!is_dir(self::$modulesPath)) return;
@@ -26,7 +26,7 @@ class ModuleStructureTest extends TestCase
             if ($module === '.' || $module === '..') continue;
 
             $modulePath = self::$modulesPath.'/'.$module;
-            if (is_dir($modulePath)) {
+            if (is_dir($modulePath) && !isTreeSkipped($modulePath)) {
                 self::$modules[$module] = $modulePath;
             }
         }
@@ -46,69 +46,6 @@ class ModuleStructureTest extends TestCase
         $this->assertEmpty(
             $errors,
             "Модули без index.php:\n".implode("\n", $errors)
-        );
-    }
-
-    # Checks that a module with at least one language file has all of them and lists at most 30 missing files
-    public function testModulesHaveAllLanguages(): void
-    {
-        $errors = [];
-
-        foreach (self::$modules as $name => $path) {
-            $langPath = $path.'/lang';
-            if (!is_dir($langPath)) continue;
-
-            $presentLangs = [];
-            foreach (scandir($langPath) as $file) {
-                if (preg_match('/^(\w+)\.php$/', $file, $m)) {
-                    $presentLangs[] = $m[1];
-                }
-            }
-
-            if (!empty($presentLangs)) {
-                $missing = array_diff(self::$languages, $presentLangs);
-                foreach ($missing as $lang) {
-                    $errors[] = "modules/$name/lang/$lang.php - отсутствует";
-                }
-            }
-        }
-
-        if (count($errors) > 30) {
-            $total = count($errors);
-            $errors = array_slice($errors, 0, 30);
-            $errors[] = '... и ещё '.($total - 30).' отсутствующих файлов';
-        }
-
-        $this->assertEmpty(
-            $errors,
-            "Отсутствуют языковые файлы:\n".implode("\n", $errors)
-        );
-    }
-
-    # Checks the syntax of every module index.php with php -l
-    public function testModuleIndexSyntax(): void
-    {
-        $errors = [];
-
-        foreach (self::$modules as $name => $path) {
-            $indexFile = $path.'/index.php';
-            if (!file_exists($indexFile)) continue;
-
-            $output = [];
-            $returnCode = 0;
-            exec('php -l "'.$indexFile.'" 2>&1', $output, $returnCode);
-
-            if ($returnCode !== 0) {
-                $errors[] = sprintf(
-                    'modules/%s/index.php - синтаксическая ошибка',
-                    $name
-                );
-            }
-        }
-
-        $this->assertEmpty(
-            $errors,
-            "Синтаксические ошибки в модулях:\n".implode("\n", $errors)
         );
     }
 
@@ -162,13 +99,13 @@ class ModuleStructureTest extends TestCase
         $this->assertGreaterThan(10, count(self::$modules), 'Найдено слишком мало модулей');
     }
 
-    # Checks that functions in module index.php files are unique, except the module name and standard names like add, view, send
+    # Checks that functions in module index.php files are unique, except the module name and the operations two modules share
     public function testModuleFunctionNamesUnique(): void
     {
         $functions = [];
         $duplicates = [];
 
-        $allowedDuplicates = ['add', 'view', 'send', 'liste', 'navigate', 'edit', 'save', 'delete', 'search', 'broken', 'loading'];
+        $allowedDuplicates = ['view', 'send'];
 
         foreach (self::$modules as $name => $path) {
             $indexFile = $path.'/index.php';

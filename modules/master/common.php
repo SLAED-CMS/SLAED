@@ -120,8 +120,7 @@ function getMasterInbox(): array {
     return ['releases' => array_values($vers), 'notes' => array_map('intval', $ids)];
 }
 
-# Accept a release from inbox/<version>/: both manifests verify under the keys in force and name this version, every archive has its signed size and SHA-256; then it moves
-# A release accepted before takes its refreshed manifests and keeps its state; the answer is an empty string or the reason of the refusal
+# Accept a release from inbox/<version>/ once both manifests and every archive verify; one accepted before keeps its state; '' or the reason of the refusal
 function addMasterRelease(string $ver): string {
     global $db;
     $dir = MASTER_DIR.'/inbox/'.$ver;
@@ -217,8 +216,7 @@ function getMasterTally(string $ver, string $since): array {
     return ['fails' => count($steps), 'oks' => intval($row[0] ?? 0), 'steps' => $tops];
 }
 
-# The scheduler job masterwatch: a served release with at least five failed installations above the threshold share goes to the automatic pause, with a mail and a journal line
-# Only the owner lifts a pause; the job never serves a release again. Failures count from the last change of the release, so a release the owner returns starts anew
+# The scheduler job masterwatch: pause a served release with too many failed installations; only the owner lifts a pause, the job never serves a release again
 function addMasterWatch(): array {
     global $conf, $db;
     $limit = max(1, min(100, intval($conf['master']['limit'] ?? 5)));

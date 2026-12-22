@@ -82,8 +82,7 @@ function getProbeComment(): array {
     return $out;
 }
 
-# Report whether the read methods of the Comment class answer exactly what the queries they replace answer, against the live rows of this installation
-# The legacy queries know no read rights, so the comparison leaves out comments on Node types: samples come from other targets and wide lists drop those modules
+# The replaced queries know no read rights, so comments on Node types are left out of the comparison
 function getProbeCommentRead(): array {
     global $db, $com, $conf;
     $sort = !empty($conf['comments']['sort']) ? 'ASC' : 'DESC';
@@ -199,8 +198,7 @@ function getProbeLinkBan(): array {
     return array_map(fn(string $text): bool => $ban('2', $text), $cases) + ['off' => $ban('0', $cases['scheme'])];
 }
 
-# Report what the write path of the Comment class stores, counts and awards for every comment target, inside a transaction that is always rolled back
-# The registered run needs an account whose stored hash is_user() accepts, because the moderation state, the counter and the points event of a published add all depend on it
+# The registered run needs an account whose stored hash is_user() accepts, or state, counter and points of an add go unmeasured
 function getProbeCommentWrite(bool $guest): array {
     global $db, $com, $conf, $user;
     $map = ['account' => '_users', 'voting' => '_voting'];
@@ -298,8 +296,7 @@ function getProbeCommentWrite(bool $guest): array {
     return $out;
 }
 
-# Report the two rules every forum handler takes its right from: the stored place of a post and the one right over it
-# The place is compared with the columns of live rows, and the right is asked as a guest and then as a signed-in account; nothing is written
+# Every forum handler takes its right from the stored place of a post, asked as a guest and as an account without writing anything
 function getProbeForumRight(): array {
     global $db, $user, $conf;
     $out = ['reply' => [], 'topic' => [], 'missing' => getForumPlace(999999999), 'guest' => [], 'cats' => [], 'user' => [], 'signed' => false];
@@ -352,10 +349,7 @@ function getProbeForumRight(): array {
     return $out;
 }
 
-# Report what stage 2 promises about a comment write: one rule set, a stable sort, a conditional state change, a soft delete and a stored format
-# The run signs in as the administrator whose stored address this process reports, because the moderator half of the class cannot be reached otherwise from a CLI probe
-# The flood window is measured against the stored time with the clock of PHP, so the marker is written from the clock of PHP too
-# A stand whose database clock differs from its PHP clock would otherwise never let the window fire, and the rule would go untested rather than proven
+# The flood marker is written by the PHP clock, or a database clock that differs would keep the window from ever firing
 function getProbeCommentStage2(): array {
     global $db, $com, $conf, $user;
     $out = ['admin' => isAdmin(true), 'moder' => (bool)is_moder('voting'), 'clean' => false];
@@ -575,9 +569,7 @@ function getProbeCommentFormat(): array {
     ];
 }
 
-# Report what the thread promises: a reply carries its parent, a crafted parent is refused, the page counts roots, and a removed parent with a live reply stays as a tombstone
-# Every write runs inside one transaction that is rolled back at the end, so the tree is measured against the live table without a row of it surviving the run
-# The drift sweep is measured against drift this probe creates rather than against what the installation carries, so it proves the mechanism, not one stand
+# Drift is created by the probe itself, so the sweep proves the mechanism and not the state of one stand
 function getProbeCommentThread(): array {
     global $db, $com, $conf;
     $out = ['admin' => isAdmin(true), 'moder' => (bool)is_moder('voting'), 'clean' => false];
@@ -749,9 +741,7 @@ function getProbeCommentThread(): array {
     return $out;
 }
 
-# Report what stage 3 promises: the queue row is written inside the transaction the comment is written in, once per stored comment, and nothing is delivered inside the request
-# The two writes of the handler run in its order inside one rolled back transaction; the handler itself cannot run here, because getVar() reads a scalar through filter_input()
-# Every scenario is measured as a difference between two counts of both tables, so a job without a comment or a comment without its job is a number rather than an argument
+# The handler cannot run in CLI since getVar() reads through filter_input(), so its two writes run in one rolled back transaction
 function getProbeCommentNotify(): array {
     global $db, $conf, $com, $tpl, $mailer, $locale;
     $out = ['addmail' => (string)($conf['comments']['addmail'] ?? ''), 'subs' => 0, 'target' => 0, 'clean' => false];
@@ -825,9 +815,7 @@ function getProbeCommentNotify(): array {
     return $out;
 }
 
-# Render the profile feed the way it was rendered before batch 5, from the single UNION that still carried the comment branch
-# It is a verbatim copy of the pre-move function and exists only so the migrated one can be compared against it byte for byte on the live rows
-# Its addresses ask the registry row by row for the path the migrated feed joins, as the builder of URL batch 5 takes it
+# A copy of the replaced profile feed with its comment UNION, kept only to compare the migrated one byte for byte
 function getProbeFeedLegacy(int $uid): string {
     global $db, $conf, $tpl, $prs;
     $rte = new Route($db);
@@ -904,9 +892,7 @@ function getProbeVotingView(): array {
     return $out;
 }
 
-# Show the feed page of one address from a stored outcome, then again after that outcome aged past its 900 seconds, and once for an address outside the form of Feed
-# The host lies under .invalid, so a fetch that reaches the resolver fails: the entry can only come from the store, and the refusal that follows is stored in its place
-# The bucket of the address starts full: a stored outcome and an address outside the form take no token, a fetch takes one, and an empty bucket refuses without a fetch or a file
+# The host lies under .invalid, so a fetch that reaches the resolver fails and an answer can only come from the stored outcome
 function getProbeRssView(): array {
     global $conf;
     require_once BASE_DIR.'/core/classes/feed.php';
@@ -949,9 +935,7 @@ function getProbeRssView(): array {
     return $out;
 }
 
-# Report whether the migrated profile feed renders the same markup as the UNION it replaces, and whether the hub writes the three fields the comment branch of its own UNION wrote
-# The comparison runs without Node types: their tabs came after the move of the comments and the legacy copy has no equal of them, NodeQueryTest holds their numbers
-# The accounts are the busiest ones without a comment on a Node type, whose comments the class shows by read rights the legacy UNION never knew
+# Node types are left out, because the legacy UNION has no equal of their tabs and knows nothing of their read rights
 function getProbeCommentFeed(): array {
     global $db, $com;
     $GLOBALS['conf']['name'] = 'account';
@@ -994,9 +978,7 @@ function getProbeCommentCount(string $where = '', array $pars = []): int {
     return $row ? intval($row['num']) : 0;
 }
 
-# Report whether deleteTarget() removes exactly the rows the module delete handlers removed before the move, inside a transaction that is always rolled back
-# The crafted arguments matter because the target id list is the one place a delete handler used to interpolate, so both the list and the module name are driven with hostile values
-# The account of the count is the busiest one without a comment on a Node type, because the class counts those by read rights the legacy count never knew
+# Target ids and module name get hostile values, because this list was once interpolated by a delete handler
 function getProbeCommentTarget(): array {
     global $db, $com;
     $mods = ['news', 'voting'];
@@ -1062,8 +1044,7 @@ function getProbeCommentTarget(): array {
     return $out;
 }
 
-# The write helper of the extra fields over a posted form: trusted tags leave every text, a switched off field keeps its value, a name without a definition goes
-# A refused value, a refused set and a missing mark each hand the stored text back untouched, and the rendered rows of a stored tag never reach eval via a trusted parse
+# A refused value must hand the stored text back untouched, and a stored tag must never reach eval through a trusted parse
 function getProbeFieldPost(): array {
     global $conf, $fld, $prs, $tpl;
     $rule = ['title' => 'Probe', 'intro' => '', 'type' => 'text', 'default' => '', 'options' => [], 'req' => false, 'multi' => false, 'active' => true, 'sort' => 10];

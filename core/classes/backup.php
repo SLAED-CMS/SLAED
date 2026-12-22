@@ -58,7 +58,7 @@ class Backup {
         $this->tick = time();
     }
 
-    # Runs the whole backup; a failure before publication removes staging and returns failed, a failure after it leaves the verified artifact in place (D9)
+    # Runs the whole backup; a failure before publication removes staging and returns failed, a failure after it leaves the verified artifact in place
     public function addDatabaseBackup(): array {
         try {
             $this->setPreflight();
@@ -133,7 +133,7 @@ class Backup {
         return false;
     }
 
-    # Resolves exactly one concrete compressor, because addCompress() treats auto without any compressor as a hard error instead of falling back (D4)
+    # Resolves exactly one concrete compressor, because addCompress() treats auto without any compressor as a hard error instead of falling back
     private function setCompressor(): void {
         $mode = $this->sett['compress'];
         if ($mode === 'auto') {
@@ -157,7 +157,7 @@ class Backup {
         $this->stage = $stage;
     }
 
-    # Probes hard linking the way publication will use it, from staging into the backup root: a pair inside staging proves nothing about the directory that matters (D6)
+    # Probes hard linking the way publication will use it, from staging into the backup root: a pair inside staging proves nothing about the directory that matters
     private function checkLinkProbe(): void {
         $src = $this->stage.'/probe.tmp';
         $dst = $this->dir.'/.probe-'.bin2hex(random_bytes(6));
@@ -171,7 +171,7 @@ class Backup {
         unlink($src);
     }
 
-    # Reads vendor, version and the table-name case rule, and refuses a server this class cannot evaluate correctly instead of returning an answer it has no basis for (D2)
+    # Reads vendor, version and the table-name case rule, and refuses a server this class cannot evaluate correctly instead of returning an answer it has no basis for
     private function getServerInfo(): array {
         $stmt = $this->getSqlRun('SELECT VERSION() AS vers, @@lower_case_table_names AS fold');
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -469,7 +469,7 @@ class Backup {
         return $out;
     }
 
-    # Reads the primary key columns of one table in key order; an empty result means the table is exported unordered (D3)
+    # Reads the primary key columns of one table in key order; an empty result means the table is exported unordered
     private static function getTableKeys(PDO $pdo, string $base, string $name): array {
         $sql = 'SELECT COLUMN_NAME AS name FROM information_schema.STATISTICS'
             .' WHERE TABLE_SCHEMA = :db AND TABLE_NAME = :tab AND INDEX_NAME = \'PRIMARY\' ORDER BY SEQ_IN_INDEX';
@@ -590,7 +590,7 @@ class Backup {
         return $this->db->getSqlValue($val);
     }
 
-    # Compresses, verifies, publishes and then cleans up; from the successful link onwards the artifact is valid and no later failure may discard it (D9)
+    # Compresses, verifies, publishes and then cleans up; from the successful link onwards the artifact is valid and no later failure may discard it
     private function addArtifact(string $dump): array {
         $hash = hash_file('sha256', $dump);
         if ($hash === false) throw new RuntimeException('Backup could not checksum the staging dump file');
@@ -658,7 +658,7 @@ class Backup {
         throw new RuntimeException('Backup could not publish the artifact after '.self::TRIES.' attempts');
     }
 
-    # Builds one canonical artifact name; .sql is always present, including for zip, so a single suffix rule covers every format (D5)
+    # Builds one canonical artifact name; .sql is always present, including for zip, so a single suffix rule covers every format
     private function getArtifactName(string $ext): string {
         $name = $this->stem.'_'.date('Y-m-d_H-i-s', $this->tick).'_'.bin2hex(random_bytes(4)).'.sql';
         return $ext === '' ? $name : $name.'.'.$ext;

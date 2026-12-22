@@ -27,9 +27,7 @@ final class UpdateFieldsTest extends TestCase
 
     private static array $probe = [];
 
-    # The probe tests/Support/update_probe.php lifts the functions out of update.php by name into an isolated CLI process on a disposable schema and scratch site
-    # The manifest, the snapshots, the mark, the definitions and the value rows of the stand are never touched
-    # Run the probe once and memoize its report for every test in this class
+    # Runs tests/Support/update_probe.php once per mode on a disposable schema, so the data of the stand is never touched
     private function getRun(string $name): array
     {
         if (self::$probe === []) {
@@ -55,8 +53,7 @@ final class UpdateFieldsTest extends TestCase
         $this->assertSame(self::FORUM, $run['forum'], $text.': the forum rows differ');
     }
 
-    # The clean path names every position by its original number, maps the four slots, keeps a text zero, drops placeholders and empty texts, and picks the one layout that fits
-    # The definitions of the order area belong to a module that left the release and are not carried
+    # The order area belongs to a module that left the release, so its definitions are not carried
     #[Test]
     public function theCleanRunCarriesEveryRowOver(): void
     {
@@ -118,8 +115,7 @@ final class UpdateFieldsTest extends TestCase
         }
     }
 
-    # Named definitions over positional rows, a forged snapshot and a stored row that is neither source nor target each stop the unit
-    # A mark without a manifest is a unit that ran before: done, and nothing written
+    # A mark without a manifest means the unit has run, so it is done and writes nothing
     #[Test]
     public function theStopsHold(): void
     {
@@ -142,8 +138,7 @@ final class UpdateFieldsTest extends TestCase
         $this->assertIsString($stop['foreign']['rules']['account'], 'The definitions were published over a refused batch');
     }
 
-    # The preflight names every row it will not guess in one report - localized date, data beyond every position, two fitting layouts, line break - and writes nothing
-    # An unknown caption and data at a switched off position are no refusal, they grow the definitions
+    # The preflight never guesses a broken row, while an unknown caption only grows the definitions
     #[Test]
     public function thePreflightNamesEveryBrokenRowAndWritesNothing(): void
     {
@@ -163,8 +158,7 @@ final class UpdateFieldsTest extends TestCase
         $this->assertArrayNotHasKey('fields', $run['mark']);
     }
 
-    # Rows that need more than the definitions hold are carried: captions are trimmed, an unknown caption becomes one disabled option of its field in the order of the rows
-    # Data at a switched off position becomes an inactive field of that position's type, a layout that fits as it is still wins, and the report counts what was added
+    # Data beyond the definitions is carried by growing them, and a layout that fits as it is still wins
     #[Test]
     public function theUnitGrowsWhatTheRowsNeed(): void
     {

@@ -31,6 +31,7 @@ final class EditorFormatTest extends TestCase
         if (!defined('_LOCALE')) define('_LOCALE', 'en_US');
     }
 
+    # CodeMirror edits text but stores Markdown, apart from Toast UI
     #[Test]
     public function getFormatUsesManifestPrimaryFormat(): void
     {
@@ -41,6 +42,7 @@ final class EditorFormatTest extends TestCase
         $this->assertSame('markdown', Editor::getFormat('codemirror'), 'CodeMirror as text stores apart from Toast UI');
     }
 
+    # An unknown editor stores plain text
     #[Test]
     public function getFormatFallsBackToPlain(): void
     {
@@ -136,8 +138,7 @@ final class EditorFormatTest extends TestCase
         return null;
     }
 
-    # Plain and CodeMirror render through the frame of the shell, which owns every class and the textarea, so a driver hands data and no markup
-    # The runtime and the kit of its words are printed once per answer, whatever the number of editors on the page
+    # A driver hands data and no markup, and the runtime is printed once per answer however many editors there are
     #[Test]
     public function bothDriversRenderTheShellAndNoClass(): void
     {
@@ -261,8 +262,7 @@ final class EditorFormatTest extends TestCase
         $this->assertStringNotContainsString('oneDark', $run, 'A fixed dark scheme paints the code over the theme');
     }
 
-    # Every text of the shell offers emoji, from a panel printed once per answer with its words and the addresses its script loads by on the first press; code never
-    # A text tells the runtime the format it writes a picture in, and a text without an upload place carries no file window
+    # A text editor offers emoji and names its picture format, and without an upload place has no file window
     #[Test]
     public function textEditorsOfferEmojiAndTheirFormat(): void
     {
@@ -287,8 +287,7 @@ final class EditorFormatTest extends TestCase
         $this->assertSame('word _EEMOJI', $kit['emoji_text'] ?? null, 'The emoji button of the capsule is not named');
     }
 
-    # The capsule and the palette carry every command once, each marked with what its engine needs, and the runtime keeps of them what the frame serves
-    # The palette is a window of the canon printed inside the kit and run by the shared controller of slaed.js; Ctrl+K reaches it only from inside a frame
+    # Every command is marked with what its engine needs, so the frame keeps only what it serves
     #[Test]
     public function capsuleAndPaletteFollowTheEngine(): void
     {
@@ -452,8 +451,7 @@ final class EditorFormatTest extends TestCase
         $this->assertStringContainsString("'lint' => true", (string)file_get_contents(BASE_DIR.'/admin/modules/uploads.php'), 'The templates of the file types are not checked');
     }
 
-    # The comparison is one window of the canon in the kit, opened from the capsule, the palette and the mark of a changed text in the status line
-    # It is computed only when asked for, and a long text is aligned by lines before its changed lines are aligned by units, so its table stays small
+    # A long text is aligned by lines before units, so the comparison table stays small
     #[Test]
     public function comparisonOpensFromEveryPlace(): void
     {
@@ -481,8 +479,7 @@ final class EditorFormatTest extends TestCase
         $this->assertStringNotContainsString('innerHTML', $run, 'The comparison writes a text of the page as markup');
     }
 
-    # The preview reaches only the frame of a caller that asks for it: a template filled with sample values, a text through the route of its door
-    # It renders in a sandboxed frame that runs no script, a PDF is opened by a link, and the route takes a POST that ends the answer
+    # The preview runs no script and is offered only to a caller that asks for it
     #[Test]
     public function previewFollowsItsCaller(): void
     {

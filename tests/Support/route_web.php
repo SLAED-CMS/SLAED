@@ -11,6 +11,7 @@
 # The document root is public/, as on the stand: a file at its top is served as it is and every other path reaches index.php, or admin.php by its own address
 # There the light path serves a public folder of the scratch upload root and the core answers a path that is no address of the site
 # A stylesheet, script, font or picture under templates/ or plugins/ is left to the built-in server started on public/, so a browser on the probe sees the page as the site does
+# A copy without comments comes from the scratch folder assets/, where the core of this server writes it
 # The directory is served by the stand as well, so anything but the built-in server gets a plain 404 before a single line of it runs
 if (PHP_SAPI !== 'cli-server') {
     http_response_code(404);
@@ -26,10 +27,15 @@ if ($rroot === '' || !is_dir($rroot.'/config')) {
 }
 if (preg_match('#^/(templates|plugins)/[A-Za-z0-9_/-]+(\.[A-Za-z0-9_-]+)*\.(css|js|woff2?|png|webp|svg|jpg|gif|ico)$#D', $rpath)) return false;
 if (preg_match('#^/[A-Za-z0-9_-]+\.(html|txt|ico|xml)$#D', $rpath) && is_file(dirname(__DIR__, 2).'/public'.$rpath)) return false;
+if (preg_match('#^/assets/(?:templates|plugins)/[A-Za-z0-9_/-]+(?:\.[A-Za-z0-9_-]+)*\.(css|js)$#D', $rpath, $rhit) && is_file($rroot.$rpath)) {
+    header('Content-Type: text/'.(($rhit[1] === 'css') ? 'css' : 'javascript'));
+    readfile($rroot.$rpath);
+    exit;
+}
 define('BASE_DIR', str_replace('\\', '/', dirname(__DIR__, 2)));
 define('PUBLIC_DIR', BASE_DIR.'/public');
 $rdirs = ['CONFIG_DIR' => 'config', 'BACKUP_DIR' => 'backup', 'CACHE_DIR' => 'cache', 'COUNTER_DIR' => 'counter', 'LOGS_DIR' => 'logs', 'SITEMAP_DIR' => 'sitemap',
-    'CAPTCHA_DIR' => 'captcha', 'UPLOADS_DIR' => 'uploads', 'UPDATE_DIR' => 'update', 'LAYOUT_DIR' => 'layout'];
+    'CAPTCHA_DIR' => 'captcha', 'UPLOADS_DIR' => 'uploads', 'UPDATE_DIR' => 'update', 'LAYOUT_DIR' => 'layout', 'ASSETS_DIR' => 'assets'];
 foreach ($rdirs as $rkey => $rdir) define($rkey, $rroot.'/'.$rdir);
 require_once __DIR__.'/test_keys.php';
 $rglob = require CONFIG_DIR.'/global.php';
@@ -53,6 +59,6 @@ if (isset($radmins[$rwho])) [$_SESSION[$rglob['admin_c']], $_SESSION[$rglob['adm
 foreach (['HTTP_HOST', 'REQUEST_URI', 'HTTP_REFERER', 'HTTP_USER_AGENT'] as $rkey) if (isset($_SERVER[$rkey])) putenv($rkey.'='.$_SERVER[$rkey]);
 chdir(PUBLIC_DIR);
 $radmin = $rpath === '/admin.php' || str_starts_with($rpath, '/admin.php/');
-unset($rroot, $rpath, $rdirs, $rkey, $rdir, $rglob, $rusers, $radmins);
+unset($rroot, $rpath, $rdirs, $rkey, $rdir, $rglob, $rusers, $radmins, $rhit);
 $_SERVER['SCRIPT_NAME'] = $radmin ? '/admin.php' : '/index.php';
 require PUBLIC_DIR.($radmin ? '/admin.php' : '/index.php');

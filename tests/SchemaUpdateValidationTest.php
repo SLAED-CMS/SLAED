@@ -8,12 +8,14 @@ class SchemaUpdateValidationTest extends TestCase
     private static array $tables = [];
     private static array $columns = [];
 
+    # The tables of setup/sql/table.sql are loaded once for the class
     public static function setUpBeforeClass(): void
     {
         self::$basePath = dirname(__DIR__);
         self::loadSchemaTables();
     }
 
+    # Collect the table names the schema file creates
     private static function loadSchemaTables(): void
     {
         $schemaFile = self::$basePath.'/setup/sql/table.sql';
@@ -41,8 +43,7 @@ class SchemaUpdateValidationTest extends TestCase
         }
     }
 
-    # Reduces a column definition to a comparable form: collapsed whitespace, one case and BOOLEAN spelled as the TINYINT(1) the server stores
-    # It also drops an AFTER or FIRST placement clause: that says where the column goes, not what it is, and column order is asserted on its own
+    # Placement clauses are dropped, as they say where a column goes and not what it is, and BOOLEAN reads as TINYINT(1)
     private static function normalizeType(string $type): string
     {
         $type = strtoupper(trim(preg_replace('/\s+/', ' ', $type)));
@@ -63,10 +64,7 @@ class SchemaUpdateValidationTest extends TestCase
         return $out;
     }
 
-    # Collects every column definition of the update file as [table, column, definition, line]
-    # Three shapes count: the MODIFY of an ALTER and the definition handed to the addcol or the modcol procedure
-    # The modcol procedure is the conditional MODIFY, so what it forces a column onto is a declaration exactly like the other two
-    # A runiftype step runs only while a column still has its old type, so what it declares is a passage to the target and is blanked out, its line kept
+    # A runiftype step is a passage and not a target, so it is blanked with its line kept
     private static function getUpdateColumns(string $content): array
     {
         $out = [];
@@ -94,9 +92,7 @@ class SchemaUpdateValidationTest extends TestCase
         return $out;
     }
 
-    # A named constraint carries the prefix too but is no table, so its name is stripped before the table references are checked
-    # A table the upgrade only drops must be absent from the fresh schema, so its name is read out of the reference before the check runs
-    # The deprecated modules table and the nine source tables the Node migration reads are skipped, since they are no longer part of the schema
+    # Constraint names and tables the update only drops or migrates from are not expected in the fresh schema
     public function testUpdateSqlTablesExistInSchema(): void
     {
         $updateFile = self::$basePath.'/storage/update/sql/table_update6_3.sql';
@@ -203,6 +199,7 @@ class SchemaUpdateValidationTest extends TestCase
         );
     }
 
+    # Two differing definitions of one column in an update file would let the last one silently win
     public function testUpdateSqlDeclaresEachColumnOnce(): void
     {
         $files = self::getUpdateFiles();

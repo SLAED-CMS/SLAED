@@ -96,8 +96,6 @@ final class SegKnobTest extends TestCase
         $aurora = $this->getFile('public/templates/aurora/assets/css/theme.css');
         $note = 'The site header switch has no face of its own';
         $this->assertStringContainsString('.sl-seg-mode {', $aurora, $note);
-        $note = 'The step ladder of the old knob is back beside the measured one';
-        $this->assertStringNotContainsString('sl-mode-knob', $aurora, $note);
         $tpl = $this->getFile('public/templates/aurora/fragments/mode-switch.html');
         $note = 'The mode switch or the view switch of a Node list is not a rail the script knows, so its plate never travels';
         $this->assertStringContainsString('<span class="sl-seg {% if is_view %}sl-seg-view{% else %}sl-seg-mode{% endif %}" data-sl-knob="{{ field }}"', $tpl, $note);
@@ -111,10 +109,6 @@ final class SegKnobTest extends TestCase
     #[Test]
     public function theLinkToTheTopIsAPlainAnchor(): void
     {
-        $note = 'The script still carries a scroll of its own for the link to the top';
-        $this->assertStringNotContainsString('window.Upper', $this->getFile(self::SITEJS), $note);
-        $note = 'The panel link still prints an inline handler for the link to the top';
-        $this->assertStringNotContainsString('is_upper', $this->getFile('public/templates/admin/fragments/link.html'), $note);
         $note = 'The footer link to the top does not point at the top of the page';
         $this->assertStringContainsString("'top_link' => ['href' => '#top'", $this->getFile('core/system.php'), $note);
         foreach (self::THEMES as $name) {

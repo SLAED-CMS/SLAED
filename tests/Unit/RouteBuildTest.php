@@ -13,7 +13,7 @@ final class RouteBuildTest extends TestCase
     # The raw answer of each probe run, kept before any assertion so a failed probe is not started again by the next test
     private static array $outs = [];
 
-    # The statements of each page before batch 5, measured by the same run on the tree of batch 4; a list may run one more and no other page any more
+    # The statements of each page before the lists joined the paths of _routes, measured by the same run; a list may run one more and no other page any more
     private const BASE = ['news' => 10, 'news/open' => 12, 'news?page=2' => 10, 'news/alpha' => 8, 'forum' => 4, 'forum/talk' => 8, 'forum/topic-one' => 8, 'users' => 5,
         'voting' => 5, 'voting/poll-one' => 9, 'users/anna' => 14];
 
@@ -116,7 +116,7 @@ final class RouteBuildTest extends TestCase
         $this->assertCount(23, $this->getRun()['relative'], 'The run did not visit every page');
     }
 
-    # The paths come from joins of the readers and from the category map, so no list runs more than one statement above the run before batch 5
+    # The paths come from joins of the readers and from the category map, so no list runs more than one statement above the baseline
     #[Test]
     public function theListsCountNoMoreThanTheBaselinePlusOne(): void
     {

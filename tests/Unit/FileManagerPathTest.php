@@ -15,8 +15,7 @@ final class FileManagerPathTest extends TestCase
     private static array $made = [];
     private static array $links = [];
 
-    # Build the disposable tree once for the whole class, and record which of the platform-dependent fixtures could be created at all
-    # The tree holds a plain file, a directory, a UTF-8 name, a hidden, an empty and an unreadable file, an unwritable directory, both link directions and closed paths
+    # One disposable tree serves the class, recording which platform-dependent fixtures, such as links, could be created at all
     public static function setUpBeforeClass(): void
     {
         if (!class_exists('FileManager', false)) require_once dirname(__DIR__, 2).'/core/classes/filemanager.php';
@@ -198,8 +197,7 @@ final class FileManagerPathTest extends TestCase
         $this->assertSame(['browse', 'upload', 'mkdir'], $this->getGrantNames($grant), 'The root of an upload context does not carry exactly what may be done to it');
     }
 
-    # A link is judged by where it leads: one below the root is an ordinary directory, one that leaves it is refused, and one at a closed path is as closed as that path
-    # The descriptor of an object reached through a link carries the resolved path, so the policy and both views of the same object always speak about one identity
+    # A link is judged by the path it resolves to, so it is as closed as its target and refused when it leaves the root
     #[Test]
     public function aSymlinkIsJudgedByWhereItLeads(): void
     {
@@ -438,8 +436,7 @@ final class FileManagerPathTest extends TestCase
         $this->assertSame($sort, $name, 'The files of a listing are not ordered by name');
     }
 
-    # The document root marks its .htaccess and every entry critical, whatever the folder is called and whatever name the panel carries
-    # The tree of the repository proves public/; a child process with PUBLIC_DIR on public_html/ and a renamed panel proves the name is read and not assumed
+    # A child process renames the document root and the panel to prove both names are read and not assumed
     #[Test]
     public function theEntriesOfTheDocumentRootAreCritical(): void
     {
@@ -463,7 +460,6 @@ final class FileManagerPathTest extends TestCase
         $this->assertSame($want, $out, 'A document root named public_html or a renamed panel loses its critical mark');
     }
 
-    # The address of one object is the one getUploadUrl() gives its path below UPLOADS_DIR: a public folder has one, a private folder and the system context none
     # This test needs the real upload root, so it reads the repository and never changes it
     #[Test]
     public function theAddressOfAnObjectIsTheOneOfItsPublicFolder(): void
@@ -476,8 +472,7 @@ final class FileManagerPathTest extends TestCase
         $this->assertSame('', $this->getManager('uploads')->getFileData('files/note.md')['url'], 'A root outside the upload root answers an address');
     }
 
-    # The managed name is taken apart here and nowhere else: the identifier of a member, the token of a guest, a name that carries no owner and a name that is not managed at all
-    # Every answer is a string, because the token of a guest is alphanumeric and an integer cast would turn every one of them into zero and make one guest the owner of another
+    # Owners stay strings, as an integer cast turns every guest token into zero and makes one guest the owner of another
     #[Test]
     public function theManagedNameAnswersItsOwner(): void
     {
@@ -511,9 +506,7 @@ final class FileManagerPathTest extends TestCase
         $this->assertFalse($fm->getFileData('files')['managed'], 'A directory is marked as a managed file');
     }
 
-    # A context over an empty root stays closed, which is what an unconfigured upload place hands the constructor
-    # The guard exists since realpath('') answers the working directory rather than false, which would open the whole site below a place naming no directory
-    # The refusal is asked of every reader, because a root that resolved to the site would let one of them answer for a path no route ever offered
+    # realpath('') answers the working directory rather than false, so an empty root must stay closed for every reader
     #[Test]
     public function theEmptyRootBuildsAClosedContext(): void
     {

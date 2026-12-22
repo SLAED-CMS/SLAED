@@ -14,8 +14,8 @@ final class NodeService {
 
     # Names no type may take: the module itself, the system entries of the tree and the device names Windows keeps
     private const RESERVED = [
-        'node', 'admin', 'index', 'setup', 'core', 'config', 'storage', 'templates', 'plugins', 'uploads', 'tools', 'tests', 'vendor', 'con', 'prn', 'aux', 'nul',
-        'com1', 'com2', 'com3', 'com4', 'com5', 'com6', 'com7', 'com8', 'com9', 'lpt1', 'lpt2', 'lpt3', 'lpt4', 'lpt5', 'lpt6', 'lpt7', 'lpt8', 'lpt9',
+        'node', 'admin', 'index', 'setup', 'core', 'config', 'storage', 'templates', 'plugins', 'assets', 'uploads', 'tools', 'tests', 'vendor', 'con', 'prn', 'aux',
+        'nul', 'com1', 'com2', 'com3', 'com4', 'com5', 'com6', 'com7', 'com8', 'com9', 'lpt1', 'lpt2', 'lpt3', 'lpt4', 'lpt5', 'lpt6', 'lpt7', 'lpt8', 'lpt9',
     ];
 
     # The nine standard replacements, which may be registered although a module of the same name once existed

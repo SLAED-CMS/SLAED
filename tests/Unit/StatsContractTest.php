@@ -12,9 +12,7 @@ final class StatsContractTest extends TestCase
 
     private string $zone = '';
 
-    # The scenarios run tests/Support/contract_probe.php in isolated CLI processes with COUNTER_DIR and LOGS_DIR redirected to a scratch directory
-    # Parallel hits, day and month rollover, archive conflicts, damaged day logs and injected lock failures are asserted on the real counter files
-    # The expected dates follow the time zone of the site the probe runs in, not the zone of the CLI, so a day boundary between the two cannot split them
+    # Scratch counter folders, with dates in the zone of the site, so a day boundary of the CLI zone cannot split them
     protected function setUp(): void
     {
         $this->dir = str_replace('\\', '/', sys_get_temp_dir()).'/slaed_stats_'.bin2hex(random_bytes(6));
@@ -23,6 +21,7 @@ final class StatsContractTest extends TestCase
         date_default_timezone_set((require dirname(__DIR__, 2).'/config/global.php')['gtime']);
     }
 
+    # Restore the time zone and remove the scratch folder
     protected function tearDown(): void
     {
         date_default_timezone_set($this->zone);

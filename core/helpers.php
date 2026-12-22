@@ -362,8 +362,7 @@ function getTplLongCell(string $text, string $label): array {
     return ['prefix_html' => $tpl->getHtmlFrag('popover', ['tip_text' => $text, 'tip_label' => _DETAILS.': '.$label])];
 }
 
-# Render one panel list of the canon from the meaning of its rows; the foot sends one field group per action, and a limit brings the rows chip on the general number
-# A list of one view has no switch of density, and with no pager beside it no head row either
+# Render one panel list of the canon from the meaning of its rows; a list of one view has no switch of density, and with no pager beside it no head row either
 function getTplAdminList(array $data): string {
     global $afile, $tpl, $conf;
     $href = (string)($data['href'] ?? '');

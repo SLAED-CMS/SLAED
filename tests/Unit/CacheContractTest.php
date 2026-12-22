@@ -8,6 +8,7 @@ use PHPUnit\Framework\TestCase;
 # Regression tests of the cache store against production code: the directory race of Cache
 final class CacheContractTest extends TestCase
 {
+    # Load the cache class the tests drive
     public static function setUpBeforeClass(): void
     {
         require_once dirname(__DIR__, 2).'/core/classes/cache.php';

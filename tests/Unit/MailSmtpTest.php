@@ -10,6 +10,7 @@ use ReflectionProperty;
 # The SMTP transport of core/classes/mail.php, driven over a socket pair standing in for the relay so its hazards meet real socket semantics
 final class MailSmtpTest extends TestCase
 {
+    # Load the mail and logger classes without booting the core
     public static function setUpBeforeClass(): void
     {
         require_once BASE_DIR.'/core/classes/logger.php';
@@ -28,15 +29,13 @@ final class MailSmtpTest extends TestCase
         return (new ReflectionMethod(\Mail::class, $meth))->invokeArgs($mailer, $args);
     }
 
-    # Read one of the private fields the dialogue keeps, so a test can assert what a stage 2 queue row would record
+    # Read one of the private fields the dialogue keeps, so a test can assert what a queue row would record
     private function getField(\Mail $mailer, string $name): mixed
     {
         return (new ReflectionProperty(\Mail::class, $name))->getValue($mailer);
     }
 
-    # No test reaches a real relay, and no credential is allowed into a failure message
-    # Stand a socket pair in for the relay: the class writes into one end, the test preloads its answers into the other and reads back what was sent
-    # Both ends carry a short timeout so a missing answer fails the test in seconds instead of holding the suite
+    # A socket pair stands for the relay, so no credential leaves the test, and short timeouts keep a missing answer from hanging
     private function getRelay(\Mail $mailer, string $answ): mixed
     {
         $pair = stream_socket_pair(STREAM_PF_INET, STREAM_SOCK_STREAM, STREAM_IPPROTO_IP);
@@ -48,7 +47,7 @@ final class MailSmtpTest extends TestCase
         return $pair[1];
     }
 
-    # Deliver one message the way the drain does, through the transport rather than through the queue, which from stage 2 is the only path a message takes to a relay
+    # Deliver one message the way the drain does, through the transport rather than through the queue, which is the only path a message takes to a relay
     private function getSend(\Mail $mailer, string $subj = 'Test', string $body = 'Hello'): bool
     {
         return (bool)$this->getCall($mailer, 'setDelivery', ['user@slaed.net', 'info@slaed.net', $subj, $body]);
@@ -221,7 +220,7 @@ final class MailSmtpTest extends TestCase
         $this->assertSame(0, preg_match('/(?<!\r)\n/', $text), 'A line went on the wire with a bare LF');
     }
 
-    # A second message rides the connection the first one opened, which is what makes a stage 2 drain run one handshake rather than one per row
+    # A second message rides the connection the first one opened, which is what makes a drain run one handshake rather than one per row
     #[Test]
     public function aSecondMessageReusesTheOpenConnection(): void
     {

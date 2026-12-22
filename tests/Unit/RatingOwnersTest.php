@@ -73,8 +73,7 @@ final class RatingOwnersTest extends TestCase
         }
     }
 
-    # The shipped rules are exactly four string keys per fixed scope, the readers ask for the keys, and the subsystem opens only behind the mark
-    # The mark is the one of the 8.0 data update, and the rule node.<name> of a registered Node type belongs to that type and is held by NodeConfigTest
+    # Ratings open only behind the data update mark, and a node.<name> rule belongs to its Node type
     #[Test]
     public function theRulesAreFourKeysBehindTheMark(): void
     {
@@ -90,7 +89,9 @@ final class RatingOwnersTest extends TestCase
             $this->assertDoesNotMatchRegularExpression('/explode\(\'\|\',[^;]*conf\[\'ratings\'\]/', $this->getCode($path), $path.' still reads the positional rule');
         }
         $mark = "(\$conf['update']['ratings'] ?? '') === '8.0.0'";
-        $this->assertStringContainsString($mark, $this->getBody('getRatingService'));
+        $body = $this->getBody('getRatingService');
+        $this->assertStringContainsString($mark, $body);
+        $this->assertStringContainsString("'account' => ['_users', 'votes', 'tvotes', 'id', '', ''],", $body, 'The rating map of accounts has changed');
         $help = $this->getCode('core/helpers.php');
         $from = (int)strpos($help, 'function getRatingAsync(');
         $body = substr($help, $from, strpos($help, "\n}\n", $from) - $from);

@@ -61,6 +61,7 @@ keys: website geschwindigkeit, ladezeit, seitengeschwindigkeit, opcache, php per
 <h2>Statische Dateien</h2>
 <ul>
   <li>Die Adresse jedes Stylesheets und Skripts trägt die Version seines Inhalts, etwa <code>theme.css?v=0a5af6e4ae</code>. Der Webserver lässt den Browser eine solche Datei ein Jahr lang behalten.</li>
+  <li>Besucher erhalten die Stylesheets und Skripte der Website ohne Kommentare. Die Website schreibt diese Kopien nach <code>public/assets/</code>, wenn sie die Einstellungen kompiliert. Kommentare in Ihrem Theme kosten also nichts. Kann PHP dort nicht schreiben, liefert die Website die Dateien unverändert aus.</li>
   <li>Eine geänderte Datei erhält eine neue Adresse, sobald im Panel Einstellungen gespeichert werden, und Besucher laden sie bei ihrer nächsten Seite. Ist <ui>Developer Mode?</ui> eingeschaltet, folgt die Adresse der Datei sofort.</li>
   <li>Schriften, Bilder und andere Dateien ohne Version werden eine Woche lang behalten und über ihr <code>ETag</code> geprüft.</li>
   <li>Skripte laden mit <code>defer</code>: parallel, und sie laufen der Reihe nach, sobald die Seite gelesen ist.</li>

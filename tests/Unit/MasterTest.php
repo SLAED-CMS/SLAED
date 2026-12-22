@@ -16,12 +16,14 @@ final class MasterTest extends TestCase
 
     private static array $probe = [];
 
+    # Load the update class and the master module functions
     public static function setUpBeforeClass(): void
     {
         require_once BASE_DIR.'/core/classes/update.php';
         require_once BASE_DIR.'/modules/master/common.php';
     }
 
+    # Remove the master folder a test filled
     protected function tearDown(): void
     {
         self::deleteTree(MASTER_DIR);

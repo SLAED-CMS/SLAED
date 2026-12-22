@@ -60,8 +60,7 @@ final class FileLeaveTest extends TestCase
         $this->assertSame([303, 0, false, true], $run['drop'], 'The file of a deleted material stayed on disk');
     }
 
-    # An upload over a picture of the shared gallery keeps that picture, as two members carry it and the upload service did not name it
-    # The next upload removes the avatar it replaces, and a save without a new picture keeps the current one
+    # A picture of the shared gallery survives a new upload, as two members carry it and the upload service did not name it
     #[Test]
     public function aNewAvatarRemovesTheOneItReplaces(): void
     {

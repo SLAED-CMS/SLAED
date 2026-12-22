@@ -69,8 +69,7 @@ final class UpdateTextTest extends TestCase
         return self::$probe;
     }
 
-    # A text of the BB era: the converted tags become Markdown, breaks hard breaks, smilies emoji, and every text run is escaped to show what the author typed
-    # The forms the old parser rendered convert too: [code=] as [code], whitespace around a value or an alternative text
+    # Every text run of a converted BB text is escaped, so it keeps showing what the author typed
     #[Test]
     public function aBbTextBecomesMarkdownWithItsTextEscaped(): void
     {
@@ -100,8 +99,7 @@ final class UpdateTextTest extends TestCase
         foreach ($cases as $from => $want) $this->assertSame($want, $this->getText($from), 'The BB text '.$from.' did not convert by the grammar');
     }
 
-    # Tags without a Markdown equivalent keep their text, the special tags keep their tokens around a converted content, [usehtml] stays as written
-    # Only balanced pairs of the grammar convert: an unpaired, crossed or misspelled tag and an empty or unsafe address are text
+    # An unpaired, crossed or misspelled tag stays text, and so does an empty or unsafe address
     #[Test]
     public function onlyTheTagsOfTheGrammarConvert(): void
     {
@@ -152,8 +150,7 @@ final class UpdateTextTest extends TestCase
         foreach ($cases as $from => $want) $this->assertSame($want, \getMigrateHtml($from, true), 'The 6.2 text '.$from.' did not become Markdown');
     }
 
-    # The dry run counts per column and writes nothing; the write run converts by origin, a trusted block keeps its raw HTML as Markdown and [usehtml]
-    # The feed block and the field of the type text stay, a text too long for its column once escaped stays BB
+    # The dry run writes nothing, and a text too long for its column once escaped stays BB
     #[Test]
     public function theUnitConvertsEveryTextOnce(): void
     {

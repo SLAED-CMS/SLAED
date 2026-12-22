@@ -56,6 +56,12 @@ class AssetVersionTest extends TestCase
         return $hits[1];
     }
 
+    # The file below the document root an address stands for; a copy without comments lies at the same path below assets/
+    private function getFile(string $url): string
+    {
+        return preg_replace('#^/(?:assets/)?#', '', explode('?v=', $url)[0]);
+    }
+
     # Without a derived map, as in setup.php and update.php, the version is hashed off the file itself
     #[Test]
     public function anAddressWithoutTheMapCarriesTheHashOfItsFile(): void
@@ -129,8 +135,8 @@ class AssetVersionTest extends TestCase
             $this->assertNotEmpty($list, 'The '.$theme.' head prints no asset');
             foreach ($list as $url) {
                 $this->assertMatchesRegularExpression('#^[a-z0-9/._-]+\?v=[0-9a-f]{10}$#', $url, 'An address without a version: '.$url);
-                [$file, $ver] = explode('?v=', $url);
-                $this->assertSame($this->getHash($file), $ver, 'The version of '.$file.' is not the one of its content');
+                $file = $this->getFile($url);
+                $this->assertSame($this->getHash($file), explode('?v=', $url)[1], 'The version of '.$file.' is not the one of its content');
             }
         }
     }
@@ -181,7 +187,7 @@ class AssetVersionTest extends TestCase
         foreach (['aurora', 'admin'] as $theme) {
             $this->assertSame(0, preg_match('#<script(?![^>]*\sdefer\b)[^>]*\ssrc=#', $probe[$theme]['js']), 'A '.$theme.' head script is not deferred');
             $this->assertStringNotContainsString('async', $probe[$theme]['js']);
-            $list = array_map(static fn(string $v): string => substr(explode('?v=', $v)[0], 1), $this->getAddresses($probe[$theme]['js']));
+            $list = array_map($this->getFile(...), $this->getAddresses($probe[$theme]['js']));
             $this->assertSame($want, array_slice($list, 0, count($want)), 'The '.$theme.' head changed the shipped order');
             $this->assertSame($list, array_values(array_unique($list)), 'The '.$theme.' head prints a script twice');
         }

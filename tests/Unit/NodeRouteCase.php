@@ -9,9 +9,7 @@ use PHPUnit\Framework\TestCase;
 # The modes of tests/Support/route_probe.php shared by the classes of the Node routes, split so that ParaTest runs the modes side by side
 abstract class NodeRouteCase extends TestCase
 {
-    # Run one mode of the probe once and memoize it: secure - the public form, tree - the document tree, modes - the display modes
-    # The mode seo covers the canonical addresses, the head and the feeds
-    # Each mode builds its own disposable database and server; its raw answer is kept before the checks, so a failed mode is not started again
+    # Run a probe mode once on its own database and server, keeping the raw answer before the checks so a failed mode is not started again
     protected function getMode(string $mode): array
     {
         static $runs = [];

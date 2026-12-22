@@ -39,7 +39,7 @@ const UI_WFUNC = [
 ];
 
 # HTML element names the markup scan recognises
-# An XML element of a feed or a sitemap is not one of them, because batch 9 asks what a theme cannot restyle, and a theme never styles a feed
+# An XML element of a feed or a sitemap is not one of them, because the scan asks what a theme cannot restyle, and a theme never styles a feed
 const UI_TAGS = [
     'a', 'abbr', 'address', 'article', 'aside', 'audio', 'b', 'blockquote', 'body', 'br', 'button',
     'canvas', 'caption', 'cite', 'code', 'col', 'colgroup', 'datalist', 'dd', 'del', 'details',
@@ -233,9 +233,7 @@ function getArgParts(string $args): array {
     return $out;
 }
 
-# Split one value into the atoms a decision is judged on, descending into the functions that hold them
-# The middle of a clamp() is the rate the value travels between its two bounds, and both bounds are decisions of their own
-# No ladder in the contract carries that rate: every step is px, seconds or unitless, while a rate is measured against the window, so it is marked as arithmetic like `fr`
+# The middle of a clamp() is a rate no token ladder carries, so it is marked as arithmetic like `fr`
 function getValueParts(string $val, bool &$hasvar = false): array {
     $out = [];
     $len = strlen($val);
@@ -341,9 +339,7 @@ function getPropFamily(string $prop): string {
     return 'other';
 }
 
-# Decide whether one atom of one declaration is a visual decision that a token must own
-# How much of a colour a mix carries is a decision whatever property reads the result
-# A percentage gap is measured against the container width, not the page rhythm; every spacing step is a pixel figure, so no step or rename could give it an address
+# A percentage gap follows the container and not the page rhythm, so no spacing step could replace it
 function isDecisionPart(string $prop, array $part, string $val): bool {
     $cont = getContract();
     $fam = getPropFamily($prop);
@@ -575,9 +571,7 @@ function getDistList(array $model, string $prop): array {
     return $out;
 }
 
-# Rule bodies repeated verbatim inside one @media context; a body repeated across contexts is not a duplicate
-# One declaration reaching one token is need, not repetition, like `display: flex` under 122 containers: a list of everything hidden names nothing and scatters each component
-# CSS has no selector list that crosses a file, so a body met in two files cannot be merged at all
+# One declaration reaching one token is need, and CSS cannot merge bodies across files or @media contexts
 function checkDupBlocks(array $model): array {
     $seen = [];
     foreach ($model['rules'] as $rule) {
@@ -660,9 +654,7 @@ function isKnownName(string $name): bool {
     return false;
 }
 
-# Convert one colour value to red, green and blue, or null when it is not a plain colour
-# A colour carrying both modes is read in the half $mode names, because every check downstream measures one mode at a time and a two-mode value would silently skip it
-# Those downstream checks are the ramp and the distinguishability of a categorical set
+# A two-mode colour is read in the half $mode names, or the checks downstream would silently skip it
 function getRgbValues(string $val, string $mode = 'light'): ?array {
     $val = trim(strtolower($val));
     if (preg_match('/^light-dark\(\s*(.+?)\s*,\s*(.+?)\s*\)$/is', $val, $part)) return getRgbValues($mode === 'dark' ? $part[2] : $part[1], $mode);
@@ -697,9 +689,7 @@ function getHslValues(array $rgb): array {
     return [$hue * 60, $sat * 100, $lum * 100];
 }
 
-# Name the colour family one hue belongs to, after saturation has already separated the neutrals
-# Chroma decides beside the ratio: HSL saturation is chroma divided by what the lightness still allows, so a near-white with three points of chroma reads 100
-# Without chroma such a near-white would be filed as a colour it is not
+# HSL saturation reads 100 on a near white with a few points of chroma, so chroma decides beside the ratio
 function getFamilyName(float $hue, float $sat, float $chr, array $conf): string {
     if ($sat < $conf['saturation'] || $chr < $conf['chroma']) return 'gray';
     return match (true) {
@@ -772,10 +762,7 @@ function checkTokenUse(array $model): array {
     return $out;
 }
 
-# Names a theme reads and declares nowhere; `dead` is the other half, where a token declared and never read is loud, while a name read and never declared is silent
-# CSS answers an unknown var() by dropping the whole declaration, with no error, no warning and no pixel that says why
-# A read carrying a fallback is not counted: the author said what happens when the name is absent
-# A name registered under `data` is not counted either, because something outside CSS writes it, which is exactly what that list records
+# An unknown var() silently drops its declaration; a read with a fallback or a name under data is not counted
 function checkUnmetNames(array $model): array {
     $cont = getContract();
     $known = $model['api'];
@@ -803,9 +790,7 @@ function getResolvedValue(string $val, array $api): string {
     return $val;
 }
 
-# Whether one value is a shadow: an offset list, where a colour and a length may each arrive through a token
-# Reading the colour off a literal alone would file a shadow built from the theme's own scrim or ring as something else
-# The same name would then hold two kinds across two themes for no reason a reader could see
+# A shadow may take colour and length through tokens, or one name would hold two kinds across themes
 function isShadowValue(string $val): bool {
     if (str_contains(strtolower($val), 'gradient(')) return false;
     foreach (getArgParts($val) as $layer) {
@@ -817,8 +802,7 @@ function isShadowValue(string $val): bool {
         || (bool)(preg_match('/^[0\s]+var\(/i', $val) && preg_match('/var\(.*var\(/is', $val));
 }
 
-# Name the kind of one token value, which is how one name holding two kinds across themes is caught
-# A colour carrying both modes and a colour mixed from two others are still colours, else a token gaining its dark half reads as another kind than in a theme without it
+# Two-mode and mixed colours stay colours, or a token gaining its dark half would read as another kind
 function getValueKind(string $val): string {
     $val = filterValue($val);
     if ($val === '') return 'empty';
@@ -851,8 +835,7 @@ function checkNameKinds(): array {
     return $out;
 }
 
-# Classes a theme paints against what the repository names
-# A class assembled from a prefix and a suffix is named nowhere in one piece, so a prefix match is reported apart instead of counted as dead
+# A class built from a prefix and a suffix is named nowhere whole, so a prefix match is not counted dead
 function checkClassUse(array $model): array {
     $seen = [];
     foreach ($model['rules'] as $rule) {
@@ -879,14 +862,18 @@ function checkClassUse(array $model): array {
     return $out;
 }
 
-# One class is used when the text carries its whole name
-# The boundary is the name alphabet itself, not a list of delimiters: a class emitted straight after a template tag - `{% endif %}sl-collapsible` - is a use like any other
+# One sl- class is used when the text carries its whole name, bounded by the name alphabet alone; the names of one text are read once for all the classes asked of it
 function isClassUsed(string $name, string $text): bool {
-    return preg_match('/(?<![a-z0-9-])'.preg_quote($name, '/').'(?![a-z0-9-])/i', $text) === 1;
+    static $last = '', $list = [];
+    if ($last !== $text) {
+        preg_match_all('/(?<![a-z0-9-])sl-[a-z0-9-]+/i', $text, $hits);
+        $list = array_flip(array_map(strtolower(...), $hits[0]));
+        $last = $text;
+    }
+    return isset($list[strtolower($name)]);
 }
 
-# Every repository file of the given extensions under the given directories, vendor and storage excluded
-# The walk is the one every source gate shares, so a scratch theme another process is building or removing is never entered
+# The walk is shared by the source gates, so a scratch theme of another process is never entered
 function getRepoFiles(array $exts, array $dirs): array {
     $out = [];
     $base = str_replace('\\', '/', (string)realpath(UI_ROOT));
@@ -1046,9 +1033,7 @@ function getFoldedStrings(string $text): array {
     return $out;
 }
 
-# Name what one string literal hardcodes: a class attribute, an inline style or an HTML tag
-# A regular expression that matches markup does not emit it, and an XML element is not something a theme styles
-# The tag test therefore names HTML elements instead of accepting anything shaped like a tag
+# A regular expression emits no markup and XML is not themed, so only HTML element names count as a tag
 function getMarkupKind(string $text): string {
     if (preg_match('/^([#~\/%@!+])(.*)\1[imsuxADSUXJn]*$/s', $text) && preg_match('/[\[\](){}\\\\|^$*+?]/', $text)) return '';
     if (preg_match('/\bclass\s*=\s*["\']/i', $text)) return 'class';

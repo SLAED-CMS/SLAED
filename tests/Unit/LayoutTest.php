@@ -17,6 +17,7 @@ final class LayoutTest extends TestCase
     private static string $tdir = '';
     private static string $mods = '';
 
+    # A scratch theme and module folder under unique names keep the tree and parallel runs untouched
     public static function setUpBeforeClass(): void
     {
         require_once BASE_DIR.'/core/classes/template.php';
@@ -50,6 +51,7 @@ final class LayoutTest extends TestCase
         }
     }
 
+    # Remove the scratch theme, the module folder and the compiled templates of that theme
     public static function tearDownAfterClass(): void
     {
         foreach ([self::$tdir, self::$mods, BASE_DIR.'/storage/cache/templates/'.self::$theme] as $root) {

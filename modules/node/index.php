@@ -364,8 +364,7 @@ function getNodeViewData(NodeType $type, Node|NodeTarget $node, string $mode): a
     return (new NodeView($prs, $fld))->getNodeView($type, $node, $mode);
 }
 
-# The labels of the states and the priorities of a request of support, keyed by the numbers the two maps of config/node.php store
-# The panel reads a state as one word, the author on the site the whole phrase
+# The labels of the states and priorities of a support request by the numbers of config/node.php; the panel reads one word, the author the whole phrase
 function getNodeSupportLabels(bool $short = false): array {
     global $conf;
     $slab = $short ? ['staff' => _WAITING, 'author' => _NODE_WDONE, 'closed' => _NODE_WCLOSE]

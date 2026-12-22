@@ -21,9 +21,7 @@ final class PointTest extends TestCase
 
     private static array $probe = [];
 
-    # The probe tests/Support/point_probe.php boots the real core in an isolated CLI process against a disposable schema of the shipped account table and journal
-    # The same run executes the DDL of setup/sql/table.sql, every persistent result is read by a connection of its own, and the site database is never touched
-    # Run the probe once and memoize its report for every test in this class
+    # The probe runs once on a disposable schema built from setup/sql/table.sql and never touches the site database
     private function getProbe(): array
     {
         if (self::$probe !== []) return self::$probe;
@@ -282,9 +280,7 @@ final class PointTest extends TestCase
         $this->assertSame([true, [10], 10], $run['alive'], 'The same event could not be repeated whole on a new connection');
     }
 
-    # An owner whose snapshot is older than the award of a rival: with snapshot isolation the server drops the whole transaction, the class throws and the owner repeats everything
-    # Without it the unique key stops the repeat the snapshot hid, the repeat is the empty success it always is, and the owner keeps and commits its main action
-    # The limit is read from the snapshot of the owner by decision of 2026-09-19: parallel requests of one account may pass it by their number, and no neighbour ever deadlocks
+    # The limit is read from the owner's snapshot on purpose, so parallel requests may pass it but never deadlock or double
     #[Test]
     public function aStaleSnapshotNeverAwardsTwice(): void
     {
@@ -317,8 +313,7 @@ final class PointTest extends TestCase
         $this->assertSame([[5, 5], 10], $run['bound'], 'Concurrent writers passed the limit between them');
     }
 
-    # The shared reset of the account admin screen runs in batches of 500, splits a balance above a million into parts, and a repeat after a failed commit debits nothing twice
-    # The function is lifted out of modules/account/admin/index.php by name and driven with the core globals pointed at the disposable schema
+    # The reset is lifted out of the account admin file by name, and a repeat after a failed commit must debit nothing twice
     #[Test]
     public function theSharedResetResumesWithoutASecondDebit(): void
     {

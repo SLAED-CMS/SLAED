@@ -14,8 +14,7 @@ final class CommentNotifyTest extends TestCase
     private static array $probe = [];
     private static array $src = [];
 
-    # Run tests/Support/contract_probe.php once and memoize its report for every scenario in this class
-    # The probe drives both writes of the handler in its order inside a transaction it always rolls back, so a job or a comment written alone shows as a number
+    # The probe runs both writes in the handler's order inside a rolled back transaction, so a job or a comment written alone shows as a number
     private function getProbe(): array
     {
         if (self::$probe !== []) return self::$probe;
@@ -135,9 +134,7 @@ final class CommentNotifyTest extends TestCase
         $this->assertLessThan(500, $data['notify'], 'The notification alone took longer than half a second');
     }
 
-    # The handler owns one transaction and both writes happen inside it, the notification only for a comment this request stored
-    # The handler is not called from CLI; its wiring is read from the source instead
-    # A reply to a request of support is announced by its extension alone, so the general notice leaves that one type of target out
+    # The handler is not called from CLI, so its one transaction around comment and notification is read from the source
     #[Test]
     public function theHandlerOwnsTheTransactionSpanningBothWrites(): void
     {

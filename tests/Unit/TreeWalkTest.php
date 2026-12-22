@@ -59,13 +59,16 @@ final class TreeWalkTest extends TestCase
         $this->assertDirectoryDoesNotExist(self::$path);
     }
 
-    # A theme listing asks the same question of a directory name, so a half-built copy is no theme of the tree
+    # A listing of themes or modules asks the same question of a directory name, so a half-built copy or a module of a probe is no part of the tree
     #[Test]
-    public function aThemeListingSkipsTheScratchTheme(): void
+    public function aListingSkipsWhatAnotherProcessBuilds(): void
     {
         $this->assertTrue(isTreeSkipped(self::$root.'/public/templates/scratch-0123abcd'));
         $this->assertTrue(isTreeSkipped(str_replace('/', '\\', self::$root).'\\storage\\cache'));
         $this->assertFalse(isTreeSkipped(self::$root.'/public/templates/aurora'));
         $this->assertFalse(isTreeSkipped(self::$root.'/public/templates/scratch-notours'));
+        foreach (['apiprobe', 'apibroken', 'apiidle'] as $name) $this->assertTrue(isTreeSkipped(self::$root.'/modules/'.$name), $name);
+        $this->assertFalse(isTreeSkipped(self::$root.'/modules/account'));
+        $this->assertTrue(isTreeSkipped(self::$root.'/public/assets/templates'), 'A copy without comments is read as a source');
     }
 }

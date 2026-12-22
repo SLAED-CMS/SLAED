@@ -253,7 +253,7 @@ Le modèle est compilé en PHP et stocké dans `storage/cache/templates/<thème>
 > [!CAUTION]
 > Le moteur ne retire pas la balise d'ouverture PHP d'un fichier du thème : ce code s'exécute à l'affichage de la page. Une erreur dans un modèle arrête les pages qui l'affichent.
 
-Après avoir modifié un style ou un script du thème, supprimez `config/local.php` ou enregistrez n'importe quels paramètres dans le panneau d'administration : c'est là que le système prend la version du fichier qui figure dans l'adresse.
+Après avoir modifié un style ou un script du thème, supprimez `config/local.php` ou enregistrez n'importe quels paramètres dans le panneau d'administration. Les visiteurs reçoivent une copie du fichier sans commentaires, et le système ne la met à jour qu'à ce moment.
 
 ### Les thèmes lors d'une mise à jour
 
@@ -541,7 +541,7 @@ Options All -ExecCGI -Indexes -Includes +FollowSymLinks
 La compression et les durées de cache du navigateur sont déjà activées dans le `.htaccess` standard, et figurent pour Nginx dans `nginx.conf.example`. Chaque adresse de style ou de script que le système écrit dans la page porte la version de son contenu : `templates/aurora/assets/css/theme.css?v=0a5af6e4ae`. Le navigateur garde un tel fichier un an sans interroger de nouveau le serveur, et un fichier modifié reçoit une nouvelle adresse. Tout le reste du contenu statique est gardé une semaine, puis comparé avec le serveur. Les pages du site ne sont jamais mises en cache.
 
 > [!IMPORTANT]
-> Les versions des adresses sont prises dans le cache de configuration `config/local.php`. Si un fichier de thème ou de plugin est remplacé, supprimez `config/local.php` ou enregistrez n'importe quels paramètres dans le panneau d'administration. Sinon, la page continuera d'écrire l'ancienne version, et les visiteurs qui reviennent garderont l'ancien fichier.
+> Les versions des adresses sont prises dans le cache de configuration `config/local.php`. Si un fichier de thème ou de plugin est remplacé, supprimez `config/local.php` ou enregistrez n'importe quels paramètres dans le panneau d'administration. Sinon, la page continuera d'écrire l'ancienne version, et les visiteurs garderont l'ancien fichier.
 
 ### Mémoire pour les images
 

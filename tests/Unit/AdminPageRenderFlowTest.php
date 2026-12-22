@@ -15,6 +15,7 @@ namespace Tests\Unit {
 
     final class AdminPageRenderFlowTest extends TestCase
     {
+        # Reset the globals the page layouts read, so no test sees the state of another
         protected function setUp(): void
         {
             $GLOBALS['__test_theme'] = 'admin';
@@ -35,6 +36,7 @@ namespace Tests\Unit {
             ];
         }
 
+        # The admin page renders through its layout with meta, links and scripts in place
         #[Test]
         public function adminPageUsesAdminLayoutContract(): void
         {
@@ -63,6 +65,7 @@ namespace Tests\Unit {
             $this->assertStringContainsString('0.001 sec', $html);
         }
 
+        # The message page takes the bare layout
         #[Test]
         public function messagePageUsesBareLayoutContract(): void
         {

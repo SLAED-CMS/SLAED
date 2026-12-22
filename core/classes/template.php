@@ -22,6 +22,20 @@ class Template {
     protected static ?bool $devMode = null;
     protected static ?int $mtime = null;
 
+    # The grammar of a copy: the own files, a text no copy is made of, the comments that stay, the parts of both languages, the words a regular expression follows
+    private const OWNASSET = '#^(?:templates/[^/]+/(?!assets/vendor/)|plugins/(?:system|presentation)/)(?!.*\.min\.)#';
+    private const NOCOPY = '/^\s*(?:import|export)\b|\bimport\.meta\b|\bcurrentScript\b|sourceMappingURL|@import|\bimage-set\(/im';
+    private const NOTEKEEP = '~^/\*!|@(?:license|preserve|copyright)|\blicen[sc]e:|\bcopyright\s+\d|\(c\)|©~i';
+    private const TEXTPART = '"(?:[^"\\\\\n]|\\\\.)*+"|\'(?:[^\'\\\\\n]|\\\\.)*+\'';
+    private const CSSPART = '~\G(?:(?<note>/\*.*?\*/)|(?<text>'.self::TEXTPART.')'
+        .'|url\(\s*+(?:(?<quote>["\'])(?<addr>(?:(?!\k<quote>)[^\\\\\n])*+)\k<quote>|(?<bare>[^"\'()\\\\\s]++))\s*+\)'
+        .'|(?:[^"\'/\\\\u]++|\\\\.|/(?!\*)|u(?!rl\())++)~is';
+    private const JSPART = '~\G(?:(?<note>//[^\n]*+|/\*.*?\*/)|(?<text>'.self::TEXTPART
+        .'|(?<tick>`(?:[^`\\\\$]|\\\\.|\$(?!\{)|\$(?<hole>\{(?:[^`"\'{}]|'.self::TEXTPART.'|(?&tick)|(?&hole))*+\}))*+`))'
+        .'|[^"\'`/\\\\]++|/(?!\*))~s';
+    private const JSREGEX = '~\G/(?:[^/\\\\\[\n]|\\\\.|\[(?:[^\]\\\\\n]|\\\\.)*+\])++/[a-z]*+~';
+    private const JSBEFORE = ['return', 'typeof', 'case', 'in', 'of', 'delete', 'void', 'throw', 'new', 'else', 'do', 'await', 'yield', 'instanceof'];
+
     # Set the template and cache paths of the theme; the theme lives in PUBLIC_DIR and its compiled copy in the project cache, which no browser reaches
     public function __construct(string $theme = 'default') {
         $this->theme = $this->checkName($theme) ? $theme : 'default';
@@ -715,21 +729,86 @@ class Template {
         return $this->getHtml('fragments', 'head-script-src', ['src' => $path, 'attr' => 'defer']);
     }
 
-    # An asset address with the version of its content from the derived map; dev_mode and a run without the map hash the file per request, an unknown file stays plain
+    # An asset address with the version of its content, of its copy without comments where the map has one; dev_mode and a run without the map print the source and hash it
     public static function getAssetUrl(string $file): string {
         global $conf;
         $map = $conf['derived']['version'] ?? null;
-        if (empty($conf['dev_mode']) && is_array($map)) $ver = $map[$file] ?? '';
+        $done = empty($conf['dev_mode']) && is_array($map);
+        if ($done) $ver = $map[$file] ?? '';
         else $ver = is_file(PUBLIC_DIR.'/'.$file) ? substr(sha1_file(PUBLIC_DIR.'/'.$file), 0, 10) : '';
-        return HOME_PATH.(($ver !== '') ? $file.'?v='.$ver : $file);
+        return HOME_PATH.(($done && isset($conf['derived']['copy'][$file])) ? 'assets/' : '').$file.(($ver !== '') ? '?v='.$ver : '');
     }
 
-    # The derived map of every stylesheet and script below templates/ and plugins/ to the first ten hex characters of its SHA-1
+    # The text of a stylesheet or a script without its comments, a relative url() turned to its place from below assets/; '' for a text that cannot be read for certain
+    public static function getAssetCopy(string $file, string $text): string {
+        $css = str_ends_with($file, '.css');
+        if (preg_match(self::NOCOPY, $text) === 1) return '';
+        $back = str_repeat('../', substr_count($file, '/') + 1).dirname($file).'/';
+        $out = '';
+        for ($pos = 0, $size = strlen($text); $pos < $size; $pos += strlen($hit)) {
+            $one = [];
+            $slash = !$css && $text[$pos] === '/' && !in_array($text[$pos + 1] ?? '', ['/', '*'], true) && self::isRegexPlace(substr($out, -200));
+            $done = $slash && preg_match(self::JSREGEX, $text, $one, 0, $pos) === 1;
+            if (!$done && preg_match($css ? self::CSSPART : self::JSPART, $text, $one, 0, $pos) !== 1) return '';
+            $hit = $one[0];
+            if (($one['note'] ?? '') !== '' && preg_match(self::NOTEKEEP, $hit) !== 1) {
+                $next = $text[$pos + strlen($hit)] ?? "\n";
+                $lead = rtrim($out, " \t");
+                if ($lead === '' || $lead[-1] === "\n") [$out, $hit] = [$lead, $hit.(($next === "\n") ? "\n" : '')];
+                elseif ($next === "\n") $out = $lead;
+                elseif (!ctype_space($out[-1]) && !ctype_space($next)) $out .= $css ? '/**/' : (str_contains($hit, "\n") ? "\n" : ' ');
+                elseif (!$css && str_contains($hit, "\n")) $out .= "\n";
+                continue;
+            }
+            $addr = ($one['bare'] ?? '') ?: ($one['addr'] ?? '');
+            $far = $addr === '' || preg_match('~^(?:[a-z][a-z0-9+.-]*:|[/#])~i', $addr) === 1;
+            $out .= $far ? $hit : 'url('.$one['quote'].$back.$addr.$one['quote'].')';
+        }
+        return $out;
+    }
+
+    # Whether a slash after the end of a script opens a regular expression and does not divide
+    private static function isRegexPlace(string $text): bool {
+        $last = preg_match('~([\w$\x80-\xff]+|.)\s*$~sD', $text, $hit) === 1 ? $hit[1] : '';
+        return trim($last) === '' || in_array($last, self::JSBEFORE, true) || (strlen($last) === 1 && str_contains('(,=:[!&|?{};+-*%<>~^', $last));
+    }
+
+    # Write the copies without comments below ASSETS_DIR and answer the files that have one; where the folder is closed to PHP a page prints the sources
+    public static function setAssetCopies(array $map): array {
+        $out = [];
+        foreach (array_keys($map) as $file) {
+            if (preg_match(self::OWNASSET, $file) !== 1) continue;
+            $path = ASSETS_DIR.'/'.$file;
+            $text = is_file(PUBLIC_DIR.'/'.$file) ? self::getAssetCopy($file, (string)file_get_contents(PUBLIC_DIR.'/'.$file)) : '';
+            if ($text !== '' && ((is_file($path) && file_get_contents($path) === $text) || self::setAssetFile($path, $text))) $out[$file] = true;
+        }
+        return $out;
+    }
+
+    # Replace one copy whole through a temporary file of its own name; the modes let the web server read it whatever the umask of PHP is
+    private static function setAssetFile(string $path, string $text): bool {
+        $dirs = [];
+        for ($dir = dirname($path); !is_dir($dir); $dir = dirname($dir)) $dirs[] = $dir;
+        if (!is_writable($dir)) return false;
+        foreach (array_reverse($dirs) as $dir) {
+            if (!is_dir($dir) && !mkdir($dir) && !is_dir($dir)) return false;
+            chmod($dir, 0755);
+        }
+        $temp = $path.'.'.bin2hex(random_bytes(6)).'.tmp';
+        $done = file_put_contents($temp, $text) === strlen($text) && chmod($temp, 0644);
+        for ($i = 0; $done && $i < 5 && !rename($temp, $path); $i++) usleep(20000);
+        if (!is_file($temp)) return $done;
+        unlink($temp);
+        return false;
+    }
+
+    # The derived map of every stylesheet and script below templates/ and plugins/ to ten hex characters of its SHA-1; a folder removed while the walk is under way is passed by
     public static function getAssetVersions(): array {
         $out = [];
         foreach (['templates', 'plugins'] as $dir) {
             if (!is_dir(PUBLIC_DIR.'/'.$dir)) continue;
-            foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(PUBLIC_DIR.'/'.$dir, FilesystemIterator::SKIP_DOTS)) as $file) {
+            $tree = new RecursiveDirectoryIterator(PUBLIC_DIR.'/'.$dir, FilesystemIterator::SKIP_DOTS);
+            foreach (new RecursiveIteratorIterator($tree, RecursiveIteratorIterator::LEAVES_ONLY, RecursiveIteratorIterator::CATCH_GET_CHILD) as $file) {
                 if (!in_array(strtolower($file->getExtension()), ['css', 'js'], true)) continue;
                 $out[str_replace('\\', '/', substr($file->getPathname(), strlen(PUBLIC_DIR) + 1))] = substr(sha1_file($file->getPathname()), 0, 10);
             }

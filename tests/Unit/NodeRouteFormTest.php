@@ -9,8 +9,7 @@ use PHPUnit\Framework\Attributes\Test;
 # The public form of Node over route_probe.php secure: the upload right and limits, the write window, the captcha, the categories, the links, the notice and the import
 final class NodeRouteFormTest extends NodeRouteCase
 {
-    # A file of the public form is stored only under the upload right of the type, for an active role that is no link, within the max of its role and maxfiles of the rule
-    # A request refused for a file past a limit takes back the files it stored before that file
+    # A request refused for a file past a limit must take back the files it stored before that file
     #[Test]
     public function theFormStoresAFileOnlyWithinItsRightAndLimits(): void
     {

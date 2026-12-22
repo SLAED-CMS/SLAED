@@ -31,6 +31,7 @@ final class TemplateOutputTest extends TestCase
         };
     }
 
+    # Remove the template cache folder of this process
     public static function tearDownAfterClass(): void
     {
         $dir = sys_get_temp_dir().'/slaed_tpl_output_'.getmypid();

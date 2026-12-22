@@ -48,6 +48,7 @@ namespace Tests\Unit {
 
     final class AdminLoginBridgeFlowTest extends TestCase
     {
+        # Seed the globals the admin theme reads with a signed-out visitor
         protected function setUp(): void
         {
             $GLOBALS['__test_theme'] = 'admin';
@@ -74,6 +75,7 @@ namespace Tests\Unit {
             ];
         }
 
+        # The auth-form partial renders the login fields with the captcha and the hidden operation
         #[Test]
         public function adminLoginFlowUsesNewAuthFormPartialHappyPath(): void
         {
@@ -105,6 +107,7 @@ namespace Tests\Unit {
             $this->assertStringContainsString('name="op"', $html);
         }
 
+        # The auth-form partial renders the registration form of an administrator with its values
         #[Test]
         public function adminRegistrationFlowUsesNewAuthFormPartialHappyPath(): void
         {
@@ -135,6 +138,7 @@ namespace Tests\Unit {
             $this->assertStringContainsString('Send', $html);
         }
 
+        # A missing theme renders an empty string rather than failing
         #[Test]
         public function adminAuthFormReturnsEmptyStringWhenThemeIsMissing(): void
         {

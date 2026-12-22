@@ -37,6 +37,7 @@ final class TemplateCacheTest extends TestCase
         };
     }
 
+    # Remove the scratch cache and theme folders after the class
     public static function tearDownAfterClass(): void
     {
         foreach ([self::$dir.'/cache/*', self::$dir.'/theme/fragments/*'] as $mask) foreach (glob($mask) ?: [] as $file) unlink($file);

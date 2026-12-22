@@ -4,7 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the Privat class of docs/PRIVAT-2026.md
+# CLI probe for the Privat class
 # It boots the real core the way index.php does, then drives the class against a disposable schema that carries the two shipped tables it talks to
 # The fixture mailbox is written state by state rather than through the class, so every predicate of the plan is read against rows whose expected answer is known in advance
 # Every scenario reseeds that mailbox, so the order the scenarios run in cannot decide what any of them sees
@@ -37,8 +37,7 @@ function getProbeRoot(): PDO {
     return new PDO('mysql:host='.$conf['db']['host'].';charset=utf8mb4', $conf['db']['uname'], $conf['db']['pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 }
 
-# One shipped CREATE TABLE out of the fresh schema, filled for the disposable database
-# The class must be driven against the table the installation really carries, so the definition is read from setup/sql/table.sql and never written out here
+# Read the definition from setup/sql/table.sql, so the class is driven against the table an installation carries
 function getProbeTable(string $name): string {
     $text = (string)file_get_contents(BASE_DIR.'/setup/sql/table.sql');
     if (!preg_match('/CREATE TABLE `\{prefix\}_'.$name.'`.*?\n\)\s*ENGINE=[^;]*;/s', $text, $hit)) throw new RuntimeException('table.sql carries no '.$name.' table');
@@ -94,8 +93,7 @@ function setProbeSeed(): void {
     }
 }
 
-# Build the class over the disposable schema, with the module settings one scenario needs put in front of the shipped ones
-# The whole configuration is handed over as the site boots it; the censor list of the write normalization is read from the site settings by filterSourceText()
+# Build the class over the disposable schema with scenario settings put in front of the shipped ones
 function getProbeMail(array $sett = []): Privat {
     global $conf;
     return new Privat($GLOBALS['pdb'], ['privat' => $sett + $conf['privat']] + $conf);
@@ -157,8 +155,7 @@ function getProbeBoxes(): array {
 # The body one snippet scenario is read from: source markup of both syntaxes over several lines, which one row has to answer as a single plain line
 const PROBESNIP = "# Head\n\n[b]bold[/b] <b>html</b> **stars** [link](http://slaed.net/x)\n> quote\n> > \\- nested \\*kept\\*\nend";
 
-# What a list row answers for the body of its message: the markup of the cut is gone, a multibyte cut stays whole, and a tag the cut broke open never reaches the row
-# The bodies are written straight into the fixture, because what is read here is the cut of the server and not what a send normalizes on its way in
+# Bodies are written straight into the fixture, because the server cut is under test and not the send normalization
 function getProbeSnip(): array {
     setProbeSeed();
     $pdb = $GLOBALS['pdb'];
@@ -203,8 +200,7 @@ function getProbeViews(): array {
     ];
 }
 
-# Every refusal of the send path and the one accepted send, whose id is checked against the row that was really written
-# The saved scenario is an acceptance and not a refusal: a full saved folder leaves the inbox with room, and the inbox is where an arriving message lands
+# A full saved folder is an accepted send, because an arriving message lands in the inbox
 function getProbeSend(): array {
     setProbeSeed();
     $prv = getProbeMail();
@@ -325,8 +321,7 @@ function getProbeAdmin(): array {
     return $out;
 }
 
-# A statement the server refuses has to take its own transaction with it and leave the connection usable for the next caller
-# A trigger that signals on every write is what makes that failure happen at a known moment instead of being waited for
+# A trigger makes a write fail at a known moment, and the connection must stay usable afterwards
 function getProbeFail(): array {
     setProbeSeed();
     $prv = getProbeMail(['send' => 0]);
@@ -369,8 +364,7 @@ function deleteProbeTrigger(): void {
     $GLOBALS['pdb']->getSqlQuery('DROP TRIGGER probetry');
 }
 
-# The lock protocol against a second session that holds the account row: a send and a save that reads a quota both have to wait for it, and every write that reads none does not
-# The wait is bounded to a second on both sides, so a lock the class fails to take shows up as a refusal instead of as a hanging probe
+# A second session holds the account row with a one second wait, so a missing lock shows up instead of hanging
 function getProbeLock(): array {
     setProbeSeed();
     $pdb = $GLOBALS['pdb'];
@@ -419,8 +413,7 @@ function getProbeRetry(): array {
     return $out;
 }
 
-# One competing send, run by a process of its own against the schema of the main run, held back until the moment every rival was given
-# Two sends reaching the last free place of one mailbox at once is the only way to read what a quota recheck answers, so it takes real processes
+# A competing send needs its own process, the only way two sends reach the last free place at once
 function getProbeRival(string $base, float $when, int $uid, int $room): array {
     global $conf;
     $GLOBALS['pname'] = $base;
@@ -430,8 +423,7 @@ function getProbeRival(string $base, float $when, int $uid, int $room): array {
     return $prv->addMessage($uid, 'anna', 'rival title', 'rival body', '127.0.0.1');
 }
 
-# Two accounts sending into the one free place of the same mailbox at the same moment: exactly one of them may be accepted
-# The mailbox is left with the place it had, so a quota that both sends passed shows up as a mailbox holding one message more than it can
+# Two sends into the last free place of one mailbox must accept exactly one
 function getProbeRace(): array {
     setProbeSeed();
     $prv = getProbeMail();
@@ -471,9 +463,7 @@ function setProbeMode(string $mode): string {
     return getEditorMode();
 }
 
-# What one send really stores and what a reader of that row really sees, whatever editor the request was written with
-# The stored bytes have to be the source the author submitted, because a body that was escaped on the way in can no longer be told from one whose author typed the escape
-# The rendering is asked of the same call both adapters make, so what the probe reads is what the mailbox and the administrator panel put on the page
+# The stored bytes must be the submitted source, or escaped input cannot be told from a typed escape
 function getProbeContent(): array {
     global $conf, $prs, $tpl;
     setProbeSeed();
@@ -496,8 +486,7 @@ function getProbeContent(): array {
     return $out;
 }
 
-# What the write normalization still does to a submitted field once the escape is gone: the tokens a visitor may not open and the censor list
-# A bare address is stored as typed, as the parser links it at render; the rendering of the body is asked for the same run
+# The write normalization still strips forbidden tokens and censors, while a bare address is stored as typed
 function getProbeWriter(): array {
     global $conf, $prs;
     setProbeSeed();

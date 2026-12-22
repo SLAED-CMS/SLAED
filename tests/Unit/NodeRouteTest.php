@@ -23,9 +23,7 @@ final class NodeRouteTest extends TestCase
         return str_replace('\\', '/', dirname(__DIR__, 2));
     }
 
-    # The probe builds one disposable MariaDB database from the shipped table.sql, a scratch configuration of three types and a scratch upload root with the release guards
-    # The real index.php and admin.php answer real HTTP requests of the built-in server with tests/Support/route_web.php as router
-    # Run the probe once and memoize the runs; a probe that cannot create its database or start its server is a failure, not a skip
+    # Real HTTP requests run once on a scratch setup, and a probe without database or server is a failure, not a skip
     private function getRuns(): array
     {
         if (self::$probe === []) {
@@ -125,8 +123,7 @@ final class NodeRouteTest extends TestCase
         $this->assertSame(404, $run['retired'], 'The retired attach operation still serves a file');
     }
 
-    # The resources: an image is shown without counting, a download is counted before a whole body or a range from zero only, an external visit before its redirect
-    # An external address of an image role is no redirect
+    # A download counts only before a whole body or a range from zero, and an external image address is no redirect
     #[Test]
     public function theResourcesCountOnlyAnAllowedStart(): void
     {

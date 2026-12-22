@@ -178,77 +178,12 @@ The default audit discovers one current detail URL for each active content modul
 Directory:
 - `tests/Unit`
 
-Current unit test files include:
-- `AdminLoginBridgeFlowTest.php`
-- `AdminPageRenderFlowTest.php`
-- `AdminPreviewBridgeFlowTest.php`
-- `ApiEntryTest.php`
-- `ApiRouterTest.php`
-- `BackupContractTest.php`
-- `BackupIntegrationTest.php`
-- `BackupPartTest.php`
-- `CacheContractTest.php`
-- `CommentIsolationTest.php`
-- `CommentNotifyTest.php`
-- `CommentReadTest.php`
-- `CommentStateTest.php`
-- `CommentTargetTest.php`
-- `CommentThreadTest.php`
-- `CommentTransportTest.php`
-- `CommentTrustBoundaryTest.php`
-- `CommentWriteTest.php`
-- `DatabaseBatchTest.php`
-- `DatabaseTest.php`
-- `DeskKeysTest.php`
-- `EditorFormatTest.php`
-- `EditorRoomTest.php`
-- `EditorWindowTest.php`
-- `FileManagerCatalogTest.php`
-- `FileManagerEditTest.php`
-- `FileManagerLockTest.php`
-- `FileManagerOpsTest.php`
-- `FileManagerPathTest.php`
-- `GeoipReaderTest.php`
-- `ImageThumbTest.php`
-- `InputFilterTest.php`
-- `InputVarContractTest.php`
-- `MailCampaignTest.php`
-- `MailConfigTest.php`
-- `MailDrainTest.php`
-- `MailHeaderTest.php`
-- `MailQueueTest.php`
-- `MailSmtpTest.php`
-- `MailTransportTest.php`
-- `MasterTest.php`
-- `OauthLinkTest.php`
-- `OauthTest.php`
-- `ParserFixturesTest.php`
-- `PasswordHashTest.php`
-- `PrivatClassTest.php`
-- `PrivatMigrationTest.php`
-- `ReleaseToolTest.php`
-- `RouteBuildTest.php`
-- `RouteMoveTest.php`
-- `RouteParseTest.php`
-- `RouteRegistryTest.php`
-- `RouteWriterTest.php`
-- `SchedulerLockTest.php`
-- `StatsContractTest.php`
-- `StructureTest.php`
-- `ThemeContractTest.php`
-- `ThemeCreationTest.php`
-- `UiAuditTest.php`
-- `UpdateApplyTest.php`
-- `UpdateClientTest.php`
-- `UpdateFetchTest.php`
-- `UpdateGateTest.php`
-- `UpdateMergeTest.php`
-- `UpdateSignTest.php`
-- `UploadContractTest.php`
-- `UploadFallbackTest.php`
-- `UploadFormatTest.php`
-- `UploadIntegrationTest.php`
-- `ViewBridgeSmokeTest.php`
+One file per feature, named for it: `Comment*`, `Backup*`, `FileManager*`, `Mail*`, `Node*`, `Route*`, `Update*`,
+`Upload*`. Pick the one that holds a change by its name or by a search for the function in `tests/Unit/`.
+
+`ScreenSweepTest` opens every section of the panel, every module and every file of `blocks/` once over real requests
+and fails when a page breaks or writes an error. It reads its lists from the tree, so a new section, module or block
+is covered without a new test.
 
 The updater tests and what each holds are listed in `docs/UPDATE.md`, "Tests". A test run trusts the test keys of
 `tests/Fixtures/update/` through `UPDATE_KEYS`, which `tests/Support/test_keys.php` defines before the core.
@@ -269,21 +204,20 @@ Excludes:
 - `tests/Unit`
 - `tests/bootstrap.php`
 
-Current validation test files include:
-- `BlockValidationTest.php`
-- `ConfigValidationTest.php`
-- `ErrorPageContractTest.php`
-- `InsertValidationTest.php`
-- `LanguageValidationTest.php`
-- `ModuleStructureTest.php`
-- `PhpFileFormatTest.php`
-- `TextFileEncodingTest.php`
-- `SchemaConventionTest.php`
-- `SchemaUpdateValidationTest.php`
-- `SecurityValidationTest.php`
-- `SeoSemanticsValidationTest.php`
-- `SetupFileWarningTest.php`
-- `TemplateValidationTest.php`
+| Test | Holds |
+|---|---|
+| `PhpFileFormatTest` | the syntax, encoding, line endings, comments and line length of every PHP file of the tree |
+| `TextFileEncodingTest` | the encoding of every other text file: HTML, CSS, JS, Markdown, SQL, JSON, YAML, SVG |
+| `SecurityValidationTest` | no superglobal in an SQL statement, an `include` or a shell command, no `eval()` on a variable, no deprecated API |
+| `InsertValidationTest` | every `INSERT` of the code and of `insert.sql` fits its table: required and unknown columns, the number of values |
+| `LanguageValidationTest` | six locales with the same constants, and in each value the placeholders of its Russian original |
+| `ModuleStructureTest` | `index.php`, its guard against a direct call, the panel part, unique function names |
+| `BlockValidationTest` | the names of the files of `blocks/`, no `eval()` and no shell command in them |
+| `ConfigValidationTest` | the required files of `config/`, the parameters of `db.php`, an array from every file |
+| `TemplateValidationTest` | conditionals, HTML structure and references of the templates, independent themes |
+| `ErrorPageContractTest` | the error pages |
+| `SchemaConventionTest`, `SchemaUpdateValidationTest` | the columns of `table.sql` and the statements of the update |
+| `SeoSemanticsValidationTest` | the head fragments, the default JSON-LD and the headings |
 
 ## Recommended Order
 For focused code work:

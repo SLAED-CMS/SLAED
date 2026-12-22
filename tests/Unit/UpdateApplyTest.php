@@ -149,6 +149,7 @@ final class UpdateApplyTest extends TestCase
         $this->assertSame(0, $run['look']['cache'], 'Going back left cached pages or assets');
         $this->assertFalse($run['look']['local'], 'Going back left the cached configuration');
         $this->assertSame(200, $run['site']);
+        $this->assertTrue($run['copy'], 'The first page after going back leaves the visitors the stylesheet of 8.0.1');
     }
 
     # A database step that fails after creating a table and a column rolls back by itself: files, config/ with its marks and the database, the site open again

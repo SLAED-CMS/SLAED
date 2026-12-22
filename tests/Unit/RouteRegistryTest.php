@@ -18,8 +18,7 @@ final class RouteRegistryTest extends TestCase
 
     private static string $work = '';
 
-    # The probe tests/Support/registry_probe.php boots the real core and works in a disposable schema it drops again
-    # Run the probe once and memoize its report for every test in this class
+    # Runs tests/Support/registry_probe.php once per name on the real core with a disposable schema
     private function getRun(string $name): array
     {
         if (self::$probe === []) {

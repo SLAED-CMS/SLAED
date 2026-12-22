@@ -139,8 +139,7 @@ function getProfilePort(): int {
     return $port;
 }
 
-# Finish the run in every case: stop the guard server, drop the database and the scratch unless --keep, write and print the report, exit 1 on an error or a failed check
-# It is also the way out of a failure before the core booted, which must never reach the class that extends the database facade of the core
+# The only way out of the run, a failure before the core boot included, which must never reach the class that extends the core database facade
 function setProfileEnd(): never {
     global $pguard, $popt, $preport, $pname, $pwork;
     deleteProfileGuard($pguard);
@@ -167,7 +166,7 @@ try {
     setProfileConfig($pwork.'/config', $pport);
     $pguard = addProfileGuard($pwork, $pport);
     foreach (['CONFIG_DIR' => 'config', 'BACKUP_DIR' => 'backup', 'CACHE_DIR' => 'cache', 'COUNTER_DIR' => 'counter', 'LOGS_DIR' => 'logs', 'SITEMAP_DIR' => 'sitemap',
-        'CAPTCHA_DIR' => 'captcha', 'UPLOADS_DIR' => 'uploads'] as $pkey => $pdir) {
+        'CAPTCHA_DIR' => 'captcha', 'UPLOADS_DIR' => 'uploads', 'ASSETS_DIR' => 'assets'] as $pkey => $pdir) {
         if (!is_dir($pwork.'/'.$pdir)) mkdir($pwork.'/'.$pdir, 0777, true);
         define($pkey, $pwork.'/'.$pdir);
     }
@@ -222,8 +221,7 @@ function getProfileWriter(bool $admin, ?NodeType $type = null): NodeService {
     return new NodeService($db, getProfileContext($admin), $fld, $pnt, $ext);
 }
 
-# The shipped profiles as types: each is imported through the writer of the main administrator and switched on, as the clean installation does it
-# Media, the type with the most fields and roles, then gets the system page limit of 100 through the same writer, so the largest page can be measured
+# Import the shipped profiles as types, then give media the system page limit of 100 so the largest page can be measured
 function addProfileTypes(): array {
     $out = [];
     foreach (glob(BASE_DIR.'/modules/node/profiles/*.json') ?: [] as $file) {
@@ -313,8 +311,7 @@ function addProfileRows(PDO $pdo, array $types, int $rows): array {
     return $out;
 }
 
-# Warm one scenario, then repeat it: the statements of each run through the shared database, the wall time and the statement time, with the trace of the last run
-# The plans of the read statements of the last run are taken at once, while the data is still the one the run saw
+# Warm a scenario and repeat it, taking the query plans at once while the data is still the one the run saw
 function getProfileRun(Closure $fn, int $runs): array {
     global $db, $pbase;
     for ($i = 0; $i < 3; $i++) $fn($i);

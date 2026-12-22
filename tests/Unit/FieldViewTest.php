@@ -64,6 +64,7 @@ final class FieldViewTest extends TestCase
         };
     }
 
+    # Define the language constants the fields print
     public static function setUpBeforeClass(): void
     {
         foreach (['_YES' => 'Yes', '_NO' => 'No', '_NONE' => 'None', '_FIELDS_REQ' => 'Fill it in.', '_FIELDS_FORMAT' => 'Wrong format.'] as $name => $text) {
@@ -71,8 +72,7 @@ final class FieldViewTest extends TestCase
         }
     }
 
-    # The form is built from the shared fragments and never reads POST
-    # The form has one row per active field in canonical order, keyed by name, with the control of its type, the hint tied to the control and the message of a refused value
+    # The form is built from the shared fragments, one row per active field in canonical order, and never reads POST
     #[Test]
     public function theFormIsBuiltFromTheSharedFragments(): void
     {
@@ -140,7 +140,6 @@ final class FieldViewTest extends TestCase
     }
 
     # The view is the exact contract array of docs/NODE.md (Field)
-    # The view is the contract array: exact keys, canonical order, false and zero shown, empty and hidden left out, a stored disabled option kept, a removed one dropped
     #[Test]
     public function theViewIsTheContractArray(): void
     {
@@ -177,8 +176,7 @@ final class FieldViewTest extends TestCase
         $this->assertSame(['name'], array_keys($view));
     }
 
-    # The write helper strips the trusted tags however they are spelled, keeps a switched off field against a forged post and drops a stored name without a definition
-    # A refused value, a refused set and a missing mark each leave the stored text as it was, and the forum no longer hands rendered rows to a trusted parse
+    # Trusted tags never reach storage however spelled, and a refused value or set leaves the stored text as it was
     #[Test]
     public function theWriteHelperStoresNoCapabilityAndLosesNoValue(): void
     {
@@ -196,8 +194,7 @@ final class FieldViewTest extends TestCase
         $forum = (string)file_get_contents(dirname(__DIR__, 2).'/modules/forum/index.php');
         $this->assertSame(0, preg_match('/filterContent\([^;]*\$fields/', $forum), 'The forum hands the rendered field rows to the parser again');
     }
-    # No writer of an owner skips the mark of the 8.0 data update
-    # The three owners reach their fields through the shared helpers alone: no positional split, no positional input name, no second reader of the definitions
+    # Owners reach fields through the shared helpers alone, so no writer skips the mark of the 8.0 data update
     #[Test]
     public function theOwnersUseTheSharedHelpersAlone(): void
     {

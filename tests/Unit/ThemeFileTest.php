@@ -18,6 +18,8 @@ final class ThemeFileTest extends TestCase
         $work = str_replace(DIRECTORY_SEPARATOR, '/', sys_get_temp_dir()).'/slaed_theme_'.bin2hex(random_bytes(6));
         $cmd = escapeshellarg(PHP_BINARY).' '.escapeshellarg(dirname(__DIR__).'/Support/theme_probe.php').' file '.escapeshellarg($work);
         self::$said = (array)json_decode((string)shell_exec($cmd.' 2>&1'), true);
+        array_map(unlink(...), glob($work.'/logs/*') ?: []);
+        array_map(rmdir(...), array_filter([$work.'/logs', $work], is_dir(...)));
     }
 
     # The address is the root of the site, the folder of the theme and the file named from the root of the theme

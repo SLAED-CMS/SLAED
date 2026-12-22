@@ -51,6 +51,14 @@ function setUploadStream(string $rel): never {
     getFileStream($file, basename($file), $mime[strtolower(pathinfo($file, PATHINFO_EXTENSION))] ?? 'application/octet-stream', true, 'public');
 }
 
+# Send the request of a copy that is gone from assets/ to its source; the address is relative, so the folder of the site does not matter, and any other path is left alone
+function setAssetSource(string $rel): void {
+    if (preg_match('#^(?:templates|plugins)/(?:[\w-][\w.-]*/)+[\w-][\w.-]*\.(?:css|js)$#D', $rel) !== 1 || !is_file(PUBLIC_DIR.'/'.$rel)) return;
+    header('Cache-Control: no-store');
+    header('Location: '.str_repeat('../', substr_count($rel, '/') + 1).$rel, true, 302);
+    exit;
+}
+
 # The one file answer of the project, sandboxed, its type from a closed list; $start runs before the headers leave, for a body from byte zero, never HEAD, 304 or 416
 function getFileStream(string $path, string $name, string $mime = 'application/octet-stream', bool $inline = false, string $cache = 'none', ?callable $start = null): never {
     $safe = ['image/gif', 'image/jpeg', 'image/png', 'image/webp', 'image/avif', 'audio/mpeg', 'audio/wav', 'audio/x-wav', 'audio/vnd.wave', 'audio/flac', 'audio/x-flac',

@@ -61,8 +61,7 @@ final class UpdateArchiveTest extends TestCase
         $this->assertSame(self::COUNT, $run['write']['info']['count'], 'The manifest does not keep the counts of the dry run');
     }
 
-    # A material and the comments of its type take attachments for the archive, the old folder and the folder of the type, the raw HTML the file address
-    # A comment of a gone material and the other texts reach the published material that carries the name; a draft, another host, code and a missing file stay
+    # Every archive attachment address is rewritten to its file, and one to a draft, another host, code or a missing file stays
     #[Test]
     public function everyAddressReachesItsFileOrStays(): void
     {
@@ -97,8 +96,7 @@ final class UpdateArchiveTest extends TestCase
         $this->assertSame(self::DONE, $run['unstuck']['texts']);
     }
 
-    # Without the shipped folder the step refuses; with it the retired keys leave, css_f and script_f keep the values of the site and the missing options arrive
-    # A type section stays the site's, a shipped type the site lacks is not added, a file the site keeps out of the merge is not written, and a repeat adds nothing
+    # The merge drops retired keys and adds missing options, but keeps the values and type sections of the site, and a repeat adds nothing
     #[Test]
     public function theSettingsStepMergesTheShippedConfig(): void
     {
@@ -117,8 +115,7 @@ final class UpdateArchiveTest extends TestCase
         $this->assertStringContainsString('added (none)', $run['again']);
     }
 
-    # The tables of gone modules drop, and a source table drops once each row is in Node: a published one by _node_legacy, a pending one by a material of its title and time
-    # The pending news lies in a cp1251 table with a trailing space; a row matched by neither keeps its table with its id, until a later run finds it carried
+    # A source table drops only once each of its rows is in Node, and an unmatched row keeps the table for a later run
     #[Test]
     public function theSourceTablesDropOnceTheirRowsAreInNode(): void
     {

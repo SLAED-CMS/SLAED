@@ -270,8 +270,7 @@ function getProbeFlight(): array {
     return $out;
 }
 
-# Put the scratch site and the disposable schema back to a 6.2 installation with ratings: the old rules, the points mark of the prior unit, the aggregates and the old rows
-# The twelve hundred extra accounts make the unit write its targets in more than one batch; every third of them carries an aggregate
+# The extra accounts force the unit to write its targets in more than one batch
 function setRateSite(array $rules = PROBEOLD, array $mark = ['points' => '8.0.0'], array $rows = PROBEROWS): void {
     deleteProbeTree(BASE_DIR);
     mkdir(CONFIG_DIR, 0777, true);
@@ -432,8 +431,7 @@ const PROBEVALS = [
     'forum' => [5 => 'X||R', 7 => 'Y|L', 9 => '0|0|0'],
 ];
 
-# Put the scratch site and the disposable schema back to a 6.2 installation with extra fields: positional definitions, the marks of the two units before, and positional value rows
-# The twelve hundred extra accounts make the unit write its rows in three batches; $bulk = false leaves them without a value
+# The extra accounts force the unit to write rows in several batches, and $bulk = false leaves them without a value
 function setFieldSite(array $defs = PROBEDEFS, array $mark = ['points' => '8.0.0', 'ratings' => '8.0.0'], array $rows = PROBEVALS, bool $bulk = true): void {
     deleteProbeTree(BASE_DIR);
     mkdir(CONFIG_DIR, 0777, true);
@@ -483,9 +481,7 @@ function getFieldRun(): array {
     return getFieldState(setUpdateFields($GLOBALS['pdb'], PROBEPREF));
 }
 
-# The clean path and its repeats: a value saved after the site opened is left alone, a lost mark is written again, and nothing of the backup changes
-# A site whose definitions are already named and whose columns are empty has nothing to carry over and gets its mark
-# A site whose rows need more than its definitions hold grows them: padded captions trimmed, an unknown caption a disabled option, a switched off position an inactive field
+# A repeat must leave values saved after the site opened alone, write a lost mark again and change nothing of the backup
 function getFieldClean(): array {
     setFieldSite();
     $out = ['first' => getFieldRun()];
@@ -528,8 +524,7 @@ function getFieldResume(): array {
     return $out;
 }
 
-# A mark without a manifest, which is done, and the stops: named definitions over positional rows, a forged snapshot, a stored row that is neither source nor target
-# Every broken row and every broken definition is one the preflight has to name together without writing anything
+# The preflight has to name every broken row and definition together without writing anything
 function getFieldStop(): array {
     $out = [];
     setFieldSite(PROBEDEFS, ['points' => '8.0.0', 'ratings' => '8.0.0', 'fields' => '8.0.0']);
@@ -590,8 +585,7 @@ const CONFOLD = [
 # The shipped sources the configuration step writes over, and forum, whose area a key of the 6.2 global names, as the release tracks them
 const CONFSHIP = ['global', 'security', 'users', 'fields', 'lang', 'statistic', 'uploads', 'forum', 'comments'];
 
-# Put the scratch site back to a 6.2 site copied under the release: the tracked sources of the release, the 6.2 sources beside them and a 6.2 db.php
-# The tree holds one public module, one panel module and one logo of the shipped theme, while the theme default of 6.2 is gone
+# The scratch site holds release and 6.2 sources side by side, while the 6.2 default theme is gone
 function setConfSite(): void {
     deleteProbeTree(BASE_DIR);
     mkdir(CONFIG_DIR, 0777, true);
@@ -646,8 +640,7 @@ function getConfState(array $rows): array {
     ];
 }
 
-# The 6.2 configuration of a site goes over the release once: the first run, a repeat with nothing left to carry, a run that meets one source again after a break
-# It also reports the connection settings of the 6.2 db.php the first stage of the update reads for its run
+# The 6.2 configuration goes over once, survives a repeat and a break, and reports the db.php settings of the first stage
 function getConfClean(): array {
     setConfSite();
     $out = ['base' => getUpdateCred()];
@@ -659,8 +652,7 @@ function getConfClean(): array {
     return $out;
 }
 
-# Put the disposable schema back to a 6.2 newsletter: the 8.0 tables with the mails column 6.2 still has, three campaigns, and the mail queue empty
-# The first campaign repeats an address and carries one that is none, the third has nobody pending
+# The first campaign repeats an address and holds an invalid one, the third has nobody pending
 function setMailSite(): void {
     deleteProbeTree(BASE_DIR);
     mkdir(CONFIG_DIR, 0777, true);
@@ -703,8 +695,7 @@ function getMailRun(bool $move): array {
     return getMailState(setUpdateMails($GLOBALS['pdb'], PROBEPREF, 'admin@probe.test', $move));
 }
 
-# The recipients survive the schema file: the snapshot before it, a break after it and the queue written once, a repeat that writes nothing
-# A break in the middle of the queue neither loses nor doubles an address, a forged snapshot stops the step, and a site with nothing pending is covered too
+# A break in the middle of the queue must neither lose nor double an address, and a forged snapshot stops the step
 function getMailClean(): array {
     setMailSite();
     $out = ['kept' => getMailRun(false)];
@@ -726,8 +717,7 @@ function getMailClean(): array {
     return $out;
 }
 
-# Put the scratch site back to a 6.2 site copied under the release for the module registry: one panel module, three public ones with node among them
-# The shipped config/modules.php keeps a record of a module that left the tree, and $table adds the _modules table of 6.2 with an administrator whose rights are numbers
+# config/modules.php keeps a record of a module that left the tree, and $table adds the 6.2 _modules table
 function setModSite(bool $table): void {
     deleteProbeTree(BASE_DIR);
     mkdir(CONFIG_DIR, 0777, true);
@@ -762,8 +752,7 @@ function getModState(array $rows): array {
     return $out;
 }
 
-# The preflight of a clean installation, lifted from setup.php: a taken prefix, a free one, one that only starts like a taken one and one holding the _ LIKE takes for any character
-# Then the oldest accepted and the newest refused version of both servers, answers without a database name, and its session at +13 and at the +14 MariaDB refuses as an offset
+# A table prefix must be matched literally despite _ in LIKE, and MariaDB refuses +14 as a session offset
 function getFreshFlight(): array {
     $cred = $GLOBALS['pcred'];
     $base = ['host' => $cred['host'], 'uname' => $cred['uname'], 'pass' => $cred['pass'], 'name' => $GLOBALS['pname'], 'collate' => $cred['collate']];
@@ -809,11 +798,7 @@ function getTextFlight(): array {
     return $out;
 }
 
-# The module registry of a 6.2 site with its _modules table, a repeat, a repeat after the mark whose owner switched forum on in between, and a site without the table
-# The types of config/node.php the update takes out are checked while it keeps the registered ones
-# The preflight of the update needs the users and admins tables of its prefix and refuses an admins or newsletter table outside InnoDB; the one of setup.php is checked beside it
-# The faults of the update come last: an admins table the registry cannot read and an uploads.php the type step cannot write
-# A read-only ratings.php keeps the ratings unit from its manifest seal and its mark until the permissions are fixed
+# Module registry and preflight of the update, with faults that must keep the unit unmarked until fixed
 function getSetupClean(): array {
     $pdb = $GLOBALS['pdb'];
     setModSite(true);
@@ -895,8 +880,7 @@ const ARCHTEXT = [
     ['newsletter', 1, 'body', '[img]./uploads/archive/news/e.gif[/img]'],
 ];
 
-# Put the scratch site back to an 8.0 site of early October: the files of ARCHFILE, the two types, the texts of ARCHTEXT and no manifest of the unit
-# The tables of blocks and polls are left out, so the unit meets a site without them
+# The blocks and polls tables are left out, so the unit meets a site without them
 function setArchSite(): void {
     deleteProbeTree(BASE_DIR);
     mkdir(CONFIG_DIR, 0777, true);
@@ -998,8 +982,7 @@ function getMergeClean(): array {
     return $out;
 }
 
-# Put the schema back to an 8.0 site of early October with its source tables: news carried, its pending row in a cp1251 table matched by title and time
-# Help has a reply, faq a row no address names, files a pending row whose material has another title, pages is empty, and two tables of gone modules follow
+# The source tables hold the awkward rows, a cp1251 pending one among them, that the carry over has to match or refuse
 function setTableSite(): void {
     $side = getProbeSide();
     foreach (['node_legacy', 'nodes', 'node_types', 'news', 'help', 'faq', 'files', 'pages', 'order', 'whois'] as $name) {

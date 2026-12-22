@@ -11,6 +11,7 @@ namespace Tests\Unit {
 
     final class ViewBridgeSmokeTest extends TestCase
     {
+        # Give the templates the globals they read, with aurora as the active theme
         protected function setUp(): void
         {
             $GLOBALS['__test_theme'] = 'aurora';
@@ -26,6 +27,7 @@ namespace Tests\Unit {
             ];
         }
 
+        # The login-nav partial renders from a full set of form fields and links
         #[Test]
         public function viewRendersLoginNavPartial(): void
         {
@@ -48,6 +50,7 @@ namespace Tests\Unit {
             $this->assertStringContainsString('name="back" value="/index.php?name=news"', $html);
         }
 
+        # The message-block partial renders output for a title and an intro text
         #[Test]
         public function viewRendersMessageBlockPartial(): void
         {
@@ -62,6 +65,7 @@ namespace Tests\Unit {
             $this->assertStringContainsString('Warn', $html);
         }
 
+        # The alert fragment renders output for a warning text
         #[Test]
         public function viewRendersAlertFragment(): void
         {
@@ -82,6 +86,7 @@ namespace Tests\Unit {
             $this->assertStringContainsString('sl-alert sl-alert-error', $error);
         }
 
+        # An alert without actions must not grow an action slot, in the admin theme as well as in aurora
         #[Test]
         public function viewRendersAlertActionSlot(): void
         {
@@ -102,6 +107,7 @@ namespace Tests\Unit {
             }
         }
 
+        # A message page renders with its bare layout
         #[Test]
         public function viewRendersMessagePageWithBareLayout(): void
         {
@@ -126,6 +132,7 @@ namespace Tests\Unit {
             $this->assertStringContainsString('<meta name="robots" content="noindex, follow">', $html);
         }
 
+        # Direct calls of partials and fragments each return non-empty markup
         #[Test]
         public function viewDirectCallsRenderSmokeOutputs(): void
         {
@@ -156,6 +163,7 @@ namespace Tests\Unit {
             $this->assertNotSame('', $page);
         }
 
+        # A module page renders through the app layout with its meta, links and scripts
         #[Test]
         public function viewRendersModulePageWithAppLayout(): void
         {
@@ -184,6 +192,7 @@ namespace Tests\Unit {
             $this->assertStringContainsString('theme.js', $html);
         }
 
+        # The start page renders through the home layout
         #[Test]
         public function viewRendersHomePageWithHomeLayout(): void
         {
@@ -211,6 +220,7 @@ namespace Tests\Unit {
             $this->assertStringContainsString('home.js', $html);
         }
 
+        # A link put into a list item stays escaped once and keeps its blank target
         #[Test]
         public function linkAndListItemCompositionPreservesEscapingAndBlankTarget(): void
         {
@@ -234,6 +244,7 @@ namespace Tests\Unit {
             $this->assertStringNotContainsString('<Label>', $html);
         }
 
+        # The aurora theme renders a whole module page
         #[Test]
         public function auroraThemeRendersModulePage(): void
         {

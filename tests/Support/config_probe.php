@@ -256,8 +256,7 @@ class ProbeDb extends Database {
     public function __construct() {
     }
 
-    # Run the hook of the scenario and report the transaction as opened
-    # The hook is where a snapshot goes between the check of its hash and its read, a race no real run repeats
+    # The hook lands a snapshot between the check of its hash and its read, a race no real run repeats
     function setSqlBegin(): bool {
         if ($this->hook !== null) ($this->hook)();
         return true;
@@ -492,8 +491,7 @@ function getProbeLock(): array {
     return $out;
 }
 
-# The types a reader holds while the marker of the journal answers its status and then cannot be read: gone means it was removed in between, locked that it stays
-# The counters start again here, because the boot of the core has already read the journal through the same stream
+# The counters restart here, because the boot of the core has already read the journal through the same stream
 function getProbeMarker(bool $gone): array {
     require_once BASE_DIR.'/core/classes/node/load.php';
     ProbeMarkStream::$gone = $gone;
@@ -591,9 +589,7 @@ function getProbeMerge(): array {
     ];
 }
 
-# Remove the scratch tree of this probe
-# Every source the panel writes by name through the string form, saved once with what it holds: a shipped file in another shape is rewritten by the first unchanged save
-# The year of the header is the one line a save writes from the clock, so it is left out of the comparison
+# A shipped file in another shape than the panel writes would be rewritten by the first unchanged save
 function getProbeShipped(): array {
     $names = [];
     foreach (['admin', 'modules', 'core'] as $dir) {
@@ -624,6 +620,7 @@ function getProbeShipped(): array {
     return ['names' => $names, 'moved' => $moved];
 }
 
+# Remove the scratch tree of this probe
 function deleteProbeTree(string $dir): void {
     if (!is_dir($dir)) return;
     $iter = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);

@@ -96,8 +96,7 @@ function getMigrateRole(?NodeType $type, string $mode): string {
     return '';
 }
 
-# The plan of the migration: every module whose table remains with its target type, what it left behind, what the type must switch on and what blocks it
-# A module whose data step is done is never blocked again, because its type now legitimately holds the migrated materials
+# The plan of the migration for every module whose table remains; one whose data step is done is never blocked again, as its type now holds the materials
 function getMigratePlan(array $state): array {
     $out = [];
     foreach (getMigrateMap() as $mod => $item) {
@@ -159,9 +158,7 @@ function setMigrateStash(array $plan, array &$state): void {
     setMigrateState($state);
 }
 
-# Create or adjust the target type of one module: a missing type comes from its shipped profile, an existing one only gains the features the data needs
-# A new type takes over the upload rule the old module left under its name, which addNodeType() does for the nine replaced names
-# The extension key of the map replaces the one of the profile or of an empty type; a type that must be changed while active is switched off first and on again at the end
+# Create or adjust the target type of one module; a type that has to change while active is switched off first and on again at the end
 function setMigrateType(string $mod, array $one, array &$state): void {
     $item = getMigrateMap()[$mod];
     $name = $item['type'];
@@ -288,8 +285,7 @@ function getMigrateForeign(string $text, string $dir, string $own, Closure $find
     return $text;
 }
 
-# Wrap every block of raw HTML the conversion does not know - tables, divisions, frames, objects, forms, scripts and styles - into a [usehtml] block on its own lines
-# A block is taken up to its balanced closing tag, an unclosed one up to the end of the text; each wrapped block leaves a marker the caller restores last
+# Wrap each block of raw HTML the conversion does not know into [usehtml]; an unclosed one runs to the end of the text, a marker stays for the caller
 function getMigrateBlocks(string $text, array &$keep): string {
     $pos = 0;
     while (preg_match('#<(table|div|iframe|object|form|script|style)\b[^>]*>#i', $text, $hit, PREG_OFFSET_CAPTURE, $pos)) {
@@ -666,9 +662,7 @@ function getMigrateMarkdown(string $text, bool $esc, array &$seen = []): string 
     return ($text === $flat) ? $orig : $text;
 }
 
-# Make the local targets of a converted text explicit: a bare relative address of [img], [img=...], [img alt=...], [url] and [url=...] gains ./ in front
-# The old modules rendered trusted HTML, where uploads/x.png resolved against the site; the safe parser of Node accepts a local address only with a leading / or ./
-# The ./ form keeps resolving against the site whether it runs in the root or in a directory; an address with a scheme or a www. prefix stays as it is
+# Give a bare relative address in a converted text ./ in front, as the safe parser of Node takes a local address only with a leading / or ./
 function getMigrateLocal(string $text): string {
     return preg_replace_callback('#(\[img(?:[= ][^\]]*)?\]|\[url=|\[url\])([A-Za-z0-9_][^\s\[\]]*)#i', function (array $mat): string {
         if (preg_match('#^(?:[a-z][a-z0-9+.\-]*:|www\.)#i', $mat[2])) return $mat[0];
@@ -676,9 +670,7 @@ function getMigrateLocal(string $text): string {
     }, $text) ?? $text;
 }
 
-# The material a row of a removed module becomes, in the columns of the node table, plus the extra data the module carried in its own columns
-# The own columns of files and media land in the extra fields of their profiles under the field names; the links of media are a comma list of addresses
-# The status of help tells an open request from a closed one, which the queue row carries, so every request is published; elsewhere 0 is a submission not yet approved
+# The material a row of a removed module becomes; a status 0 is a submission not yet approved, but in help it tells an open request from a closed one
 function getMigrateNode(string $mod, array $row): array {
     $votes = in_array($mod, ['links', 'files', 'media'], true);
     $uid = intval($row['uid'] ?? 0);
@@ -873,8 +865,7 @@ function addMigrateNodes(string $mod, NodeType $type, array $rows, Closure $have
     return $map;
 }
 
-# Carry the replies of the requests of the old help module into comments of their new materials, then fill the queue row of each request from its history
-# A reply keeps its author, address and time; a closed request stays closed, an open one waits for the side that did not write last
+# Carry the replies of the old help module into comments; an open request waits for the side that did not write last
 function addMigrateReplies(NodeType $type, array $roots, array $map, Closure $have): void {
     global $conf;
     $maps = $conf['node']['support'];
@@ -955,8 +946,7 @@ function setMigrateLinks(string $mod, NodeType $type, array $map, Closure $have)
     }
 }
 
-# Carry the data of one module in one transaction under the lock of its type row; the map is written to the manifest before the commit
-# A repeat after a commit whose manifest was not finished recognizes the first new material, or with no material the emptied ~<module> key, and only finishes the manifest
+# Carry the data of one module in one transaction, its map in the manifest before the commit, so a repeat after a lost manifest only finishes that manifest
 function setMigrateData(string $mod, array $one, array &$state): void {
     global $db;
     $item = getMigrateMap()[$mod];
@@ -999,8 +989,7 @@ function setMigrateData(string $mod, array $one, array &$state): void {
     setMigrateState($state);
 }
 
-# Drop the table of every module whose data step is done, once the database agrees with the map of its manifest: every row of the table is a key, every material is there
-# A manifest of another database, left in the tree, never drops a table whose rows were not carried into this one: the table stays with a note
+# Drop the table of each carried module once the database agrees with its manifest, so a manifest of another database never drops rows not carried here
 function deleteMigrateTables(array &$state): void {
     foreach (getMigrateMap() as $mod => $item) {
         if (($state['data'][$mod]['state'] ?? '') !== 'done' || !checkMigrateTable($mod)) continue;
@@ -1024,8 +1013,7 @@ function deleteMigrateTables(array &$state): void {
     }
 }
 
-# Point the direct addresses a text keeps into the 6.2 folder of a type, or into uploads/forum outside the forum, at a published material or post that carries the name
-# It runs on every run after the data step, so a type that was blocked before is served once its materials exist; a converted address no longer matches
+# Point direct addresses into the 6.2 folders at the material or post that carries the file; on every run, so a type blocked before is served once it has materials
 function setMigrateForeign(array &$state): void {
     $prs = new Parser();
     $cols = ['nodes' => ['intro', 'body'], 'comment' => ['body'], 'forum' => ['body'], 'privat' => ['body'], 'newsletter' => ['body'],
@@ -1114,8 +1102,7 @@ function setMigrateActive(array &$state): void {
     }
 }
 
-# Raise the id counter of the materials above the highest id any removed module used, so an old address never names a new material of the same type
-# Such an address then meets the 404 of its type, where the legacy map sends it on; InnoDB keeps a counter that is already higher and ignores a lower one
+# Raise the id counter of the materials above every id a removed module used, so an old address never opens a new material of the same type
 function setMigrateCounter(array $plan, array &$state): void {
     if (!empty($state['counter'])) return;
     $top = 0;
@@ -1131,9 +1118,7 @@ function setMigrateRoutes(array &$state): void {
     setMigrateState($state);
 }
 
-# Run every step that is not done yet in the fixed order - stash, types, id counter, data, the drop of the carried tables, foreign addresses, addresses, activation -
-# and answer the text that stopped the run
-# The map of the old addresses needs its table, which the first stage of this file creates, so a schema without it stops the run before the first write
+# Run the steps not done yet in their fixed order and answer the text that stopped the run; a schema without the table of the old addresses stops it before the first write
 function setMigrateRun(): string {
     $state = getMigrateState();
     try {
@@ -1158,8 +1143,7 @@ function setMigrateRun(): string {
     return '';
 }
 
-# Render the page of the migration: every module with its target and its state, the notes of the runs and the button that starts or continues the run
-# A module whose table the run dropped after its data step is shown from the counts its manifest keeps
+# Render the page of the migration; a module whose table is already dropped is shown from the counts of its manifest
 function setMigratePage(string $fail): void {
     global $tpl;
     $state = getMigrateState();
@@ -1197,8 +1181,7 @@ function setMigratePage(string $fail): void {
     setFoot();
 }
 
-# Saving configurations to a file; every scalar is stored as a string unless $raw keeps the native types the definitions of the extra fields are made of
-# The answer says whether the whole file was written: a file or a config/ that is not writable is left as it was and answers false, which every caller reports
+# Write one configuration file, every scalar a string unless $raw keeps native types; a file that cannot be written stays as it was and answers false
 function setUpdateFile(string $fp, array $arr, array $act = [], bool $raw = false): bool {
     $fp = BASE_DIR.'/config/'.$fp;
     if (!empty($act)) $arr = array_replace_recursive($arr, $act);
@@ -1241,8 +1224,7 @@ function setUpdateFile(string $fp, array $arr, array $act = [], bool $raw = fals
     return $done;
 }
 
-# Include one configuration source in a scope of its own with its output swallowed and answer its values
-# The answer is the array an 8.0 source returns, the first array a 6.2 source assigns to a variable, or an empty array for a missing file or a source without settings
+# Read one configuration source in a scope of its own: the array an 8.0 file returns, or the first array a 6.2 file assigns to a variable
 function getUpdateSource(string $file): array {
     if (!is_file($file)) return [];
     ob_start();
@@ -1264,10 +1246,7 @@ function getUpdateCred(): array {
     return $data ? array_replace($data, ['collate' => 'utf8mb4_unicode_520_ci']) : [];
 }
 
-# Check what the 8.0 data update needs before anything is changed and answer the refusal, or an empty string when the run may start
-# The server has to enforce CHECK constraints and to know RENAME COLUMN and RENAME INDEX of the schema file, which MariaDB has from 10.5.2 on
-# The update needs the users and admins tables of the prefix config/db.php names
-# Every table of a points, ratings, fields, Node, private message or newsletter transaction has to be InnoDB; nothing is converted, and the run closes the site itself
+# Check what the 8.0 data update needs before anything changes: MariaDB from 10.5.2, the tables of the prefix, InnoDB for each table of a transaction
 function checkUpdateBase(Database $db, string $prefix): string {
     [$ver] = $db->getSqlRow($db->getSqlQuery('SELECT VERSION()'));
     $min = (stripos((string)$ver, 'mariadb') !== false) ? '10.5.2' : '8.0.16';
@@ -1293,9 +1272,7 @@ function setUpdateBackup(string $path, string $text): bool {
     return file_put_contents($temp, $text, LOCK_EX) === strlen($text) && rename($temp, $path);
 }
 
-# The points unit of the 8.0 data update: keep the starting balances as a hashed snapshot, carry users.point into points.active and leave the mark that opens the subsystem
-# The unit resumes from its manifest: verified is skipped, applying and prepared continue
-# Journal rows without a manifest stop it, because a current balance is never taken for a starting one; a mark without a manifest is a unit that ran on the site before
+# The points unit of the 8.0 update, resumed from its manifest; journal rows without one stop it, as a current balance is never taken for a starting one
 function setUpdatePoints(Database $db, string $prefix): array {
     $dir = BASE_DIR.'/storage/backup/update/points';
     $file = $dir.'/manifest.json';
@@ -1340,11 +1317,7 @@ function setUpdatePoints(Database $db, string $prefix): array {
     return getUpdateRow('points: starting balances kept ('.intval($info['count']).' accounts), the subsystem is open', true);
 }
 
-# The ratings unit of the 8.0 data update: keep the aggregate of every remaining target as its starting balance, carry the last participation over and publish the four-key rules
-# Nothing is written before the whole preflight passed: a broken aggregate, a broken time or address of a kept row and a broken rule stop the unit with the table and the id
-# The unit resumes from its manifest: verified is skipped, applying and prepared continue by cursor, and a row that is already stored has to equal its snapshot
-# Rows of the new tables without a manifest stop it, because a current aggregate is never taken for a starting one; rows of polls and of other events are counted and left alone
-# A mark without a manifest is a unit that ran on the site before
+# The ratings unit of the 8.0 update, resumed from its manifest; rows without one stop it, as a current aggregate is never taken for a starting one
 function setUpdateRatings(Database $db, string $prefix): array {
     $dir = BASE_DIR.'/storage/backup/update/ratings';
     $file = $dir.'/manifest.json';
@@ -1502,10 +1475,7 @@ function setUpdateRatings(Database $db, string $prefix): array {
     return getUpdateRow($text, true);
 }
 
-# Read the positional 6.2 definitions of one area and answer [named definitions, slot map by position, number of positions]; every refusal goes to $bad and nothing is guessed
-# The four slots are caption, content, type and duty: caption 0 switches a position off, content is the default of a text, the comma list of a select or the default of a date
-# Keys are field1, field2 and so on by the original position without closing gaps, options are option1, option2 in their original order, and only an exact 1 makes a field required
-# Slots and option captions are trimmed; a switched off position with a known type stays in the slot map as off, with the inactive definition it becomes once a row holds data there
+# Read the positional 6.2 definitions of one area; keys keep the original position without closing gaps, and a refusal goes to $bad, nothing is guessed
 function getUpdateRules(string $area, mixed $text, Field $fld, array &$bad): array {
     if (!is_string($text)) {
         $bad[] = 'config/fields.php '.$area.' (not a 6.2 definition string)';
@@ -1547,11 +1517,7 @@ function getUpdateRules(string $area, mixed $text, Field $fld, array &$bad): arr
     return [$rules, $slots, count($list)];
 }
 
-# Turn one positional 6.2 value row into the canonical JSON of its area and answer ['json' => text, 'plan' => layout, 'grow' => needs], or ['why' => reason] without stored data
-# The old view indexed every position while a posted form could leave the switched off ones out, so both layouts are tried and one confirmed result is accepted
-# A layout that fits the definitions as they are wins; only when none does, one that fits once they grow: a caption without an option, data at a switched off position
-# The needs are field name => [caption => true] and the JSON of a growing row is provisional; $plan runs only that layout again once every need of the area is granted
-# An empty part is absence; 0 is a value of a text and the placeholder of an empty choice in a select without such an option, in a date and in a switched off position
+# Turn one positional 6.2 value row into canonical JSON; both layouts are tried, as a 6.2 form could leave switched off positions out and the view counted them
 function getUpdateValue(array $rules, array $slots, int $size, string $text, Field $fld, string $plan = ''): array {
     $part = explode('|', $text);
     $plans = ['full' => range(0, max($size, count($part)) - 1), 'short' => array_keys(array_filter($slots, fn(array $v): bool => $v['on']))];
@@ -1617,13 +1583,7 @@ function getUpdateValue(array $rules, array $slots, int $size, string $text, Fie
     return ['why' => $list ? 'the full and the short layout both fit and differ' : $why];
 }
 
-# The fields unit of the 8.0 data update: name the positional definitions of account and forum and turn every stored value row into one canonical JSON object
-# Nothing is written before the whole preflight passed: a definition or a row that cannot be mapped without guessing stops the unit with the table, the id and the reason
-# A caption without an option and data at a switched off position grow the definitions by a disabled option or an inactive field in row order, and the report counts them
-# The unit resumes from its manifest: verified is skipped, applying and prepared continue by cursor, and a stored row has to equal its source or its target
-# Definitions that are already named while positional rows exist and no manifest does stop it, because the old definitions are the only key to those rows
-# A mark without a manifest is a unit that ran on the site before
-# Named definitions of the order area are not carried, because the release no longer ships the module that owns them
+# The fields unit of the 8.0 update, resumed from its manifest; named definitions beside positional rows stop it, as the old ones are the only key to those rows
 function setUpdateFields(Database $db, string $prefix): array {
     $dir = BASE_DIR.'/storage/backup/update/fields';
     $file = $dir.'/manifest.json';
@@ -1763,8 +1723,7 @@ function setUpdateFields(Database $db, string $prefix): array {
     return getUpdateRow($text.'; the subsystem is open', true);
 }
 
-# The attachment unit of the 8.0 data update for one table of texts: a direct address of a file its folder holds becomes an attachment of its name
-# The forum posts address uploads/forum and the private messages uploads/account; both folders are closed, so a direct address would answer 410; a stopped run is run again
+# Turn a direct address of a file in the folder of the forum or the private messages into an attachment, as both folders are closed and would answer 410
 function setUpdateAttach(Database $db, string $prefix, string $tab, string $dir): array {
     $res = $db->getSqlQuery('SELECT id, body FROM `'.$prefix.'_'.$tab.'` WHERE body LIKE :addr', ['addr' => '%uploads/'.$dir.'/%']);
     if ($res === false) return getUpdateRow($tab.': the texts could not be read, no address was rewritten', false);
@@ -2069,9 +2028,7 @@ function setUpdateTexts(Database $db, string $prefix, bool $dry, bool $six): arr
     return getUpdateRow($text.(($miss !== 0) ? '; '.$miss.' texts the count of the first pass named were not written' : ''), $miss === 0);
 }
 
-# Drop the tables of the modules gone for good and every source table of Node whose rows all are materials now, an empty one at once
-# A published row is carried when _node_legacy names it; a pending row has no address there and is carried when its type holds a material of its title and creation time
-# A table with a row matched by neither stays and the report names its ids: on a 6.2 site the second stage carries those rows and drops the table after them
+# Drop the tables of the modules gone for good and each source table whose rows all are materials; a table with one unmatched row stays and is reported
 function setUpdateTables(Database $db, string $prefix): array {
     $map = getMigrateMap();
     $names = array_merge(['auto_links', 'clients', 'clients_down', 'money', 'order', 'partners', 'products', 'whois'], array_keys($map));
@@ -2156,13 +2113,7 @@ function checkUpdateEmails(Database $db, string $prefix): array {
     return $rows;
 }
 
-# The configuration step of the 8.0 update for a 6.2 site, whose settings live in config/config_<name>.php as a variable of their own
-# The site values go over the shipped source of the same name, stat into statistic and seo over global; an unshipped key stays for the data units and the next form save
-# The version, the asset lists and the closed site belong to the release and the update, and a language name becomes its code
-# A start module, a theme or a site logo that is not in the tree falls back to the shipped value; a global key naming a configuration area would shadow it and is dropped
-# Two positional formats changed after 6.2: an upload rule loses its retired eighth field adminlist and gains the guest file limit at the user one
-# The upload rule takes the short form the runtime reads, and an address ban turns ip and octet count into one CIDR
-# Every source ends in storage/backup/update/config once its target is written and read back, the ones without a successor as well, so the runtime never includes one again
+# The configuration of a 6.2 site goes over the shipped source of the same name; each old file leaves config/ once written, so the runtime never includes it again
 function setUpdateConfig(): array {
     $list = glob(CONFIG_DIR.'/config_*.php') ?: [];
     if (!$list) return [];
@@ -2255,7 +2206,8 @@ function setUpdateMerge(): array {
     $pack = BACKUP_DIR.'/release/config';
     if (!is_dir($pack)) return getUpdateRow('config: the shipped settings are not in storage/backup/release/config, put the config/ of the release there and run again', false);
     $gone = ['global' => '/^(rewrite|sep|tsep|title|ctitle|clickable|dbsync|version|message|cache_.+|css_(?!f$).+|script_(?!f$).+)$/D',
-        'users' => '/^(anonym|network|network_c|point|points)$/D', 'newsletter' => '/^(active|count)$/D', 'voting' => '/^bar$/D', 'comments' => '/^alink$/D', 'security' => '/^(sess_b|sess_d)$/D'];
+        'users' => '/^(anonym|network|network_c|point|points)$/D', 'newsletter' => '/^(active|count)$/D', 'voting' => '/^bar$/D', 'comments' => '/^alink$/D',
+        'security' => '/^(sess_b|sess_d)$/D'];
     $cut = [];
     foreach ($gone as $name => $find) {
         $data = getUpdateSource(CONFIG_DIR.'/'.$name.'.php');
@@ -2357,9 +2309,7 @@ function setUpdateModules(Database $db, string $prefix, bool $first = true): arr
     return array_merge($out, getUpdateRow($text, $done));
 }
 
-# Take the types of config/node.php out of the four areas of their package - node.types, fields.node, uploads and ratings node.<name> - as the panel removes a type
-# Publish the four files and answer the names taken out; the update keeps the names in $keep that its type table registers
-# A file that cannot be written answers false; node.php goes last, so a repeat still finds the types it has to take out of the other three
+# Take the types out of the four configuration files as the panel removes a type; node.php goes last, so a repeat still finds what is left to remove
 function deleteUpdateTypes(array $keep): array|false {
     $ntypes = array_values(array_diff(array_keys(getUpdateSource(CONFIG_DIR.'/node.php')['node']['types'] ?? []), $keep));
     if (!$ntypes) return [];
@@ -2371,9 +2321,7 @@ function deleteUpdateTypes(array $keep): array|false {
     return $ntypes;
 }
 
-# The newsletter step of the 8.0 update: before the schema file drops the mails column the pending recipients of every campaign are kept in storage/backup/update/newsletter
-# After the drop they move into the mail queue; an address already queued for its campaign is not written twice, so a break and a repeat neither lose nor double a recipient
-# The unit resumes from its manifest like the data units: without the column and without a manifest there is nothing pending, verified is skipped
+# Keep the pending recipients of every campaign before the schema drops their column and queue them after it; one already queued is not written twice
 function setUpdateMails(Database $db, string $prefix, string $from, bool $move): array {
     $dir = BASE_DIR.'/storage/backup/update/newsletter';
     $file = $dir.'/manifest.json';

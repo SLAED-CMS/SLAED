@@ -69,6 +69,7 @@ final class DatabaseTest extends TestCase
         return $db;
     }
 
+    # A second begin, commit or rollback answers false instead of reaching PDO twice
     #[Test]
     public function getTransactionLifecycle(): void
     {
@@ -87,6 +88,7 @@ final class DatabaseTest extends TestCase
         $this->assertFalse($db->setSqlRollback());
     }
 
+    # A PDO failure is answered as false and kept in laste
     #[Test]
     public function getTransactionErrorsAsFalse(): void
     {
@@ -106,6 +108,7 @@ final class DatabaseTest extends TestCase
         }
     }
 
+    # A database object that never connected answers false to every transaction call
     #[Test]
     public function getTransactionsWithoutPdoAsFalse(): void
     {

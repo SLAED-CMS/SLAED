@@ -43,6 +43,9 @@ if (!defined('LAYOUT_DIR')) define('LAYOUT_DIR', BASE_DIR.'/storage/layout');
 # The public part a browser fetches, the document root; an entry of public/ defines it, and a tool or a test without one reads the folder of the project
 if (!defined('PUBLIC_DIR')) define('PUBLIC_DIR', BASE_DIR.'/public');
 
+# The copies of the stylesheets and scripts without comments, the one folder of the document root the core writes itself
+if (!defined('ASSETS_DIR')) define('ASSETS_DIR', PUBLIC_DIR.'/assets');
+
 # The one upload root, its public folders and the one sender of every file, which the light path of index.php loads before anything of this file
 require_once BASE_DIR.'/core/stream.php';
 
@@ -106,6 +109,7 @@ function getConfig(bool $fresh = false): array {
         }
         $done = false;
         if ($lock !== false && !$jour) {
+            $conf['derived']['copy'] = Template::setAssetCopies($conf['derived']['version']);
             $data = [
                 '_meta' => [
                     'base_fingerprint' => sha1($hash),
@@ -4453,8 +4457,7 @@ function getAdminBlockLinks(): array {
     return $out;
 }
 
-# The sections this administrator may open, by key: panel modules for a super administrator, site modules with an admin part, the Node types they moderate
-# A panel module that is switched off is left out of every menu and still opens by its address; the section of the modules is never left out
+# The sections this administrator may open, by key; a panel module that is switched off leaves every menu but still opens by its address
 function getAdminSectionList(): array {
     global $conf, $afile;
     static $rows = null;
@@ -4677,8 +4680,7 @@ function getForumTopicState(int $status, string $time, string $ltime, int $comme
     return '';
 }
 
-# Ids of the forum categories the visitor may list and read, the recycle one for the forum moderator only; empty when the module is closed to the visitor
-# With $mods, those of them the visitor moderates: every one for a moderator of the forum, else the ones whose right to moderate names a group of the visitor
+# Ids of the forum categories the visitor may list and read, the recycle one for a moderator only; with $mods only those the visitor moderates
 function getForumCats(bool $mods = false): array {
     global $db, $conf;
     static $memo = null;
@@ -4702,8 +4704,7 @@ function getForumCats(bool $mods = false): array {
     return $memo[intval($mods)];
 }
 
-# Recent root forum topics of the categories the visitor may read, for the blocks and teasers; the columns end with the paths of the topic, its author and its last poster
-# A held, closed or future topic is listed only in a category the visitor moderates
+# Recent root topics of the categories the visitor may read, for blocks and teasers; a held, closed or future one only where the visitor moderates
 function getForumTopics(string $cols, string $bclos, int $limit): mixed {
     global $db;
     $cols = preg_match('/^[a-z]+(?:, [a-z]+)*$/D', $cols) ? $cols : 'id';
@@ -5594,6 +5595,7 @@ function create_dump(string $dir, array &$log, array $skip = []): void {
     }
 }
 
+# Write the sums of the watched files, one path and sum per line; false when the file cannot be opened
 function write_dump(array $dump, string $file): bool {
     if ($fp = fopen($file, 'wb')) {
         $new = '';
@@ -5606,6 +5608,7 @@ function write_dump(array $dump, string $file): bool {
     return ($fp) ? true : false;
 }
 
+# Compare the sums of the watched files with the stored ones; the paths of $skip are left out
 function diff_dump(array $dump, array $old, array $skip = []): array|false {
     $log = [];
     $skip = array_map(static fn($path): string => trim(str_replace('\\', '/', (string)$path), '/'), $skip);
@@ -5766,8 +5769,7 @@ function getLoginLog(array $filt, int $page, int $num): array {
     return ['rows' => $rows, 'total' => intval($total)];
 }
 
-# Check whether the visitor holds an access right; the moderator check is asked with the module name itself, never with isset() of it
-# One list of groups is asked of the database once a request, as a page of sections repeats the same right for every row
+# Check whether the visitor holds an access right; a list of groups is asked of the database once a request, as a page of sections repeats it for every row
 function is_acess(string $ids): bool {
  global $db, $user, $conf;
     static $memo = [];

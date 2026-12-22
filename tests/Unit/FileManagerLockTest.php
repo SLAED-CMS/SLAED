@@ -51,8 +51,7 @@ final class FileManagerLockTest extends TestCase
         $this->assertStringContainsString('FileManager::deletePathLock($lock)', $upl, 'The upload service does not release the shared lock');
     }
 
-    # The key of a lock is the canonical directory, because the upload service draws a free name below it and the file it is about to write does not exist yet
-    # Canonical means resolved and, on Windows, in one letter case, so a junction or a second spelling of one directory cannot open a second lock file
+    # The key is the resolved directory in one letter case on Windows, so a junction or second spelling opens no second lock
     #[Test]
     public function theKeyOfALockIsTheDirectoryItGuards(): void
     {
@@ -94,8 +93,7 @@ final class FileManagerLockTest extends TestCase
         $this->assertStringContainsString('public const SALTLEN = 10;', $this->getFile('core/classes/filemanager.php'), 'The file layer does not publish the salt length');
     }
 
-    # The lock is owned by the request: a second entry of one key answers the same handle without waiting, the flock goes with the last release, and another process still queues
-    # Without this an owner holding the root of a type would wait for itself the moment Upload or a file operation below it took the same key
+    # Without reentrance an owner holding a type root would wait for itself once Upload took the same key
     #[Test]
     public function theLockIsReentrantWithinOneRequest(): void
     {
@@ -111,8 +109,7 @@ final class FileManagerLockTest extends TestCase
         $this->assertTrue($data['again'], 'The key cannot be taken again after it was released');
     }
 
-    # Two writers of one directory stand in one queue: while the file layer holds the lock, an upload of another process publishes nothing and gets through only once it is released
-    # Through tests/Support/upload_probe.php the parent locks one destination via the file layer while a child process publishes into it through Upload
+    # The file layer and Upload must share one lock, or another process could publish while a file operation runs
     #[Test]
     public function twoWritersOfOneDirectoryStandInOneQueue(): void
     {
@@ -129,8 +126,7 @@ final class FileManagerLockTest extends TestCase
         $this->assertSame($data['want'], $data['locks'], 'The two writers opened something other than the one lock file of that directory');
     }
 
-    # The root of an upload area is locked before any of its subdirectories, so an upload of another process into a subdirectory waits while an owner holds the area
-    # That owner is the deletion of a type: nothing is published below the area until it is released
+    # The area root is locked before its subdirectories, so nothing is published below a type being deleted
     #[Test]
     public function anUploadIntoASubdirectoryWaitsForTheRootOfItsArea(): void
     {
@@ -146,8 +142,7 @@ final class FileManagerLockTest extends TestCase
         $this->assertSame($data['want'], $data['locks'], 'The upload locked something other than the root of the area and its own directory');
     }
 
-    # Below NODE_DIR the folder of one type is the root of an area, so a writer of one type never waits for the holder of another and the root of the types is never locked
-    # The lock order of docs/NODE.md names uploads/node/<type> as the type lock, one queue per type as before the types moved below one root
+    # The folder of a type is its own lock area, so types never wait for each other and uploads/node is never locked
     #[Test]
     public function twoTypesAreTwoUploadAreas(): void
     {

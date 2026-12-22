@@ -553,8 +553,7 @@ final class Privat {
         return true;
     }
 
-    # Erase a batch of messages as an administrator, which is the one deletion that answers to no mailbox state; a batch none of whose rows was there is refused
-    # A page of the panel list holds more rows than one statement may carry, so the selection goes in portions inside one transaction
+    # Erase messages as an administrator, the one deletion that answers to no mailbox state; in portions, as a page of the panel exceeds one statement
     public function deleteAdminMessage(array $ids): bool {
         $ids = array_values(array_unique(array_map('intval', $ids)));
         if (!$ids || min($ids) < 1) return false;

@@ -25,8 +25,7 @@ final class UpdateMailsTest extends TestCase
 
     private static array $probe = [];
 
-    # The probe tests/Support/update_probe.php lifts the functions out of update.php by name and drives them against a disposable schema, never the stand database
-    # Run the probe once in its newsletter mode and memoize the report for every test in this class
+    # The probe runs against a disposable schema and never the stand database
     private function getRun(): array
     {
         if (self::$probe === []) {

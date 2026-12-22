@@ -4,7 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the image pipeline tests of batch 2 in docs/UPLOAD-2026.md
+# CLI probe for the image pipeline: thumbnails and their formats
 # It boots the real core like index.php, one scenario per process, and drives getImageThumb() against fixtures GD writes itself
 # Nothing under the site upload tree is read or written - every fixture and every thumbnail lives below the scratch root the caller passed
 $probework = (string)($argv[2] ?? '');
@@ -103,10 +103,7 @@ function getProbeSkip(): array {
     return $out;
 }
 
-# The renderer half of the fallback: a source whose thumbnail cannot be produced must be rendered against the full size file and never against a thumbnail that was never written
-# This is the one scenario that writes below the site upload tree, because filterAttach() resolves every path from UPLOADS_DIR and cannot be pointed at the scratch root
-# The owner is the public folder all, whose files have a direct address; a folder the probe had to create is removed again
-# The fixture is a png cut to 33 bytes: the header still parses, so the markup is reached with real dimensions, while the decoder refuses it and no thumbnail is produced
+# The png cut to 33 bytes yields real dimensions but no thumbnail, and it is written in the site upload tree because filterAttach() reads only UPLOADS_DIR
 function getProbeAttach(): array {
     if (!function_exists('imagepng') || !function_exists('imagecreatefrompng')) return ['ran' => false, 'why' => 'this build has no png decoder'];
     $dir = UPLOADS_DIR.'/all';

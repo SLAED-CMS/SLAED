@@ -12,7 +12,7 @@ function getPresentationSites(): array {
     $dir = UPLOADS_DIR.'/presentation/sites';
     $meta = $conf['presentation']['sites'] ?? [];
     $rows = [];
-    if (!is_dir($dir.'/thumb')) mkdir($dir.'/thumb', 0755);
+    if (!is_dir($dir.'/thumb')) mkdir($dir.'/thumb', 0755, true);
     foreach (scandir($dir) ?: [] as $file) {
         $orig = $dir.'/'.$file;
         if (str_starts_with($file, '.') || !is_file($orig) || !preg_match('/\.(png|jpe?g|gif|webp)$/i', $file)) continue;

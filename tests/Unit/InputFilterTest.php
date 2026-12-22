@@ -74,8 +74,7 @@ final class InputFilterTest extends TestCase
         $this->assertSame('hello', $text[4]);
     }
 
-    # filterWebUrl() forces a scheme, keeps an existing https one and blanks a bare protocol
-    # Only scheme and host lose their case, because a feed or site path with capitals is another address on most servers
+    # Only scheme and host lose their case, because a path with capitals is another address on most servers
     #[Test]
     public function urlFilterNormalizesScheme(): void
     {

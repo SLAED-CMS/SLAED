@@ -71,16 +71,13 @@ namespace Tests\Unit {
             self::$p = new \Parser();
         }
 
+        # Drop the template global the fixtures were rendered with
         public static function tearDownAfterClass(): void
         {
             unset($GLOBALS['tpl']);
         }
 
-        # The BB tags the parser no longer reads are text in every mode, so a stray one shows as the author typed it and never as markup
-        # Script-bearing schemes must die in trusted mode too: comments render at safe=false, so an allowlist that only applies to safe mode leaves stored XSS reachable
-        # Code wins over the SLAED tags, which is what lets a document write a tag as an example instead of executing it
-        # A conversation channel breaks on the line ending its author typed; plain Markdown joins those lines and plain format recognizes no Markdown at all
-        # The super administrator capability is a write-boundary rule, so the parser still runs the tag it was handed; safe mode leaves it as the typed literal text
+        # Script schemes must die in trusted mode too, as comments render at safe=false, and code must win over SLAED tags
         public static function deterministicCases(): array
         {
             return [
@@ -207,6 +204,7 @@ namespace Tests\Unit {
             ];
         }
 
+        # Every fixture row renders to exactly the HTML it states
         #[Test]
         #[DataProvider('deterministicCases')]
         public function filterDocMatchesExpected(string $src, bool $safe, string $mod, string $expected, string $fmt = ''): void
@@ -228,6 +226,7 @@ namespace Tests\Unit {
             ];
         }
 
+        # A stored rendering holding a hidden block would show a visitor what only members may read
         #[Test]
         #[DataProvider('varyCases')]
         public function onlyContextFreeRenderingsMayBeStored(string $src, bool $safe, bool $vary): void
@@ -237,6 +236,7 @@ namespace Tests\Unit {
             $this->assertSame($vary, $flag->getValue(self::$p), 'The storable verdict of this document is wrong');
         }
 
+        # Inputs that only have to render to a string
         public static function runtimeCases(): array
         {
             return [
@@ -248,6 +248,7 @@ namespace Tests\Unit {
             ];
         }
 
+        # A safe rendering of each runtime case returns a string
         #[Test]
         #[DataProvider('runtimeCases')]
         public function filterDocRuntimeSmokeTest(string $src): void
@@ -256,6 +257,7 @@ namespace Tests\Unit {
             $this->assertIsString($got);
         }
 
+        # An offset moves the heading level up to h6 and leaves the id as it was
         #[Test]
         public function checkHeadingOffsetsPreserveIdsAndCapAtH6(): void
         {
@@ -317,6 +319,7 @@ namespace Tests\Unit {
             $this->assertLessThan(20, $spy->hits, 'Every quote, rule or task box of a text is a render of its theme fragment again');
         }
 
+        # A missing image becomes a placeholder, and a Markdown image without a description keeps an empty alt
         #[Test]
         public function checkParserImageFallback(): void
         {
@@ -344,6 +347,7 @@ namespace Tests\Unit {
             }
         }
 
+        # Only raster data URIs within EMBEDMAX may render, since SVG and HTML payloads can carry script
         #[Test]
         public function checkDataUriImagePolicy(): void
         {
@@ -413,6 +417,7 @@ namespace Tests\Unit {
             }
         }
 
+        # Each GFM callout kind renders as its alert of the theme
         #[Test]
         public function checkGfmCalloutsRenderAsAlerts(): void
         {
@@ -443,6 +448,7 @@ namespace Tests\Unit {
             }
         }
 
+        # A replace rule is a regular expression from the config, and a broken one must leave the text as it was
         #[Test]
         public function checkReplaceTextRules(): void
         {
@@ -576,6 +582,7 @@ namespace Tests\Unit {
             ];
         }
 
+        # getAttachList() names exactly the attachments the parser would read
         #[Test]
         #[DataProvider('attachCases')]
         public function checkAttachListFollowsTheRenderedGrammar(string $src, string $name, bool $listed, bool $shown, bool $safe = true): void
@@ -585,6 +592,7 @@ namespace Tests\Unit {
             $this->assertSame($listed, in_array($name, self::$p->getAttachList($src), true), 'The listed verdict of this tag is wrong');
         }
 
+        # The list keeps the order of first appearance and names a file once
         #[Test]
         public function checkAttachListKeepsOrderAndUniqueness(): void
         {
@@ -594,8 +602,7 @@ namespace Tests\Unit {
             $this->assertSame([], self::$p->getAttachList('no tag at all'));
         }
 
-        # A file context [owner, id] links the file route with an encoded key, escaped once for the attribute, for Node and any closed owner alike, and never a closed folder
-        # The thumb gets thumb=1 for the copy that exists, the old call of a private folder gets no direct address, target 0 the preview, and the memory keeps them apart
+        # A closed folder is never linked directly, and a stored owner goes through the file route with an encoded key
         #[Test]
         public function checkAttachOfAStoredMaterialUsesTheControlledRoute(): void
         {
@@ -637,8 +644,7 @@ namespace Tests\Unit {
             }
         }
 
-        # A safe rendering that trusts its tags makes markup of what [usehtml] encloses and runs what [usephp] encloses
-        # Foreign markup and an unsafe link around them stay text; an indented line inside a tag is no code block, and without safe mode the argument changes nothing
+        # Trust covers only what the raw tags enclose, so markup and unsafe links around them stay text
         #[Test]
         public function checkTrustedTagsTrustOnlyTheirContent(): void
         {
@@ -711,6 +717,7 @@ namespace Tests\Unit {
             $this->assertStringContainsString("(\$thumb ? 'thumb/' : '')", $body, 'The direct address of a public folder lost its thumb');
         }
 
+        # Markdown must not read the inside of a raw pair, or its backslashes and closing tag are lost
         #[Test]
         public function checkRawBbPairsKeepTheirBackslashes(): void
         {

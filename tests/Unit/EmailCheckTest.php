@@ -28,6 +28,7 @@ final class EmailCheckTest extends TestCase
         return $data;
     }
 
+    # Plus signs, long zones, mixed case and outer spaces are valid today and must pass
     #[Test]
     public function addressOfTodayPasses(): void
     {
@@ -42,6 +43,7 @@ final class EmailCheckTest extends TestCase
         $this->assertCount(5, $data);
     }
 
+    # An empty, incomplete, spaced, URL coded or tagged address is refused
     #[Test]
     public function brokenAddressIsRefused(): void
     {
@@ -61,6 +63,7 @@ final class EmailCheckTest extends TestCase
         $this->assertCount(10, $data);
     }
 
+    # filterText() decodes a URL, so passing the mail through it would turn a plus of the address into a space
     #[Test]
     public function registrationStoresTheAddressItChecked(): void
     {
@@ -70,6 +73,7 @@ final class EmailCheckTest extends TestCase
         $this->assertStringNotContainsString('filterText($mail)', $hit[0], 'filterText() decodes a URL, so a plus of the address would be stored and shown as a space');
     }
 
+    # PHP reads a bare plus of a query as a space, so the recovery link has to encode the address
     #[Test]
     public function recoveryLinkCarriesTheAddressEncoded(): void
     {

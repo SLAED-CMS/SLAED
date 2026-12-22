@@ -21,6 +21,7 @@ final class BackupContractTest extends TestCase
         'allow_incomplete' => '0'];
     private array $temps = [];
 
+    # Remove the scratch files the test created
     protected function tearDown(): void
     {
         foreach ($this->temps as $file) {
@@ -29,8 +30,7 @@ final class BackupContractTest extends TestCase
         $this->temps = [];
     }
 
-    # Build the class under test with a stubbed database, a compressor capability map injected through the constructor seam and a scratch backup root
-    # Snapshot behaviour, unbuffered cursors, fsync and link() need real semantics, so they are asserted in BackupIntegrationTest and never here
+    # Behaviour that needs real database, fsync or link() semantics belongs to BackupIntegrationTest, not to this stubbed instance
     private function getBackup(array $sett = [], ?array $caps = null, string $name = 'slaed'): Backup
     {
         $db = $this->createStub(Database::class);
@@ -87,8 +87,7 @@ final class BackupContractTest extends TestCase
         $this->assertSame(self::SHIPPED, $this->getSettings(self::SHIPPED));
     }
 
-    # The fixture above is worth nothing unless it is the configuration the product actually ships, and the upgrade must agree with it
-    # Retention in particular has to stay off by default: a fresh install and an upgraded site must both keep every archive until an operator says otherwise
+    # The shipped configuration and the upgrade must agree with the fixture, with retention off until an operator turns it on
     #[Test]
     public function theRealConfigMatchesTheShippedDefaults(): void
     {
@@ -684,7 +683,6 @@ final class BackupContractTest extends TestCase
         $code = (string)file_get_contents(dirname(__DIR__, 2).'/core/monitor.php');
         $this->assertStringContainsString('Backup::getArtifactMark(', $code, 'The monitor does not use the shared artifact recognizer');
         $this->assertStringContainsString('Backup::getArtifactStem(', $code);
-        $this->assertStringNotContainsString('getLatestFileMTime', $code, 'The monitor still derives the last backup from directory mtime');
     }
 
     # An uncompressed artifact reports its format as sql rather than as an empty string

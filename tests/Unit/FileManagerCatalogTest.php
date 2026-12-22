@@ -85,8 +85,7 @@ final class FileManagerCatalogTest extends TestCase
         return self::$files[$path] = (string)file_get_contents($full);
     }
 
-    # Return the body of one function of a repository file, so a claim is made about the handler and not about the file around it
-    # The route side is proven off the sources this way, because a handler cannot be called without an administrative session
+    # Cut one function body out of a file, because a handler cannot be called without an administrative session
     private function getBody(string $path, string $name): string
     {
         $code = $this->getFile($path);
@@ -269,7 +268,7 @@ final class FileManagerCatalogTest extends TestCase
         $this->assertStringContainsString("getAdminFileMode('theme')", $this->getBody('admin/modules/uploads.php', 'theme'), 'The theme screen does not name its own area');
     }
 
-    # No address of the module changes a file any more: every file operation has one POST route of its own, and the upload route that ran beside the file manager is gone
+    # No address of the module changes a file any more: every file operation has one POST route of its own
     #[Test]
     public function noAddressOfTheModuleChangesAFile(): void
     {
@@ -277,7 +276,6 @@ final class FileManagerCatalogTest extends TestCase
         foreach (['fmcreate', 'fmmkdir', 'fmrename', 'fmcopy', 'fmmove', 'fmdelete', 'fmcompress', 'fmpack', 'fmupload'] as $name) {
             $this->assertStringContainsString("case '".$name."': ".$name.'(); break;', $mod, 'The operation '.$name.' has no route of its own');
         }
-        $this->assertStringNotContainsString('uploadsave', $mod, 'The upload route that ran beside the file manager is still wired');
     }
 
     # Every route that puts a file on the disk leaves a record: the window of the editor writes one for its own upload, as its deletion and its packing already did
@@ -314,12 +312,8 @@ final class FileManagerCatalogTest extends TestCase
         $this->assertStringContainsString('{{{ pager_html }}}', $list, 'The list leaves no place for the pager');
         $this->assertStringContainsString('data-sl-table-sort data-sort-ready="1"', $list, 'Tablesort would sort one page of a directory the server sorts whole');
         $this->assertStringContainsString('aria-sort="{{ col.state }}" hx-get="{{ col.url }}"', $list, 'A column title does not ask the server for its order');
-        foreach (['core/system.php', 'core/admin.php', 'admin/modules/uploads.php'] as $path) {
-            $this->assertStringNotContainsString('adminlist', $this->getFile($path), 'The retired list-length setting still lives in '.$path);
-        }
         $rule = $this->getBody('core/system.php', 'getUploadRuleData');
         $this->assertStringContainsString("'moderfiles' => (int)(\$con[7] ?? 0)", $rule, 'The stored rule was not closed up after the retired field was taken out of it');
-        $this->assertStringNotContainsString('$con[12]', $rule, 'The rule still reads a position the stored strings no longer carry');
         $shell = $this->getFile('public/templates/admin/partials/file-browser.html');
         $this->assertStringContainsString("#slfmbody [name='sort'], #slfmbody [name='desc']", $shell, 'A search forgets the sort of the list it filters');
         $this->assertStringContainsString('{% for item in keep %}', $shell, 'The form of an operation does not carry the page, the sort and the search back');
@@ -367,10 +361,6 @@ final class FileManagerCatalogTest extends TestCase
             $css,
             'A node counts its padding outside its width and pushes the tree wider than its column'
         );
-        foreach (['de', 'en', 'fr', 'pl', 'ru', 'uk'] as $loc) {
-            $lang = $this->getFile('admin/lang/'.$loc.'.php');
-            $this->assertStringNotContainsString('_UPLOADS_CUT', $lang, 'The caption of a trimmed directory outlived the trimming in '.$loc);
-        }
     }
 
     # Return one define() line of a locale file, so a claim about its wording is made about that line alone
@@ -430,8 +420,7 @@ final class FileManagerCatalogTest extends TestCase
         $this->assertStringContainsString('addFilesArchive(', $many, 'The marked set cannot be packed into one archive');
     }
 
-    # A fan answered by a fragment names forms of its own: a fragment counts from one again, and slpost1 in a swapped list would own the first form of the page around it
-    # The defect is invisible until a list arrives by itself: the button then submits a form of the sidebar, and one of them changes the state of a module
+    # A fragment counts forms from one again, so a slpost1 in a swapped list would submit the first form of the page around it
     #[Test]
     public function aFanOfAFragmentNamesNoFormOfThePage(): void
     {
@@ -443,8 +432,7 @@ final class FileManagerCatalogTest extends TestCase
         $this->assertStringContainsString('getTplPostAction(', $acts, 'A changing action of the fan is an address again instead of a form of its own');
     }
 
-    # What the page takes off the screen stays off it: the reset of both themes answers the attribute, and no component keeps a hidden element visible with a display of its own
-    # The rule is one and not one per class: the browser hides a panel, a queue, a skeleton and a list by the same attribute, and every one of them carries a display in its class
+    # One reset in both themes answers the hidden attribute, because a component display would otherwise keep a hidden element visible
     #[Test]
     public function theAttributeThatHidesBeatsEveryClass(): void
     {

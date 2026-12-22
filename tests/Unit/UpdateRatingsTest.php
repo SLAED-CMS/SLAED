@@ -31,9 +31,7 @@ final class UpdateRatingsTest extends TestCase
 
     private static array $probe = [];
 
-    # The probe tests/Support/update_probe.php lifts the functions out of update.php by name into an isolated CLI process on a disposable schema and scratch site
-    # The manifest, the snapshots, the mark, the rules and the aggregates of the stand are never touched
-    # Run the probe once and memoize its report for every test in this class
+    # Run the probe once on a disposable schema and scratch site, so the data of the stand is never touched, and memoize its report
     private function getRun(string $name): array
     {
         if (self::$probe === []) {
@@ -60,8 +58,7 @@ final class UpdateRatingsTest extends TestCase
         $this->assertSame([$votes, 11], [$run['votes'], $run['old']], $text.': a vote was invented or the old table was touched');
     }
 
-    # The clean path keeps sum and count of every remaining target, restores the real terms, leaves polls and other events alone and converts the rules
-    # The rule and the rows of the shop, a module that left the release, are dropped and left alone like those of any other gone module
+    # A clean run keeps every aggregate, and the rules of gone modules, the shop among them, are dropped
     #[Test]
     public function theCleanRunKeepsEveryAggregateAsItsStartingBalance(): void
     {

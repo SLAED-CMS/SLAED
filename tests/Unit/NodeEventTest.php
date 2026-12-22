@@ -21,9 +21,7 @@ final class NodeEventTest extends TestCase
         return str_replace('\\', '/', dirname(__DIR__, 2));
     }
 
-    # The probe runs the base disposable database and configuration with the type events of the extension event, open to the public form of a member
-    # Real HTTP requests of the administrator, a member and a guest reach the forms, the list, its archive and the page; the child mode eventext asks NodeEvent directly
-    # Run the probe once in its event mode and memoize the run; a probe that cannot create its database or start its server is a failure, not a skip
+    # A probe that cannot create its database or start its server is a failure and not a skip
     private function getRun(): array
     {
         if (self::$probe === []) {

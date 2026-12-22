@@ -4,7 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the private-message schema migration of docs/PRIVAT-2026.md
+# CLI probe for the migration of the private message table to its state columns
 # Every scenario builds one documented pre-migration shape in a disposable schema and runs one update channel against it
 # It reports whether the table converged on the fresh schema, whether the mailboxes still hold what they held, and whether a second run changes anything
 # States a to d are the four shapes the state-column conversion has to converge from: two still carrying the legacy status column, one already converted
@@ -198,8 +198,7 @@ function getProbeParity(PDO $pdo, array $old): array {
     return $out;
 }
 
-# One scenario: build the state, run the channel, then run it again
-# The already-converted state waits out the second the server stamps a creation time in, so a rebuild it must not do would be visible
+# The second run waits out the creation second of the server, so a rebuild it must not do would show
 function getProbeCase(PDO $pdo, string $stat, array $step, string $make, string $fresh): array {
     addProbeTable($pdo, $stat, $make);
     addProbeRows($pdo, $stat);

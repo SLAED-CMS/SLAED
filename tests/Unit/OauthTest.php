@@ -42,11 +42,13 @@ final class OauthTest extends TestCase
         }
     }
 
+    # Remove the JWKS file the class wrote
     public static function tearDownAfterClass(): void
     {
         if (self::$jwksFile !== '' && is_file(self::$jwksFile)) unlink(self::$jwksFile);
     }
 
+    # Generate an RSA key, trying each openssl.cnf beside the PHP builds before the default
     private static function makeKey(): mixed
     {
         $cfgs = glob(dirname(PHP_BINARY, 3).'/PHP-*/Apache/conf/openssl.cnf') ?: [];
@@ -61,6 +63,7 @@ final class OauthTest extends TestCase
         return ($res !== false) ? $res : null;
     }
 
+    # Sign a payload as an RS256 JWT with the test key
     private function token(array $pay, ?array $head = null): string
     {
         $head ??= ['alg' => 'RS256', 'typ' => 'JWT', 'kid' => self::$kid];
@@ -70,6 +73,7 @@ final class OauthTest extends TestCase
         return $one.'.'.$two.'.'.\Oauth::getEncode($sig);
     }
 
+    # A valid Google claim set for the test client and nonce
     private function base(): array
     {
         $now = time();
@@ -86,6 +90,7 @@ final class OauthTest extends TestCase
         if (self::$key === null) $this->markTestSkipped('OpenSSL key generation unavailable in this runtime');
     }
 
+    # The base64url encoding drops + / = and round trips
     #[Test]
     public function base64UrlRoundTrips(): void
     {
@@ -95,6 +100,7 @@ final class OauthTest extends TestCase
         $this->assertSame($raw, \Oauth::getDecode($enc));
     }
 
+    # The Google claim email_verified decides whether the address counts as verified
     #[Test]
     public function claimsMapGoogleVerification(): void
     {
@@ -106,6 +112,7 @@ final class OauthTest extends TestCase
         $this->assertFalse($c['verified']);
     }
 
+    # A Microsoft address counts as verified only with xms_edov or from the consumer tenant
     #[Test]
     public function claimsMicrosoftTrustsOnlyEdovOrConsumerTenant(): void
     {
@@ -117,6 +124,7 @@ final class OauthTest extends TestCase
         $this->assertTrue(\Oauth::getClaims(['xms_edov' => true] + $org, 'microsoft')['verified']);
     }
 
+    # Claims are trimmed and cleaned, and an invalid address is dropped and never verified
     #[Test]
     public function claimsAreSanitized(): void
     {
@@ -129,6 +137,7 @@ final class OauthTest extends TestCase
         $this->assertFalse($c['verified']);
     }
 
+    # The Microsoft issuer must match the tenant of the token
     #[Test]
     public function checkMsIssuerEnforcesTenantTemplate(): void
     {
@@ -138,6 +147,7 @@ final class OauthTest extends TestCase
         \Oauth::checkMsIssuer('https://login.microsoftonline.com/other/v2.0', 'abc', $tpl, 'common');
     }
 
+    # A valid token is accepted, both Google issuer forms and an audience list included
     #[Test]
     public function jwtValidatesToken(): void
     {
@@ -150,8 +160,7 @@ final class OauthTest extends TestCase
         $this->assertSame('g-sub-1', $pay['sub']);
     }
 
-    # The times exp, nbf and iat are offsets from the moment the test runs, because a provider is read when the suite loads and a long run turns its future into the past
-    # Each case is the claim overrides, the expected error code and a header override or null
+    # Times are offsets from the run of the test, because a provider is read at suite load and a long run turns its future into the past
     public static function badTokenProvider(): array
     {
         return [
@@ -165,6 +174,7 @@ final class OauthTest extends TestCase
         ];
     }
 
+    # A token with a bad claim or header is refused with its error code
     #[Test]
     #[DataProvider('badTokenProvider')]
     public function jwtRejectsInvalidTokens(array $override, string $code, ?array $head): void
@@ -180,6 +190,7 @@ final class OauthTest extends TestCase
         }
     }
 
+    # A wrong nonce or a tampered signature refuses the token
     #[Test]
     public function jwtRejectsBadNonceAndTamperedSignature(): void
     {

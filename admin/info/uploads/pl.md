@@ -253,7 +253,7 @@ Szablon jest kompilowany do PHP i przechowywany w `storage/cache/templates/<moty
 > [!CAUTION]
 > Silnik nie odcina otwierającego znacznika PHP w pliku motywu: taki kod wykona się przy wyświetlaniu strony. Błąd w szablonie zatrzyma te strony, które go wyświetlają.
 
-Po edycji stylu lub skryptu motywu usuń `config/local.php` albo zapisz dowolne ustawienia w panelu: wersję pliku w adresie system bierze stamtąd.
+Po edycji stylu lub skryptu motywu usuń `config/local.php` albo zapisz dowolne ustawienia w panelu. Odwiedzający otrzymują kopię pliku bez komentarzy, a system aktualizuje ją tylko w tym momencie.
 
 ### Motywy przy aktualizacji
 
@@ -541,7 +541,7 @@ Options All -ExecCGI -Indexes -Includes +FollowSymLinks
 Kompresja i czasy przechowywania w pamięci podręcznej przeglądarki są już włączone w standardowym `.htaccess`, a dla Nginx są w `nginx.conf.example`. Każdy adres stylu lub skryptu, który wypisuje system, zawiera wersję swojej zawartości: `templates/aurora/assets/css/theme.css?v=0a5af6e4ae`. Taki plik przeglądarka przechowuje rok i nie pyta ponownie serwera, a zmieniony plik dostaje nowy adres. Wszystkie inne pliki statyczne są przechowywane tydzień, a potem sprawdzane z serwerem. Strony witryny nigdy nie trafiają do pamięci podręcznej.
 
 > [!IMPORTANT]
-> Wersje adresów są brane z pamięci podręcznej konfiguracji `config/local.php`. Jeśli plik motywu lub wtyczki został zastąpiony, usuń `config/local.php` albo zapisz dowolne ustawienia w panelu. Inaczej strona nadal będzie wypisywać starą wersję, a powracający odwiedzający zostaną ze starym plikiem.
+> Wersje adresów są brane z pamięci podręcznej konfiguracji `config/local.php`. Jeśli plik motywu lub wtyczki został zastąpiony, usuń `config/local.php` albo zapisz dowolne ustawienia w panelu. Inaczej strona nadal będzie wypisywać starą wersję, a odwiedzający zostaną ze starym plikiem.
 
 ### Pamięć dla obrazów
 

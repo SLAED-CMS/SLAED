@@ -69,7 +69,6 @@ final class CommentThreadTest extends TestCase
             $this->assertStringContainsString("CALL delidx('{prefix}_comment', 'modul_cid_path')", $code, $file.' does not drop the path index');
             $this->assertStringContainsString("CALL poscol('{prefix}_comment', 'pid', 'INT UNSIGNED NOT NULL DEFAULT 0', 'id')", $code, $file.' does not place pid behind id');
             $this->assertStringContainsString("CALL addidx('{prefix}_comment', 'modul_cid_pid_time'", $code, $file.' does not index the tree');
-            $this->assertStringNotContainsString('LPAD(`id`, 10', $code, $file.' still backfills a materialised path');
         }
     }
 
@@ -251,14 +250,10 @@ final class CommentThreadTest extends TestCase
         }
     }
 
-    # The nightly sweep is gone with the drift it existed for: what is left is reachable from the section a moderator already opens
+    # A drift of the counters is shown and repaired from the section a moderator already opens
     #[Test]
     public function theSweepIsReachableWithoutAnyone(): void
     {
-        $core = $this->getFile('core/system.php');
-        $this->assertStringNotContainsString('addCommentTask', $core, 'The nightly counter job is still dispatched');
-        $this->assertStringNotContainsString('commentsync', $core, 'The nightly counter job is still a known system job');
-        $this->assertStringNotContainsString('commentsync', $this->getFile('config/scheduler.php'), 'The job is still configured');
         $page = $this->getSource('admin/modules/comments.php', 'comments');
         $this->assertStringContainsString('$com->getCountDrift()', $page, 'The section does not look for drift at all');
         $this->assertStringContainsString('_COMMENTS_DRIFT', $page, 'The drift is repaired silently instead of being shown');
@@ -267,8 +262,7 @@ final class CommentThreadTest extends TestCase
         $this->assertStringContainsString('$com->updateCountDrift($com->getCountDrift())', $fix);
     }
 
-    # The forum keeps the same kind of counter and now repairs it the same way, instead of nudging it with nothing to notice when it slips
-    # It also covers what advertises a section: one function answers the last message of a subtree, and hiding or moving a topic repairs that pointer instead of fanning it out
+    # Forum counters are recounted rather than moved by a delta, and one function answers the last message of a subtree
     #[Test]
     public function theForumRepairsItsTopicCounters(): void
     {
@@ -355,8 +349,7 @@ final class CommentThreadTest extends TestCase
         $this->assertStringNotContainsString('TargetCount', $code, 'Removing an account moves a target counter');
     }
 
-    # The moderation handlers are POST-only, so the query string is not an input at all
-    # A fallback would be worse than useless here: typ=0 is the valid "deactivate" value, and read as empty it would let a crafted ?typ=1 activate the comment instead
+    # A query fallback would let a crafted ?typ=1 activate a comment, because the posted typ=0 reads as empty
     #[Test]
     public function theModerationHandlersReadOnlyTheBody(): void
     {

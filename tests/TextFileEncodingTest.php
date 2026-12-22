@@ -2,112 +2,58 @@
 
 use PHPUnit\Framework\TestCase;
 
-# Enforces UTF-8 without BOM and catches mojibake in project-owned text files
+# Enforces UTF-8 without BOM and catches mojibake in the text files of the project that are no PHP, which PhpFileFormatTest holds
 class TextFileEncodingTest extends TestCase
 {
     private static string $basePath;
     private static array $textFiles = [];
-    private const EXT = ['html', 'css', 'js', 'md'];
-    private const ROOT_FILES = [
-        'README.md',
-        'CONTRIBUTING.md',
-        'SECURITY.md',
-        'CODE_OF_CONDUCT.md',
-    ];
-    private const SCAN_DIRS = [
-        'admin',
-        'blocks',
-        'config',
-        'core',
-        'docs',
-        'lang',
-        'modules',
-        'public',
-        'tests',
-        '.prompts',
-    ];
+    private const EXT = ['html', 'css', 'js', 'mjs', 'md', 'sql', 'json', 'yml', 'xml', 'txt', 'svg', 'neon', 'htaccess'];
+    private const SCAN_DIRS = ['.github', 'admin', 'blocks', 'config', 'core', 'docs', 'lang', 'modules', 'public', 'setup', 'tests', 'tools', 'website'];
     private const MOJIBAKE = [
         "\xC3\x83\xC2\x90", "\xC3\x83\xE2\x80\x98", "\xC3\x82\xC2\xA9", "\xC3\x82\xC2\xA7",
         "\xC3\x82\xC2\xAE", "\xC3\x82\xC2\xB7", "\xC3\x82\xC2\xB6", "\xC3\xA2\xE2\x82\xAC",
         "\xC3\xA2\xE2\x80\x9E\xE2\x80\x93", "\xC3\x90", "\xC3\x91",
     ];
 
+    # Collects the files of the root and of the source directories; plugins/ holds the files of other authors
     public static function setUpBeforeClass(): void
     {
-        self::$basePath = dirname(__DIR__);
-        self::scanTextFiles();
-    }
-
-    private static function scanTextFiles(): void
-    {
-        foreach (self::ROOT_FILES as $file) {
-            $path = self::$basePath.DIRECTORY_SEPARATOR.$file;
-            if (is_file($path)) self::$textFiles[] = $path;
-        }
-
+        self::$basePath = str_replace('\\', '/', dirname(__DIR__));
+        $list = array_filter(glob(self::$basePath.'/{*,.*}', GLOB_BRACE) ?: [], is_file(...));
         foreach (self::SCAN_DIRS as $dir) {
-            $path = self::$basePath.DIRECTORY_SEPARATOR.$dir;
-            if (!is_dir($path)) continue;
-
-            $iterator = getTreeFiles($path);
-
-            foreach ($iterator as $file) {
-                if (!$file->isFile()) continue;
-                if (!in_array(strtolower($file->getExtension()), self::EXT, true)) continue;
-
-                $full = $file->getPathname();
-
-                if (preg_match('#[/\\\\](vendor|storage|uploads|plugins)[/\\\\]#', $full)) continue;
-                if (preg_match('#[/\\\\]\.prompts[/\\\\]old[/\\\\]#', $full)) continue;
-
-                self::$textFiles[] = $full;
-            }
+            if (is_dir(self::$basePath.'/'.$dir)) foreach (getTreeFiles(self::$basePath.'/'.$dir) as $file) $list[] = str_replace('\\', '/', $file->getPathname());
         }
-
-        self::$textFiles = array_values(array_unique(self::$textFiles));
+        foreach ($list as $path) {
+            if (!in_array(strtolower(pathinfo($path, PATHINFO_EXTENSION)), self::EXT, true) || preg_match('#/(vendor|plugins)/#', $path)) continue;
+            self::$textFiles[substr($path, strlen(self::$basePath) + 1)] = $path;
+        }
     }
 
+    # Text files are UTF-8 without BOM, and the count guards against an empty scan
     public function testTextFilesEncoding(): void
     {
+        $this->assertGreaterThan(500, count(self::$textFiles), 'Текстовые файлы не найдены');
         $errors = [];
-
-        foreach (self::$textFiles as $file) {
-            $content = file_get_contents($file);
-            $relative = str_replace(self::$basePath.DIRECTORY_SEPARATOR, '', $file);
-
-            if (!mb_check_encoding($content, 'UTF-8')) {
-                $errors[] = "$relative - некорректная кодировка (не UTF-8)";
-            }
-
-            if (substr($content, 0, 3) === "\xEF\xBB\xBF") {
-                $errors[] = "$relative - содержит BOM";
-            }
+        foreach (self::$textFiles as $name => $file) {
+            $content = (string)file_get_contents($file);
+            if (!mb_check_encoding($content, 'UTF-8')) $errors[] = $name.' - некорректная кодировка (не UTF-8)';
+            if (str_starts_with($content, "\xEF\xBB\xBF")) $errors[] = $name.' - содержит BOM';
         }
-
-        $this->assertEmpty(
-            $errors,
-            "Проблемы с кодировкой text files:\n".implode("\n", $errors)
-        );
+        $this->assertSame([], $errors, "Проблемы с кодировкой:\n".implode("\n", $errors));
     }
 
+    # Text files hold none of the known mojibake fragments
     public function testTextFilesMojibake(): void
     {
         $errors = [];
-
-        foreach (self::$textFiles as $file) {
-            $content = file_get_contents($file);
-            $relative = str_replace(self::$basePath.DIRECTORY_SEPARATOR, '', $file);
-
+        foreach (self::$textFiles as $name => $file) {
+            $content = (string)file_get_contents($file);
             foreach (self::MOJIBAKE as $frag) {
                 if (!str_contains($content, $frag)) continue;
-                $errors[] = "$relative - содержит крякозябры";
+                $errors[] = $name.' - содержит крякозябры';
                 break;
             }
         }
-
-        $this->assertEmpty(
-            $errors,
-            "Проблемы с крякозябрами text files:\n".implode("\n", $errors)
-        );
+        $this->assertSame([], $errors, "Проблемы с крякозябрами:\n".implode("\n", $errors));
     }
 }

@@ -329,12 +329,54 @@ characters of its SHA-1.
   load and an htmx fragment print the same versioned address and an engine is
   fetched once.
 
+### Copies Without Comments
+
+The own stylesheets and scripts of the site keep their comments in the source,
+and a visitor receives a copy without them. The start page sends 132 KB of CSS
+and JS in place of 179 KB (Brotli, measured on the stand on 2026-12-22).
+
+- `Template::setAssetCopies()` writes the copies while `getConfig()` rebuilds
+  `config/local.php`, under the same lock. A copy lies at the path of its source
+  below `public/assets/` (`ASSETS_DIR`), for example
+  `public/assets/templates/aurora/assets/css/theme.css`. An unchanged copy is not
+  written again, a changed one is replaced whole.
+- A copy is made of the files of `templates/`, `plugins/system/` and
+  `plugins/presentation/`. A file of `assets/vendor/`, a file named `*.min.*` and
+  every other plugin is served as it is.
+- The files that have a copy are the map `$conf['derived']['copy']`.
+  `getAssetUrl()` prints `assets/<file>` for them, and the version stays the one
+  of the source.
+- `getAssetCopy()` removes comments and the lines they leave empty and changes
+  nothing else, so a browser console shows readable code. A comment stays when it
+  opens with `/*!` or names a licence or a copyright.
+- A relative `url()` of a stylesheet is turned to its place, so the fonts and
+  images keep the addresses they had.
+- A file that cannot be read for certain gets no copy: an open string or comment,
+  `import`, `export`, `currentScript`, `sourceMappingURL`, `@import` or
+  `image-set()`. The page prints its source.
+- Where PHP may not write below `public/`, no copy is made and every page prints
+  the sources. The site works the same, only the files are larger.
+- An edit of a source reaches the visitors with the next rebuild of
+  `config/local.php`. Before it even a hard reload shows the old copy. `dev_mode`
+  prints the sources and shows an edit at once.
+- Delete `public/assets/` together with `config/local.php`. When the folder alone
+  is gone, the light path of `index.php` sends each such request to its source
+  (`setAssetSource()` of `core/stream.php`, 302), so the site keeps its look but
+  pays one more request for every file.
+- `setup.php` and `update.php` run without the map and print the sources.
+- The screenshot rig and the label crawl write the copies again before they start
+  (`setAssetCopies()` of `tools/ui-probe.mjs`), and the frame cost rig opens the
+  pages on their sources, so an edit is measured without a rebuild.
+
+`tests/Unit/AssetCopyTest.php` holds these rules and proves that every own file of
+the release has a copy.
+
 ### Lifetimes by kind
 
 | Kind | Where | Cache-Control |
 | --- | --- | --- |
-| CSS and JS with `v=` in the query | `templates/`, `plugins/` | `public, max-age=31536000, immutable` |
-| CSS and JS without a version, fonts, images, icons, sounds | `templates/`, `plugins/` | `public, max-age=604800`, revalidated by `ETag` |
+| CSS and JS with `v=` in the query | `templates/`, `plugins/`, `assets/` | `public, max-age=31536000, immutable` |
+| CSS and JS without a version, fonts, images, icons, sounds | `templates/`, `plugins/`, `assets/` | `public, max-age=604800`, revalidated by `ETag` |
 | Public uploads | `uploads/` of a public owner, through the light path of `index.php` | `public, max-age=86400` with the validators |
 | Pages | every route of PHP | `no-store` |
 | Files of the routes | `go=file` of a stored target, `op=asset` | `private, no-cache, must-revalidate` with `ETag` |

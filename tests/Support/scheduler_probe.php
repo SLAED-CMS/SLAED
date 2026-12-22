@@ -87,8 +87,7 @@ function getProbeTable(): array {
     return $out;
 }
 
-# One full pass of the transition protocol: take the lock, re-read the state while holding it, reconcile a crashed run, release
-# Running it twice is how idempotence is asserted, because the second pass finds running at zero and must change nothing
+# One pass of the transition protocol, run twice to assert idempotence because the second pass finds nothing running and changes nothing
 function updateProbeProtocol(string $name): array {
     $lock = getSchedulerLockHandle($name);
     if ($lock === false) return ['refused' => true];
@@ -155,8 +154,7 @@ function getProbeSlot(): array {
     return $out;
 }
 
-# A run whose state cannot be stored must say so instead of reporting success on a job that still looks due
-# The state file is made read-only, so it still reads as due while every write to it fails, which is exactly the disk-full or read-only-directory case
+# A read-only state file still reads as due while every write fails, as on a full disk, and the run must say so instead of reporting success
 function getProbeUnwritable(): array {
     setProbeState(PROBEJOB, ['running' => 0, 'started_at' => 0, 'last_status' => 'idle', 'last_run' => 1700000000, 'next_run' => 0, 'next_schedule' => '', 'next_last_run' => 0]);
     $file = LOGS_DIR.'/scheduler/'.PROBEJOB.'.json';
@@ -171,8 +169,7 @@ function getProbeUnwritable(): array {
     return $out;
 }
 
-# One cron call runs every due job once in priority order, and the next call finds nothing left to do
-# A job another process holds is passed over while the rest of the call still runs, because one busy job must not stall the queue behind it
+# One cron call runs every due job once, and a job another process holds is passed over so it does not stall the queue
 function getProbeBatch(): array {
     $due = ['running' => 0, 'started_at' => 0, 'last_status' => 'idle', 'last_run' => 1700000000, 'next_run' => 0, 'next_schedule' => '', 'next_last_run' => 0];
     foreach ([PROBEJOB, OTHERJOB] as $name) setProbeState($name, $due);
@@ -211,8 +208,7 @@ function getProbeAccess(): array {
     ];
 }
 
-# The unlock action follows the same protocol: it refuses while the lock is held and reconciles only when it owns the lock, and it never deletes the lock file
-# The run closes with the same repair against a state that cannot be stored, where the reconciliation has to report the failure instead of returning a state nobody wrote
+# Unlock reconciles only while it owns the lock and never deletes the lock file, and a state that cannot be stored is reported as a failure
 function getProbeUnlock(): array {
     setProbeState(PROBEJOB, ['running' => 1, 'started_at' => time(), 'last_status' => 'running', 'last_run' => 1700000000]);
     $hold = addProbeHolder(PROBEJOB, 1200);
@@ -290,8 +286,7 @@ function getProbeScan(): array {
     return addFilescanTask();
 }
 
-# The pseudo trigger must carry its credential in a body rather than in an address
-# A site whose cron is alive must simply get no trigger, and asking for one must not be an error on a page render
+# The pseudo trigger carries its credential in a body, and a site with a live cron gets no trigger and no error
 function getProbeTrigger(): array {
     $GLOBALS['conf']['scheduler']['pseudo'] = '1';
     $GLOBALS['conf']['scheduler']['token'] = '';

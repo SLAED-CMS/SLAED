@@ -47,6 +47,7 @@ final class RankDataTest extends TestCase
         $GLOBALS['tpl'] = self::getTemplate();
     }
 
+    # Give the template global back to the rest of the run
     public static function tearDownAfterClass(): void
     {
         $GLOBALS['tpl'] = self::$was;
@@ -80,6 +81,7 @@ final class RankDataTest extends TestCase
         $this->assertSame([], getRankData($rank));
     }
 
+    # Rank strings that must be refused, from old picture names to values that would break out of the markup
     public static function getBadRanks(): array
     {
         return [

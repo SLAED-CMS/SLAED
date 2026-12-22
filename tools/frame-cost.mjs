@@ -29,7 +29,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { setSession } from './ui-probe.mjs';
+import { getSourcePage, setSession, setSourcePage } from './ui-probe.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const conf = JSON.parse(readFileSync(join(root, 'tools/ui-shots.json'), 'utf8'));
@@ -135,10 +135,10 @@ function getVariants() {
   return out;
 }
 
-// A context signed in when the state needs it, with the HTTP cache off for good
+// A context signed in when the state needs it, with the HTTP cache off for good and the sources in place of their copies
 async function getContext(browser, kind, keep) {
   const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport: view, storageState: keep[kind] });
-  await ctx.route('**/*', (route) => route.continue());
+  await ctx.route('**/*', setSourcePage);
   if (kind && !keep[kind]) {
     const page = await ctx.newPage();
     await setSession(page, conf, kind);
@@ -505,7 +505,7 @@ async function setFrozenPolls(ctx, polls) {
     if (polls.shut && !doc) return route.abort();
     if (!polls.has(req.url())) {
       const res = await route.fetch();
-      polls.set(req.url(), { status: res.status(), headers: res.headers(), body: await res.body() });
+      polls.set(req.url(), { status: res.status(), headers: res.headers(), body: doc ? getSourcePage(await res.text()) : await res.body() });
     }
     return route.fulfill(polls.get(req.url()));
   });

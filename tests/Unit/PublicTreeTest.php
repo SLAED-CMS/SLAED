@@ -32,7 +32,7 @@ final class PublicTreeTest extends TestCase
         self::$port = (int)substr(strrchr((string)stream_socket_get_name($sock, false), ':'), 1);
         fclose($sock);
         $root = dirname(__DIR__, 2);
-        $env = getenv() + ['SLAED_WEB_ROOT' => self::$work];
+        $env = array_filter(getenv(), is_string(...), ARRAY_FILTER_USE_KEY) + ['SLAED_WEB_ROOT' => self::$work];
         $cmd = [PHP_BINARY, '-S', '127.0.0.1:'.self::$port, '-t', $root.'/public', $root.'/tests/Support/light_web.php'];
         self::$proc = proc_open($cmd, [1 => ['file', self::$work.'/server.log', 'a'], 2 => ['file', self::$work.'/server.log', 'a']], $pipes, self::$work, $env);
         set_error_handler(static fn(): bool => true);
@@ -155,6 +155,21 @@ final class PublicTreeTest extends TestCase
         $this->assertSame(200, $this->getReply('/plugins/system/slaed.js')['status'], 'A script of the plugins is not served from public/');
     }
 
+    # A copy that is gone from assets/ leads to its source before the core boots, and a path that names no stylesheet or script of public/ is left to the front controller
+    #[Test]
+    public function aCopyThatIsGoneLeadsToItsSource(): void
+    {
+        $one = $this->getReply('/assets/plugins/htmx/htmx.min.js?v=abcdef0123');
+        $this->assertSame(302, $one['status']);
+        $this->assertSame('../../../plugins/htmx/htmx.min.js', $one['head']['location'] ?? '');
+        $this->assertSame('no-store', $one['head']['cache-control'] ?? '');
+        $this->assertNotContains(BASE_DIR.'/core/system.php', $one['files'] ?? [], 'The core was booted for a static file');
+        foreach (['../config/db.php', 'plugins/../index.php', 'index.php', 'plugins/system/none.js', "plugins/htmx/htmx.min.js\n", 'templates/aurora/index.html', ''] as $path) {
+            setAssetSource($path);
+            $this->assertNotSame(302, http_response_code(), $path.' was sent on');
+        }
+    }
+
     # The project-level .htaccess sends every request into public/, and where mod_rewrite is missing it refuses everything through mod_authz_core, outside the rewrite block
     #[Test]
     public function theProjectRewriteSendsEverythingIntoPublic(): void
@@ -188,8 +203,7 @@ final class PublicTreeTest extends TestCase
         $this->assertSame('/uploads/all/thumb/a.png', getUploadUrl('/all\\thumb/a.png'), 'A path is not normalized before the list decides');
     }
 
-    # Exactly one .htaccess lies outside public/, the one of the project, and no guard page at all: a folder outside the document root needs no guard
-    # The documentation site in website/ is a site of its own, so its index.html is a home page and no guard
+    # Folders outside public/ need no guard, and the index.html of website/ is the home page of its own site
     #[Test]
     public function noGuardLiesOutsideTheDocumentRoot(): void
     {

@@ -16,8 +16,7 @@ class ConfigFileTest extends TestCase
     private static array $probe = [];
     private static array $files = [];
 
-    # Run one scenario of tests/Support/config_probe.php in a fresh process and memoize its report for every test in this class
-    # The probe works on a scratch copy of the configuration, so nothing below config/ or storage/ of the site is written
+    # The probe works on a scratch copy of the configuration, so nothing of the site is written
     private function getProbe(string $mode): array
     {
         if (isset(self::$probe[$mode])) return self::$probe[$mode];
@@ -68,8 +67,7 @@ class ConfigFileTest extends TestCase
         $this->assertStringContainsString('FileManager::getPathLock(CONFIG_DIR)', $this->getBody('core/system.php', 'getConfig'), 'The rebuild runs outside the shared lock');
     }
 
-    # The string form serves independent sources and the Closure form the shared node, fields, uploads, ratings and layout
-    # The string form stores what it always stored: sorted keys, every scalar a string, LF only, and the snapshot published in the same call
+    # The stored shape must not change, with sorted keys, string scalars, LF only and the snapshot published in the same call
     #[Test]
     public function theStringFormKeepsItsStoredShape(): void
     {
@@ -140,8 +138,7 @@ class ConfigFileTest extends TestCase
         $this->assertSame([false, false], $data['abort'], 'An aborted operation with a proof left the new source in place');
     }
 
-    # A writer that dies is a real child process of the probe, and two writers are two processes
-    # A writer that died after moving the sources leaves a marker: the old snapshot keeps being served, every save is refused, and the restore returns the old sources
+    # A writer that dies after moving the sources leaves a marker, which keeps the old snapshot served until a restore
     #[Test]
     public function aDeadWriterIsRestoredToTheOldSnapshot(): void
     {
@@ -354,8 +351,7 @@ class ConfigFileTest extends TestCase
         $this->assertSame([true, true, false], $data['free'], 'The shared lock or the busy flag outlived the exception');
     }
 
-    # A marker removed between its status and its read belongs to an operation that has just finished, so a reader holds no type for it
-    # Only a marker that stays and cannot be read holds every type, which is the answer the reader gave to both cases before
+    # A marker removed before its read belongs to a finished operation; only one that stays unreadable holds every type
     #[Test]
     public function aMarkerGoneBeforeItsReadHoldsNoType(): void
     {

@@ -15,6 +15,7 @@ final class ApiRouterTest extends TestCase
 
     private static array $probe = [];
 
+    # Load the cache and the router for the checks that run in this process
     public static function setUpBeforeClass(): void
     {
         require_once BASE_DIR.'/core/classes/cache.php';
@@ -157,8 +158,7 @@ final class ApiRouterTest extends TestCase
         $this->assertTrue($run['log']['out'], 'A file outside storage was not logged as a fault of the handler');
     }
 
-    # system/schema lists the public actions of the running services with their params and no handler, kept a minute by a public cache but never for a request with a key
-    # A module service is found without a line of the core naming it, and its common.php loads for its action, not for the schema
+    # The action system/schema finds a module service with no line of the core naming it and is never cached for a request with a key
     #[Test]
     public function theSchemaIsBuiltFromTheDeclarations(): void
     {

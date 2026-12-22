@@ -62,8 +62,7 @@ function addProbeRow(array $data): int {
     return intval($db->getSqlLastId());
 }
 
-# Remove everything this probe stored and report whether the table is back to the row count it had
-# The rows a drain scenario writes carry the kind their resolution needs rather than the probe kind, so they are found by their addresses instead
+# Drain rows carry the kind their resolution needs instead of the probe kind, so they are found by address
 function deleteProbeRows(int $ntime): bool {
     global $db;
     $db->getSqlQuery('DELETE FROM '.PREFIX_DB.'_mail WHERE kind = :kind OR email LIKE :mail', ['kind' => PROBEKIND, 'mail' => '%@slaed.net']);
@@ -197,8 +196,7 @@ function getProbeDrain(): array {
     return $out;
 }
 
-# Read a probe mailbox once through Mail::updateBounce() and report what the run answered beside what the mailbox recorded: the logins and the deletions it carried out
-# The mailbox expects the user bounces and the password secret, so a wrong password is the login failure a misconfigured installation would see
+# The mailbox expects the bounces user and secret, so a wrong password is the login failure of a misconfigured installation
 function getProbePop(array $mesg, string $mode, string $pass): array {
     $port = getProbePort();
     $file = LOGS_DIR.'/pop.json';
@@ -215,8 +213,7 @@ function getProbePop(array $mesg, string $mode, string $pass): array {
     return ['run' => [$run['read'], $run['dead'], $run['error'] !== ''], 'deleted' => $box['deleted'] ?? null, 'links' => $box['links'] ?? 0];
 }
 
-# Report what a delivery report does: a message goes out under the bounce envelope with a signed Message-ID, and only a report quoting it for that recipient counts
-# The forged reports reuse the real Message-ID, so they fail on the binding to the recipient, the permanence of the failure or the signature, never on a missing header alone
+# Forged reports reuse the real Message-ID, so they fail on recipient, permanence or signature and never on a missing header
 function getProbeBounce(): array {
     global $db;
     $row = $db->getSqlRow($db->getSqlQuery('SELECT COUNT(id) AS num FROM '.PREFIX_DB.'_mail'));
@@ -302,9 +299,7 @@ function getProbeBounce(): array {
     return $out;
 }
 
-# Report what a campaign does end to end: a criterion expanded into held rows, the sample drawn and delivered, the campaign parking, an operator releasing it and the rest going out
-# The audience is a group this scenario creates for itself, so the expansion can be driven against the real tables without a single real subscriber entering the queue
-# The rows it writes into _users are removed by the identifiers it was given, never by a pattern over an address, because a pattern also matches accounts the installation owns
+# The audience is a group made here, and its users are removed by identifier, as an address pattern could match real accounts
 function getProbeCamp(): array {
     global $db, $conf;
     $out = [];
@@ -403,9 +398,7 @@ function getProbeCampSlice(int $nid): array {
     return $out;
 }
 
-# Split one delivered message into its header block and its decoded body, which is what the transcript has to be read through to assert anything about it
-# The block is kept as it arrived and read unfolded, because a folded header is one logical line and asserting the folding itself needs the wire form
-# The body is multipart/alternative, so each part is decoded on its own: body is the HTML part, text the plain-text alternative
+# The header block stays folded as sent so folding can be asserted, while each body part is decoded on its own
 function getProbeMessage(string $mesg): array {
     $part = explode("\r\n\r\n", $mesg, 2);
     $head = $part[0] ?? '';
@@ -423,8 +416,7 @@ function getProbeMessage(string $mesg): array {
     return $out;
 }
 
-# Report what the site mail frame makes of a plain-text template: its blocks become paragraphs with <br> lines, the inserted HTML text arrives untouched
-# Then queue the real link fragment in the frame and read back the stored body beside the one that was sent
+# Blocks of a plain-text template become paragraphs while inserted HTML arrives untouched, then a queued link fragment is read back
 function getProbeFrame(): array {
     global $db, $conf, $tpl;
     $row = $db->getSqlRow($db->getSqlQuery('SELECT COUNT(id) AS num FROM '.PREFIX_DB.'_mail'));

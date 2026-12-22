@@ -24,10 +24,7 @@ final class NodeQueryTest extends TestCase
         return dirname(__DIR__, 2).'/core/classes/node/query.php';
     }
 
-    # Every behaviour is driven by tests/Support/node_probe.php in its query mode on a disposable MariaDB database filled with the shipped schema
-    # A scratch configuration carries the probe types, and the shipped reader is copied byte for byte next to a factory whose closed map names a test extension
-    # One child process per visitor builds the context
-    # Run the probe once in its query mode and memoize the runs; a probe that cannot create its database is a failure, not a skip
+    # The probe runs once with a byte copy of the shipped reader, one child per visitor, and no database is a failure, not a skip
     private function getRuns(): array
     {
         if (self::$probe === []) {
@@ -202,8 +199,7 @@ final class NodeQueryTest extends TestCase
         }
     }
 
-    # A version that differs makes the shared configuration be read once more; the fresh one resolves the type with the row already read
-    # A difference that lasts reads the row exactly once more and fails the type, and the global stays untouched
+    # A lasting version difference gets exactly one more read and fails the type, and the global stays untouched
     #[Test]
     public function aChangedVersionIsReadOnceMoreAndALastingOneFails(): void
     {
@@ -534,8 +530,7 @@ final class NodeQueryTest extends TestCase
         $this->assertRefused($run['after'], 'sitemap', 'cursor -1');
     }
 
-    # The author numbers per type are exactly what the list of the same selection reads, for a guest and the main administrator, in one statement
-    # Favorites count only on their own type and material; without an author the call is refused. The category counts of a type follow the rule of the category writer
+    # The author numbers must equal what the list of the same selection reads, so the two cannot drift apart
     #[Test]
     public function authorNumbersAndCategoryCountsFollowTheirRules(): void
     {
@@ -558,8 +553,7 @@ final class NodeQueryTest extends TestCase
         }
     }
 
-    # The budgets of docs/NODE.md (Statement budgets) from a fresh reader including the type: three without categories, the batches of the type on top, never more than seven
-    # The administrative list switches the sets off and costs type, count and page alone, and its models hold null for every set it did not load
+    # Holds the statement budgets of docs/NODE.md, and a set the list did not load is null in its models
     #[Test]
     public function statementBudgetsHold(): void
     {
@@ -599,8 +593,7 @@ final class NodeQueryTest extends TestCase
         $this->assertNotSame('', $run['guest']['lang']);
     }
 
-    # A stored type older than a rule that closed features.submit of sync or the report of a role outside download and link stays readable with both switched off
-    # A malformed switch still fails its type, and a write of the stored form is refused by the one validator with the path of the first error
+    # A stored type older than the rule closing a switch must stay readable, while a malformed switch still fails it
     #[Test]
     public function aSwitchClosedByALaterRuleIsReadOff(): void
     {

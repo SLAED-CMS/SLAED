@@ -17,6 +17,7 @@ final class JournalNameTest extends TestCase
     # The state files storage/logs/ holds beside the journals
     private const STATES = ['filescan.json', 'monitor.json', 'report_mail.json', 'scheduler/heartbeat.json', 'scheduler/trigger.json'];
 
+    # Load the logger, cache, file manager, upload and monitor code
     public static function setUpBeforeClass(): void
     {
         $root = dirname(__DIR__, 2);

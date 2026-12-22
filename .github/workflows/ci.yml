@@ -70,4 +70,4 @@ jobs:
       # so only the suite Validation runs here: it reads the tree and needs no site
       # The excluded test asserts config/db.php, the file an installation writes and git ignores
       - name: Validation suite
-        run: php vendor/bin/phpunit --testsuite Validation --exclude-filter testRequiredconfig_filesExist
+        run: php vendor/bin/phpunit --testsuite Validation --exclude-filter testRequiredConfigFilesExist

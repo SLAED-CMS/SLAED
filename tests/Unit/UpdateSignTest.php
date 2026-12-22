@@ -15,6 +15,7 @@ final class UpdateSignTest extends TestCase
     private static array $pri = [];
     private static array $rec = [];
 
+    # Load the update and signature classes and make the two test key pairs
     public static function setUpBeforeClass(): void
     {
         require_once BASE_DIR.'/core/classes/update.php';
@@ -24,6 +25,7 @@ final class UpdateSignTest extends TestCase
         self::$rec = self::getPair();
     }
 
+    # Remove the client files a test left
     protected function tearDown(): void
     {
         foreach (glob(UPDATE_DIR.'/client/*') ?: [] as $file) unlink($file);
@@ -174,8 +176,7 @@ final class UpdateSignTest extends TestCase
         $this->assertSame('', Update::getKeyFile()['primary'], 'A damaged keys.json fell back to the factory keys');
     }
 
-    # The core ships real factory keys, never the test keys of tests/Fixtures/update, and README.md publishes the fingerprint of each
-    # A test run trusts the test keys by UPDATE_KEYS
+    # The core ships real factory keys, never the test keys of the fixtures, and README.md publishes their fingerprints
     #[Test]
     public function theFactoryKeysAreRealAndPublished(): void
     {

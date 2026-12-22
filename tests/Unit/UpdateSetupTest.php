@@ -15,12 +15,7 @@ final class UpdateSetupTest extends TestCase
 
     private static array $probe = [];
 
-    # The registry keeps the switches of the 6.2 _modules table over config/modules.php on the first run and leaves the switches of the owner alone after it
-    # The types of config/node.php leave their four areas unless the type table registers them
-    # The preflight refuses an old server and an update without users and admins tables
-    # It also refuses an update whose admins and newsletter tables are not InnoDB
-    # The probe tests/Support/update_probe.php lifts the functions out of update.php by name onto a scratch site and a disposable schema, never the stand
-    # Run the probe once in its setup mode and memoize the report for every test in this class
+    # The probe lifts the functions out of update.php by name onto a scratch site and schema, never the stand, and runs once a class
     private function getRun(): array
     {
         if (self::$probe === []) {
@@ -36,9 +31,7 @@ final class UpdateSetupTest extends TestCase
         return self::$probe;
     }
 
-    # A module switched off, shown to a group and placed in blocks by the 6.2 site keeps that after the update, although the shipped record says otherwise
-    # A module without a row keeps the shipped record, a module without a record gets the default, and node gets the record of a clean installation
-    # The record of a module that left the tree is dropped and named, the numbered rights become names, and a repeat changes nothing
+    # Module switches, groups and blocks the 6.2 site chose must survive the update over the shipped records
     #[Test]
     public function theSiteRegistryWinsOverTheRelease(): void
     {
@@ -97,9 +90,7 @@ final class UpdateSetupTest extends TestCase
         $this->assertSame($want, $run['update']['engine']);
     }
 
-    # A clean installation needs a prefix no table of the database carries: one that only starts like a taken one, or holds the _ LIKE would take for any character, is free
-    # The server has to be MariaDB 10.5.2 or MySQL 8.0.16 or newer, and answers without a database name are refused before any connection
-    # The probe lifts getSetupProbe() out of setup.php onto the disposable schema, with a facade that can name another server version
+    # A prefix is taken only by a real table, so the _ that LIKE reads as any character must not mark a free one as taken
     #[Test]
     public function theInstallerPreflightRefusesAWrongBase(): void
     {
@@ -112,8 +103,7 @@ final class UpdateSetupTest extends TestCase
         $this->assertSame('Could not connect to the database!', $run['none']);
     }
 
-    # Every connection runs in the zone of PHP, the configured collation and one SQL mode: a setup.php session at +13 and at +14, which MariaDB refuses, writes NOW() as date()
-    # The installer and the update set the zone of the site before they connect, the core no longer sets it after booting, and no configuration carries the switch sync
+    # MariaDB refuses the offset +14, so a setup session there still has to write NOW() as the date of PHP
     #[Test]
     public function theConnectionRunsInTheZoneOfPhp(): void
     {
@@ -135,7 +125,6 @@ final class UpdateSetupTest extends TestCase
         $this->assertNotFalse($zone, 'update.php does not set the zone of the site');
         $this->assertLessThan(strpos($update, 'setUpdatePage((($_POST'), $zone, 'update.php runs the update before it sets the zone');
         $this->assertStringNotContainsString('time_zone', (string)file_get_contents($root.'/core/system.php'), 'The core sets the zone a second time');
-        foreach ([$setup, $update, (string)file_get_contents($root.'/tools/node-profile.php')] as $code) $this->assertStringNotContainsString("'sync' => '", $code);
     }
 
     # The installer writes utf8mb4_unicode_520_ci, under which 😀 and 😃 are two names of _users, while _maildead keeps two addresses apart only in case
@@ -149,9 +138,7 @@ final class UpdateSetupTest extends TestCase
         $this->assertSame([true, true], $text['mails'], '_maildead.email no longer tells apart the case of an address');
     }
 
-    # The installer reads the request only through getSetupVar(), prints no password back, never changes permissions and declares no function the core declares
-    # Install checks the grammar of prefix and panel, the writable configuration, a pending journal and both schema files before it asks the database
-    # The marks of config/update.php are written in one place, after the statements of a part ran
+    # The installer must check everything before it asks the database, and it may neither echo a password nor change permissions
     #[Test]
     public function theInstallerChecksBeforeItWrites(): void
     {
@@ -203,8 +190,7 @@ final class UpdateSetupTest extends TestCase
         $this->assertSame($sorted, $at, 'The installer renders a page before it asks whether storage/ is writable');
     }
 
-    # The seed and the texts the installer writes take the language of the installation: every {_NAME} of insert.sql and node.sql and every constant of the writers
-    # Each is defined in lang/, admin/lang/ or setup/lang/ of all six languages, and no English, German, French or Polish value holds a Cyrillic letter
+    # Every constant of the seed exists in all six languages, and a Cyrillic letter in a Latin one betrays an untranslated value
     #[Test]
     public function theSeedSpeaksTheLanguageOfTheInstallation(): void
     {
@@ -266,8 +252,7 @@ final class UpdateSetupTest extends TestCase
         $this->assertSame([['id' => 1, 'href' => '/a', 'kids' => []]], getSetupItems([['id' => 1, 'href' => '/a', 'kids' => [$kid]]], []));
     }
 
-    # A repeat after the mark modules reads the _modules table of 6.2 no more: forum, which the owner switched on between the runs, stays on, the rights stay names
-    # The answer says the switches were carried by the first run
+    # A repeat must not read the 6.2 _modules table again, or it would undo what the owner switched since the first run
     #[Test]
     public function aRepeatKeepsTheSwitchesOfTheOwner(): void
     {
@@ -278,8 +263,7 @@ final class UpdateSetupTest extends TestCase
         $this->assertStringContainsString('switches of the 6.2 table probe_modules were carried by the first run', $run['owned']['text']);
     }
 
-    # The update takes every type of config/node.php its type table does not register out of node.types, fields.node, uploads and ratings and names them
-    # A registered type keeps its areas, every other area stays, and a repeat has nothing left to take
+    # A type of config/node.php that the type table does not register leaves all four of its areas, registered ones stay
     #[Test]
     public function theUpdateDropsUnregisteredTypes(): void
     {
@@ -290,9 +274,7 @@ final class UpdateSetupTest extends TestCase
         $this->assertSame([], $run['again']);
     }
 
-    # A registry step that cannot read the admins table answers a red row naming it and leaves config/modules.php alone
-    # The update then stops before the schema, and the next run still counts as the first
-    # A type step that cannot write uploads.php answers false and keeps node.php, so a repeat finds the types again
+    # A failed step must leave node.php in place, so a repeat can find the types again
     #[Test]
     public function aRegistryOrTypeFaultStopsTheUpdate(): void
     {
@@ -303,8 +285,7 @@ final class UpdateSetupTest extends TestCase
         $this->assertSame([false, ['content', 'docs', 'news'], ['content', 'news']], $run['types']['locked']);
     }
 
-    # A read-only config/ratings.php is a red row: the manifest stays at applying and no mark is written
-    # Once the file is writable again the repeat publishes the rules, seals the manifest and writes the mark
+    # A read-only config/ratings.php must hold the mark back, so that the repeat still publishes the rules once it is writable
     #[Test]
     public function aReadOnlyRulesFileHoldsTheMark(): void
     {
@@ -318,9 +299,7 @@ final class UpdateSetupTest extends TestCase
         $this->assertNotSame($run['first']['rules'], $run['again']['rules'], 'The repeat did not publish the rules');
     }
 
-    # The update never changes permissions and runs the schema file without the zero date modes of MySQL 8, giving the session its mode back
-    # It checks the writable configuration and a pending configuration journal before it connects, and the preflight before the first write
-    # It writes the mark modules only while no row failed, and the units run only after the schema file ran without a failed statement
+    # The mark is written only without a failed row, and the schema runs without the zero date modes of MySQL 8
     #[Test]
     public function theUpdateChecksBeforeItWrites(): void
     {

@@ -16,6 +16,7 @@ final class UpdateMergeTest extends TestCase
 
     private static array $probe = [];
 
+    # Load the updater class the tests drive
     public static function setUpBeforeClass(): void
     {
         require_once BASE_DIR.'/core/classes/update.php';

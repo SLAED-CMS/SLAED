@@ -7,7 +7,7 @@ namespace Tests\Unit;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-# Password hashing after the migration to password_hash(PASSWORD_BCRYPT); md5_salt() is gone
+# Password hashing through password_hash(PASSWORD_BCRYPT) alone
 final class PasswordHashTest extends TestCase
 {
     # Bcrypt is the current algorithm: a hash carries the $2y$ prefix, 60 characters and verifies only its own password
@@ -22,6 +22,7 @@ final class PasswordHashTest extends TestCase
         $this->assertFalse(password_verify('wrong', $hash));
     }
 
+    # Bcrypt verifies a Cyrillic password
     #[Test]
     public function bcryptHandlesUnicode(): void
     {
@@ -32,6 +33,7 @@ final class PasswordHashTest extends TestCase
         $this->assertFalse(password_verify('wrong', $hash));
     }
 
+    # Two hashes of one password differ by their salt and both verify
     #[Test]
     public function bcryptHashesAreUnique(): void
     {
@@ -54,6 +56,7 @@ final class PasswordHashTest extends TestCase
         $this->assertFalse((bool) password_verify('password', $legacyHash), 'Legacy hash must not pass password_verify');
     }
 
+    # A bcrypt hash cannot be taken for a legacy 32-character hash
     #[Test]
     public function bcryptHashIsNotMistakenForLegacy(): void
     {

@@ -8,8 +8,7 @@ use PHPUnit\Framework\TestCase;
 # The SQL splitter shared by the Inquiry tab and the module installer hands the driver what the file said, byte for byte, and reports the statement
 class DatabaseBatchTest extends TestCase
 {
-    # Load the three pure helpers of core/admin.php into this process once by name, since copied bodies would let the shipped code drift from the assertions
-    # The file guards itself with ADMIN_FILE and the rest of it needs a request, so it cannot be required from CLI
+    # Loads helpers of core/admin.php by name, since copied bodies would drift and the file cannot be required from CLI
     public static function setUpBeforeClass(): void
     {
         if (function_exists('getSqlbatch')) return;
@@ -28,8 +27,7 @@ class DatabaseBatchTest extends TestCase
         }
     }
 
-    # A backslash escape inside a string literal is part of the statement and must reach the driver untouched
-    # This is the regression: the handler ran stripslashes() over the input, which turned DEFAULT \'\' into DEFAULT '' and made the column definition unparsable
+    # A backslash escape in a literal must reach the driver untouched, or DEFAULT \'\' stops being parsable
     #[Test]
     public function everyEscapeSurvivesTheSplit(): void
     {
@@ -111,8 +109,7 @@ class DatabaseBatchTest extends TestCase
         $this->assertSame('Unclosed block comment in SQL input', getSqlbatch('SELECT 1; /* open')['error']);
     }
 
-    # A script reaches the driver with every installation placeholder filled, not only the table prefix
-    # A module table.sql declares its engine and collation through the other three, so a partial substitution hands MySQL a statement it cannot parse
+    # A module table.sql names engine and collation by placeholders, so all of them have to be filled
     #[Test]
     public function everyPlaceholderIsFilledBeforeTheDriverSeesIt(): void
     {
@@ -135,9 +132,7 @@ class DatabaseBatchTest extends TestCase
         $this->assertSame([PREFIX_DB.'_one'], getSqlFileTables($sql, 'CREATE'), 'An uninstall would touch a table the script never created');
     }
 
-    # Every caller splits with the same code: the Inquiry tab, the module installer and the 8.0 update
-    # The file core/admin.php defines functions only, so update.php borrows it before the rest of the system exists and its guard admits SETUP_FILE by name
-    # A splitter of its own is what this guards against: the one the old installer carried cut on line endings and would have cut a literal spanning two lines in half
+    # A splitter of its own could cut on line endings and break a literal spanning two lines
     #[Test]
     public function theUpdateSplitsWithTheSharedCode(): void
     {

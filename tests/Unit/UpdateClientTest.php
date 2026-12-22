@@ -15,6 +15,7 @@ final class UpdateClientTest extends TestCase
     private static array $pri = [];
     private static array $rec = [];
 
+    # Load the updater and make a primary and a recovery key pair for the class
     public static function setUpBeforeClass(): void
     {
         require_once BASE_DIR.'/core/classes/update.php';
@@ -24,11 +25,13 @@ final class UpdateClientTest extends TestCase
         self::$rec = self::getPair();
     }
 
+    # Trust the test key pairs before each test
     protected function setUp(): void
     {
         $this->assertTrue(Update::setKeyFile(['kseq' => 0, 'primary' => self::$pri['b64'], 'recovery' => self::$rec['b64'], 'revoked' => []]));
     }
 
+    # Remove the downloads, steps and error logs a test left behind
     protected function tearDown(): void
     {
         foreach (array_merge(glob(UPDATE_DIR.'/client/*') ?: [], glob(UPDATE_DIR.'/step/*') ?: [], glob(LOGS_DIR.'/error_*.log') ?: []) as $file) unlink($file);

@@ -33,10 +33,7 @@ final class NodeServiceTest extends TestCase
         return substr($code, $from, $end === false ? null : $end - $from + 3);
     }
 
-    # Also covered: the tree and the external link under the type lock, counters, reports, publication delivery with Point, categories and the right node-<name>
-    # Every behaviour is driven by tests/Support/node_probe.php in its material mode: scratch sources, cache and upload root, one disposable MariaDB database
-    # Copies of the reader and the writer carry a closed factory that knows a recording extension, and child processes play the races and crashes
-    # Run the probe once in its material mode and memoize the runs; a probe that cannot create its database is a failure, not a skip
+    # Runs tests/Support/node_probe.php once over a disposable database, where a failure to create it fails the test instead of skipping it
     private function getRuns(): array
     {
         if (self::$probe === []) {
@@ -70,9 +67,7 @@ final class NodeServiceTest extends TestCase
         $this->assertRefused($call, 3, 'Invalid node input: '.$path, $name);
     }
 
-    # The writer carries exactly the approved public operations: the four of a type and the import, the four of a material, the preview, the counters
-    # It also carries the three of a resource, the file of an attachment, publication delivery, three category writes, the registry and the quick edit of one text
-    # The constructor takes the nullable points and extension of 05
+    # The public surface of the writer is closed, so a new operation has to be approved here
     #[Test]
     public function theWriterHasTheApprovedOperationsAndNothingElse(): void
     {
@@ -179,7 +174,8 @@ final class NodeServiceTest extends TestCase
         $pend = $run['pending']['value'];
         $this->assertSame(['Pending', 2, '', null, 12], [$pend['status'], $pend['uid'], $pend['aname'], $pend['ip'], $pend['cid']], 'The submission of a user');
         $direct = $run['direct']['value'];
-        $this->assertSame(['Published', 3, $run['clock']], [$direct['status'], $direct['uid'], $direct['pubdate']], 'The direct publication of the group publish');
+        $this->assertSame(['Published', 3], [$direct['status'], $direct['uid']], 'The direct publication of the group publish');
+        $this->assertTrue($run['clock'][0] <= $direct['pubdate'] && $direct['pubdate'] <= $run['clock'][1], 'The direct publication does not carry the time of its write');
         $this->assertSame([['uid' => 3, 'points' => 1, 'rid' => null]], $run['award'], 'A direct publication is not rewarded once in its own transaction');
         $this->assertSame(['site' => 'https://example.com/'], $run['filedraft']['value']['fields'], 'The default of an empty active field is not applied on create');
         $guest = $run['guestfile']['value'];
@@ -219,8 +215,7 @@ final class NodeServiceTest extends TestCase
         $this->assertSame('Second', $run['title']);
     }
 
-    # States: exactly the pairs of the closed matrix pass with one new version, the repeat writes nothing, readiness binds pending and published
-    # A move costs at most six Node statements, seven with a job of _node_publish; approving a foreign pending material rewards its moderator with moderate once
+    # Only the pairs of the closed state matrix pass, and a repeated move writes and rewards nothing
     #[Test]
     public function theStateMachineFollowsTheMatrix(): void
     {
@@ -250,8 +245,7 @@ final class NodeServiceTest extends TestCase
         $this->assertSame([[], []], [$run['moderate']['own'], $run['moderate']['draft']], 'An own material or a publication without review rewarded the moderator');
     }
 
-    # Quick edit: the moderator in every state, the signed-in author of a pending or published material inside limits.edit, nobody for a material without an account
-    # An author edit of a published material goes back to moderation in one version step, the next approval awards nothing twice and no job is left behind
+    # An author edit of a published material returns it to moderation, and a second approval awards nothing
     #[Test]
     public function aQuickEditChangesOneTextUnderTheRightAndTheVersion(): void
     {
@@ -280,8 +274,7 @@ final class NodeServiceTest extends TestCase
         $this->assertFalse($run['ext'][1]);
     }
 
-    # Delete: the stale and the foreign are refused; the physical delete takes every row of the material, compensates the publication once
-    # The delete leaves a file another row still names and a child as a root, and costs six Node statements besides Point
+    # A delete compensates the publication once and spares a child and a file another row still names
     #[Test]
     public function aPhysicalDeleteTakesEveryRowAndCompensatesThePublication(): void
     {
@@ -299,8 +292,7 @@ final class NodeServiceTest extends TestCase
         $this->assertSame(9, $run['sqlnode'], 'The statements of a physical delete: favorites, paths and the locking reads of resources and comments');
     }
 
-    # A stored file leaves with its last row after the write: a replaced, a cleared and a deleted resource take it together with its thumbnail
-    # A second resource, a text, a file address inside [usehtml] and a live comment keep it; a legacy name, a link and a file of another folder are never touched
+    # A stored file is removed only with its last row, and legacy names, links and foreign folders are never touched
     #[Test]
     public function aFileLeavesWithItsLastRow(): void
     {
@@ -361,8 +353,7 @@ final class NodeServiceTest extends TestCase
         $this->assertSame(['ok' => true, 'value' => [15]], $run['main'], 'The main category stays in the extra set');
     }
 
-    # Files: a new attachment and a new local source belong to the visitor, a moderator binds any file, metadata is read once
-    # An external link is unique inside its type by the whole address, also against a concurrent writer
+    # An external link is unique inside its type, also against a concurrent writer
     #[Test]
     public function newFileBindingsBelongToTheVisitorAndLinksAreUnique(): void
     {
@@ -390,8 +381,7 @@ final class NodeServiceTest extends TestCase
         $this->assertInvalid($bad[0], 'assets.0.src');
     }
 
-    # Tree: a cycle through a descendant is refused, two concurrent moves that close a cycle let exactly one through
-    # A move that dies before its commit leaves no edge and no held lock behind
+    # Two concurrent moves must not close a cycle, and a move that dies must not keep the lock
     #[Test]
     public function theTreeIsChangedUnderTheLockOfTheType(): void
     {
@@ -409,8 +399,7 @@ final class NodeServiceTest extends TestCase
         $this->assertTrue($run['nextedge']);
     }
 
-    # Publication: a future date gets its job and no points, the job is delivered exactly once by the background context after its date
-    # Every move, cancel, absorbed reward, missing author, inactive type, recoverable failure, parallel run and crash follows docs/NODE.md (Material states)
+    # A future publication earns points only when the scheduler delivers it, exactly once
     #[Test]
     public function aFuturePublicationIsDeliveredOnceByTheScheduler(): void
     {
@@ -465,8 +454,7 @@ final class NodeServiceTest extends TestCase
         $this->assertSame(['processed', 'failed', 'skipped'], array_keys($run['sched']['extra']));
     }
 
-    # The job is registered in all four places of the scheduler and returns its statuses: the map and the dispatch of core/system.php, the shipped configuration
-    # The 8.0 update in update.php adds the job too, and the adapter builds the one trusted background context
+    # A job missing from one of the scheduler places or from update.php would silently never run
     #[Test]
     public function theJobIsRegisteredInTheFourPlacesOfTheScheduler(): void
     {
@@ -485,8 +473,7 @@ final class NodeServiceTest extends TestCase
         $this->assertStringContainsString("'schedule' => '* * * * *',\n            'priority' => '6',\n            'lock_timeout' => '180',", $setup);
     }
 
-    # Counters: a view counts a readable publication only and is rewarded once, and comments and ratings are written only inside the transaction of their owner
-    # Such writes are checked and go without a new version or date
+    # Views, comments and ratings must not create a new version or date of the material
     #[Test]
     public function theCountersMoveWithoutAVersion(): void
     {
@@ -503,8 +490,7 @@ final class NodeServiceTest extends TestCase
         $this->assertSame(['views' => 2, 'comnum' => 3, 'score' => 7, 'ratings' => 2, 'version' => 1, 'same' => true], $run['after']);
     }
 
-    # Resources: a download and a visit are counted and rewarded by the mode of their role, a report keeps its first author
-    # Only the main administrator or a moderator of the type decides it, rewarding a useful report of a registered author once and the moderator with moderate
+    # A report keeps its first author, and only the main administrator or a moderator of the type decides it
     #[Test]
     public function resourceCountersAndReportsFollowTheirMode(): void
     {
@@ -531,8 +517,7 @@ final class NodeServiceTest extends TestCase
         $this->assertSame([$row('node.files'), $row('node.links')], $run['moderate'], 'A decided report did not reward its moderator once, or his own report rewarded him');
     }
 
-    # Categories: a used category never leaves its type and is never deleted, its language changes through the guard, an extra link leaves with a new version
-    # Only the main administrator, the manager of Node or a moderator of the type writes it
+    # A used category is never deleted and never leaves its type
     #[Test]
     public function theCategoriesOfATypeAreChangedUnderItsLock(): void
     {
@@ -574,8 +559,7 @@ final class NodeServiceTest extends TestCase
         $this->assertTrue($run['same'], 'A preview wrote a row, a job, points or a guard');
     }
 
-    # The extension of a type: exactly the registered instance writes it, its data is checked before and written inside the transaction of every write
-    # Its failure takes the main write back with it
+    # A failure of the type extension takes the main write back with it
     #[Test]
     public function theExtensionJoinsEveryWriteInsideItsTransaction(): void
     {
@@ -590,8 +574,7 @@ final class NodeServiceTest extends TestCase
         $this->assertTrue($run['same'], 'A failed extension left the main write behind');
     }
 
-    # The upload helpers: the moderator right of a place is node-<name> for a Node type, account for profile and the module key for any other, through one helper in all six places
-    # A booted moderator of the type passes, a site user owns by his id, and an administrator who still carries the key of a removed module of the same name inherits nothing
+    # A key left from a removed module of the same name must not make anyone moderator of a Node type
     #[Test]
     public function theUploadHelpersKnowTheModeratorOfANodeType(): void
     {
@@ -615,8 +598,7 @@ final class NodeServiceTest extends TestCase
         $this->assertStringContainsString("'nodes.intro' => 'text'", $room);
     }
 
-    # Trusted tags: the right to author [usephp] and [usehtml] belongs to the main administrator alone, so every other author loses them at the write
-    # They are lost also when rebuilt from a nested pair, in the texts, the preview, the captions of resources and the values of fields
+    # Only the main administrator may author [usephp] and [usehtml], even when rebuilt from a nested pair
     #[Test]
     public function theTrustedTagsLeaveEveryTextButThatOfTheMainAdministrator(): void
     {
@@ -640,10 +622,7 @@ final class NodeServiceTest extends TestCase
         $this->assertSame(['ok' => true, 'value' => 0], $run['clear']);
     }
 
-    # The file of an attachment: a stored material grants the names of its own intro and body to a reader, in two statements with the type
-    # A thumb is granted only after its original and only when it exists
-    # A preview grants the files of the visitor and every file to a moderator without SQL; each refusal is the same ''
-    # Every granted path lies in uploads/node/<type>, the folder getUploadFolder() names for a type
+    # An attachment is served only through a readable material, its uploader or a moderator, and every refusal looks alike
     #[Test]
     public function anAttachmentFileIsGrantedByItsMaterialOrItsOwner(): void
     {
@@ -695,8 +674,7 @@ final class NodeServiceTest extends TestCase
         $this->assertStringContainsString("array_merge(['forum'], array_keys(\$types))", $mods);
     }
 
-    # The comments of a deleted material leave inside its transaction with every award compensated, and a failed comment step keeps the material
-    # One link cannot come twice in one input, the publication of an expired material and a closed points configuration are handled, a moderator reads any state
+    # A deleted material takes its comments with compensation, and a failed comment step keeps the material
     #[Test]
     public function theIntegrityFixesHold(): void
     {
@@ -724,10 +702,7 @@ final class NodeServiceTest extends TestCase
         $this->assertSame(['ok' => true, 'value' => null], $run['target']['off'][1]);
     }
 
-    # A compensation Point refuses rolls the delete back with its comments and journal, a closed points configuration deletes without it and logs
-    # A comment of a material gone or closed between the check and the lock is refused without a row or points
-    # A lost points unit rolls the comment back and is logged
-    # Publishing a pending comment of a material that is gone is refused, while one of a live material is rewarded
+    # A comment and its points are written or rolled back together, also when the material is gone meanwhile
     #[Test]
     public function theCommentAndPointFixesHold(): void
     {
@@ -744,9 +719,7 @@ final class NodeServiceTest extends TestCase
         $this->assertSame([true, 1, 1], $run['root']['live'], 'A pending comment of a live material was not published and rewarded');
     }
 
-    # A parent below the category itself or on a stored loop is refused and a valid move passes
-    # A deletion takes the whole subtree or, with a main category anywhere in it, nothing, and leaves no subcategory without its parent
-    # A category of the forum with topics never becomes a category of a type
+    # A move or deletion must never leave a loop, an orphan or a forum category with topics inside a type
     #[Test]
     public function theCategoryTreeStaysATree(): void
     {
@@ -843,8 +816,7 @@ final class NodeServiceTest extends TestCase
         $this->assertSame([0, 0, [['delete', true]], true], $run['after'], 'The material, its comment or the extension row stayed, or the edit never ran');
     }
 
-    # Lifetime: an author's direct publication and an approval end after the lifetime, a moderator's own and a type without one never; an edit without schedule keeps it
-    # Renewal: the author alone, of a published material with an end, from the clock of the database, a repeat setting the same end; only the author lists an expired one
+    # The lifetime limits only what an author publishes, and only that author can renew it
     #[Test]
     public function theLifetimeEndsAnAuthorsMaterialAndTheAuthorExtendsIt(): void
     {

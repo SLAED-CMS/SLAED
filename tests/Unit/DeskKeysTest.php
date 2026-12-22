@@ -33,9 +33,7 @@ final class DeskKeysTest extends TestCase
         return substr($code, $from, $len);
     }
 
-    # The context menu is the fan the object already carries: a second list of actions would be a second place to keep the rights of that object in step with
-    # It lives in the shared component file, so every fan of the project answers the right button and the two file screens get it without a line of their own
-    # A box around several fans is the list and not one of its objects: the empty ground between tiles must keep the menu of the browser
+    # The context menu is the object's own fan, and empty ground between tiles keeps the browser's menu
     #[Test]
     public function theContextMenuIsTheFanOfTheObjectAndLivesWithTheComponent(): void
     {
@@ -79,8 +77,7 @@ final class DeskKeysTest extends TestCase
         }
     }
 
-    # A modifier means the mark and not the address: the press is taken before the object gets it, because the address of a row carries a request of its own
-    # A mark is not the current object: moving the current one here would show the properties of one object beside the name of another
+    # A modified press is taken before the object gets it, since the address of a row carries a request, and leaves the current object
     #[Test]
     public function aModifierMarksInsteadOfOpening(): void
     {
@@ -117,8 +114,7 @@ final class DeskKeysTest extends TestCase
         $this->assertStringContainsString('setPicks(id);', $edit, $note);
     }
 
-    # A modifier and a key mark what the pointer marks, and the arrows walk the list the pointer walks
-    # The keys walk what the eye sees and nothing else: a fan item, a page of the pager and the field of an operation stand in the same body and keep the keys they came with
+    # Fan items, pager links and operation fields in the same body keep their own keys
     #[Test]
     public function theArrowsWalkOnlyTheObjectsOfTheViewThatIsOn(): void
     {
@@ -140,8 +136,7 @@ final class DeskKeysTest extends TestCase
         $this->assertStringContainsString("matches('input, textarea, select, button, a, [role=\"button\"]')", $lib, $note);
     }
 
-    # The window opens on its content and gives the focus back to what opened it, and the key that closes a window lets an open fan win first
-    # The rule is kept once, in the window canon of the shared component, because every window of the project now answers the same mechanism
+    # A window opens on its content and returns focus to its opener, and Escape closes an open fan before the window
     #[Test]
     public function theFocusAndTheEscapeFollowTheKeyboardRule(): void
     {
@@ -174,8 +169,7 @@ final class DeskKeysTest extends TestCase
         }
     }
 
-    # A file dropped anywhere over the browser belongs to the directory the browser shows, and it goes up the one way an upload goes: the form of the module and its queue
-    # The refused file of a queue carries the mark of the failed list and stands above the body: unscoped, the state of the list hides the reason of the file
+    # A dropped file goes into the shown directory through the module's form and queue, and the failed list mark must stay scoped
     #[Test]
     public function aDroppedFileGoesUpTheOneWayAnUploadGoes(): void
     {

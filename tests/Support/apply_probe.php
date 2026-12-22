@@ -78,8 +78,7 @@ function addProbeSplitter(): void {
     }
 }
 
-# Create the disposable database again from the shipped schema with a super-administrator, a note table of the site and a foreign installation beside it
-# A huge note gets a key beyond the integer range of PHP, which the portion dump refuses to seek, so the installation stops on its step 4
+# A huge note gets a key past the integer range of PHP that the portion dump refuses to seek, so step 4 stops
 function setProbeBase(string $name, bool $huge): PDO {
     $dbc = (require BASE_DIR.'/config/db.php')['db'];
     if ($name === $dbc['name'] || !str_starts_with($name, 'slaed_apply_')) throw new RuntimeException('The disposable name collides with the site database');
@@ -134,8 +133,7 @@ function setProbeLine(string $file, string $line): void {
     file_put_contents($file, preg_replace('#^<\?php\n#', "<?php\n".$line."\n", (string)file_get_contents($file), 1));
 }
 
-# The pristine site of 8.0.0 and its package of 8.0.1, built once per run of the probe
-# The installed core/system.php notes each boot of it in a log, so is the one of the package; the installed core/apply.php is broken, so only the copy of the package can install
+# The installed core/apply.php is broken on purpose, so only the copy inside the package can install
 function setProbePristine(string $work, string $base): void {
     $site = $work.'/pristine';
     foreach (ADIRS as $dir) addProbeCopy(BASE_DIR.'/'.$dir, $site.'/'.$dir);
@@ -202,8 +200,7 @@ function setProbeFound(string $site, string $home): void {
     file_put_contents($dir.'/state.json', json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 }
 
-# One site of a run: the pristine copy with its address and no home module, the package in its stage/ with the step $step, a fresh database and the built-in server on it
-# A delta leaves core/apply.php out of the package with the installed one intact, and the site changes core/version.php after the package was unpacked
+# A delta leaves core/apply.php out of the package and changes core/version.php after unpacking
 function setProbeSite(string $work, string $base, int $port, string $step, bool $huge, bool $delta = false): PDO {
     $site = $work.'/site';
     deleteProbeTree($site);
@@ -283,8 +280,7 @@ function getProbeForm(string $html): array {
     return ['verb' => $hit[2], 'act' => html_entity_decode($hit[3]), 'vals' => $vals];
 }
 
-# Follow the pages of an installation or a rollback as the browser does until a page asks for nothing more, or $stop names the phase of the lock to halt at
-# Each step notes the phase it found, its status and how many boots of either core it caused, so the probe sees which request loaded which core
+# Each step records its phase and boot counts, so the probe sees which request loaded which core
 function getProbeWalk(string $page, string $stop = ''): array {
     global $awork;
     $steps = [];
@@ -317,17 +313,23 @@ function getProbeState(): array {
     return is_array($data) ? $data : [];
 }
 
-# The hashes of the code and the settings of the site copy, storage/ and uploads/ left out, the cached configuration too
+# The hashes of the code and the settings of the site copy without what the site writes for itself: storage/, uploads/, the cached configuration and the asset copies
 function getProbeTree(): array {
     global $awork;
     $root = $awork.'/site';
     $out = [];
     foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)) as $item) {
         $path = str_replace('\\', '/', substr($item->getPathname(), strlen($root) + 1));
-        if ($item->isFile() && !preg_match('#^(storage|uploads)/|^config/local\.php$#', $path)) $out[$path] = hash_file('sha256', $item->getPathname());
+        if ($item->isFile() && !preg_match('#^(storage|uploads|public/assets)/|^config/local\.php$#', $path)) $out[$path] = hash_file('sha256', $item->getPathname());
     }
     ksort($out);
     return $out;
+}
+
+# The copy without comments of the one stylesheet the new version changes, as a visitor receives it
+function getProbeCopy(): string {
+    global $awork;
+    return (string)file_get_contents($awork.'/site/public/assets/templates/aurora/assets/css/theme.css');
 }
 
 # The paths two hashed trees disagree on
@@ -434,6 +436,7 @@ function getProbeHappy(PDO $pdo): array {
     $tok = $out['login']['token'];
     unset($out['login']['body']);
     $tree = getProbeTree();
+    $copy = getProbeCopy();
     $data = getProbeData($pdo);
     $test = getProbeReply('POST', 'admin.php?name=update&op=test', ['token' => $tok]);
     $out['test'] = ['code' => $test['code'], 'ready' => str_contains($test['body'], 'sl-alert-success'), 'tree' => getProbeDiff($tree, getProbeTree()),
@@ -468,7 +471,7 @@ function getProbeHappy(PDO $pdo): array {
     $walk = getProbeWalk($page['body']);
     $out['revert'] = ['code' => $code, 'first' => $page['code'], 'walk' => $walk['steps'], 'look' => getProbeLook(), 'tree' => getProbeDiff($tree, getProbeTree()),
         'data' => getProbeData($pdo) === $data, 'state' => array_intersect_key(getProbeState(), array_flip(['done', 'undo', 'fail'])),
-        'site' => getProbeReply('GET', '')['code']];
+        'site' => getProbeReply('GET', '')['code'], 'copy' => $copy !== '' && getProbeCopy() === $copy];
     return $out;
 }
 

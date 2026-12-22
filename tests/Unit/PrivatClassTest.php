@@ -5,7 +5,7 @@ namespace Tests\Unit;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-# Step 2 of docs/PRIVAT-2026.md: the Privat class owns every read and write of the private message table, each read one row of the predicate table
+# The Privat class owns every read and write of the private message table, each read one row of the predicate table
 final class PrivatClassTest extends TestCase
 {
     # The raw answer of each probe run, kept before any assertion so a failed probe is not started again by the next test
@@ -13,10 +13,7 @@ final class PrivatClassTest extends TestCase
 
     private static array $probe = [];
 
-    # The probe tests/Support/privat_class_probe.php boots the real core in an isolated CLI process against a disposable schema of the two shipped tables
-    # The fixture mailbox is written state by state without the class, so what each predicate has to answer is known before it is asked
-    # The states are unread, read, saved, saved-but-unread, deleted by the recipient and deleted by the sender, in both directions; the site database is never touched
-    # Run the probe once and memoize its report for every test in this class
+    # The probe writes the mailbox fixture without the class, so what each predicate answers is known before it is asked
     private function getProbe(): array
     {
         if (self::$probe !== []) return self::$probe;
@@ -72,7 +69,7 @@ final class PrivatClassTest extends TestCase
         $this->assertSame([1, 3, 0], $run['badgeout'], 'The outgoing badge is not the sent, undeleted, unopened messages');
     }
 
-    # Batch 2: the quota of a mailbox and how full it is are read from the subsystem that owns the settings, and the outbox answers to no quota at all
+    # The quota of a mailbox and how full it is are read from the subsystem that owns the settings, and the outbox answers to no quota at all
     #[Test]
     public function everyMailboxAnswersItsOwnQuota(): void
     {
@@ -85,8 +82,7 @@ final class PrivatClassTest extends TestCase
         $this->assertSame([0, 4, '0.0'], $run['fill'][4], 'A fill was answered without an account');
     }
 
-    # A shelf badge counts the unread of its own mailbox, and the two shelves add up to the cabinet badge
-    # A saved message leaves the inbox and takes its unread mark with it
+    # The two shelf badges add up to the cabinet badge, and a saved message takes its unread mark out of the inbox
     #[Test]
     public function everyShelfCountsTheUnreadOfItsOwnBox(): void
     {
@@ -96,8 +92,7 @@ final class PrivatClassTest extends TestCase
         $this->assertSame($run['badgeout'][0], $run['shelf'][2], 'The outgoing shelf and the outgoing counter answer one predicate with two numbers');
     }
 
-    # Batch 6: the focus deck reads the unread of both received mailboxes, which is the predicate of the cabinet badge and never that of one mailbox
-    # A message saved without being read is the one the deck exists for, so the inbox predicate would have hidden exactly the row that still wants attention
+    # The inbox predicate alone would hide a message saved unread, which is the one the focus deck exists for
     #[Test]
     public function theDeckReadsTheUnreadOfBothReceivedBoxes(): void
     {
@@ -109,7 +104,7 @@ final class PrivatClassTest extends TestCase
         $this->assertSame(0, $run['deckguest'], 'A deck was answered without an account');
     }
 
-    # Batch 1: the list row answers a snippet of the body the server cut, with the source markup stripped out of that cut and the body itself left in the column
+    # The list row answers a snippet of the body the server cut, with the source markup stripped out of that cut and the body itself left in the column
     #[Test]
     public function theListRowAnswersASnippetAndNotTheBody(): void
     {
@@ -121,7 +116,7 @@ final class PrivatClassTest extends TestCase
         $this->assertSame(900, $run['view'], 'The detail view no longer answers the whole body');
     }
 
-    # Batch 3: the detail read answers the same snippet the list row does, because the out-of-band swap redraws that row from this answer and no consumer cuts a body of its own
+    # The detail read answers the same snippet the list row does, because the out-of-band swap redraws that row from this answer and no consumer cuts a body of its own
     #[Test]
     public function theDetailReadAnswersTheRowSnippet(): void
     {
@@ -130,7 +125,7 @@ final class PrivatClassTest extends TestCase
         $this->assertSame($run['same'][0], $run['same'][1], 'The row a detail answer redraws would carry another snippet than the list gave it');
     }
 
-    # Batch 1: the cut is measured in characters, so a multibyte body is never broken in the middle of one of them
+    # The cut is measured in characters, so a multibyte body is never broken in the middle of one of them
     #[Test]
     public function theSnippetCutIsMultibyteSafe(): void
     {
@@ -176,8 +171,7 @@ final class PrivatClassTest extends TestCase
         $this->assertSame('ok', $run['selfok'], 'A message to yourself was refused while the setting allows it');
     }
 
-    # The word limit counts characters: sixty Cyrillic letters are sixty letters and a hundred and twenty bytes
-    # A limit of zero is the absence of a bound here as it is everywhere else, because no word is shorter than none and the comparison would refuse every body
+    # The word limit counts characters, not bytes of Cyrillic text, and a limit of zero means no bound
     #[Test]
     public function theWordLimitCountsCharacters(): void
     {
@@ -204,8 +198,7 @@ final class PrivatClassTest extends TestCase
         $this->assertSame('ok', $run['nowait'], 'A send was refused although the installation sets no interval');
     }
 
-    # A full inbox refuses the send, and a full saved folder does not: a stored row carries no saved flag, so an arriving message can only land in the inbox
-    # The saved quota is enforced where the reader moves a message into that folder, which is setMessageSaved(), and refusing a send for it would apply it to somebody else's action
+    # A full saved folder must not refuse a send, because an arriving message can only land in the inbox
     #[Test]
     public function aFullMailboxRefusesTheSend(): void
     {
@@ -242,8 +235,7 @@ final class PrivatClassTest extends TestCase
         $this->assertFalse($run['guest'], 'A batch without an account was accepted');
     }
 
-    # The saved quota bounds what a batch really adds, so re-saving a saved message costs nothing
-    # A setting of zero is the absence of a bound and never a bound of zero: it is what the outbox answers, what the ring draws as unmeasured and what both alerts read it as
+    # Saving a saved message again costs nothing, and a quota of zero means no bound rather than a bound of zero
     #[Test]
     public function theSavedQuotaBoundsWhatIsAdded(): void
     {
@@ -359,8 +351,7 @@ final class PrivatClassTest extends TestCase
         $this->assertSame(3, $run['count'], 'The repeated send stored more than the one message it was given');
     }
 
-    # Two accounts sending into the last free place of one mailbox at the same moment: one is accepted, the other is refused
-    # The probe runs both sends as processes of their own, held back until one shared moment, because one connection cannot race itself
+    # Both sends run as separate processes released at one moment, because one connection cannot race itself
     #[Test]
     public function twoConcurrentSendsCannotTakeOnePlace(): void
     {
@@ -382,8 +373,7 @@ final class PrivatClassTest extends TestCase
         }
     }
 
-    # Step 11: the renderer both adapters call turns that source into markup that carries no tag, no handler and no script the author wrote
-    # One source contract means one rendering: the editor an author typed in is an input interface and the same bytes must come out the same way whichever it was
+    # The stored source must render without any tag, handler or script the author wrote, whichever editor it came from
     #[Test]
     public function storedSourceRendersSafely(): void
     {

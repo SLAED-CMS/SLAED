@@ -31,9 +31,7 @@ class EditorRoomTest extends TestCase
         return self::$files[$path] = (string)file_get_contents($full);
     }
 
-    # Run the room probe in a fresh process and memoize its report, handing it the store names this run scanned out of the tree
-    # The probe drives the write guard against the real core, so the bytes it measures are the bytes a request would produce and nothing is written to the site
-    # The list travels as a file and not as an argument, because a Windows shell strips the quotes out of an argument and would hand the probe a broken document
+    # The store list travels as a file, because a Windows shell strips the quotes out of an argument
     private function getProbe(): array
     {
         if (self::$probe !== []) return self::$probe;
@@ -96,8 +94,7 @@ class EditorRoomTest extends TestCase
         return $out;
     }
 
-    # Every storage one call site declares, as store => the call sites that declare it, plus the call sites that declare none
-    # The argument list is walked with balanced parentheses and not cut at a fixed length, because these arrays carry nested calls and a window would read into the next statement
+    # The argument list is read with balanced parentheses, as a fixed window would run into the next statement through the nested calls
     private function getCalls(): array
     {
         $out = ['named' => [], 'bare' => []];
@@ -145,8 +142,7 @@ class EditorRoomTest extends TestCase
         return substr($js, $from, $stop - $from);
     }
 
-    # How many open template conditions stand over the first appearance of one marker, so a claim about what a visitor is shown is made about nesting and not about source order
-    # A textual test cannot tell a block that precedes the marker from one that encloses it, and the whole point of the address field is that no condition encloses it at all
+    # Counting open template conditions tells a block that encloses the marker from one that only precedes it
     private function getDepth(string $tpl, string $mark): int
     {
         $at = strpos($tpl, $mark);
@@ -241,8 +237,7 @@ class EditorRoomTest extends TestCase
         }
     }
 
-    # A body one byte past its column is refused with a message and never reaches the database, and the same holds where the column runs out at half the character count
-    # The Cyrillic pair decides whether the guard works at all on the sites this project serves: cyrover is 32768 characters and 65536 bytes, so a character count passes it
+    # The guard must count bytes, as Cyrillic text overflows a column at half the character count
     #[Test]
     public function theGuardMeasuresBytesAndRefusesBeforeTheQuery(): void
     {
@@ -292,8 +287,7 @@ class EditorRoomTest extends TestCase
         }
     }
 
-    # All three routes into the embed path pass the same guard, because a picked, a dropped and a pasted file are one entry point and not three
-    # The blob hook is registered unconditionally, which is what stops the vendor default from base64 encoding a file into the body with no bound at all when uploading is denied
+    # The blob hook is registered even when upload is denied, or the vendor default base64 encodes a file into the body without bound
     #[Test]
     public function everyRouteIntoTheEmbedPathPassesTheSameGuard(): void
     {

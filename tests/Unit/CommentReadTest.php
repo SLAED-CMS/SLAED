@@ -13,8 +13,7 @@ final class CommentReadTest extends TestCase
 
     private static array $probe = [];
 
-    # Run the read probe once and memoize its report for every scenario in this class
-    # The probe tests/Support/contract_probe.php boots the real core in an isolated CLI process and sets the legacy statement beside the class method over live rows
+    # Run the read probe once, which sets the legacy statement beside the class method over live rows, and memoize its report
     private function getProbe(): array
     {
         if (self::$probe !== []) return self::$probe;

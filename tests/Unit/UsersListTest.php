@@ -10,6 +10,7 @@ use PHPUnit\Framework\TestCase;
 # The page of the module users as its source and its templates state it: the query of the list, the search term, the addresses of the old pages
 final class UsersListTest extends TestCase
 {
+    # The source of the users module, read as text
     private function getCode(): string
     {
         return (string)file_get_contents(dirname(__DIR__, 2).'/modules/users/index.php');

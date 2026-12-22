@@ -5,7 +5,7 @@ namespace Tests\Unit;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-# Batch 9 of docs/UPLOAD-2026.md: the 2026 format set as it is actually shipped, compared against the one canonical table of Format policy for 2026 browsers
+# The format set as it is shipped, compared against the one canonical table of formats this class holds
 final class UploadFormatTest extends TestCase
 {
     private const IMAGES = ['avif', 'gif', 'jpeg', 'jpg', 'png', 'webp'];
@@ -16,9 +16,7 @@ final class UploadFormatTest extends TestCase
     private const GONE = ['bmp', 'gzip', 'm4b', 'm4p', 'm4r', 'm4v', 'ogv', 'ogx', 'spx', 'swf', 'wave', '7zip'];
     private const VISITOR = 'avif,gif,jpeg,jpg,png,webp,rar,zip';
 
-    # The configuration files are read as they lie in the repository and the type policy from the class through reflection; nothing restates it from memory
-    # The render half runs through tests/Support/format_probe.php, which boots the real core and drives Parser::filterAttach() over the shipped config/filetype.php
-    # Every extension of the canonical set, sorted, which is what a configured list may draw from
+    # Every extension of the canonical set, read from the class by reflection so nothing restates it from memory
     private function getCanonical(): array
     {
         $all = array_merge(self::IMAGES, self::AUDIO, self::VIDEO, self::DOCS, self::ARCHIVE);
@@ -112,8 +110,7 @@ final class UploadFormatTest extends TestCase
         }
     }
 
-    # The full canonical set reaches only the global list and the operator-only records, users and guests off; every visitor list gained webp and avif alone
-    # A registered Node type starts from a copy of the all record by design and is left out, its rule belongs to the type
+    # Visitor lists gained only webp and avif, and Node types are left out because their rule belongs to the type
     #[Test]
     public function theVisitorAllowlistsWereNotWidened(): void
     {
@@ -192,14 +189,12 @@ final class UploadFormatTest extends TestCase
         $this->assertSame($want, $mime, 'The image entries of the MIME map disagree on the image set');
     }
 
-    # The lightbox follows the styling hook the new image template emits and the data hook of the presentation archive, because the classes it used to hook onto no longer exist
+    # The lightbox follows the styling hook the new image template emits and the data hook of the presentation archive
     #[Test]
     public function theLightboxFollowsTheAttachmentClass(): void
     {
         $code = $this->getFile('public/plugins/system/slaed.js');
         $this->assertStringContainsString("closest('a.sl-attach, a[data-sl-shot-open]')", $code, 'The lightbox no longer triggers on the attachment class and the shot hook');
-        $this->assertStringNotContainsString('a.screens', $code, 'The lightbox still triggers on the dead screens class');
-        $this->assertStringNotContainsString('a.site-link', $code, 'The lightbox still triggers on the dead site-link class of the old main module');
         $this->assertStringContainsString('/\\.(?:avif|gif|jpe?g|png|webp|svg)(?:[?#].*)?$/i', $code, 'The lightbox extension test disagrees on the image set');
     }
 

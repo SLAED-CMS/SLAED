@@ -54,6 +54,30 @@ export function deleteSeededState(seed) {
   }
 }
 
+// Write the copies of the stylesheets and scripts without comments again, which the stand serves in place of the sources. An
+// edit reaches them only with the next rebuild of config/local.php, so without this a rig would show the tree of that day.
+// The configuration itself is not touched: a rebuild makes every tracked setting live, and a rig must not decide that
+export function setAssetCopies() {
+  const code = 'define("FUNC_FILE", true); define("BASE_DIR", getcwd()); define("PUBLIC_DIR", BASE_DIR."/public"); define("ASSETS_DIR", PUBLIC_DIR."/assets");'
+    + ' require "core/classes/template.php"; echo count(Template::setAssetCopies(Template::getAssetVersions()));';
+  const done = execFileSync('php', ['-r', code], { cwd: root, encoding: 'utf8' });
+  if (!(Number(done) > 0)) throw new Error('the copies of the stylesheets and scripts could not be written: ' + done);
+}
+
+// Answer a document with the addresses of the sources in place of their copies, for a rig that lays a file over the address
+// of a source; every other request goes on as it is
+export async function setSourcePage(route) {
+  const req = route.request();
+  if (!req.isNavigationRequest() || req.method() !== 'GET') return route.continue();
+  const res = await route.fetch();
+  return route.fulfill({ response: res, body: getSourcePage(await res.text()) });
+}
+
+// The text of a document with the addresses of the sources
+export function getSourcePage(text) {
+  return text.replace(/(\\?\/)assets\\?\/(templates|plugins)(?=\\?\/)/g, '$1$2');
+}
+
 // Sign one context in through the form of tools/ui-shots.json and prove it: the password field leaves, the proof appears
 export async function setSession(page, conf, kind) {
   const form = conf.auth[kind];

@@ -21,10 +21,7 @@ final class NodeSupportTest extends TestCase
         return str_replace('\\', '/', dirname(__DIR__, 2));
     }
 
-    # The probe tests/Support/route_probe.php in its support mode runs the base disposable database and configuration with a fourth type help that carries the extension
-    # Real HTTP requests come from the owners anna and boris, from helper who is a site account and the operator of help at once, and from administrators without that right
-    # Two child modes boot the core and ask the comment subsystem and the class NodeSupport directly
-    # Run the probe once in its support mode and memoize the runs; a probe that cannot create its database or start its server is a failure, not a skip
+    # A probe that cannot create its database or start its server is a failure and not a skip
     private function getRuns(): array
     {
         if (self::$probe === []) {
@@ -133,8 +130,7 @@ final class NodeSupportTest extends TestCase
         $this->assertSame([422, $card, 409, 403, $card], $run['refuse']);
     }
 
-    # The queue lists the waiting requests by priority and filters them by state and by status of publication; a bad filter and a foreign moderator are refused
-    # The list of all types of a moderator whose one type carries the extension reads it through that extension
+    # The queue of requests orders by priority, filters, and refuses a bad filter or a foreign moderator
     #[Test]
     public function theQueueOrdersAndFiltersTheRequests(): void
     {
@@ -152,8 +148,7 @@ final class NodeSupportTest extends TestCase
         $this->assertSame([200, 2, 1], $run['delete'], 'Deleting a reply does not lower the counter or keeps its award');
     }
 
-    # A pending reply of the owner approved by an operator is still the reply of the owner: it waits for the staff and tells the other operators, never the owner himself
-    # Hiding and approving it again is no new reply, so neither a second notice nor a move of the queue follows
+    # A pending reply approved by an operator stays the owner's, and approving it again counts nothing new
     #[Test]
     public function anApprovedReplyKeepsItsAuthorAndCountsOnce(): void
     {
@@ -162,8 +157,7 @@ final class NodeSupportTest extends TestCase
         $this->assertSame([200, 200, 0, true], $run['reapprove'], 'Approving a reply again sent a notice or moved the queue');
     }
 
-    # The award moderate goes to the site account of the operator: once per request for his replies, once for the first approval of a foreign comment
-    # It never goes for a second reply, a hide and show of a published reply or an approval again, and it is not taken back when the comment is deleted
+    # The moderate award goes once per finished action and is not taken back when the comment is deleted
     #[Test]
     public function theOperatorEarnsModerateOncePerFinishedAction(): void
     {
@@ -204,8 +198,7 @@ final class NodeSupportTest extends TestCase
         $this->assertSame([['ok' => false, 'code' => 3, 'msg' => 'Invalid support input: comon'], 2], $ext['comon'], 'A request lost its open comments');
     }
 
-    # The stage keeps its files and contracts: the closed factory names the class, the maps stay in config/node.php, the class holds no second list of values
-    # The module adds the one operation, the comment owner locks the material before its row, and the controllers run no SQL of their own
+    # Type maps stay in config/node.php, the comment owner locks the material first and controllers run no SQL
     #[Test]
     public function theStageFilesKeepTheirContract(): void
     {

@@ -61,6 +61,7 @@ keys: website speed, page speed, opcache, php performance, cache, browser cache,
 <h2>Static files</h2>
 <ul>
   <li>The address of every style and script carries the version of its content, such as <code>theme.css?v=0a5af6e4ae</code>. The web server lets a browser keep such a file for a year.</li>
+  <li>Visitors get the styles and scripts of the site without their comments. The site writes these copies to <code>public/assets/</code> when it compiles the settings, so the comments in your theme cost nothing. Where PHP cannot write there, the site sends the files as they are.</li>
   <li>A changed file gets a new address after a save of settings in the panel, and visitors fetch it on their next page. With <ui>Developer Mode?</ui> on, the address follows the file at once.</li>
   <li>Fonts, pictures and other files without a version are kept for a week and checked by their <code>ETag</code>.</li>
   <li>Scripts load with <code>defer</code>: in parallel, and they run in order after the page is read.</li>

@@ -25,8 +25,7 @@ final class ProbeBase extends Database {
     public int $left = -1;
     public bool $mute = false;
 
-    # Refuse the commit while the switch is on, after taking the transaction back so the connection stays usable for the next scenario
-    # The countdown lets a number of commits through before the next one fails: refused after a rollback, or kept on the server and answered false when the answer is muted
+    # Refuses a commit after a countdown, or keeps it on the server and answers false when the answer is muted
     function setSqlCommit(): bool {
         if ($this->left > 0) $this->left--;
         elseif ($this->left === 0) {
@@ -428,8 +427,7 @@ function getProbeJoin(): array {
     return $out;
 }
 
-# A recoverable failure in the middle of the unit: the journal row is already written when the balance update is refused, so the savepoint has to take the row back
-# The main action of the owner survives it and commits, and the same failure without an owner rolls back the transaction the class opened itself
+# A balance update fails after the journal row, so the savepoint has to take the row back without the owner action
 function getProbeFail(): array {
     setProbeSeed();
     $pdb = $GLOBALS['pdb'];
@@ -512,8 +510,7 @@ function getProbeThrow(callable $call): mixed {
     }
 }
 
-# Everything the class cannot prove: a deadlock, an unknown commit, and a connection that died under an owner whose main action was already written
-# Each of them throws instead of answering false, and the persistent result is read by an independent connection afterwards
+# A deadlock, an unknown commit or a dead connection must throw instead of answering false
 function getProbeLost(): array {
     setProbeSeed();
     $pdb = $GLOBALS['pdb'];
@@ -542,10 +539,7 @@ function getProbeLost(): array {
     return $out;
 }
 
-# An owner whose transaction took its snapshot before a rival session committed an award of the same recipient, under one of the two ways a server treats that
-# With snapshot isolation the locking read of the account fails and the server drops the whole transaction of the owner, so the class has to throw and the owner repeats everything
-# Without it the snapshot hides the rival row from the repeat check, the insert meets the unique key, and the repeat answers its empty success while the owner keeps its transaction
-# The limit is counted from that same snapshot by decision, so a limit of one lets the hidden rival award be followed by one more; a locking count would deadlock neighbours instead
+# The limit is counted from the snapshot of the owner by decision, since a locking count would deadlock neighbours
 function getProbeSnap(int $mode): array {
     setProbeSeed();
     $pdb = getProbeBase();
@@ -658,8 +652,7 @@ function getProbeParts(int $uid): array {
     return $out;
 }
 
-# The shared reset of the account admin screen: more than one batch of 500, a balance of several million parts, a refused commit and an unanswered one in the middle, and the repeat
-# Accounts 1000-1619 carry 3 points, every tenth of them none, account 1000 carries 2500000; the core globals point at the disposable schema only while the scenario runs
+# The account reset spans more than one batch and meets a refused and an unanswered commit before its repeat
 function getProbeReset(): array {
     global $db, $pnt, $admin;
     setProbeSeed();

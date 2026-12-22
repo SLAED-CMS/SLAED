@@ -9,8 +9,7 @@ use PHPUnit\Framework\Attributes\Test;
 # The lists and views of Node over route_probe.php tree, modes and head: the document tree, the display modes, the htmx part, the hints, the notices and the header of a list
 final class NodeRouteListTest extends NodeRouteCase
 {
-    # A document of a type with the tree shows its trail, its level with its own children and the neighbours of the reading order
-    # A parent the reader may not see stays hidden and its child stands among the roots, a document outside the tree of the reader and a type without the tree show no block
+    # A hidden parent stays hidden while its child stands among the roots, so the tree shows nothing the reader may not see
     #[Test]
     public function theDocumentShowsItsBranchOfTheTree(): void
     {

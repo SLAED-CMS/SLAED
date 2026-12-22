@@ -49,6 +49,7 @@ final class MonitorSignalTest extends TestCase
         if (self::$work !== '') $drop(self::$work);
     }
 
+    # Every signal of a calm server is ok and states its fact
     #[Test]
     public function thirteenSignalsAndACalmServerPassesThemAll(): void
     {
@@ -69,6 +70,7 @@ final class MonitorSignalTest extends TestCase
         $this->assertSame(['danger', 'warn', 'warn', 'ok'], array_slice(array_column($moved, 'level'), 0, 4));
     }
 
+    # The disk has thresholds of its own, 80 and 95
     #[Test]
     public function sharesStopAtTheirThresholds(): void
     {
@@ -130,6 +132,7 @@ final class MonitorSignalTest extends TestCase
         $this->assertSame('warn', $ended[0]);
     }
 
+    # The protocol signal warns for a missing HTTPS or HTTP/2 and names what is missing
     #[Test]
     public function protocolAsksForHttpsAndHttp2(): void
     {
@@ -166,6 +169,7 @@ final class MonitorSignalTest extends TestCase
         $this->assertSame(['apcu', 'Core'], $data['other']);
     }
 
+    # A server up for less than an hour warns, and an unknown uptime does not
     #[Test]
     public function aRebootWithinTheHourWarns(): void
     {

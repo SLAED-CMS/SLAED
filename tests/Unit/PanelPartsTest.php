@@ -19,6 +19,7 @@ final class PanelPartsTest extends TestCase
 
     private static Template $view;
 
+    # The panel probe runs once in a child process and its JSON feeds the tests
     public static function setUpBeforeClass(): void
     {
         $script = dirname(__DIR__).'/Support/panel_probe.php';
@@ -50,6 +51,7 @@ final class PanelPartsTest extends TestCase
         }
     }
 
+    # An arrow must move the focus with the choice, or the next arrow starts from the same tab
     #[Test]
     public function aStripOfTabsIsATablistOfTabs(): void
     {
@@ -61,6 +63,7 @@ final class PanelPartsTest extends TestCase
         $this->assertStringContainsString('list[move].focus()', $part, 'An arrow moves the focus with the choice, or the next arrow starts from the same tab');
     }
 
+    # The length bound of a cell counts characters, not bytes
     #[Test]
     public function anEmptyOrShortValueCarriesNoMark(): void
     {
@@ -69,6 +72,7 @@ final class PanelPartsTest extends TestCase
         $this->assertSame(['title_text'], self::$data['cell_wide'], 'The bound counts characters, not bytes');
     }
 
+    # A mark and a title on one cell would show the value twice
     #[Test]
     public function aLongValueOpensWholeBehindItsMarkInsteadOfATitle(): void
     {
@@ -79,6 +83,7 @@ final class PanelPartsTest extends TestCase
         $this->assertStringEndsWith(': L<', $doc->querySelector('.sl-tip > button')->getAttribute('aria-label'));
     }
 
+    # A meter takes its tone from its share unless the data names one
     #[Test]
     public function aMeterTakesItsToneFromItsShareUnlessItNamesOne(): void
     {
@@ -95,6 +100,7 @@ final class PanelPartsTest extends TestCase
         $this->assertNotNull(self::getDoc(self::$data['meter_tone'])->querySelector('.sl-meter-bar.sl-knob-ok'), 'A progress at its end is no alarm');
     }
 
+    # In a row the column names the meter, so only the figure shows and the name stays as aria-label
     #[Test]
     public function aMeterInARowShowsItsFigureAndLeavesTheNameToItsColumn(): void
     {
@@ -105,6 +111,7 @@ final class PanelPartsTest extends TestCase
         $this->assertSame('L', $doc->querySelector('.sl-meter-bar')->getAttribute('aria-label'));
     }
 
+    # A window belongs to a board and never round a list, see docs/TEMPLATES.md, Panel Window
     #[Test]
     public function aListDrawsNoWindowAndItsSummaryStandsAboveTheTable(): void
     {
@@ -113,6 +120,7 @@ final class PanelPartsTest extends TestCase
         $this->assertNotNull($doc->querySelector('#sl-list > #head + #note + .sl-table-shell table'));
     }
 
+    # A note carries a title attribute only when it is given one
     #[Test]
     public function aNoteKeepsTheHintItIsGiven(): void
     {

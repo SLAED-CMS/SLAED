@@ -123,7 +123,7 @@ function getAdminSettingsWindow(): string {
     ]);
 }
 
-# Render the icon picker window: one window for every screen that offers an icon field, so the four callers name only the screen they stand on
+# Render the icon picker window: one window for every screen that offers an icon field, so a caller names nothing but the screen it stands on
 function getAdminIconWindow(): string {
     global $tpl;
     return $tpl->getHtmlFrag('window', [

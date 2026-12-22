@@ -2,13 +2,14 @@
 
 use PHPUnit\Framework\TestCase;
 
-# Validates block files: syntax, naming, dangerous calls, encoding and presence
+# Validates block files: naming, dangerous calls and presence; their syntax and encoding are held by PhpFileFormatTest
 class BlockValidationTest extends TestCase
 {
     private static string $basePath;
     private static string $blocksPath;
     private static array $blockFiles = [];
 
+    # Scan the block files once for all checks of the class
     public static function setUpBeforeClass(): void
     {
         self::$basePath = dirname(__DIR__);
@@ -27,30 +28,6 @@ class BlockValidationTest extends TestCase
                 self::$blockFiles[] = self::$blocksPath.'/'.$file;
             }
         }
-    }
-
-    # Checks the syntax of every block file with php -l
-    public function testBlockFilesSyntax(): void
-    {
-        $errors = [];
-
-        foreach (self::$blockFiles as $file) {
-            $output = [];
-            $returnCode = 0;
-            exec('php -l "'.$file.'" 2>&1', $output, $returnCode);
-
-            if ($returnCode !== 0) {
-                $errors[] = sprintf(
-                    'blocks/%s - синтаксическая ошибка',
-                    basename($file)
-                );
-            }
-        }
-
-        $this->assertEmpty(
-            $errors,
-            "Синтаксические ошибки в блоках:\n".implode("\n", $errors)
-        );
     }
 
     # Checks that block files are named snake_case.php, since the runtime loads the bfile value directly from blocks/
@@ -93,30 +70,6 @@ class BlockValidationTest extends TestCase
         $this->assertEmpty(
             $errors,
             "Потенциально опасный код в блоках:\n".implode("\n", $errors)
-        );
-    }
-
-    # Checks that block files are valid UTF-8 and carry no BOM
-    public function testBlockFilesEncoding(): void
-    {
-        $errors = [];
-
-        foreach (self::$blockFiles as $file) {
-            $content = file_get_contents($file);
-            $fileName = basename($file);
-
-            if (!mb_check_encoding($content, 'UTF-8')) {
-                $errors[] = "blocks/$fileName - некорректная кодировка";
-            }
-
-            if (substr($content, 0, 3) === "\xEF\xBB\xBF") {
-                $errors[] = "blocks/$fileName - содержит BOM";
-            }
-        }
-
-        $this->assertEmpty(
-            $errors,
-            "Проблемы с кодировкой:\n".implode("\n", $errors)
         );
     }
 

@@ -100,8 +100,7 @@ final class CommentTargetTest extends TestCase
         $this->assertTrue($data['refuse']['kept'], 'A refused delete still removed rows');
     }
 
-    # The id list and the module name reach the statement as bound values, so neither can carry SQL of its own
-    # They are driven with hostile values, because a target delete is the one path that used to interpolate its ids straight into IN (...)
+    # The ids and module name of a target delete must reach SQL as bound values
     #[Test]
     public function craftedArgumentsCannotWidenTheDelete(): void
     {
@@ -165,8 +164,7 @@ final class CommentTargetTest extends TestCase
         }
     }
 
-    # The profile feed and the profile hub read their comments through the class rather than through the module map
-    # Both files still build a table name from the module map, so the comment entry has to stay out of the branch that does it
+    # The profile files still build table names from the module map, so comments must stay out of that branch
     #[Test]
     public function profileReadsGoThroughTheClass(): void
     {

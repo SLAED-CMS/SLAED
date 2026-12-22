@@ -21,6 +21,7 @@ final class DecimalTextTest extends TestCase
         return ['ru' => ['ru', ','], 'uk' => ['uk', ','], 'de' => ['de', ','], 'fr' => ['fr', ','], 'pl' => ['pl', ','], 'en' => ['en', '.']];
     }
 
+    # The decimal mark follows the language, while a whole number stays ungrouped
     #[Test]
     #[DataProvider('getLanguages')]
     public function fractionTakesTheMarkOfItsLanguage(string $lang, string $mark): void

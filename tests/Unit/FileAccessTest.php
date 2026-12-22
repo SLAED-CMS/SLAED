@@ -51,6 +51,7 @@ final class FileAccessTest extends TestCase
         ]);
     }
 
+    # Fill a scratch upload room with images, documents and a PHP file
     protected function setUp(): void
     {
         $dir = UPLOADS_DIR.'/'.self::ROOM;
@@ -60,6 +61,7 @@ final class FileAccessTest extends TestCase
         }
     }
 
+    # Remove the scratch upload room and its files
     protected function tearDown(): void
     {
         $dir = UPLOADS_DIR.'/'.self::ROOM;
@@ -271,8 +273,7 @@ final class FileAccessTest extends TestCase
         $this->assertSame([true, 1], $run['nwrite'], 'A Node comment naming a foreign file of the type was stored, or a name of its material refused');
     }
 
-    # The unused filter of the upload browser lists an old file no row names and keeps a named one, its thumb, a resource, an avatar and a fresh upload
-    # A folder no reader covers offers no filter, and the marked deletion of the filtered list removes the file and returns to the filter
+    # The unused filter feeds a marked deletion, so it must never list a named file, its thumb, an avatar or a fresh upload
     #[Test]
     public function theUnusedFilterListsOnlyWhatNothingNames(): void
     {

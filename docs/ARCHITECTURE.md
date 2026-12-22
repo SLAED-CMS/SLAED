@@ -1453,7 +1453,9 @@ server may ignore, and the installation checks that it is.
 **The tree.** The document root is `public/`. It holds the entries
 `index.php`, `admin.php`, `setup.php` and, in this repository, `update.php`,
 then `.htaccess`, `favicon.ico`, `robots.txt`, `error.html`, the sitemap files,
-`templates/`, `plugins/`, `phoenix/` and `demo/`. Everything else stays at the
+`templates/`, `plugins/`, `phoenix/` and `demo/`. A running site adds `assets/`, the
+copies of its stylesheets and scripts without comments (`docs/PERFORMANCE.md`,
+"Copies Without Comments"). Everything else stays at the
 project level. Every entry defines `BASE_DIR` (the folder above its own) and
 `PUBLIC_DIR` (its own folder) — only when a test or a tool
 has not defined them first — so the root may carry any name, `public_html/`

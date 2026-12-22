@@ -14,8 +14,7 @@ final class FileStreamTest extends TestCase
     private static int $port = 0;
     private static string $work = '';
 
-    # Start the built-in server over a fresh scratch root with the fixtures; a server that does not come up is a failure, not a skip
-    # The server runs tests/Support/web_probe.php, which serves the scratch fixtures through the shipped function
+    # Serve scratch fixtures over the built-in server through tests/Support/web_probe.php, where a server that fails is no skip
     public static function setUpBeforeClass(): void
     {
         self::$work = str_replace('\\', '/', sys_get_temp_dir()).'/slaed_file_stream';
@@ -32,7 +31,7 @@ final class FileStreamTest extends TestCase
         $sock = stream_socket_server('tcp://127.0.0.1:0');
         self::$port = (int)substr(strrchr((string)stream_socket_get_name($sock, false), ':'), 1);
         fclose($sock);
-        $env = getenv() + ['SLAED_WEB_ROOT' => self::$work];
+        $env = array_filter(getenv(), is_string(...), ARRAY_FILTER_USE_KEY) + ['SLAED_WEB_ROOT' => self::$work];
         $cmd = [PHP_BINARY, '-S', '127.0.0.1:'.self::$port, dirname(__DIR__).'/Support/web_probe.php'];
         self::$proc = proc_open($cmd, [1 => ['file', self::$work.'/server.log', 'a'], 2 => ['file', self::$work.'/server.log', 'a']], $pipes, self::$work, $env);
         set_error_handler(static fn(): bool => true);

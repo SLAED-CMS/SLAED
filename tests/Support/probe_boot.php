@@ -30,6 +30,7 @@ if ($probework === '') {
     flock($plock, LOCK_EX);
 }
 if (!defined('COUNTER_DIR')) define('COUNTER_DIR', $probework);
+if (!defined('ASSETS_DIR')) define('ASSETS_DIR', $probework.'/assets');
 if (!defined('LOGS_DIR')) define('LOGS_DIR', $probework.'/logs');
 if (!is_dir(LOGS_DIR)) mkdir(LOGS_DIR, 0777, true);
 $_SERVER['REQUEST_METHOD'] = 'GET';

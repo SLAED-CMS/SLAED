@@ -75,6 +75,7 @@ final class OauthLinkTest extends TestCase
     private mixed $olddb = null;
     private bool $haddb = false;
 
+    # Load the OAuth class and keep the global database
     protected function setUp(): void
     {
         require_once BASE_DIR.'/core/classes/oauth.php';
@@ -82,6 +83,7 @@ final class OauthLinkTest extends TestCase
         $this->olddb = $GLOBALS['db'] ?? null;
     }
 
+    # Restore the global database
     protected function tearDown(): void
     {
         if ($this->haddb) {
@@ -91,6 +93,7 @@ final class OauthLinkTest extends TestCase
         }
     }
 
+    # An account with a password unlinks without looking for another link
     #[Test]
     public function getPasswordLinkDeletionWithoutLookup(): void
     {
@@ -102,6 +105,7 @@ final class OauthLinkTest extends TestCase
         $this->assertSame(0, $db->rolls);
     }
 
+    # An account without a password unlinks when another link stays
     #[Test]
     public function getPasswordlessDeletionWithAnotherLink(): void
     {
@@ -113,6 +117,7 @@ final class OauthLinkTest extends TestCase
         $this->assertSame(0, $db->rolls);
     }
 
+    # The last way to sign in cannot be unlinked
     #[Test]
     public function getLastLoginMethodProtected(): void
     {
@@ -123,6 +128,7 @@ final class OauthLinkTest extends TestCase
         $this->assertSame(1, $db->rolls);
     }
 
+    # A failed lookup or commit rolls the unlink back
     #[Test]
     public function getLookupAndCommitFailuresRolledBack(): void
     {

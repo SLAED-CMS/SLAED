@@ -27,6 +27,7 @@ namespace Tests\Unit {
     {
         private static mixed $was = null;
 
+        # Define the template class, the helpers and the language words the list canon reads
         public static function setUpBeforeClass(): void
         {
             if (!class_exists('Template', false)) require_once dirname(__DIR__, 2).'/core/classes/template.php';
@@ -48,6 +49,7 @@ namespace Tests\Unit {
             $GLOBALS['afile'] = 'admin';
         }
 
+        # Give the template global back to what it was before the class
         public static function tearDownAfterClass(): void
         {
             $GLOBALS['tpl'] = self::$was;
@@ -80,6 +82,7 @@ namespace Tests\Unit {
             return $out;
         }
 
+        # A date cell given a moment draws the time with a sort key, so the column sorts by time and not by text
         #[Test]
         public function momentDrawsTimeWithSortKey(): void
         {
@@ -105,6 +108,7 @@ namespace Tests\Unit {
             $this->assertSame('plain', trim($cells[3]->textContent));
         }
 
+        # Without a moment the cell shows the text of its module, escaped
         #[Test]
         public function anEmptyMomentKeepsTheTextOfItsModule(): void
         {
@@ -123,6 +127,7 @@ namespace Tests\Unit {
             $this->assertSame(date('d.m.Y H:i', strtotime($when)), $time->textContent, 'The fallback text of a module beat its moment');
         }
 
+        # The "i" of the row details goes past the id cell, which stays bare
         #[Test]
         public function detailsStandInTheFirstCellPastTheId(): void
         {
@@ -141,6 +146,7 @@ namespace Tests\Unit {
             $this->assertNull($rows[1]->querySelector('.sl-tip'), 'A row without details grew an "i"');
         }
 
+        # Dial items marked as edit or find carry that mark into the drawn row
         #[Test]
         public function dialItemsCarryEditAndFind(): void
         {
@@ -162,6 +168,7 @@ namespace Tests\Unit {
             $this->assertFalse($links[2]->hasAttribute('hx-boost'), 'A plain item swaps the list');
         }
 
+        # A drop form on a row is what brings the pick box, the delete item of the dial and the foot
         #[Test]
         public function dropBringsTheBoxTheDialItemAndTheFoot(): void
         {
@@ -202,6 +209,7 @@ namespace Tests\Unit {
             $this->assertSame(['del'], array_map(static fn($opt): string => $opt->getAttribute('value'), $opts));
         }
 
+        # A list without a drop form must not grow a box column or a foot
         #[Test]
         public function withoutDropTheListHasNoBoxes(): void
         {
@@ -212,6 +220,7 @@ namespace Tests\Unit {
             $this->assertNull($doc->querySelector('[data-sl-picked]'));
         }
 
+        # A status switch of a deletable row joins the foot under the direction it would turn the row
         #[Test]
         public function statThatLeavesJoinsTheFootByDirection(): void
         {
@@ -282,6 +291,7 @@ namespace Tests\Unit {
             $this->assertSame('4', $doc->querySelector('tbody input[name="id[]"]')->getAttribute('value'));
         }
 
+        # "Pick all N" over several pages has to keep the op of the delete form
         #[Test]
         public function theSweepRidesOnTheFootOverMorePages(): void
         {

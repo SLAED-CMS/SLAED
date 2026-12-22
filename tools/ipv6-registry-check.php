@@ -44,8 +44,7 @@ function getRegistryBody(): string {
     return ($body !== false && $code === 200) ? (string)$body : '';
 }
 
-# Return every prefix the registry hands to a regional registry, which is exactly the set the class is allowed to hold
-# Anything designated to IANA itself, to documentation or to 6to4 is left out: those are assigned but are never a legitimate fetch target
+# Only prefixes handed to a regional registry, since IANA, documentation and 6to4 space is never a fetch target
 function getRegistryNets(string $body): array {
     $out = [];
     foreach (preg_split('/\R/', $body) ?: [] as $line) {

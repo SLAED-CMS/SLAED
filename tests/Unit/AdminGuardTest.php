@@ -528,8 +528,7 @@ final class AdminGuardTest extends TestCase
         ];
     }
 
-    # The order of the panel menu is its administrator's cookie: the panel sections stay before the site ones, an unnamed section keeps its place after the named
-    # The probe switches off two panel sections: logs leaves the menu, the section of the modules stays, since it is where a section is switched on again
+    # A switched off section of the modules stays in the menu, since it is where a section is switched on again
     #[Test]
     #[DataProvider('getMenuValues')]
     public function theMenuKeepsTheOrderOfItsAdministrator(string $value, array $list, ?string $kept): void

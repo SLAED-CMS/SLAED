@@ -11,8 +11,7 @@ final class ThemeContractTest extends TestCase
     private static array $cont = [];
     private static array $base = [];
 
-    # With no CI and an untracked per-machine edit hook, this test is the enforcement that survives a clone
-    # It catches what an edit hook cannot - a manual edit, a merge, and a file the hook never saw
+    # This test is the enforcement that survives a clone, catching a manual edit or a merge that a per-machine edit hook never sees
     public static function setUpBeforeClass(): void
     {
         require_once dirname(__DIR__, 2).'/tools/ui-audit.php';
@@ -20,6 +19,7 @@ final class ThemeContractTest extends TestCase
         self::$base = getBaselineData();
     }
 
+    # The ratchet baseline must be a tracked file with an entry for every theme
     #[Test]
     public function testTheBaselineIsCommittedAndCoversEveryTheme(): void
     {
@@ -29,9 +29,7 @@ final class ThemeContractTest extends TestCase
         }
     }
 
-    # The function getContract() folds the generated pair registry in only when the file is there, so a missing or empty one does not fail the contrast check
-    # It silently leaves nothing to check and every count downstream reads zero and passes
-    # A gate whose input can vanish without a word is the failure this plan keeps finding, so the registry is asserted the same way the ratchet is
+    # A missing or empty pair registry would not fail the contrast check but leave it nothing to check
     #[Test]
     public function testTheContrastRegistryIsCommittedAndCarriesPairs(): void
     {
@@ -47,6 +45,7 @@ final class ThemeContractTest extends TestCase
         }
     }
 
+    # A ratcheted audit count of a theme may fall but never grow past its stored baseline
     #[Test]
     public function testNoRatchetedCountGrewAgainstTheBaseline(): void
     {
@@ -60,6 +59,7 @@ final class ThemeContractTest extends TestCase
         }
     }
 
+    # Without the marker the API block has no end and cannot be told from element styles
     #[Test]
     public function testEveryThemeClosesItsApiBlockWithTheMarker(): void
     {
@@ -69,6 +69,7 @@ final class ThemeContractTest extends TestCase
         }
     }
 
+    # A CSS file declared in the contract must exist in its theme package
     #[Test]
     public function testEveryDeclaredThemeFileIsPresent(): void
     {
@@ -79,6 +80,7 @@ final class ThemeContractTest extends TestCase
         }
     }
 
+    # Markup assembled by PHP cannot be restyled by a theme, so its count must not grow
     #[Test]
     public function testTheMarkupScanDidNotGrow(): void
     {
@@ -89,6 +91,7 @@ final class ThemeContractTest extends TestCase
         $this->assertLessThanOrEqual($was, $sum, 'PHP hardcodes more markup than the baseline records; a theme cannot restyle what PHP assembles');
     }
 
+    # A name holding different kinds across themes makes a rule written for one wrong in the other
     #[Test]
     public function testNoNewNameHoldsTwoKindsAcrossThemes(): void
     {
@@ -109,6 +112,7 @@ final class ThemeContractTest extends TestCase
             'a shared selector or canon template diverges with no written reason: '.implode(', ', $now).'; run php tools/ui-audit.php --cross');
     }
 
+    # A ladder step without a token name leaves a snapped value nowhere to land
     #[Test]
     public function testEveryLadderStepHasATokenName(): void
     {
@@ -117,6 +121,7 @@ final class ThemeContractTest extends TestCase
         }
     }
 
+    # An allowlist entry or markup exclusion without a written reason is refused
     #[Test]
     public function testEveryAllowlistEntryCarriesItsReason(): void
     {
@@ -130,6 +135,7 @@ final class ThemeContractTest extends TestCase
         }
     }
 
+    # The colour mode may be switched only inside the API block, never by element styles
     #[Test]
     public function testTheModeLivesOnlyInTheApiBlock(): void
     {
@@ -150,6 +156,7 @@ final class ThemeContractTest extends TestCase
         }
     }
 
+    # A template that opens a document without the mode attribute renders the page in the wrong mode
     #[Test]
     public function testEveryDocumentTemplateCarriesTheModeAttribute(): void
     {
@@ -167,6 +174,7 @@ final class ThemeContractTest extends TestCase
         }
     }
 
+    # A token a script reads falls back to a default when it disappears, which no CSS check reports
     #[Test]
     public function testEveryTokenReadByJavascriptIsStillDeclared(): void
     {
@@ -177,6 +185,7 @@ final class ThemeContractTest extends TestCase
         }
     }
 
+    # Colours of one categorical set must stay far enough apart to be told from each other
     #[Test]
     public function testCategoricalMembersStayDistinguishable(): void
     {

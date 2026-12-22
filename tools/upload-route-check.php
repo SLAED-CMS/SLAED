@@ -4,7 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# Walks the route and persistence matrix of docs/UPLOAD-2026.md against a running stand over real HTTP
+# Walks the routes of an upload and what each leaves behind against a running stand over real HTTP
 # The unit suite proves the class; this proves the adapters, which only exist as request handlers and cannot be reached by a double
 # Every scenario compares the upload tree and the database before and after itself and removes what it created, so a run leaves the stand as it found it
 #
@@ -46,12 +46,7 @@ function getScopeToken(string $jar, string $scope): string {
     return hash_hmac('sha256', $sid !== '' ? $scope.'|'.$sid : $scope, $key);
 }
 
-# Read the master secret the way getSecret() reads it, which is off the merged configuration and not off the shipped file
-# The panel keeps the generated secret in the merge alone, so the shipped file answers an empty string and every token derived from it matches nothing on the stand
-# It is re-read on every call, because this walk drops the merge between rows and getSecret() mints a new master whenever the server rebuilds onto an empty one
-# A value taken once at the start would outlive that rebuild, and every later token would fail the check while looking well formed
-# What is held is the last non-empty answer, and that is the load-bearing half: between the drop and the next request the merge simply does not exist
-# In that gap the shipped file answers the empty string it ships with, and a token derived from an empty secret matches nothing - which reads exactly like a broken guard
+# Read the secret off the merged configuration on every call and keep the last non-empty answer, as the merge is dropped mid-walk and may be re-minted
 function getSiteSecret(): string {
     static $key = '';
     $now = '';
@@ -67,14 +62,7 @@ function getSiteSecret(): string {
     return $key;
 }
 
-# Take the shipped security file under guard for the length of the walk and give it back byte for byte, however the walk ends
-# Dropping the merge makes this necessary: on a checkout the master secret lives only in the compiled configuration, and the shipped file ships it empty
-# A rebuild onto the shipped file therefore has getSecret() mint a new master and persist it into that tracked file
-# Measured on this stand: one request after the drop replaced a80474b7 with be7578f7, and every token derived from the old master went stale with it
-# The restore is a shutdown handler rather than a line at the end, because an interrupted run would otherwise leave a generated secret in a tracked file no gate notices
-# Cleaning up after the mint is not enough: a token is derived before the request that carries it, and that request rebuilds and mints, so the answer comes back refused
-# The shipped secret is therefore seeded with the live one for the length of the walk, which leaves the rebuild nothing to mint and the master stable throughout
-# Without a merge to read the live secret from there is nothing to seed with, and the walk then runs as it would have anyway
+# Seed the shipped security file with the live secret and restore it on shutdown, or a rebuild of the merge mints a new master into that tracked file
 function setConfigGuard(): void {
     $path = ROOTDIR.'/config/security.php';
     $befo = (string)file_get_contents($path);
@@ -89,10 +77,7 @@ function setConfigGuard(): void {
     clearstatcache(true, $path);
 }
 
-# Drop the compiled configuration so the next request rebuilds it from the files this walk has just rewritten, and answer whether it is really gone
-# The deletion is verified and never assumed: getConfig() answers the merge on a fast path that compares it against nothing, so a surviving file stays in force
-# A lock held by the server on this platform is enough to survive the unlink, and every later row then reads the configuration this walk believed it had replaced
-# Such a red blames the code for the walk, and the same mechanism can as easily hand back a green, so a caller that cannot drop the merge must stop rather than carry on
+# Verify the merge is gone, since getConfig() reads a surviving one unchecked and a lock of the server can defeat the unlink
 function deleteConfigMerge(): bool {
     $path = ROOTDIR.'/config/local.php';
     if (is_file($path)) @unlink($path);
@@ -110,8 +95,7 @@ function getSessionId(string $jar): string {
     return '';
 }
 
-# Perform one request against the stand; an array body is form encoded, a string body is sent verbatim so repeated field names keep their order
-# TLS verification stays on unless the caller asked for a self signed stand, because this tool carries an administrator session
+# TLS verification stays on unless a self signed stand is asked for, because the tool carries an administrator session; a string body is sent verbatim
 function getHttpReply(string $jar, string $url, array|string|null $post = null, array $file = []): array {
     $curl = curl_init();
     $opts = [
@@ -151,8 +135,7 @@ function setAdminSession(string $jar, string $name, string $pass): bool {
     return str_contains(getHttpReply($jar, '/admin.php?name=uploads')['body'], 'slfmbody');
 }
 
-# Open a site user session and prove it landed by fetching the settings route, which answers the login form to anyone who is not signed in
-# The proof is the save operation of that form and never a field of it, because a field name may also stand on the login form the same route answers a guest with
+# The sign-in is proven by the save operation of the settings form, as a field name may also stand on the login form a guest gets on that route
 function setUserSession(string $jar, string $name, string $pass): bool {
     if (is_file($jar)) unlink($jar);
     getHttpReply($jar, '/index.php?name=account');
@@ -220,8 +203,7 @@ function getDbRows(string $sql, array $arg = []): array {
     return str_starts_with(strtoupper(ltrim($sql)), 'SELECT') ? $stmt->fetchAll(PDO::FETCH_ASSOC) : [];
 }
 
-# Install a trigger that fails one write of the named table on purpose, so the compensation branch of an adapter can be reached
-# A run that dies before the scenario drops it removes it on the way out, since a trigger left on the stand would refuse every such write of the site
+# Make writes of one table fail on purpose; the trigger is dropped on exit, since a leftover would refuse such writes of the whole site
 function setFailTrigger(string $table, string $when): void {
     $cfg = require ROOTDIR.'/config/db.php';
     getDbRows('DROP TRIGGER IF EXISTS slaed_route_guard');
@@ -236,8 +218,7 @@ function checkMatrixRow(string $name, bool $done, string $note = ''): void {
     echo ($done ? '  ok   ' : '  FAIL ').$name.($note !== '' ? ' - '.$note : '')."\n";
 }
 
-# Record one row that could not be run at all, so a missing prerequisite never reads as a pass
-# A required row is one the walk sets up itself, and it fails the run too: the shape of a stand may leave a row unrun, a prerequisite this tool builds may not go missing quietly
+# A row that could not run is recorded so it never reads as a pass, and a required one also fails the run
 function setSkipRow(string $name, string $why, bool $must = false): void {
     $GLOBALS['skips']++;
     if ($must) $GLOBALS['undone']++;
@@ -278,8 +259,7 @@ function setFormBody(array $pair): string {
     return implode('&', $out);
 }
 
-# The read rows of the matrix: listings, unknown operations and every refusal that must not touch the tree
-# A guest reaches the listing only where the record enables guest upload; where it does not, the access check answers first
+# Listings, unknown operations and refusals that must not touch the tree; where guest upload is off, the access check answers a guest first
 function checkReadRows(string $ajar, string $ujar, string $gjar): void {
     echo "Editor read and refusal rows\n";
     $base = ROOTDIR.'/uploads/forum';
@@ -317,8 +297,7 @@ function checkReadRows(string $ajar, string $ujar, string $gjar): void {
     checkNodeRows($ajar, $gjar);
 }
 
-# The attachment place of a registered Node type: the web server refuses its directory and the editor window offers only the controlled preview route of the type
-# A file therefore enters a text as the [attach] tag alone; the first active type of the stand carries the rows, and a stand without one leaves them not run
+# A file of a Node type enters a text as [attach] alone, as the web server refuses its directory and the window offers only the preview route
 function checkNodeRows(string $ajar, string $gjar): void {
     echo "Node attachment place rows\n";
     $row = getDbRows('SELECT name FROM {p}_node_types WHERE active = 1 ORDER BY sort, id LIMIT 1');
@@ -354,11 +333,7 @@ function checkNodeRows(string $ajar, string $gjar): void {
     checkMatrixRow('the light path refuses the directory of the type', in_array($raw, [403, 410], true), (string)$raw);
 }
 
-# A field place permits the listing route alone, and the routes its window never offers are refused by the server rather than by an interface that draws no button
-# Every row carries a deliberately wrong body token, so the gate is told apart from the token check that would otherwise answer the same request with the same shape
-# A refusal phrase is never compared against a literal, because the stand answers in its own locale: the field place is held against the attachment place of the same operation
-# The deletion rows leave the body token out rather than make it wrong: index.php reads the token as 'req', so a wrong body token outranks the good one in the address
-# That request would die on the dispatcher gate with an HTML alert before any route runs, while an absent body token still fails the route's own check, which the row needs
+# Every row sends a wrong or no body token on purpose, so the server's route gate is told apart from the token check that answers in the same shape
 function checkOpsGateRows(string $ujar, string $png): void {
     $was = getDirTree(ROOTDIR.'/uploads/avatars');
     $send = ['token' => 'bogus'];
@@ -384,8 +359,7 @@ const PROFCOLS = [
     'blockon', 'block', 'theme', 'newslet', 'fsmail', 'psmail', 'birthday', 'gender', 'field',
 ];
 
-# Replay the rendered settings form verbatim: the avatar travels inside the profile save, so a row about the avatar has to send everything the member would have sent
-# The page carries the password form and the unlink buttons beside the profile form, whose own hidden operation would answer for this one, so both keys are written last
+# Replay the whole settings form, writing the profile's keys last because the other forms of the page carry a hidden operation of their own
 function getAccountPost(string $jar, string $page): array {
     $out = [];
     foreach (getFormFields($page) as [$name, $val]) $out[$name] = $val;
@@ -400,9 +374,7 @@ function getProfileRow(): array {
     return $rows[0] ?? [];
 }
 
-# The avatar rows: the preset branch, an upload, a pick out of the own storage and every path that must change nothing
-# The avatar is no longer a route of its own: it rides the one profile POST, so every row here replays the rendered form and changes the single field it is about
-# That means the profile of the configured site user is written while these rows run; it is read before them and written back after them, and the last row proves the restore landed
+# These rows rewrite the configured site user's profile, which is read before them and written back after them
 function checkAvatarRows(string $ujar, string $gjar): void {
     echo "Account avatar rows\n";
     $base = ROOTDIR.'/uploads/avatars';
@@ -473,8 +445,7 @@ function checkAvatarRows(string $ujar, string $gjar): void {
     checkMatrixRow('the profile was restored', getProfileRow() == $keep);
 }
 
-# The storage arm: a name the member owns is taken without an upload, and a name carrying somebody else's owner segment is refused however real the file behind it is
-# The foreign name is made by copying the member's own file over the owner segment of its managed name, because no second account is needed to prove whose file a name says it is
+# A foreign name is faked by changing the owner segment on a copy of the member's own file, so no second account is needed
 function checkAvatarTakeRows(string $ujar, string $base, array $form, string $mine): void {
     if ($mine === '') {
         setSkipRow('the storage rows', 'the upload row published no file to take', true);
@@ -587,8 +558,7 @@ function checkSettingsRows(string $ajar): void {
     checkMatrixRow('the docs tab renders without a warning', !preg_match('#(Warning|Fatal error)#', getHttpReply($ajar, '/admin.php?name=uploads&op=info')['body']));
 }
 
-# The key order of one upload record, lifted out of setUploadRuleData() rather than repeated here, because a position copied into a walk drifts away from the record it walks
-# A walk driving the same stand over HTTP cannot require the core, so the list is read off the serializer that owns it and an unreadable list answers empty, which reads as not run
+# The key order is read off setUploadRuleData() so it cannot drift, as the walk cannot require the core; an unreadable list reads as not run
 function getUploadRuleKeys(): array {
     $code = (string)file_get_contents(ROOTDIR.'/core/system.php');
     if (!preg_match('#function setUploadRuleData\(array \$rule\): string \{\s*\$keys = \[(.+?)\];#s', $code, $hit)) return [];
@@ -596,9 +566,7 @@ function getUploadRuleKeys(): array {
     return $all[1];
 }
 
-# Rewrite the two upload switches of the forum record and drop the merged configuration cache, so the next request reads the record this row is about
-# The record is a pipe separated string in a fixed key order; only the two positions of the switches are touched and every other value the record carries is kept
-# Both positions and the field count come from the shipped key order, so a key added to or removed from the record moves this walk with it instead of writing into the wrong field
+# Change only the two upload switches of the forum record, at positions taken from the shipped key order, and drop the merge so the next request sees them
 function setUploadSwitch(int $user, int $guest): bool {
     $keys = getUploadRuleKeys();
     $upos = array_search('userupload', $keys, true);
@@ -634,8 +602,7 @@ function getEditorFiles(string $jar): array {
     return ['ok' => $rows !== null, 'files' => $rows ?? []];
 }
 
-# The access matrix: three visitors against both upload switches, driven as real requests and read back from the upload tree rather than from the answer alone
-# A moderator passes with both switches off, which asserts the role rule rather than tolerating it: the role decides who may act, the settings decide how much and what
+# A moderator passes with both switches off on purpose, because the role decides who may act and the settings only how much and what
 function checkEditorMatrixRows(string $ajar, string $ujar, string $gjar): void {
     echo "Editor access matrix\n";
     $png = addTestFixture('mx.png', 'png', 60, 40);
@@ -685,11 +652,7 @@ function checkEditorGuestRows(string $gjar): void {
     checkMatrixRow('the second guest sees the own file and not the other one', $done, implode(', ', $list['files']));
 }
 
-# Remove every file and row the walk created, and report anything that survived
-# One request goes out before the file goes back, so the merge is rebuilt while the seeded secret is still readable; the walk leaves the compiled configuration deleted
-# Without it the next visitor to the stand mints the master and writes it into the tracked file minutes after a clean report; measured, that is how it came back here
-# The row asserts the restore and never the absence of a change: the walk seeds the shipped secret on purpose, and the server mints its own on rebuilding onto an empty file
-# Neither is a failure of the code under walk; what must never pass is a walk that ends with a secret left in a tracked file
+# One request goes out before the security file is restored, or the next visitor mints a master into that tracked file after a clean report
 function deleteWalkTraces(): void {
     echo "Cleanup\n";
     $left = [];

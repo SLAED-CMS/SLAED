@@ -84,8 +84,7 @@ function getProbeBase(): ProbeBase {
     return new ProbeBase($conf['db']['host'], $conf['db']['uname'], $conf['db']['pass'], $GLOBALS['pname'], $conf['db']['collate']);
 }
 
-# Create the disposable schema with the three shipped rating tables and the shipped tables the test adapters rate, and connect the project facade to it
-# The materials are rows of the shipped node table under one probe type, because the type table is what its foreign key demands
+# The node rows stand under one probe type because the type table is what their foreign key demands
 function addProbeSchema(): void {
     $root = getProbeRoot();
     $root->exec('CREATE DATABASE `'.$GLOBALS['pname'].'` DEFAULT CHARACTER SET utf8mb4 COLLATE '.$GLOBALS['conf']['db']['collate']);
@@ -132,8 +131,7 @@ function setProbeSeed(): void {
     $GLOBALS['pwrite'] = true;
 }
 
-# The trusted read adapter of the probe: a closed map from scope to table, the rights of the actor repeated on every call, and the row of the owner locked on demand
-# A material is reachable while it is published, and for the main administrator also while it is not; its rating is enabled by a flag of its own, and an account owns itself
+# An unpublished material is reachable only for the main administrator
 function getProbeRead(Database $pdb): Closure {
     return static function (string $scope, int $id, array $actor, bool $lock) use ($pdb): ?array {
         $GLOBALS['pcalls'][] = ['read', $scope, $lock, $pdb->checkSqlActive()];

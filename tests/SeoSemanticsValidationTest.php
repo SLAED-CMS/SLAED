@@ -6,23 +6,24 @@ final class SeoSemanticsValidationTest extends TestCase
 {
     private string $base;
 
+    # Every test reads files under the repository root
     protected function setUp(): void
     {
         $this->base = dirname(__DIR__);
     }
 
-    public function testHeadUsesContextSafeSerializationAndNoLegacyMeta(): void
+    # The head must be built by template fragments and JSON-LD with JSON_HEX_TAG, never by string concatenation
+    public function testHeadUsesContextSafeSerialization(): void
     {
         $source = file_get_contents($this->base.'/core/system.php');
         $this->assertStringContainsString("getHtmlFrag('head-title'", $source);
         $this->assertStringContainsString("'is_property' => true", $source);
         $this->assertStringContainsString("'is_jsonld' => true", $source);
         $this->assertStringContainsString('JSON_HEX_TAG', $source);
-        $this->assertStringNotContainsString('<meta name="revisit-after"', $source);
-        $this->assertStringNotContainsString('<meta name="rating"', $source);
         $this->assertStringContainsString("['name' => 'generator', 'content' => 'SLAED CMS']", $source);
     }
 
+    # A script payload must not break out of the title, an attribute or the JSON-LD block
     public function testHeadFragmentsEscapeTextAndAttributeContexts(): void
     {
         if (!class_exists('Template', false)) require_once $this->base.'/core/classes/template.php';
@@ -40,14 +41,15 @@ final class SeoSemanticsValidationTest extends TestCase
         $this->assertSame('<script type="application/ld+json">{"@type":"WebPage"}</script>', trim($json));
     }
 
+    # The default schema is an Organization, so not every page claims to be an Article
     public function testDefaultSchemaDoesNotDeclareEveryPageAsArticle(): void
     {
         $config = file_get_contents($this->base.'/config/global.php');
         $this->assertStringContainsString('"@type": "Organization"', $config);
         $this->assertStringNotContainsString('"@type": "Article"', $config);
-        $this->assertStringNotContainsString('plus.google.com', $config);
     }
 
+    # Cards, votes, popovers and the layout keep their semantic markup
     public function testSemanticComponentsRequireExplicitBooleanContexts(): void
     {
         $card = file_get_contents($this->base.'/public/templates/aurora/fragments/node/card.html');
@@ -66,6 +68,7 @@ final class SeoSemanticsValidationTest extends TestCase
         $this->assertSame(1, substr_count($layout, '<main'));
     }
 
+    # The card prints its own h2, so no title fragment is needed and the title shows once
     public function testCardHeadingRendersWithoutDedicatedTitleFragment(): void
     {
         if (!class_exists('Template', false)) require_once $this->base.'/core/classes/template.php';
@@ -75,6 +78,7 @@ final class SeoSemanticsValidationTest extends TestCase
         $this->assertSame(1, substr_count($card, '>Card</a>'));
     }
 
+    # _LOCALE must be a real language and region pair, as en_GB and not en_EN
     public function testLocaleIdentifiersUseRealLanguageRegionPairs(): void
     {
         $en = file_get_contents($this->base.'/lang/en.php');

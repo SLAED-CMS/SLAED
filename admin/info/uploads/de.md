@@ -253,7 +253,7 @@ Eine Vorlage wird zu PHP kompiliert und in `storage/cache/templates/<theme>/` ge
 > [!CAUTION]
 > Ein öffnendes PHP-Tag in einer Datei des Themes entfernt die Template-Engine nicht: Solcher Code wird beim Anzeigen der Seite ausgeführt. Ein Fehler in einer Vorlage legt die Seiten still, die sie ausgeben.
 
-Löschen Sie nach der Bearbeitung eines Stils oder Skripts des Themes `config/local.php` oder speichern Sie beliebige Einstellungen im Admin-Panel: Die Version der Datei in der Adresse nimmt das System von dort.
+Löschen Sie nach der Bearbeitung eines Stils oder Skripts des Themes `config/local.php` oder speichern Sie beliebige Einstellungen im Admin-Panel. Besucher erhalten eine Kopie der Datei ohne Kommentare, und das System aktualisiert sie nur in diesem Moment.
 
 ### Themes bei einem Update
 
@@ -541,7 +541,7 @@ Options All -ExecCGI -Indexes -Includes +FollowSymLinks
 Komprimierung und Cache-Fristen des Browsers sind bereits in der Standard-`.htaccess` eingeschaltet, für Nginx stehen sie in `nginx.conf.example`. Jede Adresse eines Stils oder Skripts, die das System ausgibt, trägt die Version ihres Inhalts: `templates/aurora/assets/css/theme.css?v=0a5af6e4ae`. Eine solche Datei hält der Browser ein Jahr lang vor, ohne beim Server nachzufragen, und eine geänderte Datei erhält eine neue Adresse. Alles andere Statische wird eine Woche gehalten und danach mit dem Server abgeglichen. Seiten der Website werden nie gecacht.
 
 > [!IMPORTANT]
-> Die Versionen der Adressen stammen aus dem Konfigurations-Cache `config/local.php`. Wurde eine Datei eines Themes oder Plugins ersetzt, löschen Sie `config/local.php` oder speichern Sie beliebige Einstellungen im Admin-Panel. Sonst gibt die Seite weiter die alte Version aus, und wiederkehrende Besucher bleiben bei der alten Datei.
+> Die Versionen der Adressen stammen aus dem Konfigurations-Cache `config/local.php`. Wurde eine Datei eines Themes oder Plugins ersetzt, löschen Sie `config/local.php` oder speichern Sie beliebige Einstellungen im Admin-Panel. Sonst gibt die Seite weiter die alte Version aus, und die Besucher bleiben bei der alten Datei.
 
 ### Speicher für Bilder
 

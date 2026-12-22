@@ -12,6 +12,7 @@ require_once BASE_DIR.'/core/classes/pdo.php';
 # A statement double that is never read, because PDOStatement cannot be built and the class under test reads rows through the database wrapper
 final class MailQueueStatement extends PDOStatement
 {
+    # Open no database connection
     public function __construct()
     {
     }
@@ -25,33 +26,39 @@ final class MailQueueDatabase extends \Database
     public bool $answer = true;
     public int $moved = 1;
 
+    # Open no database connection
     public function __construct()
     {
     }
 
+    # Record the query with its parameters and answer as the test set it
     public function getSqlQuery(string $query = '', array $params = []): PDOStatement|false
     {
         $this->sql[] = ['query' => $query, 'pars' => $params];
         return $this->answer ? new MailQueueStatement() : false;
     }
 
+    # Hand out the next prepared row
     public function getSqlRow(PDOStatement|int $query_id = 0): ?array
     {
         $row = array_shift($this->rows);
         return is_array($row) ? $row : null;
     }
 
+    # Hand out the next prepared row set
     public function getSqlRows(PDOStatement|int $query_id = 0): array|false
     {
         $rows = array_shift($this->rows);
         return is_array($rows) ? $rows : false;
     }
 
+    # Report the preset count of changed rows
     public function getSqlAffected(): int|false
     {
         return $this->moved;
     }
 
+    # Report a fixed last id
     public function getSqlLastId(): string|false
     {
         return '7';
@@ -67,6 +74,7 @@ final class MailQueueDatabase extends \Database
 # The queue contract that needs no database: addQueue() stores instead of sending, the statement of every step, the bounds of stored values, no public delivery
 final class MailQueueTest extends TestCase
 {
+    # Load the mail and logger classes and the constants they need
     public static function setUpBeforeClass(): void
     {
         require_once BASE_DIR.'/core/classes/logger.php';
@@ -77,8 +85,7 @@ final class MailQueueTest extends TestCase
         if (!defined('_HASH')) define('_HASH', 'Hash');
     }
 
-    # Build a Mail service over a recording database and a given mail config section
-    # An atomic claim, a backoff that really expires and an exact prune need a real engine and are asserted in MailDrainTest through tests/Support/mail_probe.php
+    # Claim, backoff expiry and prune need a real engine and are asserted in MailDrainTest, not on this recording database
     private function getMail(MailQueueDatabase $db, array $conf = []): \Mail
     {
         return new \Mail($db, ['sitename' => 'SLAED CMS', 'mail' => $conf]);
@@ -207,9 +214,7 @@ final class MailQueueTest extends TestCase
         $this->assertSame('the message could not be stored in the queue', $mailer->getError());
     }
 
-    # Nothing outside the class may deliver: the queue is the only way out, so every transport and the composition around it stays private
-    # The campaign methods are state, not delivery: they mark rows claimable or held and never reach a transport, which is why they may be public
-    # So are the registry methods, the reading of a refusal and the count of waiting rows the cockpit reads: they only read and write lists, never a transport
+    # The queue is the only way out, so every transport stays private while state and list methods may be public
     #[Test]
     public function noPublicMethodDelivers(): void
     {
@@ -226,8 +231,7 @@ final class MailQueueTest extends TestCase
         $this->assertSame($want, $have);
     }
 
-    # The claim is one conditional UPDATE stamping a fresh identifier, and only the rows carrying it are read back, which is what stops two runs from taking the same row
-    # Its predicate is exactly the leading columns of the claim index and nothing else, because a marker column in it costs the ordered range read the index exists for
+    # One conditional UPDATE stops two runs taking a row, and a marker column in its predicate costs the ordered range read of the index
     #[Test]
     public function theClaimIsOneConditionalUpdateFollowedByItsOwnRead(): void
     {

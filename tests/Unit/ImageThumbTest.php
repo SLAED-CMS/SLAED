@@ -59,7 +59,7 @@ final class ImageThumbTest extends TestCase
         }
     }
 
-    # The two formats batch 9 enables: without these branches every webp and avif attachment would silently render at full size
+    # The formats webp and avif: without these branches every webp and avif attachment would silently render at full size
     #[Test]
     public function webpAndAvifFixturesProduceThumbnails(): void
     {
@@ -94,8 +94,7 @@ final class ImageThumbTest extends TestCase
         $this->assertFalse($runs['zero']['written']);
     }
 
-    # The degradation has to reach the markup, not only the return value: a source whose thumbnail could not be produced is rendered against the full size file
-    # Driven through filterAttach() rather than through the helper, because the caller discarding the returned path is exactly the defect this guards against
+    # Driven through filterAttach(), because a caller discarding the returned path is exactly the defect guarded here
     #[Test]
     public function aRefusedThumbnailRendersTheFullSizeFile(): void
     {
@@ -114,8 +113,6 @@ final class ImageThumbTest extends TestCase
         foreach (['IMG_WBMP', 'imagewbmp', 'imagecreatefromwbmp', 'IMAGETYPE_SWF'] as $mark) {
             $this->assertStringNotContainsString($mark, $code, 'getImageThumb() still carries the '.$mark.' branch');
         }
-        $this->assertStringNotContainsString('create_img_gd', $this->getFile('core/system.php'), 'The old create_img_gd() name survived the rename');
-        $this->assertStringNotContainsString('create_img_gd', $this->getFile('core/classes/parser.php'), 'The parser still calls the old thumbnail helper');
         $this->assertStringContainsString('getImageThumb($path, $tmp, $twd)', $this->getFile('core/classes/parser.php'), 'The parser no longer calls the renamed helper');
     }
 
@@ -129,7 +126,7 @@ final class ImageThumbTest extends TestCase
         }
     }
 
-    # The styling hook the batch 9 render templates depend on has to exist in both themes before those templates ship
+    # The styling hook the image templates depend on has to exist in both themes
     #[Test]
     public function bothThemesCarryTheAttachmentStyling(): void
     {

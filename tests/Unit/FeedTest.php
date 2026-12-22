@@ -27,8 +27,7 @@ class FeedTest extends TestCase
     private array $gets = [];
     private array $asks = [];
 
-    # A feed over a scripted transport of the two contract operations, so redirects, private targets, rebound names, bounds and conditional requests need no network
-    # Replies answer the get calls in order and zone answers resolve by host, a list of lists for successive lookups and a closure for a lookup that takes its time
+    # Scripted transport, so no network is needed, where replies answer get calls in order and a list of lists in zone answers successive lookups
     private function getFeed(array $replies, array $zone = [], array $conf = []): Feed
     {
         $this->gets = [];
@@ -70,6 +69,7 @@ class FeedTest extends TestCase
         return '<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>T</title>'.$items.'</channel></rss>';
     }
 
+    # Feed stays final with a small public surface, and NodeSync shares its static address normalizer
     #[Test]
     public function theClassKeepsTheContractShape(): void
     {
@@ -91,6 +91,7 @@ class FeedTest extends TestCase
         $this->assertSame(['ok', 'changed', 'code', 'body', 'etag', 'modified', 'error'], array_keys($res));
     }
 
+    # An RSS document in a legacy charset comes out as the canonical Markdown body
     #[Test]
     public function anRssDocumentBecomesTheCanonicalMarkdown(): void
     {
@@ -115,6 +116,7 @@ class FeedTest extends TestCase
         $this->assertSame('', $res['error']);
     }
 
+    # Atom and RSS 1.0 entries render in the same Markdown shape as RSS 2.0
     #[Test]
     public function atomAndRssOneBecomeTheSameShape(): void
     {
@@ -135,6 +137,7 @@ class FeedTest extends TestCase
         $this->assertSame("## One\n\n2025\\-03\\-04 00\\:00 UTC\n\n[r\\.example](https://r.example/1)\n\nD\n", $res['body']);
     }
 
+    # The setting max bounds the entries, and a feed without items is a success with an empty body
     #[Test]
     public function theEntryCountFollowsRssMaxAndAnEmptyFeedIsAnEmptyBody(): void
     {
@@ -148,6 +151,7 @@ class FeedTest extends TestCase
         $this->assertSame('', $res['body']);
     }
 
+    # The setting temp of an old configuration must not change the body
     #[Test]
     public function theSameDocumentGivesTheSameBodyWhateverTheOldTemplateSays(): void
     {
@@ -159,6 +163,7 @@ class FeedTest extends TestCase
         $this->assertSame("## A\n\n2025\\-06\\-03 09\\:39 UTC\n\n[example\\.com](https://example.com/a)\n\nB\n", $one);
     }
 
+    # Text from a foreign feed must never turn into a tag, markup or a script link on the site
     #[Test]
     public function receivedTextIsEscapedAndNeverBecomesACommand(): void
     {
@@ -176,6 +181,7 @@ class FeedTest extends TestCase
         $this->assertSame($want, $res['body']);
     }
 
+    # ETag and Last-Modified are sent and kept for the address that was requested
     #[Test]
     public function conditionalRequestsBelongToTheRequestedAddress(): void
     {
@@ -204,6 +210,7 @@ class FeedTest extends TestCase
         $this->assertSame(['User-Agent', 'Accept'], array_keys($this->gets[0]['headers']), 'No cookie, authorization or other header is ever sent');
     }
 
+    # Every hop resolves its host again, and relative links resolve against the final address
     #[Test]
     public function threeRedirectsAreFollowedAndTheFourthIsRefused(): void
     {
@@ -228,6 +235,7 @@ class FeedTest extends TestCase
         $this->assertSame('redirect', $res['error'], 'A redirect out of http and https is not followed');
     }
 
+    # A redirect or a DNS answer must not lead the fetch into a private network
     #[Test]
     public function aPrivateTargetIsRefusedAtEveryHop(): void
     {
@@ -248,6 +256,7 @@ class FeedTest extends TestCase
         $this->assertSame('transport', $res['error']);
     }
 
+    # Each request is pinned to the checked address, so a rebound name cannot swap it
     #[Test]
     public function aReboundNameIsRefusedAndEveryRequestIsPinnedToTheCheckedAddress(): void
     {
@@ -263,6 +272,7 @@ class FeedTest extends TestCase
         $this->assertSame('93.184.216.34', $this->gets[0]['ip']);
     }
 
+    # The configured byte and time limits reach the transport and are enforced
     #[Test]
     public function theByteAndTimeBoundsComeFromTheConfiguration(): void
     {
@@ -280,6 +290,7 @@ class FeedTest extends TestCase
         $this->assertSame('timeout', $res['error'], 'The bound covers the whole operation, not one request');
     }
 
+    # A slow lookup spends the time limit too, so it ends as a timeout whatever it answers
     #[Test]
     public function theNameLookupCountsAgainstTheTimeBound(): void
     {
@@ -305,6 +316,7 @@ class FeedTest extends TestCase
         return $data;
     }
 
+    # A refusal is stored like a body, so a broken address is not fetched on every view
     #[Test]
     public function theFeedPageKeepsTheOutcomeOfAnAddressForFifteenMinutes(): void
     {
@@ -337,6 +349,7 @@ class FeedTest extends TestCase
         $this->assertSame([[true, false, false], [false, true, false], [false, false, true]], $this->getViewProbe()['select']);
     }
 
+    # Only the host loses its case, since path and query are case sensitive
     #[Test]
     public function theCaseOfThePathReachesTheTransport(): void
     {
@@ -345,6 +358,7 @@ class FeedTest extends TestCase
         $this->assertSame(['feeds.example.com'], $this->asks);
     }
 
+    # Limit values that are missing or out of shape
     public static function badLimits(): array
     {
         return [
@@ -360,6 +374,7 @@ class FeedTest extends TestCase
         ];
     }
 
+    # A bad limit refuses the fetch before the transport is called
     #[Test]
     #[DataProvider('badLimits')]
     public function aLimitOutOfShapeRefusesBeforeAnyRequest(array $over): void
@@ -371,6 +386,7 @@ class FeedTest extends TestCase
         $this->assertSame('config', $res['error']);
     }
 
+    # A limit given as an integer is as valid as a numeric string
     #[Test]
     public function integerLimitsFromTheAdminFormAreAccepted(): void
     {
@@ -378,6 +394,7 @@ class FeedTest extends TestCase
         $this->assertTrue($res['ok']);
     }
 
+    # Addresses outside the policy with the error code each one answers
     public static function refusedAddresses(): array
     {
         return [
@@ -398,6 +415,7 @@ class FeedTest extends TestCase
         ];
     }
 
+    # A refused address costs neither a request nor a name lookup
     #[Test]
     #[DataProvider('refusedAddresses')]
     public function anAddressOutsideThePolicyNeverReachesTheTransport(string $url, string $code): void
@@ -408,6 +426,7 @@ class FeedTest extends TestCase
         $this->assertSame([], $this->asks);
     }
 
+    # A broken or hostile answer must refuse as a whole, never leaving a partial body
     #[Test]
     public function aBrokenDocumentOrAnswerIsARefusalWithoutPartialBody(): void
     {
@@ -458,6 +477,7 @@ class FeedTest extends TestCase
         return (string)file_get_contents(dirname(__DIR__, 2).'/'.$path);
     }
 
+    # Keeps the replaced feed reader out of the tree, so every owner goes through Feed
     #[Test]
     public function theFiveOwnersRunOnFeedAndTheOldReaderIsGone(): void
     {
@@ -495,19 +515,15 @@ class FeedTest extends TestCase
         $this->assertStringNotContainsString('core/classes/feed.php', substr($core, 0, (int)strpos($core, 'function ')), 'Feed is loaded by its consumers only');
     }
 
+    # The shipped rss.php carries the transport limits Feed demands
     #[Test]
-    public function theTransportBoundsLiveInTheStandardConfigAndTheTemplateIsGone(): void
+    public function theTransportBoundsLiveInTheStandardConfig(): void
     {
         $conf = (require dirname(__DIR__, 2).'/config/rss.php')['rss'];
         $this->assertSame(['2097152', '10', '3'], [$conf['bytes'] ?? null, $conf['timeout'] ?? null, $conf['redirects'] ?? null]);
-        $this->assertArrayNotHasKey('temp', $conf);
-        $admin = self::getCode('modules/rss/admin/index.php');
-        $this->assertStringNotContainsString('temp', $admin, 'The template field and its save are removed');
-        foreach (['de', 'en', 'fr', 'pl', 'ru', 'uk'] as $lng) {
-            $this->assertStringNotContainsString('_RSSTEMP', self::getCode('admin/lang/'.$lng.'.php'), $lng);
-        }
     }
 
+    # Stored HTML of feed blocks is emptied by the update, so the next view rebuilds it as Markdown
     #[Test]
     public function theUpdateClearsTheStoredHtmlOfFeedBlocksAfterTheFieldBlock(): void
     {

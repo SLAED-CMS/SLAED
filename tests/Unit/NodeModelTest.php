@@ -66,8 +66,7 @@ final class NodeModelTest extends TestCase
         return new NodeContext(...$arg);
     }
 
-    # The schema half runs in tests/Support/node_probe.php: a fresh install and an update of the shipped SQL files on disposable MariaDB databases
-    # Run the probe once and memoize its report; a probe that cannot create its databases is a failure, not a skip
+    # Run the schema probe once on disposable databases; a probe that cannot create them is a failure, not a skip
     private function getProbe(): array
     {
         if (self::$probe !== []) return self::$probe;

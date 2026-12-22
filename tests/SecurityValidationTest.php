@@ -8,13 +8,14 @@ class SecurityValidationTest extends TestCase
     private static string $basePath;
     private static array $phpFiles = [];
 
+    # Collect the files once for all checks of the class
     public static function setUpBeforeClass(): void
     {
         self::$basePath = dirname(__DIR__);
         self::scanPhpFiles();
     }
 
-    # Collects the PHP files of the project outside vendor, tests, setup and plugins
+    # Collects the PHP files of the project outside vendor, tests and plugins
     private static function scanPhpFiles(): void
     {
         $iterator = getTreeFiles(self::$basePath);
@@ -24,7 +25,7 @@ class SecurityValidationTest extends TestCase
 
             $path = $file->getPathname();
 
-            if (preg_match('#[/\\\\](vendor|tests|setup|plugins)[/\\\\]#', $path)) {
+            if (preg_match('#[/\\\\](vendor|tests|plugins)[/\\\\]#', $path)) {
                 continue;
             }
 
@@ -32,25 +33,14 @@ class SecurityValidationTest extends TestCase
         }
     }
 
-    # Checks that no sql_query() call uses $_GET, $_POST or $_REQUEST directly
+    # Checks that no statement of getSqlQuery() or of a bare PDO takes a superglobal, however many lines the call spans
     public function testNoDirectSuperglobalsInSql(): void
     {
         $errors = [];
 
         foreach (self::$phpFiles as $file) {
-            $content = file_get_contents($file);
-            $lines = explode("\n", $content);
-
-            foreach ($lines as $lineNum => $line) {
-                if (preg_match('/sql_query\s*\([^)]*\$_(GET|POST|REQUEST)\s*\[/', $line)) {
-                    $errors[] = sprintf(
-                        '%s:%d - прямое использование $_%s в SQL запросе',
-                        str_replace(self::$basePath.DIRECTORY_SEPARATOR, '', $file),
-                        $lineNum + 1,
-                        preg_match('/\$_(GET|POST|REQUEST)/', $line, $m) ? $m[1] : 'SUPERGLOBAL'
-                    );
-                }
-            }
+            $rel = str_replace(self::$basePath.DIRECTORY_SEPARATOR, '', $file);
+            foreach (self::getSqlFaults(file_get_contents($file)) as [$line, $name]) $errors[] = $rel.':'.$line.' - прямое использование $_'.$name.' в SQL запросе';
         }
 
         $this->assertEmpty(
@@ -59,7 +49,23 @@ class SecurityValidationTest extends TestCase
         );
     }
 
-    # Checks that include/require never takes unfiltered $_GET, $_POST or $_REQUEST data
+    # Answers the line and the superglobal of every SQL call that names one before its statement ends
+    private static function getSqlFaults(string $code): array
+    {
+        $rule = '/(?:\bgetSqlQuery|->\s*(?:query|exec|prepare))\s*\([^;]*?\$_(GET|POST|REQUEST|COOKIE|SERVER)\b/';
+        preg_match_all($rule, $code, $hits, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+        return array_map(static fn(array $hit): array => [substr_count(substr($code, 0, $hit[0][1]), "\n") + 1, $hit[1][0]], $hits);
+    }
+
+    # Checks that the rule itself sees a call of one line, of several lines and of a bare PDO, and passes a bound value
+    public function testSuperglobalInSqlIsDetected(): void
+    {
+        $code = "<?php\n\$db->getSqlQuery('SELECT '.\$_GET['id']);\n\$db->getSqlQuery('SELECT id'\n    .' WHERE id = '.intval(1).\$_COOKIE['id']);\n"
+            ."\$pdo->exec(\"DELETE \$_POST[id]\");\n\$db->getSqlQuery('SELECT :id', ['id' => \$id]);\n\$val = \$_GET['id'];\n";
+        $this->assertSame([[2, 'GET'], [3, 'COOKIE'], [5, 'POST']], self::getSqlFaults($code));
+    }
+
+    # Checks that include/require never takes a superglobal
     public function testNoUserInputInIncludes(): void
     {
         $errors = [];
@@ -69,7 +75,7 @@ class SecurityValidationTest extends TestCase
             $lines = explode("\n", $content);
 
             foreach ($lines as $lineNum => $line) {
-                if (preg_match('/(include|require)(_once)?\s*\(?[^;]*\$_(GET|POST|REQUEST)\s*\[/', $line)) {
+                if (preg_match('/(include|require)(_once)?\s*\(?[^;]*\$_(GET|POST|REQUEST|COOKIE)\s*\[/', $line)) {
                     $errors[] = sprintf(
                         '%s:%d - пользовательские данные в include/require',
                         str_replace(self::$basePath.DIRECTORY_SEPARATOR, '', $file),
@@ -111,7 +117,7 @@ class SecurityValidationTest extends TestCase
         );
     }
 
-    # Checks that shell_exec, exec, system, passthru and popen never take $_GET, $_POST or $_REQUEST data
+    # Checks that shell_exec, exec, system, passthru, popen and proc_open never take a superglobal
     public function testNoShellExecWithUserInput(): void
     {
         $errors = [];
@@ -121,7 +127,7 @@ class SecurityValidationTest extends TestCase
             $lines = explode("\n", $content);
 
             foreach ($lines as $lineNum => $line) {
-                if (preg_match('/(shell_exec|exec|system|passthru|popen)\s*\([^)]*\$_(GET|POST|REQUEST)\s*\[/', $line)) {
+                if (preg_match('/\b(shell_exec|exec|system|passthru|popen|proc_open)\s*\([^;]*\$_(GET|POST|REQUEST|COOKIE)\s*\[/', $line)) {
                     $errors[] = sprintf(
                         '%s:%d - пользовательские данные в shell команде',
                         str_replace(self::$basePath.DIRECTORY_SEPARATOR, '', $file),
@@ -271,6 +277,7 @@ class SecurityValidationTest extends TestCase
         return null;
     }
 
+    # Value of a quoted string token, so a callback named as a string can be matched
     private function unquotePhpString(string $text): string
     {
         if (strlen($text) < 2) {
@@ -290,6 +297,7 @@ class SecurityValidationTest extends TestCase
         return stripcslashes($body);
     }
 
+    # Name of the call whose arguments hold the token, so a string is read as a callback only there
     private function enclosingCallName(array $tokens, int $index): ?string
     {
         $depth = 0;

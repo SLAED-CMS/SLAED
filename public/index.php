@@ -20,6 +20,10 @@ require_once BASE_DIR.'/core/stream.php';
 $upath = getRequestPath('uploads');
 if ($upath !== null) setUploadStream($upath);
 
+# A copy of a stylesheet or a script exists as a file, so this request means the folder was deleted without config/local.php; the source keeps the look of the site
+$upath = getRequestPath('assets');
+if ($upath !== null) setAssetSource($upath);
+
 # The API: a path under api/ boots the light core without theme, template or session, and its router answers in JSON before a line of the site runs
 if (getRequestPath('api') !== null) {
     define('API_FILE', true);
@@ -79,7 +83,7 @@ if (empty($go) && $op === 'newlang') {
     setRedirect('index.php', true);
 }
 
-# Ajax handlers of the public list take no token: they guard themselves, and their reads answer nothing to a visitor who may not see them
+# A page: the module of the request, the page of the layout around it, or a page page-<key>, whose draft opens only by its link; a refusal answers 403 with its reason
 if (empty($go)) {
     Cache::setHeaders();
     if ($conf['alang']) {
@@ -94,9 +98,7 @@ if (empty($go)) {
     }
     $file = getVar('req', 'file', 'var') ?: 'index';
     $theme = getTheme();
-    # A page of the layout stands around a module: the home page, or the page whose slot holds the module of this request on its front view
     $layout = new Layout($conf['layout'] ?? [], $theme, is_user() > 0, is_moder() > 0, $conf['multilingual'] ? (string)$locale : '');
-    # The one answer 403 of a page the visitor may not open, with its reason: a closed module, a page of the layout for users only, a dead link of the draft
     $deny = static function (string $text): never {
         global $tpl, $conf, $name;
         $conf['name'] ??= (string)$name;
@@ -107,7 +109,6 @@ if (empty($go)) {
         setFoot();
         exit;
     };
-    # Let a module page through when it exists and this visitor may open the module, else refuse it: users and administrators only in words, even with no page, the rest not found
     $guard = static function (string $name, string $path) use ($deny): void {
         global $conf, $db;
         if (file_exists($path) && isModuleOpen($name)) return;
@@ -121,7 +122,6 @@ if (empty($go)) {
         if ($gname) $info .= _ADDITIONALYGRP.': '.htmlspecialchars($gname, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         $deny($info ?: _MODULECLOSED);
     };
-    # A page page-<key>: the draft by a valid link, guest=1 as a guest, edit=1 for the builder, else a page with an address; a slot or a module page not written runs as its module
     $pkey = 0;
     $ppath = '';
     if (preg_match(Layout::PAGE, (string)$name, $phit)) {
@@ -150,7 +150,6 @@ if (empty($go)) {
     }
     $lkey = $pkey ?: ($name ? (empty($op) && $file === 'index' ? $layout->getModuleKey($name) : 0) : $layout->getHomeKey());
     if ($lkey && !$layout->isPageShown($lkey)) $deny(is_user() ? _MODULESADMINS : sprintf(_MODULEUSERS, getLoginUrl()));
-    # A page of sections alone: its title, description, picture and robots, the canonical address its path; the draft keeps no address and indexes nothing
     if ($pkey) {
         $pdata = $layout->getPage($pkey);
         $conf['name'] = $name;

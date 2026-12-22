@@ -9,14 +9,14 @@ use ReflectionMethod;
 # The message composition of core/classes/mail.php, pure functions exercised directly rather than through a transport
 final class MailHeaderTest extends TestCase
 {
+    # Load the mail class and its logger, which need no database
     public static function setUpBeforeClass(): void
     {
         require_once BASE_DIR.'/core/classes/logger.php';
         require_once BASE_DIR.'/core/classes/mail.php';
     }
 
-    # Build a Mail service over a given mail config section, with no database and a known site name
-    # Covered: identity resolution by the From/Reply-To table, RFC 2047 subjects, RFC 2045 base64, CRLF endings and the sanitiser that stops CR or LF in a header
+    # A Mail service over the given config with no database and a known site name
     private function getMail(array $conf = [], string $admin = ''): \Mail
     {
         return new \Mail(null, ['sitename' => 'SLAED CMS', 'adminmail' => $admin, 'mail' => $conf]);

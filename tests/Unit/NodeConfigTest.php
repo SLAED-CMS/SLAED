@@ -23,10 +23,7 @@ final class NodeConfigTest extends TestCase
         return dirname(__DIR__, 2).'/core/classes/node/'.$name;
     }
 
-    # The areas written are node, fields, uploads and ratings; every behaviour is driven by tests/Support/node_probe.php in its service mode
-    # The probe uses scratch sources, backup, cache and upload root and one disposable MariaDB database with the shipped schema
-    # Child processes play a writer that dies at its commit, the restore that follows the database, and two creates racing for one name
-    # Run the probe once in its service mode and memoize the runs; a probe that cannot create its database is a failure, not a skip
+    # The probe runs once on scratch sources and a disposable database, and failing to create one is a failure, not a skip
     private function getRuns(): array
     {
         if (self::$probe === []) {
@@ -34,7 +31,8 @@ final class NodeConfigTest extends TestCase
             $work = str_replace('\\', '/', sys_get_temp_dir()).'/slaed_node_config';
             $out = self::$outs[__FUNCTION__] ??= (string)shell_exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg($script).' '.escapeshellarg($work).' service 2>&1');
             $data = json_decode($out, true);
-            $this->assertIsArray($data, 'The probe did not return JSON: '.$out);
+            $log = is_file($work.'/logs/error_sql.log') ? substr((string)file_get_contents($work.'/logs/error_sql.log'), 0, 600) : 'empty';
+            $this->assertIsArray($data, 'The probe did not return JSON, its SQL log: '.$log."\n".$out);
             $this->assertSame('', $data['error'], 'The probe failed');
             $this->assertTrue($data['clean'], 'The probe left a disposable database on the server');
             $this->assertSame([], $data['runs']['schema'], 'The shipped schema did not install');
@@ -58,8 +56,7 @@ final class NodeConfigTest extends TestCase
         $this->assertRefused($call, 3, 'Invalid node input: '.$path, $name);
     }
 
-    # The type operations of the writer keep the approved signatures of docs/NODE.md (NodeService), and the class is loaded through the closed map
-    # The whole public surface of the writer, materials included, is held by NodeServiceTest
+    # The type signatures follow docs/NODE.md, while the rest of the public writer surface is held by NodeServiceTest
     #[Test]
     public function theWriterHasTheTypeOperations(): void
     {
@@ -130,8 +127,7 @@ final class NodeConfigTest extends TestCase
         $this->assertTrue($run['same'], 'A denied operation left a trace');
     }
 
-    # Every name outside the grammar, reserved, taken by a module or a shared area, or left with data of an earlier owner is refused
-    # A name a folder of the upload root carries, as it is or in another case, is accepted: the folder of a type lies in uploads/node/<type> and the upload root is never scanned
+    # An upload folder of the same name does not take it, because type folders lie in uploads/node/<type> only
     #[Test]
     public function aNewNameIsCheckedBeforeAnythingIsWritten(): void
     {
@@ -362,8 +358,7 @@ final class NodeConfigTest extends TestCase
         $this->assertSame(0, $run['ops'], 'The working snapshot of the operation is left');
     }
 
-    # A name whose comments or favorites an earlier owner left behind is refused until the manager deletes them; a live module or type is never listed or deleted
-    # A key is told apart by its exact bytes, and after the cleanup the name registers
+    # Comments or favorites of an earlier owner hold a name until deleted, and keys are told apart by their exact bytes
     #[Test]
     public function remainsOfAGoneOwnerHoldTheNameUntilDeleted(): void
     {
@@ -395,8 +390,7 @@ final class NodeConfigTest extends TestCase
         $this->assertSame(1, $run['trace']['row']['version']);
     }
 
-    # Besides the journal of type changes, the run logs only the broken rule an old module left and the types held while an operation was unfinished
-    # The journal names every kind of change with the administrator of the context, and a status that did not change leaves no line
+    # A run logs only real events, and a status that did not change must leave no line
     #[Test]
     public function heldTypesAreLogged(): void
     {
@@ -416,8 +410,7 @@ final class NodeConfigTest extends TestCase
         foreach ($jour as $kind => $rows) $this->assertSame([['info', 3, true]], array_values(array_unique($rows, SORT_REGULAR)), $kind);
     }
 
-    # The author window limits.edit is a configuration contract: a shipped default, a key the limits check demands, a field of the limits tab in six locales
-    # The update run adds it too, because a limits section missing one key breaks every type of an installed site
+    # The update has to add limits.edit, because a limits section missing one key breaks every type of a site
     #[Test]
     public function theAuthorWindowIsAConfigurationKey(): void
     {

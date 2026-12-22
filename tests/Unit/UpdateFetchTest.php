@@ -19,6 +19,7 @@ final class UpdateFetchTest extends TestCase
 
     private string $root = '';
 
+    # Load the updater and make a throwaway signing key pair for the class
     public static function setUpBeforeClass(): void
     {
         require_once BASE_DIR.'/core/classes/update.php';
@@ -28,6 +29,7 @@ final class UpdateFetchTest extends TestCase
         self::$pri = ['sec' => sodium_crypto_sign_secretkey($pair), 'pub' => sodium_crypto_sign_publickey($pair)];
     }
 
+    # Build a scratch site tree and its keys before each test
     protected function setUp(): void
     {
         $this->root = dirname(UPDATE_DIR).'/root';
@@ -36,6 +38,7 @@ final class UpdateFetchTest extends TestCase
         $this->setKeys();
     }
 
+    # Remove the client folder, the scratch tree and the archive folder
     protected function tearDown(): void
     {
         foreach ([UPDATE_DIR.'/client', UPDATE_DIR.'/files.json', $this->root, dirname(UPDATE_DIR).'/zip'] as $path) self::setGone($path);

@@ -15,10 +15,7 @@ final class NodeIntegrityTest extends TestCase
 
     private static array $probe = [];
 
-    # The probe runs the disposable database and scratch configuration of the integrations with the points of the data update switched on
-    # Real HTTP requests of the main administrator, a user and a guest are sent, and the rows each request leaves are checked by SQL
-    # The class side of these rules - comments of a deleted material, remains of gone owners, the journal after a commit - is held by NodeServiceTest and NodeConfigTest
-    # Run the probe once in its intact mode and memoize the run; the only error the run may log is the refusal of the trigger that breaks one block save
+    # The only error the run may log is the refusal of the trigger that breaks one block save on purpose
     private function getRun(): array
     {
         if (self::$probe === []) {
@@ -82,8 +79,7 @@ final class NodeIntegrityTest extends TestCase
         $this->assertSame([303, true, [0, 0, 2, 2]], $run['annul']['again'], 'A repeated annulment moved the aggregate');
     }
 
-    # The category screen decides by the registry of types, so a category of a type whose configuration no longer reads is refused rather than deleted raw by an old module
-    # Once the type reads again the same request deletes it through the writer
+    # A category of a type whose config does not read is refused, not deleted raw by an old module
     #[Test]
     public function aCategoryOfABrokenTypeIsNotDeletedRaw(): void
     {
@@ -97,8 +93,7 @@ final class NodeIntegrityTest extends TestCase
         $this->assertSame([true, 'held', 200, 2, 0], $this->getRun()['favrace'], 'Two parallel stars passed the limit of favorites together');
     }
 
-    # A loop stored in the categories of a type no longer spins the category screen or RSS, and the form of a material keeps its category from the loop
-    # A branch under a lost parent stands at the top level with its subcategory indented below it
+    # A loop stored in the category tree must not spin the category screen or RSS
     #[Test]
     public function aStoredCategoryLoopKeepsThePagesAlive(): void
     {

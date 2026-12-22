@@ -15,10 +15,7 @@ final class PrivatMigrationTest extends TestCase
 
     private static array $probe = [];
 
-    # The probe tests/Support/privat_probe.php builds each documented pre-migration shape in a disposable schema and never touches the site database
-    # It runs the statements of one channel through the splitter an installation uses and reports what the table and the mailboxes look like afterwards
-    # States A and B still carry the legacy status column, C is already converted and D carries the renamed column with the BOOLEAN definition of a bare rename
-    # Run the probe once and memoize its report for every test in this class
+    # The probe builds each pre-migration shape of the table in a disposable schema and never touches the site database
     private function getProbe(): array
     {
         if (self::$probe !== []) return self::$probe;

@@ -13,9 +13,7 @@ final class BackupIntegrationTest extends TestCase
 
     private static array $probe = [];
 
-    # Run one scenario of tests/Support/backup_probe.php, which boots the real core in an isolated CLI process, and memoize its report for every test
-    # The probe schema holds a keyed table, a keyless table with duplicate rows, a stored generated column, a composite key, binary and quoted values
-    # The probe drives Backup through a scratch backup root, drops its schema again after every scenario and reports whether staging was left behind
+    # The probe schema holds awkward keys, rows and values, and drops itself after every scenario
     private function getProbe(string $mode): array
     {
         if (isset(self::$probe[$mode])) return self::$probe[$mode];
@@ -52,8 +50,7 @@ final class BackupIntegrationTest extends TestCase
         $this->assertSame(11, $data['extra']['row_count']);
     }
 
-    # The shared connection is handed back exactly as it was found, including the buffering mode and an open transaction
-    # What it was found in is the state Database sets: the configured collation and the SQL mode of the connection contract
+    # Backup must hand the shared connection back as found, buffering mode and an open transaction included
     #[Test]
     public function theSharedConnectionIsRestored(): void
     {

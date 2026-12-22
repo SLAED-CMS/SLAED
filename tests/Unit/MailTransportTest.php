@@ -9,6 +9,7 @@ use ReflectionMethod;
 # The enqueue contract and the PHP Mail transport of core/classes/mail.php, up to the point where mail() itself would be entered
 final class MailTransportTest extends TestCase
 {
+    # Load the logger and mail classes with the label constants the core would define
     public static function setUpBeforeClass(): void
     {
         require_once BASE_DIR.'/core/classes/logger.php';
@@ -30,7 +31,7 @@ final class MailTransportTest extends TestCase
         return (new ReflectionMethod(\Mail::class, $meth))->invokeArgs($mailer, $args);
     }
 
-    # Deliver one message the way the drain does, through the transport rather than through the queue, which from stage 2 is the only path a message takes out
+    # Deliver one message the way the drain does, through the transport rather than through the queue, which is the only path a message takes out
     private function getSend(\Mail $mailer): bool
     {
         return (bool)$this->getCall($mailer, 'setDelivery', ['user@slaed.net', 'info@slaed.net', 'Test', 'Hello']);
@@ -81,8 +82,7 @@ final class MailTransportTest extends TestCase
         $this->assertSame('***', $this->getCall($mailer, 'getMaskedMail', ["user@slaed.net\r\nBcc: victim@example.com"]));
     }
 
-    # A sendmail path that is not an executable file is refused before a process is started, so a mistyped setting fails with a stated reason instead of a broken pipe
-    # The refusal also shows the transport was chosen by config: the PHP Mail arm would have answered with its own message
+    # A mistyped sendmail path must fail with a stated reason instead of a broken pipe
     #[Test]
     public function anUnusableSendmailPathIsRefusedBeforeAnyProcessStarts(): void
     {
@@ -111,8 +111,7 @@ final class MailTransportTest extends TestCase
         $this->assertSame(str_repeat("\u{00FC}", 255), $mailer->getError());
     }
 
-    # A captured warning is stored as text, not as markup: under a web SAPI html_errors is on and PHP hands the handler a message whose quotes are already escaped
-    # Keeping it as it arrives would put the entity into the queue row and escape its ampersand again on the screen that exists to show what the transport actually said
+    # Under a web SAPI html_errors hands the handler escaped quotes, which would be escaped a second time on screen
     #[Test]
     public function acapturedWarningIsStoredAsPlainText(): void
     {
@@ -124,7 +123,7 @@ final class MailTransportTest extends TestCase
         $this->assertSame('Failed to connect to mailserver at "localhost" port 25 & gave up', $text);
     }
 
-    # Without a template the client block keeps the exact plain-text form the removed global mail helper produced, so the six call sites that ask for it read the same
+    # Without a template the client block is plain text of a fixed form, which a letter asks for with the key client of addQueue()
     #[Test]
     public function theClientBlockKeepsItsPlainTextForm(): void
     {
