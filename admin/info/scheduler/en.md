@@ -133,7 +133,7 @@ A form that cannot save a job stays open with everything entered and names the c
 | **"Items per run: from 1 to …"** | the limit of `nodepublish` or `nodesync` is out of range |
 | **"Priority … is already taken by the job …"** | the priority number belongs to another job |
 
-After saving, the panel opens the form of this job again and answers "Changes were saved successfully." If the settings file could not be written, it answers "An error occurred while writing the file!". Then check the permissions of `config/scheduler.php`, and for the jobs `dbbackup` and `filescan` also of `config/security.php`. The answer "A configuration operation was interrupted. New configuration saves are refused until it is restored." means that the former writing of the settings broke off. Until it is restored, the form does not save.
+After saving, the panel opens the form of this job again and answers "Changes were saved successfully." If the settings file could not be written, it answers "An error occurred while writing the file!" Then check the permissions of `config/scheduler.php`, and for the jobs `dbbackup` and `filescan` also of `config/security.php`. The answer "A configuration operation was interrupted. New configuration saves are refused until it is restored." means that the former writing of the settings broke off. Until it is restored, the form does not save.
 
 A deleted custom job leaves together with the file of its state in `storage/logs/scheduler/`: a job added later under the same key starts without someone else's history of runs.
 

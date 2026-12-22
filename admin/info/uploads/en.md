@@ -136,14 +136,14 @@ Above the tree stand direct links to the three files people come here for most o
 
 A text file opens in the code editor right in place of the list, and the tree stays at the left. Files with a size **up to 2 MB** and of a known type open. These are `php`, `html`, `htm`, `tpl`, `css`, `js`, `json`, `sql`, `xml`, `xsl`, `txt`, `md`, `ini`, `log`, and also `.htaccess`. Everything else can be downloaded, but not edited.
 
-The editor does not open a file with binary content and answers "This file does not open in the source editor." A text longer than 2 MB is not saved. The editor answers "The text is longer than this field can hold — 2 MB at most.", and what you typed stays in the window. Leaving the editor with an unsaved edit asks "The change was not saved. Leave the editor and lose it?".
+The editor does not open a file with binary content and answers "This file does not open in the source editor." A text longer than 2 MB is not saved. The editor answers "The text is longer than this field can hold — 2 MB at most.", and what you typed stays in the window. Leaving the editor with an unsaved edit asks "The change was not saved. Leave the editor and lose it?"
 
 > [!IMPORTANT]
 > When a file opens, it gets a **version**, a fingerprint of its content. Its first six characters stand at the bottom of the editor. On saving, the version returns to the server and is compared under a lock. If someone else changed the file in the meantime, the saving is refused with the message "The file changed after it was opened, so nothing was written. Saving again overwrites the change of the other writer." Your text stays in the editor. To keep the other edit, open the file again and make your changes in it.
 
 Editing files past the interface, over FTP or with an editor on the disk, while working with them here is not supported: an outside program does not take the lock.
 
-The files of blocks (the section "Blocks") and the XSL of the sitemap (the section "Sitemap") are edited on their own screens. They are written the same way, with a version and under the same lock.
+The files of blocks (the section "Blocks and banners") and the XSL of the sitemap (the section "Sitemap") are edited on their own screens. They are written the same way, with a version and under the same lock.
 
 ### The site header: `config/header.php`
 

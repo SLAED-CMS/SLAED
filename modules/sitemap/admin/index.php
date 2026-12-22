@@ -18,7 +18,7 @@ function getSitemapFreqSelect(string $name, string $value): string {
     global $tpl;
     $opts = [];
     foreach ([
-        '0' => _NO, 'always' => _ALWAYS, 'hourly' => _HOURLY, 'daily' => _DAILY, 'weekly' => _WEEKLY,
+        '0' => _NONE, 'always' => _ALWAYS, 'hourly' => _HOURLY, 'daily' => _DAILY, 'weekly' => _WEEKLY,
         'monthly' => _MONTHLY, 'yearly' => _YEARLY, 'never' => _NEVER,
     ] as $key => $label) {
         $opts[] = [

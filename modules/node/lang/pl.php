@@ -49,6 +49,7 @@ define('_NODE_SSAVED','Stan zgłoszenia został zapisany.');
 define('_NODE_STARTS','Początek');
 define('_NODE_STATE','Stan');
 define('_NODE_SUBCAT','Dodatkowa');
+define('_NODE_TOC','Spis treści');
 define('_NODE_UPDATED','Zaktualizowane');
 define('_NODE_VACCORD','Akordeon');
 define('_NODE_VCARDS','Karty');

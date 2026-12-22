@@ -124,7 +124,7 @@ The languages of the project and the detection of the country of a visitor.
 * **GeoIP cache TTL, seconds** — the result of the detection by IP is cached, so that the database is not read on every hit (86400 = one day by default).
 * **Anonymize IP before storage?** — when geo data are saved, the address is replaced with a one-way hash (sha1). This is recommended for GDPR compliance.
 * **Store full IP address?** — keeps the original address whole. The full IP is written only with "Store full IP address?" set to "Yes" and "Anonymize IP before storage?" set to "No". In all other cases a hash is saved.
-* **Test IP** — a field for a check. Type an address and save. The table "Parameters" at the bottom of the tab shows the country, the country name, the continent, the ASN, the organization, the provider and the status. A row without data shows "No", and with the detection of the country off, "No" stands in all rows. An entry that is not an IP address is not saved, and the field stays empty.
+* **Test IP** — a field for a check. Type an address and save. The table "Parameters" at the bottom of the tab shows the country, the country name, the continent, the ASN, the organization, the provider and the status. A row without data shows "None", and with the detection of the country off, "None" stands in all rows. An entry that is not an IP address is not saved, and the field stays empty.
 * **The table of databases** under the window — the local MaxMind databases: **Country DB** (`storage/geoip/country.mmdb`) and **ASN DB** (`storage/geoip/asn.mmdb`). The columns show the size, the date and the path of the file, and the column "Status" holds "Found" or "Not found". The databases lie on the server, and the detection makes no outside requests.
 
 ---
@@ -133,7 +133,7 @@ The languages of the project and the detection of the country of a visitor.
 
 Automatic replacement of forbidden words in the texts of visitors. Three fields stand in the window "Censorship".
 
-* **Censorship mode** — "No" turns the censorship off, "Match anywhere in the text" turns it on.
+* **Censorship mode** — "None" turns the censorship off, "Match anywhere in the text" turns it on.
 * **Replace forbidden words with** — the signs that take the place of a word, such as `***`. A required field, up to 10 characters. Spaces are removed from it on saving, and Latin letters become lower-case: `[CUT OFF]` is saved as `[cutoff]`.
 * **Forbidden words** — a required list separated by commas without spaces. Spaces are removed on saving, so two words with a space between them merge into one.
 
@@ -294,7 +294,7 @@ The column "Who" says who may **save** a tag. The check stands at the write: a t
 | `[hide]…[/hide]` | The content is visible only to signed-in users and in the panel. A guest sees a placeholder | everyone |
 | `[tabs=N]…[/tabs]` with `[tab=Name]…[/tab]` inside | Tabs. `N` is the number of the set on the page | everyone |
 | `[attach=file align=X title=Y]` | An attachment from `uploads/<module>/`, for a Node type from `uploads/node/<type>/`. For pictures a thumbnail is made automatically. The optional parts go in this order: `width=W height=H`, then `rel=R` for a gallery, and last `size=full`, the image at full size in place of the thumbnail | everyone |
-| `[block=ID]` | Inserts a free block by its number (section "Blocks") | Administrator with full access |
+| `[block=ID]` | Inserts a free block by its number (section "Blocks and banners") | Administrator with full access |
 | `[usehtml]…[/usehtml]` | The content goes out as real HTML | Administrator with full access |
 | `[usephp]…[/usephp]` | The content runs as PHP code | Administrator with full access |
 
@@ -306,7 +306,7 @@ A tag is written without a space after `[` and before `]`. Everything else in sq
 > [!TIP]
 > To show a tag itself as an example rather than run it, put it in backticks. Code is read before the special tags, so `[hide]` and even the paired `[usehtml]…[/usehtml]` inside backticks stay text.
 
-**There is no poll among the tags, and there should be none.** A poll is not inserted with a tag. It is tied to content by the field **Poll** in the form of adding (for content types with the feature "Poll") and shows as a separate block above the text. A poll in a side column is the block `voting`, which picks a fitting poll by the setting of the module. An administrator with full access can put a free voting block into a text with the tag `[block=ID]`.
+**There is no poll among the tags, and there should be none.** A poll is not inserted with a tag. It is tied to content by the field **Polls** in the form of adding (for content types with the feature "Polls") and shows as a separate block above the text. A poll in a side column is the block `voting`, which picks a fitting poll by the setting of the module. An administrator with full access can put a free voting block into a text with the tag `[block=ID]`.
 
 ### Recommendations for the choice
 

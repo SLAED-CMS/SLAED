@@ -676,7 +676,7 @@ function getLayoutRows(array $list, array $vals, string $base, string $tab = '',
         } elseif ($type === 'logo') {
             $now = is_string($val) ? $val : '';
             $path = 'templates/'.($conf['theme'] ?? '').'/images/logos/';
-            $picks = [['value_attr' => '', 'label_text' => _NO, 'is_selected' => $now === '']];
+            $picks = [['value_attr' => '', 'label_text' => _NONE, 'is_selected' => $now === '']];
             foreach (scandir(PUBLIC_DIR.'/'.$path) ?: [] as $file) {
                 if (preg_match(Layout::LOGO, $file) === 1) $picks[] = ['value_attr' => $path.$file, 'label_text' => $file, 'is_selected' => $file === $now];
             }

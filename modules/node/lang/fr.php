@@ -49,6 +49,7 @@ define('_NODE_SSAVED','L\'état de la demande a été enregistré.');
 define('_NODE_STARTS','Début');
 define('_NODE_STATE','État');
 define('_NODE_SUBCAT','Supplémentaire');
+define('_NODE_TOC','Sommaire');
 define('_NODE_UPDATED','Mises à jour');
 define('_NODE_VACCORD','Accordéon');
 define('_NODE_VCARDS','Cartes');

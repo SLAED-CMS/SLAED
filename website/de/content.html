@@ -377,7 +377,7 @@
 <div class="sl-table" data-name="Die Reiter eines Typs"><table>
   <thead><tr><th>Reiter</th><th>Was er festlegt</th></tr></thead>
   <tbody>
-    <tr><td><span class="sl-ui"><span>Generelle</span></span></td><td>Den Namen, den Titel, die Beschreibung und die <span class="sl-ui"><span>Erweiterung</span></span></td></tr>
+    <tr><td><span class="sl-ui"><span>Allgemein</span></span></td><td>Den Namen, den Titel, die Beschreibung und die <span class="sl-ui"><span>Erweiterung</span></span></td></tr>
     <tr><td><span class="sl-ui"><span>Liste</span></span></td><td>Sortierung, Beiträge pro Seite, das Buchstabenregister, die <span class="sl-ui"><span>Erlaubte Listenansichten</span></span> (<span class="sl-ui"><span>Karten</span></span>, <span class="sl-ui"><span>Kompakt</span></span>, <span class="sl-ui"><span>Liste</span></span>, <span class="sl-ui"><span>Akkordeon</span></span>, <span class="sl-ui"><span>Kacheln</span></span>, <span class="sl-ui"><span>Seitenleiste</span></span>), den <span class="sl-ui"><span>Darstellungsmodus</span></span> und die Blockspalten</td></tr>
     <tr><td><span class="sl-ui"><span>Funktionen</span></span></td><td>Kategorien, <a href="/comments.html">Kommentare</a>, <a href="/ratings.html">Bewertungen</a>, <a href="/favorites.html">Favoriten</a>, Umfragen, Startseite, Anheften, öffentliche Einreichung, Prüfung, Zeitplanung, ähnliche Beiträge, Baum</td></tr>
     <tr><td><span class="sl-ui"><span>Einreichung</span></span></td><td><span class="sl-ui"><span>Wer einreichen darf</span></span>, <span class="sl-ui"><span>Veröffentlichen ohne Prüfung</span></span>, Benachrichtigungen und wie viele Tage ein Beitrag eines Autors angezeigt wird</td></tr>
@@ -415,7 +415,7 @@
 <p><span class="sl-ui"><span>Klonen</span></span>, <span class="sl-ui"><span>Export</span></span> und <span class="sl-ui"><span>Import</span></span> übertragen die Definition eines Typs als Datei <code>node-recipes.json</code>, ohne Beiträge und Dateien. Ein importierter oder geklonter Typ wird ausgeschaltet angelegt. Löschen lässt sich ein Typ nur, wenn er keine Beiträge, Kategorien und Dateien hat.</p>
 
 <h2 id="extensions"><span>Erweiterungen</span><a class="sl-anchor" href="#extensions" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
-<p>Eine Erweiterung gibt einem Typ ein Verhalten, das Einstellungen nicht bieten können. Das Feld <span class="sl-ui"><span>Erweiterung</span></span> auf dem Reiter <span class="sl-ui"><span>Generelle</span></span> nimmt ihren Schlüssel auf.</p>
+<p>Eine Erweiterung gibt einem Typ ein Verhalten, das Einstellungen nicht bieten können. Das Feld <span class="sl-ui"><span>Erweiterung</span></span> auf dem Reiter <span class="sl-ui"><span>Allgemein</span></span> nimmt ihren Schlüssel auf.</p>
 <div class="sl-table" data-name="Erweiterungen"><table>
   <thead><tr><th>Erweiterung</th><th>Bietet</th><th>Fertiger Typ</th></tr></thead>
   <tbody>
@@ -434,8 +434,8 @@
     <tr><td><span class="sl-ui"><span>Ressourcen eines Beitrags</span></span></td><td>100</td><td>Ressourcen aller Rollen zusammen. Keine Rolle darf mehr erlauben.</td></tr>
     <tr><td><span class="sl-ui"><span>Beiträge pro Seite, höchstens</span></span></td><td>100</td><td>Die größte Seite einer Liste in jedem Typ</td></tr>
     <tr><td><span class="sl-ui"><span>Beiträge pro Synchronisationsdurchlauf</span></span></td><td>500</td><td>Wie viele Beiträge auf einmal an Kommentare, ähnliche Beiträge und die Sitemap gehen. Das ist auch die Höchstzahl zusätzlicher Kategorien und ähnlicher Beiträge eines Beitrags.</td></tr>
-    <tr><td><span class="sl-ui"><span>Sekunden zwischen öffentlichen Einsendungen einer IP, 0 — ohne Grenze</span></span></td><td>60</td><td>Wie oft eine Adresse einen Beitrag über das Formular der Website senden darf. Moderatoren des Typs haben diese Grenze nicht.</td></tr>
-    <tr><td><span class="sl-ui"><span>Sekunden nach dem Anlegen, in denen der Autor sein Material schnell bearbeiten darf, 0 — der Autor bearbeitet nicht</span></span></td><td>600</td><td>Wie lange der Autor Einleitung und Text auf der Website schnell bearbeiten darf</td></tr>
+    <tr><td><span class="sl-ui"><span>Sekunden zwischen öffentlichen Einreichungen von einer IP-Adresse, 0 — ohne Grenze</span></span></td><td>60</td><td>Wie oft eine Adresse einen Beitrag über das Formular der Website senden darf. Moderatoren des Typs haben diese Grenze nicht.</td></tr>
+    <tr><td><span class="sl-ui"><span>Sekunden nach dem Anlegen, in denen der Autor seinen Beitrag schnell bearbeiten darf, 0 — der Autor bearbeitet nicht</span></span></td><td>600</td><td>Wie lange der Autor Einleitung und Text auf der Website schnell bearbeiten darf</td></tr>
   </tbody>
 </table></div>
 
@@ -600,7 +600,7 @@
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=b64a714f">
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=930d8ed8">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

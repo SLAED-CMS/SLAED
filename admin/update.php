@@ -77,7 +77,7 @@ function setUpdateSteps(string $fail): void {
         $checks[] = ['turn' => count($checks), 'text' => $ver, 'note' => ($note !== '') ? $note : mb_ucfirst(_UPDATE_MARK)];
     }
     $alert = ($fail !== '') ? $tpl->getHtmlFrag('alert', ['type' => 'error', 'text' => htmlspecialchars($fail, ENT_QUOTES, 'UTF-8')]) : '';
-    $lead = sprintf(_UPDATE_LEAD, SL_VERSION, ($mark !== '') ? $mark : _NO);
+    $lead = sprintf(_UPDATE_LEAD, SL_VERSION, ($mark !== '') ? $mark : _NONE);
     setCardPage(_UPDATE_STEPS, array_map('constant', UPDATE_STOPS), 1, ['action' => $afile.'.php', 'hidden' => getUpdateHidden('steps'), 'road_text' => _UPDATE_STEPS,
         'lead' => $lead, 'checks' => $checks, 'alert_html' => $alert, 'next_text' => _UPDATE_APPLY, 'is_install' => true]);
 }

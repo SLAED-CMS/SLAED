@@ -21,7 +21,7 @@ The tab shows the list of categories, grouped by module. The title of each group
 * **Category** — the name. The icon `i` next to it shows a popup with the description, the number of subcategories and the language.
 * **Content** — the counter of the items inside the category.
 * **Position** — the order inside the group: a drag handle and a number.
-* **Icon** — the icon of the category (or `No`).
+* **Icon** — the icon of the category (or `None`).
 * **Status** — an icon of the state, and the header of the column shows an icon in place of a word. A green tick means the category is on, a grey crossed circle means it is off, and a hint shows the word. The menu "Options" switches the status.
 * **Options** — the button with three dots and the hint "Editor". It opens a menu of actions over the row:
   * **Full editing** — the form of the category (the tab "Edit").
@@ -83,7 +83,7 @@ The first inner tab has the required field **Category**. Choose the parent there
 
 The list of parents comes from the module chosen at the top of the page. So keep the same module in the field **Module** of the form.
 
-If the module has no categories yet, the message "Not found any category for the module…" stands in place of the form. Create a main category on the tab "Add" first.
+If the module has no categories yet, the message "No category was found for the module…" stands in place of the form. Create a main category on the tab "Add" first.
 
 > [!WARNING]
 > The nesting is set when a category is created. Decide at once what you add, a category or a subcategory. A subcategory can get another parent in the full editing. A root category cannot become a subcategory, and a subcategory cannot become a root one.
@@ -94,7 +94,7 @@ If the module has no categories yet, the message "Not found any category for the
 
 To edit, first choose the category or subcategory in the list and press the button "Edit". The action "Full editing" in the list on the tab "Home" opens the same form. A screen like the page of creation opens, split into the same three inner tabs. The button "Save" writes the changes.
 
-If the module has no categories yet, the same message "Not found any category for the module…" stands in place of the list.
+If the module has no categories yet, the same message "No category was found for the module…" stands in place of the list.
 
 > [!TIP]
 > While a subcategory is edited, the field "Category" changes its parent. This way a subcategory with all its topics and content moves from one branch to another without losing data. A root category has no such field.

@@ -464,7 +464,7 @@ function queue(): void {
             ['is_truncate' => true, 'has_content_text' => true, 'content_text' => (string)$row['title']] + getTplLongCell((string)$row['title'], _TITLE),
             ['is_col_count' => true, 'has_content_text' => true, 'content_text' => (string)$row['tries']],
             ['is_col_date' => true, 'moment' => $row['time']],
-            ['is_col_status' => true, 'stat' => ($note === '') ? ['text' => _NO] : ['text' => $note, 'is_fail' => true]],
+            ['is_col_status' => true, 'stat' => ($note === '') ? ['text' => _NONE] : ['text' => $note, 'is_fail' => true]],
             ['is_col_status' => true, 'stat' => ['text' => getQueueState($row), 'is_on' => $qst === 1, 'is_fail' => $qst === 2, 'is_wait' => $qst === 0]],
             ['is_col_actions' => true, 'dial' => getQueueActions($row, $back)],
         ]];
@@ -599,11 +599,11 @@ function dead(): void {
         $rows[] = ['name' => (string)$row['email'], 'details' => $tips, 'drop' => $drop + ['later' => 'gone move'], 'cells' => [
             ['is_col_id' => true, 'has_content_text' => true, 'content_text' => $row['id']],
             ['is_truncate' => true, 'title_text' => (string)$row['email'], 'text_html' => $mail],
-            ['is_col_author' => true, 'content_html' => ((string)$row['uname'] !== '') ? user_info((string)$row['uname'], null) : _NO],
+            ['is_col_author' => true, 'content_html' => ((string)$row['uname'] !== '') ? user_info((string)$row['uname'], null) : _NONE],
             ['is_truncate' => true, 'title_text' => $why, 'has_content_text' => true, 'content_text' => $why],
             ['is_col_count' => true, 'has_content_text' => true, 'content_text' => (string)$row['fails']],
             ['is_col_date' => true, 'moment' => $row['time']],
-            ['is_col_status' => true, 'stat' => ($note === '') ? ['text' => _NO] : ['text' => $note, 'is_fail' => true]],
+            ['is_col_status' => true, 'stat' => ($note === '') ? ['text' => _NONE] : ['text' => $note, 'is_fail' => true]],
             ['is_col_actions' => true, 'dial' => []],
         ]];
     }

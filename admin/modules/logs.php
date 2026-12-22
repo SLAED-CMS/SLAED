@@ -134,7 +134,7 @@ function logview(): void {
             }
             $cells[] = ['content_html' => Geoip::getIpHtml((string)($row['ip'] ?? ''))];
             $code = (string)($row['result'] ?? '');
-            $stat = ($code === '') ? ['text' => _NO] : ['text' => $results[$code] ?? $code, ($tones[$code] ?? 'is_off') => true];
+            $stat = ($code === '') ? ['text' => _NONE] : ['text' => $results[$code] ?? $code, ($tones[$code] ?? 'is_off') => true];
             if ($isadm) $cells[] = ['is_col_status' => true, 'stat' => $stat];
             $rows[] = ['cells' => $cells];
         }

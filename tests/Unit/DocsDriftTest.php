@@ -7,7 +7,7 @@ namespace Tests\Unit;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-# The texts written beside the code drift from it silently: an English help page from its Russian source, a document from the functions it names
+# The texts written beside the code drift from it silently: a translated help page from its Russian source, a document from the functions it names
 final class DocsDriftTest extends TestCase
 {
     # Calls a document names and SLAED does not define: SQL, the browser, CSS, libraries, PHP of an extension a machine may lack, two names docs/POINTS.md gives as removed
@@ -17,6 +17,9 @@ final class DocsDriftTest extends TestCase
         'imageavif', 'imageflip', 'imagerotate', 'imagecopyresampled', 'idn_to_ascii', 'sodium_crypto_sign_detached', 'opcache_reset', 'dns_get_record',
         'updatePoints', 'addPointsAction',
     ];
+
+    # The locales a help page is translated into from its Russian source
+    private const LOCALES = ['en', 'de', 'fr', 'pl', 'uk'];
 
     # The kind of every line of a help page in order: heading by level, rule, quote, table row by its cells, list item by indent, code, text or blank
     private function getKinds(string $path): array
@@ -65,26 +68,44 @@ final class DocsDriftTest extends TestCase
         return $out;
     }
 
-    # An English help page follows its Russian source line by line: the same headings, rules, tables, lists and notes in the same order
+    # A help page is translated into every locale or into none: a page with a part of the locales is a translation left behind
     #[Test]
-    public function anEnglishHelpPageKeepsTheShapeOfTheRussianOne(): void
+    public function aHelpPageHasEveryTranslationOrNone(): void
     {
         $root = dirname(__DIR__, 2);
         $pages = array_merge(glob($root.'/admin/info/*/ru.md') ?: [], glob($root.'/modules/*/admin/info/ru.md') ?: []);
         $this->assertNotSame([], $pages, 'No help page was found');
         $bad = [];
         foreach ($pages as $page) {
-            $pair = substr($page, 0, -5).'en.md';
-            if (!is_file($pair)) continue;
-            [$ru, $en] = [$this->getKinds($page), $this->getKinds($pair)];
-            $name = substr(str_replace('\\', '/', $pair), strlen($root) + 1);
-            for ($i = 0; $i < max(count($ru), count($en)); $i++) {
-                if (($ru[$i] ?? 'end') === ($en[$i] ?? 'end')) continue;
-                $bad[] = $name.': line '.($i + 1).' is '.($en[$i] ?? 'end').', the Russian page has '.($ru[$i] ?? 'end');
-                break;
+            $miss = array_values(array_filter(self::LOCALES, fn($v) => !is_file(substr($page, 0, -5).$v.'.md')));
+            if ($miss !== [] && count($miss) < count(self::LOCALES)) $bad[] = substr(str_replace('\\', '/', $page), strlen($root) + 1).' lacks '.implode(', ', $miss);
+        }
+        $this->assertSame([], $bad, 'A help page is translated into some locales only');
+    }
+
+    # A translated help page follows its Russian source line by line: the same headings, rules, tables, lists and notes in the same order
+    #[Test]
+    public function aTranslatedHelpPageKeepsTheShapeOfTheRussianOne(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $pages = array_merge(glob($root.'/admin/info/*/ru.md') ?: [], glob($root.'/modules/*/admin/info/ru.md') ?: []);
+        $this->assertNotSame([], $pages, 'No help page was found');
+        $bad = [];
+        foreach ($pages as $page) {
+            $ru = $this->getKinds($page);
+            foreach (self::LOCALES as $loc) {
+                $pair = substr($page, 0, -5).$loc.'.md';
+                if (!is_file($pair)) continue;
+                $kind = $this->getKinds($pair);
+                $name = substr(str_replace('\\', '/', $pair), strlen($root) + 1);
+                for ($i = 0; $i < max(count($ru), count($kind)); $i++) {
+                    if (($ru[$i] ?? 'end') === ($kind[$i] ?? 'end')) continue;
+                    $bad[] = $name.': line '.($i + 1).' is '.($kind[$i] ?? 'end').', the Russian page has '.($ru[$i] ?? 'end');
+                    break;
+                }
             }
         }
-        $this->assertSame([], $bad, 'An English help page left the shape of its Russian source');
+        $this->assertSame([], $bad, 'A translated help page left the shape of its Russian source');
     }
 
     # What a German page of the documentation site must keep of its English line: the tags in their order, the addresses, and the text of labels, code and samples

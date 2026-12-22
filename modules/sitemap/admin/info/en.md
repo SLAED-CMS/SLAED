@@ -54,7 +54,7 @@ The form consists of five windows:
 | **Modules** | Tick the modules whose pages should go into the map. The forum gives the topics open to guests. The section Polls gives the polls that its page shows, and the module `account` the profiles of users. The other modules give only the address of their page |
 | **Content** | Tick the content types that should go into the map. The tick is kept in the settings of the type itself. A type that is off does not get into the map |
 | **Generate a link to the home page?**, **Generate links to modules?**, **Generate links to categories?**, **Generate links to publications?** | Which addresses to write into the map file. Together with the modules, the separate pages of the site that are not forbidden from indexing go into the file |
-| **Update frequency** | A hint for search engines about how often the page is updated (an optional attribute). It is set separately for the home page, modules, categories and publications. With "No" the attribute is not written to the file |
+| **Update frequency** | A hint for search engines about how often the page is updated (an optional attribute). It is set separately for the home page, modules, categories and publications. With "None" the attribute is not written to the file |
 | **Priority** | The importance of pages in indexing. The recommended scale: Home → `1.0`, Sections → `0.9`, Categories → `0.8`, Publications → `0.7`. With `0` the attribute is not written to the file |
 | **Interval between updates of the map file, in hours** | How often the system regenerates the file automatically |
 | **Generate and update the map file automatically?** | "Yes" lets the scheduler job rebuild the map on schedule. With "No" only the button "Update" builds the map |

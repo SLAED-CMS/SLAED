@@ -725,7 +725,7 @@ the panel layout (the login after a lost session) answers `HX-Refresh`. Back red
   options: an error or a result of a run stands right before the status, the status right before the options, and a
   list without options ends in its status. Every column of data — dates, the author, the IP, the browser — stands
   before them. A column of an error or a status never leaves a cell empty: a row without an error, a result or a status
-  yet draws the grey circle of off with `_NO` as its tip. A column of an icon is as narrow and draws the icon of the
+  yet draws the grey circle of off with `_NONE` as its tip. A column of an icon is as narrow and draws the icon of the
   record, or the same grey circle through `stat` with `is_mark`, which leaves out `data-sl-lamp`: the lamp a row turns
   in place is its status alone.
 - **A tree steps one width.** `fragments/tree-node.html` puts a pad of `--sl-tree-width` above the first level and the

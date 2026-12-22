@@ -1924,6 +1924,7 @@ function getRouteTreeData(): array {
     global $db;
     define('ADMIN_FILE', true);
     require_once BASE_DIR.'/modules/node/index.php';
+    getLang('node');
     $num = $db->qnum;
     $query = getNodeReader();
     $type = $query->getNodeType('docs');

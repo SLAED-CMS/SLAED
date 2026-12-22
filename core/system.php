@@ -4726,7 +4726,7 @@ function warnings(string $warnings): string {
         $items = implode('', array_map(fn($v) => $v !== '' ? $tpl->getHtmlFrag('list-item', ['content_html' => $v]) : '', $warns));
         return $tpl->getHtmlFrag('list', ['items_html' => $items]);
     }
-    return (string)_NO;
+    return (string)_NONE;
 }
 
 # Return JSON response for Toast UI editor endpoints
@@ -5700,7 +5700,7 @@ function addFilescanTask(): array {
     Cache::setBody($sess_f, json_encode($state, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     if ($conf['security']['mail_d']) {
         $mail = '';
-        foreach (($log ?: [_NO]) as $line) {
+        foreach (($log ?: [_NONE]) as $line) {
             $mail .= $tpl->getHtmlFrag('span', ['is_line_stack_item' => true, 'text' => $line, 'is_line_break' => true]);
         }
         $subj = $conf['sitename'].' - '._SECURITY;

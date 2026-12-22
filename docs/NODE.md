@@ -255,7 +255,7 @@ modules/node/
 └── admin/
     ├── index.php        admin entry: materials, types, settings
     ├── lang/            de, en, fr, pl, ru, uk
-    └── info/ru.md
+    └── info/            de, en, fr, pl, ru, uk
 ```
 
 - `modules/node/index.php` routes the public ops `view`, `add`, `asset`, `report` and `support`; an attachment leaves through the file route `go=file` of the core.

@@ -276,7 +276,7 @@
   <li><span class="sl-ui"><span>Nachrichten pro Durchlauf</span></span>: standardmäßig 25.</li>
   <li><span class="sl-ui"><span>Nachrichten pro Minute, 0 hebt die Grenze auf</span></span>: standardmäßig 60.</li>
   <li><span class="sl-ui"><span>Zustellversuche</span></span>: standardmäßig 5, mit <span class="sl-ui"><span>Wartezeit vor dem nächsten Versuch, Sekunden</span></span> von 300. Die Wartezeit verdoppelt sich nach jedem Fehlschlag, bis zu einem Tag.</li>
-  <li><span class="sl-ui"><span>Zugestellte Nachrichten aufbewahren, Tage</span></span>: 30, und <span class="sl-ui"><span>Zugestellte Rundmails aufbewahren, Tage</span></span>: 3.</li>
+  <li><span class="sl-ui"><span>Zugestellte Nachrichten aufbewahren, Tage</span></span>: 30, und <span class="sl-ui"><span>Zugestellte Newsletter aufbewahren, Tage</span></span>: 3.</li>
 </ul>
 <h3 id="address-check"><span>Adressprüfung</span><a class="sl-anchor" href="#address-check" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <p><span class="sl-ui"><span>Adressen vor dem Versand prüfen</span></span> prüft die Schreibweise, frühere Bounces und ob die Domain existiert. Eine Prüfung, die nicht laufen kann, wird übersprungen, und die E-Mail geht trotzdem hinaus.</p>
@@ -304,13 +304,13 @@
   </li>
 </ol>
 <h3 id="the-test-batch"><span>Die Probepartie</span><a class="sl-anchor" href="#the-test-batch" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
-<p>Ein großer Newsletter sendet zuerst eine kleine Probepartie: eine Adresse pro Maildomain, der Rest zufällig. Danach wartet er in <span class="sl-ui"><span>Wartet auf Entscheidung</span></span>. Sehen Sie sich die Bounces an und wählen Sie dann <span class="sl-ui"><span>Restliche Empfänger senden</span></span> oder <span class="sl-ui"><span>Versand anhalten</span></span>.</p>
+<p>Ein großer Newsletter sendet zuerst eine kleine Probepartie: eine Adresse pro Maildomain, der Rest zufällig. Danach wartet er in <span class="sl-ui"><span>Wartet auf Entscheidung</span></span>. Sehen Sie sich die Bounces an und wählen Sie dann <span class="sl-ui"><span>An die restlichen Empfänger senden</span></span> oder <span class="sl-ui"><span>Newsletter anhalten</span></span>.</p>
 <p>Erreicht der Anteil der Hard Bounces die Grenze, stoppt der Newsletter von selbst.</p>
 <h3 id="states"><span>Status</span><a class="sl-anchor" href="#states" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <p><span class="sl-ui"><span>Entwurf</span></span> › <span class="sl-ui"><span>Vorbereitung</span></span> › <span class="sl-ui"><span>Probepartie</span></span> › <span class="sl-ui"><span>Wartet auf Entscheidung</span></span> › <span class="sl-ui"><span>Wird gesendet</span></span> › <span class="sl-ui"><span>Abgeschlossen</span></span>. Ein gestoppter Newsletter erhält den Status <span class="sl-ui"><span>Angehalten</span></span>.</p>
 <ul>
   <li><span class="sl-ui"><span>Erneut starten</span></span> sendet denselben Text noch einmal an alle Empfänger.</li>
-  <li><span class="sl-ui"><span>In einen neuen Versand kopieren</span></span> legt daraus einen neuen Entwurf an und behält die Ergebnisse des alten.</li>
+  <li><span class="sl-ui"><span>In einen neuen Newsletter kopieren</span></span> legt daraus einen neuen Entwurf an und behält die Ergebnisse des alten.</li>
 </ul>
 <h3 id="unsubscribing"><span>Abmeldung</span><a class="sl-anchor" href="#unsubscribing" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <p>Jede E-Mail eines Newsletters enthält einen persönlichen Link <span class="sl-ui"><span>Vom Newsletter abmelden</span></span>. Sie enthält auch die Header für die Abmeldung mit einem Klick, sodass Gmail und andere Dienste ihre eigene Schaltfläche zeigen.</p>
@@ -327,7 +327,7 @@
 <p>Der Reiter <span class="sl-ui"><span>Unzustellbar</span></span> listet die Adressen, die keine E-Mails annehmen, mit Grund, Anzahl und Inhaber.</p>
 <ul>
   <li>Eine Adresse fällt sofort aus den Newslettern heraus, wenn das Postfach nicht existiert, deaktiviert ist oder seine Domain keine E-Mails annimmt.</li>
-  <li>Andere Gründe werden gezählt. Die Adresse fällt nach <span class="sl-ui"><span>Fehler, bis eine Adresse aus Rundmails ausgeschlossen wird</span></span> heraus, standardmäßig nach 2.</li>
+  <li>Andere Gründe werden gezählt. Die Adresse fällt nach <span class="sl-ui"><span>Fehler, bis eine Adresse aus Newslettern ausgeschlossen wird</span></span> heraus, standardmäßig nach 2.</li>
   <li>E-Mails wie die zur Passwortwiederherstellung gehen trotzdem an eine solche Adresse.</li>
   <li><span class="sl-ui"><span>Wiederherstellen</span></span> nimmt eine Adresse von der Liste, wenn der Benutzer meldet, dass das Postfach wieder funktioniert.</li>
 </ul>
@@ -347,9 +347,9 @@
   <tbody>
     <tr><td><span class="sl-ui"><span>Größe der Probepartie</span></span>, 0 schaltet die Probepartie ab</td><td>100</td></tr>
     <tr><td><span class="sl-ui"><span>Kleinste Empfängerzahl für eine Probe</span></span></td><td>500</td></tr>
-    <tr><td><span class="sl-ui"><span>Bewertungsfenster für Fehler, Briefe</span></span></td><td>100</td></tr>
+    <tr><td><span class="sl-ui"><span>Bewertungsfenster für Fehler, Nachrichten</span></span></td><td>100</td></tr>
     <tr><td><span class="sl-ui"><span>Anteil harter Fehler für den Abbruch, Prozent</span></span></td><td>10</td></tr>
-    <tr><td><span class="sl-ui"><span>Fehler, bis eine Adresse aus Rundmails ausgeschlossen wird</span></span></td><td>2</td></tr>
+    <tr><td><span class="sl-ui"><span>Fehler, bis eine Adresse aus Newslettern ausgeschlossen wird</span></span></td><td>2</td></tr>
     <tr><td><span class="sl-ui"><span>Abmeldelink hinzufügen</span></span></td><td>Ja</td></tr>
   </tbody>
 </table></div>
@@ -508,7 +508,7 @@
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=b64a714f">
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=930d8ed8">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

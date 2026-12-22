@@ -4,6 +4,6 @@
 # License: MIT
 # Website: slaed.net
 
-define('_CONTACT','Kontakt Information');
-define('_FBMAILSENT','Danke, Nachricht wurde versendet!');
+define('_CONTACT','Kontaktinformationen');
+define('_FBMAILSENT','Danke, Ihre Nachricht wurde gesendet!');
 define('_TO','An');

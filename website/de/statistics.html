@@ -269,12 +269,12 @@
 <p>Der aktuelle Monat aktualisiert sich selbst im Intervall <a href="/configuration.html#lists-and-live-blocks">Live-Blöcke des Panels</a>, standardmäßig alle 10 Sekunden. Das Zeichen im Kopf eines Fensters pausiert die Aktualisierung.</p>
 
 <h2 id="the-windows"><span>Die Fenster</span><a class="sl-anchor" href="#the-windows" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
-<figure class="sl-shot"><a class="sl-day" href="/assets/img/shots/statistics-traffic.webp?v=da334986"><img src="/assets/img/shots/statistics-traffic.webp?v=da334986" width="780" height="464" alt="Das Fenster der Zugriffe mit vier Zählern und einem Balken für jeden Tag des Monats, neben den Listen der Quellen und Länder" loading="lazy"></a><a class="sl-night" href="/assets/img/shots/statistics-traffic-night.webp?v=9a866e2c"><img src="/assets/img/shots/statistics-traffic-night.webp?v=9a866e2c" width="780" height="464" alt="Das Fenster der Zugriffe mit vier Zählern und einem Balken für jeden Tag des Monats, neben den Listen der Quellen und Länder" loading="lazy"></a><figcaption>Die Zugriffe eines Monats mit ihren Quellen und Ländern. Die Zahlen sind Beispiele.</figcaption></figure>
+<figure class="sl-shot"><a class="sl-day" href="/assets/img/shots/statistics-traffic.webp?v=ed71037a"><img src="/assets/img/shots/statistics-traffic.webp?v=ed71037a" width="780" height="464" alt="Das Fenster der Zugriffe mit vier Zählern und einem Balken für jeden Tag des Monats, neben den Listen der Quellen und Länder" loading="lazy"></a><a class="sl-night" href="/assets/img/shots/statistics-traffic-night.webp?v=7f8e4c3b"><img src="/assets/img/shots/statistics-traffic-night.webp?v=7f8e4c3b" width="780" height="464" alt="Das Fenster der Zugriffe mit vier Zählern und einem Balken für jeden Tag des Monats, neben den Listen der Quellen und Länder" loading="lazy"></a><figcaption>Die Zugriffe eines Monats mit ihren Quellen und Ländern. Die Zahlen sind Beispiele.</figcaption></figure>
 <div class="sl-table" data-name="Die Fenster"><table>
   <thead><tr><th>Fenster</th><th>Was es zeigt</th></tr></thead>
   <tbody>
     <tr><td><span class="sl-ui"><span>Statistikarchiv</span></span></td><td>Alle Monate als Balken, eindeutige Besucher pro Tag im Schnitt</td></tr>
-    <tr><td>Zugriffe</td><td><span class="sl-ui"><span>Einzigartige</span></span>, <span class="sl-ui"><span>Zugriffe</span></span>, die Startseite und <span class="sl-ui"><span>Publikum</span></span>, verglichen mit denselben Tagen des Vormonats</td></tr>
+    <tr><td>Zugriffe</td><td><span class="sl-ui"><span>Eindeutige</span></span>, <span class="sl-ui"><span>Zugriffe</span></span>, die Startseite und <span class="sl-ui"><span>Publikum</span></span>, verglichen mit denselben Tagen des Vormonats</td></tr>
     <tr><td>Quellen</td><td><span class="sl-ui"><span>Direkt</span></span>, <span class="sl-ui"><span>Suche</span></span>, <span class="sl-ui"><span>Soziale Netze</span></span>, <span class="sl-ui"><span>KI</span></span> und <span class="sl-ui"><span>Websites</span></span>, einmal pro Sitzung gezählt. Ein Link von einer IP-Adresse statt eines Website-Namens zählt als <span class="sl-ui"><span>Direkt</span></span>.</td></tr>
     <tr><td>Länder, Browser, Systeme, Geräte</td><td>Anteile der Besuche. Die Ländernamen brauchen die PHP-Erweiterung <code>intl</code>. Bots zählen in keinem Land, und bei Browsern und Systemen stehen sie als <span class="sl-ui"><span>Bot</span></span>.</td></tr>
     <tr><td><span class="sl-ui"><span>Aufrufe nach Stunden</span></span></td><td><span class="sl-ui"><span>24 Std.</span></span> für einen Tag nach Stunden, 7 oder 30 Tage nach Tagen</td></tr>
@@ -299,7 +299,7 @@
 <div class="sl-table" data-name="Die Tagestabelle"><table>
   <thead><tr><th>Spalte</th><th>Zählt</th></tr></thead>
   <tbody>
-    <tr><td><span class="sl-ui"><span>Einzigartige</span></span></td><td>Verschiedene IP-Adressen des Tages, Bots eingeschlossen</td></tr>
+    <tr><td><span class="sl-ui"><span>Eindeutige</span></span></td><td>Verschiedene IP-Adressen des Tages, Bots eingeschlossen</td></tr>
     <tr><td><span class="sl-ui"><span>Zugriffe</span></span></td><td>Alle geladenen Seiten</td></tr>
     <tr><td><span class="sl-ui"><span>Home</span></span></td><td>Aufrufe der Startseite</td></tr>
     <tr><td><span class="sl-ui"><span>Referrer</span></span></td><td>Besucher, die über einen Link von einer anderen Website kamen</td></tr>
@@ -315,7 +315,7 @@
 <ul>
   <li><span class="sl-ui"><span>Statistik aktivieren?</span></span> schaltet das Zählen ein und aus. Was bereits gezählt wurde, bleibt auf der Seite.</li>
   <li>Fünf Felder für Bots, eins pro Art. Ein Eintrag pro Zeile: ein Teil des User-Agents, dann <code>=</code> und ein Name, etwa <code>GPTBot=OpenAI GPTBot</code>. Ein Bot erhält die Art des ersten passenden Feldes.</li>
-  <li><span class="sl-ui"><span>Liste der Webseiten von Suchmaschinen</span></span>, <span class="sl-ui"><span>Liste der sozialen Netzwerke</span></span> und <span class="sl-ui"><span>Liste der KI-Dienste</span></span> ordnen die Quellen zu. Ein Eintrag ohne Punkt passt auf einen ganzen Teil der Domain: <code>google</code> erfasst <code>google.fr</code> und <code>google.com.hk</code>. Ein Eintrag mit Punkt passt auf das Ende der Domain.</li>
+  <li><span class="sl-ui"><span>Liste der Websites von Suchmaschinen</span></span>, <span class="sl-ui"><span>Liste der sozialen Netzwerke</span></span> und <span class="sl-ui"><span>Liste der KI-Dienste</span></span> ordnen die Quellen zu. Ein Eintrag ohne Punkt passt auf einen ganzen Teil der Domain: <code>google</code> erfasst <code>google.fr</code> und <code>google.com.hk</code>. Ein Eintrag mit Punkt passt auf das Ende der Domain.</li>
 </ul>
 <p>Ein Update des Systems ergänzt die Bot-Listen um neue Einträge. Die Listen der Websites ändert es nicht.</p>
       </div>
@@ -473,7 +473,7 @@
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=b64a714f">
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=930d8ed8">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

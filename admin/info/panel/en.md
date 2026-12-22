@@ -11,7 +11,7 @@ This page describes what is the same on all screens of the panel. These are the 
 
 The panel consists of sections. They stand in the menu at the left and as cards on the home page, in three groups:
 
-* **Administrator** — the sections of the system itself. These are "Preferences", "Site builder", "Blocks", "Modules", "Categories", "Comments", "Administration", "Users Groups", "Additional fields" and "Security". "Database", "Updates", "Scheduler", "Mail", "Private messages", "Favorites", "Ratings", "Statistics", "Monitoring", "Logs", "File Manager" and "Language editor" belong here too.
+* **Administrator** — the sections of the system itself. These are "Preferences", "Site builder", "Blocks and banners", "Modules", "Categories", "Comments", "Administration", "Users Groups", "Additional fields" and "Security". "Database", "Updates", "Scheduler", "Mail", "Private messages", "Favorites", "Ratings", "Statistics", "Monitoring", "Logs", "File Manager" and "Language editor" belong here too.
 * **Modules** — the modules of the site that have their own section in the panel, such as "Users", "Content" and "Forum".
 * **Content types** — "News", "Files", "Questions and answers" and the types you created. An item opens the list of entries of this type.
 
@@ -22,7 +22,7 @@ The first steps on a new site:
 1. **Preferences** — the name and the address of the site, the language, the theme.
 2. **Modules** — which modules of the site are on and who sees them.
 3. **Content** and **Categories** — the content types and their categories.
-4. **Blocks** and **Site builder** — what stands in the columns and on the pages of the site.
+4. **Blocks and banners** and **Site builder** — what stands in the columns and on the pages of the site.
 5. **Security** — the login to the panel, the blocking of visitors and the robot check.
 
 Each section has its own help. The item **Help** in the menu "…" of the section or the tab "Help" in its header opens it.
@@ -32,13 +32,13 @@ Each section has its own help. The item **Help** in the menu "…" of the sectio
 ## 2. Header and menu
 
 * **The logo** leads to the home page of the panel. The first press of Tab on a page shows the link "Skip to content". It skips the header and the menu.
-* **The header links** of an administrator with full access are "Home", "Blocks", "Modules", "Categories", "Site", "Account" and "Sign out". A module administrator sees a greeting with their name, "Home", "Site", "Account" and "Sign out". "Site" and "Account" open in a new tab.
+* **The header links** of an administrator with full access are "Home", "Blocks and banners", "Modules", "Categories", "Site", "Account" and "Sign out". A module administrator sees a greeting with their name, "Home", "Site", "Account" and "Sign out". "Site" and "Account" open in a new tab.
 * **The menu of sections** at the left marks the section you are in. The field **Find a section** above the menu narrows the list as you type. It searches by the name and by the key of a section, and if nothing is found, the menu answers "No section found." A click on the heading of a menu block folds and unfolds the block. The number on an item is the queue of the section (new users, comments or content entries awaiting review). At zero it is not shown.
 * **The menu "…"** of an item and of a card on the home page opens with a click or with Enter. Its items are icons, and the name of each stands in the hint under the pointer. An administrator with full access sees "Full editing" (the form of the module in the section "Modules"), "Preferences", "Categories", "View on site" and "Help". "Pin to the floating menu" and "Deactivate" or "Activate" stand there too. "Preferences" and "Categories" exist only for a module with settings and with categories, and "View on site" only for an enabled module of the site. A module administrator sees only the pinning. Closed, the menu is one stop of Tab, and its items are reachable only after it opens. Turning a module off from the menu happens at once and reaches the server after 10 seconds. Until then "Undo" in the notice cancels it. A section of the panel that is off leaves the menu and the home page, and it is switched on again in the section "Modules".
 * **The order of sections.** Under the pointer a grip appears in place of the icon of an item: by it a section is dragged up or down within its block, "Administrator", "Modules" or "Content types". The order is saved at once and works for you in this browser: in the menu, in the cards of the home page and in the list **All panel sections** of the floating menu on the site. A click on the grip opens the section, as a click on the icon does. A folded menu has no grip.
 * **The folded menu.** The button "Fold the menu" next to the field **Find a section**, the key `[` or the row "Fold the menu" in Ctrl+K fold the menu into a narrow column of icons. A second press unfolds it. In a folded menu the up and down arrows move over the icons. The state is kept for this browser.
 * **On a phone** the menu is a sliding panel behind the button "Menu". While it is open, the rest of the page is not available, and Escape closes it.
-* **The title of the browser tab** names the section and the open tab, such as "Comments » Moderation » Administrator panel » Site".
+* **The title of the browser tab** names the section and the open tab, such as "Comments - Moderation - Administrator - Site".
 
 ---
 
@@ -88,7 +88,7 @@ The session of an administrator ends if there was no action in the panel for lon
 * An action is any request of the panel, such as a move to another page, a save or an action in a list. The polling of the bell, the cockpit and the window "Observation" does not extend the session, so an open and forgotten tab does not hold it forever. Viewing pages of the site does not extend the session either.
 * Two minutes before the end the window **The session is ending** appears with a countdown. With a limit shorter than four minutes the window appears at half the limit. **Extend the session** starts the limit anew, and **Sign out** ends the session at once. Unsaved changes of a form are lost when the session ends.
 * At zero the page moves to the login form. After the login the panel opens the same section where the session ended, even after a wrong password. The countdown is matched between tabs: an action in one extends the others too.
-* The login form asks for "Nickname" and "Password", and with the robot check on it shows the check too. A wrong name or password gives the answer "Incorrect login! Please try again...". After five failed attempts from one address on one name, or thirty on any names, the form answers "Too many failed attempts. Please try again in 15 minutes."
+* The login form asks for "Nickname" and "Password", and with the robot check on it shows the check too. A wrong name or password gives the answer "Incorrect login! Please try again..." After five failed attempts from one address on one name, or thirty on any names, the form answers "Too many failed attempts. Please try again in 15 minutes."
 
 ---
 
@@ -113,7 +113,7 @@ A check whose scheduler job has never run yet gives a blue bar "awaits its first
 
 "Lull" does not depend on the time of day: it comes when the site is empty. If the statistics module does not count visits, there is no lull.
 
-Below are the cards of two groups: "Administrative and system control panel modules" (only for an administrator with full access) and "User and public site modules". A click on the heading of a group folds and unfolds it. A card holds the name, the key of the module and who sees the module on the site: "All visitors", "Registered users only" or "Administrators only". The lamp on the icon shows whether the module is on, and its hint is "Activated" or "Deactivated". The field **Find a section** above the cards narrows them as you type, and the "…" of a card is the same menu as that of a menu item. The column holds the blocks "Awaiting attention" and "Administration" (the help of the section "Blocks" describes it).
+Below are the cards of two groups: "Administrative and system control panel modules" (only for an administrator with full access) and "User and public site modules". A click on the heading of a group folds and unfolds it. A card holds the name, the key of the module and who sees the module on the site: "All visitors", "Registered users only" or "Administrators only". The lamp on the icon shows whether the module is on, and its hint is "Activated" or "Deactivated". The field **Find a section** above the cards narrows them as you type, and the "…" of a card is the same menu as that of a menu item. The column holds the blocks "Awaiting attention" and "Administration" (the help of the section "Blocks and banners" describes it).
 
 A section of a module whose tables are not installed shows a message in place of its screen. The message says that the tables are not installed and asks to open "Modules" and choose "Install database tables" in the row of the module.
 

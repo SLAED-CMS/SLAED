@@ -1112,12 +1112,12 @@ function getPrivateMessagePane(string|array $stop, string $info, int $typ, array
             $chips .= $tpl->getHtmlFrag('span', ['title' => _PRMOVE, 'is_message_save' => true, 'text' => _PRMOVE]);
         } elseif (!$mine) {
             $chips .= $tpl->getHtmlFrag('span', [
-                'title' => $view['viewed'] ? _PROLD : _PROUTNEW, 'text' => $view['viewed'] ? _READS : _PROUTNEW,
+                'title' => $view['viewed'] ? _PROLD : _PROUTNEW, 'text' => $view['viewed'] ? _PRIVAT_ISREAD : _PROUTNEW,
                 'is_message_out' => !$view['viewed'], 'is_message_read' => $view['viewed'] > 0,
             ]);
         } else {
             $chips .= $tpl->getHtmlFrag('span', [
-                'title' => $view['viewed'] ? _PROLD : _PRNEW, 'text' => $view['viewed'] ? _READS : _PRNEW,
+                'title' => $view['viewed'] ? _PROLD : _PRNEW, 'text' => $view['viewed'] ? _PRIVAT_ISREAD : _PRNEW,
                 'is_message_in' => true,
             ]);
         }

@@ -164,7 +164,7 @@ The type form is split into tabs: **General**, **List**, **Features**, **Submiss
 
 If another administrator saved the type in the meantime, the form writes nothing and names the parts that differ. Then come the same two ways as for the material form (part 3, "Simultaneous editing").
 
-A new type can start from a shipped profile: the selector **Profile** in the header of the section reloads the form with the values of the profile, and the item "No" gives a clean sheet.
+A new type can start from a shipped profile: the selector **Profile** in the header of the section reloads the form with the values of the profile, and the item "None" gives a clean sheet.
 
 **General.** "Name (address of the section)", "Title" up to 100 characters, "Description" up to 1000 characters, **Extension** (`event`, `support`, `sync` or empty) and "Sorting", that is the order of the type in lists. "Extension" changes only for a type that is off and has no materials.
 
@@ -192,7 +192,7 @@ A new type can start from a shipped profile: the selector **Profile** in the hea
 
 The cover of a card is the first image of the role `poster`, and if there is none, the first image of a role with the display `image` or `gallery`. The same cover goes to social networks as the picture of the page.
 
-**Side blocks** and **Centre blocks** are two lists under the mode. They set which block columns show on the pages of the type, that is in the list, in a category and on the page of a material. Side blocks take the values "Left and right", "Left only", "Right only" or "Off". Centre blocks take the values "Top and bottom", "Top only", "Bottom only" or "Off". Each type has its own columns, and a new type gets "Right only" and "Top and bottom". What stands in the columns is set by the section **Blocks**.
+**Side blocks** and **Centre blocks** are two lists under the mode. They set which block columns show on the pages of the type, that is in the list, in a category and on the page of a material. Side blocks take the values "Left and right", "Left only", "Right only" or "Off". Centre blocks take the values "Top and bottom", "Top only", "Bottom only" or "Off". Each type has its own columns, and a new type gets "Right only" and "Top and bottom". What stands in the columns is set by the section **Blocks and banners**.
 
 **Features** — what the materials of the type are allowed:
 
@@ -251,7 +251,7 @@ A type has one role in the mode `link`. It has "External links" on, "Maximum" eq
 
 A member who is not a moderator of the type adds an external link only to a material that goes to review. A material that would be published at once is not saved with such a link.
 
-**Integrations** — the switches "Search", "RSS channels", "Sitemap" and "Blocks". They set whether the materials take part in the search, RSS, the sitemap and the content block. **Page kind for search engines** is `website`, `article` or `news`. It sets how the page of a material is described for search engines and social networks.
+**Integrations** — the switches "Search", "RSS channels", "Sitemap" and "Blocks and banners". They set whether the materials take part in the search, RSS, the sitemap and the content block. **Page kind for search engines** is `website`, `article` or `news`. It sets how the page of a material is described for search engines and social networks.
 
 ---
 

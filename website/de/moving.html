@@ -260,7 +260,7 @@
   </li>
   <li>
     <h3 id="close-the-old-site"><span>Die alte Website schließen</span><a class="sl-anchor" href="#close-the-old-site" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
-    <p>Schalten Sie <span class="sl-ui"><span>Website für Wartungsarbeiten schließen?</span></span> in <span class="sl-ui"><span>Einstellungen</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-right"></use></svg><span>Generelle</span></span> ein. So schreibt niemand auf die Website, während Sie sie kopieren. Die Einstellung zieht mit den Dateien um, deshalb bleibt die neue Website geschlossen, bis Sie sie öffnen.</p>
+    <p>Schalten Sie <span class="sl-ui"><span>Website für Wartungsarbeiten schließen?</span></span> in <span class="sl-ui"><span>Einstellungen</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-right"></use></svg><span>Allgemein</span></span> ein. So schreibt niemand auf die Website, während Sie sie kopieren. Die Einstellung zieht mit den Dateien um, deshalb bleibt die neue Website geschlossen, bis Sie sie öffnen.</p>
   </li>
   <li>
     <h3 id="copy-the-database"><span>Die Datenbank kopieren</span><a class="sl-anchor" href="#copy-the-database" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
@@ -304,12 +304,12 @@ mysql --default-character-set=utf8mb4 -u USER -p DATABASE &lt; site.sql</code></
 </ul>
 
 <h2 id="domain"><span>Die Domain wechseln</span><a class="sl-anchor" href="#domain" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
-<p>Die Website kennt ihre Adresse aus dem Feld <span class="sl-ui"><span>URL der Seite</span></span> in <span class="sl-ui"><span>Einstellungen</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-right"></use></svg><span>Generelle</span></span>. In den Dateien ist es die Zeile <code>homeurl</code> von <code>config/global.php</code>. Die Adresse steht in E-Mails, in der Sitemap und in kanonischen Links, und sie entscheidet, welche Cookies ein Browser behält.</p>
+<p>Die Website kennt ihre Adresse aus dem Feld <span class="sl-ui"><span>URL der Website</span></span> in <span class="sl-ui"><span>Einstellungen</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-right"></use></svg><span>Allgemein</span></span>. In den Dateien ist es die Zeile <code>homeurl</code> von <code>config/global.php</code>. Die Adresse steht in E-Mails, in der Sitemap und in kanonischen Links, und sie entscheidet, welche Cookies ein Browser behält.</p>
 <p>Solange die alte Domain die Website noch öffnet, ändern Sie das Feld im Panel und speichern. Öffnen Sie dann die Website unter der neuen Domain und melden Sie sich erneut an.</p>
 <p>Öffnet nur noch die neue Domain die Website, ändern Sie die Zeile auf dem Server:</p>
 <div class="sl-code"><div class="sl-code-bar"><span>php</span><button class="sl-copy" type="button" data-done="Kopiert"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-clipboard"></use></svg><span>Kopieren</span></button></div><pre tabindex="0"><code>&#039;homeurl&#039; =&gt; &#039;https://new.example.com&#039;,</code></pre></div>
 <p>Schreiben Sie die Adresse mit Schema und ohne Schrägstrich am Ende. Löschen Sie dann <code>config/local.php</code>.</p>
-<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">Lassen Sie die alte Adresse nicht stehen</p><p>Mitglieder können nicht angemeldet bleiben, weil ein Browser das Cookie einer anderen Domain ablehnt. Steht <code>https</code> in der Adresse und wird die Website über <code>http</code> geöffnet, vergisst auch das Panel Sie. Ist <span class="sl-ui"><span>Einheitliche Domain (www auf Haupt umleiten)?</span></span> eingeschaltet, schickt die Website alle auf die alte Domain.</p></div></div>
+<div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">Lassen Sie die alte Adresse nicht stehen</p><p>Mitglieder können nicht angemeldet bleiben, weil ein Browser das Cookie einer anderen Domain ablehnt. Steht <code>https</code> in der Adresse und wird die Website über <code>http</code> geöffnet, vergisst auch das Panel Sie. Ist <span class="sl-ui"><span>Einheitliche Domain (www auf die Hauptdomain umleiten)?</span></span> eingeschaltet, schickt die Website alle auf die alte Domain.</p></div></div>
 <h3 id="texts-that-keep-the-old-address"><span>Texte, die die alte Adresse behalten</span><a class="sl-anchor" href="#texts-that-keep-the-old-address" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <div class="sl-table" data-name="Texte, die die alte Adresse behalten"><table>
   <thead><tr><th>Wo</th><th>Was zu ändern ist</th></tr></thead>
@@ -323,7 +323,7 @@ mysql --default-character-set=utf8mb4 -u USER -p DATABASE &lt; site.sql</code></
   </tbody>
 </table></div>
 <h3 id="keep-the-old-domain-alive"><span>Die alte Domain weiter betreiben</span><a class="sl-anchor" href="#keep-the-old-domain-alive" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
-<p>Lassen Sie die alte Domain dieselbe Website öffnen und schalten Sie <span class="sl-ui"><span>Einheitliche Domain (www auf Haupt umleiten)?</span></span> in <span class="sl-ui"><span>Einstellungen</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-right"></use></svg><span>SEO</span></span> ein. Dann beantwortet die Website jede alte Adresse mit einer Weiterleitung 301 auf dieselbe Seite der neuen Domain. Suchmaschinen und Lesezeichen folgen ihr.</p>
+<p>Lassen Sie die alte Domain dieselbe Website öffnen und schalten Sie <span class="sl-ui"><span>Einheitliche Domain (www auf die Hauptdomain umleiten)?</span></span> in <span class="sl-ui"><span>Einstellungen</span><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-chevron-right"></use></svg><span>SEO</span></span> ein. Dann beantwortet die Website jede alte Adresse mit einer Weiterleitung 301 auf dieselbe Seite der neuen Domain. Suchmaschinen und Lesezeichen folgen ihr.</p>
 
 <h2 id="make-a-test-copy"><span>Eine Testkopie anlegen</span><a class="sl-anchor" href="#make-a-test-copy" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>Eine Kopie ist der sichere Ort, um ein Update, ein Theme oder ein Modul auszuprobieren. Geben Sie ihr eine eigene Adresse, einen eigenen Ordner und eine eigene Datenbank. Kopieren Sie die Website wie oben und ändern Sie <code>config/db.php</code> und <code>homeurl</code>.</p>
@@ -502,7 +502,7 @@ mysql --default-character-set=utf8mb4 -u USER -p DATABASE &lt; site.sql</code></
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=b64a714f">
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=930d8ed8">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

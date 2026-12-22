@@ -251,7 +251,7 @@
       </nav>
       <div class="sl-prose">
 <h2 id="how-the-section-works"><span>So funktioniert der Bereich</span><a class="sl-anchor" href="#how-the-section-works" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
-<p>Die Einstellungen verteilen sich auf Reiter: <span class="sl-ui"><span>Generelle</span></span>, <span class="sl-ui"><span>SEO</span></span>, <span class="sl-ui"><span>Lokalisierung</span></span>, <span class="sl-ui"><span>Zensur</span></span> und <span class="sl-ui"><span>Optimierung</span></span>. Eine einzige Schaltfläche <span class="sl-ui"><span>Speichern</span></span> unten speichert alle. <span class="sl-ui"><span>Ersetzungen</span></span> ist eine eigene Seite mit eigenem Formular.</p>
+<p>Die Einstellungen verteilen sich auf Reiter: <span class="sl-ui"><span>Allgemein</span></span>, <span class="sl-ui"><span>SEO</span></span>, <span class="sl-ui"><span>Lokalisierung</span></span>, <span class="sl-ui"><span>Zensur</span></span> und <span class="sl-ui"><span>Optimierung</span></span>. Eine einzige Schaltfläche <span class="sl-ui"><span>Speichern</span></span> unten speichert alle. <span class="sl-ui"><span>Ersetzungen</span></span> ist eine eigene Seite mit eigenem Formular.</p>
 <ul>
   <li><b>Eine Einstellung finden.</b> Das Feld <span class="sl-ui"><span>Einstellung finden</span></span> in der Kopfzeile durchsucht die Namen aller Felder. Ein Treffer öffnet seinen Reiter und setzt den Cursor in das Feld. Die Taste <kbd>/</kbd> springt in das Suchfeld.</li>
   <li><b>Prüfungen.</b> Ein falscher Wert verhindert das Speichern. Eine Übersicht oben verlinkt jedes falsche Feld, auch auf anderen Reitern. Ein Punkt markiert einen Reiter mit Änderungen.</li>
@@ -264,8 +264,8 @@
 <div class="sl-table" data-name="Website"><table>
   <thead><tr><th>Feld</th><th>Was es festlegt</th></tr></thead>
   <tbody>
-    <tr><td><span class="sl-ui"><span>Name der Webseite</span></span></td><td>Der Name der Website. Pflichtfeld, bis zu 255 Zeichen.</td></tr>
-    <tr><td><span class="sl-ui"><span>URL der Seite</span></span></td><td>Die vollständige Adresse mit Schema, etwa <code>https://example.com</code>. Lesen Sie vor einer Änderung <a href="/moving.html#domain">Domain wechseln</a>.</td></tr>
+    <tr><td><span class="sl-ui"><span>Name der Website</span></span></td><td>Der Name der Website. Pflichtfeld, bis zu 255 Zeichen.</td></tr>
+    <tr><td><span class="sl-ui"><span>URL der Website</span></span></td><td>Die vollständige Adresse mit Schema, etwa <code>https://example.com</code>. Lesen Sie vor einer Änderung <a href="/moving.html#domain">Domain wechseln</a>.</td></tr>
     <tr><td><span class="sl-ui"><span>Beschreibung</span></span></td><td>Eine kurze Zeile über die Website. Pflichtfeld. Der Titel der Startseite zeigt sie, wenn sie höchstens 60 Zeichen lang ist. Auch der RSS-Feed zeigt sie.</td></tr>
     <tr><td><span class="sl-ui"><span>E-Mail des Administrators</span></span></td><td>Der Absender der E-Mails der Website. Sicherheitshinweise gehen an diese Adresse.</td></tr>
     <tr><td><span class="sl-ui"><span>Modul auf der Hauptseite</span></span></td><td>Was die Startseite zeigt. Sind mehrere markiert, zeigt sie zufällig eines davon, das dem Besucher offensteht.</td></tr>
@@ -275,10 +275,10 @@
 </table></div>
 <h3 id="appearance"><span>Erscheinungsbild</span><a class="sl-anchor" href="#appearance" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <ul>
-  <li><span class="sl-ui"><span>Seiten Design</span></span> ist das Theme der Website aus dem Ordner <code>public/templates/</code>.</li>
+  <li><span class="sl-ui"><span>Theme</span></span> ist das Theme der Website aus dem Ordner <code>public/templates/</code>.</li>
   <li>Das Logo der Website ist eine Datei aus dem Ordner <code>images/logos/</code> des Themes.</li>
   <li><span class="sl-ui"><span>Benutzer-Editor</span></span> ist der Texteditor für Besucher und Benutzer. Jeder Administrator wählt einen eigenen Editor. <a href="#editors">Editoren</a></li>
-  <li><span class="sl-ui"><span>Syntax Code Hervorhebung</span></span> legt fest, wie Codeblöcke in Texten eingefärbt werden.</li>
+  <li><span class="sl-ui"><span>Syntaxhervorhebung für Code</span></span> legt fest, wie Codeblöcke in Texten eingefärbt werden.</li>
 </ul>
 <h3 id="sessions-and-cookies"><span>Sitzungen und Cookies</span><a class="sl-anchor" href="#sessions-and-cookies" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <p>Hier stehen die Namen der Cookies für Benutzer und der Sitzungen für Administratoren. Dazu kommen die Lebensdauer des Anmelde-Cookies in Tagen und die Zeit, in der ein Besucher als online gilt. Ist <span class="sl-ui"><span>Sitzungen der Besucher aktivieren?</span></span> eingeschaltet, zählt der Benutzerblock die Besucher online.</p>
@@ -322,14 +322,14 @@
 <h3 id="redirects"><span>Weiterleitungen</span><a class="sl-anchor" href="#redirects" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <ul>
   <li><span class="sl-ui"><span>Immer HTTPS verwenden (von http umleiten)?</span></span> leitet jede Anfrage über <code>http</code> auf <code>https</code> um. Die Option versteht den Header <code>X-Forwarded-Proto</code> eines Proxys.</li>
-  <li><span class="sl-ui"><span>Einheitliche Domain (www auf Haupt umleiten)?</span></span> leitet jeden anderen Host auf den Host aus <span class="sl-ui"><span>URL der Seite</span></span> um, zum Beispiel <code>www.example.com</code> auf <code>example.com</code>.</li>
+  <li><span class="sl-ui"><span>Einheitliche Domain (www auf die Hauptdomain umleiten)?</span></span> leitet jeden anderen Host auf den Host aus <span class="sl-ui"><span>URL der Website</span></span> um, zum Beispiel <code>www.example.com</code> auf <code>example.com</code>.</li>
 </ul>
 <p>Beide Weiterleitungen erledigt die Website selbst. Sie brauchen keine Regeln in <code>.htaccess</code> oder nginx. Nach der Installation sind beide ausgeschaltet.</p>
 <div class="sl-note" data-kind="danger"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-octagon"></use></svg><div class="sl-note-body"><p class="sl-note-title">HTTPS erst einschalten, wenn es funktioniert</p><p>Ohne funktionierendes Zertifikat öffnen sich Website und Panel nicht mehr. Jede Anfrage geht dann an <code>https</code>.</p></div></div>
 <h3 id="markup"><span>Auszeichnung</span><a class="sl-anchor" href="#markup" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <ul>
   <li><span class="sl-ui"><span>Open Graph aktivieren?</span></span> ergänzt die Tags für Vorschaukarten in sozialen Netzwerken: Name der Website, Sprache, Titel, Beschreibung, Bild, Typ und Adresse.</li>
-  <li><span class="sl-ui"><span>Open Graph Vorlage</span></span> ergänzt eigene Tags <code>&lt;meta property="og:…"&gt;</code> oder ersetzt Standard-Tags.</li>
+  <li><span class="sl-ui"><span>Open-Graph-Vorlage</span></span> ergänzt eigene Tags <code>&lt;meta property="og:…"&gt;</code> oder ersetzt Standard-Tags.</li>
   <li><span class="sl-ui"><span>Schema.org aktivieren?</span></span> ergänzt strukturierte Daten für Suchmaschinen: die Seite, auf der Startseite die Website und den Pfad zur Seite.</li>
   <li>Das Schema.org-Template ergänzt eigene Objekte in Blöcken <code>&lt;script type="application/ld+json"&gt;</code>.</li>
 </ul>
@@ -384,7 +384,7 @@
 <p>Öffnen Sie den Reiter <span class="sl-ui"><span>Wiederherstellung</span></span> und klicken Sie auf <span class="sl-ui"><span>Konfiguration wiederherstellen</span></span>. Die Website setzt die Dateien entweder auf den Stand vor dem Vorgang zurück oder schließt ihn ab. Kann sie das nicht entscheiden, nennt der Reiter den Grund. Prüfen Sie dann die Dateien in <code>storage/backup/config</code> von Hand.</p>
 
 <h2 id="editors"><span>Inhaltseditoren</span><a class="sl-anchor" href="#editors" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
-<p>Den Editor der Benutzer legen Sie unter <span class="sl-ui"><span>Generelle</span></span> fest. Jeder Administrator wählt einen Editor in seinem Profil unter <span class="sl-ui"><span>Administration</span></span> oder in den <span class="sl-ui"><span>Optionen</span></span> des Panels. Die Wahl gilt in jedem Modul. Nach der Installation schreiben Benutzer in TOAST UI und Administratoren in Plain Plus.</p>
+<p>Den Editor der Benutzer legen Sie unter <span class="sl-ui"><span>Allgemein</span></span> fest. Jeder Administrator wählt einen Editor in seinem Profil unter <span class="sl-ui"><span>Administration</span></span> oder in den <span class="sl-ui"><span>Optionen</span></span> des Panels. Die Wahl gilt in jedem Modul. Nach der Installation schreiben Benutzer in TOAST UI und Administratoren in Plain Plus.</p>
 <div class="sl-table" data-name="Inhaltseditoren"><table>
   <thead><tr><th>Editor</th><th>Wer</th><th>Speichert</th></tr></thead>
   <tbody>
@@ -551,7 +551,7 @@
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=b64a714f">
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=930d8ed8">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

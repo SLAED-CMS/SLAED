@@ -3,7 +3,7 @@
 The section **Site builder** builds the pages of the site without editing templates and code. It edits the sections of pages, two menus, the parts of the theme around the content (the logo, the contacts, the footer) and the blocks at the edges. The screen takes the whole window. The structure stands at the left, the page of the site itself is in the middle, and the settings of the chosen part stand at the right. The section opens from the panel menu *Administrator* or with the button **Site builder** of the floating menu in the panel and on the site. Only an administrator with full access opens it.
 
 > [!IMPORTANT]
-> Every change goes into the **draft** at once, the file `storage/layout/draft.json`. The site keeps showing the published layout `config/layout.php` and the rows of the section *Blocks* until the draft is published. The draft survives leaving the panel and does not leave with an update package.
+> Every change goes into the **draft** at once, the file `storage/layout/draft.json`. The site keeps showing the published layout `config/layout.php` and the rows of the section *Blocks and banners* until the draft is published. The draft survives leaving the panel and does not leave with an update package.
 
 > [!TIP]
 > Start with a ready page: **New page** at the bottom of the settings, when nothing is chosen, opens the window of ready pages: "Landing page", "About us", "Contacts" and others. The sections of the set are then edited, moved and deleted like any others. While the site stands on the shipped layout, that is until the first publication, this button is called **Pick a ready page**.
@@ -142,7 +142,7 @@ Three sections show what the site keeps itself, and their content is not edited 
 |---|---|
 | Latest materials | The latest entries of the chosen types, the same the block `node.php` shows. The field **Types** without ticks takes all types whose settings give them to blocks. The field **Which** chooses new ones or those marked for the home page, and the field **How many** from 2 to 8. The tab **Look** chooses cards or rows, the date and the link "All" to the section of the type |
 | Material | One entry by number: an article, a page or a document. The field **Material** searches published entries by title or number and shows up to 20 found, new ones first. **Show** chooses the whole text or the intro with the link "Read more". With an empty title the section takes the title of the entry |
-| Site block | A block from *Blocks* by number, as the tag `[block=N]`. Free blocks stand first in the list, because they show only this way. An ordinary block can be placed too, but it also stays in its zone. System blocks and blocks added in the draft are not in the list: a new block appears in it after the publication |
+| Site block | A block from *Blocks and banners* by number, as the tag `[block=N]`. Free blocks stand first in the list, because they show only this way. An ordinary block can be placed too, but it also stays in its zone. System blocks and blocks added in the draft are not in the list: a new block appears in it after the publication |
 
 The text of an entry, its search, comments and translations stay with the entry and are edited in its section of the panel. The layout keeps only the number. The visitor cannot read an entry that is unpublished, deleted or closed to them. Such an entry does not show on the site, as with a block that is off. The section then disappears together with its frame.
 
@@ -200,7 +200,7 @@ The settings of a menu item are **Title**, **Leads to**, **Who sees it**, **Icon
 
 **Add item** puts the item "New item" at the end of the menu. The chip above the list says how many levels the menu has: "One level" or "Two levels". Items can be nested only in a menu with two levels, and in the theme aurora that is the "Main menu". The first item and an item with nested items of its own cannot be nested. An item is dragged only among its neighbours. A nested item stays inside its item.
 
-The theme itself describes its parts. In the theme aurora these are the logo and tagline, the version badge, the links of the top bar, the band above the footer, the contacts, the footer marks and the side tabs. Colors, fonts and spacing are tokens of the theme, and they do not change here. A footer mark of the theme aurora is a **Theme mark** or an uploaded **Image**. A **Theme mark** is one of the technology logos the theme carries itself. It is grey, and in its brand color on hover. The field **Caption** sets the alternative text of the picture and the hint. The field **Address** sets where the mark leads. Without an address the mark stays a picture. The part **Logo and tagline** edits the site name and the logo, the same settings as in *Preferences*. The field **Footer logo** picks a picture from the logos of the theme apart from the header. With the value "No" the footer keeps only the tagline. The lists of parts are limited. The top bar holds 10 links, the footer 6 marks, and the side 2 tabs.
+The theme itself describes its parts. In the theme aurora these are the logo and tagline, the version badge, the links of the top bar, the band above the footer, the contacts, the footer marks and the side tabs. Colors, fonts and spacing are tokens of the theme, and they do not change here. A footer mark of the theme aurora is a **Theme mark** or an uploaded **Image**. A **Theme mark** is one of the technology logos the theme carries itself. It is grey, and in its brand color on hover. The field **Caption** sets the alternative text of the picture and the hint. The field **Address** sets where the mark leads. Without an address the mark stays a picture. The part **Logo and tagline** edits the site name and the logo, the same settings as in *Preferences*. The field **Footer logo** picks a picture from the logos of the theme apart from the header. With the value "None" the footer keeps only the tagline. The lists of parts are limited. The top bar holds 10 links, the footer 6 marks, and the side 2 tabs.
 
 > [!TIP]
 > The values of the parts of the theme are kept by keys, so a change of the theme does not lose them: another theme shows the parts it describes.
@@ -209,7 +209,7 @@ The theme itself describes its parts. In the theme aurora these are the logo and
 
 ## 6. Blocks
 
-A block in the builder is a row of *Blocks* with the fields of its screen. These are the title, the kind (file, HTML or RSS) and its field, the position and "Display the block in modules". The other fields are the switch, the running time and the action after it, the language and "Who can see this?". Changes, new and deleted blocks wait for the publication together with the draft. A system block (administration, user block) does not change its kind and cannot be deleted, only switched off. The settings of the feed `node.php` and everything else that is not here are edited in *Blocks*, with the link at the bottom of the settings of the block.
+A block in the builder is a row of *Blocks and banners* with the fields of its screen. These are the title, the kind (file, HTML or RSS) and its field, the position and "Display the block in modules". The other fields are the switch, the running time and the action after it, the language and "Who can see this?" Changes, new and deleted blocks wait for the publication together with the draft. A system block (administration, user block) does not change its kind and cannot be deleted, only switched off. The settings of the feed `node.php` and everything else that is not here are edited in *Blocks and banners*, with the link at the bottom of the settings of the block.
 
 **Add block** starts the block "New block" of the kind HTML. It lands last in the zone "Right", switched off and marked "In all modules". Fill in **Content** and switch the block on. The title of a block holds 60 characters. **Duration, in days** takes a number from 0 to 3650, and 0 means no limit. The menu "…" of the row of a block switches it on, off and deletes it. A new block has no link **Open in "Blocks and banners"** until the publication.
 
@@ -217,7 +217,7 @@ A block in the builder is a row of *Blocks* with the fields of its screen. These
 
 ## 7. Publication and history
 
-The button **Publish** opens the window **Before publishing**, and it moves the draft to the site in one action: the layout `config/layout.php`, the addresses of the pages and the rows of *Blocks*. Either everything is written or nothing. The button is inactive while the draft matches the site.
+The button **Publish** opens the window **Before publishing**, and it moves the draft to the site in one action: the layout `config/layout.php`, the addresses of the pages and the rows of *Blocks and banners*. Either everything is written or nothing. The button is inactive while the draft matches the site.
 
 The window has two lists, and each row leads to its place:
 
@@ -253,8 +253,8 @@ After the publication the draft matches the site, and the steps back start anew.
 
 | Publication stopped | Why |
 |---|---|
-| A block was changed in the section *Blocks* | The row of the block was changed or deleted there after the draft touched it. The site stays as it was. Check the block and publish again |
-| A block was not saved | A block is written by the same rules as in *Blocks*. Without a title, without content, with a text larger than the field or with a feed that cannot be read at a new address, it is not saved. A notice names the block and the cause, and the site stays as it was |
+| A block was changed in the section *Blocks and banners* | The row of the block was changed or deleted there after the draft touched it. The site stays as it was. Check the block and publish again |
+| A block was not saved | A block is written by the same rules as in *Blocks and banners*. Without a title, without content, with a text larger than the field or with a feed that cannot be read at a new address, it is not saved. A notice names the block and the cause, and the site stays as it was |
 | The site changed after the screen was opened | Someone else wrote the layout of the site. A notice names who and when, and the next publication replaces the site with the draft |
 | The address of a page was not written | The site did not take the address: all variants with a number are taken, or the write into the database failed. The site stays as it was |
 | The publication was not written | The write failed for another reason. The site stays as it was, and the site log names the cause |
@@ -309,5 +309,5 @@ The builder has no settings of its own, and the tab **Links** leads to where the
 | *File Manager* | Pictures and files of sections, the row `layout` and the folder `uploads/layout/`. Only administrators upload |
 | *Editor* | The row opens the section *Administration*. The field *Editor* of the profile sets the editor of Markdown texts. The window *Options* changes the same |
 | *Preferences* | The site name and the logo |
-| *Blocks* | The content of blocks |
+| *Blocks and banners* | The content of blocks |
 | *Modules* | The block columns on the pages of modules |

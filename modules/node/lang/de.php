@@ -49,6 +49,7 @@ define('_NODE_SSAVED','Der Status der Anfrage wurde gespeichert.');
 define('_NODE_STARTS','Beginn');
 define('_NODE_STATE','Status');
 define('_NODE_SUBCAT','Zusätzlich');
+define('_NODE_TOC','Inhalt');
 define('_NODE_UPDATED','Aktualisierte');
 define('_NODE_VACCORD','Akkordeon');
 define('_NODE_VCARDS','Karten');

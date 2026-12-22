@@ -49,6 +49,7 @@ define('_NODE_SSAVED','The state of the request has been saved.');
 define('_NODE_STARTS','Start');
 define('_NODE_STATE','State');
 define('_NODE_SUBCAT','Additional');
+define('_NODE_TOC','Contents');
 define('_NODE_UPDATED','Updated');
 define('_NODE_VACCORD','Accordion');
 define('_NODE_VCARDS','Cards');

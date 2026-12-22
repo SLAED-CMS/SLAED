@@ -61,7 +61,7 @@ The window "Topics and lists":
 | **Maximum number of characters in a word** | An anti-spam filter. Messages with words longer than the limit are refused with the answer "You have entered a word that is too long!", quick editing included. Zero removes the limit |
 | **Entries per page of the site** | How many messages a topic page shows. An empty field takes the number from "Preferences" (the window "Lists and live blocks"), and it shows in the field in gray |
 | **Page numbers in the pager of the site** | How many page numbers the pagers of topics and messages show. An empty field also takes the common number |
-| **Forum used as the trash** | Deleted topics are not deleted forever but moved to the forum named. The value "No" leaves the forum without a basket, and a deletion is final |
+| **Forum used as the trash** | Deleted topics are not deleted forever but moved to the forum named. The value "None" leaves the forum without a basket, and a deletion is final |
 | **Sorting** | The order of messages in a topic. "Ascending" puts old messages on top, "Descending" new ones |
 
 The window "Posting":
@@ -163,11 +163,11 @@ Forum moderators are appointed in three steps:
 
 ## 6. The topic page
 
-* **The menu of the author of a message.** The item "Reply quoting this message" opens the reply form with a quote. The item "Reply privately" puts the name of the author into the quick reply form and is visible when that form is on. The other items are set by the window "User buttons".
+* **The menu of the author of a message.** The item "Reply quoting this message" opens the reply form with a quote. The item "Reply to the author" puts the name of the author into the quick reply form and is visible when that form is on. The other items are set by the window "User buttons".
 * **The quick reply form.** It stands under the messages for those who may reply in the topic. A guest gives "Your name" in it.
 * **Rating.** A topic is rated at its first message.
 * **The IP of the author.** Only a moderator sees it at a message.
-* **Refusals of the form.** "The title/name field is left empty!", "The text field is left empty!", "You have entered a word that is too long!" and "You have not entered your name!". A new topic or reply before the pause is over is refused with "The minimum interval between messages is … seconds.". The form stays open with the typed text.
+* **Refusals of the form.** "The title/name field is left empty!", "The text field is left empty!", "You have entered a word that is too long!" and "You have not entered your name!" A new topic or reply before the pause is over is refused with "The minimum interval between messages is … seconds." The form stays open with the typed text.
 
 ---
 

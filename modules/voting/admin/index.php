@@ -34,7 +34,7 @@ function getVotingModuleSelect(string $modul = ''): string {
     global $tpl;
     $opts = [[
         'value_attr' => '',
-        'label_text' => _NO,
+        'label_text' => _NONE,
         'is_selected' => $modul === '',
     ]];
     foreach (getVotingModList($modul) as $val) {

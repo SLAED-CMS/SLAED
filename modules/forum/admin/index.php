@@ -55,7 +55,7 @@ function forum(): void {
     $rows = [];
     $query = $db->getSqlQuery('SELECT id, title, intro, status, topics, posts FROM '.PREFIX_DB.'_categories WHERE modul = \'forum\' ORDER BY ordern');
     while ([$id, $title, $intro, $state, $topics, $posts] = $db->getSqlRow($query)) {
-        $rows[] = ['name' => (string)$title, 'details' => [['label' => _DESCRIPTION, 'value' => $intro ?: _NO]], 'cells' => [
+        $rows[] = ['name' => (string)$title, 'details' => [['label' => _DESCRIPTION, 'value' => $intro ?: _NONE]], 'cells' => [
             ['is_col_id' => true, 'has_content_text' => true, 'content_text' => (string)$id],
             ['is_col_title' => true, 'is_truncate' => true, 'title_text' => (string)$title, 'has_content_text' => true, 'content_text' => (string)$title],
             ['is_col_count' => true, 'has_content_text' => true, 'content_text' => (string)$topics],
@@ -97,7 +97,7 @@ function config(): void {
     $anonopts =
         [['value_attr' => '0', 'label_text' => _APOSTMOD, 'is_selected' => ($conf['forum']['anonpost'] ?? null) == '0'],
         ['value_attr' => '1', 'label_text' => _APOSTNOMOD, 'is_selected' => ($conf['forum']['anonpost'] ?? null) == '1']];
-    $recycleopts = [['value_attr' => '0', 'label_text' => _NO, 'is_selected' => !($conf['forum']['recycle'] ?? 0)]];
+    $recycleopts = [['value_attr' => '0', 'label_text' => _NONE, 'is_selected' => !($conf['forum']['recycle'] ?? 0)]];
     $catres = $db->getSqlQuery('SELECT id, title FROM '.PREFIX_DB.'_categories WHERE modul = \'forum\' ORDER BY ordern ASC');
     while ([$catid, $cattitle] = $db->getSqlRow($catres)) {
         $recycleopts[] = [

@@ -61,7 +61,7 @@ A scale shows what share of the InnoDB buffer the database takes. It is yellow w
 
 ### Security and storage
 
-* **Security** — everything for the last 24 hours, as the header of the window says. These are the failed logins to the panel, the latest event of the logs (time, level and message, without the raw log line), database errors and the number of entries in the error logs. When there are neither events nor database errors in 24 hours, these rows hold "No". Answers of the site with a code below 500 (404, 403 and others) do not count here. They are misses of visitors and bots, not failures. They show in the section "Logs", in `error_site.log`.
+* **Security** — everything for the last 24 hours, as the header of the window says. These are the failed logins to the panel, the latest event of the logs (time, level and message, without the raw log line), database errors and the number of entries in the error logs. When there are neither events nor database errors in 24 hours, these rows hold "None". Answers of the site with a code below 500 (404, 403 and others) do not count here. They are misses of visitors and bots, not failures. They show in the section "Logs", in `error_site.log`.
 * **Storage** — the size of the folders of uploads, backups, logs and cache, and the date of the last backup in the header of the window. The size of the uploads is counted anew once an hour together with the server snapshot: walking a large tree of files takes too long for every opening of the page.
 
 > [!IMPORTANT]
@@ -71,7 +71,7 @@ A scale shows what share of the InnoDB buffer the database takes. It is yellow w
 
 * **Disk** — the scale "Used and reserved", the free space, the read and write speed (where the system reports it) and the state. The state shows "Normal", or "Low on space" if less than 10% is free. The partition that holds the site is measured. Free is the space available to the site. Linux file systems keep part of a partition (usually 5%) in reserve for root, and PHP does not tell this reserve from used space. So the share here and in the ring "Disk" is larger than "Used" of the command `df`, by about the size of the reserve.
 * **Limits** — the memory limit, the script memory, the execution time, the sizes of POST and of a file, the permission to upload, the number of files and input fields at once.
-* **Site** — the scale shows the file size as a share of the POST limit. A full scale is no alarm here: a file may simply take the whole request. It turns yellow when the file limit is larger than the POST limit, because the server will not take a large file anyway. Below are the state of the site, the statistics, the newsletter and the cache, and under them the rows "News" and "File catalogue" with the number of entries. "Newsletter" is on when its job is on in the "Scheduler".
+* **Site** — the scale shows the file size as a share of the POST limit. A full scale is no alarm here: a file may simply take the whole request. It turns yellow when the file limit is larger than the POST limit, because the server will not take a large file anyway. Below are the state of the site, the statistics, the newsletter and the cache, and under them the rows "News" and "Files" with the number of entries. "Newsletter" is on when its job is on in the "Scheduler".
 
 ### PHP extensions
 

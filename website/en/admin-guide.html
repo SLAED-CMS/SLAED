@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=6b4a7d23" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Admin panel basics","image":"https://slaed.info/assets/img/social-panel.jpg","description":"How the admin panel of SLAED CMS works: the menu and Quick jump, the home page with the system state, lists with undo, the floating menu and the keyboard.","url":"https://slaed.info/admin-guide.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"dateModified":"2026-12-21","datePublished":"2026-12-10","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Admin panel basics","image":"https://slaed.info/assets/img/social-panel.jpg","description":"How the admin panel of SLAED CMS works: the menu and Quick jump, the home page with the system state, lists with undo, the floating menu and the keyboard.","url":"https://slaed.info/admin-guide.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"SLAED CMS Documentation","url":"https://slaed.info/"},"dateModified":"2026-12-22","datePublished":"2026-12-10","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.info/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://slaed.info/"},{"@type":"ListItem","position":2,"name":"Admin panel","item":"https://slaed.info/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Panel basics"}]}</script>
 </head>
 <body>
@@ -201,7 +201,7 @@
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Admin panel</span></li>
           <li><span class="sl-pill">6 min read</span></li>
-          <li><span class="sl-pill">Updated 21 Dec 2026</span></li>
+          <li><span class="sl-pill">Updated 22 Dec 2026</span></li>
         </ul>
       </header>
       <nav class="sl-toc" aria-label="On this page" data-parts="10">
@@ -242,7 +242,7 @@
       </nav>
       <div class="sl-prose">
 <h2 id="the-header-and-the-menu"><span>The header and the menu</span><a class="sl-anchor" href="#the-header-and-the-menu" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
-<p>The logo in the header leads to the home page of the panel. Every administrator sees the links <span class="sl-ui"><span>Home</span></span>, <span class="sl-ui"><span>Site</span></span>, <span class="sl-ui"><span>Account</span></span> and <span class="sl-ui"><span>Sign out</span></span>. An administrator with full access also sees <span class="sl-ui"><span>Blocks</span></span>, <span class="sl-ui"><span>Modules</span></span> and <span class="sl-ui"><span>Categories</span></span>.</p>
+<p>The logo in the header leads to the home page of the panel. Every administrator sees the links <span class="sl-ui"><span>Home</span></span>, <span class="sl-ui"><span>Site</span></span>, <span class="sl-ui"><span>Account</span></span> and <span class="sl-ui"><span>Sign out</span></span>. An administrator with full access also sees <span class="sl-ui"><span>Blocks and banners</span></span>, <span class="sl-ui"><span>Modules</span></span> and <span class="sl-ui"><span>Categories</span></span>.</p>
 <p>Inside a section, the menu on the left lists every section you may open. On the home page the same sections are cards. Both have three groups:</p>
 <ul>
   <li><span class="sl-ui"><span>Administrator</span></span> holds the system sections. Only an administrator with full access sees it.</li>
@@ -266,7 +266,7 @@
 
 <h2 id="quick-jump"><span>Quick jump</span><a class="sl-anchor" href="#quick-jump" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p><kbd>Ctrl</kbd> + <kbd>K</kbd>, or <kbd>Cmd</kbd> + <kbd>K</kbd> on a Mac, opens the <span class="sl-ui"><span>Quick jump</span></span> on any screen. Type a part of a name or a few of its letters in their order, choose with the arrows and press <kbd>Enter</kbd>.</p>
-<figure class="sl-shot"><a class="sl-day" href="/assets/img/shots/quick-jump.webp?v=59545848"><img src="/assets/img/shots/quick-jump.webp?v=59545848" width="780" height="366" alt="The window Quick jump with the letters mon typed. It lists the action Motion and the sections Administration, Monitoring and Documentation" loading="lazy"></a><a class="sl-night" href="/assets/img/shots/quick-jump-night.webp?v=d397bd27"><img src="/assets/img/shots/quick-jump-night.webp?v=d397bd27" width="780" height="366" alt="The window Quick jump with the letters mon typed. It lists the action Motion and the sections Administration, Monitoring and Documentation" loading="lazy"></a><figcaption>The <span class="sl-ui"><span>Quick jump</span></span> finds actions and sections by a few letters.</figcaption></figure>
+<figure class="sl-shot"><a class="sl-day" href="/assets/img/shots/quick-jump.webp?v=27044c9e"><img src="/assets/img/shots/quick-jump.webp?v=27044c9e" width="780" height="366" alt="The window Quick jump with the letters mon typed. It lists the action Motion and the sections Administration, Monitoring and Documentation" loading="lazy"></a><a class="sl-night" href="/assets/img/shots/quick-jump-night.webp?v=3696ec1b"><img src="/assets/img/shots/quick-jump-night.webp?v=3696ec1b" width="780" height="366" alt="The window Quick jump with the letters mon typed. It lists the action Motion and the sections Administration, Monitoring and Documentation" loading="lazy"></a><figcaption>The <span class="sl-ui"><span>Quick jump</span></span> finds actions and sections by a few letters.</figcaption></figure>
 <ul>
   <li><b>Actions</b>: fold the menu, switch the theme or the motion, open the options or the help.</li>
   <li><b>Sections</b>: every section open to you.</li>
@@ -291,7 +291,7 @@
 <p>The theme, the motion, the menus and the language are stored in cookies of this browser. The editor is stored in your administrator account.</p>
 
 <h2 id="the-home-page"><span>The home page</span><a class="sl-anchor" href="#the-home-page" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
-<figure class="sl-shot"><a class="sl-day" href="/assets/img/shots/panel-home.webp?v=3eca604f"><img src="/assets/img/shots/panel-home.webp?v=3eca604f" width="780" height="548" alt="The home page of the panel: the queues on the left, the system state with four rings and a lamp, and the cards of the sections below" loading="lazy"></a><a class="sl-night" href="/assets/img/shots/panel-home-night.webp?v=036196bb"><img src="/assets/img/shots/panel-home-night.webp?v=036196bb" width="780" height="548" alt="The home page of the panel: the queues on the left, the system state with four rings and a lamp, and the cards of the sections below" loading="lazy"></a><figcaption>The home page of the panel as an administrator with full access sees it.</figcaption></figure>
+<figure class="sl-shot"><a class="sl-day" href="/assets/img/shots/panel-home.webp?v=cfdf1110"><img src="/assets/img/shots/panel-home.webp?v=cfdf1110" width="780" height="548" alt="The home page of the panel: the queues on the left, the system state with four rings and a lamp, and the cards of the sections below" loading="lazy"></a><a class="sl-night" href="/assets/img/shots/panel-home-night.webp?v=54c5c49c"><img src="/assets/img/shots/panel-home-night.webp?v=54c5c49c" width="780" height="548" alt="The home page of the panel: the queues on the left, the system state with four rings and a lamp, and the cards of the sections below" loading="lazy"></a><figcaption>The home page of the panel as an administrator with full access sees it.</figcaption></figure>
 <p>Messages stand at the top: a new version of SLAED, notices of the update service and the <span class="sl-ui"><span>Administrator notes</span></span> that all administrators see.</p>
 <p>An administrator with full access sees the <span class="sl-ui"><span>System state</span></span> below them. Four rings show the processor load, the memory, the disk and the hits of OPcache. A lamp sums up sixteen checks:</p>
 <div class="sl-table" data-name="The home page"><table>
@@ -515,7 +515,7 @@
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=4d59ee8a">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=1a39cf30">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

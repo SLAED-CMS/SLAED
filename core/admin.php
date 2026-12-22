@@ -292,10 +292,10 @@ function getAdminCategoryList(string $modul = '', int $obj = 0): string {
             $pnum = $nums[$cid] ?? 0;
             $subs = $kids[$cid] ?? 0;
             $img = getCategoryIcon((string)$cat['img']);
-            $icon = ($img !== '') ? ['content_html' => $img, 'is_col_status' => true] : ['is_col_status' => true, 'stat' => ['text' => _NO, 'is_mark' => true]];
+            $icon = ($img !== '') ? ['content_html' => $img, 'is_col_status' => true] : ['is_col_status' => true, 'stat' => ['text' => _NONE, 'is_mark' => true]];
             $tips = [
-                ['label' => _DESCRIPTION, 'value' => (string)($cat['intro'] ?: _NO), 'is_last' => false],
-                ['label' => _CATEGORIES, 'value' => (string)($subs ?: _NO), 'is_last' => $cat['lang'] === ''],
+                ['label' => _DESCRIPTION, 'value' => (string)($cat['intro'] ?: _NONE), 'is_last' => false],
+                ['label' => _CATEGORIES, 'value' => (string)($subs ?: _NONE), 'is_last' => $cat['lang'] === ''],
             ];
             if ($cat['lang'] !== '') $tips[] = ['label' => _LANGUAGE, 'value' => getLangName($cat['lang']), 'is_last' => true];
             $name = $tpl->getHtmlFrag('tree-node', ['pads' => array_fill(0, max(0, $level - 1), []), 'is_child' => $level > 0]).$tpl->getHtmlFrag('popover', [

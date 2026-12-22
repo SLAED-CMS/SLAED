@@ -57,10 +57,10 @@ function scheduler(): void {
         };
         $run = (int)($state['last_run'] ?? 0);
         $ok = (int)($state['last_success'] ?? 0);
-        $last = $run > 0 ? date(_TIMESTRING, $run) : _NO;
-        $lastok = $ok > 0 ? date(_TIMESTRING, $ok) : _NO;
-        $nextr = ($next > 0) ? date(_TIMESTRING, $next) : _NO;
-        $trig = $state['last_trigger'] ?? _NO;
+        $last = $run > 0 ? date(_TIMESTRING, $run) : _NONE;
+        $lastok = $ok > 0 ? date(_TIMESTRING, $ok) : _NONE;
+        $nextr = ($next > 0) ? date(_TIMESTRING, $next) : _NONE;
+        $trig = $state['last_trigger'] ?? _NONE;
         $start = (int)($state['started_at'] ?? 0);
         $time = ($held && $start > 0) ? (time() - $start) : ($state['last_duration'] ?? 0);
         $fail = $state['fail_count'] ?? 0;
@@ -77,7 +77,7 @@ function scheduler(): void {
         $tips[] = ['label' => _SCHEDULER_LASTRUN, 'value' => $last];
         $tips[] = ['label' => _SCHEDULER_LAST_OK, 'value' => $lastok];
         $tips[] = ['label' => _SCHEDULER_NEXTRUN, 'value' => $nextr];
-        $tips[] = ['label' => _SCHEDULER_TRIGGER, 'value' => ($trig !== '' ? $trig : _NO)];
+        $tips[] = ['label' => _SCHEDULER_TRIGGER, 'value' => ($trig !== '' ? $trig : _NONE)];
         $tips[] = ['label' => _DURATION, 'value' => (string)$time];
         $tips[] = ['label' => _ERRORS, 'value' => (string)$fail];
         if ($note !== '') $tips[] = ['label' => _DESCRIPTION, 'value' => $note];
@@ -94,7 +94,7 @@ function scheduler(): void {
         $drop = (($job['type'] ?? '') === 'custom') ? getTplPostAction(['name' => 'scheduler', 'op' => 'delete', 'id[]' => $name], 'trash', _DELETE) : [];
         $rows[] = ['name' => (string)$title, 'details' => $tips, 'drop' => $drop, 'cells' => [
             ['is_truncate' => true, 'title_text' => (string)$title, 'has_content_text' => true, 'content_text' => (string)$title],
-            ['is_col_date' => true, 'moment' => $next, 'has_content_text' => true, 'content_text' => _NO],
+            ['is_col_date' => true, 'moment' => $next, 'has_content_text' => true, 'content_text' => _NONE],
             ['is_col_count' => true, 'has_content_text' => true, 'content_text' => (string)($job['priority'] ?? '100')],
             ['is_col_status' => true, 'stat' => ['text' => _EXECUTION.': '.$stat, $tone => true]],
             ['is_col_status' => true, 'stat' => ['is_on' => (int)$isactive === 1]],

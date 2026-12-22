@@ -31,9 +31,9 @@ What is found is highlighted, and the key "/" puts the cursor into the search fi
 
 The form holds detailed settings:
 
-* **Title / Question** — the text of the question, up to 255 characters. Without it the form is not saved and answers "The title/name field is left empty!".
+* **Title / Question** — the text of the question, up to 255 characters. Without it the form is not saved and answers "The title/name field is left empty!"
 * **Address** — the part of the path after `/voting/` for a poll without a module. An empty field takes the address from the title. The former address answers with a 301 redirect to the new one forever. A poll tied to a module has no page and no address of its own.
-* **Module** — a content type that has the feature "Polls" on. To attach a poll to an entry, open the form of the entry and write the number of the poll from the column "No." into the field "Polls". The poll shows on the page of the entry. The value "No" leaves the poll without a module, with its own page in the section "Polls" of the site.
+* **Module** — a content type that has the feature "Polls" on. To attach a poll to an entry, open the form of the entry and write the number of the poll from the column "No." into the field "Polls". The poll shows on the page of the entry. The value "None" leaves the poll without a module, with its own page in the section "Polls" of the site.
 * **Publication date** and **End date** — the voting goes on between them. Before the publication date the poll is not on the site. In a new form the publication date equals the current time, and the end date stands 30 days later.
 * **Language** — the language version of the site in which the poll shows. The field is on a multilingual site.
 * **Comments** — "Deactivate" closes the discussion of the poll, and "With moderator review" and "Without moderator review" open it. A poll tied to a module always has comments off.
@@ -62,7 +62,7 @@ The page "Polls" on the site lists the polls without a module whose publication 
 * **Entries per page of the site** — how many polls the page of the poll list on the site shows. An empty field takes the number from "Preferences" (the window "Lists and live blocks"), and this number shows in the field in gray.
 * **Page numbers in the pager of the site** — how many page numbers the pager of the poll list shows. An empty field also takes the common number.
 * **Number of answer options** — how many answer options can be added in the poll form. The shipment sets 25. A poll that already holds more options than this number shows all its options in the form.
-* **Show in the polls block** — which poll the block `blocks/voting.php` shows. For the block to appear on the site, add it and turn it on in the section **Blocks**. The block shows one poll without a module:
+* **Show in the polls block** — which poll the block `blocks/voting.php` shows. For the block to appear on the site, add it and turn it on in the section **Blocks and banners**. The block shows one poll without a module:
   * "Last active" — the newest of those whose voting goes on.
   * "Last completed" — the newest of the finished ones.
   * "Random active" — a random one of those whose voting goes on.

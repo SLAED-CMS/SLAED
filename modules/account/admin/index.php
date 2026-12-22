@@ -35,7 +35,7 @@ function getAccountSearch(string $op = ''): string {
         $sets = [
             'mail' => [_EMAIL, ['1' => _ACCOUNT_DEAD]],
             'seen' => [_LAST_VISIT, ['1' => _ACCOUNT_VISYEAR, '5' => sprintf(_ACCOUNT_VISYEARS, 5), '10' => sprintf(_ACCOUNT_VISYEARS, 10), 'never' => _NEVER]],
-            'deed' => [_ACCOUNT_DEED, ['none' => _NO, '5' => sprintf(_ACCOUNT_UPTO, 5), '20' => sprintf(_ACCOUNT_UPTO, 20)]],
+            'deed' => [_ACCOUNT_DEED, ['none' => _NONE, '5' => sprintf(_ACCOUNT_UPTO, 5), '20' => sprintf(_ACCOUNT_UPTO, 20)]],
             'pmax' => [_POINTS, ['100' => sprintf(_ACCOUNT_UPTO, 100), '500' => sprintf(_ACCOUNT_UPTO, 500), '1000' => sprintf(_ACCOUNT_UPTO, 1000)]],
         ];
         foreach ($sets as $key => [$label, $list]) {
@@ -117,15 +117,15 @@ function account(): void {
         $rows[] = ['name' => (string)$name, 'drop' => $drop, 'details' => [
             ['label' => _HASH, 'value' => md5((string)$agent)],
             ['label' => _LAST_VISIT, 'value' => format_time($last, _TIMESTRING)],
-            ['label' => _SPEC_GROUP, 'has_value_text' => true, 'value_text' => $gname ?: _NO],
-            ['label' => _SITE, 'value' => $site ? filterTextHighlight(domain($site, 40), $chng) : _NO],
+            ['label' => _SPEC_GROUP, 'has_value_text' => true, 'value_text' => $gname ?: _NONE],
+            ['label' => _SITE, 'value' => $site ? filterTextHighlight(domain($site, 40), $chng) : _NONE],
             ['label' => _GENDER, 'value' => getGenderText($gender)],
             ['label' => _POINTS, 'value' => (string)$point],
         ], 'cells' => [
             ['is_col_id' => true, 'content_html' => filterTextHighlight((string)$uid, $chng)],
             ['is_truncate' => true, 'title_text' => (string)$name, 'text_html' => $esc((string)$name)]
                 + ($gname ? ['chip' => ['label' => (string)$gname, 'title' => _SPEC_GROUP.': '.$gname]] : []),
-            ['class_name' => 'sl-col-ip', 'content_html' => $ip ? filterTextHighlight(Geoip::getIpHtml($ip), $chng) : _NO],
+            ['class_name' => 'sl-col-ip', 'content_html' => $ip ? filterTextHighlight(Geoip::getIpHtml($ip), $chng) : _NONE],
             ['is_truncate' => true, 'title_text' => (string)$mail, 'content_html' => $esc((string)$mail)],
             ['is_col_date' => true, 'moment' => $reg],
             ['is_col_actions' => true, 'dial' => $dial],
@@ -287,7 +287,7 @@ function add(bool $fresh = false): void {
             'placeholder_text' => _URANK,
         ]),
     ];
-    $grpopts = [['value_attr' => '0', 'label_text' => _NO]];
+    $grpopts = [['value_attr' => '0', 'label_text' => _NONE]];
     $result = $db->getSqlQuery('SELECT id, name FROM '.PREFIX_DB.'_groups WHERE extra = :extra', ['extra' => '1']);
     while ([$grid, $grname] = $db->getSqlRow($result)) {
         $grpopts[] = [
@@ -1164,7 +1164,7 @@ function oauthlist(): void {
         $rows[] = ['name' => ucfirst($prov).(($name !== null) ? ' · '.$name : ''), 'drop' => $drop, 'cells' => [
             ['is_col_id' => true, 'has_content_text' => true, 'content_text' => $uid],
             ['is_truncate' => true, 'title_text' => (string)$name, 'content_html' => ($name !== null)
-                ? $tpl->getHtmlFrag('link', ['href' => $afile.'.php?name=account&op=add&id='.$uid, 'title' => _FULLEDIT, 'label_html' => $esc((string)$name)]) : _NO],
+                ? $tpl->getHtmlFrag('link', ['href' => $afile.'.php?name=account&op=add&id='.$uid, 'title' => _FULLEDIT, 'label_html' => $esc((string)$name)]) : _NONE],
             ['content_html' => $esc(ucfirst($prov))],
             ['is_truncate' => true, 'title_text' => (string)$puid, 'has_content_text' => true, 'content_text' => (string)$puid],
             ['is_truncate' => true, 'title_text' => (string)$mail, 'content_html' => $esc((string)$mail)],

@@ -27,7 +27,7 @@ define('_NEWTOPIC','Otworzyć nowy temat');
 define('_NONEWPOST','Brak nowych postów');
 define('_NOTCAN','nie można');
 define('_NOVIEW','To działanie jest niedozwolone! Teraz zostaniesz przekierowany na stronę główną forum.');
-define('_OPEN','Otwarcie');
+define('_OPEN','Otwórz');
 define('_PEDIT','Edytowane');
 define('_POSTS','Odpowiedzi');
 define('_PUBLICIN','Publikacja w');

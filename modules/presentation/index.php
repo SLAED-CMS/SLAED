@@ -540,8 +540,8 @@ function getPresentationData(): array {
             ['icon' => 'journal-code', 'label' => _PRES_DV_LOG], ['icon' => 'box-seam', 'label' => _PRES_DV_RELEASE],
         ],
         'foot' => [
-            $stat($branch !== '' ? _PRES_DV_BRANCH : _PRES_DV_COMMIT, $branch !== '' ? $branch : ($commits[0]['short'] ?? _NO)),
-            $stat(_PRES_DV_LAST, $commits[0]['date'] ?? _NO, '', '', -1, 'success'),
+            $stat($branch !== '' ? _PRES_DV_BRANCH : _PRES_DV_COMMIT, $branch !== '' ? $branch : ($commits[0]['short'] ?? _NONE)),
+            $stat(_PRES_DV_LAST, $commits[0]['date'] ?? _NONE, '', '', -1, 'success'),
         ],
     ];
     $stats = [

@@ -99,7 +99,7 @@ function getMonitorSize(string $label, int|float|null $bytes): array {
 # The latest security event as a line of its time, level and message, the raw line of the journal never shown
 function getMonitorEvent(?array $evt): array {
     if ($evt === null) return getMonitorRow(_MONITOR_LASTEV, '');
-    if ($evt === []) return ['label' => _MONITOR_LASTEV, 'text' => _NO, 'is_good' => true];
+    if ($evt === []) return ['label' => _MONITOR_LASTEV, 'text' => _NONE, 'is_good' => true];
     $word = ['critical' => _MONITOR_LVCRIT, 'error' => _ERROR, 'warning' => _UWARN][$evt['level']] ?? _MONITOR_LVINFO;
     return getMonitorRow(_MONITOR_LASTEV, implode(' · ', array_filter([getShortDate($evt['time']), $word, $evt['text'] ?: $evt['file']])), true);
 }
@@ -136,7 +136,7 @@ function getMonitorExts(): string {
             'have_text' => sprintf(_MONITOR_HAVE, $have, count($list)),
             'is_short' => $lost !== [],
             'chips' => array_map(static fn(string $one): array => in_array($one, $lost, true)
-                ? ['name' => $one, 'is_lost' => true, 'state_text' => _NO] : ['name' => $one, 'is_ok' => true, 'state_text' => _MONITOR_HAS], $list),
+                ? ['name' => $one, 'is_lost' => true, 'state_text' => _NONE] : ['name' => $one, 'is_ok' => true, 'state_text' => _MONITOR_HAS], $list),
             'notes' => array_map(static fn(string $one): array => ['name' => sprintf(_MONITOR_NONE, $one), 'text' => $cost[$one] ?? _MONITOR_NOEXT], $lost),
         ];
     };
@@ -280,7 +280,7 @@ function getMonitorGround(array $snap): string {
         getMonitorRow(_FAILLOGINS, filterDecimal((int)$extra['failed24'], 0)),
         getMonitorEvent($extra['seclast24']),
         is_int($extra['sql24']) && $extra['sql24'] > 0 ? getMonitorRow(_MONITOR_DBERR, filterDecimal($extra['sql24'], 0))
-            : (is_int($extra['sql24']) ? ['label' => _MONITOR_DBERR, 'text' => _NO, 'is_good' => true] : getMonitorRow(_MONITOR_DBERR, '')),
+            : (is_int($extra['sql24']) ? ['label' => _MONITOR_DBERR, 'text' => _NONE, 'is_good' => true] : getMonitorRow(_MONITOR_DBERR, '')),
         getMonitorRow(_MONITOR_ERRLOG, is_int($extra['error24']) ? filterDecimal($extra['error24'], 0) : ''),
     ])]);
     $folders = $pane([

@@ -10,8 +10,8 @@ if (!defined('ADMIN_FILE') || !isAdmin(true)) die('Illegal file access');
 function getGeoipFileRow(string $label, string $file): string {
     global $tpl;
     $info = Geoip::getFileInfo($file);
-    $size = $info['found'] ? filterSize($info['size']) : _NO;
-    $date = $info['found'] ? date(_TIMESTRING, (int)$info['mtime']) : _NO;
+    $size = $info['found'] ? filterSize($info['size']) : _NONE;
+    $date = $info['found'] ? date(_TIMESTRING, (int)$info['mtime']) : _NONE;
     return $tpl->getHtmlFrag('table-row', ['cells_html' => $tpl->getHtmlFrag('table-cells', [
         'cells' => [
             ['content_html' => $label],
@@ -41,7 +41,7 @@ function getGeoipRows(string $test): string {
         $html .= $tpl->getHtmlFrag('table-row', ['cells_html' => $tpl->getHtmlFrag('table-cells', [
             'cells' => [
                 ['content_html' => $row[0]],
-                ['content_html' => $row[1] !== '' && $row[1] !== '0' ? $row[1] : _NO],
+                ['content_html' => $row[1] !== '' && $row[1] !== '0' ? $row[1] : _NONE],
             ],
         ])]);
     }
@@ -579,7 +579,7 @@ function config(): void {
     $rows = [];
     $opts = [[
         'value_attr' => '0',
-        'label_text' => _NO,
+        'label_text' => _NONE,
         'is_selected' => $conf['censor'] == 0,
     ], [
         'value_attr' => '1',

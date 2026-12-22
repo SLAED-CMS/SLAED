@@ -13,7 +13,7 @@ function getStatMonthName(string $key): string {
 
 # The types of the robots with their words; their order is the order of the fields and of the search for a mask
 function getStatBotTypes(): array {
-    return ['ai' => _STATISTIC_AI, 'search' => _SEARCH, 'seo' => _SEO, 'social' => _STATISTIC_SOCIAL, 'other' => _STATISTIC_OTHER];
+    return ['ai' => _STATISTIC_AI, 'search' => _STATISTIC_SEARCH, 'seo' => _SEO, 'social' => _STATISTIC_SOCIAL, 'other' => _STATISTIC_OTHER];
 }
 
 # The address of a month; the running one has none but the page itself
@@ -256,10 +256,11 @@ function getStatGauges(array $sum): array {
             $row('phone', _PHONE, $dev['mobile'] ?? 0), $row('laptop', _DESKTOP, $dev['desktop'] ?? 0), $row('tablet', _TABLET, $dev['tablet'] ?? 0),
         ]],
         'ret' => ['value' => $share['ret'], 'tone' => 'warn', 'rows' => [
-            $row('arrow-repeat', _STATISTIC_BACK, $old['returning'] ?? 0), $row('person-plus', _NEW, $old['new'] ?? 0), $row('layers', _STATISTIC_ALLSESS, array_sum($old)),
+            $row('arrow-repeat', _STATISTIC_BACK, $old['returning'] ?? 0), $row('person-plus', _STATISTIC_NEW, $old['new'] ?? 0),
+            $row('layers', _STATISTIC_ALLSESS, array_sum($old)),
         ]],
         'search' => ['value' => $share['search'], 'tone' => 'info', 'rows' => [
-            $row('search', _SEARCH, $ref['search'] ?? 0), $row('cursor', _STATISTIC_DIRECT, $ref['direct'] ?? 0),
+            $row('search', _STATISTIC_SEARCH, $ref['search'] ?? 0), $row('cursor', _STATISTIC_DIRECT, $ref['direct'] ?? 0),
             $row('link-45deg', _SITES, $ref['referrer'] ?? 0), $row('people', _STATISTIC_SOCIAL, $ref['social'] ?? 0), $row('stars', _STATISTIC_AI, $ref['ai'] ?? 0),
         ]],
     ];
@@ -277,7 +278,7 @@ function getStatView(array $data): array {
         + $more;
     $per = $hosts ? $sum['h'] / $hosts : 0;
     $devs = ['desktop' => _DESKTOP, 'mobile' => _PHONE, 'tablet' => _TABLET, 'bot' => _STATISTIC_BOT];
-    $refs = ['direct' => _STATISTIC_DIRECT, 'search' => _SEARCH, 'social' => _STATISTIC_SOCIAL, 'ai' => _STATISTIC_AI, 'referrer' => _SITES];
+    $refs = ['direct' => _STATISTIC_DIRECT, 'search' => _STATISTIC_SEARCH, 'social' => _STATISTIC_SOCIAL, 'ai' => _STATISTIC_AI, 'referrer' => _SITES];
     $kinds = getStatBotTypes();
     $pages = ['1' => _STATISTIC_P1, '2-3' => _STATISTIC_P2, '4-7' => _STATISTIC_P4, '8+' => _STATISTIC_P8];
     $times = ['<30s' => _STATISTIC_T1, '30s-3m' => _STATISTIC_T2, '3m-15m' => _STATISTIC_T3, '15m+' => _STATISTIC_T4];
@@ -335,7 +336,7 @@ function getStatView(array $data): array {
                 'spans' => array_map(static fn(int $one): string => sprintf('%02d:00–%02d:00', $one, ($one + 1) % 24), range(0, 23)),
                 'cells' => $data['week'],
             ],
-            'sl-stat-newret' => getStatStack(_STATISTIC_NEWRET, $dim['newret'] ?? [], ['new', 'returning'], ['new' => _NEW, 'returning' => _STATISTIC_BACK]),
+            'sl-stat-newret' => getStatStack(_STATISTIC_NEWRET, $dim['newret'] ?? [], ['new', 'returning'], ['new' => _STATISTIC_NEW, 'returning' => _STATISTIC_BACK]),
             'sl-stat-depth' => getStatStack(_STATISTIC_DEPTH, $dim['depth'] ?? [], array_keys($pages), $pages),
             'sl-stat-duration' => getStatStack(_DURATION, $dim['duration'] ?? [], array_keys($times), $times),
             'sl-stat-devices' => getStatBars($dim['devices'] ?? [], array_keys($devs), $devs),
@@ -560,10 +561,11 @@ function config(): void {
         ]),
     ];
     $bots = [];
-    foreach (getStatBotTypes() as $type => $word) {
+    $names = ['ai' => _STATISTIC_BOTAI, 'search' => _STATISTIC_BOTSRCH, 'seo' => _STATISTIC_BOTSEO, 'social' => _STATISTIC_BOTSOC, 'other' => _STATISTIC_BOTOTH];
+    foreach (array_keys(getStatBotTypes()) as $type) {
         $map = $conf['statistic']['bots'][$type] ?? [];
         $lines = array_map(static fn(int|string $mask, string $name): string => $mask.(($name !== '') ? '='.$name : ''), array_keys($map), $map);
-        $bots[] = $list('bot_'.$type, _STATISTIC_BOTS.' '.$word, _STATISTIC_BOTLINE, $lines);
+        $bots[] = $list('bot_'.$type, $names[$type], _STATISTIC_BOTLINE, $lines);
     }
     $rows = [
         [

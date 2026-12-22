@@ -27,7 +27,7 @@ function getSqltable(array $items): string {
     $rows = [];
     foreach ($items as $row) {
         $sql = cutstr(preg_replace('/\s+/', ' ', trim($row['sql'])), 160);
-        $tab = ($row['table'] !== '') ? (string)$row['table'] : _NO;
+        $tab = ($row['table'] !== '') ? (string)$row['table'] : _NONE;
         $rows[] = $tpl->getHtmlFrag('table-row', ['cells_html' => $tpl->getHtmlFrag('table-cells', [
             'cells' => [
                 ['content_html' => (string)(int)$row['num'], 'is_col_id' => true],
@@ -152,7 +152,7 @@ function database(): void {
             $text = implode(' · ', $said).((($one['msg'] ?? '') !== '') ? ': '.$one['msg'] : '');
             $tone = (in_array($fix, ['broken', 'fail'], true) || $opt === 'fail') ? 'is_fail' : (($fix === 'fixed' || $opt === 'done') ? 'is_on' : 'is_off');
             $tail = [
-                ['is_col_status' => true, 'stat' => ['text' => $said ? implode(' · ', $said) : _NO, $tone => (bool)$said]],
+                ['is_col_status' => true, 'stat' => ['text' => $said ? implode(' · ', $said) : _NONE, $tone => (bool)$said]],
                 ['is_truncate' => true, 'title_text' => $text, 'has_content_text' => true, 'content_text' => $text, 'attr' => 'data-sort="'.$freed.'"'],
             ];
         }

@@ -28,7 +28,7 @@ function voting(): void {
             ['label' => _TYPE, 'value_text' => ($typ == '1') ? _VOPEN : _VCLOSE, 'has_value_text' => true]];
         $row = [
             'id' => $id, 'href' => getSeoUrl(['name' => $conf['name'], 'op' => 'view', 'id' => $id, 'route' => $path]), 'title' => $stitle,
-            'fresh_html' => getTplNewGraphic($date), 'is_closed' => strtotime($enddate) <= time(), 'comm' => ($acomm && $comm) ? $comm : _NO,
+            'fresh_html' => getTplNewGraphic($date), 'is_closed' => strtotime($enddate) <= time(), 'comm' => ($acomm && $comm) ? $comm : _NONE,
             'vote' => array_sum(explode('|', $answer)), 'tips' => [['items' => $tips]],
         ];
         if ($ismoder) {

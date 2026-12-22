@@ -57,7 +57,7 @@ define('_ACCOUNT_LINKSENT','Jeśli ten adres jest zarejestrowany, wiadomość z 
 define('_ACCOUNT_PASSSET','Wymyśl nowe hasło i wpisz je dwa razy.');
 define('_ACCOUNT_LINKOLD','Link wygasł lub został już użyty. Poproś o nowy.');
 define('_ACCOUNT_PASSDONE','Hasło zostało zmienione. Możesz się teraz zalogować.');
-define('_ACCOUNT_PASSLINK','Dla loginu %1$s w serwisie «%2$s» zgłoszono zmianę hasła. Aby ustawić nowe hasło, otwórz poniższy link w ciągu godziny.');
+define('_ACCOUNT_PASSLINK','Dla loginu %1$s w serwisie „%2$s” zgłoszono zmianę hasła. Aby ustawić nowe hasło, otwórz poniższy link w ciągu godziny.');
 define('_ACTERROR1','Dane użytkownika są niepoprawne.<br>Proszę sprawdzić wprowadzone dane, lub jeśli nie Jesteś jeszcze zarejestrowany, to zarejestruj się już teraz <a href="%s">tutaj</a>.');
 define('_ACTERROR2','Użytkownika z takimi danymi w bazie danych nie odnaleziono.<br>możesz zarejestrować się <a href="%s">tutaj</a>.');
 define('_ACTIVATIONERROR','Błąd podczas aktywacji nowego użytkownika');

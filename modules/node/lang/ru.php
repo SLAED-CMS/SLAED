@@ -49,6 +49,7 @@ define('_NODE_SSAVED','Состояние обращения сохранено.
 define('_NODE_STARTS','Начало');
 define('_NODE_STATE','Состояние');
 define('_NODE_SUBCAT','Дополнительная');
+define('_NODE_TOC','Содержание');
 define('_NODE_UPDATED','Обновлённые');
 define('_NODE_VACCORD','Аккордеон');
 define('_NODE_VCARDS','Карточки');

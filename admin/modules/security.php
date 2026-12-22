@@ -491,7 +491,7 @@ function config(): void {
         'selectid' => 'f-error',
         'is_config' => true,
         'options' =>
-            [['value_attr' => '0', 'label_text' => _NO, 'is_selected' => $conf['security']['error'] == 0],
+            [['value_attr' => '0', 'label_text' => _NONE, 'is_selected' => $conf['security']['error'] == 0],
             ['value_attr' => '1', 'label_text' => _SEC_VIEW_1, 'is_selected' => $conf['security']['error'] == 1],
             ['value_attr' => '2', 'label_text' => _SEC_VIEW_2, 'is_selected' => $conf['security']['error'] == 2]],
     ]);

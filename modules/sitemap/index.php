@@ -51,8 +51,8 @@ function sitemap(): void {
         setFoot();
         return;
     }
-    $all = $tpl->getHtmlFrag('button', ['icon_name' => 'arrows-expand', 'label' => _EXPAND,
-        'button_attr' => 'data-sl-map-all data-sl-open="'._EXPAND.'" data-sl-shut="'._COLLAPSE.'" aria-pressed="false"']);
+    $all = $tpl->getHtmlFrag('button', ['icon_name' => 'arrows-expand', 'label' => _SITEMAP_EXPAND,
+        'button_attr' => 'data-sl-map-all data-sl-open="'._SITEMAP_EXPAND.'" data-sl-shut="'._COLLAPSE.'" aria-pressed="false"']);
     echo $tpl->getHtmlPart('sitemap', [
         'head' => ['icon' => getIconName('sitemap'), 'title' => _SITEMAP, 'level' => 1, 'tools_html' => $all, 'chips' => [
             ['tone' => 'neutral', 'icon' => 'grid', 'label' => count($secs), 'title' => _SECTIONS],

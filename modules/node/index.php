@@ -874,7 +874,7 @@ function getNodeTreeData(NodeQuery $query, NodeType $type, Node $node): array {
         'prev_title' => $prev ? $rows[$prev]['title'] : '',
         'next_href' => $next ? $link($next)['href'] : '',
         'next_title' => $next ? $rows[$next]['title'] : '',
-        'toc_label' => _CONTENT,
+        'toc_label' => _NODE_TOC,
         'prev_label' => _BACK,
         'next_label' => _NEXT,
     ];

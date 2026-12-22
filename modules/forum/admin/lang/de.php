@@ -7,7 +7,7 @@
 define('_FO_1','Anzahl von Themen auf der Seite');
 define('_FO_10','Autoren der Themen über neue Nachrichten benachrichtigen?');
 define('_FO_2','Mindestanzahl von Nachrichten in einem beliebten Thema');
-define('_FO_5','Forum, verwendet als Papierkorb');
+define('_FO_5','Als Papierkorb verwendetes Forum');
 define('_FO_6','Wirkt, wenn in den Kategorien die entsprechenden Rechte gesetzt sind.');
 define('_FO_7','Veröffentlichen, Bearbeiten und Löschen von Nachrichten und Themen im Forum erlauben?');
 define('_FO_8','Formular für die Schnellantwort aktivieren?');

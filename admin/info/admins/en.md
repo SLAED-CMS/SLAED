@@ -18,7 +18,7 @@ What the section does:
 The start screen shows a table of all administrators registered in the system.
 
 * **Columns** — "Nickname", "Rank", "E-Mail", "Language", "Access" and "Options". The address in the column "E-Mail" opens a letter in the mail program. The column "Language" holds "All" if the administrator has no language set.
-* **Access** — the header and the rows hold a shield icon, and a hint gives the word. A violet shield with the hint "Full access" is an administrator with full access. A green one with the hint "Administrator" has at least one permission. A grey one with the hint "No" has no permissions.
+* **Access** — the header and the rows hold a shield icon, and a hint gives the word. A violet shield with the hint "Full access" is an administrator with full access. A green one with the hint "Administrator" has at least one permission. A grey one with the hint "None" has no permissions.
 * **Details** — the icon `(i)` next to the nick shows the date of registration and of the last visit on hover.
 * **Options** — the button with three dots (hint "Editor") opens two actions. "Full editing" opens the form of the profile, and "Deleting an object" deletes the profile for good.
 * **Deleting** — the panel asks "Delete "nick"?" and after the consent answers "The object was deleted successfully." Your own account cannot be deleted, and the panel answers "You cannot delete the current administrator account." The last administrator with full access cannot be deleted either, and the answer is "You cannot delete or demote the last administrator with full access".
@@ -70,9 +70,9 @@ Each administrator chooses the editor in the field **Editor**. Five content edit
 * **Everyone, visitors included** — Markdown, `[hide]`, `[tabs=N]` with `[tab=…]` and `[attach=…]`
 * **An administrator with full access** — also `[usehtml]`, `[usephp]` and `[block=ID]`
 
-The tag `[block=ID]` shows on the site the block with this number from the section "Blocks", if it is on. For other authors `[usehtml]`, `[usephp]` and `[block=ID]` are cut out on saving.
+The tag `[block=ID]` shows on the site the block with this number from the section "Blocks and banners", if it is on. For other authors `[usehtml]`, `[usephp]` and `[block=ID]` are cut out on saving.
 
-A poll is tied to content by the field "Poll" in the form of adding, and it shows as a block above the text. An administrator with full access puts a poll anywhere in the text. For that they insert a voting block with the tag `[block=ID]`.
+A poll is tied to content by the field "Polls" in the form of adding, and it shows as a block above the text. An administrator with full access puts a poll anywhere in the text. For that they insert a voting block with the tag `[block=ID]`.
 
 To show a tag as an example rather than run it, put it in backticks: code is read before the special tags.
 
@@ -135,7 +135,7 @@ While this checkbox is ticked, the checkboxes of single modules do not work. The
 
 The administrator opens the address of the panel, types the "Nickname" and the "Password" and presses "Sign in".
 
-* **Wrong data** — the form answers "Incorrect login! Please try again...".
+* **Wrong data** — the form answers "Incorrect login! Please try again..."
 * **Limit of attempts** — after 5 failed attempts under one nick, the sign-in under it from this address closes. After 30 failed attempts under any nicks, the whole sign-in from this address closes. The form answers "Too many failed attempts. Please try again in 15 minutes." The time runs from the first failed attempt. A successful sign-in resets the count of its nick.
 * **Captcha** — it shows in the login form by the setting "Captcha at administrator login" of the section "Security". If the check fails, the form answers "The check for a real user has not been passed." and asks to send it once more.
 * **One address** — the session is tied to the address the sign-in came from. A sign-in under the same account from another address ends the session already open.

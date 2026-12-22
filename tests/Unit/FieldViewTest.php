@@ -66,7 +66,7 @@ final class FieldViewTest extends TestCase
 
     public static function setUpBeforeClass(): void
     {
-        foreach (['_YES' => 'Yes', '_NO' => 'No', '_FIELDS_REQ' => 'Fill it in.', '_FIELDS_FORMAT' => 'Wrong format.'] as $name => $text) {
+        foreach (['_YES' => 'Yes', '_NO' => 'No', '_NONE' => 'None', '_FIELDS_REQ' => 'Fill it in.', '_FIELDS_FORMAT' => 'Wrong format.'] as $name => $text) {
             if (!defined($name)) define($name, $text);
         }
     }
@@ -133,7 +133,7 @@ final class FieldViewTest extends TestCase
         ];
         $rows = (new Field())->getFieldForm(self::getTemplate(), $set, []);
         $this->assertSame(3, substr_count($rows['kind']['field_html'], '"value_attr"'));
-        $this->assertMatchesRegularExpression('/^\[select:\{.*"options":\[\{"value_attr":"","label_text":"No","is_selected":true\}/', $rows['kind']['field_html']);
+        $this->assertMatchesRegularExpression('/^\[select:\{.*"options":\[\{"value_attr":"","label_text":"None","is_selected":true\}/', $rows['kind']['field_html']);
         $this->assertStringContainsString('"select_attr":"required"', $rows['kind']['field_html']);
         $this->assertStringContainsString('"itype":"number"', $rows['price']['field_html']);
         $this->assertStringContainsString('step=\"0.001\"', $rows['price']['field_html']);

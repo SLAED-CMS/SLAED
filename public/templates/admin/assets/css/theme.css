@@ -9886,11 +9886,12 @@ body[data-sl-pointer] .sl-admin-login-card:has(.sl-setup)::after {
   box-shadow: none;
 }
 
+/* A narrow side padding keeps the whole menu of every shipped locale in one row of a 1280 px window */
 .sl-toolbar li a,
 .sl-toolbar li button {
   display: flex;
   gap: var(--sl-space-2);
-  padding: 0 var(--sl-space-5);
+  padding: 0 var(--sl-space-3);
 }
 
 /* The one item that opens a window instead of leading somewhere: a button carries no link colour and no reset of its own */
@@ -9925,7 +9926,7 @@ body[data-sl-pointer] .sl-admin-login-card:has(.sl-setup)::after {
 /* The settings item sits against the right edge of the row; the rule between kinds stands outside it, or the hover plate swallows it */
 .sl-toolbar li.sl-split-item {
   position: relative;
-  margin-left: var(--sl-space-6);
+  margin-left: var(--sl-space-5);
   overflow: visible;
 }
 
@@ -9933,7 +9934,7 @@ body[data-sl-pointer] .sl-admin-login-card:has(.sl-setup)::after {
   content: "";
   position: absolute;
   top: 50%;
-  left: calc(var(--sl-space-4) * -1);
+  left: calc(var(--sl-space-3) * -1);
   width: 1px;
   height: var(--sl-size-icon-sm);
   background: var(--sl-border-strong);
@@ -10366,12 +10367,6 @@ body[data-sl-pointer] .sl-admin-login-card:has(.sl-setup)::after {
 
   .sl-wrapper:not(.sl-admin-login-shell) .sl-toolbar li.sl-split-item::before {
     left: calc((var(--sl-space-3) + var(--sl-space-2)) / -2);
-  }
-
-  .sl-wrapper:not(.sl-admin-login-shell) .sl-toolbar li a,
-  .sl-wrapper:not(.sl-admin-login-shell) .sl-toolbar li button {
-    padding-right: var(--sl-space-3);
-    padding-left: var(--sl-space-3);
   }
 
   .sl-wrapper:not(.sl-admin-login-shell) .sl-toolbar li b {

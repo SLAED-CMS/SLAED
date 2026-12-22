@@ -18,7 +18,7 @@ The filter above the list consists of four fields. "Sort" chooses a column, and 
 
 The actions of a row are "Full editing" and "Deleting an object".
 
-**The record form.** "Full editing" opens the fields "Query", "Module", "Date" and "Hits". An empty query is not saved, and the panel answers "The title/name field is left empty!". A query longer than 255 characters is cut. The module is chosen from the same list as in the filter. The module the record already has stays in the choice, even if it is not in this list. Hits below one are saved as 1. If the record is already gone, the panel returns to the list with the answer "Nothing found".
+**The record form.** "Full editing" opens the fields "Query", "Module", "Date" and "Hits". An empty query is not saved, and the panel answers "The title/name field is left empty!" A query longer than 255 characters is cut. The module is chosen from the same list as in the filter. The module the record already has stays in the choice, even if it is not in this list. Hits below one are saved as 1. If the record is already gone, the panel returns to the list with the answer "Nothing found".
 
 **Marked rows.** The checkbox at the end of a row or the key X on the row under the cursor (J and K move the cursor) marks the row, and the checkbox in the header marks the whole page. At the bottom of the table stand "Selected: N", the choice of an action and "OK". The action goes to the server after 10 seconds, and until then the button "Undo" in the notice cancels it. The top of queries works the same way. There is one action, **Delete**. In the top it deletes the phrase whole, that is all its records within the filter.
 
@@ -86,7 +86,7 @@ The tab deletes records of the statistics. The form has three fields.
 | Field | What it is |
 |---|---|
 | Module | The section for the mode "Delete by module" |
-| days | The age of records for the mode "Delete older than". The field holds 30 |
+| Days | The age of records for the mode "Delete older than". The field holds 30 |
 | Delete | The deletion mode |
 
 | Mode | What is deleted |
@@ -96,7 +96,7 @@ The tab deletes records of the statistics. The form has three fields.
 | Delete older than | The records whose last entry is older than the given number of days |
 | Delete empty queries | The records without query text |
 
-The button "Delete" first asks for the confirmation "Delete the chosen statistics records?". Deleted records cannot be restored. Only what the chosen mode names is deleted. After the deletion the panel answers "The object was deleted successfully." The mode "Delete by module" with the item "All" or with a module not from the list deletes nothing, and the panel answers "Error". The mode "Delete older than" with 0 days answers the same.
+The button "Delete" first asks for the confirmation "Delete the chosen statistics records?" Deleted records cannot be restored. Only what the chosen mode names is deleted. After the deletion the panel answers "The object was deleted successfully." The mode "Delete by module" with the item "All" or with a module not from the list deletes nothing, and the panel answers "Error". The mode "Delete older than" with 0 days answers the same.
 
 ---
 

@@ -31,7 +31,7 @@ The same item may stand in the list several times when different users added it.
 
 ## 2. Preferences
 
-The tab has two fields in the window "General": "Maximum number" and "Enable favorites?". The button "Save" writes both, and the panel answers "Changes were saved successfully."
+The tab has two fields in the window "General": "Maximum number" and "Enable favorites?" The button "Save" writes both, and the panel answers "Changes were saved successfully."
 
 * The page of favorites in the account is not split into pages: all bookmarks lie on shelves, one shelf for each module. The page size and the number of page links of the favorites list in the panel are shared by all lists of the panel. They are set in "Preferences", in the window "Lists and live blocks".
 * **Maximum number** — the limit of bookmarks of one user. When it is reached, the star sets no new bookmark, and its hint says "The maximum of N favorites has been reached". If you lower the limit below what users already have, their bookmarks are not deleted. New ones are not set until the user removes the extra ones.

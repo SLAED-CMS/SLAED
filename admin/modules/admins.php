@@ -72,7 +72,7 @@ function admins(): void {
             ['has_content_text' => true, 'content_text' => $lang ? getLangName($lang) : _ALL],
             ['is_col_status' => true, 'attr' => 'data-sort="'.$stat.'"', 'content_html' => $tpl->getHtmlFrag('bootstrap-icon', [
                 'icon_name' => 'shield-fill-check',
-                'title_text' => ($stat === 2) ? _SUPERUSER : (($stat === 1) ? _ADMIN : _NO),
+                'title_text' => ($stat === 2) ? _SUPERUSER : (($stat === 1) ? _ADMIN : _NONE),
                 'color_attr' => ($stat === 2) ? 'var(--sl-accent)' : (($stat === 1) ? 'var(--sl-success)' : 'var(--sl-text-muted)'),
             ])],
             ['is_col_actions' => true, 'content_html' => $tpl->getHtmlFrag('dial', ['dial_title' => _EDITOR, 'dial' => [

@@ -28,7 +28,7 @@ An empty list is not shown. While there is no group at all, the tab shows an emp
 * **Members** — the link "Members: N" leads to the list of users. For a special group these are its members, for a point group everyone with at least the threshold of points and more than zero. The bar under the link shows the number of members against the largest group. A group without members shows "Empty — no members".
 * **Options** — "Full editing" and deleting the group. Before deleting, the panel asks for a confirmation.
 
-A deleted group cannot be brought back. The members of a special group stay on the site without it. If the group limited the entry to a module, the field "Users of the group" of that module is reset to "No". After deleting, the panel answers "The object was deleted successfully." The answer "Error" means that the group is already deleted or the database did not accept the request.
+A deleted group cannot be brought back. The members of a special group stay on the site without it. If the group limited the entry to a module, the field "Users of the group" of that module is reset to "None". After deleting, the panel answers "The object was deleted successfully." The answer "Error" means that the group is already deleted or the database did not accept the request.
 
 ---
 

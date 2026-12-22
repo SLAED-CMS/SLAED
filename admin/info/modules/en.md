@@ -26,7 +26,7 @@ The list **Type** in the top bar chooses what to show. **All** shows every modul
 * **Name** — the localized title of the module (from a language constant) with an icon of its type. The icon "person with a gear" marks a section of the panel, the icon "people" a content module of the site. The icon `(i)` before the name stands at a module hidden from the block of modules. Its hint says "Hidden in the modules block".
 * **Module** — the system name of the module (the name of its folder).
 * **Access** — who sees the module: "All visitors", "Registered users only" or "Administrators only".
-* **Group** — the group the module is open to, or "No".
+* **Group** — the group the module is open to, or "None".
 * **Status** — whether the module is on or off.
 * **Options** — the button with three dots opens the actions (see below).
 
@@ -64,7 +64,7 @@ The menu **Options** → **Full editing** opens the form of the settings of the 
    * *All visitors* — the section is fully open.
    * *Registered users only* — the section is closed to guests (it requires signing in). A guest sees an invitation to register in its place.
    * *Administrators only* — the section is fully hidden on the site and serves internal needs. An administrator with full access and an administrator with the right to this module open it. The others see the message "Sorry, this section of the site is for administrators only."
-5. **Users of the group** — if "Registered users only" is chosen above, the module can be opened to one group only. A user must belong to a special group. A point group lets in everyone who has at least its points. The site answers the others "This module is available only to the user group" and names the group. "No" opens the module to all users. With another value of the field "Who can see this?" the group is not saved.
+5. **Users of the group** — if "Registered users only" is chosen above, the module can be opened to one group only. A user must belong to a special group. A point group lets in everyone who has at least its points. The site answers the others "This module is available only to the user group" and names the group. "None" opens the module to all users. With another value of the field "Who can see this?" the group is not saved.
 6. **Side blocks** and **Centre blocks** — two separate lists that control the blocks on all pages of this module. The list of side blocks offers "Left and right", "Left only", "Right only" or "Off". The list of centre blocks offers "Top and bottom", "Top only", "Bottom only" or "Off". This way the working area can grow. For example, for the module **Forum** it helps to turn off the side blocks, so that they do not narrow it. These two lists also work on the page of the module in the site builder, because that page has no columns of its own.
 7. **Show in the modules block?** — the switch `Yes / No` that tells the system block `blocks/modules.php` whether to show a direct link to this section in the list of modules of the site. The block never shows visitors a module that is off or a module for "Administrators only", whatever the value. To an administrator with the right to the module the block shows them under the main list, in the groups "Inactive modules" and "Administration". The modules with the value "No" stand there too, in the group "Invisible modules".
 

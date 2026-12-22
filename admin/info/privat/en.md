@@ -41,7 +41,7 @@ The headers of all columns except "Options" are clickable and sort **the rows of
 
 ## 2. Preferences
 
-The rules by which the mail works in the account of a user, and the size of its pages. All settings stand in one window "General" and are saved with the button "Save". The panel answers "Changes were saved successfully." If the settings file could not be written, it answers "An error occurred while writing the file!".
+The rules by which the mail works in the account of a user, and the size of its pages. All settings stand in one window "General" and are saved with the button "Save". The panel answers "Changes were saved successfully." If the settings file could not be written, it answers "An error occurred while writing the file!"
 
 ### Lists
 
@@ -52,7 +52,7 @@ The rules by which the mail works in the account of a user, and the size of its 
 ### Sending rules
 
 * **Maximum number of characters in a word** — protection of the layout from unbreakable "sheets" of text. A message whose text has at least one word longer than the limit is not accepted for sending. This check does not read the subject of the message. The length is counted in characters, not in bytes, so Cyrillic and Latin letters are measured the same. *100* by default.
-* **Minimum interval between posts, in seconds** — a pause between two messages of one sender, protection from mass mailing. *60* by default. The user sees the current value in the hint of the sending form: "Interval 60 sec.".
+* **Minimum interval between posts, in seconds** — a pause between two messages of one sender, protection from mass mailing. *60* by default. The user sees the current value in the hint of the sending form: "Interval 60 sec."
 * **Forbid sending messages to yourself?** — with `Yes` a message to one's own account is refused, and the "Inbox" cannot be used as a personal notepad.
 
 ### Folder capacity
@@ -102,15 +102,15 @@ All notices of the page (a refused action, a report about sending, a full folder
 
 The sending form opens in the right column. The recipient field suggests names as you type. When the name matches an account exactly, the field shows a card of the recipient with a rating of their mailbox. The rating is "Mailbox has room", "Mailbox is nearly full" or "Mailbox is full". "Mailbox is nearly full" means that the inbox of the recipient is more than 75 % full. The card does not reveal the exact numbers of someone else's mailbox. Next to it stand hints about the current limits on the sending interval, the length of the name and the length of the subject. The buttons "Reply" and "Forward" open the same form with the data filled in, and the button "Clear" empties all three fields.
 
-After sending, the user sees "Message to the user … has been successfully sent." A refusal names the cause:
+After sending, the user sees "The message to user … has been sent." A refusal names the cause:
 
 * "The name of the recipient is missing! Enter the full name of the user or choose it from the list." — the recipient field is empty.
 * "No recipient with this name was found! Check the user name and try again." — there is no account with this name.
 * "Sending messages to yourself is forbidden!" — the ban on writing to oneself is on.
 * "The title/name field is left empty!" and "The text field is left empty!" — an empty subject or text.
 * "You have entered a word that is too long!" — a word in the text is longer than the limit from the settings.
-* "The minimum time period between the publication of reports is 60 seconds." — the pause after the last message has not passed yet. The number comes from the settings.
-* "Message to the user … may not be sent because of an overflow of his Inbox." — the mailbox of the recipient is full.
+* "The minimum interval between messages is 60 seconds." — the pause after the last message has not passed yet. The number comes from the settings.
+* "The message to user … cannot be sent because their inbox is full." — the mailbox of the recipient is full.
 
 > [!TIP]
 > A direct link such as `/account/privat/123` opens a given message, and the E-Mail notices hold exactly such a link. Someone else's message does not open by such a link: the user sees an empty reading area.

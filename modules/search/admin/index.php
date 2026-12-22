@@ -118,7 +118,9 @@ function getSearchbox(string $type = 'search'): string {
     $sort = getVar('req', 'sort', 'num', ($type === 'toplist') ? 4 : 3);
     $order = getVar('req', 'order', 'num', 2);
     $sorts = [];
-    foreach ([1 => _SWORD, 2 => _MODUL, 3 => _DATE, 4 => _HITS] as $key => $val) $sorts[] = ['value_attr' => (string)$key, 'label_text' => $val, 'is_selected' => $sort == $key];
+    foreach ([1 => _SWORD, 2 => _MODUL, 3 => _DATE, 4 => _SEARCH_HITS] as $key => $val) {
+        $sorts[] = ['value_attr' => (string)$key, 'label_text' => $val, 'is_selected' => $sort == $key];
+    }
     $hidden = [['nameattr' => 'name', 'valueattr' => 'search']];
     if ($type === 'toplist') $hidden[] = ['nameattr' => 'op', 'valueattr' => 'toplist'];
     return $tpl->getHtmlFrag('list-filter', [
@@ -209,7 +211,7 @@ function search(bool $top = false): void {
         'head' => [
             ['content' => _SWORD, 'is_truncate' => true],
             ['content' => _MODUL, 'is_truncate' => true],
-            ['content' => _HITS, 'is_col_count' => true],
+            ['content' => _SEARCH_HITS, 'is_col_count' => true],
             ['content' => _DATE, 'is_col_date' => true],
             ['content' => _FUNCTIONS, 'is_col_actions' => true, 'nosort' => true],
         ],
@@ -325,9 +327,9 @@ function edit(): void {
         ],
         ['label_html' => _DATE, 'field_html' => getTplAddDateTime(['name' => 'time', 'label' => _DATE, 'time' => (string)$time, 'with' => true, 'max' => 16])],
         [
-            'label_for' => 'f-hits', 'label_html' => _HITS,
+            'label_for' => 'f-hits', 'label_html' => _SEARCH_HITS,
             'field_html' => $tpl->getHtmlFrag('input', [
-                'itype' => 'number', 'name_attr' => 'hits', 'input_id' => 'f-hits', 'value_attr' => (string)$hits, 'placeholder_text' => _HITS,
+                'itype' => 'number', 'name_attr' => 'hits', 'input_id' => 'f-hits', 'value_attr' => (string)$hits, 'placeholder_text' => _SEARCH_HITS,
             ]),
         ],
     ];
@@ -392,8 +394,10 @@ function delete(): void {
             'field_html' => $tpl->getHtmlFrag('select', ['name_attr' => 'cmod', 'selectid' => 'f-cmod', 'options' => getSearchmodsOpts('')]),
         ],
         [
-            'label_for' => 'f-days', 'label_html' => _DAYS,
-            'field_html' => $tpl->getHtmlFrag('input', ['itype' => 'number', 'name_attr' => 'days', 'input_id' => 'f-days', 'value_attr' => '30', 'placeholder_text' => _DAYS]),
+            'label_for' => 'f-days', 'label_html' => _SEARCH_DAYS,
+            'field_html' => $tpl->getHtmlFrag('input', [
+                'itype' => 'number', 'name_attr' => 'days', 'input_id' => 'f-days', 'value_attr' => '30', 'placeholder_text' => _SEARCH_DAYS,
+            ]),
         ],
         [
             'label_for' => 'f-mode', 'label_html' => _DELETE,

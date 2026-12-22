@@ -494,7 +494,7 @@ function edit(): void {
         .getNodeReportRows($type, $node)
         .getNodeAdminForm($type, $vals, $errs, $node->id, $ver, $node->status, $clash, $node->title);
     if ($card) {
-        $when = fn(?string $val): string => ($val === null) ? _NO : format_time($val, _TIMESTRING);
+        $when = fn(?string $val): string => ($val === null) ? _NONE : format_time($val, _TIMESTRING);
         $rows = [
             ['label_html' => _URL, 'field_html' => htmlspecialchars($card['url'], ENT_QUOTES, 'UTF-8')],
             ['label_html' => _NODE_PERIOD, 'field_html' => $card['refresh'] ? $card['refresh'].' '._SEC : _NODE_MANUAL],
@@ -502,7 +502,7 @@ function edit(): void {
             ['label_html' => _LASTCHECK, 'field_html' => htmlspecialchars($when($card['checked']), ENT_QUOTES, 'UTF-8')],
             ['label_html' => _NODE_SYNCED, 'field_html' => htmlspecialchars($when($card['synced']), ENT_QUOTES, 'UTF-8')],
             ['label_html' => _NODE_FAILS, 'has_field_text' => true, 'field_text' => $card['fails']],
-            ['label_html' => _ERROR, 'field_html' => ($card['error'] !== '') ? htmlspecialchars($card['error'], ENT_QUOTES, 'UTF-8') : _NO],
+            ['label_html' => _ERROR, 'field_html' => ($card['error'] !== '') ? htmlspecialchars($card['error'], ENT_QUOTES, 'UTF-8') : _NONE],
         ];
         $hidden = [['name_attr' => 'name', 'value_attr' => 'node'], ['name_attr' => 'op', 'value_attr' => 'sync'], ['name_attr' => 'id', 'value_attr' => $node->id],
             ['name_attr' => 'type', 'value_attr' => $type->name], ['name_attr' => 'token', 'value_attr' => getSiteToken('node')]];

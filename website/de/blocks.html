@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=6b4a7d23" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Blöcke","image":"https://slaed.de/assets/img/social-panel.jpg","description":"Seitenblöcke, Banner, RSS-Feeds und freie Blöcke in SLAED CMS: Positionen, Seiten, wer einen Block sieht, sein Ablauf und der Code von Dateiblöcken.","url":"https://slaed.de/blocks.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Blöcke","image":"https://slaed.de/assets/img/social-panel.jpg","description":"Seitenblöcke, Banner, RSS-Feeds und freie Blöcke in SLAED CMS: Positionen, Seiten, wer einen Block sieht, sein Ablauf und der Code von Dateiblöcken.","url":"https://slaed.de/blocks.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-22","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Adminpanel","item":"https://slaed.de/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Blöcke"}]}</script>
 </head>
 <body>
@@ -197,11 +197,11 @@
           </ol>
         </nav>
         <h1>Blöcke</h1>
-        <p class="sl-lead">Ein Block ist ein kleiner Kasten neben dem Inhalt: ein Menü, ein Banner, ein Feed oder ein Hinweis. Der Bereich Blöcke legt Blöcke an und bestimmt, wo und für wen sie erscheinen.</p>
+        <p class="sl-lead">Ein Block ist ein kleiner Kasten neben dem Inhalt: ein Menü, ein Banner, ein Feed oder ein Hinweis. Der Bereich Blöcke und Banner legt Blöcke an und bestimmt, wo und für wen sie erscheinen.</p>
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Adminpanel</span></li>
           <li><span class="sl-pill">5 Min. Lesezeit</span></li>
-          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+          <li><span class="sl-pill">Aktualisiert am 22.12.2026</span></li>
           <li><a class="sl-pill" href="/administrators.html#permissions" title="Der Bereich steht einem Administrator mit vollem Zugriff offen">Nur mit vollem Zugriff</a></li>
         </ul>
       </header>
@@ -262,7 +262,7 @@
     <tr><td><span class="sl-ui"><span>Datei-Name</span></span></td><td>Eine Datei aus <code>blocks/</code> für einen Dateiblock.</td></tr>
     <tr><td><span class="sl-ui"><span>Inhalt</span></span></td><td>Der Text eines HTML-Blocks in Markdown, bis zu 64 KB.</td></tr>
     <tr><td><span class="sl-ui"><span>Position</span></span></td><td><span class="sl-ui"><span>Links</span></span>, <span class="sl-ui"><span>Rechts</span></span>, <span class="sl-ui"><span>Mitte oben</span></span> oder <span class="sl-ui"><span>Mitte unten</span></span>.</td></tr>
-    <tr><td><span class="sl-ui"><span>Display-Block in den Modulen</span></span></td><td>Die Seiten, die den Block zeigen. Siehe unten.</td></tr>
+    <tr><td><span class="sl-ui"><span>Block in den Modulen anzeigen</span></span></td><td>Die Seiten, die den Block zeigen. Siehe unten.</td></tr>
     <tr><td><span class="sl-ui"><span>Aktivieren?</span></span></td><td>Ein oder aus.</td></tr>
     <tr><td><span class="sl-ui"><span>Dauer, in Tagen</span></span></td><td>Wie viele Tage der Block läuft, bis zu 3650. 0 bedeutet ohne Begrenzung.</td></tr>
     <tr><td><span class="sl-ui"><span>Nach dem Ablauf</span></span></td><td>Den Block nach Ablauf der Zeit deaktivieren oder löschen.</td></tr>
@@ -271,12 +271,12 @@
 </table></div>
 <p>Ein Block ohne Inhalt, Datei und Feed wird nicht gespeichert. Auf einer mehrsprachigen Website zeigt das Feld <b>Sprache</b> einen Block nur in einer Sprache.</p>
 <h3 id="where-a-block-shows"><span>Wo ein Block erscheint</span><a class="sl-anchor" href="#where-a-block-shows" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
-<p>Die Liste <span class="sl-ui"><span>Display-Block in den Modulen</span></span> enthält die Module, jeden Inhaltstyp und die Seiten des Website-Baukastens. Setzen Sie bei den Seiten für den Block einen Haken. Vier Schalter ändern die Bedeutung:</p>
+<p>Die Liste <span class="sl-ui"><span>Block in den Modulen anzeigen</span></span> enthält die Module, jeden Inhaltstyp und die Seiten des Website-Baukastens. Setzen Sie bei den Seiten für den Block einen Haken. Vier Schalter ändern die Bedeutung:</p>
 <ul>
   <li><span class="sl-ui"><span>Nur auf der Hauptseite</span></span> zeigt den Block nur auf der Startseite.</li>
   <li><span class="sl-ui"><span>In allen Modulen</span></span> zeigt ihn auf jeder Seite.</li>
   <li><span class="sl-ui"><span>Alle außer den markierten Modulen</span></span> zeigt ihn überall außer auf den angehakten Seiten.</li>
-  <li><span class="sl-ui"><span>Freies Block</span></span> nimmt ihn aus seiner Position. Er erscheint nur über ein Tag.</li>
+  <li><span class="sl-ui"><span>Freier Block</span></span> nimmt ihn aus seiner Position. Er erscheint nur über ein Tag.</li>
 </ul>
 <h3 id="the-checks-of-a-block"><span>Die Prüfungen eines Blocks</span><a class="sl-anchor" href="#the-checks-of-a-block" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h3>
 <p>Ein Block erscheint auf einer Seite nur, wenn jede Prüfung zutrifft:</p>
@@ -286,7 +286,7 @@
     <tr><td>Ein</td><td><span class="sl-ui"><span>Aktivieren?</span></span></td><td>Der Block ist eingeschaltet.</td></tr>
     <tr><td>Sprache</td><td><b>Sprache</b></td><td>Das Feld nennt die Sprache des Besuchers oder ist leer. Nur eine mehrsprachige Website hat dieses Feld.</td></tr>
     <tr><td>Zone</td><td><span class="sl-ui"><span>Position</span></span></td><td>Die Seite zeigt diese Zone. Das entscheiden die Felder <span class="sl-ui"><span>Seitenblöcke</span></span> und <span class="sl-ui"><span>Mittlere Blöcke</span></span> der Seite, siehe <a href="/page-rendering.html#the-zones-of-blocks">Die Zonen der Blöcke</a>.</td></tr>
-    <tr><td>Seiten</td><td><span class="sl-ui"><span>Display-Block in den Modulen</span></span></td><td>Die Seite ist angehakt. <span class="sl-ui"><span>In allen Modulen</span></span> lässt jede Seite zu, <span class="sl-ui"><span>Nur auf der Hauptseite</span></span> nur die Startseite.</td></tr>
+    <tr><td>Seiten</td><td><span class="sl-ui"><span>Block in den Modulen anzeigen</span></span></td><td>Die Seite ist angehakt. <span class="sl-ui"><span>In allen Modulen</span></span> lässt jede Seite zu, <span class="sl-ui"><span>Nur auf der Hauptseite</span></span> nur die Startseite.</td></tr>
     <tr><td>Zeit</td><td><span class="sl-ui"><span>Dauer, in Tagen</span></span></td><td>Die Tage sind nicht abgelaufen. Der erste Aufruf nach dem letzten Tag schaltet den Block ab oder löscht ihn, je nach <span class="sl-ui"><span>Nach dem Ablauf</span></span>.</td></tr>
     <tr><td>Zielgruppe</td><td><span class="sl-ui"><span>Wer kann es anschauen?</span></span></td><td>Der Besucher gehört zur Zielgruppe. <span class="sl-ui"><span>Nur Administratoren</span></span> meint Administratoren mit vollem Zugriff, und sie sehen jeden Block.</td></tr>
   </tbody>
@@ -478,7 +478,7 @@
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=b64a714f">
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=930d8ed8">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

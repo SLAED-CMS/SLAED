@@ -39,7 +39,7 @@ function getUpdateView(): string {
         $check,
         ['label' => _UPDATE_FOUND, 'text' => Update::isVersion($state['found']['version'] ?? null) ? $state['found']['version'] : _UPDATE_NONE],
         ['label' => _UPDATE_SIGN, 'text' => ($bits & 1) ? _UPDATE_SODIUM : _UPDATE_OWN],
-        ['label' => _UPDATE_UNZIP, 'text' => $unzip] + (($unzip === '') ? ['chip' => _NO, 'tone' => 'danger'] : []),
+        ['label' => _UPDATE_UNZIP, 'text' => $unzip] + (($unzip === '') ? ['chip' => _NONE, 'tone' => 'danger'] : []),
     ];
     $hid = getFieldIds('', 'sid')['hint'];
     $sid = $tpl->getHtmlFrag('code-block', ['lang_text' => 'sid', 'label_text' => _UPDATE_SID, 'copy_text' => _COPY, 'done_text' => _COPYDONE,

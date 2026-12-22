@@ -402,7 +402,7 @@ final class Field {
                 }
                 return $tpl->getHtmlFrag('check-list', ['labelledby' => $base['input_id'].'-label', 'describedby' => $base['describedby'], 'items' => $boxes]);
             }
-            $list = [['value_attr' => '', 'label_text' => _NO, 'is_selected' => !$pick]];
+            $list = [['value_attr' => '', 'label_text' => _NONE, 'is_selected' => !$pick]];
             foreach ($live as $key => $item) {
                 $list[] = ['value_attr' => $key, 'label_text' => $this->getFieldText($item['title']), 'is_selected' => isset($pick[$key])];
             }

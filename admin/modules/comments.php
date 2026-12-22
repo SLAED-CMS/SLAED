@@ -85,7 +85,7 @@ function comments(): void {
         $comment = trim(strip_tags((string)$prs->filterContent($val['body'], true, $cmod, 0, 'breaks')));
         $comment = cutstr($comment, 120);
         $comment = filterTextHighlight($comment, $chng);
-        $iptext = $ip ? Geoip::getIpHtml($ip) : _NO;
+        $iptext = $ip ? Geoip::getIpHtml($ip) : _NONE;
         $act = $stat ? 0 : 1;
         $who = $nick ?: (string)$val['name'];
         $page = 'index.php?name='.$cmod.'&op=view&id='.$cid.'&at='.$id;
@@ -156,13 +156,13 @@ function edit(): void {
     $ip = (string)($row['ip'] ?? '');
     $modlabel = getModuleTitle($cmod);
     $post = $nick ? user_info($nick, null) : htmlspecialchars(($row['name'] ?? '') ?: _ANONYM, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-    $iptext = $ip ? Geoip::getIpHtml($ip) : _NO;
+    $iptext = $ip ? Geoip::getIpHtml($ip) : _NONE;
     $rows = [
         ['label_html' => _MODUL, 'field_html' => htmlspecialchars($modlabel, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')],
         ['label_html' => _ID, 'field_html' => (string)($row['cid'] ?? '')],
         ['label_html' => _POSTEDBY, 'field_html' => $post],
         ['label_html' => _DATE, 'field_html' => format_time((string)($row['time'] ?? ''), _TIMESTRING)],
-        ['label_html' => _CHANGED, 'field_html' => ((string)($row['edited'] ?? '') !== '') ? format_time((string)$row['edited'], _TIMESTRING) : (string)_NO],
+        ['label_html' => _CHANGED, 'field_html' => ((string)($row['edited'] ?? '') !== '') ? format_time((string)$row['edited'], _TIMESTRING) : (string)_NONE],
         ['label_html' => _IP, 'field_html' => $iptext],
         ['label_html' => _STATUS, 'field_html' => ad_status('', $row['status'] ?? null)],
         [
@@ -301,7 +301,7 @@ function config(): void {
                 'selectid' => 'f-link',
                 'options' => [[
                     'value_attr' => '0',
-                    'label_text' => _NO,
+                    'label_text' => _NONE,
                     'is_selected' => (string)($conf['comments']['link'] ?? '0') === '0',
                 ], [
                     'value_attr' => '1',
