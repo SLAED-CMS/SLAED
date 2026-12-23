@@ -289,11 +289,10 @@ h1.sl-title {
   display: block;
 }
 
-/* Tables: list layout; a table inside a text carries no class and takes the lines of the framed one */
+/* Tables: list layout */
 .sl-table,
 .sl-table-list,
-.sl-table-list-sort,
-#content table:not([class]) {
+.sl-table-list-sort {
   width: 100%;
   border-collapse: collapse;
   border-spacing: 0;
@@ -309,7 +308,8 @@ h1.sl-title {
   text-align: right;
 }
 
-.sl-table-head th {
+.sl-table-head th,
+#content table:not([class]):has(> thead) thead th {
   padding: var(--sl-space-5) var(--sl-space-6) var(--sl-space-4) var(--sl-space-6);
   background-color: var(--sl-bg-subtle);
   border-bottom: 1px solid var(--sl-border);
@@ -326,11 +326,13 @@ h1.sl-title {
 /* A short line parts two column titles, as in the panel, as tall as the text between the insets of the title. Aurora has
    no sticky head, so the line is a box of its own and the background of the title stays the one its text is read on. The title over the forum tile has no text, so the
    title after it takes no line */
-.sl-table-head th + th {
+.sl-table-head th + th,
+#content table:not([class]):has(> thead) thead th + th {
   position: relative;
 }
 
-.sl-table-head th + th::before {
+.sl-table-head th + th::before,
+#content table:not([class]):has(> thead) thead th + th::before {
   content: "";
   position: absolute;
   top: var(--sl-space-5);
@@ -344,12 +346,40 @@ h1.sl-title {
   content: none;
 }
 
-.sl-table-head th:first-child {
+.sl-table-head th:first-child,
+#content table:not([class]):has(> thead) thead th:first-child {
   border-radius: var(--sl-radius-2) 0 0 0;
 }
 
-.sl-table-head th:last-child {
+.sl-table-head th:last-child,
+#content table:not([class]):has(> thead) thead th:last-child {
   border-radius: 0 var(--sl-radius-2) 0 0;
+}
+
+/* A table of a text wears the head and the lines of a list in a light frame; one without a head is a page laid out by hand and stays as it is */
+#content table:not([class]):has(> thead) {
+  width: 100%;
+  margin-bottom: var(--sl-space-7);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-2);
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: var(--sl-bg);
+}
+
+#content table:not([class]):has(> thead) thead th {
+  color: var(--sl-text-strong);
+  vertical-align: bottom;
+  white-space: normal;
+}
+
+#content table:not([class]):has(> thead) tbody > tr > * {
+  padding: var(--sl-space-3) var(--sl-space-6);
+  vertical-align: top;
+}
+
+#content table:not([class]):has(> thead) tbody > tr + tr > * {
+  border-top: 1px dashed var(--sl-border);
 }
 
 .sl-table-cell {
@@ -5946,17 +5976,14 @@ dialog.sl-editor-emoji-panel {
 .sl-table > tfoot > tr > th,
 .sl-table > thead > tr > td,
 .sl-table > tbody > tr > td,
-.sl-table > tfoot > tr > td,
-#content table:not([class]) th,
-#content table:not([class]) td {
+.sl-table > tfoot > tr > td {
   padding: var(--sl-space-3);
   line-height: var(--sl-line-normal);
   vertical-align: top;
   border-top: 1px solid var(--sl-border-subtle);
 }
 
-.sl-table > thead > tr > th,
-#content table:not([class]) thead th {
+.sl-table > thead > tr > th {
   vertical-align: bottom;
   border-bottom: var(--sl-table-border) solid var(--sl-border-subtle);
 }
