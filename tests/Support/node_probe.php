@@ -4,15 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the Node core: the schema and the closed class map, the reads of NodeQuery and the request context, and the type writer
-# It boots the real core the way index.php does, so what it reports about loading is what a request sees: the map registered and no Node class declared yet
-# The schema is read from the shipped SQL files and never written out here; the statements are split by the installer splitter lifted out of core/admin.php
-# Without a mode two disposable databases are created: one installed fresh, one installed without Node and brought up by the update, twice
-# The mode query boots on a scratch copy of the configuration that carries the probe types, fills one disposable database and reads it through NodeQuery
-# The mode context is a child of the mode query: it boots against that database as one visitor and answers the context getNodeContext() builds for the request
-# The mode service boots on scratch sources, backup, cache and upload root shared with its children crash, restore and race, and drives NodeService on one disposable database
-# The mode material boots the same way for the material writer and writes materials through copies of the reader and the writer whose factory knows a recording extension
-# Nothing touches the site database, config/, storage/ or uploads/ of the stand
+# CLI probe for the Node core on disposable databases and scratch folders; it never touches the site database, config/, storage/ or uploads/
 $probework = (string)($argv[1] ?? '');
 $pmode = (string)($argv[2] ?? '');
 $pargs = array_slice($argv, 3);

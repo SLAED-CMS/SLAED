@@ -4,13 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the theme-creation gate described in docs/TEMPLATES.md: the runtime file list a theme package has to satisfy
-# It boots the real core like index.php, so getThemeFaults() reads the shipped editor manifests rather than a list a fixture invented
-# The caller hands the theme names to ask about; the scratch copy itself is built and removed through tests/Support/theme_scratch.php
-# That is the one lifecycle both halves of the theme-creation gate share: the static half in ThemeCreationTest and the HTTP half of the screenshot runner
-# The screenshot runner has no PHP of its own and reaches the lifecycle through the `make`, `pick` and `gone` jobs below
-# The job `assets` writes nothing, and `make` and `gone` touch only a templates/scratch-* directory this file named
-# The job `pick` moves one users row back and forth and answers with the value it replaced, so the caller can put it back in its own finally
+# CLI probe for the theme gate and the screenshot runner; pick changes a users row of the site and answers the old value, which the caller puts back
 $probework = (string)($argv[2] ?? '');
 require_once __DIR__.'/probe_boot.php';
 require_once BASE_DIR.'/core/system.php';

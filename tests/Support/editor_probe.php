@@ -4,10 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the length of an editor text: the room a field has and the write guard that holds a text to it
-# It boots the real core like index.php, so the room table, Parser::EMBEDMAX and the shipped locale files answer the way a request would rather than the way a fixture would
-# The caller hands the store names it read off the call sites in a file, because scanning the tree belongs to the test and a Windows shell strips the quotes out of an argument
-# Nothing under the site tree is read or written: every scenario is one call into checkEditorTextRoom(), which measures a string and never stores one
+# CLI probe for the room of an editor text; the store names come in a file, because a Windows shell strips the quotes out of an argument
 $probework = (string)($argv[2] ?? '');
 require_once __DIR__.'/probe_boot.php';
 require_once BASE_DIR.'/core/system.php';

@@ -4,11 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the units of the 8.0 data update in update.php
-# The second argument names the unit, points when it is left out; every unit shares the schema, the lifted update code and the scratch site
-# The update cannot be required from CLI: it is a request handler that acts on load, so its functions are lifted out of the source by name
-# BASE_DIR and CONFIG_DIR point into scratch, so the manifest, the snapshot, the mark and every configuration file the unit writes stay away from the site
-# Nothing touches the site database either: the probe creates its own schema, works only in it, and drops it again
+# CLI probe for the 8.0 data update in a disposable schema and site; update.php acts on load, so its functions are lifted out of the source by name
 $probework = str_replace('\\', '/', (string)($argv[1] ?? ''));
 if ($probework === '') $probework = str_replace('\\', '/', sys_get_temp_dir()).'/slaed_update_probe';
 define('BASE_DIR', $probework.'/site');
@@ -30,8 +26,7 @@ const PROBEBAL = [2 => 10, 3 => 0, 4 => 4294967295];
 # The rules of a 6.2 site: period, switch and place of two remaining scopes, a zero period among them, and two scopes of modules that left the release
 const PROBEOLD = ['account' => '2592000|1|0', 'forum' => '0|0|1', 'shop' => '86400|1|1', 'news' => '2592000|1|0'];
 
-# The rows of the old shared table as id, target, module, time, account and address: two addresses of one account, a guest, two spellings of one IPv6 address
-# The rest are a poll, two other events, a row of the shop that left the release, a forum reply that is no target, and an account without an address
+# The rows of the old shared table as id, target, module, time, account and address; rows 4 and 5 are one IPv6 address in two spellings
 const PROBEROWS = [
     [1, 2, 'account', '1000000000', 9, '1.1.1.1'], [2, 2, 'account', '1700000000', 9, '2.2.2.2'], [3, 2, 'account', '1700000100', 0, '3.3.3.3'],
     [4, 5, 'forum', '1700000200', 0, '2001:DB8:0:0:0:0:0:1'], [5, 5, 'forum', '1700000205', 0, '2001:db8::1'], [6, 35, 'voting', '1700000300', 9, '4.4.4.4'],
@@ -416,9 +411,7 @@ function getRateFlight(): array {
     return $out;
 }
 
-# The definitions of a 6.2 site: a select, a text with a default, a switched off position, a date, a moment and a textarea, with the duty slot as 1, 2, 0 and empty
-# An empty slot is written as 0 the way the 6.2 form did, because two pipes in a row already part two positions; only the very last slot of the string can be empty
-# The forum keeps a switched off position between two selects, so a row can follow the full or the short layout; the order area belongs to a module that left the release
+# The definitions of a 6.2 site; an empty slot is written as 0, as the 6.2 form did, because two pipes in a row already part two positions
 const PROBEDEFS = [
     'account' => 'Version|A,B,C|3|1||Name|John|1|2||0|0|1|1||Born|0|5|2||Seen|0|4|0||Notes|0|2|',
     'forum' => 'Sys|X,Y|3|2||0|0|1|1||Host|L,R|3|2',
@@ -558,8 +551,7 @@ function getFieldStop(): array {
     return $out;
 }
 
-# The sources of a 6.2 site as the configuration step meets them next to the release: each keeps its values in its own variable, as one array or key by key
-# The source seo carries SEO keys the global of 6.2 also had, header is code that prints, core is code without settings, and db, news and templ have no successor
+# The sources of a 6.2 site as the configuration step meets them; header is code that prints, and db, news and templ have no successor
 const CONFOLD = [
     'global' => "\$conf = array (\n  'sitename' => 'Old site',\n  'version' => '6.2.0 Pro',\n  'close' => '0',\n  'language' => 'russian',\n  'module' => 'news,forum',\n"
         ."  'amod' => 'news',\n  'css_f' => 'plugins/jquery/ui/',\n  'script_a' => '1',\n  'script_b' => '1',\n"
@@ -1032,8 +1024,7 @@ function getTableClean(): array {
     return $out;
 }
 
-# The texts of the text site as table, id, column and stored text: node 1 and the help reply comment 2 are Markdown by origin, forum 2 is a post of 2026
-# Forum 1 carries a textarea field, the own block of account 3 is too long for its column once escaped
+# The stored texts as table, id, column and text; node 1 and comment 2 are Markdown by origin, forum 2 is a post of 2026
 const WORDROWS = [
     ['nodes', 1, 'body', "[b]Bold[/b] text\n- item *05"],
     ['comment', 1, 'body', "[quote]Q[/quote]<br />\n# not a heading *05"],

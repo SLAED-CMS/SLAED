@@ -4,9 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the Backup integration tests
-# It boots the real core like index.php, one scenario per process, and drives the class against a disposable database it creates and drops again
-# Nothing touches the site database or storage/backup - every scenario works in its own schema and in a scratch backup root, and the report says whether both were left clean
+# CLI probe for the Backup class; every scenario has a disposable schema and a scratch backup root, never the site database or storage/backup
 $probework = (string)($argv[2] ?? '');
 require_once __DIR__.'/probe_boot.php';
 require_once BASE_DIR.'/core/system.php';

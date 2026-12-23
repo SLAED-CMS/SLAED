@@ -5,7 +5,6 @@
 # Website: slaed.net
 
 # Verifies signatures the way a site without the extension sodium does, run by UpdateSignTest under php -n so no extension loads
-# Arguments: the message, its signature, a forged message and two public keys, each in base64; the answer is one JSON line
 
 define('FUNC_FILE', true);
 define('BASE_DIR', str_replace('\\', '/', dirname(__DIR__, 2)));

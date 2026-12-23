@@ -4,15 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# Compares the IPv6 prefix list of core/classes/upload.php against the IANA global unicast registry and reports what the two disagree about
-# The class only visits addresses inside a prefix IANA has delegated to a regional registry, so a prefix delegated after this installation was built is refused until it is added
-# That is deliberate - an unknown prefix is refused rather than trusted - but it has to be visible, which is what this tool is for
-#
-# Usage: php tools/ipv6-registry-check.php [report|json]
-# Exit code: 0 when the list matches the registry, 1 when it does not, 2 when the registry could not be read
-# No credentials, no arguments, nothing written: one HTTPS GET and a comparison
-#
-# Run it by hand after a release, or from the scheduler; a difference is one line to add to Upload::ALLOWSIX, and the registry moves about once every five years
+# Compares the IPv6 prefixes of core/classes/upload.php with the IANA registry; the class refuses an unknown prefix on purpose, so a new one is added there
 
 if (PHP_SAPI !== 'cli') die('Illegal file access');
 

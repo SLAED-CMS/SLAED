@@ -4,9 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for isModGroup(): the function is lifted out of core/user.php and run over a scripted account, module and group, so no scenario boots the core
-# The rows carry native integers as PDO answers them with emulated prepares off, which is what a string comparison of the group flag never matched
-# The scenario comes base64 encoded, since the shell of Windows strips the quotes of a JSON argument
+# CLI probe for isModGroup(); the rows carry native integers, as PDO answers them with emulated prepares off, which a string comparison never matches
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

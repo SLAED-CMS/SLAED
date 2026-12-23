@@ -4,19 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# Walks the routes of an upload and what each leaves behind against a running stand over real HTTP
-# The unit suite proves the class; this proves the adapters, which only exist as request handlers and cannot be reached by a double
-# Every scenario compares the upload tree and the database before and after itself and removes what it created, so a run leaves the stand as it found it
-#
-# Usage: php tools/upload-route-check.php <base-url> [read|write|editor|all]
-# Credentials come from the environment and never from the command line, because an argument list is readable by every process on the host:
-#   SLAED_ADMIN_NAME, SLAED_ADMIN_PASS, SLAED_USER_NAME, SLAED_USER_PASS
-# Optional: SLAED_REMOTE_URL names a public file for the positive remote row; without it that row reports as not run rather than as passed
-# Optional: SLAED_ROUTE_INSECURE=1 disables TLS verification, for a stand with a self signed certificate only
-#
-# The editor mode rewrites the two upload switches of the forum record in config/uploads.php
-# Every mode that drops the compiled configuration also makes the server mint a fresh master secret into config/security.php, so that file is guarded and restored whatever happens
-# It restores what it changed byte for byte, but it changes it while it runs; run it against a stand, never against production data
+# Walks the upload routes of a running stand over real HTTP, never of production: it rewrites config/uploads.php while it runs and restores it after
 
 if (PHP_SAPI !== 'cli') die('Illegal file access');
 

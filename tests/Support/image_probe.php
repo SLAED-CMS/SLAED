@@ -4,9 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the image pipeline: thumbnails and their formats
-# It boots the real core like index.php, one scenario per process, and drives getImageThumb() against fixtures GD writes itself
-# Nothing under the site upload tree is read or written - every fixture and every thumbnail lives below the scratch root the caller passed
+# CLI probe for getImageThumb() over the real core; every fixture and thumbnail lies in the scratch root, never in the upload tree of the site
 $probework = (string)($argv[2] ?? '');
 require_once __DIR__.'/probe_boot.php';
 require_once BASE_DIR.'/core/system.php';

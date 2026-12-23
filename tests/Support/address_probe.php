@@ -4,9 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the label crawl of tools/label-audit.mjs: what a readable path of the stand names, read the way public/index.php reads it
-# The job paths answers for every path the operation its second part names under its prefix, else the kind of the entity the registry holds for it
-# It reads the site database and writes nothing
+# CLI probe for the label crawl of tools/label-audit.mjs: what a readable path names; it reads the site database and never writes to it
 $probework = (string)($argv[2] ?? '');
 require_once __DIR__.'/probe_boot.php';
 require_once BASE_DIR.'/core/system.php';

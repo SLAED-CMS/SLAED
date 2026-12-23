@@ -4,8 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# A fixture for the markup scan: one class attribute folded out of two tokens and one inline style
-# Three strings here only look like markup - a regular expression, a feed element and a sentence
+# A fixture for the markup scan: UiAuditTest counts what stands here, so the strings that only look like markup are part of the answer
 
 # The split div is meant to fold into markup, while the regex, the feed element and the class word are not
 function getFixtureRow(string $name): string {

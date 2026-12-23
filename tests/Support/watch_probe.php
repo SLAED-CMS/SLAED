@@ -4,8 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the request reading of core/security.php, the info page of core/helpers.php and the login limit of the captcha class, lifted out of their sources over stubs
-# The stubs record instead of stopping the request, and nothing but the work folder of the argument is written
+# CLI probe for the request reading, the info page and the login limit of the captcha, over stubs that record instead of stopping the request
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

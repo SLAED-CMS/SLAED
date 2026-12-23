@@ -4,10 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# The lifecycle of a scratch theme, which is the theme contract of docs/TEMPLATES.md carried out in code: copy an etalon whole and repaint only its API block
-# The API block lives in its base.css, and the copy is removed afterwards against a path this file built and never one it guessed
-# It lives here rather than inside a test because two gates ask the same question of the same copy: ThemeCreationTest and the screenshot runner
-# A lifecycle spelled twice drifts into two lifecycles
+# The lifecycle of a scratch theme, spelled once for ThemeCreationTest and the screenshot runner, since two copies would drift apart
 require_once dirname(__DIR__, 2).'/tools/ui-audit.php';
 
 # Copy one etalon under a name nothing else uses and repaint its palette, which is the whole of "creating a theme"

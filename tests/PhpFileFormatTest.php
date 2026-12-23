@@ -15,6 +15,7 @@ class PhpFileFormatTest extends TestCase
     ];
     private const MAXLINE = 180;
     private const FREEFILE = '#^(admin/modules/[^/]+\.php|modules/[^/]+/(admin/)?index\.php)$#';
+    private const HEADROW = '/^# (\d{4} - \d{4} SLAED|License: MIT|Website: slaed\.net)$/';
     private const HEADWORDS = [T_ATTRIBUTE, T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_FINAL, T_ABSTRACT];
 
     # Collect the PHP files of the tree once for the class
@@ -111,14 +112,14 @@ class PhpFileFormatTest extends TestCase
         $this->assertEmpty($errors, "Проблемы с окончаниями строк:\n".implode("\n", $errors));
     }
 
-    # No comment wraps onto a following comment line
+    # No comment stands straight under another one, whether it continues that line or adds a sentence of its own
     public function testPhpCommentsSingleLine(): void
     {
         $errors = [];
         foreach (self::getCodeFiles() as $rel => $file) {
-            foreach (self::getWrappedComments(self::getFileTokens($file)) as $line) $errors[] = "$rel:$line - комментарий продолжает предыдущую строку #";
+            foreach (self::getStackedComments(self::getFileTokens($file)) as $line) $errors[] = "$rel:$line - комментарий стоит сразу под другим комментарием";
         }
-        $this->assertEmpty($errors, "Перенесённые комментарии (.rules/code.md, Comments):\n".implode("\n", $errors));
+        $this->assertEmpty($errors, "Комментарии из нескольких строк (.rules/code.md, Comments):\n".implode("\n", $errors));
     }
 
     # No comment stands inside a function body
@@ -188,11 +189,14 @@ class PhpFileFormatTest extends TestCase
         $this->assertEmpty($errors, "Точки в SQL-комментариях (.rules/code.md, Comments):\n".implode("\n", $errors));
     }
 
-    # The wrap check reports a comment that continues the line above
-    public function testWrappedCommentIsDetected(): void
+    # The block check reports every line under the first one, and spares the header of a file, a blank line between two comments and comments behind code
+    public function testStackedCommentIsDetected(): void
     {
         $code = "<?php\n# Reads the list of materials of one type,\n# ordered by date\n# Returns an empty array on failure\nfunction getList(): array { return []; }\n";
-        $this->assertSame([3], self::getWrappedComments(token_get_all($code)));
+        $this->assertSame([3, 4], self::getStackedComments(token_get_all($code)));
+        $head = "<?php\n# Author: Eduard Laas\n# 2005 - 2026 SLAED\n# License: MIT\n# Website: slaed.net\n";
+        $this->assertSame([], self::getStackedComments(token_get_all($head."\n# What the file is\n\n# One\n\$a = 1; # Two\n\$b = 2; # Three\n")));
+        $this->assertSame([6], self::getStackedComments(token_get_all($head."# What the file is\n")));
     }
 
     # The body check reports comments inside functions and closures but not beside classes or namespaces
@@ -239,14 +243,18 @@ class PhpFileFormatTest extends TestCase
         $this->assertSame([2], self::getLongLines($code, true));
     }
 
-    # Answer the lines of a # comment that continues the # comment of the line before in lowercase, the sign of one comment wrapped over two lines
-    private static function getWrappedComments(array $tokens): array
+    # Answer the lines of comments with nothing but a line break after the comment above, the rows of the file header left out
+    private static function getStackedComments(array $tokens): array
     {
         $lines = [];
         $prev = 0;
         foreach ($tokens as $token) {
-            if (!is_array($token) || $token[0] !== T_COMMENT || !str_starts_with($token[1], '#')) continue;
-            if ($prev === $token[2] - 1 && preg_match('/^#\s*[a-z]/', $token[1])) $lines[] = $token[2];
+            if (is_array($token) && $token[0] === T_WHITESPACE) continue;
+            if (!is_array($token) || $token[0] !== T_COMMENT) {
+                $prev = 0;
+                continue;
+            }
+            if ($prev === $token[2] - 1 && !preg_match(self::HEADROW, $token[1])) $lines[] = $token[2];
             $prev = $token[2];
         }
         return $lines;

@@ -4,9 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the file browser of the panel: one page of a directory with its sort, its search and its unused filter, and the way back of an operation
-# It lifts getAdminFileShell() and setFileAction() out of their sources and runs them over the real file layer in a scratch upload tree and over stubs for the rest
-# The scenario comes base64 encoded, since the shell of Windows strips the quotes of a JSON argument: files (name => [bytes, age in days]), dirs, get, post, rows, refs
+# CLI probe for the file browser of the panel; the scenario comes in base64, because a Windows shell strips the quotes of a JSON argument
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

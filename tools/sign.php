@@ -4,14 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# The "go" for a release: signs on the owner's machine what tools/release.php built, with a key file that only a password opens
-# Usage: php tools/sign.php 8.0.1 - signs manifest-beta.json and manifest-stable.json of storage/release/8.0.1/
-# Usage: php tools/sign.php --refresh 8.0.1 - signs the served manifests again with a new time, so they do not expire
-# Usage: php tools/sign.php --note 1760000000 - signs a note that tools/release.php note wrote
-# Usage: php tools/sign.php --keys new primary|recovery <file> [--seed] - creates a key file; --seed takes the 32 bytes from paper instead
-# Usage: php tools/sign.php --keys change [--primary=<file>] [--recovery=<file>] --with=<recovery key> [--key=<primary key>]
-# Options: --key=<file> names the primary key file; without it SLAED_KEY of tools/.env does
-# The private keys never leave the owner's machine: no repository, no server and no CI holds one, and the real sodium extension is required here
+# Signs on the owner's machine what tools/release.php built; a private key never reaches a repository, a server or a CI
 
 if (PHP_SAPI !== 'cli') die('CLI only');
 

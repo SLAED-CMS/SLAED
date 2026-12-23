@@ -4,9 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the Upload class, its local and its remote half
-# It boots the real core like index.php, one scenario per process, and drives the class against a disposable upload root it fills itself
-# Nothing under the site upload tree is read or written - the root, the lock directory, the source files and the logs of every run live below the scratch root the caller passed
+# CLI probe for the Upload class; the upload root, the locks, the sources and the logs of a run lie in scratch, never in the upload tree of the site
 $probework = (string)($argv[2] ?? '');
 require_once __DIR__.'/probe_boot.php';
 define('CACHE_DIR', $probework.'/cache');

@@ -4,10 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the Point class of docs/POINTS.md
-# It boots the real core the way index.php does, then drives the class against a disposable schema that carries the shipped account table and the shipped points journal
-# Every scenario reseeds the journal and the balances, so the order the scenarios run in cannot decide what any of them sees
-# Nothing touches the site database: the probe creates its own schema, works only in it, and drops it again
+# CLI probe for the Point class of docs/POINTS.md; it works in a schema it creates and drops, never in the site database
 $probework = (string)($argv[1] ?? '');
 require_once __DIR__.'/probe_boot.php';
 require_once BASE_DIR.'/core/system.php';

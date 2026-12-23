@@ -4,13 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# Builds a release from a git tag, publishes what tools/sign.php signed, and writes the notes of the master; it never touches a private key
-# Usage: php tools/release.php build v8.0.1 [--from=v8.0.0] [--min=8.0.0] [--expires=45] [--max=<MB>] [--security]
-# Usage: php tools/release.php publish v8.0.1 | publish --note=<id> | publish --keys=<kseq>
-# Usage: php tools/release.php note --level info|warn|danger [--ver "<8.0.2"] [--until 2026-12-31] [--sid <sid>]
-# The output lies in storage/release/<version>/: slaed-<version>.zip, slaed-<version>-from-<from>.zip, files.json and the two manifests
-# Publishing needs the green rehearsal of tools/rehearse.php for the same archives, then pushes the local tag, creates the GitHub release and fills inbox/ of the master
-# Settings of publishing in tools/.env: SLAED_SFTP=user@slaed.net:22 and SLAED_SFTP_PATH=<the folder storage/update/master of slaed.net>
+# Builds a release from a git tag, publishes what tools/sign.php signed and writes the notes of the master; it never touches a private key
 
 if (PHP_SAPI !== 'cli') die('CLI only');
 

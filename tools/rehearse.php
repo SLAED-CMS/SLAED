@@ -4,15 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# Rehearses a built and signed release before tools/release.php publish lets it out; it never touches the site of this tree or its database
-# Usage: php tools/rehearse.php v8.0.1 [--keep]
-# The full archive is first installed clean, as a new site takes it: the site answers, its integrity is clean, and its schema is the one every update must reach
-# Then each archive gets its own run on a fresh site: the full archive of the previous release, installed by its own setup.php into a disposable database
-# The archive and its signed manifest go to the Update class of that site the way an upload by hand gives them, so the site verifies the signature itself
-# The panel of the site runs the dry run, installs, checks the site, its integrity and its schema, and goes back through "Restore the previous version"
-# The first release with an updater has no previous one and ends after its clean run
-# A green rehearsal writes storage/release/<version>/rehearsal.json with the SHA-256 of each archive, which publish requires; a red one deletes it
-# The previous archive is storage/release/<previous>/slaed-<previous>.zip, or the one of the GitHub release when this machine has none; --keep leaves the scratch folder
+# Rehearses a signed release on disposable sites, never on this one; publish of tools/release.php requires the rehearsal.json a green run writes
 
 if (PHP_SAPI !== 'cli') die('CLI only');
 

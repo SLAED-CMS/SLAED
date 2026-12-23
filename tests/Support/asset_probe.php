@@ -4,9 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for docs/PERFORMANCE.md, section "Static Assets": the asset tags the real core prints, with the derived configuration of a request
-# It boots the core like index.php, so doCss(), doScript() and the editor loader answer from the same local.php a page reads
-# The ghost run hands the printers a list and a version map naming a file that does not exist, which proves the page prints from the map and never looks at the disk
+# CLI probe of the asset tags of the real core; the ghost run names a missing file, which proves a page prints from the version map and not from the disk
 $probework = (string)($argv[1] ?? '');
 require_once __DIR__.'/probe_boot.php';
 require_once BASE_DIR.'/core/system.php';

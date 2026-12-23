@@ -4,10 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# The audit of unused code: the plain functions of core/*.php, the language constants and the local variables nobody reads
-# Run by hand, never by PHPUnit or the commit hook; every list is a signal of a token scan, and a name goes only after a search of the whole repository
-# A name reached only through a string built at run time, a template key or another repository reads as unused here
-# Usage: php tools/unused.php [--only=func|const|var]; the exit code is always 0, since no gate rests on these counts
+# The audit of unused code, run by hand; a name reached through a built string, a template key or another repository reads as unused here
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

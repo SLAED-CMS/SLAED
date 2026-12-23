@@ -4,9 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for _login_log of docs/ARCHITECTURE.md, "Journal Boundary": its writer addLoginLog(), its reader getLoginLog(), the monitor count and the cleanup of cachegc
-# It boots the real core with the configuration copied into scratch and both login switches off there, then points the database facade at a disposable schema
-# That schema carries the shipped tables of the administrators, the accounts and the logins; the site database is never written and the schema is dropped again
+# CLI probe for the login journal of docs/ARCHITECTURE.md, on a scratch configuration and a disposable schema, never on the site database
 $probework = (string)($argv[1] ?? '');
 require_once __DIR__.'/probe_boot.php';
 if (!is_dir($probework.'/config')) {

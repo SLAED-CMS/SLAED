@@ -24,8 +24,7 @@ require_once __DIR__.'/Support/test_keys.php';
 # The upload root, its public folders and the one sender, which the file layer and the parser ask without the rest of the core
 require_once BASE_DIR.'/core/stream.php';
 
-# Write the logs and the cache of in-process tests into a directory of this run: the mail tests refuse addresses on purpose, and their lines landed in the site log of the stand
-# The cache holds the lock files of the file layer, so a lock a test takes is never one the stand serializes its writers on
+# The logs and the cache of in-process tests go to a folder of this run, so their lines and locks never meet those of the stand
 define('LOGS_DIR', str_replace('\\', '/', sys_get_temp_dir()).'/slaed-phpunit-'.getmypid().'/logs');
 define('CACHE_DIR', dirname(LOGS_DIR).'/cache');
 define('UPDATE_DIR', dirname(LOGS_DIR).'/update');

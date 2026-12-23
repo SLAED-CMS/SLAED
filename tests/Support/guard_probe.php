@@ -4,10 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for guards of the panel: the escaping of the debug panel, the rename of the admin file, the parent of a category and the repair of the forum last message
-# It lifts the shipped function out of its source and runs it over stubs and an in-memory table, so no scenario boots the core or touches a database
-# BASE_DIR is the scratch root the caller passed, so every rename the scenarios ask for happens inside it and nothing below the site moves
-# Modes: debug prints the panel over a hostile cookie; afile <name> renames; catparent|catnode <id:parent>; forumlast repairs a cycle; rows [value]; menu <keys> orders the menu
+# CLI probe for guards of the panel over stubs; BASE_DIR is the scratch root, so the rename of the admin file never reaches the site
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

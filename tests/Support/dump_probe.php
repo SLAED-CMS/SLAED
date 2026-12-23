@@ -4,9 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the portion mode of Backup: it never loads the core, only the class and config/db.php, the way core/rescue.php will
-# The parent seeds a disposable schema, then runs every portion of a dump and of a restore in a child process of its own, as one request per portion
-# Nothing touches the site database: two disposable schemas and one probe account are created and dropped again
+# CLI probe for the portion mode of Backup, without the core as core/rescue.php runs it; it writes to disposable schemas, never to the site database
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

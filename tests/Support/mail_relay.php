@@ -4,8 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# Minimal SMTP sink for tests/Support/mail_probe.php: it accepts loopback connections, answers the dialogue and records what was delivered, so a drain can be verified end to end
-# It is deliberately not a relay — nothing leaves this host, and the transcript it writes is what the drain tests read back
+# Minimal SMTP sink for tests/Support/mail_probe.php; it is deliberately not a relay, so nothing it accepts leaves this host
 error_reporting(0);
 ini_set('display_errors', '0');
 $port = intval($argv[1] ?? 0);

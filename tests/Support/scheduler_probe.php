@@ -4,8 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the scheduler lock protocol: boots the real core with LOGS_DIR and CACHE_DIR in scratch, so every lock file and every state file this writes lives outside the site
-# One scenario per process, and the scenarios that need a second party start a real second process, because an operating system lock can only be contended across processes
+# CLI probe for the scheduler lock in scratch folders; a second party is a real process, because a system lock is contended only across processes
 $probework = (string)($argv[2] ?? '');
 require_once __DIR__.'/probe_boot.php';
 define('CACHE_DIR', $probework.'/cache');

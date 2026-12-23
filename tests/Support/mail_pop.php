@@ -4,8 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# Minimal POP3 mailbox for tests/Support/mail_probe.php: it serves the messages it was given over loopback and records which of them a session deleted
-# Deletions take effect only on QUIT, as in a real server, and the drop mode closes the connection in the middle of the first message to stand for a broken session
+# Minimal POP3 mailbox for tests/Support/mail_probe.php; a deletion takes effect only on QUIT, as on a real server
 error_reporting(0);
 ini_set('display_errors', '0');
 $port = intval($argv[1] ?? 0);

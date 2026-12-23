@@ -4,10 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the group form of the panel: the save of a group and the next step of the ladder a new group is offered
-# It lifts the shipped functions out of their sources and runs them over stubs and scripted rows, so no scenario boots the core or touches a database
-# The scenario comes base64 encoded, since the shell of Windows strips the quotes of a JSON argument
-# Modes: save <json> posts the fields of the scenario against one taken threshold or none; next <json> answers the step after the top group of the scenario
+# CLI probe for the group form of the panel over stubs; the scenario comes in base64, because a Windows shell strips the quotes of a JSON argument
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

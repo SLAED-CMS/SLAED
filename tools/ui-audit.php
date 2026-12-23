@@ -4,11 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# The theme audit measures what `.rules/theme.md` demands and `tools/ui-contract.php` declares
-# It is the authority over every number written about the themes, including in docs/TEMPLATES.md
-# Usage: php tools/ui-audit.php --theme=admin [--count|--bare|--dist=padding|--dup|--names|--ramp|--raw|--cross|--markup]
-# Usage: php tools/ui-audit.php --file=public/templates/admin/assets/css/theme.css --migrating
-# Usage: php tools/ui-audit.php --store rewrites tools/ui-audit-baseline.json from the current tree
+# The theme audit measures what `.rules/theme.md` demands and `tools/ui-contract.php` declares, and is the authority over every number about the themes
 
 const UI_ROOT = __DIR__.'/..';
 const UI_BASE = __DIR__.'/ui-audit-baseline.json';
@@ -29,7 +25,6 @@ const UI_COLORS = [
 const UI_CFUNC = ['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color'];
 
 # Functions that take colours and give one back; their arguments are walked, because a mix of two tokens is tokenised and a mix of two literals is not
-# The whole call cannot answer for both, and the ratio is a decision of its own
 const UI_MFUNC = ['color-mix', 'light-dark'];
 
 # Functions whose arguments are walked, because the decisions sit inside them
@@ -38,8 +33,7 @@ const UI_WFUNC = [
     'repeating-conic-gradient', 'calc', 'min', 'max', 'clamp', 'minmax', 'fit-content', 'env',
 ];
 
-# HTML element names the markup scan recognises
-# An XML element of a feed or a sitemap is not one of them, because the scan asks what a theme cannot restyle, and a theme never styles a feed
+# HTML element names the markup scan recognises; an XML element of a feed or a sitemap is left out, because no theme styles it
 const UI_TAGS = [
     'a', 'abbr', 'address', 'article', 'aside', 'audio', 'b', 'blockquote', 'body', 'br', 'button',
     'canvas', 'caption', 'cite', 'code', 'col', 'colgroup', 'datalist', 'dd', 'del', 'details',

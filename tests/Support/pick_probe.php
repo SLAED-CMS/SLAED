@@ -4,9 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the handlers behind the foot of a panel list: each takes the rows of id[] and refuses the whole post without its token
-# It lifts one handler out of its module and runs it over stubs and scripted rows, so no scenario boots the core or touches a database
-# The scenario comes base64 encoded, since the shell of Windows strips the quotes of a JSON argument
+# CLI probe for the handlers behind the foot of a panel list; the scenario comes in base64, because a Windows shell strips the quotes of a JSON argument
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

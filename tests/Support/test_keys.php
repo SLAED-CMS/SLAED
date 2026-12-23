@@ -4,8 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# The test keys of tests/Fixtures/update as UPDATE_KEYS, so a test run trusts the keys it signs with while the core ships the real factory keys
-# Every boot of a test includes this before the core: the PHPUnit bootstrap, the shared probe boot and the routers of the built-in server
+# The test keys as UPDATE_KEYS, included by every boot of a test before the core, because the core ships the real factory keys
 if (!defined('UPDATE_KEYS')) {
     $tkeys = [];
     foreach (['primary', 'recovery'] as $trole) {

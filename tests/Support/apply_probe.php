@@ -4,17 +4,15 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe of the installation from the panel over real HTTP (docs/UPDATE.md, "Installation"); nothing touches the site tree or the site database
-# It copies the code of the tree into a disposable site with its own database, writes the files.json of 8.0.0 and unpacks a package of 8.0.1 into its stage/
-# The package is signed with a fresh key the copy trusts; the built-in server serves the copy's public/, and every exchange is a real request with its own cookies
-# Each run starts from the same pristine copy: a full installation and its way back, a failed database step, a failed dump, a cut batch continued or rolled back by the code
-# The last run breaks the run copy and rolls back by rescue.now; the argument unit answers the pure parts of Update in a child process instead
+# CLI probe of the installation from the panel over real HTTP, on a disposable copy of the site with its own database, never on the site itself
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
 }
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
+# The server rewrites the configuration of the site copy under this process, and the console OPcache would go on answering with the copy read first
+ini_set('opcache.enable', '0');
 define('BASE_DIR', str_replace('\\', '/', dirname(__DIR__, 2)));
 
 # The table prefix of the disposable database, the version of the package and the password of its super-administrator

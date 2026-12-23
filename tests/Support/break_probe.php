@@ -4,9 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the stored text of docs/EDITORS.md: a stored value mounted by getTplTextarea(), submitted as a browser submits it and saved as typed, per format
-# It boots the real core like index.php, so the mount, the save and the render are the shipped functions and nothing is read from or written to the database
-# A browser normalizes every line end of a textarea to CRLF on submit, and Toast UI hands its markdown back byte for byte in the markdown mode the site starts it in
+# CLI probe for the stored text of docs/EDITORS.md, submitted with CRLF because a browser turns every line end of a textarea into it
 $probework = (string)($argv[1] ?? '');
 require_once __DIR__.'/probe_boot.php';
 require_once BASE_DIR.'/core/system.php';

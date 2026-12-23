@@ -4,12 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the draft of the site builder: the shipped functions of admin/modules/layout.php lifted out of their source and run over stubs
-# Nothing boots the core or touches a database; LAYOUT_DIR is the scratch root the caller passed, so the draft is written there alone
-# Modes: draft writes and reads the draft; value checks the values of fields; sec acts on sections; menu nests and orders items; block lays changes over a row
-# The mode tools lists the changes and the remarks, pastes a look, copies a section, brings one back from a publication and makes a ready page
-# The mode pages copies a page, makes a page from a text and lists the addresses an address field offers
-# The mode import reads a layout file by the descriptions and names the remarks of a record and a block, over stubs of their readers
+# CLI probe for the draft of the site builder over stubs; LAYOUT_DIR is the scratch root, so the draft of the site is never written
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

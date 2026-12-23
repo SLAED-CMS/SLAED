@@ -2694,9 +2694,7 @@ function setUpdatePage(array $rows, bool $dry = false): void {
         'adalt' => 'SLAED CMS', 'adtitle' => 'SLAED CMS', 'license' => $link.' © 2005-'.date('Y').' Eduard Laas. Released under MIT License.', 'content' => $cont]);
 }
 
-# The first stage runs before the core and without a login, at the risk of the owner: a 6.2 site cannot boot the core, whose configuration loader reads only arrays
-# It opens while the units points, ratings and fields have not all left their marks in config/update.php, and always for op=update, which a repeat uses
-# Otherwise the core boots and the panel login guards the migration of the removed modules into Node
+# The first stage runs before the core and without a login, because a 6.2 site cannot boot the core, whose configuration loader reads only arrays
 $umark = is_file(BASE_DIR.'/config/update.php') ? ((include BASE_DIR.'/config/update.php')['update'] ?? []) : [];
 if (($_REQUEST['op'] ?? '') === 'update' || !isset($umark['points'], $umark['ratings'], $umark['fields'])) {
     define('SETUP_FILE', true);

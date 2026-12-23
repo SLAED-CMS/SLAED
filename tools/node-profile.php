@@ -4,16 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# The large profile of Node from docs/NODE.md (Large profile): run by hand, never by PHPUnit or the commit hook
-# It creates its own disposable database on the server of config/db.php, installs the shipped schema and boots the real core on a scratch copy of the release configuration
-# It creates the shipped types through NodeService, then batch SQL fills 100000 materials, twenty categories per type, two extra categories and two relations per material
-# Up to three resources per material are added where the type has roles, and every route budget of docs/NODE.md (Statement budgets) is warmed and repeated
-# The report gives the statements per scenario against the budget, the one against the largest page, p50 and p95 of the wall time and the average statement time
-# The report also gives the plans of the main statements with the rows each one really read
-# Exit code 1 follows a scenario over its budget, a full scan of a Node table, a list page reading more rows than its page end asks for, or a failure
-# Exit code 1 also follows a category list off the two category indexes
-# Options: --rows=<count of materials, 1000..1000000, default 100000> --runs=<repeats, default 30> --out=<report file> --keep (leave database and scratch)
-# Nothing touches the site database, config/, storage/ or uploads/ of the site: the directories of the core point into scratch before it boots
+# The large profile of Node from docs/NODE.md, run by hand only; it creates its own database and scratch folders and touches nothing of the site
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

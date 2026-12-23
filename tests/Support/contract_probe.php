@@ -4,12 +4,10 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the statistics, comment and GeoIP contract tests
-# It boots the real core like index.php, one scenario per process, with LOGS_DIR and COUNTER_DIR redirected to scratch
+# CLI probe for the statistics, comment and GeoIP contract tests over the real core, with LOGS_DIR and COUNTER_DIR in scratch
 $probework = (string)($argv[2] ?? '');
 require_once __DIR__.'/probe_boot.php';
-# The moderator half of the comment class needs a signed-in administrator, and isAdmin() memoizes its verdict on the first call the boot itself makes
-# So the session is opened and filled here, before core/security.php reads it: the boot then skips its own session_start() and finds the administrator already there
+# The session is filled before the boot, because isAdmin() memoizes its verdict on the first call and the boot itself makes it
 if (in_array($argv[1] ?? '', ['commentstage', 'commentsweep', 'commentthread', 'listparity'], true)) {
     $acon = (require BASE_DIR.'/config/db.php')['db'];
     $akey = (string)((require BASE_DIR.'/config/global.php')['admin_c'] ?? 'panel');

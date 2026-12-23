@@ -4,10 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the Rating class of docs/RATINGS.md
-# It boots the real core the way index.php does, then drives the class through trusted test adapters against a disposable schema built from the shipped DDL
-# The cache directory, the counters and the logs are redirected into scratch, so no line ever reaches the stand
-# Every scenario reseeds its tables, every persistent result is read by a connection of its own, and concurrency is made of real processes
+# CLI probe for the Rating class of docs/RATINGS.md, in a disposable schema with the cache, the counters and the logs in scratch
 $probework = (string)($argv[1] ?? '');
 require_once __DIR__.'/probe_boot.php';
 define('CACHE_DIR', $probework.'/cache');

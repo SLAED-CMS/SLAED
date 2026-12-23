@@ -4,8 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# The walk of the repository tree shared by every gate that reads the source, so runtime output, asset copies included, and third-party trees are never entered
-# Neither is a scratch theme in public/templates/ nor a module of the API probe: another process builds and removes them while this walk may be under way
+# The tree walk of the source gates; it skips scratch themes and probe modules, because another process may build or remove them meanwhile
 
 # A production copy keeps the PHP of old releases in uploads/, which is no source
 function isTreeSkipped(string $path): bool {

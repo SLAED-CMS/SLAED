@@ -4,15 +4,12 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the mail queue and drain tests: boots the real core like index.php, one scenario per process, with LOGS_DIR in scratch so nothing writes into the site logs
-# Everything it stores is marked with its own kind and removed again, and the report says whether the table was left as it was found
+# CLI probe for the mail queue and its drain over the real core, with LOGS_DIR in scratch so nothing writes into the site logs
 $probework = (string)($argv[2] ?? '');
 require_once __DIR__.'/probe_boot.php';
 require_once BASE_DIR.'/core/system.php';
 
-# Every scenario runs against a disposable schema, because claiming a batch takes whatever is pending in the queue
-# On the live database that would mark mail the site is waiting to send, so the tables the mail path reads are copied here and dropped again at the end
-# The tables users and groups are copied with their rows, since a campaign selects its audience from them and the expected counts come from real data
+# Every scenario has a disposable schema, because claiming a batch in the site database would mark mail the site is waiting to send
 $GLOBALS['mailschema'] = 'slaed_mailp_'.bin2hex(random_bytes(4));
 $site = (string)$conf['db']['name'];
 $seed = new PDO('mysql:host='.$conf['db']['host'].';charset=utf8mb4', $conf['db']['uname'], $conf['db']['pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
