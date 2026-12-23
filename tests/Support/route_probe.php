@@ -4,47 +4,15 @@
 # License: MIT
 # Website: slaed.net
 
-# CLI probe for the public and administrative routes of Node answered by the real index.php and admin.php over real HTTP
-# It builds one disposable MariaDB database from the shipped table.sql, a scratch configuration that registers four types and a scratch upload root without guards
-# It serves the tree with the built-in server and tests/Support/route_web.php as router; every exchange is a real request with its own cookies
-# The report answers what each exchange returned and what the database, the cache and the files hold afterwards; nothing touches the site database or directories
-# The second argument support runs the comments of Node and the private requests of the support type instead of the base routes
-# Its child modes comments and ext boot the core on the same scratch configuration and database as one visitor and ask the comment subsystem and NodeSupport directly
-# The argument sync runs the external materials with two types of the extension sync; its child mode syncext asks NodeSync with a scripted transport
-# The argument event runs the events of one type of the extension event; its child mode eventext asks NodeEvent and the reader directly
-# The argument integ runs the integrations - rating, favorites, poll, search, RSS, blocks and their settings - and its child integext the sitemap
-# The argument guard runs the closed routes on the same integrations, and its child guardext asks the service for the right of polls
-# The argument intact runs the integrity checks on the same integrations: point corrections, the block save and vote annulments
-# The argument secure runs the public form on the same integrations: the upload right and limits, the write window, the captcha and the title in search
-# The argument tree runs the document tree on docs switched to the tree, and its child treeext counts the statements of the tree read of one view
-# The argument modes runs the display modes on five types; serve modes or serve event keeps a server with those types up until the file stop appears
-# The argument seo runs the canonical routes, the head and the feeds, and its child seoext asks the core for the feeds
-# The argument head runs the routes, the notices, the theme header and the header of a list with its counts
-# The argument quick runs the quick edit of a comment over its two routes: methods, the header token, the closed forms, the codes and what each leaves in the row
-# The argument files runs the files of the forum on the file route, the writers of a post that bind a name, the forum of no category and the unused filter of the upload browser
-# The argument forum runs the topic page in both orders of posts, a moderator's save of a reply and a category closed to a guest
-# The argument profile runs the four text fields of a profile: the save of the site and of the panel, the forms they return and the pages that print them
-# The argument leave runs the files a row leaves behind: a refused save of the public form and of the panel, a replaced resource, a replaced avatar and a deleted member
-# The argument journal runs the journals of the panel, the logins and OAuth: a passed token writes one line, a refused one none, and a login is written once
-# The argument address runs the writers of the registry of addresses: every path given, moved and marked gone inside the write of its entity
-# The argument parse runs the resolution of a path: the pages of the address table, the grammar, the cut and the keys of a path over those of the query
-# The argument build runs the links the pages print on the registry, the statements of the lists and the warnings, and its child buildext asks the builder itself
-# The argument entry runs the branch of the API of index.php beside the site and the panel: its JSON, the light core, its refusals, a ban and a lost database
-# The argument router runs the core of the connector over three modules it writes for the run: the route, the guards in their order, the input, the envelope and the file
-# The argument master runs the module master: its panel, master/check and master/file over its inbox/; its child masterext runs the two jobs of the master
-# The argument blocks runs the zones of a type and of a page, the expired, lost, gone and free blocks, the free tag of a writer, the order, the term and the title of a save
-# The argument mailing runs the form of a mailing and its launch in the panel: the draft, the edit, the launch and the campaigns that take neither
-# The argument ladder runs the groups by points: no step of the threshold 0 at 0 points, the ladder of points switched off, a topic approved from the moderator bar
-# The argument refuse runs the refusals: a contact message past its room, a number field of the settings forms and the status of the pages of setExit()
-# The argument loose runs the loose ends of the live test: a journal page past the last, a legacy name in the file window, a forged moderation and forms of the panel
-# The argument sweep opens every section of the panel, every module and every block once and names the page that wrote an error
-# The argument gate runs the closed site of a code newer than its step mark: every entry at 503, the light mode of the panel, its login and steps, then the notices and settings
+# CLI probe of the public and panel routes over real HTTP, on a disposable database and a scratch configuration; the second argument names the run
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
 }
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
+# The server rewrites the scratch configuration under this process, and the console OPcache would go on answering with the copy read first
+ini_set('opcache.enable', '0');
 $rwork = str_replace('\\', '/', (string)($argv[1] ?? sys_get_temp_dir().'/slaed_node_route'));
 if (in_array($argv[2] ?? '', ['view', 'comments', 'ext', 'syncext', 'eventext', 'integext', 'guardext', 'treeext', 'seoext', 'buildext', 'masterext', 'pageext', 'pubext',
     'restext'], true)) {
@@ -4526,6 +4494,24 @@ function getRouteRelative(string $who, string $path): array {
     return [$one['code'], array_values(array_unique($bad))];
 }
 
+# Ask guessed addresses of op=view while a module without materials stands on the home
+function getRouteGuess(string $work): array {
+    $file = $work.'/config/global.php';
+    $keep = require $file;
+    $slog = $work.'/logs/error_site.log';
+    $read = static fn(): array => is_file($slog) ? (file($slog, FILE_IGNORE_NEW_LINES) ?: []) : [];
+    setRouteFile($file, array_replace($keep, ['module' => 'rss']));
+    if (is_file($work.'/config/local.php')) unlink($work.'/config/local.php');
+    $num = count($read());
+    $out = ['codes' => []];
+    foreach (['op=view&id=5', 'name=&op=view&id=5', 'op=view&uname=x', 'name=contact&op=view&id=5', 'name=users&op=view&uname=x', 'name=nosuch&op=view&id=5',
+        'name=news&op=view&id=99999'] as $query) $out['codes'][$query] = getRouteReply('', 'GET', 'index.php?'.$query, [], [], false)['code'];
+    $out['lines'] = array_slice($read(), $num);
+    setRouteFile($file, $keep);
+    if (is_file($work.'/config/local.php')) unlink($work.'/config/local.php');
+    return $out;
+}
+
 # The links, the statements and the route warnings of the pages over real requests, a published submission, and the child buildext that asks the builder itself
 function getRouteBuild(string $work): array {
     $links = function (string $path, string $who = ''): array {
@@ -4559,6 +4545,7 @@ function getRouteBuild(string $work): array {
     $slog = $work.'/logs/error_site.log';
     $lines = is_file($slog) ? (file($slog, FILE_IGNORE_NEW_LINES) ?: []) : [];
     $out['warn'] = array_values(array_filter($lines, fn(string $v): bool => str_contains($v, 'an entity link without its route')));
+    $out['guess'] = getRouteGuess($work);
     $out['child'] = json_decode((string)shell_exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg(__FILE__).' '.escapeshellarg($work).' buildext 2>&1'), true);
     return $out;
 }
@@ -4597,6 +4584,11 @@ function getRouteBuildData(): array {
     $out['forgot'] = ['url' => getSeoUrl(['name' => 'news', 'op' => 'view', 'id' => 101]), 'line' => __LINE__];
     $lines = array_slice(is_file($slog) ? (file($slog, FILE_IGNORE_NEW_LINES) ?: []) : [], $before);
     $out['forgot']['log'] = array_map(fn(string $v): array => array_intersect_key(json_decode($v, true) ?: [], ['level' => 0, 'msg' => 0, 'name' => 0, 'caller' => 0]), $lines);
+    foreach (['news' => ['name' => 'news', 'op' => 'view', 'id' => '101'], 'none' => ['op' => 'view', 'id' => '101']] as $key => $_GET) {
+        $before = is_file($slog) ? count(file($slog, FILE_IGNORE_NEW_LINES) ?: []) : 0;
+        $canon = getSeoRoute()['canon'];
+        $out['head'][$key] = [parse_url($canon, PHP_URL_PATH), array_slice(file($slog, FILE_IGNORE_NEW_LINES) ?: [], $before)];
+    }
     $svc = new NodeService($db, new NodeContext(0, [], 1, [], true, true, '127.0.0.1', ''), $fld, $pnt);
     $out['approved'] = [$svc->updateNodeStatus(104, NodeStatus::Published, $wait->version)->path, $rte->getRouteList('node', [104])[104] ?? null];
     return $out;

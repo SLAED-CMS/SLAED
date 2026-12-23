@@ -522,7 +522,8 @@ it.
   `Route::getRouteList()` once for the set. The one lookup of the builder is a category link, answered from the
   category map. An entity that has no path by design is passed with `'route' => null` and gets
   `/<type>/view/<id>`; a call with `op=view` and an `id` or `uname` but no key `route` is a defect, logged to
-  `error_site.log` with its caller.
+  `error_site.log` with its caller. The keys of a request are no such call: `getSeoRoute()` passes the route `null`
+  where `Route::isRouteReserved()` knows no `view` under the name, so a guessed address leaves no failure.
 - Every address the site prints starts at the root: page links through `getSeoUrl()`, mails through
   `getPublicUrl()`, and every endpoint `go=…`, form, htmx attribute, script address, theme image
   (`getThemeFileUrl()`), avatar and favicon from `HOME_PATH`, so a page opened two segments deep resolves nothing

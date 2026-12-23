@@ -1514,13 +1514,14 @@ function setSeoMove(array $seo = []): void {
     setRedirect((($site !== '') ? ($ssl ? 'https' : 'http').'://'.$site : '').$want, false, 301);
 }
 
-# Resolve canonical URL and robots defaults for the current frontend request; a page read from the draft of the layout is never indexed
+# Canonical URL and robots of the request; an op=view its module does not have is a guessed address, not a forgotten route
 function getSeoRoute(array $seo = []): array {
-    global $layout;
+    global $layout, $db;
     $vars = filterCanonicalParams();
-    if (array_key_exists('route', $seo) || http_response_code() >= 400) $vars['route'] = $seo['route'] ?? null;
     $name = $vars['name'] ?? '';
     $op = $vars['op'] ?? '';
+    $fixed = array_key_exists('route', $seo) || http_response_code() >= 400 || ($op === 'view' && !(new Route($db))->isRouteReserved($name, $op));
+    if ($fixed) $vars['route'] = $seo['route'] ?? null;
     $robot = trim((string)($seo['robots'] ?? ''));
     $canon = trim((string)($seo['canon'] ?? ''));
     $services = ['contact', 'recommend', 'search'];

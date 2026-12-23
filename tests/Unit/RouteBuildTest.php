@@ -74,6 +74,37 @@ final class RouteBuildTest extends TestCase
         $this->assertStringStartsWith('route_probe.php:'.$forgot['line'].' ', $forgot['log'][0]['caller'], 'The warning does not name the caller');
     }
 
+    # A guessed address adds nothing to the failures the monitor counts
+    #[Test]
+    public function aGuessedAddressIsNoFailureOfTheMonitor(): void
+    {
+        require_once dirname(__DIR__, 2).'/core/monitor.php';
+        $guess = $this->getRun()['guess'];
+        $want = ['op=view&id=5' => 200, 'name=&op=view&id=5' => 200, 'op=view&uname=x' => 200, 'name=contact&op=view&id=5' => 200,
+            'name=users&op=view&uname=x' => 200, 'name=nosuch&op=view&id=5' => 404, 'name=news&op=view&id=99999' => 404];
+        $this->assertSame($want, $guess['codes']);
+        $this->assertSame([404, 404], array_map(static fn(string $v): mixed => json_decode($v, true)['http_code'] ?? null, $guess['lines']), implode("\n", $guess['lines']));
+        $base = getErrorLogCountHours(24, ['error_site.log']);
+        file_put_contents(LOGS_DIR.'/error_site.log', implode("\n", $guess['lines'])."\n", FILE_APPEND);
+        $this->assertSame(is_int($base) ? $base : 0, getErrorLogCountHours(24, ['error_site.log']), 'The monitor counts a guessed address as a failure');
+    }
+
+    # The head of a material without its route stays a defect the monitor counts
+    #[Test]
+    public function aHeadWithoutItsRouteIsStillNamed(): void
+    {
+        require_once dirname(__DIR__, 2).'/core/monitor.php';
+        $head = $this->getRun()['child']['head'];
+        $this->assertSame(['/', []], $head['none']);
+        [$path, $lines] = $head['news'];
+        $this->assertSame('/news/view/101', $path);
+        $names = array_map(static fn(string $v): array => array_intersect_key(json_decode($v, true) ?: [], ['level' => 0, 'msg' => 0, 'name' => 0]), $lines);
+        $this->assertSame(array_fill(0, 2, ['level' => 'warning', 'msg' => 'getSeoUrl: an entity link without its route', 'name' => 'news']), $names);
+        $base = getErrorLogCountHours(24, ['error_site.log']);
+        file_put_contents(LOGS_DIR.'/error_site.log', implode("\n", $lines)."\n", FILE_APPEND);
+        $this->assertSame((is_int($base) ? $base : 0) + 2, getErrorLogCountHours(24, ['error_site.log']), 'The monitor misses a link without its route');
+    }
+
     # The pages print the links of their entities on the stored paths their readers joined, the pager on page and the forms of the operations on their paths
     #[Test]
     public function thePagesLinkTheirEntitiesOnTheirPaths(): void

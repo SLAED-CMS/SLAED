@@ -115,7 +115,7 @@ final class JournalNameTest extends TestCase
         }
     }
 
-    # The dashboard counter reads the structured line Logger writes and counts warning, error and critical within the window, an answer of 500 and up among them, nothing else
+    # A line without an answer code is a fault of the site itself and counts, a line with one counts from 500 up
     #[Test]
     public function theErrorCounterCountsTheProblemLevelsOnly(): void
     {
@@ -128,6 +128,7 @@ final class JournalNameTest extends TestCase
             ['ts' => $now, 'level' => 'error', 'http_code' => 500],
             ['ts' => $now, 'level' => 'error', 'http_code' => 404],
             ['ts' => $now, 'level' => 'error', 'http_code' => 403],
+            ['ts' => $now, 'level' => 'warning', 'http_code' => 404],
             ['ts' => $now, 'level' => 'notice'],
             ['ts' => $now, 'level' => 'info'],
             ['ts' => $now, 'level' => 'debug'],
