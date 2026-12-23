@@ -183,7 +183,7 @@ return [
         'capsule', 'changelog', 'changelog-body', 'changelog-date',
         'changelog-files', 'changelog-stat', 'check', 'check-list', 'check-tick', 'chip', 'chip-tint', 'code', 'col-actions', 'col-author',
         'col-check', 'col-count', 'col-date', 'col-form', 'col-id', 'col-ip', 'col-lang', 'col-last', 'col-module', 'col-num', 'col-sent',
-        'col-status', 'com', 'com-arrow', 'com-ava', 'com-ring', 'count', 'crumb', 'crumb-bar', 'demo', 'dial', 'dock', 'donut',
+        'col-status', 'com', 'com-arrow', 'com-ava', 'com-ring', 'count', 'cover', 'crumb', 'crumb-bar', 'demo', 'dial', 'dock', 'donut',
         'drop', 'edge', 'editor', 'editor-mode', 'editor-tab', 'emoji', 'emoji-full', 'emoji-grid', 'empty', 'entry', 'f-title', 'fav', 'feedback',
         'field', 'figure', 'flash', 'flash-bar', 'fm-as',
         'fm-bar', 'fm-body', 'fm-busy', 'fm-drop', 'fm-edit', 'fm-empty', 'fm-field', 'fm-filter', 'fm-kind', 'fm-mode',

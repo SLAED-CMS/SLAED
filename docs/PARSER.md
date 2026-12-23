@@ -85,7 +85,7 @@ Everything CommonMark 0.31.2 defines, with the GFM extensions named under "The s
 - **Headings:** ATX (`# h1` through `###### h6`) and Setext. Every heading gets an `id="slug"` for anchor linking.
 - **Lists:** Ordered (`1.`, `1)`, any start number) and unordered (`-`, `+`, `*`), tight and loose, with GFM task list checkboxes `[x]`, `[ ]`.
 - **Blockquotes:** `> Quote`, with lazy continuation, and the alerts `> [!NOTE]` … `> [!CAUTION]`.
-- **Tables:** GFM tables with column alignment and `\|` inside a cell.
+- **Tables:** GFM tables with column alignment and `\|` inside a cell. The table carries no class; aurora draws its lines and insets through `#content table:not([class])`.
 - **Code:** Code spans of any backtick run, fenced blocks of backticks or tildes with an info string, indented code blocks.
 - **Links and images:** inline, full, collapsed and shortcut reference links with their definitions, autolinks `<…>`, GFM extended autolinks (`www.`, `http://`, `https://`, `ftp://`, e-mail addresses). A bare address becomes a link at render; no writer rewrites a stored text into links.
 - **Inline:** emphasis and strong emphasis by the flanking rules, `~~strikethrough~~`, `==mark==`, entity and numeric references, backslash escapes, hard and soft line breaks.

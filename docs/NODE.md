@@ -2616,8 +2616,9 @@ The cover of a card is the first image of the role `poster`, then of roles in mo
 (`getNodeCover()`); the same cover becomes `og:image` of the full material, and without one the first image of the
 intro, then of the body, at full size (`getImgText()`). An SVG never reaches `og:image`: the head takes the raster
 `images/share.png` of the theme instead, as it does for a page without an image of its own while `site_logo` is an
-SVG. The mode decides the default view of a
-list and the templates of the material; which card a list draws is the view of the visitor, see
+SVG. In a list aurora stands the cover left of the text, `--sl-cover-width` wide at 16:9, and on a phone above it across
+the full width; a card without a cover keeps the small tile of its category on the right. The mode decides the default
+view of a list and the templates of the material; which card a list draws is the view of the visitor, see
 [Views of a list](#views-of-a-list).
 
 ### NodeView keys

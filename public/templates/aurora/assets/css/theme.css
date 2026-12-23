@@ -289,10 +289,11 @@ h1.sl-title {
   display: block;
 }
 
-/* Tables: list layout */
+/* Tables: list layout; a table inside a text carries no class and takes the lines of the framed one */
 .sl-table,
 .sl-table-list,
-.sl-table-list-sort {
+.sl-table-list-sort,
+#content table:not([class]) {
   width: 100%;
   border-collapse: collapse;
   border-spacing: 0;
@@ -1339,6 +1340,31 @@ a.sl-crumb:hover + .sl-crumb-sep {
 .sl-card-image:hover .bi,
 .sl-forum-line:hover .sl-forum-ico > .bi {
   transform: scale(1.1);
+}
+
+/* The cover of a material in a list stands left of its text, and across the full width above it on a phone */
+.sl-card-image:has(> img) {
+  float: left;
+  box-sizing: border-box;
+  width: var(--sl-cover-width);
+  height: auto;
+  margin: var(--sl-space-1) var(--sl-space-7) var(--sl-space-3) 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.sl-card-image > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 560px) {
+  .sl-card-image:has(> img) {
+    float: none;
+    width: 100%;
+    margin: 0 0 var(--sl-space-5);
+  }
 }
 
 /* The date of an event stands as a leaf of a wall calendar left of its text: the month over the day in display figures and the hour under it */
@@ -5920,14 +5946,17 @@ dialog.sl-editor-emoji-panel {
 .sl-table > tfoot > tr > th,
 .sl-table > thead > tr > td,
 .sl-table > tbody > tr > td,
-.sl-table > tfoot > tr > td {
+.sl-table > tfoot > tr > td,
+#content table:not([class]) th,
+#content table:not([class]) td {
   padding: var(--sl-space-3);
   line-height: var(--sl-line-normal);
   vertical-align: top;
   border-top: 1px solid var(--sl-border-subtle);
 }
 
-.sl-table > thead > tr > th {
+.sl-table > thead > tr > th,
+#content table:not([class]) thead th {
   vertical-align: bottom;
   border-bottom: var(--sl-table-border) solid var(--sl-border-subtle);
 }
