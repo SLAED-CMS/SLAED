@@ -654,25 +654,33 @@
   text-decoration: underline;
 }
 
-/* A table of the help reads as the clean tables of the panel: a muted head, a hairline under each row and the room
-   of a paragraph after it; a column the Markdown aligns keeps the alignment the parser writes on its cells */
-.sl-markdown table {
-  width: 100%;
+/* A table of the help wears the frame, the head and the lines of a list of the panel; a column the Markdown aligns keeps the alignment the parser writes on its cells */
+.sl-markdown table:not([class]) {
   margin: 0 0 var(--sl-space-6);
-  border-collapse: collapse;
 }
 
-.sl-markdown th,
-.sl-markdown td {
+.sl-markdown table:not([class]) :is(th, td) {
   padding: var(--sl-space-3) var(--sl-space-4);
-  border-bottom: 1px solid var(--sl-border);
+  border-bottom: 1px dashed var(--sl-border);
   text-align: left;
   vertical-align: top;
 }
 
-.sl-markdown th {
-  background-color: var(--sl-bg-muted);
-  font-weight: var(--sl-weight-semibold);
+.sl-markdown table:not([class]) thead th {
+  position: relative;
+  border-bottom-style: solid;
+  vertical-align: bottom;
+}
+
+.sl-markdown table:not([class]) tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* The window of the help clips what stands out of it, so a text too wide for a narrow screen scrolls */
+@media (max-width: 768px) {
+  .sl-markdown {
+    overflow-x: auto;
+  }
 }
 
 /* An alert set inside running text loses its side margins, whether the text is rendered markdown or a message card */
@@ -7086,7 +7094,8 @@ button.sl-but-mini {
 }
 
 /* Tables: list view; one frame round the table, the ground of a window down the whole list and the line of a row in a window between rows, the cards keep their own frames */
-.sl-table-list-sort {
+.sl-table-list-sort,
+.sl-markdown table:not([class]) {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
@@ -7094,6 +7103,16 @@ button.sl-but-mini {
   border-radius: var(--sl-radius-2);
   background: var(--sl-pane-bg);
   box-shadow: var(--sl-shadow-xs);
+}
+
+/* On a phone the frame of a help table holds its rows and scrolls when they are wider than the text */
+@media (max-width: 560px) {
+  .sl-markdown table:not([class]) {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }
 
 /* Selected row: hover says where the pointer is, this says which row the side panel is describing */
@@ -7190,7 +7209,8 @@ button.sl-but-mini {
   position: relative;
 }
 
-.sl-table-list-sort thead th + th::before {
+.sl-table-list-sort thead th + th::before,
+.sl-markdown table:not([class]) thead th + th::before {
   position: absolute;
   top: var(--sl-space-3);
   bottom: var(--sl-space-3);
@@ -12688,7 +12708,8 @@ button.sl-fm-thumb:hover .bi-zoom-in {
 .sl-pane-meta,
 .sl-metric-name,
 .sl-ext-cap,
-.sl-table-list-sort thead th {
+.sl-table-list-sort thead th,
+.sl-markdown table:not([class]) thead th {
   font-family: var(--sl-face-mono);
   font-size: var(--sl-font-micro);
   font-weight: var(--sl-weight-normal);
