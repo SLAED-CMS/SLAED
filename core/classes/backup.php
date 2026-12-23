@@ -609,7 +609,7 @@ class Backup {
         return $this->getRunResult($path, $hash, $ext, $gone);
     }
 
-    # Verifies the compressed candidate by decompressing it again, which also covers addCompress() not checking its own close result
+    # Verifies the compressed candidate by decompressing it again, because a published backup must give back the exact dump
     private function checkArchiveHash(string $cand, string $hash): void {
         $ctx = hash_init('sha256');
         if ($this->algo === 'zip') {

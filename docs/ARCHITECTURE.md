@@ -1544,8 +1544,12 @@ and no name carries a `log_` prefix.
 
 A line goes to one file only, by its level. `Logger` moves a full journal
 through `addCompress()` into an archive `<name>_<date>.log.<zip|gz|bz2>`, or
-`.log.bak` without a compressor; `filescan_tree.log` is rewritten whole by each
-scan. Beside the
+`.log.bak` without a compressor. Every writer holds the lock of the journal
+itself: the one that finds it full copies it to `<name>_<date>.log` and empties
+it under that lock, then packs the copy without it, so two requests leave one
+archive and no line is lost (`JournalSecretTest`). A journal full again within
+the same second waits for the next one. `filescan_tree.log` is rewritten whole
+by each scan. Beside the
 journals `storage/logs/` holds only state as `.json` (`scheduler/<job>.json`,
 `scheduler/heartbeat.json`, `scheduler/trigger.json`, `scheduler/mailrate.json`, `monitor.json`,
 `filescan.json`, `report_mail.json`); the locks

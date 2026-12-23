@@ -2362,7 +2362,7 @@ function checkCompress(): array {
     return ['zip' => class_exists('ZipArchive'), 'gz' => function_exists('gzopen'), 'bz2' => function_exists('bzopen')];
 }
 
-# Compress a folder, a file or a string; zip takes all three, gz and bz2 take a single file only, and the source is deleted afterwards when asked
+# Pack a source into an archive and delete it when asked; gzclose() and bzclose() never report a refused write, so the archive itself is checked
 function addCompress(string $dir, string $src, string $name, string $mode = 'auto', bool $del = false, bool $bak = false): bool {
     if (!is_dir($dir) || !is_writable($dir)) {
         addErrorFile(_ERR_DIR.': '.$dir);
@@ -2433,7 +2433,10 @@ function addCompress(string $dir, string $src, string $name, string $mode = 'aut
                 return false;
             }
         }
-        $zip->close();
+        if (!$zip->close()) {
+            addErrorFile(_ERR_WRITE.': '.$file);
+            return false;
+        }
         if ($del) {
             if (is_file($src)) {
                 if (!unlink($src)) addErrorFile(_ERR_DELETE.': '.$src);
@@ -2455,6 +2458,7 @@ function addCompress(string $dir, string $src, string $name, string $mode = 'aut
         addErrorFile(_ERR_OPEN.': '.$src);
         return false;
     }
+    $done = true;
     if ($algo === 'gz') {
         $zipf = gzopen($file, 'wb');
         if (!$zipf) {
@@ -2462,7 +2466,7 @@ function addCompress(string $dir, string $src, string $name, string $mode = 'aut
             addErrorFile(sprintf(_ERR_PACK, 'gzip').': '.$file);
             return false;
         }
-        while (!feof($srcf)) {
+        while ($done && !feof($srcf)) {
             $chunk = fread($srcf, 65536);
             if ($chunk === false) {
                 gzclose($zipf);
@@ -2470,15 +2474,11 @@ function addCompress(string $dir, string $src, string $name, string $mode = 'aut
                 addErrorFile(_ERR_READ.': '.$src);
                 return false;
             }
-            if (gzwrite($zipf, $chunk) === false) {
-                gzclose($zipf);
-                fclose($srcf);
-                addErrorFile(sprintf(_ERR_PACK, 'gzip').': Write failed');
-                return false;
-            }
+            $done = gzwrite($zipf, $chunk) === strlen($chunk);
         }
         gzclose($zipf);
         fclose($srcf);
+        $done = $done && file_get_contents($file, false, null, -8, 4) === strrev(hash_file('crc32b', $src, true));
     } elseif ($algo === 'bz2') {
         $zipf = bzopen($file, 'w');
         if (!$zipf) {
@@ -2486,7 +2486,7 @@ function addCompress(string $dir, string $src, string $name, string $mode = 'aut
             addErrorFile(sprintf(_ERR_PACK, 'bzip2').': '.$file);
             return false;
         }
-        while (!feof($srcf)) {
+        while ($done && !feof($srcf)) {
             $chunk = fread($srcf, 65536);
             if ($chunk === false) {
                 bzclose($zipf);
@@ -2494,18 +2494,19 @@ function addCompress(string $dir, string $src, string $name, string $mode = 'aut
                 addErrorFile(_ERR_READ.': '.$src);
                 return false;
             }
-            if (bzwrite($zipf, $chunk) === false) {
-                bzclose($zipf);
-                fclose($srcf);
-                addErrorFile(sprintf(_ERR_PACK, 'bzip2').': Write failed');
-                return false;
-            }
+            $done = bzwrite($zipf, $chunk) === strlen($chunk);
         }
         bzclose($zipf);
         fclose($srcf);
+        $done = $done && hash_file('crc32b', 'compress.bzip2://'.$file) === (string)hash_file('crc32b', $src);
     } else {
         fclose($srcf);
         addErrorFile(_ERR_TYPE.': '.$algo);
+        return false;
+    }
+    if (!$done) {
+        if (is_file($file)) unlink($file);
+        addErrorFile(_ERR_WRITE.': '.$file);
         return false;
     }
     if ($del) {

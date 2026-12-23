@@ -94,6 +94,28 @@ final class JournalSecretTest extends TestCase
         $this->assertCount(1, $arch, 'Logger did not name its rotation archive warn_<date>.log.<ext>');
     }
 
+    # Two processes finding one journal full leave one archive and lose no line
+    #[Test]
+    public function twoProcessesArchiveAFullJournalOnce(): void
+    {
+        $data = $this->getProbe('race');
+        $this->assertSame(['a' => [0, ''], 'b' => [0, '']], $data['exit'], 'A racer failed');
+        $this->assertSame(['warn', 'hack', 'user'], array_keys($data['race']));
+        foreach ($data['race'] as $name => $row) {
+            $this->assertCount(1, $row['archives'], $name.'.log was archived more than once: '.implode(', ', $row['archives']));
+            $this->assertMatchesRegularExpression('/^'.$name.'_[0-9_-]+\.log\.(zip|gz|bz2|bak)$/', $row['archives'][0], 'The copy of '.$name.'.log was not packed');
+            $this->assertSame(['lost' => [], 'twice' => [], 'strange' => []], array_diff_key($row, ['archives' => 0]), $name.'.log and its archive do not hold every line once');
+        }
+    }
+
+    # An archive is named to the second, so another one within that second would replace it
+    #[Test]
+    public function aSecondRotationKeepsTheFirstArchive(): void
+    {
+        $data = $this->getProbe('race')['second'];
+        $this->assertSame($data['want'], $data['have'], 'The second archive replaced the first');
+    }
+
     # The file scan writes one line per change and one line per run through Logger, without the request it ran in
     #[Test]
     public function fileScanWritesItsChanges(): void

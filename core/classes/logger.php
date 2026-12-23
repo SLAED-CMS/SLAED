@@ -278,22 +278,35 @@ class Logger {
         return $data;
     }
 
-    # Add line with rotation
+    # Append a line; a full journal is copied and emptied under its lock, never renamed, as Windows refuses that on an open file
     protected static function addLine(string $file, string $line): bool {
         global $conf;
         $max = (int)($conf['security']['log_size'] ?? 10485760);
         $dir = dirname($file);
         if (!is_dir($dir) && !mkdir($dir, 0750, true) && !is_dir($dir)) return false;
-        clearstatcache(true, $file);
-        $size = is_file($file) ? filesize($file) : 0;
-        if ($size !== false && $size >= $max) {
-            $guard = $file.'.rotating';
-            if (file_put_contents($guard, '1', LOCK_EX) !== false) {
-                $safe = pathinfo($file, PATHINFO_FILENAME).'_'.date('Y-m-d_H-i-s').'.log';
-                if (function_exists('addCompress')) addCompress(dirname($file), $file, $safe, 'auto', true, true);
-                if (is_file($guard)) unlink($guard);
+        $hand = fopen($file, 'a+b');
+        if ($hand === false) return false;
+        if (!flock($hand, LOCK_EX)) {
+            fclose($hand);
+            return false;
+        }
+        $part = '';
+        $size = (int)(fstat($hand)['size'] ?? 0);
+        if ($size > 0 && $size >= $max && function_exists('addCompress')) {
+            $safe = pathinfo($file, PATHINFO_FILENAME).'_'.date('Y-m-d_H-i-s').'.log';
+            if (!glob($dir.'/'.$safe.'*')) {
+                $part = $dir.'/'.$safe;
+                rewind($hand);
+                if (file_put_contents($part, $hand) !== $size || !ftruncate($hand, 0)) {
+                    if (is_file($part)) unlink($part);
+                    $part = '';
+                }
             }
         }
-        return file_put_contents($file, $line."\n", FILE_APPEND | LOCK_EX) !== false;
+        $done = fwrite($hand, $line."\n") === strlen($line) + 1;
+        flock($hand, LOCK_UN);
+        fclose($hand);
+        if ($part !== '') addCompress($dir, $part, basename($part), 'auto', true, true);
+        return $done;
     }
 }
