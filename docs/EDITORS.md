@@ -299,20 +299,30 @@ and moves nothing in the form.
 
 The eye of the capsule shows the pane under the text, beside it on the full screen (stacked below 900 points); the frame
 carries `data-view`. The pane renders only while shown, again after the pause of the draft, and drops an older answer.
-The page in the frame is written by `srcdoc` with the stylesheets and the colour mode of the page it stands on; the frame
-is `sandbox="allow-same-origin"`, so no script of a text runs and the runtime may measure the height into
-`--sl-d-view-height`.
+`getSheetHtml()` and `setSheetPage()` of `slaed.js` fetch and write the page of the frame by `srcdoc`, for every editor
+alike; the frame is `sandbox="allow-same-origin"`, so no script of a text runs, the page around lights its code blocks,
+and the runtime may measure the height into `--sl-d-view-height`. In a window wider than a phone the page of the frame
+carries `data-wide` and keeps the text size of that window, however narrow the frame is.
 
 - **A template** is filled on the client with the values of `getTemplateSample()` in `admin/modules/uploads.php`: the
   samples `sample.webp`, `sample.wav`, `sample.webm` and `sample.pdf` in `templates/admin/assets/samples/`, the width and
   height of the upload settings, the file name as title, `#` for an archive. The preview works on a fresh installation,
   the same every time, and shows no upload of anybody. A PDF is never embedded: the head of the pane links the sample
-  (`_EDITOR_SAMPLE`).
-- **A text** is posted with a token to `getEditorPreview()` in `core/helpers.php`, through `go=1` on the site and `go=5`
-  in the panel, so the format is the one of the role that drew the field. The route takes a POST only (405 otherwise),
-  runs the save filter and `checkEditorTextRoom()` of the declared store, draws the text through
-  `getTplPreviewContent()` with the attachments of an unsaved text of its owner, `[getUploadOwner($mod), 0]`, and ends
-  the answer.
+  (`_EDITOR_SAMPLE`). The page takes the stylesheets and the colour mode of the page it stands on.
+- **A text** is shown as the page of its store shows it. `getStoreView()` in `core/helpers.php` names for each store what
+  its readers pass to the parser (the level of the first heading, the format, raw markup, trusted tags) and whether the
+  site or the panel shows the text; `EditorBreakTest` compares it with the calls of the readers. `getStoreHtml()` renders
+  by it, for the route and for the previews of the forum and of the newsletter; the raw markup of the help passes only
+  for an administrator with full access.
+- The text is posted with a token to `getEditorPreview()`, through `go=1` for a text of the site, also from the panel, and
+  through `go=5` for the help and a letter, so the theme is the one of the place the text goes to. The route takes a POST
+  only (405 otherwise), runs the save filter and `checkEditorTextRoom()` of the declared store, resolves the attachments
+  of an unsaved text of its owner, `[getUploadOwner($mod), 0]`, and answers the whole page of `fragments/editor-sheet.html`:
+  the stylesheets of that theme and the text in `.sl-markdown`, the class every page puts around a text.
+- **TOAST UI** shows the same page on its preview tab: `editor-tags.js` lays the frame over the pane the
+  vendor fills by a reading of its own, and a failed answer leaves that pane. Its visual mode is an editing mode:
+  `skin.css` gives it the sizes, the gaps and the tables of `.sl-markdown`, while an alert `> [!NOTE]` and the tags of
+  SLAED stay the text they are.
 
 ### Strings
 

@@ -121,7 +121,7 @@ function contact(): void {
             'title' => $title,
             'hint' => $title,
             'level' => 1,
-            'note_html' => $note.($info ? $tpl->getHtmlFrag('block-content', ['is_section' => true, 'content' => $info]) : ''),
+            'note_html' => $note.($info ? $tpl->getHtmlFrag('block-content', ['is_section' => true, 'is_text' => true, 'content' => $info]) : ''),
             'action' => getSeoUrl(['name' => $conf['name']]),
             'method' => 'post',
             'form_name' => 'post',

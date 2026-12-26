@@ -3,7 +3,7 @@
   <figure class="sl-pres-shot sl-sec-pic"><img src="{{ photo }}" alt="{{ alt }}" style="--sl-d-focus: {{ focus }}" loading="lazy" width="2560" height="1440"></figure>
   {% endif %}
   <div class="sl-pres-principle-copy sl-sec-copy">
-    <div class="sl-entry-content sl-sec-md"{% if is_build %} data-sl-md="text"{% endif %}>
+    <div class="sl-entry-content sl-sec-md sl-markdown"{% if is_build %} data-sl-md="text"{% endif %}>
       {{{ text_html }}}
     </div>
     {% if btn and href %}

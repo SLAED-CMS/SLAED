@@ -486,7 +486,7 @@ function getUserBlock(): string {
     if (is_user() && $block) {
         [$userblock] = $db->getSqlRow($db->getSqlQuery('SELECT block FROM '.PREFIX_DB.'_users WHERE id = :uid', ['uid' => $uid]));
         $userblock = $prs->filterContent($userblock, true, 'profile', 2, '', ['profile', $uid], true);
-        return $tpl->getHtmlFrag('block-all', ['title' => _OWNMENU, 'content' => $userblock, 'icon' => 'list-ul', 'level' => 2]);
+        return $tpl->getHtmlFrag('block-all', ['title' => _OWNMENU, 'content' => $userblock, 'icon' => 'list-ul', 'level' => 2, 'is_text' => true]);
     }
     return '';
 }
@@ -745,7 +745,7 @@ function checkProfileNames(string $text, string $old): string {
 }
 
 # Render one signature in the file context of its account, so every page that shows it resolves its attachments against the one folder and owner of the account texts
-function getUserSign(string $sig, int $uid, int $hoff = 0): string {
+function getUserSign(string $sig, int $uid, int $hoff = 2): string {
     global $prs;
     return ($sig === '') ? '' : $prs->filterContent($sig, true, 'profile', $hoff, 'breaks', ($uid > 0) ? ['profile', $uid] : [], true);
 }

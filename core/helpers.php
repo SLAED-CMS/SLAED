@@ -122,20 +122,19 @@ function getTplViewFieldRows(array $data = []): string {
     return $rows;
 }
 
-# Render one full preview block from source texts and fields; own is the parser file context, fmt the format of its store, mail frames the first text as a letter of the site
+# Render one full preview block from source texts and fields; own is the parser file context, store names the column whose readers the texts are drawn as
 function getTplPreviewContent(array $data = []): string {
-    global $tpl, $prs;
+    global $tpl;
     $title = $data['title'] ?? '';
     $texta = $data['texta'] ?? '';
     $textb = $data['textb'] ?? '';
     $field = $data['field'] ?? '';
     $mod = $data['mod'] ?? '';
     $own = $data['own'] ?? [];
-    $fmt = $data['fmt'] ?? '';
+    $store = $data['store'] ?? '';
     if ($title === '' && $texta === '' && $textb === '' && $field === '') return '';
-    $bodya = $texta ? $prs->filterContent($texta, true, $mod, 0, $fmt, $own, true) : '';
-    if ($bodya !== '' && !empty($data['mail'])) $bodya = getMailFrame($bodya);
-    $bodyb = $textb ? $prs->filterContent($textb, true, $mod, 0, $fmt, $own, true) : '';
+    $bodya = $texta ? getStoreHtml($texta, $store, $mod, $own) : '';
+    $bodyb = $textb ? getStoreHtml($textb, $store, $mod, $own) : '';
     $bodyc = $field ? getTplViewFieldRows(['field' => $field, 'mod' => $mod]) : '';
     return $tpl->getHtmlPart('preview', [
         'icon' => 'eye',
@@ -149,9 +148,9 @@ function getTplPreviewContent(array $data = []): string {
     ]);
 }
 
-# Answer an editor text as the site renders it, after the save filter and room check, attachments in the file context of an unsaved text; it ends the answer for the frame
+# Answer an editor text as the page of its place, after the save filter and room check, attachments in the file context of an unsaved text; it ends the answer for the frame
 function getEditorPreview(): void {
-    global $tpl;
+    global $tpl, $theme;
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
         header('Allow: POST');
         http_response_code(405);
@@ -163,8 +162,10 @@ function getEditorPreview(): void {
     $mod = getVar('post', 'mod', 'var');
     $own = getUploadOwner($mod);
     $room = checkEditorTextRoom($text, $store);
-    if ($room !== '') echo $tpl->getHtmlFrag('alert', ['text' => $room, 'is_warn' => true]);
-    else echo getTplPreviewContent(['texta' => $text, 'mod' => $mod, 'own' => ($own !== '') ? [$own, 0] : [], 'fmt' => getStoreFormat($store)]);
+    $html = ($room !== '') ? $tpl->getHtmlFrag('alert', ['text' => $room, 'is_warn' => true]) : getStoreHtml($text, $store, $mod, ($own !== '') ? [$own, 0] : []);
+    $theme = defined('ADMIN_FILE') ? 'admin' : getTheme();
+    echo $tpl->getHtmlFrag('editor-sheet', ['lang' => substr(_LOCALE, 0, 2), 'mode' => getThemeMode(), 'title' => _PREVIEW, 'links_html' => doCss(), 'content_html' => $html,
+        'is_privat' => $store === 'privat.body']);
     exit;
 }
 
@@ -573,7 +574,7 @@ function setTplAdminInfoPage(array $data = []): void {
             $text = getVar('post', 'text', 'raw', $text);
         } else {
             $content = trim(str_replace(["\r\n", "\r"], "\n", getVar('post', 'text', 'raw', '')));
-            $room = checkEditorTextRoom($content, 'config');
+            $room = checkEditorTextRoom($content, 'help');
             if ($room !== '') {
                 $text = $content;
                 $alert = $tpl->getHtmlFrag('alert', [
@@ -629,7 +630,7 @@ function setTplAdminInfoPage(array $data = []): void {
     if ($edit) {
         $rows = [[
             'label_html' => '',
-            'field_html' => getTplTextarea(['label' => _ADMININFO, 'id' => '1', 'name' => 'text', 'value' => $text, 'mod' => $mod, 'rows' => '25', 'store' => 'config']),
+            'field_html' => getTplTextarea(['label' => _ADMININFO, 'id' => '1', 'name' => 'text', 'value' => $text, 'mod' => $mod, 'rows' => '25', 'store' => 'help']),
             'is_full' => true,
             'field_unwrapped' => true,
         ]];
@@ -741,7 +742,7 @@ function getEditorRoomData(string $store): array {
         'comment.body' => 'mediumtext', 'forum.body' => 'mediumtext', 'newsletter.body' => 'mediumtext',
         'privat.body' => 'mediumtext', 'nodes.body' => 'mediumtext', 'nodes.intro' => 'text',
         'blocks.content' => 'text', 'users.block' => 'text', 'users.sig' => 'text',
-        'config' => 'config',
+        'config' => 'config', 'contact' => 'config', 'help' => 'config', 'layout' => 'config',
     ];
     $byte = ['text' => 65535, 'mediumtext' => 16777215, 'config' => 65535];
     $kind = $room[$store] ?? 'text';
@@ -749,9 +750,28 @@ function getEditorRoomData(string $store): array {
     return ['kind' => $kind, 'bytes' => $size, 'embed' => $size >= intdiv(Parser::EMBEDMAX + 2, 3) * 4 + 32];
 }
 
-# Name the render format of a declared store, the one its readers pass to the parser: a conversation channel breaks on every line end its author typed
-function getStoreFormat(string $store): string {
-    return in_array($store, ['comment.body', 'forum.body', 'privat.body', 'users.sig'], true) ? 'breaks' : '';
+# Name how the readers of a declared store call the parser and whether the site shows its text; a conversation channel breaks on every line end its author typed
+function getStoreView(string $store): array {
+    $view = match ($store) {
+        'nodes.intro', 'nodes.body' => ['hoff' => 1],
+        'blocks.content', 'users.block' => ['hoff' => 2],
+        'forum.body', 'users.sig' => ['hoff' => 2, 'fmt' => 'breaks'],
+        'comment.body', 'privat.body' => ['hoff' => 2, 'fmt' => 'breaks', 'trust' => false],
+        'contact' => ['fmt' => 'breaks'],
+        'layout' => ['trust' => false],
+        'help' => ['safe' => false, 'site' => false],
+        'newsletter.body' => ['mail' => true, 'site' => false],
+        default => ['site' => false],
+    };
+    return $view + ['hoff' => 0, 'fmt' => '', 'safe' => true, 'trust' => true, 'mail' => false, 'site' => true];
+}
+
+# Render a text as the readers of its store do; raw markup passes only for a full admin behind the door of the panel, and a mailing stands in the frame of a letter
+function getStoreHtml(string $text, string $store, string $mod, array $own = []): string {
+    global $prs;
+    $view = getStoreView($store);
+    $html = $prs->filterContent($text, $view['safe'] || !defined('ADMIN_FILE') || !isAdmin(true), $mod, $view['hoff'], $view['fmt'], $own, $view['trust']);
+    return $view['mail'] ? getMailFrame($html) : $html;
 }
 
 # Refuse a text its column cannot hold before the query runs; length is strlen(), never mb_strlen(), because a column bounds bytes and not characters

@@ -5904,6 +5904,7 @@ function setBlockView(string $side, string $bfile, string $btitle, string $conte
         $bicon = '';
         $bhref = '';
         $bmenu = getBlockMenu($bid, $bkey, $btitle);
+        $btext = $bfile == '' && !empty($content);
         if ($bfile != '') {
             $path = BASE_DIR.'/blocks/'.$bfile;
             if (file_exists($path)) {
@@ -5924,7 +5925,7 @@ function setBlockView(string $side, string $bfile, string $btitle, string $conte
             break;
             case 'o':
             return $tpl->getHtmlFrag('block-all', ['title' => $btitle, 'content' => $content, 'icon' => $bicon ?: 'grid-3x3-gap', 'href' => $bhref, 'dial_html' => $bdial,
-                'level' => 2]);
+                'level' => 2, 'is_text' => $btext]);
             break;
             default:
             echo $tpl->getHtmlFrag('block-all', [
@@ -5935,6 +5936,7 @@ function setBlockView(string $side, string $bfile, string $btitle, string $conte
                 'dial_html' => $bdial,
                 'level' => 2,
                 'is_plain' => $side === 'c',
+                'is_text' => $btext,
                 'pick' => ($layout instanceof Layout && $layout->isBuildMode()) ? 'blk:'.$bid : '',
             ]);
             break;

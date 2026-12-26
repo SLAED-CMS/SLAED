@@ -90,7 +90,7 @@ final class EditorBreakTest extends TestCase
         $base = dirname(__DIR__, 2);
         $need = [
             'modules/forum/index.php' => ["filterSourceText(getVar('post', 'hometext', 'raw', ''), isAdmin(true))" => 3,
-                "filterContent(\$rows[0][7], true, \$conf['name'], 0, 'breaks', [], true)" => 1, "'fmt' => getStoreFormat('forum.body')" => 1],
+                "filterContent(\$rows[0][7], true, \$conf['name'], 0, 'breaks', [], true)" => 1, "'store' => 'forum.body'];" => 1],
             'modules/forum/search.php' => ["'content' => \$cont, 'safe' => true, 'trust' => true," => 1],
             'core/user.php' => ['$body = filterSourceText($text, isAdmin(true));' => 1, "filterContent(\$body, true, 'forum', 2, 'breaks', ['forum', \$id], true)" => 1,
                 "filterContent(\$userblock, true, 'profile', 2, '', ['profile', \$uid], true)" => 1, "filterContent(\$sig, true, 'profile', \$hoff, 'breaks'" => 1],
@@ -104,8 +104,7 @@ final class EditorBreakTest extends TestCase
             'core/classes/mail.php' => ["filterContent(\$body, true, 'all', 0, '', [], true)" => 1],
             'modules/contact/admin/index.php' => ["filterSourceText(getVar('post', 'info', 'raw', ''), isAdmin(true))" => 1],
             'modules/contact/index.php' => ["filterContent(\$conf['contact']['info'], true, \$conf['name'], 0, 'breaks', [], true)" => 1],
-            'core/helpers.php' => ['filterContent($texta, true, $mod, 0, $fmt, $own, true)' => 1, 'filterContent($textb, true, $mod, 0, $fmt, $own, true)' => 1,
-                "'fmt' => getStoreFormat(\$store)" => 1,
+            'core/helpers.php' => ['getStoreHtml($texta, $store, $mod, $own)' => 1, 'getStoreHtml($textb, $store, $mod, $own)' => 1,
                 "\$desc = \$value ?: filterSourceText(getVar('post', \$name, 'raw', ''), isAdmin(true));" => 1],
             'core/classes/comment.php' => ['filterSourceText($body)' => 2, 'filterSourceText($body, false, false)' => 1],
             'core/classes/privat.php' => ['filterSourceText($body)' => 1],
@@ -116,5 +115,37 @@ final class EditorBreakTest extends TestCase
             foreach ($parts as $part => $count) $this->assertSame($count, substr_count($code, $part), $file.': '.$part);
             $this->assertDoesNotMatchRegularExpression("#getVar\('post', '(?:hometext|sig|block|content|body|info)', 'text'#", $code, $file.' stores a Markdown text escaped');
         }
+    }
+
+    # The preview calls the parser as the page of each store does: heading level, line breaks, raw markup and trusted tags of the reader, not a set of its own
+    #[Test]
+    public function previewReadsAsTheReaderOfItsStore(): void
+    {
+        $data = $this->getProbe();
+        $need = [
+            'nodes.intro' => ['core/classes/node/view.php', "filterContent(\$src, true, \$mod, \$hoff, '', ['node', \$nid], true)", [1, '', true, true]],
+            'nodes.body' => ['core/classes/node/view.php', "filterContent(\$src, true, \$mod, \$hoff, '', ['node', \$nid], true)", [1, '', true, true]],
+            'comment.body' => ['core/user.php', "filterContent(\$val['body'], true, getCommentPlace(\$val['modul']), 2, 'breaks', \$own)", [2, 'breaks', true, false]],
+            'forum.body' => ['core/user.php', "filterContent(\$body, true, 'forum', 2, 'breaks', ['forum', \$id], true)", [2, 'breaks', true, true]],
+            'privat.body' => ['core/user.php', "filterContent(\$view['body'], true, \$conf['name'], 2, 'breaks', ['privat', \$view['id']])", [2, 'breaks', true, false]],
+            'users.sig' => ['core/user.php', "filterContent(\$sig, true, 'profile', \$hoff, 'breaks'", [2, 'breaks', true, true]],
+            'users.block' => ['core/user.php', "filterContent(\$userblock, true, 'profile', 2, '', ['profile', \$uid], true)", [2, '', true, true]],
+            'blocks.content' => ['core/system.php', "filterContent(\$content, true, 'all', 2, '', [], true)", [2, '', true, true]],
+            'contact' => ['modules/contact/index.php', "filterContent(\$conf['contact']['info'], true, \$conf['name'], 0, 'breaks', [], true)", [0, 'breaks', true, true]],
+            'layout' => ['core/classes/layout.php', "filterDoc(\$val, true, 'layout')", [0, '', true, false]],
+            'newsletter.body' => ['core/classes/mail.php', "filterContent(\$body, true, 'all', 0, '', [], true)", [0, '', true, true]],
+            'help' => ['core/helpers.php', 'filterContent($doc, false, $mod)', [0, '', false, true]],
+        ];
+        foreach ($need as $store => [$file, $call, $view]) {
+            $this->assertStringContainsString($call, (string)file_get_contents(dirname(__DIR__, 2).'/'.$file), 'The reader of '.$store.' calls the parser another way');
+            $have = $data['views'][$store];
+            $this->assertSame($view, [$have['hoff'], $have['fmt'], $have['safe'], $have['trust']], 'The preview of '.$store.' reads the text unlike its page');
+            $this->assertSame(!in_array($store, ['help', 'newsletter.body'], true), $have['site'], 'The preview of '.$store.' wears the theme of another place');
+            $this->assertSame($store === 'newsletter.body', $have['mail'], 'The frame of a letter stands around '.$store);
+        }
+        foreach (['plain', 'markdown'] as $fmt) {
+            foreach ($data[$fmt]['trips'] as $name => $trip) $this->assertSame($trip['sign'], $trip['seen'], 'The preview of a signature differs from its page: '.$fmt.' '.$name);
+        }
+        $this->assertStringNotContainsString('<b>', $data['raw'], 'A help text posted by a visitor without full access keeps its raw markup');
     }
 }

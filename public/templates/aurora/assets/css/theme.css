@@ -166,6 +166,53 @@ h1.sl-title {
   margin-bottom: var(--sl-space-7);
 }
 
+/* Running text, one set of rules in both themes: what the parser writes and what the preview of an editor shows; an element with a class keeps the look of its component */
+:where(.sl-markdown) :is(h1, h2, h3, h4, h5, h6) {
+  display: block;
+  margin: var(--sl-space-8) 0 var(--sl-space-4);
+}
+
+:where(.sl-markdown) :is(p, ul, ol, pre, blockquote),
+.sl-markdown :is(.sl-alert, .sl-code, .sl-hide) {
+  margin: 0 0 var(--sl-space-6);
+}
+
+:where(.sl-markdown) :is(ul, ol) {
+  padding-left: var(--sl-space-8);
+}
+
+:where(.sl-markdown) li {
+  margin: 0 0 var(--sl-space-2);
+}
+
+:where(.sl-markdown li) :is(ul, ol) {
+  margin: var(--sl-space-2) 0 0;
+}
+
+:where(.sl-markdown) :is(li, blockquote) > p:last-child,
+:where(.sl-markdown .sl-alert) p:last-child {
+  margin-bottom: 0;
+}
+
+/* The box of a task stands where the mark of its item would */
+:where(.sl-markdown) li:has(> input[type="checkbox"], > p > input[type="checkbox"]) {
+  margin-left: calc(-1 * var(--sl-space-8));
+  list-style: none;
+}
+
+:where(.sl-markdown) hr {
+  margin: var(--sl-space-7) 0;
+}
+
+:where(.sl-markdown) > :first-child {
+  margin-top: 0;
+}
+
+/* A link inside running text differs by more than its tone, which alone stays under 3:1 against the words */
+.sl-markdown a:not([class]) {
+  text-decoration: underline;
+}
+
 /* The foot of a material is one row: its downloads on the left and the rating on the right share one middle line */
 .sl-fullview > .sl-pane-body > .sl-meta-foot {
   display: flex;
@@ -309,7 +356,7 @@ h1.sl-title {
 }
 
 .sl-table-head th,
-#content table:not([class]):has(> thead) thead th {
+.sl-markdown table:not([class]):has(> thead) thead th {
   padding: var(--sl-space-5) var(--sl-space-6) var(--sl-space-4) var(--sl-space-6);
   background-color: var(--sl-bg-subtle);
   border-bottom: 1px solid var(--sl-border);
@@ -327,12 +374,12 @@ h1.sl-title {
    no sticky head, so the line is a box of its own and the background of the title stays the one its text is read on. The title over the forum tile has no text, so the
    title after it takes no line */
 .sl-table-head th + th,
-#content table:not([class]):has(> thead) thead th + th {
+.sl-markdown table:not([class]):has(> thead) thead th + th {
   position: relative;
 }
 
 .sl-table-head th + th::before,
-#content table:not([class]):has(> thead) thead th + th::before {
+.sl-markdown table:not([class]):has(> thead) thead th + th::before {
   content: "";
   position: absolute;
   top: var(--sl-space-5);
@@ -347,19 +394,19 @@ h1.sl-title {
 }
 
 .sl-table-head th:first-child,
-#content table:not([class]):has(> thead) thead th:first-child {
+.sl-markdown table:not([class]):has(> thead) thead th:first-child {
   border-radius: var(--sl-radius-2) 0 0 0;
 }
 
 .sl-table-head th:last-child,
-#content table:not([class]):has(> thead) thead th:last-child {
+.sl-markdown table:not([class]):has(> thead) thead th:last-child {
   border-radius: 0 var(--sl-radius-2) 0 0;
 }
 
 /* A table of a text wears the head and the lines of a list in a light frame; one without a head is a page laid out by hand and stays as it is */
-#content table:not([class]):has(> thead) {
+.sl-markdown table:not([class]):has(> thead) {
   width: 100%;
-  margin-bottom: var(--sl-space-7);
+  margin-bottom: var(--sl-space-6);
   border: 1px solid var(--sl-border);
   border-radius: var(--sl-radius-2);
   border-collapse: separate;
@@ -367,18 +414,18 @@ h1.sl-title {
   background-color: var(--sl-bg);
 }
 
-#content table:not([class]):has(> thead) thead th {
+.sl-markdown table:not([class]):has(> thead) thead th {
   color: var(--sl-text-strong);
   vertical-align: bottom;
   white-space: normal;
 }
 
-#content table:not([class]):has(> thead) tbody > tr > * {
+.sl-markdown table:not([class]):has(> thead) tbody > tr > * {
   padding: var(--sl-space-3) var(--sl-space-6);
   vertical-align: top;
 }
 
-#content table:not([class]):has(> thead) tbody > tr + tr > * {
+.sl-markdown table:not([class]):has(> thead) tbody > tr + tr > * {
   border-top: 1px dashed var(--sl-border);
 }
 
@@ -3737,6 +3784,9 @@ pre code.hljs {
   padding: var(--sl-space-5);
   background: transparent;
 }
+
+/* A frame narrower than a phone in a wide window keeps the text size of that window */
+.sl-editor-sheet[data-wide] > body { font-size: var(--sl-font-body); }
 
 /* Template variables, placed by the runtime inside the card; a variable the text already uses carries a tick */
 .sl-editor-hint {
@@ -8002,8 +8052,7 @@ h1.sl-pane-title {
 
 .sl-pane-body > div:has(> .sl-forum-post) + div,
 #repcrows > div:not(:first-child) > .sl-comment,
-.sl-fullview .sl-value-row + .sl-value-row,
-.sl-fullview .sl-entry-content > hr {
+.sl-fullview .sl-value-row + .sl-value-row {
   border-top: 1px dashed var(--sl-border);
 }
 
@@ -12366,14 +12415,10 @@ dialog.sl-modal[data-sl-window].sl-is-full .sl-modal-act-move { display: none; }
   line-height: var(--sl-line-loose);
 }
 
-.sl-pmf-text p {
-  max-width: var(--sl-pmf-text-width);
-  margin: 0 0 var(--sl-space-6);
-}
-
-.sl-pmf-text p:last-child { margin-bottom: 0; }
-
+.sl-pmf-text p,
 .sl-pmf-text blockquote { max-width: var(--sl-pmf-text-width); }
+
+.sl-pmf-text > :last-child { margin-bottom: 0; }
 
 .sl-pmf-sig {
   max-width: var(--sl-pmf-text-width);

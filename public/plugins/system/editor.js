@@ -1160,11 +1160,6 @@
         else dif.showModal();
     }
 
-    // A value written into the page of the preview as an attribute, its markup characters taken as text
-    function getAttrText(text) {
-        return String(text).replace(/[&<>"]/g, function (one) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[one]; });
-    }
-
     // The preview pane of a frame, made from the kit the first time it opens and standing in its card above the status line
     function getSheet(ed) {
         var pane;
@@ -1200,7 +1195,6 @@
     function setSheet(ed) {
         var text = getText(ed);
         var data = ed.preview;
-        var body;
         var seq;
         if (!ed.sheet || ed.sheet.hidden || text === ed.sheetText) return;
         ed.sheetText = text;
@@ -1208,15 +1202,7 @@
             return setSheetPage(ed, text.replace(/\[\w+\]/g, function (key) { return Object.prototype.hasOwnProperty.call(data.vals, key) ? data.vals[key] : key; }));
         }
         seq = ++ed.sheetSeq;
-        body = new FormData();
-        body.append('text', text);
-        body.append('mod', data.mod || '');
-        body.append('store', data.store || '');
-        body.append('token', data.token || '');
-        fetch(data.url, { method: 'POST', body: body, credentials: 'same-origin' }).then(function (res) {
-            if (!res.ok) throw new Error(String(res.status));
-            return res.text();
-        }).then(function (html) {
+        win.getSheetHtml(data, text).then(function (html) {
             if (seq === ed.sheetSeq && eds.get(ed.frame) === ed) setSheetPage(ed, html);
         }, function () {
             if (seq !== ed.sheetSeq) return;
@@ -1225,15 +1211,9 @@
         });
     }
 
-    // Write a page of the theme around a rendered body into the sandboxed frame, with the stylesheets and the colour mode of the page it stands on
+    // Write the preview of a frame into its pane; slaed.js makes the page, for every editor alike
     function setSheetPage(ed, body) {
-        var root = doc.documentElement;
-        var css = Array.prototype.map.call(doc.head.querySelectorAll('link[rel~="stylesheet"]'), function (one) {
-            return '<link rel="stylesheet" href="' + getAttrText(one.href) + '">';
-        }).join('');
-        ed.sheet.querySelector('[data-sl-editor-view-frame]').srcdoc = '<!doctype html><html class="sl-editor-sheet" lang="' + getAttrText(root.lang || '') + '" data-theme="'
-            + getAttrText(root.getAttribute('data-theme') || 'auto') + '"><head><meta charset="utf-8"><base href="' + getAttrText(doc.baseURI) + '">' + css
-            + '</head><body>' + body + '</body></html>';
+        win.setSheetPage(ed.sheet.querySelector('[data-sl-editor-view-frame]'), body);
     }
 
     // Fit the frame of the preview to the height of what it shows, which the page may read since the sandbox runs no script of its own

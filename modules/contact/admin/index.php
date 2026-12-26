@@ -30,7 +30,7 @@ function contact(): void {
             'label_html' => _CONTACTINFO,
             'label_id' => $labid = getFieldIds('', 'info')['label'],
             'field_html' => getTplTextarea(['labelledby' => $labid, 'label' => _CONTACTINFO, 'id' => '1', 'name' => 'info', 'value' => ($conf['contact']['info'] ?? ''),
-                'mod' => 'contact', 'store' => 'config', 'rows' => 10, 'placeholder' => _CONTACTINFO]),
+                'mod' => 'contact', 'store' => 'contact', 'rows' => 10, 'placeholder' => _CONTACTINFO]),
             'is_full' => true,
         ],
     ];
@@ -57,7 +57,7 @@ function save(): void {
             'info' => filterSourceText(getVar('post', 'info', 'raw', ''), isAdmin(true)),
             'admins' => getVar('post', 'admins', 'num', 0),
         ];
-        $room = checkEditorTextRoom($cont['info'], 'config');
+        $room = checkEditorTextRoom($cont['info'], 'contact');
         if ($room === '' && !setConfigFile('contact.php', $cont)) $room = getConfigJournal() ? _CONFIG_PENDING : _ERROR_UP;
     }
     setRedirect($afile.'.php?name=contact', false, 302, $iswarn ? _TOKENMISS : ($room ?: _SUCCSAVE), $iswarn || $room !== '');

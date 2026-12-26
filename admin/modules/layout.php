@@ -2486,7 +2486,7 @@ function edit(): void {
     $hint = explode('|', _LAYOUT_FROMHINT) + ['', '', '', ''];
     $hint = '# '.$hint[0]."\n\n".$hint[1]."\n\n## ".$hint[2]."\n\n".$hint[3];
     $html = $code ? Editor::getCode(['id' => 'f-lay-edit', 'name' => $text[2], 'label' => $label, 'lang' => 'html', 'text' => $text[1]])
-        : getTplTextarea(['id' => 'f-lay-edit', 'name' => $from ? 'text' : $text[2], 'value' => $from ? '' : $text[1], 'mod' => 'layout', 'store' => 'config', 'label' => $label,
+        : getTplTextarea(['id' => 'f-lay-edit', 'name' => $from ? 'text' : $text[2], 'value' => $from ? '' : $text[1], 'mod' => 'layout', 'store' => 'layout', 'label' => $label,
             'rows' => 18, 'placeholder' => $from ? $hint : '']);
     echo $tpl->getHtmlPart('layout-edit', ['icon_name' => $from ? 'file-earmark-text' : ($code ? 'code-slash' : 'markdown'), 'title_text' => $label,
         'sub_text' => $from ? _LAYOUT_FROMSUB : ($code ? _LAYOUT_HTMLSUB : _LAYOUT_MDSUB), 'close_text' => _CLOSE, 'post_url' => getLayoutUrl(['op' => $from ? 'act' : 'save']),

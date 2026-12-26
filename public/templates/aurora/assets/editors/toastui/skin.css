@@ -205,6 +205,7 @@ div[id$="_toast"].sl-toastui-editor-fullscreen .toastui-editor-defaultUI {
 }
 
 /* Two editor dialogs mount inside the vendor root, which forces its button height and font; the window itself is .sl-fm-win */
+.toastui-editor-ww-container .toastui-editor-contents,
 .sl-toastui-upload {
     font-family: inherit;
     font-size: var(--sl-font-body);
@@ -546,11 +547,38 @@ div[id$="_toast"].sl-toastui-editor-fullscreen .toastui-editor-defaultUI {
     background-color: var(--sl-text);
 }
 
-/* Vendor alignment: WYSIWYG content, light colour pass only */
+/* Vendor alignment: the text of the visual mode in the steps, gaps and frames of running text, as .sl-markdown of the theme draws it */
 /* The vendor paints .ProseMirror #222, and markdown source lines carry no paragraph the rules below would reach */
 .toastui-editor-md-container .ProseMirror,
 .toastui-editor-ww-container .ProseMirror {
     color: var(--sl-text);
+}
+
+/* The preview tab shows the page of the place in a frame over the pane the vendor fills */
+.toastui-editor-md-preview[data-sl-sheet] {
+    position: relative;
+    overflow: hidden;
+}
+
+.toastui-editor-md-preview[data-sl-sheet] > .toastui-editor-contents {
+    visibility: hidden;
+}
+
+.toastui-editor-md-preview > iframe {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.toastui-editor-md-preview[data-sl-sheet] > iframe {
+    display: block;
+}
+
+.toastui-editor-ww-container :where(.toastui-editor-contents) *:not(table) {
+    line-height: var(--sl-line-normal);
 }
 
 .toastui-editor-contents h1,
@@ -559,27 +587,87 @@ div[id$="_toast"].sl-toastui-editor-fullscreen .toastui-editor-defaultUI {
 .toastui-editor-contents h4,
 .toastui-editor-contents h5,
 .toastui-editor-contents h6 {
-    color: var(--sl-text-strong);
+    margin: var(--sl-space-8) 0 var(--sl-space-4);
+    padding: 0;
+    border: 0;
+    font-weight: var(--sl-weight-normal);
+    line-height: var(--sl-line-tight);
+    color: var(--sl-text);
 }
 
 .toastui-editor-contents h1 {
-    border-bottom-color: var(--sl-border-strong);
+    font-size: var(--sl-font-h1);
 }
 
 .toastui-editor-contents h2 {
-    border-bottom-color: var(--sl-border);
+    font-size: var(--sl-font-h2);
 }
 
-.toastui-editor-contents p {
+.toastui-editor-contents h3 {
+    font-size: var(--sl-font-h3);
+}
+
+.toastui-editor-contents h4 {
+    font-size: var(--sl-font-h4);
+}
+
+.toastui-editor-contents h5,
+.toastui-editor-contents h6 {
+    font-size: var(--sl-font-body);
+}
+
+.toastui-editor-ww-container .toastui-editor-contents p,
+.toastui-editor-contents ul,
+.toastui-editor-contents ol,
+.toastui-editor-contents pre,
+.toastui-editor-contents blockquote {
+    margin: 0 0 var(--sl-space-6);
+}
+
+.toastui-editor-contents p,
+.toastui-editor-contents ul,
+.toastui-editor-contents ol {
+    color: var(--sl-text);
+}
+
+.toastui-editor-contents li {
+    margin: 0 0 var(--sl-space-2);
+}
+
+.toastui-editor-ww-container .toastui-editor-contents :is(li, td, th) p,
+.toastui-editor-ww-container .toastui-editor-contents blockquote p:last-child {
+    margin: 0;
+}
+
+.toastui-editor-contents li > :is(ul, ol) {
+    padding-top: var(--sl-space-2);
+}
+
+.toastui-editor-contents > h1:first-of-type {
+    margin-top: var(--sl-space-8);
+}
+
+.toastui-editor-contents > h1:first-child,
+.toastui-editor-contents > :first-child {
+    margin-top: 0;
+}
+
+.toastui-editor-contents ul > li:not(.task-list-item)::before {
+    margin-top: var(--sl-space-3);
+    background-color: var(--sl-text);
+}
+
+.toastui-editor-contents ol > li::before {
     color: var(--sl-text);
 }
 
 .toastui-editor-contents del {
-    color: var(--sl-text-muted);
+    color: inherit;
 }
 
 .toastui-editor-contents blockquote {
-    border-left-color: var(--sl-border-strong);
+    padding: var(--sl-space-2);
+    border-left: 1px solid var(--sl-border-strong);
 }
 
 .toastui-editor-contents blockquote,
@@ -594,19 +682,42 @@ div[id$="_toast"].sl-toastui-editor-fullscreen .toastui-editor-defaultUI {
 }
 
 .toastui-editor-contents code {
-    background-color: var(--sl-surface);
-    border-radius: var(--sl-radius-1);
-    color: var(--sl-primary);
+    padding: 0;
+    background-color: transparent;
+    font-weight: var(--sl-weight-bold);
+    color: inherit;
+}
+
+.toastui-editor-contents pre code {
+    font-weight: var(--sl-weight-normal);
 }
 
 .toastui-editor-contents table {
-    border-color: var(--sl-border);
+    width: 100%;
+    margin: 0 0 var(--sl-space-6);
+    overflow: hidden;
+    border: 1px solid var(--sl-border);
+    border-radius: var(--sl-radius-2);
+    border-collapse: separate;
+    border-spacing: 0;
     color: var(--sl-text);
 }
 
 .toastui-editor-contents table th,
 .toastui-editor-contents table td {
-    border-color: var(--sl-border);
+    height: auto;
+    padding: var(--sl-space-3) var(--sl-space-6);
+    border: 0;
+}
+
+.toastui-editor-contents table th {
+    border-bottom: 1px solid var(--sl-border);
+    font-size: var(--sl-font-small);
+    font-weight: var(--sl-weight-bold);
+}
+
+.toastui-editor-contents table tbody tr + tr td {
+    border-top: 1px dashed var(--sl-border);
 }
 
 .toastui-editor-contents table th,
@@ -624,6 +735,7 @@ div[id$="_toast"].sl-toastui-editor-fullscreen .toastui-editor-defaultUI {
 }
 
 .toastui-editor-contents hr {
+    margin: var(--sl-space-7) 0;
     border-top-color: var(--sl-border-strong);
 }
 

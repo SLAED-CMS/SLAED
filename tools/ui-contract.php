@@ -380,8 +380,6 @@ return [
         '.sl-admin-login-list, .sl-pager-tip-keys',
         # The open section of the panel menu and the name of an editor palette row: two labels in the strong brand tone that share nothing else
         '.sl-editor-pal-name b, .sl-wrapper.sl-admin-shell .sl-admin-sidebar .sl-menu-list-item > a[aria-current="page"]',
-        # The paragraph every page inherits and the list item of the markdown block, which meet at one step by chance
-        '.sl-markdown li, p',
         # Page furniture and the rail parts of the editor window, which hide at one shared breakpoint and share nothing else
         '#block-idea, #block-feedback, .sl-profile-hub-row > span:nth-of-type(1), .sl-profile-hub-row-head, '
             .'.sl-fm-win .sl-fm-rail-cap, .sl-fm-win .sl-fm-rail-sep, .sl-fm-win .sl-fm-rail-foot, '
@@ -749,6 +747,8 @@ return [
             'one producer, getAdminDock(), and one mechanism, dock.js, under two menus: the panel menu marks its own sections and opens the palette of Ctrl+K, '
             .'the site menu marks the page it stands on, carries the queue the panel keeps in its bell and opens all the sections with a star each, since the site '
             .'has no palette, and keeps a place of its own by data-sl-dock-site. The keys of the two are one set and each theme draws its half',
+        'fragments/editor-sheet.html' =>
+            'the page of a preview wears the shell of its theme: the panel draws a check box under .sl-admin-shell, and only the site shows a private message',
         'fragments/inline-badge.html' =>
             'two badge vocabularies: twelve names the panel maps and eighteen the site does, with the two status names alone in both. The site badge tells a reader '
             .'what a topic is - new, hot, closed, moderated - and carries the glyph for it; the panel badge tells a moderator what a record is. A union would be '

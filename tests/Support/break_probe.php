@@ -38,7 +38,8 @@ function getProbeSave(string $text): string {
 function getProbeTrip(string $value): array {
     $mount = getProbeMount($value);
     $saved = getProbeSave($mount);
-    return ['mount' => $mount, 'saved' => $saved, 'again' => getProbeSave(getProbeMount($saved)), 'sign' => getUserSign($value, 0, 2)];
+    return ['mount' => $mount, 'saved' => $saved, 'again' => getProbeSave(getProbeMount($saved)), 'sign' => getUserSign($value, 0, 2),
+        'seen' => getStoreHtml($value, 'users.sig', 'profile')];
 }
 
 $out = [];
@@ -50,6 +51,9 @@ try {
         foreach (getProbeValues() as $name => $value) $out[$fmt]['trips'][$name] = getProbeTrip($value);
     }
     $out['values'] = getProbeValues();
+    foreach (['nodes.intro', 'nodes.body', 'comment.body', 'forum.body', 'privat.body', 'users.sig', 'users.block', 'blocks.content', 'contact', 'layout', 'newsletter.body',
+        'help'] as $store) $out['views'][$store] = getStoreView($store);
+    $out['raw'] = getStoreHtml('<b>x</b>', 'help', 'config');
 } catch (Throwable $error) {
     $out = ['error' => $error->getMessage().' @ '.$error->getFile().':'.$error->getLine()];
 }

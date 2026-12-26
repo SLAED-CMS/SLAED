@@ -33,10 +33,14 @@
       <a href="{{ chref }}" title="{{ ctitle }}" class="sl-icat sl-cat-tone-{{ ctone }}">{{{ cicon_html }}}</a>
       {% endif %}
       <div id="repnode{{ id }}intro" data-sl-quick>
-        {{{ intro_html }}}
+        <div class="sl-markdown">
+          {{{ intro_html }}}
+        </div>
       </div>
       <div id="repnode{{ id }}body" data-sl-quick>
-        {{{ body_html }}}
+        <div class="sl-markdown">
+          {{{ body_html }}}
+        </div>
       </div>
       {% if fields_html and not is_media %}
       <div class="sl-section">

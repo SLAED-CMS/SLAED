@@ -54,7 +54,11 @@
     {% elseif cicon_html and not is_event %}
     <a href="{{ chref }}" title="{{ ctitle }}" class="sl-card-image sl-cat-tone-{{ ctone }}">{{{ cicon_html }}}</a>
     {% endif %}
-    {{{ intro_html }}}
+    {% if intro_html %}
+    <div class="sl-markdown">
+      {{{ intro_html }}}
+    </div>
+    {% endif %}
   </div>
   {% endif %}
   {% if rating_html or read_label or is_files %}

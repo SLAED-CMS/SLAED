@@ -19,7 +19,9 @@
         {% if item.date %}
         <time datetime="{{ item.date_iso }}" title="{{ date_label }}" class="sl-chip sl-chip-info sl-card-date"><i class="bi bi-calendar3" aria-hidden="true"></i> {{ item.date }}</time>
         {% endif %}
-        {{{ item.intro_html }}}
+        <div class="sl-markdown">
+          {{{ item.intro_html }}}
+        </div>
         <p><a href="{{ item.href }}" title="{{ item.title }}" class="sl-but"><i class="bi bi-arrow-right" aria-hidden="true"></i>{{ read_label }}</a></p>
       </article>
       {% endfor %}

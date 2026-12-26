@@ -604,51 +604,54 @@
   font-weight: var(--sl-weight-bold);
 }
 
-/* Help docs: rendered markdown for admin info pages */
 .sl-markdown {
-  padding: var(--sl-space-2) var(--sl-space-6) var(--sl-space-6);
   line-height: var(--sl-line-loose);
 }
 
-.sl-markdown > :first-child {
-  margin-top: 0;
-}
-
-.sl-markdown h1,
-.sl-markdown h2,
-.sl-markdown h3,
-.sl-markdown h4 {
+/* Running text, one set of rules in both themes: what the parser writes and what the preview of an editor shows; an element with a class keeps the look of its component */
+:where(.sl-markdown) :is(h1, h2, h3, h4, h5, h6) {
+  display: block;
   margin: var(--sl-space-8) 0 var(--sl-space-4);
-  line-height: var(--sl-line-tight);
 }
 
-.sl-markdown p,
-.sl-markdown ul,
-.sl-markdown ol,
-.sl-markdown pre,
-.sl-preview-section p,
-.sl-preview-section ul,
-.sl-preview-section ol,
-.sl-preview-section pre {
+:where(.sl-markdown) :is(p, ul, ol, pre, blockquote),
+.sl-markdown :is(.sl-alert, .sl-code, .sl-hide) {
   margin: 0 0 var(--sl-space-6);
 }
 
-.sl-markdown ul,
-.sl-markdown ol {
+:where(.sl-markdown) :is(ul, ol) {
   padding-left: var(--sl-space-8);
 }
 
-.sl-markdown li {
-  margin-bottom: var(--sl-space-2);
+:where(.sl-markdown) li {
+  margin: 0 0 var(--sl-space-2);
 }
 
-.sl-markdown hr {
+:where(.sl-markdown li) :is(ul, ol) {
+  margin: var(--sl-space-2) 0 0;
+}
+
+:where(.sl-markdown) :is(li, blockquote) > p:last-child,
+:where(.sl-markdown .sl-alert) p:last-child {
+  margin-bottom: 0;
+}
+
+/* The box of a task stands where the mark of its item would */
+:where(.sl-markdown) li:has(> input[type="checkbox"], > p > input[type="checkbox"]) {
+  margin-left: calc(-1 * var(--sl-space-8));
+  list-style: none;
+}
+
+:where(.sl-markdown) hr {
   margin: var(--sl-space-7) 0;
 }
 
-/* A link inside running text differs by more than its tone: on the dark page the blue and the text are only 2.14:1 apart */
-.sl-markdown a,
-.sl-preview-section a,
+:where(.sl-markdown) > :first-child {
+  margin-top: 0;
+}
+
+/* A link inside running text differs by more than its tone, which alone stays under 3:1 against the words */
+.sl-markdown a:not([class]),
 .sl-box > a:not([class]),
 .sl-msg-foot a {
   text-decoration: underline;
@@ -683,8 +686,7 @@
   }
 }
 
-/* An alert set inside running text loses its side margins, whether the text is rendered markdown or a message card */
-.sl-markdown .sl-alert,
+/* An alert set inside a message card loses its side margins, as one in running text does */
 .sl-msg-body .sl-alert {
   margin-left: 0;
   margin-right: 0;
@@ -1911,11 +1913,6 @@ pre code.hljs {
 .sl-div-form .ck.ck-editor__editable {
   font-family: Tahoma, Arial, Verdana, sans-serif;
   font-size: var(--sl-font-body);
-  line-height: 16px;
-}
-
-.sl-div-form .toastui-editor-defaultUI .toastui-editor-contents p,
-.sl-div-form .toastui-editor-defaultUI .ProseMirror p {
   line-height: 16px;
 }
 
@@ -4821,7 +4818,7 @@ html.sl-is-locked {
 }
 
 .sl-modal-body > * + * { margin-top: var(--sl-space-5); }
-.sl-modal-body p { margin: 0; line-height: var(--sl-line-loose); }
+.sl-modal-body p:where(:not(.sl-markdown p)) { margin: 0; line-height: var(--sl-line-loose); }
 .sl-modal-body-flush { padding: 0; }
 
 /* Command panel under the head */
@@ -6560,11 +6557,6 @@ button.sl-seg-cell:hover {
 /* A section named in the rail stops under it: admin-ui.js writes the height of the rail */
 .sl-toc ~ .sl-pane h2 {
   scroll-margin-top: calc(var(--sl-d-toc, 0px) + var(--sl-space-5));
-}
-
-/* The help text in a window takes the inset of the window, and the editor under it stands from edge to edge of its box as the window does */
-.sl-pane-body > .sl-markdown {
-  padding: 0;
 }
 
 /* The last block of a help text in a window and of a preview ends on the padding of its box */

@@ -2472,20 +2472,67 @@
     }
     window.setCopyText = setCopyText;
 
-    // A code block takes its buttons once the script is there, and a pre naming the highlight scripts in data-sl-hljs is lit once they load, each once a page
-    function setCodeBlocks(root) {
-        var list = root && root.querySelectorAll ? root.querySelectorAll('[data-sl-code]') : [];
-        for (var i = 0; i < list.length; i++) list[i].setAttribute('data-ready', '');
-        var grey = document.querySelector('pre[data-sl-hljs] > code:not([data-highlighted])');
+    // Light the code of a page, this one or that of a preview frame, once the scripts its pre names in data-sl-hljs are here, each loaded once a page
+    function setCodeLight(page) {
+        var pick = 'pre[data-sl-hljs] > code:not([data-highlighted])';
+        var grey = page ? page.querySelector(pick) : null;
         if (!grey) return;
         Promise.all(grey.parentNode.getAttribute('data-sl-hljs').split(' ').map(getEditorScript)).then(function () {
             if (!window.hljs || !window.hljs.lineNumbersBlock) return;
-            document.querySelectorAll('pre[data-sl-hljs] > code:not([data-highlighted])').forEach(function (code) {
+            page.querySelectorAll(pick).forEach(function (code) {
                 window.hljs.highlightElement(code);
                 window.hljs.lineNumbersBlock(code);
             });
         });
     }
+
+    // A code block takes its buttons once the script is there
+    function setCodeBlocks(root) {
+        var list = root && root.querySelectorAll ? root.querySelectorAll('[data-sl-code]') : [];
+        for (var i = 0; i < list.length; i++) list[i].setAttribute('data-ready', '');
+        setCodeLight(document);
+    }
+
+    // Post a text of an editor to the route of its preview, which answers the page of the place the text will stand at
+    function getSheetHtml(data, text) {
+        var body = new FormData();
+        body.append('text', text);
+        body.append('mod', data.mod || '');
+        body.append('store', data.store || '');
+        body.append('token', data.token || '');
+        return fetch(data.url, { method: 'POST', body: body, credentials: 'same-origin' }).then(function (res) {
+            if (!res.ok) throw new Error(String(res.status));
+            return res.text();
+        });
+    }
+    window.getSheetHtml = getSheetHtml;
+
+    // Write a preview into its sandboxed frame: a page of the route as it is, a bare answer in a page with the styles and mode of this one; data-wide names a window no phone has
+    function setSheetPage(frame, html) {
+        var root = document.documentElement;
+        var page = new DOMParser().parseFromString('', 'text/html');
+        frame.onload = function () {
+            var view = frame.contentDocument;
+            if (!view) return;
+            view.documentElement.toggleAttribute('data-wide', window.innerWidth > 768);
+            setCodeLight(view);
+        };
+        if (/^\s*<!doctype/i.test(html)) {
+            frame.srcdoc = html;
+            return;
+        }
+        page.documentElement.className = 'sl-editor-sheet';
+        page.documentElement.lang = root.lang;
+        page.documentElement.setAttribute('data-theme', root.getAttribute('data-theme') || 'auto');
+        document.head.querySelectorAll('link[rel~="stylesheet"]').forEach(function (one) {
+            var link = page.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = one.href;
+            page.head.appendChild(link);
+        });
+        frame.srcdoc = '<!doctype html>' + page.documentElement.outerHTML.replace('</body>', function () { return html + '</body>'; });
+    }
+    window.setSheetPage = setSheetPage;
 
     // The source of a code block without its line numbers: the lines of a numbered table joined, the plain text otherwise
     function getCodeText(box) {

@@ -163,11 +163,11 @@ class Editor {
         return ['vars' => $vars, 'lint' => !empty($data['lint']), 'view' => $view, 'readonly' => !empty($data['readonly'])];
     }
 
-    # The data the preview of one frame runs on: a template filled in at once on the client, a text posted with a token to the route of its own door
-    private static function getViewData(string|array $view, array $data): array {
+    # The data the preview of one frame runs on: a template filled in at once on the client, a text posted with a token to the door of the page that will show it
+    public static function getViewData(string|array $view, array $data): array {
         if (is_array($view)) return $view['vals'] ? $view : [];
         return [
-            'url' => HOME_PATH.'index.php?go='.(defined('ADMIN_FILE') ? '5' : '1').'&op=getEditorPreview',
+            'url' => HOME_PATH.'index.php?go='.((defined('ADMIN_FILE') && !getStoreView((string)($data['store'] ?? ''))['site']) ? '5' : '1').'&op=getEditorPreview',
             'token' => getSiteToken(),
             'mod' => (string)($data['mod'] ?? ''),
             'store' => (string)($data['store'] ?? ''),

@@ -956,7 +956,7 @@ function add(): void {
         $note = ($stop) ? $tpl->getHtmlFrag('alert', ['is_warn' => true, 'messages' => (array)$stop]) : '';
         $psubject = (!$subh) ? $subject : '';
         $view = ['icon' => 'chat-left-text', 'title' => $psubject, 'texta' => $hometext, 'textb' => '', 'mod' => $conf['name'], 'own' => ['forum', intval($fid)],
-            'fmt' => getStoreFormat('forum.body')];
+            'store' => 'forum.body'];
         $cont = $hometext ? getTplPreviewContent($view) : '';
         $userinfo = getUserInfo();
         if (($userinfo['access'] ?? false) || (!is_user() && !$conf['forum']['anonpost'])) $note .= $tpl->getHtmlFrag('alert', ['is_warn' => true, 'text' => _POSTNOTE]);

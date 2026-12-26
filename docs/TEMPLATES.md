@@ -534,8 +534,12 @@ keys in `docs/EDITORS.md`, "The Shell".
   the textarea is hidden, never removed, so a page without script and a form submit see the same field.
 - **Every word comes from PHP.** The titles of the capsule, the palette and the comparison are template variables of
   the kit, the phrases of the status line and of the CodeMirror panels its `words_json`; the script carries no text.
-- **The preview frame is sandboxed.** The pane writes a page of the theme into an `<iframe sandbox="allow-same-origin">`
-  by `srcdoc`, with the stylesheets of the page it stands on: no script of a text runs inside.
+- **The preview frame is sandboxed.** The pane writes a page into an `<iframe sandbox="allow-same-origin">` by `srcdoc`:
+  no script of a text runs inside. For a text it is `fragments/editor-sheet.html` of the theme that will show it.
+- **A text of the parser stands in `.sl-markdown`.** The template that prints one puts the class on its wrapper, never on
+  the container `data-sl-quick`, where the quick editor mounts; `fragments/block-content.html` and
+  `fragments/block-all.html` take the flag `is_text`. Both themes carry the same block of rules for headings, paragraphs,
+  lists, tasks, quotes and tables, written with `:where()`, so an element with a class keeps the look of its component.
 
 ## Site Window
 

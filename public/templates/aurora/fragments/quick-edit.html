@@ -1,7 +1,7 @@
 {% if is_mark %}
 <span id="{{ mark_id }}"{% if is_oob %} hx-swap-oob="outerHTML"{% endif %}>{{{ mark_html }}}</span>
 {% elseif is_current %}
-<div data-sl-quick-stamp="{{ stamp }}">
+<div class="sl-markdown" data-sl-quick-stamp="{{ stamp }}">
   {{{ text_html }}}
 </div>
 {% else %}

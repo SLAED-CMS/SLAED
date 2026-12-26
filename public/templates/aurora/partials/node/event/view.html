@@ -30,8 +30,10 @@
       {% if ext.day %}
       <time datetime="{{ ext.starts_iso }}" title="{{ ext.starts_label }}" class="sl-event-date"><span class="sl-event-month">{{ ext.month }}</span><span class="sl-event-day">{{ ext.day }}</span>{% if ext.time %}<span class="sl-event-time">{{ ext.time }}</span>{% endif %}</time>
       {% endif %}
-      {{{ intro_html }}}
-      {% if body_html %}{{{ body_html }}}{% endif %}
+      <div class="sl-markdown">
+        {{{ intro_html }}}
+        {% if body_html %}{{{ body_html }}}{% endif %}
+      </div>
       {% if fields_html %}
       <div class="sl-section">
         {{{ fields_html }}}

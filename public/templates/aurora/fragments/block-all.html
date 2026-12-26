@@ -5,7 +5,7 @@
 {% endif %}
   {% include 'fragments/pane-cap.html' %}
   {% if dial_html %}<div class="sl-block-tools">{{{ dial_html }}}</div>{% endif %}
-  <div class="sl-block-content">
+  <div class="sl-block-content{% if is_text %} sl-markdown{% endif %}">
     {{{ content }}}
   </div>
 {% if is_plain %}

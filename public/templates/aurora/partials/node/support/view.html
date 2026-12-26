@@ -33,8 +33,10 @@
       {% if cicon_html %}
       <a href="{{ chref }}" title="{{ ctitle }}" class="sl-icat sl-cat-tone-{{ ctone }}">{{{ cicon_html }}}</a>
       {% endif %}
-      {{{ intro_html }}}
-      {% if body_html %}{{{ body_html }}}{% endif %}
+      <div class="sl-markdown">
+        {{{ intro_html }}}
+        {% if body_html %}{{{ body_html }}}{% endif %}
+      </div>
       {% if fields_html %}
       <div class="sl-section">
         {{{ fields_html }}}

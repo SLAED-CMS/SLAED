@@ -498,8 +498,8 @@ final class EditorFormatTest extends TestCase
         $this->assertSame(_PREVIEW, $kit['preview_text'] ?? null, 'The preview has no name');
         $this->assertSame('word _EDITOR_SAMPLE', $kit['sample_text'] ?? null, 'The link to the sample has no name');
         $editor = (string)file_get_contents(BASE_DIR.'/core/classes/editor.php');
-        $this->assertStringContainsString("'url' => HOME_PATH.'index.php?go='.(defined('ADMIN_FILE') ? '5' : '1').'&op=getEditorPreview'", $editor,
-            'A text is not previewed by the route of its door');
+        $this->assertStringContainsString("(defined('ADMIN_FILE') && !getStoreView((string)(\$data['store'] ?? ''))['site']) ? '5' : '1').'&op=getEditorPreview'", $editor,
+            'A text is not previewed by the door of the page that will show it');
         $this->assertStringContainsString("'preview' => 'text',", (string)file_get_contents(BASE_DIR.'/core/helpers.php'), 'The texts of the site are not previewed');
         foreach (['aurora', 'admin'] as $theme) {
             $tpl = (string)file_get_contents(PUBLIC_DIR.'/templates/'.$theme.'/fragments/editor-kit.html');
@@ -515,10 +515,19 @@ final class EditorFormatTest extends TestCase
             $this->assertFileExists(PUBLIC_DIR.'/templates/admin/assets/samples/sample.'.$ext, 'The panel ships no sample '.$kind);
         }
         $run = (string)file_get_contents(PUBLIC_DIR.'/plugins/system/editor.js');
-        foreach (["if (ed.can.preview && act === 'preview') return setPreview(ed);", "fetch(data.url, { method: 'POST', body: body, credentials: 'same-origin' })",
-            'seq === ed.sheetSeq && eds.get(ed.frame) === ed', '.srcdoc = ', 'setSheet(ed);',
+        foreach (["if (ed.can.preview && act === 'preview') return setPreview(ed);", 'win.getSheetHtml(data, text).then(',
+            'seq === ed.sheetSeq && eds.get(ed.frame) === ed', 'win.setSheetPage(', 'setSheet(ed);',
             'ed.sheetSeer.observe(page.body);'] as $part) {
             $this->assertStringContainsString($part, $run, 'The runtime lost '.$part);
+        }
+        $page = (string)file_get_contents(PUBLIC_DIR.'/plugins/system/slaed.js');
+        foreach (["fetch(data.url, { method: 'POST', body: body, credentials: 'same-origin' })", 'window.getSheetHtml = getSheetHtml;', 'window.setSheetPage = setSheetPage;',
+            'frame.srcdoc = html;', 'setCodeLight(view);'] as $part) {
+            $this->assertStringContainsString($part, $page, 'The page script lost '.$part);
+        }
+        $tags = (string)file_get_contents(PUBLIC_DIR.'/plugins/editors/toastui/assets/editor-tags.js');
+        foreach (["ed.on('changePreviewTabPreview'", "frame.setAttribute('sandbox', 'allow-same-origin');", 'win.setSheetPage(frame, html)'] as $part) {
+            $this->assertStringContainsString($part, $tags, 'The preview tab of the vendor editor lost '.$part);
         }
         $index = (string)file_get_contents(PUBLIC_DIR.'/index.php');
         $this->assertSame(2, substr_count($index, "case 'getEditorPreview': getEditorPreview(); break;"), 'The route is not answered by both doors');
@@ -526,8 +535,9 @@ final class EditorFormatTest extends TestCase
         $from = strpos($route, 'function getEditorPreview(');
         $this->assertNotFalse($from, 'The route of the preview is gone');
         $body = substr($route, $from, (int)strpos($route, "\n}\n", $from) - $from);
-        foreach (["!== 'POST'", "filterSourceText(getVar('post', 'text', 'raw', ''), isAdmin(true))", 'checkEditorTextRoom(', 'getTplPreviewContent(', 'exit;',
-            '$own = getUploadOwner($mod);', "'own' => (\$own !== '') ? [\$own, 0] : []"] as $part) {
+        foreach (["!== 'POST'", "filterSourceText(getVar('post', 'text', 'raw', ''), isAdmin(true))", 'checkEditorTextRoom(', 'getStoreHtml(',
+            "getHtmlFrag('editor-sheet'", 'exit;',
+            '$own = getUploadOwner($mod);', "(\$own !== '') ? [\$own, 0] : []"] as $part) {
             $this->assertStringContainsString($part, $body, 'The route of the preview lost '.$part);
         }
         $this->assertStringContainsString("'preview' => getTemplateSample(", (string)file_get_contents(BASE_DIR.'/admin/modules/uploads.php'),

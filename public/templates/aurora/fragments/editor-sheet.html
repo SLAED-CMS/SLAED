@@ -1,0 +1,15 @@
+<!doctype html>
+<html class="sl-editor-sheet" lang="{{ lang }}" data-theme="{{ mode }}">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    {{{ links_html }}}
+  </head>
+  <body>
+    <main id="content">
+      <div class="{% if is_privat %}sl-pmf-text {% endif %}sl-markdown">
+        {{{ content_html }}}
+      </div>
+    </main>
+  </body>
+</html>

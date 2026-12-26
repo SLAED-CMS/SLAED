@@ -106,6 +106,30 @@
         addItem(ed, 4, 'slaedPhp', 'sl-editor-icon sl-editor-icon-php', txt.php || 'SLAED PHP');
     }
 
+    // The preview tab shows the page of the place the text goes to, in a frame over the pane the vendor fills by a reading of its own; a failed answer leaves that one
+    function addSheet(id, ed, opt) {
+        var box = doc.getElementById(String(id) + '_toast');
+        var pane = box && box.querySelector('.toastui-editor-md-preview');
+        var frame = null;
+        var seq = 0;
+        if (!pane || !opt.view || !win.getSheetHtml) return;
+        ed.on('changePreviewTabPreview', function() {
+            var now = ++seq;
+            if (!frame) {
+                frame = doc.createElement('iframe');
+                frame.setAttribute('sandbox', 'allow-same-origin');
+                frame.title = opt.labels && opt.labels.preview ? opt.labels.preview : 'Preview';
+                pane.appendChild(frame);
+            }
+            pane.setAttribute('data-sl-sheet', '');
+            win.getSheetHtml(opt.view, ed.getMarkdown()).then(function(html) {
+                if (now === seq) win.setSheetPage(frame, html);
+            }, function() {
+                if (now === seq) pane.removeAttribute('data-sl-sheet');
+            });
+        });
+    }
+
     // The emoji panel is the shared runtime's: the toolbar opens it at its own button and hands over the editor it writes into
     function addEmoji(id, ed, opt) {
         var txt = opt && opt.labels ? opt.labels : {};
@@ -189,6 +213,7 @@
         addTags(id, ed, opt || {});
         addEmoji(id, ed, opt || {});
         addNames(id, opt || {});
+        addSheet(id, ed, opt || {});
         if (win.SlaedFileManager) win.SlaedFileManager.addUpload(id, ed, opt || {});
         setTabs(id);
         if (typeof ed.on === 'function') ed.on('changeMode', function() { setWidth(id); });

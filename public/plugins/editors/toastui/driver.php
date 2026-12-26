@@ -58,7 +58,7 @@ class EditorToastUi implements ContentDriver {
         $ta .= $tpl->getHtmlFrag('editor-mount', ['id' => $id.'_toast', 'labelledby' => (string)($data['labelledby'] ?? ''), 'aria_label' => (string)($data['arialabel'] ?? ''), 'describedby' => (string)($data['describedby'] ?? '')]);
         $kit = getEditorFileKit($id, $data);
         $panel = $kit['html'];
-        $opt = ['super' => isAdmin(true)] + $kit['opt'];
+        $opt = ['super' => isAdmin(true), 'view' => Editor::getViewData('text', $data)] + $kit['opt'];
         $opt['labels'] += [
             'hide' => _HIDE,
             'tabs' => _ETABS,
@@ -68,6 +68,7 @@ class EditorToastUi implements ContentDriver {
             'fullscreen' => _EFULLSCREEN,
             'exitfull' => _EEXITFULL,
             'more' => _MORE,
+            'preview' => _PREVIEW,
             'image' => _IMG,
             'attach' => _EATTACH,
             'nofiles' => _NO_INFO,
