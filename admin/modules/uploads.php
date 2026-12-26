@@ -461,7 +461,7 @@ function config(): void {
     $exts = getUploadService()::getSupportedTypes();
     sort($exts);
     foreach ($exts as $ext) $kinds[FileManager::getFileKind(false, $ext)][] = $ext;
-    $boxes = function (string $name, string $list, string $label) use ($tpl, $kinds, $names): array {
+    $boxes = function (string $name, string $list, string $label, string $hint = '') use ($tpl, $kinds, $names): array {
         $ids = getFieldIds('', $name);
         $have = explode(',', $list);
         $out = '';
@@ -472,8 +472,10 @@ function config(): void {
             }
             $out .= $tpl->getHtmlFrag('span', ['label' => $text, 'content_html' => $line, 'is_line_break' => true]);
         }
-        return ['label_html' => $label, 'label_id' => $ids['label'],
-            'field_html' => $tpl->getHtmlFrag('block-content', ['is_radio_group' => true, 'switch' => false, 'labelledby' => $ids['label'], 'content' => $out])];
+        $row = ['label_html' => $label, 'label_id' => $ids['label']];
+        if ($hint !== '') $row += ['hint_html' => $hint, 'hint_id' => $ids['hint']];
+        return $row + ['field_html' => $tpl->getHtmlFrag('block-content', ['is_radio_group' => true, 'switch' => false, 'labelledby' => $ids['label'],
+            'describedby' => ($hint !== '') ? $ids['hint'] : '', 'content' => $out])];
     };
     $limit = function (string $name, string $label, mixed $val, string $hint = '', string $attr = 'min="0"') use ($tpl): array {
         $ids = getFieldIds('', $name);
@@ -494,9 +496,8 @@ function config(): void {
         'label_html' => _DIRDEF,
         'field_html' => $tpl->getHtmlFrag('select', ['name_attr' => 'dir', 'selectid' => 'f-dir', 'is_config' => true, 'options' => $dirs]),
     ]]])]);
-    $tform = $boxes('ttyp', $conf['uploads']['typ'], _TPFORM);
     $blocks .= $tpl->getHtmlFrag('pane', ['id' => 'upb-output', 'icon' => 'paperclip', 'title' => _UPLOADS_OUTPUT, 'content_html' => $tpl->getHtmlPart('div', ['rows' => [
-        $tform + ['hint_html' => sprintf(_TPFORMIN, _UPLOADS_TPLS)],
+        $boxes('ttyp', $conf['uploads']['typ'], _TPFORM, sprintf(_TPFORMIN, _UPLOADS_TPLS)),
         $limit('twidth', _TPWIDTH, $conf['uploads']['width'], '', 'min="1"'),
         $limit('theight', _TPHEIGHT, $conf['uploads']['height'], '', 'min="1"'),
     ]])]);

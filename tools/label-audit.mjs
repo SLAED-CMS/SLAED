@@ -59,7 +59,9 @@ const OPEN = new Set(['', 'view', 'edit', 'add', 'new', 'newuser', 'passlost', '
     'edithome', 'oauthlist', 'oauthkeys', 'mailconf', 'replace', 'banlist', 'liste', 'rules', 'stats', 'fileadd', 'fileedit', 'subadd', 'addedit']);
 // The screens of the panel a GET only shows. The same words on the site are other handlers, so they open nothing there: support is a write of the node module
 const PANEL = new Set(['theme', 'sysfiles', 'fmedit', 'tplconfig', 'passwd', 'logview', 'logins', 'queue', 'dead', 'types', 'type', 'import', 'support',
-    'votes', 'points', 'toplist', 'xsledit']);
+    'votes', 'points', 'toplist', 'xsledit', 'service']);
+// The operations whose form a GET select picks and no link names: every option is an address of the walk, while the filter of a list stays one screen
+const PICK = new Set(['add', 'type']);
 // The parameters that name one record rather than one route. Every one of them is dropped from the signature, and the
 // four that identify a record leave the `#rec` mark behind, so a hundred categories are one route that is known to be
 // record-bound. Measured, without this the panel alone offered more than five hundred signatures - eighty six category
@@ -70,7 +72,8 @@ const PANEL = new Set(['theme', 'sysfiles', 'fmedit', 'tplconfig', 'passwd', 'lo
 // forms are linked only from the page a guest is shown, so whether the member side ever opened them depended on the
 // walk - measured, `site:account:newuser` was in one baseline and not in the next, for no change anybody made. They
 // are also the aurora form rows batch 1 rewrites, so they are the last thing that should be reached by luck
-const SEED = ['/index.php?name=account&op=newuser', '/index.php?name=account&op=passlost'];
+// The rules and the figures of the top of users open as windows of its page, and only a member is given a link to one of them
+const SEED = ['/index.php?name=account&op=newuser', '/index.php?name=account&op=passlost', '/index.php?name=users&op=rules', '/index.php?name=users&op=stats'];
 const REC = new Set(['id', 'cid', 'pid', 'qid']);
 const LOOSE = new Set([...REC, 'name', 'op', 'num', 'cat', 'token', 'sid', 'page', 'uname', 'redirect', 'go', 'prov',
     'mod', 'modul', 'new_ip', 'search', 'at', 'last', 'pnum', 'com', 'typ', 'let', 'key', 'own', 'word', 'month', 'find']);
@@ -129,6 +132,22 @@ function getRouteSig(href, side) {
   }
   rest.sort();
   return side + ':' + name + ':' + op + (rec ? '#rec' : '') + (rest.length ? '?' + rest.join('&') : '');
+}
+
+// The addresses a page offers: its links and, on an operation of PICK, every option of a GET select with the fields of its form
+async function getPageLinks(page) {
+  const links = await page.$$eval('a[href]', (list) => list.map((one) => one.href));
+  if (!PICK.has(getRouteOp(new URL(page.url()))?.op ?? '')) return links;
+  const picks = await page.$$eval('form[method="get"] select[name]', (list) => list.flatMap((one) => {
+    const form = one.closest('form');
+    return Array.from(one.options).filter((opt) => opt.value !== '').map((opt) => {
+      const url = new URL(form.getAttribute('action') || '', location.href);
+      url.search = new URLSearchParams(new FormData(form)).toString();
+      url.searchParams.set(one.name, opt.value);
+      return url.href;
+    });
+  }));
+  return links.concat(picks);
 }
 
 // Everything one document has to answer for. Run per frame and not per page: TinyMCE puts its editable body in a
@@ -398,7 +417,7 @@ try {
           }
         }
       }
-      const hrefs = (await page.$$eval('a[href]', (list) => list.map((one) => one.href))).filter((href) => URL.canParse(href) && new URL(href).origin === origin);
+      const hrefs = (await getPageLinks(page)).filter((href) => URL.canParse(href) && new URL(href).origin === origin);
       setPathKinds(hrefs);
       for (const href of hrefs) {
         const url = new URL(href);

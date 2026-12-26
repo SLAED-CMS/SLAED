@@ -6,7 +6,7 @@
   {% if toggle %}
   <div class="sl-pres-toggle">
     <span id="pres-toggle-{{ toggle.name }}">{{ toggle.label }}</span>
-    <div class="sl-radio-group sl-radio-switch" role="radiogroup" aria-labelledby="pres-toggle-{{ toggle.name }}" data-sl-pres-toggle="{{ toggle.name }}">
+    <div class="sl-radio-group sl-radio-switch" role="group" aria-labelledby="pres-toggle-{{ toggle.name }}" data-sl-pres-toggle="{{ toggle.name }}">
       <label class="sl-radio"><input type="radio" name="pres-{{ toggle.name }}" value="1"{% if toggle.is_on %} checked{% endif %}> {{ toggle.yes }}</label>
       <label class="sl-radio"><input type="radio" name="pres-{{ toggle.name }}" value="0"{% if not toggle.is_on %} checked{% endif %}> {{ toggle.no }}</label>
     </div>
