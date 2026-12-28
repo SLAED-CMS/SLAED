@@ -925,7 +925,7 @@ function getStShell(face, sub, mod) {
         <div class="sl-box" data-demo-about></div>
       </div></main>
     </div>
-    <div class="sl-footer sl-admin-footer"><div class="sl-copyright">Генерация: 0.226 сек. и 22 запросов к базе данных за 0.008 сек.<br><a href="https://slaed.net" title="SLAED CMS" target="_blank" rel="noopener noreferrer">SLAED CMS</a> © 2005-2026 Eduard Laas. Released under MIT License.</div></div>
+    <div class="sl-footer sl-admin-footer"><div class="sl-copyright">Генерация: 0.226 сек. и 22 запросов к базе данных за 0.008 сек.<br><a href="https://slaed.net" title="SLAED CMS" target="_blank" rel="noopener noreferrer">SLAED CMS</a> © 2005-2027 Eduard Laas. Released under MIT License.</div></div>
   </div><div class="sl-wrapfoot"></div></div>`;
 }
 

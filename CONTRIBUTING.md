@@ -68,12 +68,12 @@ Where PHP runs under your own account, nothing has to change.
 
 ### 3. Installation
 
-Open `setup.php` in the browser and walk its seven stops. The run writes `config/db.php`, `config/global.php`,
-`config/security.php`, `config/layout.php`, `config/update.php` and `config/scheduler.php`, renames `admin.php` to the panel name you give, creates the first
+Open `setup.php` in the browser and walk its seven stops. The run writes `config/db.php` and `config/update.php`, sets the
+other files of `config/` for the new site, renames `admin.php` to the panel name you give, creates the first
 administrator with the Node types and deletes `setup.php` and the folder `setup/` at the end. In a working copy, keep
 `admin` as the panel name and commit nothing the run changed: the deleted `setup.php` and `setup/` and the
-configuration files it rewrites (`global.php`, `security.php`, `layout.php`, `scheduler.php` and the Node package
-`node.php`, `fields.php`, `uploads.php`, `ratings.php`), which `git status` lists. A second installation needs
+configuration files it rewrites (`global.php`, `security.php`, `layout.php`, `contact.php`, `users.php`, `replace.php`,
+`presentation.php`, `scheduler.php` and the Node package `node.php`, `fields.php`, `uploads.php`, `ratings.php`), which `git status` lists. A second installation needs
 `git checkout -- public/setup.php setup/ config/` and the removal of
 `config/db.php` and `config/update.php`, which git ignores.
 
@@ -228,8 +228,8 @@ setRedirect($afile.'.php?name=modules');
 Use `getLang()` to load module language files. Do not call `setLang()` from modules.
 
 ```php
-getLang('news');
-getLang('news', true);
+getLang('forum');
+getLang('forum', true);
 getLang('admin');
 ```
 
@@ -238,8 +238,8 @@ getLang('admin');
 Frontend modules typically follow this flow:
 
 ```php
-getLang('news');
-setHead(['title' => _NEWS]);
+getLang('forum');
+setHead(['title' => _FORUM]);
 echo $cont;
 setFoot();
 ```
@@ -402,7 +402,7 @@ For new PHP files:
 ```php
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 ```
@@ -442,4 +442,4 @@ When updating public documentation:
 
 ---
 
-*SLAED CMS © 2005 - 2026 Eduard Laas. Released under MIT License.*
+*SLAED CMS © 2005 - 2027 Eduard Laas. Released under MIT License.*

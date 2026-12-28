@@ -41,7 +41,8 @@ final class BackupContractTest extends TestCase
     # Call one private method of the class under test
     private function getCall(Backup $obj, string $name, array $args = []): mixed
     {
-        return (new ReflectionMethod($obj, $name))->invokeArgs($obj, $args);
+        $meth = new ReflectionMethod($obj, $name);
+        return $meth->invokeArgs($meth->isStatic() ? null : $obj, $args);
     }
 
     # Read one private property of the class under test

@@ -651,8 +651,8 @@ components of their own and stand outside this contract.
   and a pause until `more` is false, and warns when a portion failed or was refused. Rows added after the page was drawn lie above
   `upto` and are not touched.
 - **The filter is one condition.** The list, its count, the address of the pager, the foot and its portions read one
-  condition of the filter, never a copy of it. "Комментарии" and the five growing lists — "Избранное", the private
-  messages, "Голосования", the campaigns and the undeliverable addresses of "Почта" — have
+  condition of the filter, never a copy of it. "Комментарии" and the five growing lists — "Фавориты", the private
+  messages, "Опросы", the campaigns and the undeliverable addresses of "Почта" — have
   `get<X>Filter($src)` in their module: the state of the request and the query `base` that keeps it, with the `from`,
   the `where` and its `pars` where the module owns the query; the foot reads it with `'post'`. `get<X>Search($flt)`
   draws `fragments/list-filter.html` into the `subtitle_html` of the tabs. Where a class owns the query, it answers the

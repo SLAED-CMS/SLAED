@@ -194,7 +194,7 @@ class PhpFileFormatTest extends TestCase
     {
         $code = "<?php\n# Reads the list of materials of one type,\n# ordered by date\n# Returns an empty array on failure\nfunction getList(): array { return []; }\n";
         $this->assertSame([3, 4], self::getStackedComments(token_get_all($code)));
-        $head = "<?php\n# Author: Eduard Laas\n# 2005 - 2026 SLAED\n# License: MIT\n# Website: slaed.net\n";
+        $head = "<?php\n# Author: Eduard Laas\n# 2005 - 2027 SLAED\n# License: MIT\n# Website: slaed.net\n";
         $this->assertSame([], self::getStackedComments(token_get_all($head."\n# What the file is\n\n# One\n\$a = 1; # Two\n\$b = 2; # Three\n")));
         $this->assertSame([6], self::getStackedComments(token_get_all($head."# What the file is\n")));
     }

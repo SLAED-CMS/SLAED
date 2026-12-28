@@ -239,7 +239,7 @@ draft; `sign.php` sets all three at the moment it signs, and again on `--refresh
 ## Notes
 
 ```
-owner:   php tools/release.php note --level warn --ver "<8.0.2" --until 2026-12-31   (every site below 8.0.2)
+owner:   php tools/release.php note --level warn --ver "<8.0.2" --until 2027-12-31   (every site below 8.0.2)
          php tools/release.php note --level info --sid <sid>                           (one site)
          -> text ru and en -> php tools/sign.php --note <id> -> php tools/release.php publish --note=<id>
 master:  Master -> Оповещения: accept (signature checked), withdraw

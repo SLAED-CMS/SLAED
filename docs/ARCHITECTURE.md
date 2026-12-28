@@ -287,7 +287,10 @@ Run, in parts (`getSetupParts()`), each its own POST:
   social links of `config/layout.php`, whose contacts give way to the address of the site and
   the mail of the administrator, its version plate switched off, the season line titled with
   the name of the site and the links of the technology tiles removed; the contacts of the site
-  in `config/contact.php`; the titles of the account and forum fields of `config/fields.php`.
+  in `config/contact.php`; the heading of the registration rules in `config/users.php`; the
+  titles of the account and forum fields of `config/fields.php`. The replacement rules of
+  `config/replace.php` are emptied, as they link words of a text to slaed.net, and so are the reviews
+  (`voices`) of `config/presentation.php`, which belong to slaed.net alone.
   The database password leaves the session afterwards
 - `table.sql` in groups of seven statements, then every statement of
   `insert.sql` alone, each `{_NAME}` given by `getSeedSql()` as the quoted value of the

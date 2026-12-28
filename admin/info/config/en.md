@@ -29,7 +29,6 @@ The basic system information and the behavior of the site. The tab consists of s
 * **Site name** — the main title of the project: required, up to 255 characters, without control characters. It is saved as written and checked the same way as in the site builder.
 * **Site URL** — the full URL of the project with the scheme (such as `https://slaed.loc`). A trailing slash is removed on saving.
 * **Description** — a short description of the site, a required field. It stands in the title of the home page after the site name, if it is no longer than 60 characters, and in the description of the RSS feed.
-* **Site start date** — the launch date of the project.
 * **Administrator E-Mail** — the sender address (`From`) in the letters of the site. The notices of the security system come to it too.
 * **Home page module** — the modules shown on the home page of the site. With several ticked, a random one of those open to the visitor shows.
 * **Global system time** — the time zone of the site. The site and the panel show the date and time by it.
@@ -121,9 +120,6 @@ The languages of the project and the detection of the country of a visitor.
 
 **The window "GeoIP"**:
 * **Detect visitor country by IP?** — the main switch. The country flags in the lists of visitors ("Online now", the section "Monitoring"), the switch of the language by country and the countries in the statistics depend on it.
-* **GeoIP cache TTL, seconds** — the result of the detection by IP is cached, so that the database is not read on every hit (86400 = one day by default).
-* **Anonymize IP before storage?** — when geo data are saved, the address is replaced with a one-way hash (sha1). This is recommended for GDPR compliance.
-* **Store full IP address?** — keeps the original address whole. The full IP is written only with "Store full IP address?" set to "Yes" and "Anonymize IP before storage?" set to "No". In all other cases a hash is saved.
 * **Test IP** — a field for a check. Type an address and save. The table "Parameters" at the bottom of the tab shows the country, the country name, the continent, the ASN, the organization, the provider and the status. A row without data shows "None", and with the detection of the country off, "None" stands in all rows. An entry that is not an IP address is not saved, and the field stays empty.
 * **The table of databases** under the window — the local MaxMind databases: **Country DB** (`storage/geoip/country.mmdb`) and **ASN DB** (`storage/geoip/asn.mmdb`). The columns show the size, the date and the path of the file, and the column "Status" holds "Found" or "Not found". The databases lie on the server, and the detection makes no outside requests.
 
@@ -334,4 +330,3 @@ A number field of the settings takes only a number within its limits. The form d
 | Live blocks of the site, seconds (5–300, 0 = off) | 0 or 5 | 300 |
 | Live blocks of the panel, seconds (10–300) | 10 | 300 |
 | Notifications, seconds (30–600) | 30 | 600 |
-| GeoIP cache TTL, seconds | 0 | 31536000 |

@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -61,8 +61,8 @@ function setAssetSource(string $rel): void {
 
 # The one file answer of the project, sandboxed, its type from a closed list; $start runs before the headers leave, for a body from byte zero, never HEAD, 304 or 416
 function getFileStream(string $path, string $name, string $mime = 'application/octet-stream', bool $inline = false, string $cache = 'none', ?callable $start = null): never {
-    $safe = ['image/gif', 'image/jpeg', 'image/png', 'image/webp', 'image/avif', 'audio/mpeg', 'audio/wav', 'audio/x-wav', 'audio/vnd.wave', 'audio/flac', 'audio/x-flac',
-        'audio/ogg', 'audio/mp4', 'audio/x-m4a', 'audio/webm', 'video/mp4', 'video/webm', 'video/ogg'];
+    $safe = ['image/gif', 'image/jpeg', 'image/png', 'image/apng', 'image/webp', 'image/avif', 'audio/mpeg', 'audio/wav', 'audio/x-wav', 'audio/vnd.wave', 'audio/flac',
+        'audio/x-flac', 'audio/ogg', 'audio/mp4', 'audio/x-m4a', 'audio/webm', 'video/mp4', 'video/webm', 'video/ogg'];
     $name = rawurlencode(basename(str_replace('\\', '/', $name)));
     $hand = ($name !== '' && is_file($path) && is_readable($path)) ? fopen($path, 'rb') : false;
     $stat = $hand ? fstat($hand) : false;

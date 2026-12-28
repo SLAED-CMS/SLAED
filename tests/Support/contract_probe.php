@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -1446,8 +1446,8 @@ if ($mode === 'statscookie') {
     $out = getProbeFieldPost();
 } elseif ($mode === 'geoip') {
     $peak = memory_get_peak_usage(true);
-    $out['country'] = Geoip::getCountry((string)($conf['geoip_test'] ?? '217.50.80.228'));
-    $out['stable'] = ($out['country'] === Geoip::getCountry((string)($conf['geoip_test'] ?? '217.50.80.228')));
+    $out['country'] = Geoip::getCountry((string)($conf['geoip_test'] ?? '8.8.8.8'));
+    $out['stable'] = ($out['country'] === Geoip::getCountry((string)($conf['geoip_test'] ?? '8.8.8.8')));
     $out['sixte'] = Geoip::getCountry('2001:4860:4860::8888');
     $out['four'] = Geoip::getCountry('8.8.8.8');
     $out['bad'] = Geoip::getCountry('not-an-ip');

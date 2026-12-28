@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -38,7 +38,7 @@ class Upload {
         'gif' => ['image/gif'],
         'jpg' => ['image/jpeg'],
         'jpeg' => ['image/jpeg'],
-        'png' => ['image/png'],
+        'png' => ['image/png', 'image/apng'],
         'webp' => ['image/webp'],
         'avif' => ['image/avif'],
         'mp3' => ['audio/mpeg'],

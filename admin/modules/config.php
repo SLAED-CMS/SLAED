@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -60,37 +60,6 @@ function getGeoipPanel(): string {
                 'labelledby' => $labid,
                 'name' => 'geoipenabled',
                 'value' => (string)(int)($conf['geoip_enabled'] ?? 0),
-                'options' => [['value' => '1', 'label' => _YES], ['value' => '0', 'label' => _NO]],
-            ]),
-        ],
-        [
-            'label_for' => 'f-geoipcache',
-            'label_html' => _GEOIP_CACHE,
-            'field_html' => $tpl->getHtmlFrag('input', [
-                'itype' => 'number',
-                'name_attr' => 'geoipcache',
-                'input_id' => 'f-geoipcache',
-                'value_attr' => (string)($conf['geoip_cache'] ?? 86400),
-                'is_config' => true,
-            ]),
-        ],
-        [
-            'label_html' => _GEOIP_ANON,
-            'label_id' => $labid = getFieldIds('', 'geoipanon')['label'],
-            'field_html' => getTplRadioGroup([
-                'labelledby' => $labid,
-                'name' => 'geoipanon',
-                'value' => (string)(int)($conf['geoip_anon'] ?? 1),
-                'options' => [['value' => '1', 'label' => _YES], ['value' => '0', 'label' => _NO]],
-            ]),
-        ],
-        [
-            'label_html' => _GEOIP_STORE,
-            'label_id' => $labid = getFieldIds('', 'geoipstore')['label'],
-            'field_html' => getTplRadioGroup([
-                'labelledby' => $labid,
-                'name' => 'geoipstore',
-                'value' => (string)(int)($conf['geoip_store'] ?? 0),
                 'options' => [['value' => '1', 'label' => _YES], ['value' => '0', 'label' => _NO]],
             ]),
         ],
@@ -278,10 +247,6 @@ function config(): void {
             'value_text' => (string)$conf['admininfo'],
             'is_config' => true,
         ]),
-    ];
-    $site[] = [
-        'label_html' => _STARTDATE,
-        'field_html' => getTplAddDateTime(['name' => 'startdate', 'label' => _STARTDATE, 'time' => (string)$conf['startdate'], 'with' => true, 'max' => 16, 'is_config' => true]),
     ];
     $site[] = ['label_for' => 'f-adminmail', 'label_html' => _ADMINEMAIL, 'field_html' => $tpl->getHtmlFrag('input', [
         'itype' => 'email',
@@ -731,7 +696,7 @@ function save(): void {
     $text = $warn ? _TOKENMISS : _SUCCSAVE;
     $note = $warn ? '' : checkNumPost(['user_c_t' => [_USER_COOKIE_T, 1, 3650], 'sess_t' => [_SESS_T, 1, 1440],
         'pager_rows' => [_C_33, 1, 100], 'pager_span' => [_C_35, 1, 20], 'pager_arows' => [_C_34, 5, LIST_MAX], 'pager_aspan' => [_C_36, 1, 20],
-        'live_site' => [_LIVE_SITE, 0, 300], 'live_panel' => [_LIVE_PANEL, 10, 300], 'live_note' => [_LIVE_NOTE, 30, 600], 'geoipcache' => [_GEOIP_CACHE, 0, 31536000]]);
+        'live_site' => [_LIVE_SITE, 0, 300], 'live_panel' => [_LIVE_PANEL, 10, 300], 'live_note' => [_LIVE_NOTE, 30, 600]]);
     if ($note === '' && !$warn && getVar('post', 'live_site', 'num', 0) > 0) $note = checkNumPost(['live_site' => [_LIVE_SITE, 5, 300]]);
     if ($note !== '') [$warn, $text] = [true, $note];
     if (!$warn) {
@@ -802,7 +767,6 @@ function save(): void {
             'site_logo' => $brand['site_logo'],
             'slogan' => getVar('post', 'slogan', 'text'),
             'admininfo' => getVar('post', 'admininfo', 'text'),
-            'startdate' => getVar('post', 'startdate', 'time'),
             'adminmail' => getVar('post', 'adminmail', 'text'),
             'user_c' => $xuser_c,
             'admin_c' => $xadmin_c,
@@ -839,10 +803,7 @@ function save(): void {
             'language' => getVar('post', 'language', 'var'),
             'multilingual' => getVar('post', 'multilingual', 'num'),
             'flags' => getVar('post', 'flags', 'num'),
-            'geoip_anon' => getVar('post', 'geoipanon', 'num', 1),
-            'geoip_cache' => getVar('post', 'geoipcache', 'num', 86400),
             'geoip_enabled' => getVar('post', 'geoipenabled', 'num', 1),
-            'geoip_store' => getVar('post', 'geoipstore', 'num', 0),
             'geoip_test' => $test,
             'alang' => getVar('post', 'alang', 'num'),
             'censor' => $xcensor,

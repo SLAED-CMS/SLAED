@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -547,7 +547,7 @@ function getRouteAdmin(PDO $pdo): array {
     return $out;
 }
 
-# A directory in place of the temporary file makes the config unwritable, and the one warning expected from it leaves the PHP log
+# A directory in place of the temporary file makes the config unwritable, and its one warning leaves the PHP log by its place there, as PHP 8.6 names no path
 function getRouteTypes(PDO $pdo, string $work): array {
     $has = fn(string $name): int => (int)$pdo->query('SELECT COUNT(*) FROM '.RPREF.'_node_types WHERE name = '.$pdo->quote($name))->fetchColumn();
     $form = getRouteReply('boss', 'GET', 'admin.php?name=node&op=type');
@@ -589,11 +589,13 @@ function getRouteTypes(PDO $pdo, string $work): array {
     $out['limits'][] = $cfg['node']['limits']['maxlist'];
     $out['send'] = [getRouteReply('boss', 'POST', 'admin.php', array_replace($wide, ['send' => '-5']))['code'], getRouteReply('boss', 'POST', 'admin.php',
         array_diff_key($wide, ['send' => '']))['code'], $cfg['node']['limits']['send'], (require $work.'/config/node.php')['node']['limits']['send']];
+    $plog = $work.'/logs/error_php.log';
+    $past = is_file($plog) ? count(file($plog) ?: []) : 0;
     mkdir($work.'/config/node.php.tmp');
     $out['limits'][] = getRouteReply('boss', 'POST', 'admin.php', array_replace($wide, ['maxassets' => '90']))['code'];
     rmdir($work.'/config/node.php.tmp');
-    $plog = $work.'/logs/error_php.log';
-    if (is_file($plog)) file_put_contents($plog, implode('', array_filter(file($plog) ?: [], fn($v) => !str_contains($v, 'config/node.php.tmp'))));
+    $keep = is_file($plog) ? array_filter(file($plog) ?: [], fn($v, $k) => $k < $past || !str_contains($v, 'fopen('), ARRAY_FILTER_USE_BOTH) : [];
+    if (is_file($plog)) file_put_contents($plog, implode('', $keep));
     if (!is_dir($work.'/backup/config')) mkdir($work.'/backup/config', 0777, true);
     file_put_contents($work.'/backup/config/marker.json', '{}');
     $out['limits'][] = getRouteReply('boss', 'POST', 'admin.php', array_replace($wide, ['maxassets' => '90']))['code'];

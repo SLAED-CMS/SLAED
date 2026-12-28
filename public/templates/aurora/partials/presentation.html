@@ -12,7 +12,7 @@
     {% include 'partials/presentation-dna.html' with dna %}
     {% include 'partials/presentation-gallery.html' with archive %}
     {% include 'partials/presentation-gallery.html' with sites %}
-    {% include 'partials/presentation-voices.html' with voices %}
+    {% if voices %}{% include 'partials/presentation-voices.html' with voices %}{% endif %}
     {% include 'partials/presentation-pulse.html' with pulse %}
   </div>
 </div>

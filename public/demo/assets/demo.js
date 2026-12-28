@@ -211,7 +211,7 @@ const CHROME_FOOT = `
           <img class="sl-upper-wordmark-img" src="${T}/images/logos/slaed-logo-wordmark-outline-blue.svg" alt="SLAED CMS" width="355" height="110">
           <span class="sl-upper-tagline sl-font">Все великое просто</span>
         </a>
-        <div class="sl-license"><a href="#" title="SLAED CMS">SLAED CMS</a> &copy; 2005-2026 Eduard Laas. Released under MIT License.</div>
+        <div class="sl-license"><a href="#" title="SLAED CMS">SLAED CMS</a> &copy; 2005-2027 Eduard Laas. Released under MIT License.</div>
         <div class="sl-generates">Демонстрационный стенд: в поставку не входит</div>
         <a class="sl-thd sl-madein sl-madein-brand" href="#" title="Официальный патент на бренд SLAED в Германии">
           <img src="${T}/images/flags/de.svg" alt="Made in Germany" width="60" height="40">

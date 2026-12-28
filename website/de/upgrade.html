@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=6b4a7d23" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SLAED CMS aktualisieren","image":"https://slaed.de/assets/img/social-start.jpg","description":"Aktualisieren Sie SLAED CMS im Adminpanel: neue Version finden, herunterladen, Testinstallation ausführen, installieren und bei Problemen zurückrollen.","url":"https://slaed.de/upgrade.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SLAED CMS aktualisieren","image":"https://slaed.de/assets/img/social-start.jpg","description":"Aktualisieren Sie SLAED CMS im Adminpanel: neue Version finden, herunterladen, Testinstallation ausführen, installieren und bei Problemen zurückrollen.","url":"https://slaed.de/upgrade.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-28","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Updates"}]}</script>
 </head>
 <body>
@@ -200,7 +200,7 @@
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Einstieg</span></li>
           <li><span class="sl-pill">8 Min. Lesezeit</span></li>
-          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+          <li><span class="sl-pill">Aktualisiert am 28.12.2026</span></li>
           <li><a class="sl-pill" href="/administrators.html#permissions" title="Der Bereich steht einem Administrator mit vollem Zugriff offen">Nur mit vollem Zugriff</a></li>
         </ul>
       </header>
@@ -284,6 +284,7 @@
 <ul>
   <li><b>Eigene Änderungen.</b> Nach dem Download listet die Seite die Systemdateien, die Sie auf der Website geändert haben. Die Version ersetzt sie, und Ihre Änderungen gehen verloren. Sichern Sie sie vorher an einem anderen Ort. Die Installation startet nur mit gesetztem Häkchen bei <span class="sl-ui"><span>Auf der Website geänderte Dateien überschreiben</span></span>.</li>
   <li><b>Freier Speicherplatz.</b> Das Fenster <span class="sl-ui"><span>Installieren</span></span> zeigt, wie viel Platz die Installation braucht und wie viel frei ist. Ist der Platz knapp, bleibt die Schaltfläche gesperrt und nennt, wie viel Sie freigeben müssen. Verbirgt der Host den freien Platz, prüfen Sie ihn selbst und setzen Sie das Häkchen bei <span class="sl-ui"><span>Der freie Speicher ist von Hand geprüft</span></span>.</li>
+  <li><b>Schreibrechte.</b> Eine Version ersetzt Dateien im ganzen Projekt. Nach dem Download listet die Seite die Dateien, die PHP nicht beschreiben darf, und die Installation startet nicht. Machen Sie das Konto, unter dem PHP läuft, zum Eigentümer des Projekts, oder nutzen Sie das <a href="#update-by-hand">Update von Hand</a>.</li>
   <li><b>Einstellungen sind sicher.</b> Die Dateien in <code>config/</code> und <code>public/robots.txt</code> gehören Ihrer Website. Eine Version ersetzt sie nie. Sie fügt nur neue Optionen hinzu.</li>
   <li><b>Eine Website in <code>public_html</code>.</b> Bei <a href="/web-server.html#variant-3-the-root-is-fixed-and-its-parent-folder-is-yours">Variante 3</a> des Shared Hostings liegt der Inhalt von <code>public/</code> in <code>public_html</code>. Das Panel aktualisiert diesen Ordner nicht. Nutzen Sie stattdessen das <a href="#update-by-hand">Update von Hand</a>.</li>
 </ul>
@@ -529,7 +530,7 @@
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=99f311f6">
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=2bb59227">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

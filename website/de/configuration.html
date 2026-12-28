@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=fb5cad3d">
 <script>(() => { const root = document.documentElement; try { const mode = localStorage.getItem('sl-theme'); if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); } catch (err) { } const now = new Date(); const day = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 864e5); const month = now.getMonth() + 1; const season = day > 355 || day < 5 ? 'newyear' : month < 3 || month > 11 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn'; root.setAttribute('data-season', season); })();</script>
 <script src="/assets/site.js?v=6b4a7d23" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Einstellungen","image":"https://slaed.de/assets/img/social-panel.jpg","description":"Einstellungen von SLAED CMS: Name und Adresse der Website, SEO und Weiterleitungen, Sprachen und GeoIP, Zensur, Ersetzungen, Cache und Editoren.","url":"https://slaed.de/configuration.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-21","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Einstellungen","image":"https://slaed.de/assets/img/social-panel.jpg","description":"Einstellungen von SLAED CMS: Name und Adresse der Website, SEO und Weiterleitungen, Sprachen und GeoIP, Zensur, Ersetzungen, Cache und Editoren.","url":"https://slaed.de/configuration.html","inLanguage":"de","isPartOf":{"@type":"WebSite","name":"SLAED CMS Dokumentation","url":"https://slaed.de/"},"dateModified":"2026-12-28","datePublished":"2026-12-21","author":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"publisher":{"@type":"Organization","name":"SLAED","url":"https://slaed.net/","logo":"https://slaed.de/assets/img/mark.svg"},"about":{"@type":"SoftwareApplication","name":"SLAED CMS","applicationCategory":"WebApplication","operatingSystem":"Any","softwareVersion":"8.0.0","license":"https://opensource.org/licenses/MIT","url":"https://slaed.net/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doku","item":"https://slaed.de/"},{"@type":"ListItem","position":2,"name":"Adminpanel","item":"https://slaed.de/admin-guide.html"},{"@type":"ListItem","position":3,"name":"Einstellungen"}]}</script>
 </head>
 <body>
@@ -201,7 +201,7 @@
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Adminpanel</span></li>
           <li><span class="sl-pill">7 Min. Lesezeit</span></li>
-          <li><span class="sl-pill">Aktualisiert am 21.12.2026</span></li>
+          <li><span class="sl-pill">Aktualisiert am 28.12.2026</span></li>
           <li><a class="sl-pill" href="/administrators.html#permissions" title="Der Bereich steht einem Administrator mit vollem Zugriff offen">Nur mit vollem Zugriff</a></li>
         </ul>
       </header>
@@ -349,7 +349,7 @@
   <li><span class="sl-ui"><span>Land des Besuchers per IP erkennen?</span></span> ist der Hauptschalter. Davon hängen die Flaggen in den Listen, die automatische Sprachwahl und die Länder in der Statistik ab.</li>
   <li>Eine Test-IP zeigt, was die Datenbanken über eine Adresse wissen.</li>
 </ul>
-<p>Die Website speichert vollständige IP-Adressen, und keine Einstellung von GeoIP verbirgt oder kürzt sie. Sie liegen in den Protokollen und bei Konten, Sitzungen, Anmeldungen, Beiträgen, Kommentaren, Forennachrichten, privaten Nachrichten, Umfragestimmen und Bewertungen von Gästen.</p>
+<p>Die Website speichert vollständige IP-Adressen. Sie liegen in den Protokollen und bei Konten, Sitzungen, Anmeldungen, Beiträgen, Kommentaren, Forennachrichten, privaten Nachrichten, Umfragestimmen und Bewertungen von Gästen.</p>
 
 <h2 id="censorship"><span>Zensur</span><a class="sl-anchor" href="#censorship" aria-label="Link zu diesem Abschnitt"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>Die Zensur ersetzt verbotene Wörter in den Texten von Besuchern und Benutzern. Texte von Administratoren bleiben unverändert.</p>
@@ -551,7 +551,7 @@
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=99f311f6">
+<dialog class="sl-search" id="sl-search" aria-label="Dokumentation durchsuchen" data-index="/search.json?v=2bb59227">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Dokumentation durchsuchen" aria-label="Dokumentation durchsuchen" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

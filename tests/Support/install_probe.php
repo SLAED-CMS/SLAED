@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -318,7 +318,9 @@ function getInstallTexts(): array {
         }
     }
     return ['menu' => $menu, 'theme' => $words, 'mtemp' => $glob['mtemp'] ?? '', 'admininfo' => $glob['admininfo'] ?? '',
-        'contact' => getInstallConf('contact')['contact']['info'] ?? '', 'fields' => $fields];
+        'contact' => getInstallConf('contact')['contact']['info'] ?? '', 'fields' => $fields,
+        'rules' => getInstallConf('users')['users']['rules'] ?? '', 'replace' => getInstallConf('replace')['replace'] ?? [],
+        'pres' => array_map(count(...), getInstallConf('presentation')['presentation'] ?? [])];
 }
 
 # Read the seed beside the shipped texts, with the status a guest gets on every menu link and every Cyrillic word of the home page
@@ -335,7 +337,10 @@ function getInstallSeed(PDO $pdo, array $ship): array {
     $page = getInstallReply(['jar' => 'seed'], 'GET', '');
     preg_match_all('/[^<>"]*\p{Cyrillic}[^<>"]*/u', $page['body'], $hit);
     $home = [$page['code'], array_values(array_unique(array_map('trim', $hit[0])))];
-    return ['ship' => $ship, 'now' => $now, 'codes' => $codes, 'rows' => $rows, 'home' => $home];
+    $show = getInstallReply(['jar' => 'seed'], 'GET', 'presentation')['body'];
+    preg_match_all('/<section class="sl-pres-section[^>]* id="([a-z-]+)"/', $show, $hit);
+    preg_match_all('/data-sl-spy-mark="([a-z-]+)"/', $show, $mark);
+    return ['ship' => $ship, 'now' => $now, 'codes' => $codes, 'rows' => $rows, 'home' => $home, 'show' => [$hit[1], $mark[1]]];
 }
 
 # Run the clean installation in one browser session, whose English run still holds the language cookie of an earlier Russian site on this host

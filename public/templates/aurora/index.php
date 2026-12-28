@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -18,7 +18,7 @@ function setTemplateSeason(): string {
 function setTemplateForum(): string {
     global $db, $tpl;
     $items = [];
-    $result = getForumTopics('id, title, ltime, luid, lname, lpost, status', '97, 98, 99, 100, 101', 3);
+    $result = getForumTopics('id, title, ltime, luid, lname, lpost, status', '97, 98', 3);
     while ([$id, $title, $time, $luid, $lname, $lpost, $status, $path, , $lpath] = $db->getSqlRow($result)) {
         $items[] = [
             'hidden' => $status <= 1 || $time > date('Y-m-d H:i:s'),

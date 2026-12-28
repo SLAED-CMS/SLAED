@@ -7643,11 +7643,13 @@ button.sl-seg-cell:hover {
   word-break: break-word;
 }
 
+/* Media keep to the width of their column; in a block a rule of its own part wins over this one */
 #content img,
 #content picture,
 #content video,
 #content canvas,
-#content svg {
+#content svg,
+:where(.sl-block-content) :is(img, video) {
   max-width: 100%;
   height: auto;
 }
@@ -7671,7 +7673,8 @@ button.sl-seg-cell:hover {
 
 #content iframe,
 #content object,
-#content embed {
+#content embed,
+:where(.sl-block-content) iframe {
   display: block;
   max-width: 100%;
 }

@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -26,10 +26,9 @@ class Geoip {
         static $cache = [];
         $res = self::getEmpty();
         $cfg = $conf;
-        $key = self::getCacheKey($ip, $cfg);
-        if (isset($cache[$key])) return $cache[$key];
+        if (isset($cache[$ip])) return $cache[$ip];
         if (empty($cfg['geoip_enabled']) || !self::checkIp($ip)) {
-            $cache[$key] = $res;
+            $cache[$ip] = $res;
             return $res;
         }
         $hit = false;
@@ -50,7 +49,7 @@ class Geoip {
             $res['provider'] = 'maxmind';
             $res['status'] = 'ok';
         }
-        $cache[$key] = $res;
+        $cache[$ip] = $res;
         return $res;
     }
 
@@ -109,12 +108,6 @@ class Geoip {
         return filter_var($ip, FILTER_VALIDATE_IP) !== false;
     }
 
-    # Return cache key without keeping full IP unless configured
-    private static function getCacheKey(string $ip, array $cfg): string {
-        if (!empty($cfg['geoip_store']) && empty($cfg['geoip_anon'])) return $ip;
-        return sha1($ip);
-    }
-
     # Return absolute path for a configured database file
     private static function getPath(string $file): string {
         $file = trim($file);
@@ -126,8 +119,7 @@ class Geoip {
     # Return cached country data for one IP
     private static function getCountryData(string $ip, array $cfg): array {
         static $cache = [];
-        $key = self::getCacheKey($ip, $cfg);
-        if (isset($cache[$key])) return $cache[$key];
+        if (isset($cache[$ip])) return $cache[$ip];
         $res = [];
         if (!empty($cfg['geoip_enabled']) && self::checkIp($ip)) {
             $data = self::getRecord(self::getPath((string)($cfg['geoip_country'] ?? '')), $ip);
@@ -143,15 +135,14 @@ class Geoip {
                 }
             }
         }
-        $cache[$key] = $res;
+        $cache[$ip] = $res;
         return $res;
     }
 
     # Return cached ASN data for one IP
     private static function getAsnData(string $ip, array $cfg): array {
         static $cache = [];
-        $key = self::getCacheKey($ip, $cfg);
-        if (isset($cache[$key])) return $cache[$key];
+        if (isset($cache[$ip])) return $cache[$ip];
         $res = [];
         if (!empty($cfg['geoip_enabled']) && self::checkIp($ip)) {
             $data = self::getRecord(self::getPath((string)($cfg['geoip_asn'] ?? '')), $ip);
@@ -161,7 +152,7 @@ class Geoip {
                 if ($asn > 0 || $org !== '') $res = ['asn' => $asn, 'organization' => $org];
             }
         }
-        $cache[$key] = $res;
+        $cache[$ip] = $res;
         return $res;
     }
 

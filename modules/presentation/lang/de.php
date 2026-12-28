@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -261,15 +261,15 @@ define('_PRES_H_DNA','Produkt-DNA');
 define('_PRES_L_DNA','Die vier Grundprinzipien des Systems.');
 define('_PRES_EASE','Einfachheit');
 define('_PRES_EASE_A','Eine intuitive Oberfläche lässt Sie eine Website so einfach verwalten wie Dokumente oder E-Mails.');
-define('_PRES_EASE_B','Mit etwas Erfahrung und HTML-Kenntnissen ändern Sie nicht nur das Aussehen, sondern die Struktur der Website selbst. Der modulare Aufbau erlaubt die Installation von Modulen, Blöcken, Themes und allerlei Erweiterungen.');
+define('_PRES_EASE_B','Im Bereich „Website-Baukasten“ stellen Sie Seiten, Menüs, Kopf- und Fußbereich direkt neben der Seite zusammen. HTML brauchen Sie dafür nicht. Besucher sehen die Änderungen nach der Veröffentlichung, und der Verlauf bringt ein früheres Aussehen zurück.');
 define('_PRES_FUNC','Funktionalität');
-define('_PRES_FUNC_A','Über die ohnehin breite Grundfunktionalität hinaus gibt es eine Fülle zusätzlicher Module, Blöcke, Erweiterungen und Themes, die dem System praktisch jede Funktion hinzufügen.');
-define('_PRES_FUNC_B','Das Dateiarchiv des Projekts enthält Hunderte Erweiterungen von Drittentwicklern. Das System wird mit offenem Quellcode ausgeliefert, was erfahrenen Nutzern unbegrenzte Anpassungsmöglichkeiten gibt.');
+define('_PRES_FUNC_A','Neuigkeiten, Dateien, Galerien, Forum, Umfragen und private Nachrichten gehören bereits zum Lieferumfang. Eigene Inhaltstypen legen Sie direkt im Bedienfeld an.');
+define('_PRES_FUNC_B','Eigene Module, Blöcke und Themes kommen als separate Dateien hinzu, der Kern bleibt unverändert. Der Quellcode ist offen, deshalb können Sie das System an Ihre Aufgaben anpassen.');
 define('_PRES_EFFECT','Effizienz');
 define('_PRES_EFFECT_A','Das System unterscheidet sich von vergleichbaren Lösungen durch seinen geringen Verbrauch an Serverressourcen, was ihm eine hohe Arbeitsgeschwindigkeit verleiht.');
 define('_PRES_EFFECT_B','Der Kundensupport sowie die eingebaute Dokumentation und Hilfe zu jedem Modul direkt im Bedienfeld helfen, auf jede auftretende Frage eine Antwort zu finden.');
-define('_PRES_SAFE_A','Ein leistungsfähiges, flexibel konfigurierbares Sicherheitssystem protokolliert jede Aktion der Website-Besucher.');
-define('_PRES_SAFE_B','Bösartige Anfragen, Injektionen, Eindringversuche und andere unerlaubte Aktionen werden automatisch verfolgt. In jedem Fall warnt das Abwehrsystem zuverlässig und schützt die Website vor allen äußeren Bedrohungen.');
+define('_PRES_SAFE_A','Den Schutz stellen Sie für Ihre Website ein. Die Protokolle halten Anmeldungen, Angriffe und Fehler fest, auf Wunsch auch jede Anfrage eines Besuchers.');
+define('_PRES_SAFE_B','Das System stoppt Anfragen mit Anzeichen eines Angriffs, protokolliert sie und meldet sie dem Administrator per E-Mail. Auf Wunsch sperrt es die Adresse des Angreifers für einen Tag.');
 define('_PRES_H_HISTORY','Markenarchiv');
 define('_PRES_L_HISTORY','Corporate Design, Kampagnen und Kollektionen.');
 define('_PRES_BR_COLLECT','Kollektion');

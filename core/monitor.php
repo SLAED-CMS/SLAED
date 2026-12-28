@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -975,9 +975,9 @@ function getShortDate(int $time): string {
 # The end of support of a branch as YYYY-MM, refreshed with every release (docs/UPDATE.md, "Releasing"); the web server is not here, as distributions patch it under its old number
 function getSupportEnd(string $soft, string $branch): string {
     return [
-        'php' => ['8.0' => '2023-11', '8.1' => '2025-12', '8.2' => '2026-12', '8.3' => '2027-12', '8.4' => '2028-12', '8.5' => '2029-12'],
-        'mariadb' => ['10.4' => '2024-06', '10.5' => '2025-06', '10.6' => '2026-07', '10.11' => '2028-02', '11.4' => '2029-05', '11.8' => '2028-06', '12.3' => '2029-05'],
-        'mysql' => ['5.7' => '2023-10', '8.0' => '2026-04', '8.4' => '2032-04'],
+        'php' => ['8.0' => '2023-11', '8.1' => '2025-12', '8.2' => '2026-12', '8.3' => '2027-12', '8.4' => '2028-12', '8.5' => '2029-12', '8.6' => '2030-12'],
+        'mariadb' => ['10.4' => '2024-06', '10.5' => '2025-06', '10.6' => '2026-07', '10.11' => '2028-02', '11.4' => '2029-05', '11.8' => '2028-06', '12.3' => '2029-06'],
+        'mysql' => ['5.7' => '2023-10', '8.0' => '2026-04', '8.4' => '2032-04', '9.7' => '2034-04'],
     ][$soft][$branch] ?? '';
 }
 

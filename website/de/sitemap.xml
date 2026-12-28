@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://slaed.de/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://slaed.de/requirements.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://slaed.de/requirements.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://slaed.de/installation.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://slaed.de/web-server.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://slaed.de/web-server.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://slaed.de/first-steps.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://slaed.de/upgrade.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://slaed.de/upgrade.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://slaed.de/moving.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://slaed.de/troubleshooting.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://slaed.de/features.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://slaed.de/features.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://slaed.de/under-the-hood.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://slaed.de/admin-guide.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://slaed.de/configuration.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://slaed.de/configuration.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://slaed.de/site-builder.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://slaed.de/look-and-branding.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://slaed.de/blocks.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://slaed.de/modules.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://slaed.de/modules.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://slaed.de/categories.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://slaed.de/additional-fields.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://slaed.de/language-editor.html</loc><lastmod>2026-12-21</lastmod></url>
@@ -57,11 +57,11 @@
   <url><loc>https://slaed.de/content-types.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://slaed.de/templates.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://slaed.de/template-api.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://slaed.de/template-reference.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://slaed.de/template-reference.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://slaed.de/page-rendering.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://slaed.de/custom-themes.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://slaed.de/builder-sections.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://slaed.de/design-tokens.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://slaed.de/design-tokens.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://slaed.de/accessibility.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://slaed.de/support.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://slaed.de/security-policy.html</loc><lastmod>2026-12-21</lastmod></url>

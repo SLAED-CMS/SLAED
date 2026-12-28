@@ -192,7 +192,7 @@ See also [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - **OWASP Top 10:** https://owasp.org/Top10/
 - **PHP Security:** https://www.php.net/manual/en/security.php
-- **MySQL Security:** https://dev.mysql.com/doc/refman/8.0/en/security.html
+- **MySQL Security:** https://dev.mysql.com/doc/refman/8.4/en/security.html
 
 ---
 
@@ -204,4 +204,4 @@ See also [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
-*SLAED CMS © 2005 - 2026 Eduard Laas. Released under MIT License.*
+*SLAED CMS © 2005 - 2027 Eduard Laas. Released under MIT License.*

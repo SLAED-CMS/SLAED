@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -318,16 +318,13 @@ define('_F_9','Upload by guests');
 define('_GDWIDTH','Thumbnail width');
 define('_GENPREF','General');
 define('_GEO_IP','Detect visitor country by IP?');
-define('_GEOIP_ANON','Anonymize IP before storage?');
 define('_GEOIP_ASN','ASN');
 define('_GEOIP_ASNDB','ASN DB');
-define('_GEOIP_CACHE','GeoIP cache TTL, seconds');
 define('_GEOIP_CONTINENT','Continent');
 define('_GEOIP_COUNTRYDB','Country DB');
 define('_GEOIP_COUNTRYNAME','Country name');
 define('_GEOIP_ORG','Organization');
 define('_GEOIP_PROVIDER','Provider');
-define('_GEOIP_STORE','Store full IP address?');
 define('_GEOIP_TESTIP','Test IP');
 define('_FOUND','Found');
 define('_NOTFOUND','Not found');

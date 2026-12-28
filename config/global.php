@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -30,13 +30,10 @@ return [
     'flags' => '1',
     'forcehost' => '0',
     'forcessl' => '0',
-    'geoip_anon' => '1',
     'geoip_asn' => 'storage/geoip/asn.mmdb',
-    'geoip_cache' => '86400',
     'geoip_country' => 'storage/geoip/country.mmdb',
     'geoip_enabled' => '1',
-    'geoip_store' => '0',
-    'geoip_test' => '217.50.80.228',
+    'geoip_test' => '8.8.8.8',
     'graph' => '<meta property="og:site_name" content="[site]">
 <meta property="og:locale" content="[loc]">
 <meta property="og:title" content="[title]">
@@ -94,7 +91,6 @@ support@slaed.net',
     'site_logo' => 'slaed-logo-wordmark-gradient-blue.svg',
     'sitename' => 'Название сайта',
     'slogan' => 'SLAED CMS - Современная система управления содержимым динамичных сайтов и мощная система управления интернет-порталами.',
-    'startdate' => '2013-06-17 00:00:00',
     'syntax' => '2',
     'theme' => 'aurora',
     'user_c' => 'slaed',

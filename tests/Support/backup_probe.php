@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -112,7 +112,8 @@ function getProbeSession(): array {
 
 # Call one private method of the exporter, which is how the scenarios reach the pieces that need real filesystem or server semantics
 function getProbeCall(Backup $back, string $name, array $args = []): mixed {
-    return (new ReflectionMethod($back, $name))->invokeArgs($back, $args);
+    $meth = new ReflectionMethod($back, $name);
+    return $meth->invokeArgs($meth->isStatic() ? null : $back, $args);
 }
 
 # Read the published artifact back as plain SQL, whatever format it was published in

@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -141,7 +141,7 @@ function deleteNodeUploads(NodeType $type, array $vals, array $fresh, ?Node $old
     $keep = [];
     foreach ($old?->assets ?? [] as $one) $keep[$one->id] = $one->src;
     foreach ($vals['assets'] as $i => $one) {
-        if (in_array($one['src'], $fresh, true) && !is_file($room.'/'.$one['src'])) $vals['assets'][$i]['src'] = $keep[$one['id']] ?? '';
+        if (in_array($one['src'], $fresh, true) && !is_file($room.'/'.$one['src'])) $vals['assets'][$i]['src'] = $keep[$one['id'] ?? 0] ?? '';
     }
     return $vals;
 }

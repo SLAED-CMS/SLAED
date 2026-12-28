@@ -44,6 +44,7 @@ access: full
 <ul>
   <li><b>Your own edits.</b> After the download, the page lists the files of the system you changed on the site. The release replaces them, and your edits are lost. Move them elsewhere first. The installation starts only with the box <ui>Overwrite the files changed on this site</ui> ticked.</li>
   <li><b>Free space.</b> The window <ui>Install</ui> says how much space the installation needs and how much is free. When space is short, the button stays off and says how much to free. When the host hides the free space, check it yourself and tick <ui>The free space is checked by hand</ui>.</li>
+  <li><b>Rights to write.</b> A release replaces files of the whole project. After the download, the page lists the files PHP may not write, and the installation does not start. Make the account PHP runs under the owner of the project, or <a href="#update-by-hand">update by hand</a>.</li>
   <li><b>Settings are safe.</b> The files in <code>config/</code> and <code>public/robots.txt</code> belong to your site. A release never replaces them. It only adds new options.</li>
   <li><b>A site in <code>public_html</code>.</b> In <a href="/web-server.html#variant-3-the-root-is-fixed-and-its-parent-folder-is-yours">variant 3</a> of shared hosting the content of <code>public/</code> lies in <code>public_html</code>. The panel does not update that folder. <a href="#update-by-hand">Update by hand</a> instead.</li>
 </ul>

@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -261,15 +261,15 @@ define('_PRES_H_DNA','Product DNA');
 define('_PRES_L_DNA','The four founding principles of the system.');
 define('_PRES_EASE','Simplicity');
 define('_PRES_EASE_A','An intuitive interface lets you run a site as easily as working with documents or mail.');
-define('_PRES_EASE_B','With a little experience and some knowledge of HTML you can change not only the look but the very structure of the site. Modular growth lets you install all kinds of modules, blocks, themes and other extensions.');
+define('_PRES_EASE_B','In the section “Site builder” you put together pages, menus, the header and the footer beside the page itself. You need no HTML for it. Visitors see the changes after you publish them, and the history brings back an earlier look.');
 define('_PRES_FUNC','Functionality');
-define('_PRES_FUNC_A','Beyond the already wide built-in functionality, there are plenty of additional modules, blocks, extensions and themes that add practically any feature to the system.');
-define('_PRES_FUNC_B','The project file archive holds hundreds of extensions from third-party developers. The system ships with open source code, which gives experienced users unlimited room for modification.');
+define('_PRES_FUNC_A','News, files, galleries, a forum, polls and private messages come with the system. You create content types of your own right in the control panel.');
+define('_PRES_FUNC_B','Your own modules, blocks and themes are added as separate files, and the core stays as it is. The source code is open, so you can adapt the system to your own needs.');
 define('_PRES_EFFECT','Efficiency');
 define('_PRES_EFFECT_A','The system stands out from its peers by its low consumption of server resources, which gives it a high speed of operation.');
 define('_PRES_EFFECT_B','Customer support and the built-in documentation and help on every module, right inside the control panel, help find the answer to any question that comes up.');
-define('_PRES_SAFE_A','A powerful, flexibly configured security system logs every action of the site visitors.');
-define('_PRES_SAFE_B','Malicious requests, injections, intrusion attempts and other unauthorised actions are tracked automatically. Either way, the warning and defence system reliably alerts you and protects the site from every external threat.');
+define('_PRES_SAFE_A','You set up the protection for your site. The logs keep sign-ins, attacks and errors and, if you wish, every request of a visitor.');
+define('_PRES_SAFE_B','The system stops requests with signs of an attack, logs them and tells the administrator by mail. If you wish, it blocks the address of the attacker for a day.');
 define('_PRES_H_HISTORY','Brand archive');
 define('_PRES_L_HISTORY','Corporate style, campaigns and collections.');
 define('_PRES_BR_COLLECT','Collection');

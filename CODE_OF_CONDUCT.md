@@ -109,4 +109,4 @@ Community Impact Guidelines were inspired by [Mozilla's code of conduct enforcem
 
 ---
 
-*SLAED CMS © 2005 - 2026 Eduard Laas. Released under MIT License.*
+*SLAED CMS © 2005 - 2027 Eduard Laas. Released under MIT License.*

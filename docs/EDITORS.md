@@ -185,7 +185,7 @@ htmx swap releases it. About 21 KB gzip, shared by Plain Plus and CodeMirror.
 
 `window.SlaedEditor` is what the scripts of a screen call by the id of a textarea: `getText(id)`, `setText(id, text)`,
 `isDirty(id)` and `getEditor(id)`, the adapter. The robots button, the leave check of the file editor and the forum's
-"Лично" (`data-sl-editor-insert`) go through it.
+"Ответить автору" (`data-sl-editor-insert`) go through it.
 
 - **The text.** CodeMirror writes every change back into the textarea, so a form, htmx or a reader of the field sees the
   text without a hook. A whole-text replacement raises `input` in both engines, so a save bar notices it.

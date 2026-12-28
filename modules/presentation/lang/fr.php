@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -261,15 +261,15 @@ define('_PRES_H_DNA','ADN du produit');
 define('_PRES_L_DNA','Les quatre principes fondateurs du système.');
 define('_PRES_EASE','Simplicité');
 define('_PRES_EASE_A','Une interface intuitive permet de gérer un site aussi simplement que des documents ou du courrier.');
-define('_PRES_EASE_B','Avec un peu d\'expérience et quelques notions de HTML, vous changez non seulement l\'apparence mais la structure même du site. La croissance modulaire permet d\'installer des modules, des blocs, des thèmes et toutes sortes d\'extensions.');
+define('_PRES_EASE_B','Dans la section « Constructeur de site », vous composez les pages, les menus, l\'en-tête et le pied de page à côté de la page elle-même. Le HTML n\'est pas nécessaire. Les visiteurs voient les changements après la publication, et l\'historique rétablit un aspect antérieur.');
 define('_PRES_FUNC','Fonctionnalité');
-define('_PRES_FUNC_A','Au-delà des fonctions déjà larges du système, il existe une foule de modules, blocs, extensions et thèmes supplémentaires qui lui ajoutent pratiquement n\'importe quelle fonctionnalité.');
-define('_PRES_FUNC_B','L\'archive de fichiers du projet contient des centaines d\'extensions de développeurs tiers. Le système est livré avec son code source ouvert, ce qui donne aux utilisateurs expérimentés des possibilités de modification illimitées.');
+define('_PRES_FUNC_A','Les nouvelles, les fichiers, les galeries, le forum, les sondages et les messages privés sont livrés avec le système. Vous créez vos propres types de contenus directement dans le panneau de contrôle.');
+define('_PRES_FUNC_B','Vos propres modules, blocs et thèmes s\'ajoutent sous forme de fichiers séparés, sans modifier le noyau. Le code source est ouvert, vous pouvez donc adapter le système à vos besoins.');
 define('_PRES_EFFECT','Efficacité');
 define('_PRES_EFFECT_A','Le système se distingue de ses homologues par sa faible consommation de ressources serveur, ce qui lui assure une grande vitesse de fonctionnement.');
 define('_PRES_EFFECT_B','Le support client ainsi que la documentation et l\'aide intégrées sur chaque module, directement dans le panneau de contrôle, aident à trouver la réponse à toute question.');
-define('_PRES_SAFE_A','Un puissant système de sécurité, configurable avec souplesse, journalise chaque action des visiteurs du site.');
-define('_PRES_SAFE_B','Les requêtes malveillantes, injections, tentatives d\'intrusion et autres actions non autorisées sont suivies automatiquement. Dans tous les cas, le système d\'alerte et de défense vous prévient et protège le site contre toutes les menaces extérieures.');
+define('_PRES_SAFE_A','Vous réglez la protection pour votre site. Les journaux conservent les connexions, les attaques et les erreurs et, si vous le souhaitez, chaque requête d\'un visiteur.');
+define('_PRES_SAFE_B','Le système arrête les requêtes qui présentent des signes d\'attaque, les consigne et prévient l\'administrateur par e-mail. Si vous le souhaitez, il bloque l\'adresse de l\'attaquant pendant un jour.');
 define('_PRES_H_HISTORY','Archive de la marque');
 define('_PRES_L_HISTORY','Identité visuelle, campagnes et collections.');
 define('_PRES_BR_COLLECT','Collection');

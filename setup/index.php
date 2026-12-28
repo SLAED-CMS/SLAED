@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -405,13 +405,17 @@ function setSetupConfig(array &$state): array {
     return ['task' => $task, 'fail' => ''];
 }
 
-# Write the layout, the contact page and the fields of the release in the language of the installation and answer the file that refused, '' when all are written
+# Write the texts of the release in the language of the installation, without the word links and the reviews of slaed.net; the file that refused is answered, '' for none
 function setSetupTexts(array $state): string {
     $site = $state['site'];
     $lay = getSetupSource('layout.php')['layout'] ?? [];
     if (is_array($lay['theme'] ?? null) && !setSetupFile('layout.php', getSetupLayout($lay, $state), [], true)) return 'layout.php';
     $info = '**'._SETUP_REACHUS."**\n\n".$site['name']."\n".$site['url']."\n".$state['admin']['mail'];
     if (!setSetupFile('contact.php', getSetupSource('contact.php')['contact'] ?? [], ['info' => $info])) return 'contact.php';
+    if (!setSetupFile('users.php', getSetupSource('users.php')['users'] ?? [], ['rules' => _RULES])) return 'users.php';
+    if (!setSetupFile('replace.php', array_map(static fn(mixed $v): string => '', getSetupSource('replace.php')['replace'] ?? []))) return 'replace.php';
+    $pres = getSetupSource('presentation.php')['presentation'] ?? [];
+    if (!empty($pres['voices']) && !setSetupFile('presentation.php', ['voices' => []] + $pres)) return 'presentation.php';
     $flds = getSetupSource('fields.php')['fields'] ?? [];
     if (is_array($flds) && $flds !== [] && !setSetupFile('fields.php', getSetupFields($flds), [], true)) return 'fields.php';
     return '';

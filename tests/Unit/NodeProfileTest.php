@@ -260,6 +260,11 @@ final class NodeProfileTest extends TestCase
         $sign = "\n\nProbe site\n".$run['guard']."\nprobe@probe.test";
         $this->assertSame(str_replace("\n\nSLAED CMS - Support\nhttps://slaed.net\nsupport@slaed.net", $sign, $seed['ship']['mtemp']), $seed['now']['mtemp']);
         $this->assertSame('**Наши координаты**'.$sign, $seed['now']['contact']);
+        $this->assertSame(['content' => '', 'news' => ''], $seed['now']['replace'], 'The words of a new site still turn into links to slaed.net');
+        $this->assertEquals(['voices' => 0] + $ship['pres'], $seed['now']['pres'], 'A new site shows the reviews of the owners of slaed.net');
+        $this->assertContains('pulse', $seed['show'][0], 'The presentation page of a new site does not open');
+        $this->assertNotContains('voices', $seed['show'][0], 'The scene of the reviews stands empty');
+        $this->assertSame($seed['show'][0], $seed['show'][1], 'The rail of the presentation page names another set of scenes');
         $this->assertSame(array_fill_keys(array_keys($seed['codes']), 200), $seed['codes'], 'A link of the menus, the tabs or the version plate does not open');
         $this->assertSame(200, $seed['home'][0], 'The home page does not open');
     }
@@ -287,6 +292,7 @@ final class NodeProfileTest extends TestCase
         $sign = "\n\nProbe site\n".$home."\nprobe@probe.test";
         $this->assertSame("Hello!\n\n[text]\n\nBest regards,".$sign, $seed['now']['mtemp']);
         $this->assertSame('**Our contacts**'.$sign, $seed['now']['contact']);
+        $this->assertSame('Registration rules', $seed['now']['rules']);
         $this->assertSame('Welcome to SLAED CMS', end($run['starter'])['title']);
     }
 

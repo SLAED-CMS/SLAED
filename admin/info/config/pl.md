@@ -29,7 +29,6 @@ Zarządzanie podstawowymi informacjami systemowymi i zachowaniem witryny. Karta 
 * **Nazwa strony** — globalny tytuł projektu: pole wymagane, do 255 znaków, bez znaków sterujących. Zapisuje się tak, jak została wpisana, i jest sprawdzana tak samo jak w kreatorze strony.
 * **Adres strony internetowej** — pełny URL projektu ze schematem (na przykład `https://slaed.loc`). Ukośnik na końcu jest usuwany przy zapisie.
 * **Opis** — krótki opis witryny, pole wymagane. Pojawia się w tytule strony głównej po nazwie witryny, jeśli nie jest dłuższy niż 60 znaków, oraz w opisie kanału RSS.
-* **Data otwarcia strony** — data uruchomienia projektu.
 * **E-Mail administratora** — adres nadawcy (`Od`) w wiadomościach witryny. Na ten adres przychodzą też powiadomienia systemu bezpieczeństwa.
 * **Moduł ładowany na stronie głównej** — moduły wyświetlane na stronie głównej witryny. Gdy zaznaczono kilka, wyświetla się losowy spośród tych, które są otwarte dla odwiedzającego.
 * **Globalny czas systemowy** — strefa czasowa witryny. Według niej witryna i panel pokazują datę i godzinę.
@@ -121,9 +120,6 @@ Zarządzanie wielojęzycznością projektu i wykrywaniem kraju odwiedzającego.
 
 **Okno „GeoIP”**:
 * **Wykrywać kraj odwiedzającego po IP?** — główny przełącznik. Od niego zależą flagi krajów na listach odwiedzających („Teraz online”, dział „Monitoring”), przełączanie języka według kraju i kraje w statystykach.
-* **Czas pamięci podręcznej GeoIP, w sekundach** — wynik wykrywania po IP jest przechowywany w pamięci podręcznej, aby nie czytać bazy przy każdej odsłonie (domyślnie 86400 = doba).
-* **Anonimizować IP przed zapisaniem?** — przy zapisie danych geograficznych adres jest zastępowany nieodwracalnym skrótem (sha1) — zalecane dla zgodności z RODO.
-* **Zapisywać pełny adres IP?** — przechowywać oryginalny adres w całości. Pełny IP jest zapisywany tylko przy połączeniu „Zapisywać pełny adres IP = Tak” i „Anonimizować = Nie”; we wszystkich pozostałych przypadkach zapisywany jest skrót.
 * **Test IP** — pole do sprawdzania. Wpisz adres i zapisz. Tabela „Parametry” na dole karty pokaże kraj, nazwę kraju, kontynent, ASN, organizację, dostawcę i status. Wiersz bez danych pokazuje „Nie”, a przy wyłączonym wykrywaniu kraju „Nie” jest we wszystkich wierszach. Wpis, który nie jest adresem IP, nie zostaje zapisany, a pole pozostaje puste.
 * **Tabela baz** pod oknem — lokalne bazy MaxMind: **Baza krajów** (`storage/geoip/country.mmdb`) i **Baza ASN** (`storage/geoip/asn.mmdb`). Kolumny pokazują rozmiar, datę i ścieżkę pliku, a w kolumnie „Status” jest „Znaleziono” lub „Nie znaleziono”. Bazy są na serwerze — przy wykrywaniu nie są wykonywane żadne zewnętrzne zapytania.
 
@@ -334,4 +330,3 @@ Pole liczbowe ustawień przyjmuje tylko liczbę w swoich granicach. Tekstu, minu
 | Bloki na żywo strony, sekundy (5–300, 0 = wył.) | 0 lub 5 | 300 |
 | Bloki na żywo panelu, sekundy (10–300) | 10 | 300 |
 | Powiadomienia, sekundy (30–600) | 30 | 600 |
-| Czas pamięci podręcznej GeoIP, w sekundach | 0 | 31536000 |

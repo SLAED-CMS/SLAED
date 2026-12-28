@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -31,9 +31,7 @@ function addProbeFixture(): bool {
     if (!is_dir($dir) && !mkdir($dir, 0777, true)) return false;
     $img = imagecreatetruecolor(40, 30);
     if (!$img) return false;
-    $done = imagepng($img, $dir.'/render.png');
-    imagedestroy($img);
-    return $done;
+    return imagepng($img, $dir.'/render.png');
 }
 
 # Render one attachment through the real pipeline; the rel and width form is used so every token of every shipped template is exercised

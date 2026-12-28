@@ -29,7 +29,6 @@ Hier werden die grundlegenden Systemangaben und das Verhalten der Website verwal
 * **Name der Website** — der globale Titel des Projekts: Pflicht, bis zu 255 Zeichen, ohne Steuerzeichen. Er wird so gespeichert, wie er geschrieben ist, und genauso geprüft wie im Website-Baukasten.
 * **URL der Website** — die vollständige URL des Projekts mit Schema (zum Beispiel `https://slaed.loc`). Ein Schrägstrich am Ende wird beim Speichern entfernt.
 * **Beschreibung** — eine kurze Beschreibung der Website, ein Pflichtfeld. Sie steht im Titel der Startseite nach dem Namen der Website, wenn sie nicht länger als 60 Zeichen ist, und in der Beschreibung des RSS-Feeds.
-* **Startdatum der Website** — das Datum, an dem das Projekt gestartet ist.
 * **E-Mail des Administrators** — die Absenderadresse (`Von`) in den E-Mails der Website. An sie gehen auch die Benachrichtigungen des Sicherheitssystems.
 * **Modul auf der Hauptseite** — die Module, die auf der Startseite der Website ausgegeben werden. Sind mehrere ausgewählt, wird ein zufälliges von denen gezeigt, die für den Besucher geöffnet sind.
 * **Globale Systemzeit** — die Zeitzone der Website. Nach ihr zeigen Website und Admin-Panel Datum und Uhrzeit.
@@ -121,9 +120,6 @@ Hier werden die Mehrsprachigkeit des Projekts und die Erkennung des Landes eines
 
 **Fenster „GeoIP“**:
 * **Land des Besuchers per IP erkennen?** — der Hauptschalter. Von ihm hängen die Länderflaggen in den Besucherlisten („Jetzt online“, Bereich „Monitoring“), die Umschaltung der Sprache nach Land und die Länder in der Statistik ab.
-* **GeoIP-Cache-Laufzeit, Sekunden** — das Ergebnis der Erkennung per IP wird im Cache gehalten, damit die Datenbank nicht bei jedem Aufruf gelesen wird (standardmäßig 86400 = ein Tag).
-* **IP vor dem Speichern anonymisieren?** — beim Speichern der Geodaten wird die Adresse durch einen unumkehrbaren Hash (sha1) ersetzt — empfohlen für die Einhaltung der DSGVO.
-* **Vollständige IP-Adresse speichern?** — die ursprüngliche Adresse vollständig aufbewahren. Die vollständige IP wird nur geschrieben, wenn „Vollständige IP-Adresse speichern?“ auf „Ja“ und „IP vor dem Speichern anonymisieren?“ auf „Nein“ steht; in allen anderen Fällen wird der Hash gespeichert.
 * **Test-IP** — ein Feld zum Prüfen. Geben Sie eine Adresse ein und speichern Sie. Die Tabelle „Parameter“ unten auf dem Reiter zeigt das Land, den Namen des Landes, den Kontinent, die ASN, die Organisation, den Anbieter und den Status. Eine Zeile ohne Daten zeigt „Keine“, und bei ausgeschalteter Erkennung des Landes steht „Keine“ in allen Zeilen. Eine Eingabe, die keine IP-Adresse ist, wird nicht gespeichert, und das Feld bleibt leer.
 * **Tabelle der Datenbanken** unter dem Fenster — die lokalen Datenbanken von MaxMind: **Länderdatenbank** (`storage/geoip/country.mmdb`) und **ASN-Datenbank** (`storage/geoip/asn.mmdb`). Die Spalten zeigen Größe, Datum und Pfad der Datei, in der Spalte „Status“ steht „Gefunden“ oder „Nicht gefunden“. Die Datenbanken liegen auf dem Server — bei der Erkennung werden keine externen Anfragen gestellt.
 
@@ -334,4 +330,3 @@ Ein Zahlenfeld der Einstellungen nimmt nur eine Zahl innerhalb seiner Grenzen an
 | Live-Blöcke der Website, Sekunden (5–300, 0 = aus) | 0 oder 5 | 300 |
 | Live-Blöcke des Panels, Sekunden (10–300) | 10 | 300 |
 | Benachrichtigungen, Sekunden (30–600) | 30 | 600 |
-| GeoIP-Cache-Laufzeit, Sekunden | 0 | 31536000 |

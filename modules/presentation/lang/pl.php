@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -261,15 +261,15 @@ define('_PRES_H_DNA','DNA produktu');
 define('_PRES_L_DNA','Cztery fundamentalne zasady systemu.');
 define('_PRES_EASE','Prostota');
 define('_PRES_EASE_A','Intuicyjny interfejs pozwala zarządzać stroną tak prosto, jak pracować z dokumentami czy pocztą.');
-define('_PRES_EASE_B','Przy odrobinie doświadczenia i znajomości HTML zmienisz nie tylko wygląd, ale i samą strukturę strony. Modułowa rozbudowa pozwala instalować moduły, bloki, motywy i wszelkiego rodzaju dodatki.');
+define('_PRES_EASE_B','W sekcji „Kreator strony” układasz strony, menu, nagłówek i stopkę obok samej strony. HTML nie jest do tego potrzebny. Odwiedzający widzą zmiany po publikacji, a historia pozwala wrócić do wcześniejszego wyglądu.');
 define('_PRES_FUNC','Funkcjonalność');
-define('_PRES_FUNC_A','Poza i tak szeroką funkcjonalnością systemu istnieje mnóstwo dodatkowych modułów, bloków, rozszerzeń i motywów, które dodają systemowi praktycznie dowolną funkcję.');
-define('_PRES_FUNC_B','Archiwum plików projektu zawiera setki dodatków od zewnętrznych deweloperów. System dostarczany jest z otwartym kodem źródłowym, co daje doświadczonym użytkownikom nieograniczone możliwości modyfikacji.');
+define('_PRES_FUNC_A','Aktualności, pliki, galerie, forum, ankiety i prywatne wiadomości są już w zestawie. Własne typy treści tworzysz bezpośrednio w panelu sterowania.');
+define('_PRES_FUNC_B','Własne moduły, bloki i motywy dodaje się jako osobne pliki, bez zmian w jądrze. Kod źródłowy jest otwarty, więc system można dostosować do swoich zadań.');
 define('_PRES_EFFECT','Efektywność');
 define('_PRES_EFFECT_A','System wyróżnia się na tle podobnych rozwiązań niskim zużyciem zasobów serwera, co daje mu dużą szybkość działania.');
 define('_PRES_EFFECT_B','Wsparcie klientów oraz wbudowana dokumentacja i pomoc do każdego modułu bezpośrednio w panelu sterowania pomogą znaleźć odpowiedź na każde pytanie.');
-define('_PRES_SAFE_A','Potężny, elastycznie konfigurowany system bezpieczeństwa rejestruje każde działanie odwiedzających.');
-define('_PRES_SAFE_B','Złośliwe żądania, wstrzyknięcia, próby włamań i inne nieautoryzowane działania są śledzone automatycznie. W każdym przypadku system ostrzegania i obrony niezawodnie powiadomi o ataku i ochroni stronę przed wszystkimi zewnętrznymi zagrożeniami.');
+define('_PRES_SAFE_A','Ochronę ustawiasz pod swoją stronę. Dzienniki przechowują logowania, ataki i błędy, a na życzenie także każde żądanie odwiedzającego.');
+define('_PRES_SAFE_B','System zatrzymuje żądania ze śladami ataku, zapisuje je w dzienniku i powiadamia administratora e-mailem. Na życzenie blokuje adres atakującego na dobę.');
 define('_PRES_H_HISTORY','Archiwum marki');
 define('_PRES_L_HISTORY','Identyfikacja wizualna, kampanie i kolekcje.');
 define('_PRES_BR_COLLECT','Kolekcja');

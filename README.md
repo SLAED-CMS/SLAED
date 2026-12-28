@@ -116,8 +116,8 @@ installer fills in the language you choose, so neither file can be imported by h
 ### Document Root and Web Server
 
 The browser may reach the folder `public/` and nothing else. It holds the entries (`index.php`, `admin.php`,
-`setup.php`), `.htaccess`, `robots.txt`, `error.html`, the sitemap files, `templates/` and
-`plugins/`. Everything else stays outside: the code in `core/`, `modules/`, `admin/`, the installer in `setup/`, the settings in `config/`, the
+`setup.php`), `.htaccess`, `robots.txt`, `error.html`, the sitemap files, `templates/`, `plugins/` and `assets/`, the
+copies of the styles and scripts the site writes itself. Everything else stays outside: the code in `core/`, `modules/`, `admin/`, the installer in `setup/`, the settings in `config/`, the
 logs and database backups in `storage/`, and every uploaded file in `uploads/`. The files of the public folders of
 `uploads/` (avatars, `all/`, `layout/` and `presentation/`) are still served at `/uploads/...` by `index.php`. The files of a
 content type, the forum, the private messages, the profiles and the poll comments are served only through the checked route of
@@ -171,6 +171,14 @@ chmod -R 775 config/ storage/ uploads/
 Where PHP runs under your own account, as on most shared hosting, nothing has to change. Use `777` only when the host
 leaves no other way, as it lets every account on the server write there.
 
+The site also runs where PHP may write into these three folders only, with these limits:
+
+- The panel keeps the address `admin.php`, and `setup.php` with the folder `setup/` has to be deleted by hand.
+- No sitemap is written, and the browser gets the styles and scripts with their comments.
+- Themes, language files and `robots.txt` cannot be edited in the panel.
+- An update from the panel replaces files of the whole project. The page "Updates" names the files PHP may not write and
+  does not start the installation, so such a site is updated by hand.
+
 ---
 
 ## Testing
@@ -199,42 +207,59 @@ composer quality
 - **Editors / JS Plugins:** `Editor` class in `core/classes/editor.php`, pluggable editor system under `public/plugins/editors/` (bundled drivers: ckeditor, codemirror, plain, tinymce, toastui). Additional plugins: altcha, highlightjs, htmx, presentation, tablesort, system
 - **Content Parsing:** `Parser` class in `core/classes/parser.php`
 - **Security Helpers:** `getVar()`, `getSiteToken()`, `checkSiteToken()`, `getPassHash()`, `checkPassHash()`
+- **Icons:** Bootstrap Icons, a local copy in each theme under `assets/vendor/bootstrap-icons/` with the stylesheet and the WOFF2 font only, rendered through `fragments/bootstrap-icon.html`
 - **Languages:** 6 bundled locale files in `lang/`
 
 ---
 
 ## Features
 
-### Core
+### Content
 
-- Modular frontend and admin architecture
-- Multi-language support
-- User groups, roles, and permissions
-- Prepared-statement database layer
-- Runtime storage directories under `storage/`, including cache, logs, captcha,
-  counter, GeoIP, sitemap, and backup data
-- Central frontend head assembly through `setHead()` and final page rendering through `setFoot()`
-- Runtime-generated sitemap data under `storage/sitemap/`
+- **Content types:** news, pages, files, a gallery, questions and answers live in one module, Node. A site starts with 16 types from ready profiles, and the panel creates, clones, exports and imports more.
+- **Materials:** five states from draft to trash, publication on a future date, files by role such as a cover, a gallery or a download.
+- **Site builder:** sections of pages, two menus, the header, the footer and the side blocks, changed beside the page itself. Changes wait in a draft until you publish them, and the history keeps the last ten publications.
+- **Markdown:** CommonMark with GitHub Flavored Markdown, and a few SLAED tags for what Markdown cannot do, such as tabs or text for signed-in users.
+- **Readable addresses:** one address per page without an id, one 301 from every other form of it, 410 for a deleted page.
 
-### Content and Modules
+### Community
 
-- Typed content through Node, forum, account, search, and other modules
-- WYSIWYG editor integrations
-- File uploads and media handling
-- RSS, SEO metadata and statistics modules
+- Comments with threads and a moderation queue, a forum, polls, private messages, favorites and ratings
+- Points for the actions of users, and groups they climb by points
+- Additional fields for the forms of the site, created in the panel
 
-### Themes
+### Administration
 
-Bundled themes currently present in the repository:
+- Quick jump to any section or setting by Ctrl+K, a bell for what waits for a decision, a floating menu, and a tab "Help" in every section
+- Scheduler, statistics without external scripts, server monitoring, mail with a queue and newsletters, logs, a file manager and database backups
+- Signed updates: the site checks the signature of a release, backs up its files and the database, installs in steps and rolls back by itself when a step fails
 
-- `templates/admin`
-- `templates/aurora`
+### Security
 
-`templates/aurora` is the bundled frontend theme in the current repository. Both themes carry a local copy of Bootstrap Icons under `assets/vendor/bootstrap-icons/` — the icon stylesheet and its WOFF2 font, nothing else of Bootstrap. Icons are rendered through the theme's `fragments/bootstrap-icon.html`.
+- A random address of the panel, created by the installer
+- The ALTCHA captcha on the site itself, sign-in with Google and Microsoft, a login that closes for 15 minutes after too many failures
+- Prepared statements, templates that escape every value by default, and tokens against forged requests
+- An hourly check that nothing outside `public/` is open to the web
+
+### Themes and Languages
+
+- `aurora` for the site and `admin` for the panel, both light, dark or by the system, with the contrast of WCAG AA
+- Six languages: English, German, French, Polish, Russian and Ukrainian, with a language editor in the panel
+
+### For Developers
+
+- A REST API at `/api/v1/` with a live schema; modules add their own services
+- No Composer dependency at runtime
+
+---
+
+## Request Flow
 
 ### Routing and Entry Flow
 
-Every page has one readable address without an id — `/files`, `/files/adaptivnyi-shablon-pure`, `/forum/modul-poiska`, `/users/eduard` — kept in the registry `_routes`; `index.php` resolves the path into the `go`, `name`, `op`, and optional `file` parameters it routes by, and every other form of a page answers one 301 to its address. Standard module requests resolve to `modules/<name>/<file>.php`, while special direct flows include RSS, OpenSearch, XSL, generated CSS, generated JavaScript, and numeric helper endpoints.
+Every page has one readable address without an id — `/files`, `/files/adaptivnyi-shablon-pure`, `/forum/modul-poiska`, `/users/eduard` — kept in the registry `_routes`. `index.php` resolves the path into the parameters `name`, `op`, `id` and `cat`, and every other form of a page answers one 301 to its address. A page runs `modules/<name>/index.php`, or another file of the module that the parameter `file` names.
+
+A request with the parameter `go` answers without a page: the numbers `1`, `3`, `4` and `5` for the parts of the site, the scheduler, the editors and the panel, the words `rss`, `search` (OpenSearch), `xsl`, `captcha` and `file` for the direct answers. `/uploads/` and `/assets/` are served before the core loads, and the REST API under `/api/` runs on the core without a theme or a session.
 
 The path is cut before the database connects, at the top of `core/security.php`: a path of `index.php` of up to five words of `[A-Za-z0-9_-]` goes on to the resolution of `index.php`, any other one, a `*.html` address included, gets the 404 page. A path after another script (`/admin.php/x`) answers 301 to that script with the same query. `docs/ARCHITECTURE.md`, "Address Boundary", describes the registry, the parsing, the building and the redirect. A request under `uploads/` that the light path does not serve answers 410.
 
@@ -243,8 +268,6 @@ Admin requests enter through `admin.php`, which loads `admin/index.php` and then
 ### SEO and Head Assembly
 
 Frontend SEO data is assembled centrally in `core/system.php` through `setHead()`.
-
-Confirmed current behavior:
 
 - Canonical URLs are built centrally from normalized route parameters
 - `setHead(['canon' => '...'])` overrides the automatic canonical URL
@@ -364,23 +387,8 @@ The repository also holds development files, which a release leaves out.
 
 ## Development Notes
 
-SLAED CMS is a modular content management system with a current PHP runtime, a PDO-backed database layer, multi-language support, and an actively evolving template stack.
-
-The repository entry points and active runtime files currently include:
-
-- `index.php` for frontend routing
-- `admin.php` for the admin entry runtime
-- `setup.php` for installation
-- `core/system.php` as the main frontend bootstrap
-- `core/admin.php` as the shared admin runtime helper layer
-- `core/classes/pdo.php` as the database wrapper
-- `core/classes/template.php` as the active template runtime
-
-Notes for new work:
-
 - New template work targets `core/classes/template.php`, the shared `$tpl` runtime object, and HTML files under `public/templates/*`.
-- Current theme directories are `admin` and `aurora`.
-- Current module directories are `account`, `changelog`, `contact`, `forum`, `master`, `node`, `presentation`, `recommend`, `rss`, `search`, `sitemap`, `users`, and `voting`; `master` and `changelog` stay out of a release.
+- The modules `master` and `changelog` stay out of a release: they serve slaed.net.
 
 For contribution rules and coding conventions, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -398,7 +406,7 @@ Contributions are welcome. Start here:
 
 ## Updates and Release Keys
 
-A site updates itself from the panel, page "Обновления": it learns of a new release once a day from
+A site updates itself from the panel, page "Updates": it learns of a new release once a day from
 `slaed.net`, downloads it, verifies its signature and installs it in steps at the click of its administrator, with a
 rollback of files, settings and database on any failure. A site accepts a release only under the signature of the
 SLAED primary key, whatever server or page the archive came from. How releases are built, signed and served is
@@ -466,8 +474,8 @@ See [LICENSE](LICENSE) for details.
 
 - Website: [slaed.net](https://slaed.net)
 - E-Mail: info@slaed.net
-- Copyright © 2005 - 2026 SLAED
+- Copyright © 2005 - 2027 SLAED
 
 ---
 
-*SLAED CMS © 2005 - 2026 Eduard Laas. Released under MIT License.*
+*SLAED CMS © 2005 - 2027 Eduard Laas. Released under MIT License.*

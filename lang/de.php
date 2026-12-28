@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -748,7 +748,6 @@ define('_SIZE','Größe');
 define('_SORT','Sortierung');
 define('_SPEC','Speziell');
 define('_SPEC_GROUP','Spezialgruppe');
-define('_STARTDATE','Startdatum der Website');
 define('_STATUS','Status');
 define('_STOPUPLOAD','Hochladen abbrechen');
 define('_SYSTEM_INFO','Systemleistung');

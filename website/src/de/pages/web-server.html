@@ -92,6 +92,12 @@ chown -R <php-account> config/ storage/ uploads/
 chmod -R 775 config/ storage/ uploads/</sample>
 <p>Der Dateimanager eines Hosting-Panels kann das meist auch ohne Kommandozeile.</p>
 <note kind="warn" title="777 vermeiden">Nutzen Sie <code>777</code> nur, wenn der Hoster keinen anderen Weg lässt. Damit darf jedes Konto auf dem Server in diese Ordner schreiben.</note>
+<p>Die Website läuft auch, wenn PHP nur in diese drei Ordner schreiben darf. Dann übernehmen Sie einige Aufgaben selbst:</p>
+<ul>
+  <li>Löschen Sie nach der Installation <code>setup.php</code> und den Ordner <code>setup/</code>. Das Panel behält die Adresse <code>admin.php</code>.</li>
+  <li>Bearbeiten Sie Themes, Sprachdateien und <code>robots.txt</code> außerhalb des Panels. Die Website schreibt keine Sitemap.</li>
+  <li>Machen Sie das <a href="/upgrade.html#update-by-hand">Update von Hand</a>. Ein Update aus dem Panel ersetzt Dateien im ganzen Projekt und startet nicht.</li>
+</ul>
 
 <h2>Das Ergebnis prüfen</h2>
 <p>Öffnen Sie Ihre Website im Browser und hängen Sie <code>/config/db.php</code> an ihre Adresse an. Sie müssen die Seite „Nicht gefunden“ sehen, nie einen Download oder eine leere Seite.</p>

@@ -1,6 +1,6 @@
 <?php
 # Author: Eduard Laas
-# 2005 - 2026 SLAED
+# 2005 - 2027 SLAED
 # License: MIT
 # Website: slaed.net
 
@@ -265,6 +265,8 @@ function getPresentationData(): array {
             'trace' => json_encode($lines, JSON_UNESCAPED_UNICODE), 'is_on' => $i === 0,
         ];
     }
+    $voices = getPresentationVoices();
+    foreach (array_keys($voices) as $i) $voices[$i]['since_label'] = _PRES_VO_SINCE;
     $rail = [];
     $names = [
         'workbench' => [_PRES_NAV_RHYTHM, _PRES_SUB_RHYTHM], 'system' => [_PRES_NAV_MODULES, _PRES_SUB_MODULES], 'security' => [_PRES_NAV_GUARD, _PRES_H_GUARD],
@@ -272,6 +274,7 @@ function getPresentationData(): array {
         'pipeline' => [_PRES_NAV_ARCH, _PRES_SUB_ARCH], 'dna' => [_PRES_NAV_DNA, _PRES_H_DNA], 'archive' => [_PRES_NAV_HISTORY, _PRES_H_HISTORY],
         'showcase' => [_PRES_NAV_SITES, _PRES_SUB_SITES], 'voices' => [_PRES_NAV_VOICES, _PRES_SUB_VOICES], 'pulse' => [_PRES_NAV_PULSE, _PRES_H_PULSE],
     ];
+    if (!$voices) unset($names['voices']);
     $i = 0;
     foreach ($names as $id => $pair) $rail[] = ['id' => $id, 'label' => $pair[0], 'sub' => $pair[1], 'num' => sprintf('%02d', ++$i), 'is_current' => $i === 1];
     $sites = getPresentationSites();
@@ -280,8 +283,6 @@ function getPresentationData(): array {
         'is_first' => $i === 0, 'is_hidden' => $i > 4, 'open' => _PRES_GL_OPEN, 'down' => _DOWNLOAD, 'pos' => sprintf(_PRES_GL_OF, $i + 1, count($brand)),
     ];
     foreach (array_keys($sites) as $i) $sites[$i] += ['rating' => _RATING, 'pos' => sprintf(_PRES_GL_OF, $i + 1, count($sites))];
-    $voices = getPresentationVoices();
-    foreach (array_keys($voices) as $i) $voices[$i]['since_label'] = _PRES_VO_SINCE;
     $motto = explode('*', _PRES_HEAD);
     if (count($motto) !== 3) $motto = [str_replace('*', '', _PRES_HEAD), '', ''];
     $hero = [
@@ -627,7 +628,7 @@ function getPresentationData(): array {
     ];
     $gallery = ['prev' => _PRES_GL_PREV, 'next' => _PRES_GL_NEXT, 'hint' => _PRES_GL_HINT, 'role' => _PRES_GL_ROLE, 'of' => _PRES_GL_OF];
     $pulse = [
-        'head' => $head(12, getIconName('rss'), _PRES_H_PULSE, _PRES_L_PULSE),
+        'head' => $head(count($names), getIconName('rss'), _PRES_H_PULSE, _PRES_L_PULSE),
         'cards' => [
             ...($news['type'] ? [[
                 'icon' => getIconName('news'), 'title' => _PRES_PU_NEWS, 'over' => _PRES_PU_NEWS_S,
@@ -672,10 +673,10 @@ function getPresentationData(): array {
             'head' => $head(10, getIconName('site'), _PRES_H_SITES, _PRES_L_SITES), 'title' => _PRES_H_SITES,
             'over' => _PRES_SI_REAL, 'count' => sprintf(_PRES_SI_COUNT, count($sites)), 'items' => $sites, 'last' => (string)max(count($sites) - 1, 0),
         ],
-        'voices' => [
+        'voices' => $voices ? [
             'head' => $head(11, getIconName('comm'), _PRES_H_VOICES, _PRES_L_VOICES),
             'cap' => $cap('chat-quote', _PRES_VO_OVER, _PRES_NAV_VOICES.' · '.count($voices), 'success'), 'items' => $voices,
-        ],
+        ] : [],
         'pulse' => $pulse,
         'script' => ['src' => Template::getAssetUrl('plugins/presentation/presentation.js'), 'attr' => 'defer'],
     ];

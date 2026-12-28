@@ -29,7 +29,6 @@ La gestion des informations système de base et du comportement du site. L'ongle
 * **Nom du site** — le titre global du projet : obligatoire, 255 caractères au plus, sans caractères de contrôle. Il est enregistré tel qu'il est écrit et vérifié de la même façon que dans le constructeur de site.
 * **Adresse du site** — l'URL complète du projet avec le schéma (par exemple `https://slaed.loc`). La barre oblique finale est supprimée à l'enregistrement.
 * **Description** — une courte description du site, champ obligatoire. Elle figure dans le titre de la page d'accueil après le nom du site, si elle ne dépasse pas 60 caractères, et dans la description du flux RSS.
-* **Date d'ouverture du site** — la date de lancement du projet.
 * **E-Mail de l'administrateur** — l'adresse de l'expéditeur (`De`) des e-mails du site. Les notifications du système de sécurité arrivent aussi à cette adresse.
 * **Module de la page d'accueil** — les modules affichés sur la page d'accueil du site. Si plusieurs sont cochés, l'un de ceux qui sont ouverts au visiteur est affiché au hasard.
 * **Heure système globale** — le fuseau horaire du site. Le site et le panneau d'administration affichent la date et l'heure selon ce fuseau.
@@ -121,9 +120,6 @@ La gestion du multilinguisme du projet et de la détection du pays du visiteur.
 
 **Fenêtre « GeoIP »** :
 * **Détecter le pays du visiteur par IP ?** — l'interrupteur principal. De lui dépendent les drapeaux des pays dans les listes de visiteurs (« En ligne maintenant », section « Surveillance »), le changement de langue selon le pays et les pays dans les statistiques.
-* **Durée du cache GeoIP, en secondes** — le résultat de la détection par IP est mis en cache pour ne pas lire la base à chaque requête (86400 par défaut = 24 heures).
-* **Anonymiser l'IP avant stockage ?** — lors de l'enregistrement des données géographiques, l'adresse est remplacée par un hachage irréversible (sha1) — recommandé pour la conformité au RGPD.
-* **Stocker l'IP complète ?** — conserver l'adresse d'origine en entier. L'IP complète n'est écrite qu'avec la combinaison « Stocker l'IP complète = Oui » et « Anonymiser = Non » ; dans tous les autres cas, c'est le hachage qui est enregistré.
 * **IP de test** — un champ de vérification. Saisissez une adresse et enregistrez. Le tableau « Paramètres » en bas de l'onglet affichera le pays, le nom du pays, le continent, l'ASN, l'organisation, le fournisseur et le statut. Une ligne sans données affiche « Aucun », et quand la détection du pays est désactivée, « Aucun » figure dans toutes les lignes. Une saisie qui n'est pas une adresse IP n'est pas enregistrée, et le champ reste vide.
 * **Tableau des bases** sous la fenêtre — les bases locales MaxMind : **Base des pays** (`storage/geoip/country.mmdb`) et **Base ASN** (`storage/geoip/asn.mmdb`). Les colonnes affichent la taille, la date et le chemin du fichier, la colonne « Statut » indique « Trouvé » ou « Non trouvé ». Les bases se trouvent sur le serveur — aucune requête externe n'est faite lors de la détection.
 
@@ -334,4 +330,3 @@ Un champ numérique des paramètres n'accepte qu'un nombre dans ses limites. Le 
 | Blocs en direct du site, secondes (5–300, 0 = désactivé) | 0 ou 5 | 300 |
 | Blocs en direct du panneau, secondes (10–300) | 10 | 300 |
 | Notifications, secondes (30–600) | 30 | 600 |
-| Durée du cache GeoIP, en secondes | 0 | 31536000 |
