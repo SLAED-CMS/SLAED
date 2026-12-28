@@ -8,9 +8,10 @@ use PHPUnit\Framework\TestCase;
 # Regression tests of the cache store against production code: the directory race of Cache
 final class CacheContractTest extends TestCase
 {
-    # Load the cache class the tests drive
+    # Load the cache class the tests drive and the journal it writes to, which lies in the folder of this run
     public static function setUpBeforeClass(): void
     {
+        require_once dirname(__DIR__, 2).'/core/classes/logger.php';
         require_once dirname(__DIR__, 2).'/core/classes/cache.php';
     }
 
@@ -53,22 +54,6 @@ final class CacheContractTest extends TestCase
     #[Test]
     public function aFailedReplaceIsOneLogLineAndNoWarning(): void
     {
-        if (!class_exists('Logger', false)) {
-            class_alias(get_class(new class {
-                public static array $rows = [];
-
-                public static function addFile(string $levl, string $mesg, array $ctx = []): bool
-                {
-                    self::$rows[] = $mesg;
-                    return true;
-                }
-
-                public static function __callStatic(string $name, array $args): bool
-                {
-                    return true;
-                }
-            }), 'Logger');
-        }
         $dir = sys_get_temp_dir().'/slaed-body-'.bin2hex(random_bytes(4));
         mkdir($dir.'/held', 0777, true);
         file_put_contents($dir.'/held/keep.txt', 'x');
@@ -93,7 +78,9 @@ final class CacheContractTest extends TestCase
         $this->assertSame([], $warns, 'A failed rename of the cache still raises a warning for every attempt');
         $this->assertSame([], $left, 'The temp file of a failed write was left beside the target');
         $this->assertSame([true, 'body'], [$made, $body], 'A plain write of the cache failed');
-        if (property_exists('Logger', 'rows')) $this->assertSame(['Cache file cannot be replaced'], \Logger::$rows, 'The failed write is not logged exactly once');
+        $rows = preg_grep('#'.basename($dir).'#', file(LOGS_DIR.'/error_file.log') ?: []);
+        $this->assertCount(1, $rows, 'The failed write is not logged exactly once');
+        $this->assertStringContainsString('"msg":"Cache file cannot be replaced"', implode('', $rows));
     }
 
     # The sweep removes what was not rewritten within the window, everything for zero, and never a lock file, however old; a guard name is an entry like any other
