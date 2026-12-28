@@ -57,6 +57,7 @@ final class PointOwnersTest extends TestCase
                 $out[str_replace('\\', '/', substr($file->getPathname(), strlen($this->getRoot()) + 1))] = (string)file_get_contents($file->getPathname());
             }
         }
+        ksort($out);
         foreach (['public/index.php', 'public/admin.php'] as $name) $out[$name] = (string)file_get_contents($this->getRoot().'/'.$name);
         return $out;
     }

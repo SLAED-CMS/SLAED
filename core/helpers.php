@@ -1547,9 +1547,8 @@ function getTplCategoryTrail(string $mod = '', int $id = 0, string $sep = '', st
 
 # List the installed languages as the options of a select, led by the one for all languages unless $typ is set
 function getTplLanguageOptions(string $lang = '', string $typ = ''): array {
-    $dir = opendir(BASE_DIR.'/lang');
     $cont = !$typ ? [['value_attr' => '', 'label_text' => _ALL, 'is_selected' => false]] : [];
-    while (false !== ($file = readdir($dir))) {
+    foreach (scandir(BASE_DIR.'/lang') ?: [] as $file) {
         if (preg_match('#^(.+)\.php#', $file, $match)) {
             $langf = $match[1];
             $cont[] = [
@@ -1559,7 +1558,6 @@ function getTplLanguageOptions(string $lang = '', string $typ = ''): array {
             ];
         }
     }
-    closedir($dir);
     return $cont;
 }
 

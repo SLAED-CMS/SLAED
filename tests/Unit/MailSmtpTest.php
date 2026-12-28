@@ -38,7 +38,7 @@ final class MailSmtpTest extends TestCase
     # A socket pair stands for the relay, so no credential leaves the test, and short timeouts keep a missing answer from hanging
     private function getRelay(\Mail $mailer, string $answ): mixed
     {
-        $pair = stream_socket_pair(STREAM_PF_INET, STREAM_SOCK_STREAM, STREAM_IPPROTO_IP);
+        $pair = stream_socket_pair((PHP_OS_FAMILY === 'Windows') ? STREAM_PF_INET : STREAM_PF_UNIX, STREAM_SOCK_STREAM, STREAM_IPPROTO_IP);
         if (!is_array($pair)) $this->markTestSkipped('this host cannot create a socket pair');
         stream_set_timeout($pair[0], 2);
         stream_set_timeout($pair[1], 2);

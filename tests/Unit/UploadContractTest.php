@@ -267,6 +267,7 @@ final class UploadContractTest extends TestCase
     #[Test]
     public function theBudgetCoversWhatTheAllocatorReallyTakes(): void
     {
+        if (!str_contains(gd_info()['GD Version'], 'bundled')) $this->markTestSkipped('GD is the library of the system here, whose memory PHP does not count');
         $data = $this->getProbe('fit')['real'];
         foreach (['jpg' => 'A jpg 1025 pixels wide', 'png' => 'A png of 1000x1000 with alpha'] as $key => $note) {
             $run = $data[$key];

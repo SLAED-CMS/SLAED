@@ -91,7 +91,7 @@ jobs:
           php tests/Support/setup_site.php http://127.0.0.1:8080
 
       - name: Both suites
-        run: php vendor/bin/paratest --display-skipped
+        run: php vendor/bin/paratest --display-skipped --display-warnings
 
       - name: What the site logged
         if: failure()

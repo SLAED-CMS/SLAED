@@ -1259,7 +1259,7 @@ function checkUpdateBase(Database $db, string $prefix): string {
         'newsletter', 'privat'];
     foreach ($tabs as $key => $name) $list['t'.$key] = $prefix.'_'.$name;
     $sql = 'SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name IN (:'.implode(', :', array_keys($list)).')'
-        .' AND engine IS NOT NULL AND engine != \'InnoDB\'';
+        .' AND engine IS NOT NULL AND engine != \'InnoDB\' ORDER BY table_name';
     $res = $db->getSqlQuery($sql, $list);
     $fix = [];
     while ($res && ([$name] = $db->getSqlRow($res))) $fix[] = 'ALTER TABLE `'.$name.'` ENGINE=InnoDB;';
