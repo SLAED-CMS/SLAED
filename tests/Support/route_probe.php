@@ -54,11 +54,14 @@ function setRouteFile(string $file, array $data): void {
     file_put_contents($file, "<?php\nreturn ".var_export($data, true).";\n");
 }
 
-# One connection to the database server, with a database selected when one is named
+# One connection to the database server in the zone of the site, with a database selected when one is named
 function getRoutePdo(string $name = ''): PDO {
     $dbc = (require BASE_DIR.'/config/db.php')['db'];
     $dsn = 'mysql:host='.$dbc['host'].($name === '' ? '' : ';dbname='.$name).';charset=utf8mb4';
-    return new PDO($dsn, $dbc['uname'], $dbc['pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $pdo = new PDO($dsn, $dbc['uname'], $dbc['pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $zone = new DateTimeZone((require BASE_DIR.'/config/global.php')['gtime']);
+    $pdo->exec('SET time_zone = \''.(new DateTime('now', $zone))->format('P').'\'');
+    return $pdo;
 }
 
 # Lift the installer splitter and the statement cleaner it calls out of core/admin.php
@@ -121,6 +124,9 @@ function addRouteConfig(string $work, string $base, int $port): void {
     $data = require BASE_DIR.'/config/global.php';
     $data = array_replace($data, ['homeurl' => 'http://127.0.0.1:'.$port, 'cache' => '1', 'close' => '0', 'module' => 'news', 'multilingual' => '0']);
     setRouteFile($work.'/config/global.php', $data);
+    $data = require BASE_DIR.'/config/security.php';
+    $data['security']['captcha']['active'] = '0';
+    setRouteFile($work.'/config/security.php', $data);
     $news = [
         'version' => 1,
         'list' => ['orders' => ['published', 'title', 'views'], 'limit' => 2, 'alpha' => true],
@@ -1995,10 +2001,11 @@ function getRouteModes(PDO $pdo): array {
     $one = $get('index.php?name=faq&op=view&id=501')['body'];
     $out['faqview'] = [str_contains($one, '<h1 class="sl-pane-title">How to reset a password?</h1>'), str_contains($one, 'sl-views'), str_contains($one, 'sl-author')];
     $out['files'] = getRouteModeBits($get('index.php?name=files')['body'], 'sl-node-file');
-    $out['filesview'] = getRouteModeOrder($get('index.php?name=files&op=view&id=601')['body'], ['sl-entry-content', 'bi-download']);
+    $one = (string)strstr($get('index.php?name=files&op=view&id=601')['body'], 'sl-fullview');
+    $out['filesview'] = getRouteModeOrder($one, ['sl-entry-content', '/files/asset/11', 'bi-download']);
     $out['media'] = getRouteModeBits($get('index.php?name=media')['body'], 'sl-node-tile');
     $out['grid'] = substr_count($get('index.php?name=media')['body'], 'class="sl-node-tiles"');
-    $one = $get('index.php?name=media&op=view&id=701')['body'];
+    $one = (string)strstr($get('index.php?name=media&op=view&id=701')['body'], 'sl-fullview');
     $out['mediaview'] = [getRouteModeOrder($one, ['sl-entry-content', '<video']), substr_count($one, 'class="sl-node-tiles"'),
         getRouteModeBits($one, 'sl-node-tile')['titles']];
     return $out;
@@ -3112,9 +3119,6 @@ function getRouteMailing(PDO $pdo): array {
 # The unique address over real requests: a taken one in the settings, a registration racing a held one, a late activation, two OAuth accounts without one
 function getRouteEmail(PDO $pdo, string $work): array {
     $pre = RPREF.'_';
-    $data = require $work.'/config/security.php';
-    $data['security']['captcha']['active'] = '0';
-    setRouteFile($work.'/config/security.php', $data);
     $data = require $work.'/config/oauth.php';
     $data['oauth']['active'] = '1';
     $data['oauth']['google'] = array_replace($data['oauth']['google'], ['active' => '1', 'clientid' => 'probe-client', 'secret' => 'probe-secret']);
@@ -5340,7 +5344,7 @@ function addRouteSweepConf(PDO $pdo, string $work): void {
     $data = require $work.'/config/modules.php';
     foreach ($data['modules'] as $name => $row) $data['modules'][$name] = array_replace($row, ['active' => '1', 'view' => '0', 'group' => '0']);
     setRouteFile($work.'/config/modules.php', $data);
-    $data = require $work.'/config/changelog.php';
+    $data = is_file($work.'/config/changelog.php') ? require $work.'/config/changelog.php' : ['changelog' => []];
     $data['changelog'] = array_replace($data['changelog'], ['source' => 'local', 'ghowner' => '', 'ghrepo' => '', 'ghtoken' => '']);
     setRouteFile($work.'/config/changelog.php', $data);
     $pdo->exec('INSERT INTO '.RPREF.'_voting (id, modul, title, body, answer, time, enddate, status) VALUES'

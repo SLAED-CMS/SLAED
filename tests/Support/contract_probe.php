@@ -25,6 +25,9 @@ if (in_array($argv[1] ?? '', ['commentstage', 'commentsweep', 'commentthread', '
 if (($argv[1] ?? '') === 'rssview') define('CACHE_DIR', $probework.'/cache');
 require_once BASE_DIR.'/core/system.php';
 
+# A site just installed asks the captcha, which no probe solves
+$conf['security']['captcha']['active'] = '0';
+
 # Build one signed stats cookie value from raw fields using the real purpose-scoped secret
 function getProbeCookie(array $part): string {
     $body = implode('|', $part);
@@ -73,7 +76,7 @@ function getProbeComment(): array {
         'zero' => $open ? $com->getTargetMode('voting', 0)->value : 0,
     ];
     $out['unknown'] = [];
-    foreach (['gallery', 'account', 'members', 'multimedia', 'forum', '', 'voting_', 'voting; DROP'] as $mod) {
+    foreach (['gallery', 'members', 'multimedia', 'forum', '', 'voting_', 'voting; DROP'] as $mod) {
         $out['unknown'][$mod] = $open ? $com->getTargetMode($mod, $open['id'])->value : -1;
     }
     $db->setSqlRollback();

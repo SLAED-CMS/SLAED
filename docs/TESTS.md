@@ -64,6 +64,28 @@ php composer.phar install
 
 If you use the Composer scripts instead of direct binaries, they resolve to the current repository toolchain defined in `composer.json`.
 
+## A Site For The Tests
+The suite `Unit` boots the real core, so the folder it runs in has to be an installed site with content. A fresh clone
+becomes one with a single script:
+
+```bash
+PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8080 -t public &
+SLAED_SITE_DB='127.0.0.1|root|password|slaed_tests' php tests/Support/setup_site.php http://127.0.0.1:8080
+```
+
+The script creates the database, walks through `setup.php` as a browser does and adds the members, polls and comments
+the tests look for. It switches the daily check of a new version off and brings the files of the installer back from
+git. A folder with `config/db.php` is a site already, and the script refuses it. Leave the server on while the tests
+run, because some of them ask the site.
+
+PHP on Windows answers one request at a time and ignores `PHP_CLI_SERVER_WORKERS`. Start a second server on another
+port there and name its address as the second argument. A web server whose document root is `public/` does as well.
+
+The installation writes its settings into `config/`. Keep them out of a commit made in that clone.
+
+GitHub Actions (`.github/workflows/ci.yml`) installs a site the same way on Linux and runs both suites whole, the group
+`release` included, on PHP 8.4 and 8.5 with MariaDB.
+
 ## Core Commands
 
 ### PHPUnit

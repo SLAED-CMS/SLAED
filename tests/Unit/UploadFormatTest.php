@@ -24,12 +24,6 @@ final class UploadFormatTest extends TestCase
         return $all;
     }
 
-    # Read one configuration file the way the core does, as the plain array it returns
-    private function getConfig(string $name): array
-    {
-        return require dirname(__DIR__, 2).'/config/'.$name.'.php';
-    }
-
     # Load the production class the settings page validates against; core/classes has no runtime autoload, so every test that reads the policy comes through here
     private function getPolicy(): array
     {
@@ -96,12 +90,12 @@ final class UploadFormatTest extends TestCase
     public function everyConfiguredExtensionHasATypePolicy(): void
     {
         $known = $this->getTypes();
-        $upl = $this->getConfig('uploads')['uploads'];
+        $upl = getShippedConfig('uploads')['uploads'];
         $lists = ['uploads.typ' => $upl['typ']];
         foreach ($upl as $mod => $val) {
             if (is_string($val) && str_contains($val, '|')) $lists['uploads.'.$mod] = explode('|', $val)[0];
         }
-        $lists['users.atypefile'] = $this->getConfig('users')['users']['atypefile'];
+        $lists['users.atypefile'] = getShippedConfig('users')['users']['atypefile'];
         foreach ($lists as $name => $list) {
             foreach (explode(',', $list) as $ext) {
                 $this->assertContains($ext, $known, $name.' enables '.$ext.', which has no type policy and could never be uploaded');
@@ -114,11 +108,11 @@ final class UploadFormatTest extends TestCase
     #[Test]
     public function theVisitorAllowlistsWereNotWidened(): void
     {
-        $upl = $this->getConfig('uploads')['uploads'];
+        $upl = getShippedConfig('uploads')['uploads'];
         $full = implode(',', ['avif,gif,jpeg,jpg,png,webp', 'flac,m4a,mp3,oga,ogg,opus,wav', 'mp4,webm', 'pdf', '7z,gz,rar,tar,zip']);
         $this->assertSame($full, $upl['typ'], 'The global format list is not the canonical set in family order');
         $this->assertSame($full, explode('|', $upl['all'])[0], 'The all record does not carry the canonical set');
-        $types = array_keys($this->getConfig('node')['node']['types'] ?? []);
+        $types = array_keys(getShippedConfig('node')['node']['types'] ?? []);
         foreach ($upl as $mod => $val) {
             if (!is_string($val) || !str_contains($val, '|') || $mod === 'all' || in_array($mod, $types, true)) continue;
             $rule = explode('|', $val);
@@ -127,14 +121,14 @@ final class UploadFormatTest extends TestCase
         }
         $this->assertArrayNotHasKey('album', $upl, 'The album record has no module and must be gone');
         $this->assertArrayNotHasKey('info', $upl, 'The info record has no module and must be gone');
-        $this->assertSame('jpg,jpeg,gif,png', $this->getConfig('users')['users']['atypefile'], 'The avatar allowlist was widened, which this migration does not do');
+        $this->assertSame('jpg,jpeg,gif,png', getShippedConfig('users')['users']['atypefile'], 'The avatar allowlist was widened, which this migration does not do');
     }
 
     # The render map has exactly one entry per canonical extension and the full-size image, each rendered through the element of its own family, and the dead screens class is gone
     #[Test]
     public function theRenderMapMatchesEveryMedium(): void
     {
-        $map = $this->getConfig('filetype')['filetype'];
+        $map = getShippedConfig('filetype')['filetype'];
         $full = $map['full'] ?? '';
         $this->assertStringContainsString('<img src="[src]" width="[width]" height="[height]"', $full, 'The full-size form of [attach] has no template showing the image');
         unset($map['full']);
@@ -211,7 +205,7 @@ final class UploadFormatTest extends TestCase
             $this->assertStringNotContainsString('screens', $html, 'The '.$name.' family rendered the dead screens class');
         }
         $this->assertStringContainsString('class="sl-attach sl-attach-left"', $runs['image'], 'The image family lost its styling hook or its alignment');
-        $wide = $this->getConfig('uploads')['uploads']['width'];
+        $wide = getShippedConfig('uploads')['uploads']['width'];
         $this->assertStringContainsString('style="max-width:'.$wide.'px"', $runs['image'], 'The image family did not receive the configured thumbnail width');
         $this->assertStringContainsString('<audio controls preload="metadata"', $runs['audio'], 'The audio family is not rendered through <audio>');
         $this->assertStringContainsString('width="100" height="80"', $runs['video'], 'The video family did not receive the dimensions of the tag');

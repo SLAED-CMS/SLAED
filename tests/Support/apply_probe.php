@@ -211,7 +211,7 @@ function setProbeSite(string $work, string $base, int $port, string $step, bool 
     setProbeConf($site.'/config/global.php', array_replace($data, ['homeurl' => 'http://127.0.0.1:'.$port, 'module' => '']));
     $stage = $site.'/storage/update/client/stage/'.AVER;
     addProbeCopy($work.'/package', $stage);
-    mkdir($stage.'/storage/update/step', 0755, true);
+    if (!is_dir($stage.'/storage/update/step')) mkdir($stage.'/storage/update/step', 0755, true);
     file_put_contents($stage.'/storage/update/step/'.AVER.'.sql', $step);
     if ($apub !== 'public') {
         rename($site.'/public', $site.'/'.$apub);

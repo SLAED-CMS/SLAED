@@ -4,7 +4,7 @@
 # License: MIT
 # Website: slaed.net
 
-# The tree walk of the source gates; it skips scratch themes and probe modules, because another process may build or remove them meanwhile
+# The tree walk of the source gates, which skips scratch themes and probe modules, because another process may build or remove them meanwhile, and the shipped settings
 
 # A production copy keeps the PHP of old releases in uploads/, which is no source
 function isTreeSkipped(string $path): bool {
@@ -20,4 +20,20 @@ function getTreeFiles(string $dir): RecursiveIteratorIterator {
     $tree = new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS);
     $keep = static fn(SplFileInfo $item): bool => !isTreeSkipped($item->getPathname());
     return new RecursiveIteratorIterator(new RecursiveCallbackFilterIterator($tree, $keep));
+}
+
+# A delivered file of config/ as the index of git holds it: the stand and an installation write their own settings into the working copy, which is not the delivery
+function getShippedConfig(string $name): array {
+    $root = dirname(__DIR__, 2);
+    $proc = proc_open(['git', '-C', $root, 'show', ':config/'.$name.'.php'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    $code = (string)stream_get_contents($pipes[1]);
+    stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    if (proc_close($proc) !== 0) $code = (string)file_get_contents($root.'/config/'.$name.'.php');
+    $file = (string)tempnam(sys_get_temp_dir(), 'slaed_config_');
+    file_put_contents($file, $code);
+    $data = require $file;
+    unlink($file);
+    return $data;
 }

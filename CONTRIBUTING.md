@@ -373,6 +373,8 @@ Project configuration:
 - Composer dev tools: `composer.json`
 - Composer scripts: `composer test`, `composer test:fast` (parallel, without the group `release`), `composer test:release`, `composer analyse`, `composer quality`
 
+The suite `Unit` needs an installed site. [docs/TESTS.md](docs/TESTS.md), "A Site For The Tests", turns a fresh clone into one with a single script.
+
 ### Theme And Markup Gates
 
 A change under `public/templates/`, `core/`, `admin/`, `modules/`, `public/plugins/`, `tests/`, or to a `tools/ui-*` file, also has to pass the theme gates:

@@ -233,7 +233,7 @@ final class UpdateSetupTest extends TestCase
         $this->assertNotFalse($from, 'The installer lost getSetupItems()');
         if (!function_exists('getSetupItems')) eval(substr($code, $from, strpos($code, "\n}\n", $from) - $from + 3));
         preg_match_all('/(\d+) => \[/', substr($code, $at = (int)strpos($code, 'function getSetupMenu('), strpos($code, "\n}\n", $at) - $at), $ids);
-        $menus = (array)(require $root.'/config/layout.php')['layout']['menus'];
+        $menus = (array)getShippedConfig('layout')['layout']['menus'];
         $walk = static function (array $items) use (&$walk): array {
             $out = [];
             foreach ($items as $item) $out = array_merge($out, [[(int)$item['id'], (string)$item['href']]], $walk((array)$item['kids']));

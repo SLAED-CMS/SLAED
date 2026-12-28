@@ -2602,7 +2602,7 @@ use it, so a mode overrides `list`, `view`, `card`, `block`, `tree` and each res
 | `default`, `article` | none | the base set is the article |
 | `docs` | `fragments/node/docs/card.html` | table-of-contents row: title, category chip, one-line plain intro; the base view without author and views chips |
 | `faq` | `fragments/node/faq/card.html` | native `<details>` accordion: question in `<summary>`, intro answer and a read-more link; the base view without author and views chips |
-| `files` | none | the base card with the file mark, a direct download button, the size and the hits of the first `download`-mode resource; the base view shows resources above the text |
+| `files` | none | the base card with the file mark, a direct download button, the size and the hits of the first `download`-mode resource; the base view shows the downloads in its foot and every other resource above the text |
 | `media` | `fragments/node/media/card.html` | tile grid of the common list; tile with cover, play icon, title and the `year` field (or the date); the base view shows player and gallery, then fields, then text; related as tiles |
 | `support` | `partials/node/support/view.html` | the base card with the state chip, without cover and download count; view adds state and priority chips, the owner's close/reopen form and the staff card link |
 | `event` | `partials/node/event/view.html` | the leaf `sl-event-date` of the start: month, day in display figures, hour; chips of the period and the place, and the archive chip of a past event, in the base card and in the view |
@@ -2675,7 +2675,7 @@ back).
 | `partials/node/hints.html` | `getNodeHint()` in `core/user.php` | `hints` (`href`, `label`) |
 | `fragments/node/card.html` in a list | `setNodeList()` | NodeView (`list`) + view labels + material facts + `head` (the keys of `fragments/pane-cap.html`, in the view `cards` alone) + `cover`, `download` (first resource of a `download`- or `link`-mode role or `[]`), `ext`, `is_play` |
 | `fragments/node/card.html` as related card | `setNodeView()` | NodeView (`card` of a target) + view labels, `is_views = false`, `cover = ''`, `head` (icon, linked title, `level` 3) |
-| `partials/node/view.html` | `getNodeViewHtml()` | NodeView (`view`) + view labels + material facts + `head` and `rels_head` (the keys of `fragments/pane-cap.html`), `fields_html`, `assets_html`, `rels_html`, `poll_html`, `tree_html`, `ext` |
+| `partials/node/view.html` | `getNodeViewHtml()` | NodeView (`view`) + view labels + material facts + `head` and `rels_head` (the keys of `fragments/pane-cap.html`), `fields_html`, `assets_html`, `files_html` (the `download`-mode resources), `rels_html`, `poll_html`, `tree_html`, `ext` |
 | resource fragment of a role | `getNodeAssetView()` | `items` (resource items + `is_video`, `is_audio`), `role_title`, `poster` (first `poster` href), `token`, `report_label`, `download_label`, `visit_label`, `hits_label` |
 | `fragments/node/tree.html` | `getNodeTreeData()` | `title`, `trail` (`href`, `title`), `items` (`href`, `title`, `is_current`, `kids`, `is_more`), `first`, `is_before`, `is_after`, `prev_href`, `prev_title`, `next_href`, `next_title`, `toc_label`, `prev_label`, `next_label` |
 | `fragments/node/block.html` | `blocks/node.php` | NodeView (`card` of a full material); the items go into the shared `fragments/list.html` |

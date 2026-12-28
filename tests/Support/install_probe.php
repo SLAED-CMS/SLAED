@@ -486,7 +486,7 @@ function getInstallRefuse(PDO $pdo, array $ans): array {
     $sql = $isite.'/setup/sql/insert.sql';
     $text = (string)file_get_contents($sql);
     file_put_contents($sql, $text."\nINSERT INTO `{prefix}_missing` (`id`) VALUES (1);\n");
-    unlink($isite.'/config/update.php');
+    if (is_file($isite.'/config/update.php')) unlink($isite.'/config/update.php');
     getInstallStep(2, 'next', ['xprefix' => 'bad'] + $ans[2]);
     getInstallStep(3, 'next', $ans[3]);
     $run = getInstallStep(4, 'next', $ans[4]);
@@ -739,9 +739,18 @@ function setInstallOld(string $site, string $rev, string $base = ''): int {
     return $num;
 }
 
-# Load a dump of a real site into the disposable database with the command line client of the configured server; the answer is the exit code and the error output
+# Load an old site: a fixture through the connection, the dump of a real site with the command line client beside the server; the answer is the exit code and the error
 function addInstallDump(string $base, string $dump): array {
     $dbc = getInstallCred();
+    if (filesize($dump) < 1048576) {
+        try {
+            $run = getInstallPdo($base)->query((string)file_get_contents($dump));
+            while ($run->nextRowset());
+            return [0, ''];
+        } catch (PDOException $err) {
+            return [1, $err->getMessage()];
+        }
+    }
     $dir = rtrim(str_replace('\\', '/', (string)getInstallPdo()->query('SELECT @@basedir')->fetchColumn()), '/').'/bin/';
     $bin = '';
     foreach (['mariadb.exe', 'mysql.exe', 'mariadb', 'mysql'] as $one) if ($bin === '' && is_file($dir.$one)) $bin = $dir.$one;

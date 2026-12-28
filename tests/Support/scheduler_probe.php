@@ -153,15 +153,20 @@ function getProbeSlot(): array {
     return $out;
 }
 
+# Shut the state of the probed job against a write: Windows refuses to replace a read-only file, Linux a file of a read-only folder
+function setProbeShut(bool $shut): void {
+    chmod(LOGS_DIR.'/scheduler/'.PROBEJOB.'.json', $shut ? 0444 : 0666);
+    chmod(LOGS_DIR.'/scheduler', $shut ? 0555 : 0777);
+}
+
 # A read-only state file still reads as due while every write fails, as on a full disk, and the run must say so instead of reporting success
 function getProbeUnwritable(): array {
     setProbeState(PROBEJOB, ['running' => 0, 'started_at' => 0, 'last_status' => 'idle', 'last_run' => 1700000000, 'next_run' => 0, 'next_schedule' => '', 'next_last_run' => 0]);
-    $file = LOGS_DIR.'/scheduler/'.PROBEJOB.'.json';
     $out = ['due' => checkSchedulerDue(PROBEJOB)];
-    chmod($file, 0444);
-    $out['writable'] = is_writable($file);
+    setProbeShut(true);
+    $out['writable'] = is_writable(LOGS_DIR.'/scheduler/'.PROBEJOB.'.json');
     $res = addSchedulerRun(PROBEJOB, 'cron');
-    chmod($file, 0666);
+    setProbeShut(false);
     $out['status'] = $res['status'];
     $out['message'] = (string)($res['message'] ?? '');
     $out['state'] = getProbeState(PROBEJOB);
@@ -223,15 +228,14 @@ function getProbeUnlock(): array {
     $out['after'] = getProbeState(PROBEJOB);
     $out['lockfile'] = is_file(getSchedulerLockPath(PROBEJOB));
     setProbeState(PROBEJOB, ['running' => 1, 'started_at' => time(), 'last_status' => 'running']);
-    $file = LOGS_DIR.'/scheduler/'.PROBEJOB.'.json';
-    chmod($file, 0444);
+    setProbeShut(true);
     $lock = getSchedulerLockHandle(PROBEJOB);
     $out['readonly'] = [
         'granted' => $lock !== false,
         'repaired' => updateSchedulerCrash(PROBEJOB, getSchedulerState(PROBEJOB)) !== null,
     ];
     if ($lock !== false) deleteSchedulerHandle($lock);
-    chmod($file, 0666);
+    setProbeShut(false);
     $out['readonly']['state'] = getProbeState(PROBEJOB);
     return $out;
 }

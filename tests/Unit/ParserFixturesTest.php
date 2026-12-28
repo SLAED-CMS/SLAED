@@ -536,7 +536,7 @@ namespace Tests\Unit {
                     $this->assertStringNotContainsString('<b>', $html, "mode $mode: the code is not escaped");
                     $this->assertStringNotContainsString('&amp;lt;', $html, "mode $mode: the code is escaped twice");
                     $html = (new \Parser())->filterDoc("```\nplain\n```", true, '');
-                    $this->assertStringContainsString('<span>Code</span>', $html, "mode $mode: a block without a language is not named as code");
+                    $this->assertStringContainsString('<span>'._CODE.'</span>', $html, "mode $mode: a block without a language is not named as code");
                     $this->assertStringNotContainsString('?php', $html, "mode $mode: the highlighter prefix shows");
                     $html = (new \Parser())->filterDoc("text\n\n    indented();\n", true, '');
                     $this->assertStringContainsString('data-sl-code', $html, "mode $mode: an indented block is no code block");

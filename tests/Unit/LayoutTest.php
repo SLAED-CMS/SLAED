@@ -153,22 +153,6 @@ final class LayoutTest extends TestCase
         $this->assertSame(0, $this->getReader(['v' => 0, 'home' => 1])->getHomeKey());
     }
 
-    # The delivered config/layout.php as the index of git holds it: a publication of the stand not yet staged is not the delivery
-    private static function getShippedFile(): array
-    {
-        $proc = proc_open(['git', '-C', BASE_DIR, 'show', ':config/layout.php'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
-        $code = (string)stream_get_contents($pipes[1]);
-        stream_get_contents($pipes[2]);
-        fclose($pipes[1]);
-        fclose($pipes[2]);
-        if (proc_close($proc) !== 0) $code = (string)file_get_contents(BASE_DIR.'/config/layout.php');
-        $file = (string)tempnam(sys_get_temp_dir(), 'slaed_layout_');
-        file_put_contents($file, $code);
-        $data = require $file;
-        unlink($file);
-        return $data;
-    }
-
     # Every menu item of a list with the items under it, at any depth
     private static function getMenuItems(array $list): array
     {
@@ -181,7 +165,7 @@ final class LayoutTest extends TestCase
     #[Test]
     public function theShippedLayoutIsInTheOneShape(): void
     {
-        $file = self::getShippedFile();
+        $file = getShippedConfig('layout');
         $this->assertSame(['layout'], array_keys($file));
         $data = $file['layout'];
         $this->assertSame($data, Layout::getLayoutData($data), 'The delivered file is not in the one shape');
@@ -204,7 +188,7 @@ final class LayoutTest extends TestCase
     #[Test]
     public function theShippedChromeCarriesEveryPart(): void
     {
-        $data = self::getShippedFile()['layout'];
+        $data = getShippedConfig('layout')['layout'];
         $places = (new Layout([], 'aurora', false, false))->getThemePlaces();
         $this->assertSame(array_keys($places['menus']), array_keys($data['menus']));
         foreach ($data['menus'] as $list) {
@@ -233,7 +217,7 @@ final class LayoutTest extends TestCase
             if (is_array($val)) return array_map($norm, $val);
             return is_bool($val) ? (string)(int)$val : (string)$val;
         };
-        $file = self::getShippedFile();
+        $file = getShippedConfig('layout');
         $read = $this->getReader($norm($file['layout']));
         $data = $read->getData();
         $this->assertSame([Layout::VERSION, $file['layout']['shipped'], 1, 2], [$data['v'], $data['shipped'], $data['home'], $data['notfound']]);

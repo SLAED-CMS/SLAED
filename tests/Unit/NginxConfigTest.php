@@ -161,7 +161,7 @@ final class NginxConfigTest extends TestCase
         $this->assertSame(array_values($apache), $nginx, 'The two servers compress different types');
     }
 
-    # Where an nginx binary is at hand, in SLAED_NGINX or on the PATH, the block passes nginx -t inside a minimal http context
+    # Where an nginx binary is at hand, in SLAED_NGINX or on the PATH, the block passes nginx -t inside a minimal http context, whose port and paths need no root
     #[Test]
     public function theServerBlockPassesTheSyntaxCheck(): void
     {
@@ -173,9 +173,11 @@ final class NginxConfigTest extends TestCase
         $work = str_replace('\\', '/', sys_get_temp_dir()).'/slaed_nginx_check';
         foreach (['', '/logs', '/temp'] as $one) if (!is_dir($work.$one)) mkdir($work.$one, 0777, true);
         file_put_contents($work.'/fastcgi_params', '');
-        $block = str_replace('include fastcgi_params;', 'include "'.$work.'/fastcgi_params";', $this->getConfig());
+        $block = str_replace(['listen 80;', 'include fastcgi_params;'], ['listen 18080;', 'include "'.$work.'/fastcgi_params";'], $this->getConfig());
         if ($win) $block = str_replace('unix:/run/php/php8.4-fpm.sock', '127.0.0.1:9000', $block);
-        file_put_contents($work.'/test.conf', "events {}\nhttp {\n".$block."\n}\n");
+        $head = "error_log stderr;\npid \"".$work."/nginx.pid\";\nevents {}\nhttp {\naccess_log off;\n";
+        foreach (['client_body', 'proxy', 'fastcgi', 'uwsgi', 'scgi'] as $one) $head .= $one.'_temp_path "'.$work.'/temp/'.$one."\";\n";
+        file_put_contents($work.'/test.conf', $head.$block."\n}\n");
         $out = (string)shell_exec(escapeshellarg($bin).' -t -p '.escapeshellarg($work.'/').' -c '.escapeshellarg($work.'/test.conf').' 2>&1');
         $this->assertStringContainsString('test is successful', $out, $out);
     }

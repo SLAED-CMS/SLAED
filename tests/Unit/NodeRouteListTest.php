@@ -71,7 +71,7 @@ final class NodeRouteListTest extends NodeRouteCase
             $run['files']['buttons']], 'The file card does not offer the download of the one material that has it beside both reading buttons');
         $this->assertNotEmpty(preg_grep('/^1[.,]95 KB$/', $run['files']['chips']), 'The file card hides the size of its download');
         $this->assertContains('318', $run['files']['chips'], 'The file card hides the count of its downloads');
-        $this->assertSame(['bi-download', 'sl-entry-content'], $run['filesview'], 'The files view does not put its resources above the text');
+        $this->assertSame(['/files/asset/11', 'sl-entry-content', 'bi-download'], $run['filesview'], 'The files view does not put its text between the cover and the download');
         $this->assertSame([['Gallery only', 'Overview video'], ['/media/asset/16', '/media/asset/13'], 1],
             [$run['media']['titles'], $run['media']['images'], $run['grid']], 'The media tiles are not one grid, or the cover does not prefer the poster over the gallery');
         $this->assertContains('2026', $run['media']['chips'], 'The media tile hides the year of its field');
