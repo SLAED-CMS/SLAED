@@ -2151,9 +2151,7 @@ button.sl-but-mini:hover,
 /* The editor takes both tracks with its label above, from the first frame through its mount; the track floor is zero, since a bare 1fr overflowed at 768 */
 .sl-form-row:has([id$="_toast"]),
 .sl-form-row:has(.toastui-editor-defaultUI),
-.sl-form-row:has(.ck-editor),
 .sl-form-row:has(.cm-editor),
-.sl-form-row:has(.tox-tinymce),
 .sl-form-row:has(.sl-editor) {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--sl-space-3);
@@ -2168,9 +2166,7 @@ button.sl-but-mini:hover,
 /* An editor row stacks its caption over the editor, so the caption takes no offset */
 .sl-form-row:has([id$="_toast"]) > :first-child,
 .sl-form-row:has(.toastui-editor-defaultUI) > :first-child,
-.sl-form-row:has(.ck-editor) > :first-child,
 .sl-form-row:has(.cm-editor) > :first-child,
-.sl-form-row:has(.tox-tinymce) > :first-child,
 .sl-form-row:has(.sl-editor) > :first-child {
   padding-top: 0;
 }

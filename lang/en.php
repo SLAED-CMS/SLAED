@@ -213,6 +213,7 @@ define('_EMODEUPLOADINFO','The files are uploaded to the server. Mark the ones t
 define('_EMOVEWIN','Move window');
 define('_ENOEMBED','This field cannot hold an embedded image — insert it by its address instead.');
 define('_ENOFILE','No file');
+define('_ENOVISUAL','This text opens in the Markdown mode only. It holds code the visual mode cannot read.');
 define('_ETABS','Tabs');
 define('_ETEXTLONG','The text is longer than this field can hold — %s at most.');
 define('_EUPLOAD','File Manager');

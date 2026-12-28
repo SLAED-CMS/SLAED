@@ -300,14 +300,15 @@ function getMasterKeyList(array $keys): string {
     return getMasterTable([['content' => _MASTER_KEYS], ['content' => _MASTER_PRINT, 'is_truncate' => true]], $rows);
 }
 
-# The tab of settings: the terms of silent sites and daily totals, and the threshold of the automatic pause
+# The tab of settings: the terms of silent sites and daily totals, the threshold of the automatic pause and the material that follows the releases
 function getMasterSettings(): string {
     global $afile, $conf, $tpl;
-    $field = static fn(string $name, string $label, int $val, int $max): array => ['label_for' => 'f-'.$name, 'label_html' => $label,
+    $field = static fn(string $name, string $label, int $val, int $max, int $min = 1, array $more = []): array => $more + ['label_for' => 'f-'.$name, 'label_html' => $label,
         'field_html' => $tpl->getHtmlFrag('input', ['itype' => 'number', 'name_attr' => $name, 'input_id' => 'f-'.$name, 'value_attr' => (string)$val, 'is_required' => true,
-        'input_attr' => 'min="1" max="'.$max.'"'])];
+        'input_attr' => 'min="'.$min.'" max="'.$max.'"', 'describedby' => $more['hint_id'] ?? ''])];
     $rows = [$field('silent', _MASTER_KEEPSITE, intval($conf['master']['silent'] ?? 180), 3650), $field('keep', _MASTER_KEEPSTAT, intval($conf['master']['keep'] ?? 730), 3650),
-        $field('limit', _MASTER_LIMIT, intval($conf['master']['limit'] ?? 5), 100)];
+        $field('limit', _MASTER_LIMIT, intval($conf['master']['limit'] ?? 5), 100),
+        $field('node', _MASTER_NODE, intval($conf['master']['node'] ?? 0), 2147483647, 0, ['hint_html' => _MASTER_NODEDESC, 'hint_id' => getFieldIds('f-node')['hint']])];
     $form = $tpl->getHtmlPart('form', [
         'action_url' => $afile.'.php?name=master&op=save',
         'hidden' => [['nameattr' => 'token', 'valueattr' => getSiteToken('master')]],
@@ -337,16 +338,18 @@ function setMasterJobs(): bool {
 function save(): void {
     global $afile;
     $warn = !checkAdminPost('master');
-    $note = $warn ? '' : checkNumPost(['silent' => [_MASTER_KEEPSITE, 1, 3650], 'keep' => [_MASTER_KEEPSTAT, 1, 3650], 'limit' => [_MASTER_LIMIT, 1, 100]]);
+    $note = $warn ? '' : checkNumPost(['silent' => [_MASTER_KEEPSITE, 1, 3650], 'keep' => [_MASTER_KEEPSTAT, 1, 3650], 'limit' => [_MASTER_LIMIT, 1, 100],
+        'node' => [_MASTER_NODE, 0, 2147483647]]);
     if ($note !== '') setRedirect($afile.'.php?name=master&tab=5', false, 302, $note, true);
     if (!$warn) {
         $data = ['silent' => getVar('post', 'silent', 'num', 180), 'keep' => getVar('post', 'keep', 'num', 730),
-            'limit' => getVar('post', 'limit', 'num', 5)];
+            'limit' => getVar('post', 'limit', 'num', 5), 'node' => getVar('post', 'node', 'num', 0)];
         $warn = !setConfigFile('master.php', $data) || !setMasterJobs();
         if ($warn) {
             setRedirect($afile.'.php?name=master&tab=5', false, 302, getConfigJournal() ? _CONFIG_PENDING : _ERROR_UP, true);
             return;
         }
+        setMasterDone('&tab=5', $data['node']);
     }
     setRedirect($afile.'.php?name=master&tab=5', false, 302, $warn ? _TOKENMISS : _SUCCSAVE, $warn);
 }
@@ -363,8 +366,16 @@ function accept(): void {
     setRedirect($afile.'.php?name=master', false, 302, ($why === '') ? sprintf(_MASTER_DONE, $ver) : sprintf(_MASTER_REFUSED, getMasterReason($why)), $why !== '');
 }
 
-function state(): void {
+# Answer a saved change once the material of the release has followed it; a material that could not is a warning, while admin.log records the change as done
+function setMasterDone(string $tab, int $id): never {
     global $afile;
+    $done = updateMasterNode($id);
+    setFlash($done ? _SUCCSAVE : _SUCCSAVE.' '.sprintf(_MASTER_NODEERR, $id), !$done);
+    setRedirect($afile.'.php?name=master'.$tab);
+}
+
+function state(): void {
+    global $afile, $conf;
     $ver = getVar('post', 'ver', 'text', '');
     $state = getVar('post', 'state', 'text', '');
     if (!checkAdminPost('master')) {
@@ -372,8 +383,8 @@ function state(): void {
         return;
     }
     setAdminLog(['ver' => $ver, 'state' => $state]);
-    $done = setMasterState($ver, $state);
-    setRedirect($afile.'.php?name=master', false, 302, $done ? _SUCCSAVE : _ERROR, !$done);
+    if (!setMasterState($ver, $state)) setRedirect($afile.'.php?name=master', false, 302, _ERROR, true);
+    setMasterDone('', intval($conf['master']['node'] ?? 0));
 }
 
 function share(): void {

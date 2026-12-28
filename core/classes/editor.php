@@ -106,7 +106,7 @@ class Editor {
         return $driver instanceof ContentDriver ? $driver->getAssets($profile).self::getThemeSkin($key).$driver->getWidget($id, $name, $value, $profile, $data) : '';
     }
 
-    # Settle the accessible name once for every driver; the text stays beside the reference, as TinyMCE edits in a second document where an IDREF resolves to nothing
+    # Settle the accessible name once for every driver; the text stays beside the reference, as an engine may edit in a second document where an IDREF resolves to nothing
     private static function getNameData(array $data): array {
         $data['labelledby'] = (string)($data['labelledby'] ?? '');
         $data['label'] = (string)($data['label'] ?? '');

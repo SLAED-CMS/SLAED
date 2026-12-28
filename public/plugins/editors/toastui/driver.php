@@ -38,7 +38,7 @@ class EditorToastUi implements ContentDriver {
     public function getWidget(string $id, string $name, string $value, string $profile, array $data = []): string {
         global $tpl;
         $jid = json_encode($id);
-        $jval = json_encode($value);
+        $jval = json_encode($value, JSON_HEX_TAG);
         $jph = json_encode((string)($data['placeholder'] ?? ''));
         $mode = '"markdown"';
         $rows = (int)($data['rows'] ?? (($profile === 'full') ? 20 : 10));
@@ -79,6 +79,7 @@ class EditorToastUi implements ContentDriver {
             'nofiles' => _NO_INFO,
             'uploaded' => _FILE_RENAMED,
             'nofile' => _ENOFILE,
+            'novisual' => _ENOVISUAL,
         ];
         $jopt = json_encode($opt, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $js = 'var ta=el;var root=window.toastui&&window.toastui.Editor;';

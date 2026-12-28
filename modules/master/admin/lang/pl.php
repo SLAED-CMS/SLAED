@@ -53,6 +53,9 @@ define('_MASTER_KEYERR','Oświadczenie o kluczach w inbox/keys/ nie przeszło we
 define('_MASTER_KEEPSITE','Przechowuj milczące strony, dni');
 define('_MASTER_KEEPSTAT','Przechowuj dzienne sumy, dni');
 define('_MASTER_LIMIT','Próg automatycznej pauzy (udział nieudanych instalacji w procentach)');
+define('_MASTER_NODE','Materiał o wydaniu');
+define('_MASTER_NODEDESC','Numer materiału w katalogu plików. Stabilne wydanie samo wpisuje do niego wersję, rozmiar i link do archiwum, a szkic publikuje. Wartość 0 wyłącza tę funkcję.');
+define('_MASTER_NODEERR','Materiał nr %d nie został zaktualizowany. Powód zapisano w dzienniku błędów statycznych.');
 define('_MASTER_JOBS','Zapisanie jednorazowo dodaje do harmonogramu zadania masterclean (dzienne sumy i czyszczenie) oraz masterwatch (automatyczna pauza, co godzinę).');
 define('_MASTER_RELEASE','Wydanie');
 define('_MASTER','Master');

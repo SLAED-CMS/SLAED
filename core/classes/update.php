@@ -778,12 +778,20 @@ final class Update {
         return $data;
     }
 
-    # The shipped files of a list that differ on disk below $root, each marked changed or missing; files of the site are theirs to change and never count
-    public static function getChangedList(array $files, string $root): array {
+    # The path of a shipped file on this site: the folder of the entries keeps the name the host gave it, such as public_html, and the panel entry the name of $afile
+    private static function getSitePath(string $path, string $afile, string $root): string {
+        if (!str_starts_with($path, 'public/')) return $path;
+        if ($path === 'public/admin.php' && preg_match('#^[A-Za-z0-9_-]{1,50}$#D', $afile) === 1) $path = 'public/'.$afile.'.php';
+        return ((dirname(PUBLIC_DIR) === $root) ? basename(PUBLIC_DIR) : 'public').substr($path, 6);
+    }
+
+    # The shipped files of a list that differ on disk below $root, by their path on the site, changed or missing; files of the site are theirs to change and never count
+    public static function getChangedList(array $files, string $root, string $afile = 'admin'): array {
         $out = [];
         foreach ($files as $path => $one) {
             $path = (string)$path;
             if (!empty($one['site']) || self::isSiteFile($path)) continue;
+            $path = self::getSitePath($path, $afile, $root);
             $full = $root.'/'.$path;
             if (!is_file($full)) $out[$path] = 'missing';
             elseif (filesize($full) !== $one['size'] || !hash_equals($one['sha256'], (string)hash_file('sha256', $full))) $out[$path] = 'changed';
@@ -795,21 +803,20 @@ final class Update {
     public static function addAudit(string $root = BASE_DIR, string $afile = 'admin'): array {
         $list = self::getFileList(UPDATE_DIR.'/files.json');
         $files = (array)($list['files'] ?? []);
-        if (!is_file($root.'/public/setup.php')) unset($files['public/setup.php']);
+        if (!is_file($root.'/'.self::getSitePath('public/setup.php', $afile, $root))) unset($files['public/setup.php']);
         if (!is_file($root.'/setup/index.php')) $files = array_filter($files, static fn(string $path): bool => !str_starts_with($path, 'setup/'), ARRAY_FILTER_USE_KEY);
-        if ($afile !== 'admin' && preg_match('#^[A-Za-z0-9_-]{1,50}$#D', $afile) === 1 && isset($files['public/admin.php'])) {
-            $files['public/'.$afile.'.php'] = $files['public/admin.php'];
-            unset($files['public/admin.php']);
-        }
+        $own = [];
+        foreach (array_keys($files) as $path) $own[self::getSitePath((string)$path, $afile, $root)] = true;
         $out = ['time' => time(), 'error' => ($list === null) ? 'nolist' : '', 'changed' => [], 'missing' => [], 'extra' => []];
-        foreach (self::getChangedList($files, $root) as $path => $how) $out[$how][] = (string)$path;
+        foreach (self::getChangedList($files, $root, $afile) as $path => $how) $out[$how][] = (string)$path;
         foreach (($list !== null) ? self::AUDIT : [] as $top) {
+            $top = rtrim(self::getSitePath($top.'/', $afile, $root), '/');
             if (!is_dir($root.'/'.$top) || !is_readable($root.'/'.$top)) continue;
             $walk = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/'.$top, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::LEAVES_ONLY,
                 RecursiveIteratorIterator::CATCH_GET_CHILD);
             foreach ($walk as $item) {
                 $path = $top.'/'.str_replace('\\', '/', substr($item->getPathname(), strlen($root.'/'.$top) + 1));
-                if ($item->isFile() && preg_match('#\.(php\d?|phtml|phar)$#iD', $path) === 1 && !isset($files[$path])) $out['extra'][] = $path;
+                if ($item->isFile() && preg_match('#\.(php\d?|phtml|phar)$#iD', $path) === 1 && !isset($own[$path])) $out['extra'][] = $path;
             }
         }
         sort($out['extra']);
@@ -824,15 +831,13 @@ final class Update {
         $out = ['moves' => [], 'dirs' => [], 'swaps' => [], 'adds' => [], 'drops' => [], 'changed' => [], 'bsize' => 0, 'nsize' => 0, 'deny' => []];
         $news = self::getFileList($stage.'/storage/update/files.json');
         $olds = self::getFileList(UPDATE_DIR.'/files.json');
-        $entry = (preg_match('#^[A-Za-z0-9_-]{1,50}$#D', $afile) === 1) ? 'public/'.$afile.'.php' : 'public/admin.php';
-        $map = static fn(string $path): string => ($path === 'public/admin.php') ? $entry : $path;
         $tail = [];
         $dirs = [];
         $kept = is_file($root.'/setup/index.php');
         $walk = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($stage, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::LEAVES_ONLY);
         foreach ($news === null ? [] : $walk as $item) {
             $path = str_replace('\\', '/', substr($item->getPathname(), strlen($stage) + 1));
-            $dest = $map($path);
+            $dest = self::getSitePath($path, $afile, $root);
             $full = $root.'/'.$dest;
             $has = is_file($full);
             if ((self::isSiteFile($path) && $has) || ($path === 'public/setup.php' && !$has) || (str_starts_with($path, 'setup/') && !$kept)) continue;
@@ -852,7 +857,7 @@ final class Update {
             else $out['moves'][] = $one;
         }
         foreach ($olds['files'] ?? [] as $path => $one) {
-            $dest = $map((string)$path);
+            $dest = self::getSitePath((string)$path, $afile, $root);
             if (isset($news['files'][$path]) || self::isSiteFile((string)$path) || $path === 'core/rescue.php' || !is_file($root.'/'.$dest)) continue;
             $out['drops'][] = $dest;
             if (!self::isSwapFile((string)$path) && hash_file('sha256', $root.'/'.$dest) !== $one['sha256']) $out['changed'][] = $dest;

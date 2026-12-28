@@ -53,6 +53,9 @@ define('_MASTER_KEYERR','Une déclaration de clés dans inbox/keys/ échoue à l
 define('_MASTER_KEEPSITE','Conserver les sites silencieux, jours');
 define('_MASTER_KEEPSTAT','Conserver les totaux journaliers, jours');
 define('_MASTER_LIMIT','Seuil de la pause automatique (part des installations échouées en pour cent)');
+define('_MASTER_NODE','Publication de la version');
+define('_MASTER_NODEDESC','Le numéro d\'une publication du répertoire de fichiers. Une version stable y inscrit son numéro, sa taille et le lien vers l\'archive, et publie un brouillon. La valeur 0 désactive cela.');
+define('_MASTER_NODEERR','La publication № %d n\'a pas été mise à jour. La raison figure dans le journal des erreurs statiques.');
 define('_MASTER_JOBS','L\'enregistrement ajoute une fois au planificateur les tâches masterclean (totaux journaliers et nettoyage) et masterwatch (pause automatique, toutes les heures).');
 define('_MASTER_RELEASE','Version');
 define('_MASTER','Master');

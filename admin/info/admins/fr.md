@@ -50,20 +50,18 @@ Le formulaire d'ajout et de modification du profil est divisé en blocs logiques
 
 ### Éditeur de contenu : lequel choisir
 
-Chaque administrateur choisit son éditeur individuellement dans le champ **« Éditeur »**. Cinq éditeurs de contenu sont disponibles. Dans la liste du champ, ils portent leur nom complet : « Plain Plus », « TOAST UI Markdown 3 », « CodeMirror 6 », « TinyMCE 8 Community » et « CKEditor 5 ».
+Chaque administrateur choisit son éditeur individuellement dans le champ **« Éditeur »**. Trois éditeurs de contenu sont disponibles. Dans la liste du champ, ils portent leur nom complet : « Plain Plus », « TOAST UI Markdown 3 » et « CodeMirror 6 ».
 
 | Éditeur | Ce que c'est | Pour qui |
 |---|---|---|
 | **Plain Plus** | Un simple champ de texte sans surcouche ; le balisage passe par Markdown et les balises spéciales. | Pour ceux qui écrivent vite ou insèrent le balisage à la main. |
-| **TOAST UI** | Un éditeur Markdown à deux modes — **Markdown** (source) et **HTML WYSIWYG** (visuel) ; les deux modes enregistrent du Markdown. | Le choix universel : en visuel comme en source. |
+| **TOAST UI** | Un éditeur Markdown à deux modes — **Markdown** (source) et **Visuel** ; les deux modes enregistrent du Markdown. | Le choix universel : en visuel comme en source. |
 | **CodeMirror** | Un éditeur de texte source avec coloration du Markdown, recherche et repliement ; il stocke du Markdown, comme TOAST UI. | Pour ceux qui écrivent le Markdown à la main et veulent voir le balisage. |
-| **TinyMCE** | Un éditeur visuel WYSIWYG, il stocke du HTML prêt. | Pour ceux qui sont habitués à l'édition « à la Word ». |
-| **CKEditor** | Un éditeur visuel WYSIWYG, il stocke du HTML prêt. | Une alternative à TinyMCE. |
 
 > [!NOTE]
-> Plain Plus, TOAST UI et CodeMirror enregistrent le texte tel qu'il a été saisi. Le site transforme le balisage Markdown et les balises spéciales en mise en forme quand il affiche la page. Les signes `<` et `>` d'un tel texte s'affichent comme des signes ordinaires, et non comme du HTML. TinyMCE et CKEditor enregistrent du HTML prêt. La description complète des formats de stockage et de traitement se trouve dans l'aide de la section « Configuration », partie « Éditeurs de contenu ».
+> Les trois éditeurs enregistrent le texte tel qu'il a été saisi. Le site transforme le balisage Markdown et les balises spéciales en mise en forme quand il affiche la page. Les signes `<` et `>` d'un tel texte s'affichent comme des signes ordinaires, et non comme du HTML. La description complète des formats de stockage et de traitement se trouve dans l'aide de la section « Configuration », partie « Éditeurs de contenu ».
 
-**HTML brut dans Plain Plus, TOAST UI et CodeMirror.** Dans ces modes, un HTML quelconque s'insère avec la balise spéciale appariée **usehtml**. La balise ouvrante `[usehtml]` se place devant le fragment, la même balise fermante (avec une barre oblique devant le mot) après lui. Dans TOAST UI, cette balise s'insère avec le bouton « HTML » de la barre d'outils. À côté, le bouton « PHP » insère la balise appariée **usephp** : l'exécution de code PHP à l'affichage. Les deux balises ne sont disponibles que pour l'administrateur avec un accès complet. Chez les autres, elles sont supprimées à l'enregistrement, et les boutons n'apparaissent pas dans la barre d'outils.
+**HTML brut.** Un HTML quelconque s'insère avec la balise spéciale appariée **usehtml**. La balise ouvrante `[usehtml]` se place devant le fragment, la même balise fermante (avec une barre oblique devant le mot) après lui. Dans TOAST UI, cette balise s'insère avec le bouton « HTML » de la barre d'outils. À côté, le bouton « PHP » insère la balise appariée **usephp** : l'exécution de code PHP à l'affichage. Les deux balises ne sont disponibles que pour l'administrateur avec un accès complet. Chez les autres, elles sont supprimées à l'enregistrement, et les boutons n'apparaissent pas dans la barre d'outils.
 
 **Balisage disponible dans le contenu.** L'ensemble est le même pour tous les éditeurs, car c'est un analyseur unique qui le traite à l'affichage : Markdown (CommonMark avec les extensions GFM) et les balises spéciales de SLAED. Les émojis sont des caractères ordinaires du texte.
 

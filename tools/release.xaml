@@ -1,0 +1,495 @@
+<!-- Author: Eduard Laas -->
+<!-- 2005 - 2027 SLAED -->
+<!-- License: MIT -->
+<!-- Website: slaed.net -->
+<!-- Look and texts of the release window; tools/release.ps1 holds what it does and stays pure ASCII, so every Russian word lives here -->
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib"
+        Title="Выпуск SLAED CMS" SizeToContent="WidthAndHeight" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="14"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" Background="{DynamicResource Back}" Foreground="{DynamicResource Text}">
+    <Window.TaskbarItemInfo>
+        <TaskbarItemInfo x:Name="Bar"/>
+    </Window.TaskbarItemInfo>
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary x:Key="Light">
+                <SolidColorBrush x:Key="Back" Color="#f3f4f6"/>
+                <SolidColorBrush x:Key="Card" Color="#ffffff"/>
+                <SolidColorBrush x:Key="Field" Color="#ffffff"/>
+                <SolidColorBrush x:Key="Line" Color="#e8ebee"/>
+                <SolidColorBrush x:Key="Edge" Color="#cad2da"/>
+                <SolidColorBrush x:Key="Text" Color="#111827"/>
+                <SolidColorBrush x:Key="Muted" Color="#636976"/>
+                <SolidColorBrush x:Key="Main" Color="#0877b1"/>
+                <SolidColorBrush x:Key="Over" Color="#1c6e9e"/>
+                <SolidColorBrush x:Key="Onto" Color="#ffffff"/>
+                <SolidColorBrush x:Key="Veil" Color="#80111827"/>
+                <SolidColorBrush x:Key="Good" Color="#268637"/>
+                <SolidColorBrush x:Key="Bad" Color="#ad2a2a"/>
+                <SolidColorBrush x:Key="Warn" Color="#b23b0b"/>
+            </ResourceDictionary>
+            <ResourceDictionary x:Key="Dark">
+                <SolidColorBrush x:Key="Back" Color="#111827"/>
+                <SolidColorBrush x:Key="Card" Color="#1a2130"/>
+                <SolidColorBrush x:Key="Field" Color="#111827"/>
+                <SolidColorBrush x:Key="Line" Color="#2a3444"/>
+                <SolidColorBrush x:Key="Edge" Color="#3b4757"/>
+                <SolidColorBrush x:Key="Text" Color="#e5e7eb"/>
+                <SolidColorBrush x:Key="Muted" Color="#9aa4b2"/>
+                <SolidColorBrush x:Key="Main" Color="#38a9de"/>
+                <SolidColorBrush x:Key="Over" Color="#5cbcea"/>
+                <SolidColorBrush x:Key="Onto" Color="#0b1220"/>
+                <SolidColorBrush x:Key="Veil" Color="#a6050a14"/>
+                <SolidColorBrush x:Key="Good" Color="#46c95d"/>
+                <SolidColorBrush x:Key="Bad" Color="#ff8b8b"/>
+                <SolidColorBrush x:Key="Warn" Color="#ffb057"/>
+            </ResourceDictionary>
+            <s:String x:Key="StLoad">Проверяется состояние выпуска.</s:String>
+            <s:String x:Key="StFail">Состояние выпуска узнать не удалось. Причина в журнале.</s:String>
+            <s:String x:Key="StDirty">В папке есть незакоммиченные правки. Сделайте коммит, и окно продолжит само.</s:String>
+            <s:String x:Key="StNet">GitHub не отвечает, поэтому неизвестно, свободен ли номер. Проверьте сеть и вернитесь в окно.</s:String>
+            <s:String x:Key="StNone">Выпуск ещё не собран. Начните с шага 1.</s:String>
+            <s:String x:Key="StOld">После сборки появились новые коммиты, поэтому начните с шага 1 заново.</s:String>
+            <s:String x:Key="StMade">Архив собран, но не подписан. Введите пароль и нажмите «Подписать».</s:String>
+            <s:String x:Key="StSign">Архив подписан, осталась репетиция. Нажмите «Провести репетицию».</s:String>
+            <s:String x:Key="StReady">Выпуск подготовлен, наружу ещё ничего не ушло. Дальше шаг 2.</s:String>
+            <s:String x:Key="StHalf">Публикация не закончена. Нажмите «Опубликовать» ещё раз.</s:String>
+            <s:String x:Key="StFresh">Выпуск отправлен. Остался шаг 3 на slaed.net.</s:String>
+            <s:String x:Key="StSent">Выпуск опубликован. Подпись действует до {0}.</s:String>
+            <s:String x:Key="StRenew">Подпись действует только до {0}. Введите пароль и нажмите «Продлить подпись».</s:String>
+            <s:String x:Key="StAway">Выпуск опубликован с другой машины. Подпись продлевают там, где лежит его сборка.</s:String>
+            <s:String x:Key="StRun">Идёт работа. Окно можно свернуть, но закрыть пока нельзя.</s:String>
+            <s:String x:Key="StStop">Работа остановилась. Причина стоит у красной строки, подробности в журнале.</s:String>
+            <s:String x:Key="Commit">Коммит {0} · {1} · {2}</s:String>
+            <s:String x:Key="GoMake">Подготовить выпуск</s:String>
+            <s:String x:Key="GoSign">Подписать</s:String>
+            <s:String x:Key="GoTest">Провести репетицию</s:String>
+            <s:String x:Key="GoSend">Опубликовать</s:String>
+            <s:String x:Key="GoRenew">Продлить подпись</s:String>
+            <s:String x:Key="AskFirst">Полный архив весит {0} МБ. Это первый выпуск, поэтому сравнить размер не с чем. Продолжить?</s:String>
+            <s:String x:Key="AskGrow">Полный архив вырос с {0} до {1} МБ. Продолжить, если так и задумано?</s:String>
+            <s:String x:Key="AskSend">Опубликовать {0}? Выпуск сразу появится на GitHub, и его номер будет занят навсегда.</s:String>
+            <s:String x:Key="YesSize">Продолжить</s:String>
+            <s:String x:Key="FileNone">Выберите файл основного ключа.</s:String>
+            <s:String x:Key="FileMiss">Файла нет. Подключите флешку с ключом или выберите файл.</s:String>
+            <s:String x:Key="FileGood">Файл на месте.</s:String>
+            <s:String x:Key="FilePick">Файл основного ключа</s:String>
+            <s:String x:Key="FileKind">Файлы ключей</s:String>
+            <s:String x:Key="KeyWait">Тот ли это ключ и подходит ли пароль</s:String>
+            <s:String x:Key="MakeWait">Тег и архивы из последнего коммита</s:String>
+            <s:String x:Key="SignWait">Сайты примут только подписанный выпуск</s:String>
+            <s:String x:Key="TestWait">Пробная установка на временный сайт</s:String>
+            <s:String x:Key="SendWait">Тег и страница на GitHub, файлы на slaed.net</s:String>
+            <s:String x:Key="Waits">Ждёт ответа</s:String>
+            <s:String x:Key="Runs">Идёт, {0}</s:String>
+            <s:String x:Key="Took">Готово за {0}</s:String>
+            <s:String x:Key="KeyGood">Ключ и пароль подошли</s:String>
+            <s:String x:Key="MakeGood">Собран, {0} МБ</s:String>
+            <s:String x:Key="SignGood">Действует до {0}</s:String>
+            <s:String x:Key="TestGood">Прошла</s:String>
+            <s:String x:Key="SendGood">Выпуск отправлен</s:String>
+            <s:String x:Key="HubGood">slaed.net готов принять выпуск.</s:String>
+            <s:String x:Key="HubOff">Мастер на slaed.net выключен, поэтому принять выпуск там некому. Включите его в панели сайта, в разделе «Модули».</s:String>
+            <s:String x:Key="HubNone">slaed.net не отвечает, публиковать пока нельзя.</s:String>
+            <s:String x:Key="HubConf">В tools/.env нет входа на slaed.net. Нужные строки описаны в docs/UPDATE.md.</s:String>
+            <s:String x:Key="ErFile">Файла ключа нет.</s:String>
+            <s:String x:Key="ErRole">Это ключ восстановления, а нужен основной.</s:String>
+            <s:String x:Key="ErPass">Пароль не подошёл.</s:String>
+            <s:String x:Key="ErKey">Файл ключа повреждён.</s:String>
+            <s:String x:Key="ErForce">Этот ключ сейчас не действует, ядро называет другой.</s:String>
+            <s:String x:Key="ErSodium">В консольном PHP не включено расширение sodium.</s:String>
+            <s:String x:Key="ErDirty">В папке есть незакоммиченные правки.</s:String>
+            <s:String x:Key="ErTaken">Этот номер уже опубликован. Поднимите номер в core/version.php.</s:String>
+            <s:String x:Key="ErLower">Номер в core/version.php не выше прошлого выпуска.</s:String>
+            <s:String x:Key="ErNet">GitHub не отвечает. Проверьте сеть.</s:String>
+            <s:String x:Key="ErBase">База данных не отвечает. Запустите MariaDB в OSPanel.</s:String>
+            <s:String x:Key="ErRed">Репетиция красная. Причина в журнале.</s:String>
+            <s:String x:Key="ErOff">Мастер на slaed.net выключен или сайт не отвечает.</s:String>
+            <s:String x:Key="ErSite">slaed.net не принял файлы. Причина в журнале.</s:String>
+            <s:String x:Key="ErConf">В tools/.env нет входа на slaed.net.</s:String>
+            <s:String x:Key="ErHub">GitHub не принял выпуск. Причина в журнале.</s:String>
+            <s:String x:Key="ErPrint">В README.md нет отпечатка ключа, который назван в ядре.</s:String>
+            <s:String x:Key="ErOther">Причина в журнале.</s:String>
+            <s:String x:Key="NoPhp">Не найден php.exe. Папка консольного PHP должна быть в PATH.</s:String>
+            <BooleanToVisibilityConverter x:Key="Show"/>
+            <Style x:Key="Head" TargetType="TextBlock">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Margin" Value="0,14,0,4"/>
+            </Style>
+            <Style x:Key="Lines" TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="LineHeight" Value="20"/>
+            </Style>
+            <Style x:Key="Item" TargetType="ContentControl">
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ContentControl">
+                            <DockPanel Margin="0,0,0,4">
+                                <TextBlock Text="•" Width="14" LineHeight="20" Foreground="{DynamicResource Main}"/>
+                                <TextBlock Style="{StaticResource Lines}" Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            </DockPanel>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Hint" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Margin" Value="0,4,0,12"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+                <Style.Triggers>
+                    <Trigger Property="Tag" Value="warn"><Setter Property="Foreground" Value="{DynamicResource Warn}"/></Trigger>
+                    <Trigger Property="Tag" Value="good"><Setter Property="Foreground" Value="{DynamicResource Good}"/></Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="Note" TargetType="TextBlock" BasedOn="{StaticResource Hint}">
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Margin" Value="0,8,0,0"/>
+                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+            </Style>
+            <Style TargetType="Label">
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+            </Style>
+            <Style x:Key="Pane" TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource Card}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="8"/>
+                <Setter Property="Padding" Value="20,16"/>
+            </Style>
+            <Style TargetType="HeaderedContentControl">
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="Margin" Value="0,0,0,12"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="HeaderedContentControl">
+                            <Border x:Name="Box" Style="{StaticResource Pane}">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,6">
+                                        <Border x:Name="Ring" Width="26" Height="26" Margin="0,0,12,0" BorderBrush="{DynamicResource Edge}" BorderThickness="1" CornerRadius="13">
+                                            <TextBlock x:Name="Num" Text="{TemplateBinding Uid}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Muted}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ContentPresenter ContentSource="Header" TextElement.FontSize="16" TextElement.FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                    <ContentPresenter Margin="38,0,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="Tag" Value="now">
+                                    <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Main}"/>
+                                    <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource Main}"/>
+                                    <Setter TargetName="Ring" Property="Background" Value="{DynamicResource Main}"/>
+                                    <Setter TargetName="Num" Property="Foreground" Value="{DynamicResource Onto}"/>
+                                </Trigger>
+                                <Trigger Property="Tag" Value="done">
+                                    <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource Good}"/>
+                                    <Setter TargetName="Num" Property="Foreground" Value="{DynamicResource Good}"/>
+                                    <Setter TargetName="Num" Property="FontFamily" Value="Segoe MDL2 Assets"/>
+                                    <Setter TargetName="Num" Property="Text" Value="&#xE73E;"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <ControlTemplate x:Key="Entry" TargetType="Control">
+                <Border x:Name="Box" Background="{DynamicResource Field}" BorderBrush="{DynamicResource Edge}" BorderThickness="1" CornerRadius="6">
+                    <ScrollViewer x:Name="PART_ContentHost" Margin="8,0" VerticalAlignment="Center"/>
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Main}"/></Trigger>
+                    <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value="0.55"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+            <Style TargetType="TextBox">
+                <Setter Property="Height" Value="34"/>
+                <Setter Property="Template" Value="{StaticResource Entry}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+                <Setter Property="CaretBrush" Value="{DynamicResource Text}"/>
+            </Style>
+            <Style TargetType="PasswordBox">
+                <Setter Property="Height" Value="34"/>
+                <Setter Property="Template" Value="{StaticResource Entry}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+                <Setter Property="CaretBrush" Value="{DynamicResource Text}"/>
+            </Style>
+            <Style TargetType="Button">
+                <Setter Property="Height" Value="34"/>
+                <Setter Property="Padding" Value="16,0"/>
+                <Setter Property="Background" Value="{DynamicResource Card}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Edge}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Box" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="6"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Main}"/></Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Main}"/></Trigger>
+                                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value="0.45"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Lead" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Background" Value="{DynamicResource Main}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Main}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Onto}"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource Over}"/></Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style TargetType="CheckBox">
+                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="CheckBox">
+                            <StackPanel Orientation="Horizontal" Background="Transparent">
+                                <Border x:Name="Box" Width="18" Height="18" Background="{DynamicResource Field}" BorderBrush="{DynamicResource Edge}" BorderThickness="1"
+                                        CornerRadius="4">
+                                    <TextBlock x:Name="Mark" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{DynamicResource Onto}" Visibility="Hidden"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Box" Property="Background" Value="{DynamicResource Main}"/>
+                                    <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Main}"/>
+                                    <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Main}"/></Trigger>
+                                <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.55"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style TargetType="ToggleButton">
+                <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <StackPanel Orientation="Horizontal" Background="Transparent">
+                                <TextBlock x:Name="Mark" Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="10" Width="18" VerticalAlignment="Center"/>
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True"><Setter TargetName="Mark" Property="Text" Value="&#xE70D;"/></Trigger>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource Main}"/></Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="Foreground" Value="{DynamicResource Main}"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Flag" TargetType="ToggleButton">
+                <Setter Property="Height" Value="34"/>
+                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Border x:Name="Box" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Edge}" BorderThickness="1" CornerRadius="6" Padding="12,0,16,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE897;" FontFamily="Segoe MDL2 Assets" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <ContentPresenter VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Main}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource Main}"/>
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Main}"/></Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Main}"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Mark" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="Width" Value="30"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Text" Value="&#xEA3A;"/>
+                <Setter Property="Foreground" Value="{DynamicResource Edge}"/>
+                <Style.Triggers>
+                    <Trigger Property="Tag" Value="run"><Setter Property="Text" Value="&#xE768;"/><Setter Property="Foreground" Value="{DynamicResource Main}"/></Trigger>
+                    <Trigger Property="Tag" Value="done"><Setter Property="Text" Value="&#xE930;"/><Setter Property="Foreground" Value="{DynamicResource Good}"/></Trigger>
+                    <Trigger Property="Tag" Value="fail"><Setter Property="Text" Value="&#xEA39;"/><Setter Property="Foreground" Value="{DynamicResource Bad}"/></Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="Said" TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+                <Style.Triggers>
+                    <Trigger Property="Tag" Value="run"><Setter Property="Foreground" Value="{DynamicResource Text}"/></Trigger>
+                    <Trigger Property="Tag" Value="done"><Setter Property="Foreground" Value="{DynamicResource Text}"/></Trigger>
+                    <Trigger Property="Tag" Value="fail"><Setter Property="Foreground" Value="{DynamicResource Bad}"/></Trigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid Margin="20,20,20,16">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="660"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,18">
+                        <Viewbox DockPanel.Dock="Left" Width="40" Height="53" Margin="2,2,18,0" VerticalAlignment="Top">
+                            <Path x:Name="Logo" Fill="{DynamicResource Main}"/>
+                        </Viewbox>
+                        <ToggleButton x:Name="Help" DockPanel.Dock="Right" Style="{StaticResource Flag}" Margin="16,0,0,0" VerticalAlignment="Top" Content="Справка"/>
+                        <StackPanel>
+                            <TextBlock x:Name="Ver" FontSize="22" FontWeight="SemiBold" Text="SLAED CMS"/>
+                            <TextBlock x:Name="Info" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                            <TextBlock x:Name="Note" Style="{StaticResource Note}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <HeaderedContentControl x:Name="Card1" Uid="1" Header="Подготовка">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Lines}" Margin="0,0,0,12">
+                                Введите пароль и нажмите кнопку. Остальное окно сделает само, наружу ничего не уйдёт.
+                            </TextBlock>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                                <Label Target="{Binding ElementName=File}" Content="Файл ключа"/>
+                                <TextBox x:Name="File" Grid.Column="1"/>
+                                <Button x:Name="Pick" Grid.Column="2" Margin="8,0,0,0" Content="Выбрать"/>
+                                <TextBlock x:Name="FileHint" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource Hint}"/>
+                                <Label Grid.Row="2" Target="{Binding ElementName=Pass}" Content="Пароль"/>
+                                <PasswordBox x:Name="Pass" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"/>
+                                <TextBlock Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource Hint}">
+                                    Пароль нигде не сохраняется и стирается сразу после подписи.
+                                </TextBlock>
+                            </Grid>
+                            <DockPanel MinHeight="28">
+                                <TextBlock x:Name="KeyMark" Style="{StaticResource Mark}"/><TextBlock Width="140" VerticalAlignment="Center" Text="Проверка ключа"/>
+                                <TextBlock x:Name="KeyText" Style="{StaticResource Said}"/>
+                            </DockPanel>
+                            <DockPanel MinHeight="28">
+                                <TextBlock x:Name="MakeMark" Style="{StaticResource Mark}"/><TextBlock Width="140" VerticalAlignment="Center" Text="Сборка архива"/>
+                                <TextBlock x:Name="MakeText" Style="{StaticResource Said}"/>
+                            </DockPanel>
+                            <DockPanel MinHeight="28">
+                                <TextBlock x:Name="SignMark" Style="{StaticResource Mark}"/><TextBlock Width="140" VerticalAlignment="Center" Text="Подпись"/>
+                                <TextBlock x:Name="SignText" Style="{StaticResource Said}"/>
+                            </DockPanel>
+                            <DockPanel MinHeight="28">
+                                <TextBlock x:Name="TestMark" Style="{StaticResource Mark}"/><TextBlock Width="140" VerticalAlignment="Center" Text="Репетиция"/>
+                                <TextBlock x:Name="TestText" Style="{StaticResource Said}"/>
+                            </DockPanel>
+                            <DockPanel Margin="0,12,0,0">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button x:Name="Again" Content="Собрать заново"/>
+                                    <Button x:Name="Go" Style="{StaticResource Lead}" Margin="8,0,0,0" IsDefault="True"/>
+                                </StackPanel>
+                                <CheckBox x:Name="Fix" VerticalAlignment="Center" Content="Закрывает уязвимости" ToolTip="Сайты покажут красную плашку"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </HeaderedContentControl>
+                    <HeaderedContentControl x:Name="Card2" Uid="2" Header="Публикация">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Lines}" Margin="0,0,0,8">
+                                Выпуск появится на GitHub и уйдёт на slaed.net. Отменить это нельзя, номер занимается навсегда.
+                            </TextBlock>
+                            <DockPanel MinHeight="28">
+                                <TextBlock x:Name="SendMark" Style="{StaticResource Mark}"/><TextBlock Width="140" VerticalAlignment="Center" Text="Отправка"/>
+                                <TextBlock x:Name="SendText" Style="{StaticResource Said}"/>
+                            </DockPanel>
+                            <DockPanel Margin="0,8,0,0">
+                                <Button x:Name="Send" DockPanel.Dock="Right" Style="{StaticResource Lead}" Margin="16,0,0,0" VerticalAlignment="Center" Content="Опубликовать"/>
+                                <TextBlock x:Name="Hub" Style="{StaticResource Hint}" Margin="0" VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </HeaderedContentControl>
+                    <HeaderedContentControl x:Name="Card3" Uid="3" Header="Приём на slaed.net">
+                        <TextBlock Style="{StaticResource Lines}">
+                            В панели сайта откройте «Мастер», вкладку «Выпуски», и нажмите «Принять», затем «В beta». Через несколько дней нажмите «В stable», и выпуск
+                            получат все.
+                        </TextBlock>
+                    </HeaderedContentControl>
+                    <DockPanel Margin="0,4,0,0">
+                        <Button x:Name="Copy" DockPanel.Dock="Right" Height="26" Padding="10,0" FontSize="12" Content="Скопировать"
+                                Visibility="{Binding IsChecked, ElementName=LogOpen, Converter={StaticResource Show}}"/>
+                        <ToggleButton x:Name="LogOpen" Content="Журнал" HorizontalAlignment="Left" MinHeight="26"/>
+                    </DockPanel>
+                    <TextBox x:Name="Log" Height="180" Margin="0,8,0,0" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" FontFamily="Cascadia Mono, Consolas"
+                             FontSize="12" Visibility="{Binding IsChecked, ElementName=LogOpen, Converter={StaticResource Show}}">
+                        <TextBox.Template>
+                            <ControlTemplate TargetType="TextBox">
+                                <Border Background="{DynamicResource Field}" BorderBrush="{DynamicResource Edge}" BorderThickness="1" CornerRadius="6">
+                                    <ScrollViewer x:Name="PART_ContentHost" Margin="8,6" VerticalScrollBarVisibility="Auto"/>
+                                </Border>
+                            </ControlTemplate>
+                        </TextBox.Template>
+                    </TextBox>
+                </StackPanel>
+                <Border Grid.Column="1" Style="{StaticResource Pane}" Width="420" Margin="20,0,0,0" VerticalAlignment="Top"
+                        Visibility="{Binding IsChecked, ElementName=Help, Converter={StaticResource Show}}">
+                    <StackPanel>
+                        <TextBlock FontSize="16" FontWeight="SemiBold" Text="Как выпустить версию"/>
+                        <TextBlock Style="{StaticResource Head}" Text="До окна"/>
+                        <TextBlock Style="{StaticResource Lines}">
+                            Поднимите номер в core/version.php, опишите версию в docs/VERSIONS.md и сделайте коммит. Окно собирает только то, что закоммичено.
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource Head}" Text="Шаг 1. Подготовка"/>
+                        <ContentControl Style="{StaticResource Item}" Content="Подключите флешку с ключом. Путь к файлу окно помнит."/>
+                        <ContentControl Style="{StaticResource Item}">
+                            Отметьте «Закрывает уязвимости», если версия исправляет дыру в безопасности. Тогда сайты покажут красную плашку.
+                        </ContentControl>
+                        <ContentControl Style="{StaticResource Item}" Content="Введите пароль и нажмите «Подготовить выпуск». Это занимает минуту или несколько."/>
+                        <ContentControl Style="{StaticResource Item}">
+                            Подтвердите размер архива, если окно о нём спросит. Оно спрашивает на первом выпуске и когда архив вырос больше чем на 20 %.
+                        </ContentControl>
+                        <ContentControl Style="{StaticResource Item}" Content="Отключите флешку, дальше ключ не нужен."/>
+                        <TextBlock Style="{StaticResource Head}" Text="Шаг 2. Публикация"/>
+                        <ContentControl Style="{StaticResource Item}" Content="До этого шага наружу ничего не уходит. Номер свободен, и собирать заново можно сколько угодно."/>
+                        <ContentControl Style="{StaticResource Item}">
+                            Нажмите «Опубликовать», когда решите выпустить версию. На GitHub появятся тег, страница с архивами и объявление, а файлы выпуска уйдут на slaed.net.
+                        </ContentControl>
+                        <TextBlock Style="{StaticResource Head}" Text="Шаг 3. Приём на slaed.net"/>
+                        <ContentControl Style="{StaticResource Item}">
+                            В панели сайта откройте «Мастер», вкладку «Выпуски», и нажмите «Принять». Мастер сверит подписи и архивы.
+                        </ContentControl>
+                        <ContentControl Style="{StaticResource Item}">
+                            Нажмите «В beta», и выпуск получат сайты, которые согласились на ранние версии. Самый первый выпуск переводите сразу «В stable».
+                        </ContentControl>
+                        <ContentControl Style="{StaticResource Item}">
+                            Через несколько дней нажмите «В stable», и выпуск получат все. Каталог файлов на slaed.net сам покажет новую версию.
+                        </ContentControl>
+                        <TextBlock Style="{StaticResource Head}" Text="Раз в месяц"/>
+                        <TextBlock Style="{StaticResource Lines}">
+                            Подпись действует 45 дней, потом сайты перестают принимать выпуск. Откройте окно, введите пароль и нажмите «Продлить подпись», а на slaed.net ещё
+                            раз «Принять».
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource Head}" Text="Если строка стала красной"/>
+                        <TextBlock Style="{StaticResource Lines}" Text="Причина написана рядом. Исправьте её и нажмите кнопку ещё раз, готовая работа не повторяется."/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+        <Border x:Name="Ask" Background="{DynamicResource Veil}" Visibility="Collapsed">
+            <Border Style="{StaticResource Pane}" Width="440" Padding="24,20" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock x:Name="AskText" Style="{StaticResource Lines}"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                        <Button x:Name="AskNo" Content="Отмена"/>
+                        <Button x:Name="AskYes" Style="{StaticResource Lead}" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
+</Window>

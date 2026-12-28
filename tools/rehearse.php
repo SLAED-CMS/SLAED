@@ -211,12 +211,12 @@ function getSiteVersion(string $site): string {
     return (preg_match("#'SL_VERSION', '([0-9.]+)'#", (string)file_get_contents($site.'/core/version.php'), $hit) === 1) ? $hit[1] : '';
 }
 
-# The hashes of the code and the settings of the site; storage/, uploads/ and the cached configuration are the site's own and left out
+# The hashes of the code and the settings of the site; storage/, uploads/, the cached configuration and the copies of public/assets/ are the site's own and left out
 function getTreeHash(string $root): array {
     $out = [];
     foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)) as $item) {
         $path = str_replace('\\', '/', substr($item->getPathname(), strlen($root) + 1));
-        if ($item->isFile() && !preg_match('#^(storage|uploads)/|^config/local\.php$#', $path)) $out[$path] = hash_file('sha256', $item->getPathname());
+        if ($item->isFile() && !preg_match('#^(storage|uploads|public/assets)/|^config/local\.php$#', $path)) $out[$path] = hash_file('sha256', $item->getPathname());
     }
     ksort($out);
     return $out;
@@ -384,6 +384,7 @@ function getRunUpdate(string $kind, string $zip, string $prev, string $from, arr
         if (!str_contains($test['body'], 'sl-alert-success')) return ['error' => '"Test installation" refused: '.getPageText($test)] + $out;
         $pdo = getBaseLink($rbase);
         $tree = getTreeHash($site);
+        $copy = getTreeHash($site.'/public/assets');
         $shape = getBaseShape($pdo);
         $run = getExecStart('install', 'start', ['over' => '1', 'free' => '1']);
         if ($run['error'] !== '') return ['error' => $run['error']] + $out;
@@ -420,6 +421,8 @@ function getRunUpdate(string $kind, string $zip, string $prev, string $from, arr
         if (getBaseShape($pdo) !== $shape) return ['error' => 'the database after going back differs from the one before the installation'] + $out;
         $alive = getSiteAlive($fresh['home']);
         if (!$alive['ok']) return ['error' => 'the previous release does not answer after going back: '.json_encode($alive)] + $out;
+        $diff = array_keys(array_diff_assoc($copy, getTreeHash($site.'/public/assets')));
+        if ($diff !== []) return ['error' => 'the first page after going back left copies of the new release in public/assets/: '.implode(', ', array_slice($diff, 0, 20))] + $out;
         $logs = getLogLines($site);
         if ($logs !== []) return ['error' => 'the error journals of the site are not empty', 'logs' => $logs] + $out;
         return ['ok' => true] + $out;

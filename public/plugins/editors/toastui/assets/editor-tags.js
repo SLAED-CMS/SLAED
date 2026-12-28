@@ -185,6 +185,22 @@
         setNames(box, more);
         new MutationObserver(function() { setNames(box, more); }).observe(box.querySelector('.toastui-editor-toolbar') || box, { childList: true, subtree: true });
     }
+    // The vendor breaks off on a text its visual mode cannot read, such as <?php inside a line: the source stays on the screen, but it counts as visual and would save an empty text
+    function setModeGuard(ed, opt) {
+        var real = ed.changeMode;
+        var shown = ed.mode;
+        ed.on('changeMode', function(mode) { shown = mode; });
+        ed.changeMode = function(mode, still) {
+            try {
+                real.call(ed, mode, still);
+            } catch (err) {
+                if (shown === mode) throw err;
+                ed.mode = shown;
+                if (win.setToast) win.setToast(opt.labels ? opt.labels.novisual : '', { warn: true, time: 8000 });
+            }
+        };
+        ed.addHook('needChangeMode', ed.changeMode);
+    }
     function setWidth(id) {
         var box = doc.getElementById(String(id) + '_toast');
         var bar = box && box.querySelector('.toastui-editor-defaultUI-toolbar');
@@ -210,6 +226,7 @@
     api.register = function(id, ed, opt) {
         map.set(String(id), ed);
         api.options[String(id)] = opt || {};
+        setModeGuard(ed, opt || {});
         addTags(id, ed, opt || {});
         addEmoji(id, ed, opt || {});
         addNames(id, opt || {});

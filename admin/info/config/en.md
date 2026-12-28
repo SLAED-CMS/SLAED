@@ -229,20 +229,17 @@ Apart from them there is the **code editor** (CodeMirror by default). It always 
 | Editor | Roles | Storage format | Purpose |
 |---|---|---|---|
 | **Plain Plus** (`plain`) | user, administrator | text / Markdown (HTML is escaped) | a plain field without add-ons. Markup goes through Markdown and special tags, raw HTML only through `[usehtml]` |
-| **TOAST UI** (`toastui`) | user, administrator | Markdown | an editor with two modes, **Markdown** (the source) and **HTML WYSIWYG** (visual). Both modes write **Markdown** on saving |
+| **TOAST UI** (`toastui`) | user, administrator | Markdown | an editor with two modes, **Markdown** (the source) and **Visual**. Both modes write **Markdown** on saving |
 | **CodeMirror** (`codemirror`) | user, administrator | Markdown | a source editor with Markdown highlighting, search and folding. It keeps Markdown, as TOAST UI does, so the site switches between them without editing texts |
-| **TinyMCE** (`tinymce`) | administrator only | HTML | visual WYSIWYG, keeps ready HTML |
-| **CKEditor** (`ckeditor`) | administrator only | HTML | visual WYSIWYG, keeps ready HTML |
 
 ### How content is processed
 
-* **Plain Plus, TOAST UI and CodeMirror** — the input counts as **text or Markdown source** and is kept as typed. On output the parser reads it: Markdown plus special tags (`[hide]`, `[tabs]`, `[attach]` and so on), and HTML special characters (`<`, `>`, `&`) show as text. This is the safe default mode: user HTML cannot run.
-* **TinyMCE and CKEditor** — the input counts as **ready HTML**. Only quotes and service characters (`"`, `$`, `'`, `\`) are escaped, angle brackets are kept, and on output the HTML goes as it is. That is why these editors are available **only to administrators**.
+In all three editors the input counts as **text or Markdown source** and is kept as typed. On output the parser reads it: Markdown plus special tags (`[hide]`, `[tabs]`, `[attach]` and so on), and HTML special characters (`<`, `>`, `&`) show as text. So user HTML cannot run.
 
 > [!NOTE]
-> TOAST UI has two modes, **Markdown** and **HTML WYSIWYG**, switched by tabs. "HTML WYSIWYG" is visual editing of the same Markdown document (with formatting, tables and the like), not a separate storage format. Saving in any mode writes Markdown. Ready ("live") HTML in the database comes only from the real HTML editors (TinyMCE and CKEditor).
+> TOAST UI has two modes, **Markdown** and **Visual**, switched by tabs. The tab "Visual" shows the same Markdown document with its formatting and tables, and it is not a separate storage format. Saving in any mode writes Markdown.
 
-### Raw HTML in the modes Plain Plus, TOAST UI and CodeMirror (for an administrator)
+### Raw HTML (for an administrator)
 
 Raw HTML in content is rarely needed, so there is no separate "raw" mode: the paired special tag **usehtml** serves the rare cases. The opening tag `[usehtml]` stands before the HTML piece, and the closing one (the same tag with a slash before the word) after it. Everything between them renders as real HTML on output. In the editor TOAST UI the button "HTML" of the toolbar inserts this paired tag, and it need not be typed by hand.
 
@@ -307,11 +304,11 @@ A tag is written without a space after `[` and before `]`. Everything else in sq
 ### Recommendations for the choice
 
 * **For users** — keep `plain` or `toastui`: the content is always escaped, and the risk of XSS is excluded.
-* **For administrators who work visually** — `tinymce` or `ckeditor`.
+* **For administrators who work visually** — `toastui`, the tab "Visual".
 * **For administrators who write markup by hand** — `plain` or `toastui` (Markdown), and any HTML through `[usehtml]`.
 
 > [!CAUTION]
-> Do not widen the rights of the user editor to keeping raw HTML. User content must always be escaped, or else a risk of XSS appears. HTML editors are meant only for trusted administrators, and the tags `[usehtml]` and `[usephp]` only for an administrator with full access.
+> Do not widen the rights of the user editor to keeping raw HTML. User content must always be escaped, or else a risk of XSS appears. The tags `[usehtml]` and `[usephp]` are meant only for an administrator with full access.
 
 ---
 

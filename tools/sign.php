@@ -95,6 +95,13 @@ function getKeyPair(string $file, string $role): array {
     return ['pub' => $pub, 'sec' => sodium_crypto_sign_secretkey($pair)];
 }
 
+# The primary key pair in force from the owner's key file, or a stop when the file holds another key
+function getPrimaryPair(string $kfile): array {
+    $pair = getKeyPair($kfile, 'primary');
+    if (base64_encode($pair['pub']) !== getKeyState()['primary']) setFailExit($kfile.' is not the primary key in force');
+    return $pair;
+}
+
 # The keys in force: the factory keys of the core after every key statement the owner made, verified as a site verifies them
 function getKeyState(): array {
     $keys = ['kseq' => 0, 'primary' => Update::PRIMARY, 'recovery' => Update::RECOVERY, 'revoked' => []];
@@ -125,8 +132,7 @@ function setManifestSign(string $ver, bool $again, string $kfile): void {
         .(is_array($data['delta']) ? '  delta    '.$data['delta']['sha256'].' from '.$data['delta']['from']."\n" : '')
         .'  min '.$data['min'].', php '.$data['php'].', security '.($data['security'] ? 'yes' : 'no')."\n");
     if (getInputLine('Is this the release you give your go for? [y/N] ') !== 'y') setFailExit('no go');
-    $pair = getKeyPair($kfile, 'primary');
-    if (base64_encode($pair['pub']) !== getKeyState()['primary']) setFailExit($kfile.' is not the primary key in force');
+    $pair = getPrimaryPair($kfile);
     $now = time();
     $life = 0;
     foreach ($names as $name) {
@@ -150,8 +156,7 @@ function setNoteSign(string $id, string $kfile): void {
     $body = (string)file_get_contents($file);
     fwrite(STDOUT, $body);
     if (getInputLine('Sign this note? [y/N] ') !== 'y') setFailExit('no go');
-    $pair = getKeyPair($kfile, 'primary');
-    if (base64_encode($pair['pub']) !== getKeyState()['primary']) setFailExit($kfile.' is not the primary key in force');
+    $pair = getPrimaryPair($kfile);
     setFileText(RELEASE_DIR.'/notes/'.$id.'.sig', base64_encode(sodium_crypto_sign_detached(Update::NOTE.$body, $pair['sec'])));
     sodium_memzero($pair['sec']);
     fwrite(STDOUT, 'Signed; next: php tools/release.php publish --note='.$id."\n");
@@ -221,18 +226,20 @@ function addKeyChange(array $opt): void {
 }
 
 if (!extension_loaded('sodium')) setFailExit('signing needs the extension sodium, see .rules/global.md "Toolchain"');
-$args = getArgs($argv, ['refresh', 'seed']);
+$args = getArgs($argv, ['check', 'refresh', 'seed']);
 $opt = $args['opt'];
 $kfile = (string)($opt['key'] ?? getEnvValue('SLAED_KEY'));
 if (isset($opt['keys'])) {
     if ($opt['keys'] === 'new') addKeyFile((string)($args['pos'][0] ?? ''), (string)($args['pos'][1] ?? ''), isset($opt['seed']));
     elseif ($opt['keys'] === 'change') addKeyChange($opt);
     else setFailExit('--keys takes new or change');
+} elseif (isset($opt['check'])) {
+    fwrite(STDOUT, 'The primary key in force, fingerprint '.getPrintText(getPrimaryPair($kfile)['pub'])."\n");
 } elseif (isset($opt['note'])) {
     setNoteSign((string)$opt['note'], $kfile);
 } elseif (Update::isVersion($args['pos'][0] ?? null)) {
     setManifestSign((string)$args['pos'][0], isset($opt['refresh']), $kfile);
 } else {
-    fwrite(STDERR, "Usage: php tools/sign.php <X.Y.Z> | --refresh <X.Y.Z> | --note <id> | --keys new <role> <file> | --keys change ...\n");
+    fwrite(STDERR, "Usage: php tools/sign.php <X.Y.Z> | --check | --refresh <X.Y.Z> | --note <id> | --keys new <role> <file> | --keys change ...\n");
     exit(1);
 }

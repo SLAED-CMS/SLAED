@@ -4249,6 +4249,12 @@ function addRouteMasterConf(PDO $pdo, string $work): void {
     setRouteFile($work.'/config/modules.php', $data);
     setRouteFile($work.'/config/api.php', ['api' => ['active' => '1', 'maint' => '0', 'off' => [], 'cors' => [], 'limits' => ['flood' => 6000, 'burst' => 6000, 'size' => 65536]]]);
     foreach (['master.php', 'local.php'] as $name) if (is_file($work.'/config/'.$name)) unlink($work.'/config/'.$name);
+    $data = require $work.'/config/fields.php';
+    $data['fields']['node']['news'] = ['release' => ['title' => 'Version', 'intro' => '', 'type' => 'text', 'default' => '', 'options' => ['max' => 100], 'req' => false,
+        'multi' => false, 'active' => true, 'sort' => 10]];
+    setRouteFile($work.'/config/fields.php', $data);
+    $pdo->exec('INSERT INTO '.RPREF.'_nodes (id, tid, cid, uid, aname, ip, title, intro, body, field, status) VALUES (110, 1, 1, 2, \'\', \'127.0.0.1\', \'SLAED CMS 8\','
+        .' \'intro\', \'Body of the release\', \'{}\', 0)');
     $inbox = $work.'/update/master/inbox';
     $pri = getRouteMasterKey('primary');
     $rec = getRouteMasterKey('recovery');
@@ -4413,15 +4419,56 @@ function getRouteMaster(PDO $pdo, string $work): array {
     unset($out['body']);
     $moder = getRouteReply('moder', 'GET', 'admin.php?name=master');
     $out['moder'] = str_contains($moder['body'], 'inbox/8.0.');
-    $bads = array_map(fn(string $v): int => $post('save', ['silent' => $v, 'keep' => '365', 'limit' => '7']), ['abc', '-5', str_repeat('9', 20), '3651']);
+    $bads = array_map(fn(string $v): int => $post('save', ['silent' => $v, 'keep' => '365', 'limit' => '7', 'node' => '0']), ['abc', '-5', str_repeat('9', 20), '3651']);
+    $bads[] = $post('save', ['silent' => '90', 'keep' => '365', 'limit' => '7', 'node' => '-1']);
     $out['refuse'] = [$bads, is_file($work.'/config/master.php')];
-    $out['save'] = $post('save', ['silent' => '90', 'keep' => '365', 'limit' => '7']);
+    $out['save'] = $post('save', ['silent' => '90', 'keep' => '365', 'limit' => '7', 'node' => '0']);
     $out['config'] = is_file($work.'/config/master.php') ? (require $work.'/config/master.php') : [];
+    $out['node'] = getRouteMasterNode($pdo, $work, $post, $ask);
     $sched = require $work.'/config/scheduler.php';
     $jobs = array_intersect_key($sched['scheduler']['jobs'], ['masterclean' => 1, 'masterwatch' => 1]);
     $out['jobs'] = array_map(fn(array $job): array => [$job['system'] ?? '', $job['active'] ?? ''], $jobs);
     $log = is_file($work.'/logs/admin.log') ? (string)file_get_contents($work.'/logs/admin.log') : '';
     $out['journal'] = ['state' => substr_count($log, '"master state"'), 'ver' => str_contains($log, '"ver":"8.0.2"')];
+    return $out;
+}
+
+# The material that offers the archive: a draft without a link, its state after each move of a release, a deleted one, a number that names nothing
+function getRouteMasterNode(PDO $pdo, string $work, Closure $post, Closure $ask): array {
+    $pre = RPREF.'_node';
+    $set = fn(string $node): int => $post('save', ['silent' => '90', 'keep' => '365', 'limit' => '7', 'node' => $node]);
+    $move = fn(string $ver, string $state): int => $post('state', ['ver' => $ver, 'state' => $state]);
+    $look = function () use ($pdo, $pre, $ask): array {
+        $row = $pdo->query('SELECT status, version, published, title, body, field FROM '.$pre.'s WHERE id = 110')->fetch(PDO::FETCH_ASSOC);
+        $all = $pdo->query('SELECT id, kind, role, src, name, intro, hits FROM '.$pre.'_assets WHERE nid = 110 ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+        $file = $ask('file?kind=full');
+        $text = preg_match('/^full archive of (\d+\.\d+\.\d+)/', $file['body'], $hit) ? $hit[1] : '';
+        return ['row' => array_replace($row, ['field' => json_decode((string)$row['field'], true)]), 'files' => $all, 'sent' => [$file['code'], $text]];
+    };
+    $out = ['zero' => $look()];
+    $set('110');
+    $out['first'] = $look();
+    $aid = intval($out['first']['files'][0]['id'] ?? 0);
+    $go = getRouteReply('', 'GET', 'index.php?name=news&op=asset&id='.$aid);
+    $out['go'] = [$go['code'], $go['head']['location'] ?? ''];
+    $pdo->exec('UPDATE '.$pre.'s SET published = \'2026-01-01 10:00:00\' WHERE id = 110');
+    $move('8.0.1', 'stable');
+    $out['lower'] = $look();
+    $move('8.0.2', 'pause');
+    $out['paused'] = $look();
+    $move('8.0.1', 'pause');
+    $out['none'] = $look();
+    $move('8.0.2', 'stable');
+    $out['back'] = $look();
+    $pdo->exec('UPDATE '.$pre.'s SET status = 4 WHERE id = 110');
+    $move('8.0.2', 'pause');
+    $move('8.0.1', 'stable');
+    $out['gone'] = $look();
+    $set('999');
+    $page = getRouteReply('root', 'GET', 'admin.php?name=master&tab=5')['body'];
+    $log = is_file($work.'/logs/error_site.log') ? (string)file_get_contents($work.'/logs/error_site.log') : '';
+    $conf = require $work.'/config/master.php';
+    $out['wrong'] = [preg_match('/\b999 /', strip_tags($page)), substr_count($log, 'the material of the release was not updated'), $conf['master']['node'] ?? ''];
     return $out;
 }
 

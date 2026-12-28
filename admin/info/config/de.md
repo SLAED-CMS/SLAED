@@ -229,20 +229,17 @@ Daneben gibt es den **Code-Editor** (standardmäßig CodeMirror) — in Codefeld
 | Editor | Rollen | Speicherformat | Zweck |
 |---|---|---|---|
 | **Plain Plus** (`plain`) | Benutzer, Admin | Text / Markdown (HTML wird maskiert) | ein einfaches Feld ohne Zusätze; Markup — über Markdown und Spezial-Tags; rohes HTML — nur über `[usehtml]` |
-| **TOAST UI** (`toastui`) | Benutzer, Admin | Markdown | ein Editor mit zwei Modi — **Markdown** (Quelltext) und **HTML WYSIWYG** (visuell); beide Modi schreiben beim Speichern **Markdown** |
+| **TOAST UI** (`toastui`) | Benutzer, Admin | Markdown | ein Editor mit zwei Modi — **Markdown** (Quelltext) und **Visuell**; beide Modi schreiben beim Speichern **Markdown** |
 | **CodeMirror** (`codemirror`) | Benutzer, Admin | Markdown | ein Quelltext-Editor mit Hervorhebung von Markdown, Suche und Einklappen. Speichert Markdown wie TOAST UI, deshalb wechselt die Website zwischen beiden ohne Änderung der Texte |
-| **TinyMCE** (`tinymce`) | nur Admin | HTML | visuelles WYSIWYG, speichert fertiges HTML |
-| **CKEditor** (`ckeditor`) | nur Admin | HTML | visuelles WYSIWYG, speichert fertiges HTML |
 
 ### Wie der Inhalt verarbeitet wird
 
-* **Plain Plus, TOAST UI und CodeMirror** — die Eingabe gilt als **Text / Markdown-Quelltext** und wird so gespeichert, wie sie getippt wurde. Bei der Ausgabe verarbeitet sie der Parser: Markdown plus Spezial-Tags (`[hide]`, `[tabs]`, `[attach]` usw.), und die HTML-Sonderzeichen (`<`, `>`, `&`) werden als Text angezeigt. Das ist der sichere Standardmodus — HTML von Benutzern kann nicht ausgeführt werden.
-* **TinyMCE und CKEditor** — die Eingabe gilt als **fertiges HTML**. Maskiert werden nur Anführungszeichen und Sonderzeichen (`"`, `$`, `'`, `\`), spitze Klammern bleiben erhalten, und bei der Ausgabe wird das HTML unverändert ausgeliefert. Deshalb stehen diese Editoren **nur Administratoren** zur Verfügung.
+In allen drei Editoren gilt die Eingabe als **Text / Markdown-Quelltext** und wird so gespeichert, wie sie getippt wurde. Bei der Ausgabe verarbeitet sie der Parser: Markdown plus Spezial-Tags (`[hide]`, `[tabs]`, `[attach]` usw.), und die HTML-Sonderzeichen (`<`, `>`, `&`) werden als Text angezeigt. Deshalb kann HTML von Benutzern nicht ausgeführt werden.
 
 > [!NOTE]
-> TOAST UI hat zwei Modi — **Markdown** und **HTML WYSIWYG**, sie werden über Reiter umgeschaltet. „HTML WYSIWYG“ ist die visuelle Bearbeitung desselben Markdown-Dokuments (mit Formatierung, Tabellen usw.) und kein eigenes Speicherformat. Beim Speichern wird in jedem Modus Markdown geschrieben. Fertiges („aktives“) HTML in der Datenbank liefern nur echte HTML-Editoren (TinyMCE/CKEditor).
+> TOAST UI hat zwei Modi — **Markdown** und **Visuell**, sie werden über Reiter umgeschaltet. Der Reiter „Visuell“ zeigt dasselbe Markdown-Dokument gleich mit Formatierung und Tabellen, er ist kein eigenes Speicherformat. Beim Speichern wird in jedem Modus Markdown geschrieben.
 
-### Rohes HTML in den Modi Plain Plus, TOAST UI und CodeMirror (für den Administrator)
+### Rohes HTML (für den Administrator)
 
 Rohes HTML im Inhalt wird selten gebraucht, deshalb gibt es keinen eigenen „raw“-Modus — für einzelne Fälle dient das paarige Spezial-Tag **usehtml**. Das öffnende Tag `[usehtml]` steht vor dem HTML-Fragment, das schließende (dasselbe Tag, aber mit einem Schrägstrich vor dem Wort) dahinter. Alles, was dazwischen steht, wird bei der Ausgabe als echtes HTML gerendert. Im Editor TOAST UI fügt die Schaltfläche „HTML“ in der Werkzeugleiste dieses Tag-Paar ein — von Hand tippen muss man es nicht.
 
@@ -307,11 +304,11 @@ Ein Tag wird ohne Leerzeichen nach `[` und vor `]` geschrieben; alles andere in 
 ### Empfehlungen zur Wahl
 
 * **Für Benutzer** — belassen Sie `plain` oder `toastui`: Der Inhalt wird immer maskiert, ein XSS-Risiko ist ausgeschlossen.
-* **Für Administratoren, die visuell arbeiten**, — `tinymce` oder `ckeditor`.
+* **Für Administratoren, die visuell arbeiten**, — `toastui`, Reiter „Visuell“.
 * **Für Administratoren, die Markup von Hand schreiben**, — `plain` oder `toastui` (Markdown), beliebiges HTML dagegen über `[usehtml]`.
 
 > [!CAUTION]
-> Erweitern Sie die Rechte des Benutzer-Editors nicht auf das Speichern von rohem HTML. Inhalt von Benutzern muss immer maskiert werden, sonst entsteht ein XSS-Risiko. HTML-Editoren sind nur für vertrauenswürdige Administratoren gedacht, die Tags `[usehtml]`/`[usephp]` nur für einen Administrator mit vollem Zugriff.
+> Erweitern Sie die Rechte des Benutzer-Editors nicht auf das Speichern von rohem HTML. Inhalt von Benutzern muss immer maskiert werden, sonst entsteht ein XSS-Risiko. Die Tags `[usehtml]` und `[usephp]` sind nur für einen Administrator mit vollem Zugriff gedacht.
 
 ---
 

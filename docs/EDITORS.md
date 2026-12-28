@@ -23,10 +23,8 @@ All editor plugins live in their own subdirectories under `public/plugins/editor
 
 ```text
 plugins/editors/
-├── ckeditor/       # CKEditor 5 (HTML, panel only)
 ├── codemirror/     # CodeMirror 6: the code editor, and a text editor to choose
 ├── plain/          # Plain Plus, the light textarea and the fallback
-├── tinymce/        # TinyMCE (HTML, panel only)
 └── toastui/        # Toast UI (Markdown/WYSIWYG)
 ```
 
@@ -70,7 +68,8 @@ editors. CodeMirror serves both roles from one plugin:
 - `profiles`: *Required.* `simple` and/or `full`.
 - `formats`: *Required.* `plain`, `markdown`, `html`. The first is the one the editor **stores**, `Editor::getFormat()`:
   CodeMirror as a text stores Markdown, as Toast UI does, so a site moves between the two without touching a stored text.
-  `html` stays the panel's: `getContent()` gives a member asking for it the editor of the role instead.
+  `html` stays the panel's: `getContent()` gives a member asking for it the editor of the role instead. No bundled editor
+  stores it: a store holds Markdown, so a page prints the tags of a stored HTML as text, outside `[usehtml]`.
 - `lang`: *Optional, for a code editor.* The languages it highlights; `getCode()` turns any other into `text`. Without
   the field `getCode()` passes every language through, so a code editor declares it.
 - `theme`: *Optional.* Names what the active theme must ship for this editor. `theme.skin` set to `true` makes the
@@ -84,12 +83,10 @@ editors. CodeMirror serves both roles from one plugin:
 | Plain Plus | `content` | user, admin | `plain` | the shell around a textarea, no engine |
 | Toast UI | `content` | user, admin | `markdown` | its own, mounted on `fragments/editor-mount.html` |
 | CodeMirror | `content`, `code` | user, admin | `markdown` as a text | the shell, CodeMirror mounted over the textarea |
-| TinyMCE | `content` | admin | `html` | its own, on `fragments/textarea.html` |
-| CKEditor | `content` | admin | `html` | its own, mounted on `fragments/editor-mount.html` |
 
-By priority the site lists `plain toastui codemirror`, the panel `plain toastui codemirror tinymce ckeditor`. `getEditorKey()` takes,
-for the panel, the editor of the administrator's own profile, then `$conf['editor']['admin']`, then `plain`; for the
-site `$conf['editor']['user']`, then `plain`. Code always takes `$conf['editor']['code']`, `codemirror`. CodeMirror as a
+By priority the site and the panel list `plain toastui codemirror`. `getEditorKey()` takes, for the panel, the editor of
+the administrator's own profile, then `$conf['editor']['admin']`, then `plain`; for the site `$conf['editor']['user']`,
+then `plain`. Code always takes `$conf['editor']['code']`, `codemirror`. CodeMirror as a
 text is offered and never given: nobody receives it without choosing it.
 
 Plain Plus stays light, not primitive: it takes every ability that costs nothing at rest and nothing per key beyond the
@@ -97,6 +94,23 @@ key itself. What redraws the whole text on every key — a highlighting mirror, 
 chooses CodeMirror. Rejected, so they are not proposed again: CodeMirror as the only engine (it would take the
 zero-weight choice away) and Plain Plus as a light code editor (the code screens are the panel's, where CodeMirror is
 always wanted).
+
+### Vendor files
+
+| Engine | Version | Source | What lies in `assets/` |
+| --- | --- | --- | --- |
+| Toast UI | 3.2.3 | `toastui-editor-all.min.js` of `uicdn.toast.com/editor/3.2.3/` | the bundle of the maker with a current DOMPurify, exchanged by `build/build.mjs` |
+| CodeMirror | 6 | npm `codemirror`, `@codemirror/*` | the modules `build/build.mjs` writes, see "Loading CodeMirror" |
+
+An engine is updated in its `build/`: `npm install`, then `node build.mjs`. After it run the tests `Editor*`, open, write and
+save a text in the editor, and rebuild the version map of the stand. The files of `toastui/assets/i18n/` carry words of the
+site, so those of the package do not replace them.
+
+**The maker of Toast UI no longer supports it.** Its last release, 3.2.3, closes a hole of the visual mode: a pasted text named
+the tag it was drawn as, `script` included. The filter inside is still a DOMPurify of 2021 with known ways around it. The
+option `customHTMLSanitizer` covers the preview alone, while the visual mode calls the built-in filter itself. So
+`build/build.mjs` puts the current DOMPurify in the place of that one module and leaves every other byte of the bundle as it
+was; it stops when it does not find the module. `EditorFormatTest` reads both versions from the bundle.
 
 ## Driver Interfaces
 
@@ -465,6 +479,13 @@ A stored text that still carries CR or white space at its ends is stored with LF
 
 Toast UI starts in its markdown mode and hands the text back byte for byte. Its WYSIWYG mode, one click away in the editor, rewrites the text on the way back: it reads every line as a paragraph and writes a hard break back as nothing (`a` and two spaces, a line end and `b` come back `ab`), and a `<br>` as a bare line end. A member who switches modes loses breaks there, whatever the server mounts.
 
+A text the visual mode cannot read, such as `<?php` or a comment inside a line, stays in the markdown mode with a message.
+The vendor breaks off midway there: it shows the source, counts as visual and would store an empty text. The guard in
+`editor-tags.js` puts the mode back.
+
+A driver that hands the text to its engine inside an inline script encodes it with `JSON_HEX_TAG`. Without it a stored
+`<!--<script>` would take the rest of the page into that script, the save button of the form included.
+
 ## Content Heading Rule
 
 The module title field owns the page `H1`. Inside an article body, authors start with a first-level Markdown section (`# Section`); the rendering call uses heading offset `1`, so it becomes `H2` on the public detail page. Card, comment, block, and forum contexts apply their own deeper offsets. Do not copy the page title into the body and do not use headings only to change font size.
@@ -476,4 +497,4 @@ The module title field owns the page `H1`. Inside an article body, authors start
   the variables, the check, the comparison and the preview with its route.
 - `tests/Unit/EditorWindowTest.php` — the file window and the emoji panel of every text engine, their words in six
   locales, the skins byte-identical in both themes.
-- `tests/Unit/EditorBreakTest.php` — the stored text on mount and save; `tests/Unit/EditorRoomTest.php` — the room of a column.
+- `tests/Unit/EditorBreakTest.php` — the stored text on mount and save, and inside the inline script of a driver; `tests/Unit/EditorRoomTest.php` — the room of a column.

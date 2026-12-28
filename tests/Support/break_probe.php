@@ -19,6 +19,7 @@ function getProbeValues(): array {
         'entity' => 'a &amp; b & c &lt;x&gt;',
         'tags' => '<h4>Head</h4> and <b>x</b><br>y',
         'quote' => "> quote\n> > nested \\- kept\n\n```php\n<?php echo '<b>'; ?>\n```",
+        'script' => "<!--<script> opened\nand </script> closed",
     ];
 }
 
@@ -42,6 +43,12 @@ function getProbeTrip(string $value): array {
         'seen' => getStoreHtml($value, 'users.sig', 'profile')];
 }
 
+# The inline scripts Toast UI builds around a text that opens a comment and a script in it
+function getProbeScript(): string {
+    $html = Editor::getContent(['role' => 'admin', 'editor' => 'toastui', 'id' => 'shut', 'name' => 'shut', 'value' => '<!--<script> opened']);
+    return preg_match_all('#<script>(.*?)</script>#s', $html, $hit) ? implode("\n", $hit[1]) : '';
+}
+
 $out = [];
 try {
     $prs ??= new Parser();
@@ -51,6 +58,7 @@ try {
         foreach (getProbeValues() as $name => $value) $out[$fmt]['trips'][$name] = getProbeTrip($value);
     }
     $out['values'] = getProbeValues();
+    $out['scripts'] = getProbeScript();
     foreach (['nodes.intro', 'nodes.body', 'comment.body', 'forum.body', 'privat.body', 'users.sig', 'users.block', 'blocks.content', 'contact', 'layout', 'newsletter.body',
         'help'] as $store) $out['views'][$store] = getStoreView($store);
     $out['raw'] = getStoreHtml('<b>x</b>', 'help', 'config');

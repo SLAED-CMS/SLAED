@@ -31,15 +31,16 @@ final class EditorFormatTest extends TestCase
         if (!defined('_LOCALE')) define('_LOCALE', 'en_US');
     }
 
-    # CodeMirror edits text but stores Markdown, apart from Toast UI
+    # CodeMirror edits text but stores Markdown, as Toast UI does; a page prints the tags of a stored HTML, so no bundled editor stores it
     #[Test]
     public function getFormatUsesManifestPrimaryFormat(): void
     {
         $this->assertSame('plain', Editor::getFormat('plain'));
         $this->assertSame('markdown', Editor::getFormat('toastui'));
-        $this->assertSame('html', Editor::getFormat('ckeditor'));
-        $this->assertSame('html', Editor::getFormat('tinymce'));
         $this->assertSame('markdown', Editor::getFormat('codemirror'), 'CodeMirror as text stores apart from Toast UI');
+        foreach (glob(PUBLIC_DIR.'/plugins/editors/*/manifest.json') ?: [] as $file) {
+            $this->assertNotSame('html', Editor::getFormat(basename(dirname($file))), basename(dirname($file)).' stores HTML, which a page shows with its tags');
+        }
     }
 
     # An unknown editor stores plain text
@@ -98,8 +99,8 @@ final class EditorFormatTest extends TestCase
             'code' => trim(Editor::getSelect('editor', 'codemirror', 'code', 'admin')),
         ];
         $GLOBALS['tpl'] = $keep;
-        $this->assertSame('plain toastui codemirror tinymce ckeditor', $list['admin'], 'The text editors of the panel are not listed by priority');
-        $this->assertSame('plain toastui codemirror', $list['user'], 'The site offers an editor that is the panel\'s only');
+        $this->assertSame('plain toastui codemirror', $list['admin'], 'The text editors of the panel are not listed by priority');
+        $this->assertSame('plain toastui codemirror', $list['user'], 'The text editors of the site are not listed by priority');
         $this->assertSame('codemirror', $list['code'], 'The code editor declared by a list is missing from the code list');
     }
 
@@ -542,5 +543,29 @@ final class EditorFormatTest extends TestCase
         }
         $this->assertStringContainsString("'preview' => getTemplateSample(", (string)file_get_contents(BASE_DIR.'/admin/modules/uploads.php'),
             'The file templates are not previewed');
+    }
+
+    # The versions are read from the bundle itself: before 3.2.3 a pasted text ran a script in the visual mode, and an older filter has known ways around it
+    #[Test]
+    public function theBundleOfToastUiCarriesTheClosedHoles(): void
+    {
+        $text = (string)file_get_contents(PUBLIC_DIR.'/plugins/editors/toastui/assets/toastui-editor.all.min.js');
+        foreach (['@version' => '3.2.3', 'DOMPurify' => '3.5.0'] as $name => $need) {
+            $this->assertGreaterThan(0, preg_match_all('#'.$name.' (\d+\.\d+\.\d+)#', $text, $hit), 'The bundle names no '.$name);
+            foreach ($hit[1] as $ver) $this->assertTrue(version_compare($ver, $need, '>='), 'The bundle carries '.$name.' '.$ver);
+        }
+    }
+
+    # The visual mode of Toast UI breaks off on a text it cannot read; the runtime stays in the source and says so, where the vendor would store an empty text
+    #[Test]
+    public function theVisualModeNeverEmptiesAText(): void
+    {
+        $tags = (string)file_get_contents(PUBLIC_DIR.'/plugins/editors/toastui/assets/editor-tags.js');
+        foreach (['setModeGuard(ed, opt || {});', 'real.call(ed, mode, still);', 'ed.mode = shown;', 'opt.labels.novisual',
+            "ed.addHook('needChangeMode', ed.changeMode);"] as $part) {
+            $this->assertStringContainsString($part, $tags, 'The guard of the visual mode lost '.$part);
+        }
+        $this->assertStringContainsString("'novisual' => _ENOVISUAL,", (string)file_get_contents(PUBLIC_DIR.'/plugins/editors/toastui/driver.php'),
+            'The guard has no words');
     }
 }

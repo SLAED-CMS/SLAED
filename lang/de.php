@@ -213,6 +213,7 @@ define('_EMODEUPLOADINFO','Die Dateien werden auf den Server hochgeladen. Markie
 define('_EMOVEWIN','Fenster verschieben');
 define('_ENOEMBED','Dieses Feld kann kein eingebettetes Bild aufnehmen — fügen Sie es über die Adresse ein.');
 define('_ENOFILE','Keine Datei');
+define('_ENOVISUAL','Dieser Text lässt sich nur im Markdown-Modus öffnen. Er enthält Code, den der visuelle Modus nicht lesen kann.');
 define('_ETABS','Tabs');
 define('_ETEXTLONG','Der Text ist länger, als dieses Feld aufnehmen kann — höchstens %s.');
 define('_EUPLOAD','Datei-Manager');

@@ -50,20 +50,18 @@ Das Formular zum Hinzufügen und Ändern eines Profils ist in logische Blöcke g
 
 ### Welchen Inhaltseditor wählen
 
-Jeder Administrator wählt seinen Editor selbst im Feld **„Editor“**. Es stehen fünf Inhaltseditoren zur Verfügung. In der Liste des Feldes tragen sie ihre vollen Namen: „Plain Plus“, „TOAST UI Markdown 3“, „CodeMirror 6“, „TinyMCE 8 Community“ und „CKEditor 5“.
+Jeder Administrator wählt seinen Editor selbst im Feld **„Editor“**. Es stehen drei Inhaltseditoren zur Verfügung. In der Liste des Feldes tragen sie ihre vollen Namen: „Plain Plus“, „TOAST UI Markdown 3“ und „CodeMirror 6“.
 
 | Editor | Was es ist | Für wen er passt |
 |---|---|---|
 | **Plain Plus** | Ein einfaches Textfeld ohne Zusätze; Markup über Markdown und Spezial-Tags. | Für alle, die schnell schreiben oder das Markup von Hand einfügen. |
-| **TOAST UI** | Ein Markdown-Editor mit zwei Modi — **Markdown** (Quelltext) und **HTML WYSIWYG** (visuell); beide Modi speichern Markdown. | Die universelle Wahl: sowohl visuell als auch im Quelltext. |
+| **TOAST UI** | Ein Markdown-Editor mit zwei Modi — **Markdown** (Quelltext) und **Visuell**; beide Modi speichern Markdown. | Die universelle Wahl: sowohl visuell als auch im Quelltext. |
 | **CodeMirror** | Ein Quelltext-Editor mit Hervorhebung von Markdown, Suche und Einklappen; speichert Markdown wie TOAST UI. | Für alle, die Markdown von Hand schreiben und das Markup sehen wollen. |
-| **TinyMCE** | Ein visueller WYSIWYG-Editor, speichert fertiges HTML. | Für alle, die an Bearbeitung „wie in Word“ gewöhnt sind. |
-| **CKEditor** | Ein visueller WYSIWYG-Editor, speichert fertiges HTML. | Eine Alternative zu TinyMCE. |
 
 > [!NOTE]
-> Plain Plus, TOAST UI und CodeMirror speichern den Text so, wie er eingegeben wurde. Das Markdown-Markup und die Spezial-Tags wandelt die Website in Formatierung um, wenn sie die Seite anzeigt. Die Zeichen `<` und `>` erscheinen in einem solchen Text als gewöhnliche Zeichen, nicht als HTML. TinyMCE und CKEditor speichern fertiges HTML. Die vollständige Beschreibung der Formate für Speicherung und Verarbeitung steht in der Hilfe des Bereichs „Einstellungen“, Abschnitt „Inhaltseditoren“.
+> Alle drei Editoren speichern den Text so, wie er eingegeben wurde. Das Markdown-Markup und die Spezial-Tags wandelt die Website in Formatierung um, wenn sie die Seite anzeigt. Die Zeichen `<` und `>` erscheinen in einem solchen Text als gewöhnliche Zeichen, nicht als HTML. Die vollständige Beschreibung der Formate für Speicherung und Verarbeitung steht in der Hilfe des Bereichs „Einstellungen“, Abschnitt „Inhaltseditoren“.
 
-**Rohes HTML in Plain Plus, TOAST UI und CodeMirror.** Beliebiges HTML wird in diesen Modi mit dem paarigen Spezial-Tag **usehtml** eingefügt. Der öffnende Tag `[usehtml]` steht vor dem Fragment, der gleiche schließende (mit einem Schrägstrich vor dem Wort) danach. In TOAST UI fügt die Schaltfläche „HTML“ in der Werkzeugleiste diesen Tag ein. Daneben fügt die Schaltfläche „PHP“ den paarigen Tag **usephp** ein — die Ausführung von PHP-Code bei der Ausgabe. Beide Tags stehen nur einem Administrator mit vollem Zugriff zur Verfügung. Bei den übrigen werden sie beim Speichern entfernt, und die Schaltflächen erscheinen nicht in der Werkzeugleiste.
+**Rohes HTML.** Beliebiges HTML wird mit dem paarigen Spezial-Tag **usehtml** eingefügt. Der öffnende Tag `[usehtml]` steht vor dem Fragment, der gleiche schließende (mit einem Schrägstrich vor dem Wort) danach. In TOAST UI fügt die Schaltfläche „HTML“ in der Werkzeugleiste diesen Tag ein. Daneben fügt die Schaltfläche „PHP“ den paarigen Tag **usephp** ein — die Ausführung von PHP-Code bei der Ausgabe. Beide Tags stehen nur einem Administrator mit vollem Zugriff zur Verfügung. Bei den übrigen werden sie beim Speichern entfernt, und die Schaltflächen erscheinen nicht in der Werkzeugleiste.
 
 **Im Inhalt verfügbares Markup.** Der Umfang ist für alle Editoren gleich, weil ihn ein einziger Parser bei der Ausgabe verarbeitet: Markdown (CommonMark mit den Erweiterungen von GFM) und die Spezial-Tags von SLAED. Emojis sind gewöhnliche Zeichen des Textes.
 

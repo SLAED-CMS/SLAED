@@ -60,6 +60,15 @@ final class EditorBreakTest extends TestCase
         }
     }
 
+    # A text that opens a comment and a script inside the inline script of an editor would take the rest of the page with it, the save button included
+    #[Test]
+    public function textNeverOpensAScriptOfThePage(): void
+    {
+        $html = $this->getProbe()['scripts'];
+        $this->assertStringContainsString('\\u003C!--\\u003Cscript\\u003E opened', $html, 'The script does not carry the text');
+        $this->assertStringNotContainsString('<!--', $html, 'The text opens a comment in the script');
+    }
+
     # The stored text is escaped at render: a tag a member typed stays text, both hard breaks and the line end of a signature break, an entity reads as CommonMark
     #[Test]
     public function renderEscapesTheTypedText(): void

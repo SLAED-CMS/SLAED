@@ -199,7 +199,7 @@
         <p class="sl-lead">Only the folder public/ of SLAED may be reachable from the web. This page shows how to set that up on your own server and on shared hosting.</p>
         <ul class="sl-meta">
           <li><span class="sl-pill sl-pill-main">Get started</span></li>
-          <li><span class="sl-pill">6 min read</span></li>
+          <li><span class="sl-pill">5 min read</span></li>
           <li><span class="sl-pill">Updated 28 Dec 2026</span></li>
         </ul>
       </header>
@@ -304,8 +304,7 @@ fastcgi_pass unix:/run/php/php8.4-fpm.sock;</code></pre></div>
   <li><p>Upload the project into your home folder, the parent of <code>public_html</code>.</p></li>
   <li><p>Move the content of <code>public/</code> into <code>public_html</code> and delete the empty <code>public/</code>.</p></li>
 </ol>
-<p>Now <code>core/</code>, <code>config/</code>, <code>storage/</code> and <code>uploads/</code> lie beside <code>public_html</code>, never inside it. The entry files find the project as the parent of their own folder, so the folder may have any name.</p>
-<div class="sl-note" data-kind="warn"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-exclamation-triangle"></use></svg><div class="sl-note-body"><p class="sl-note-title">The panel does not update public_html</p><p>An update from the panel writes into the folder <code>public/</code> of the project. The entry files and the themes in <code>public_html</code> stay old. On Apache or LiteSpeed take variant 2. Otherwise <a href="/upgrade.html#update-by-hand">update by hand</a> and put the content of <code>public/</code> into <code>public_html</code>.</p></div></div>
+<p>Now <code>core/</code>, <code>config/</code>, <code>storage/</code> and <code>uploads/</code> lie beside <code>public_html</code>, never inside it. The entry files find the project as the parent of their own folder, so the folder may have any name. An update from the panel writes into that folder too.</p>
 
 <h2 id="permissions"><span>Permissions</span><a class="sl-anchor" href="#permissions" aria-label="Link to this section"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-link-45deg"></use></svg></a></h2>
 <p>PHP creates files in three folders: <code>config/</code>, <code>storage/</code> and <code>uploads/</code>. It is not enough to make the files inside them writable. A release has no <code>config/db.php</code>, and every save of the settings replaces a file through a temporary one.</p>
@@ -484,7 +483,7 @@ chmod -R 775 config/ storage/ uploads/</code></pre></div>
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=376e4574">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=0da8c1fb">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

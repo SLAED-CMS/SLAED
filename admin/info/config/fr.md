@@ -229,20 +229,17 @@ Il existe à part un **éditeur de code** (CodeMirror par défaut) — il est to
 | Éditeur | Rôles | Format de stockage | Usage |
 |---|---|---|---|
 | **Plain Plus** (`plain`) | utilisateur, admin | texte / Markdown (le HTML est échappé) | un champ simple sans extensions ; le balisage — par Markdown et les balises spéciales ; le HTML brut — uniquement par `[usehtml]` |
-| **TOAST UI** (`toastui`) | utilisateur, admin | Markdown | un éditeur à deux modes — **Markdown** (la source) et **HTML WYSIWYG** (visuel) ; à l'enregistrement, les deux modes écrivent du **Markdown** |
+| **TOAST UI** (`toastui`) | utilisateur, admin | Markdown | un éditeur à deux modes — **Markdown** (la source) et **Visuel** ; à l'enregistrement, les deux modes écrivent du **Markdown** |
 | **CodeMirror** (`codemirror`) | utilisateur, admin | Markdown | un éditeur de texte source avec coloration du Markdown, recherche et repliage. Il stocke du Markdown, comme TOAST UI, si bien que le site passe de l'un à l'autre sans modifier les textes |
-| **TinyMCE** (`tinymce`) | admin uniquement | HTML | WYSIWYG visuel, stocke du HTML final |
-| **CKEditor** (`ckeditor`) | admin uniquement | HTML | WYSIWYG visuel, stocke du HTML final |
 
 ### Comment le contenu est traité
 
-* **Plain Plus, TOAST UI et CodeMirror** — la saisie est considérée comme du **texte / source Markdown** et stockée telle qu'elle a été tapée. À l'affichage, l'analyseur la traite : Markdown plus les balises spéciales (`[hide]`, `[tabs]`, `[attach]`, etc.), tandis que les caractères spéciaux HTML (`<`, `>`, `&`) s'affichent comme du texte. C'est le mode sûr par défaut — le HTML d'un utilisateur ne peut pas s'exécuter.
-* **TinyMCE et CKEditor** — la saisie est considérée comme du **HTML final**. Seuls les guillemets et les caractères techniques (`"`, `$`, `'`, `\`) sont échappés, les chevrons sont conservés, et à l'affichage le HTML est rendu tel quel. C'est pourquoi ces éditeurs sont accessibles **uniquement aux administrateurs**.
+Dans les trois éditeurs, la saisie est considérée comme du **texte / source Markdown** et stockée telle qu'elle a été tapée. À l'affichage, l'analyseur la traite : Markdown plus les balises spéciales (`[hide]`, `[tabs]`, `[attach]`, etc.), tandis que les caractères spéciaux HTML (`<`, `>`, `&`) s'affichent comme du texte. Le HTML d'un utilisateur ne peut donc pas s'exécuter.
 
 > [!NOTE]
-> TOAST UI a deux modes, **Markdown** et **HTML WYSIWYG**, que l'on change par des onglets. « HTML WYSIWYG » est l'édition visuelle du même document Markdown (avec mise en forme, tableaux, etc.), et non un format de stockage distinct. À l'enregistrement, quel que soit le mode, c'est du Markdown qui est écrit. Seuls les vrais éditeurs HTML (TinyMCE/CKEditor) placent du HTML final (« vivant ») dans la base.
+> TOAST UI a deux modes, **Markdown** et **Visuel**, que l'on change par des onglets. L'onglet « Visuel » montre le même document Markdown avec sa mise en forme et ses tableaux, ce n'est pas un format de stockage distinct. À l'enregistrement, quel que soit le mode, c'est du Markdown qui est écrit.
 
-### HTML brut dans les modes Plain Plus, TOAST UI et CodeMirror (pour l'administrateur)
+### HTML brut (pour l'administrateur)
 
 Le HTML brut est rarement nécessaire dans le contenu, c'est pourquoi il n'existe pas de mode « raw » distinct — pour les cas ponctuels, on utilise la balise spéciale appariée **usehtml**. La balise ouvrante `[usehtml]` se place avant le fragment HTML, et la balise fermante (la même balise, mais avec une barre oblique avant le mot) après lui. Tout ce qui se trouve entre elles sera rendu à l'affichage comme du vrai HTML. Dans l'éditeur TOAST UI, cette balise appariée s'insère par le bouton « HTML » de la barre d'outils — inutile de la taper à la main.
 
@@ -307,11 +304,11 @@ Une balise s'écrit sans espace après `[` ni avant `]` ; tout le reste entre cr
 ### Recommandations pour le choix
 
 * **Aux utilisateurs** — laissez `plain` ou `toastui` : le contenu est toujours échappé, le risque de XSS est exclu.
-* **Aux administrateurs qui travaillent en mode visuel** — `tinymce` ou `ckeditor`.
+* **Aux administrateurs qui travaillent en mode visuel** — `toastui`, onglet « Visuel ».
 * **Aux administrateurs qui écrivent le balisage à la main** — `plain` ou `toastui` (Markdown), et le HTML arbitraire par `[usehtml]`.
 
 > [!CAUTION]
-> Il ne faut pas étendre les droits de l'éditeur des utilisateurs jusqu'au stockage de HTML brut. Le contenu des utilisateurs doit toujours être échappé, sinon un risque de XSS apparaît. Les éditeurs HTML sont prévus uniquement pour des administrateurs de confiance, et les balises `[usehtml]`/`[usephp]` uniquement pour l'administrateur avec un accès complet.
+> Il ne faut pas étendre les droits de l'éditeur des utilisateurs jusqu'au stockage de HTML brut. Le contenu des utilisateurs doit toujours être échappé, sinon un risque de XSS apparaît. Les balises `[usehtml]` et `[usephp]` sont prévues uniquement pour l'administrateur avec un accès complet.
 
 ---
 

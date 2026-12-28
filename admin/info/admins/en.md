@@ -50,20 +50,18 @@ The form for adding or changing a profile is split into blocks and holds both re
 
 ### Content editor: which to choose
 
-Each administrator chooses the editor in the field **Editor**. Five content editors are available. The list of the field gives their full names: "Plain Plus", "TOAST UI Markdown 3", "CodeMirror 6", "TinyMCE 8 Community" and "CKEditor 5".
+Each administrator chooses the editor in the field **Editor**. Three content editors are available. The list of the field gives their full names: "Plain Plus", "TOAST UI Markdown 3" and "CodeMirror 6".
 
 | Editor | What it is | Who it suits |
 |---|---|---|
 | **Plain Plus** | A plain text field without add-ons. Markup goes through Markdown and special tags. | Those who write fast or put the markup in by hand. |
-| **TOAST UI** | A Markdown editor with two modes, **Markdown** (the source) and **HTML WYSIWYG** (visual). Both modes save Markdown. | The universal choice: both visual and in the source. |
+| **TOAST UI** | A Markdown editor with two modes, **Markdown** (the source) and **Visual**. Both modes save Markdown. | The universal choice: both visual and in the source. |
 | **CodeMirror** | A source editor with Markdown highlighting, search and folding. It keeps Markdown, as TOAST UI does. | Those who write Markdown by hand and want to see the markup. |
-| **TinyMCE** | A visual WYSIWYG editor that keeps ready HTML. | Those used to editing as in a word processor. |
-| **CKEditor** | A visual WYSIWYG editor that keeps ready HTML. | An alternative to TinyMCE. |
 
 > [!NOTE]
-> Plain Plus, TOAST UI and CodeMirror save the text as it is typed. The site turns Markdown markup and special tags into formatting when it shows the page. The signs `<` and `>` in such a text show as ordinary signs, not as HTML. TinyMCE and CKEditor save ready HTML. The full description of the formats of storage and processing is in the help of the section "Preferences", part "Content editors".
+> All three editors save the text as it is typed. The site turns Markdown markup and special tags into formatting when it shows the page. The signs `<` and `>` in such a text show as ordinary signs, not as HTML. The full description of the formats of storage and processing is in the help of the section "Preferences", part "Content editors".
 
-**Raw HTML in Plain Plus, TOAST UI and CodeMirror.** Arbitrary HTML goes into these modes with the paired special tag **usehtml**. The opening tag `[usehtml]` stands before the piece, and the same closing tag (with a slash before the word) after it. In TOAST UI the button "HTML" of the toolbar inserts this tag. Next to it, the button "PHP" inserts the paired tag **usephp**, which runs PHP code on output. Both tags are available only to an administrator with full access. For the others they are cut out on saving, and the buttons do not show on the toolbar.
+**Raw HTML.** Arbitrary HTML goes in with the paired special tag **usehtml**. The opening tag `[usehtml]` stands before the piece, and the same closing tag (with a slash before the word) after it. In TOAST UI the button "HTML" of the toolbar inserts this tag. Next to it, the button "PHP" inserts the paired tag **usephp**, which runs PHP code on output. Both tags are available only to an administrator with full access. For the others they are cut out on saving, and the buttons do not show on the toolbar.
 
 **Markup available in content.** The set is the same for all editors, because one parser reads it on output: Markdown (CommonMark with the GFM extensions) and the special tags of SLAED. Emoji are ordinary characters of the text.
 

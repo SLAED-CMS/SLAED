@@ -213,6 +213,7 @@ define('_EMODEUPLOADINFO','Pliki zostaną przesłane na serwer. Zaznacz te do ws
 define('_EMOVEWIN','Przenieś okno');
 define('_ENOEMBED','To pole nie może zawierać osadzonego obrazu — wstaw go przez adres.');
 define('_ENOFILE','Brak pliku');
+define('_ENOVISUAL','Ten tekst można otworzyć tylko w trybie Markdown. Zawiera kod, którego tryb wizualny nie potrafi odczytać.');
 define('_ETABS','Karty');
 define('_ETEXTLONG','Tekst jest dłuższy, niż to pole może pomieścić — najwyżej %s.');
 define('_EUPLOAD','Menedżer plików');

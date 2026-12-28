@@ -26,6 +26,9 @@ const ADIRS = ['admin', 'blocks', 'core', 'lang', 'modules', 'config'];
 $awork = str_replace('\\', '/', (string)($argv[1] ?? sys_get_temp_dir().'/slaed_update_apply'));
 $amode = (string)($argv[2] ?? 'all');
 
+# The folder of the entries on the site copy; the run moved gives it the name a shared host does
+$apub = 'public';
+
 # Remove one scratch tree, read-only files included
 function deleteProbeTree(string $path): void {
     if (is_link($path) || is_file($path)) {
@@ -198,8 +201,9 @@ function setProbeFound(string $site, string $home): void {
     file_put_contents($dir.'/state.json', json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 }
 
-# A delta leaves core/apply.php out of the package and changes core/version.php after unpacking
+# A delta leaves core/apply.php out of the package and changes core/version.php after unpacking; a moved document root gets a robots.txt of its own and a new entry
 function setProbeSite(string $work, string $base, int $port, string $step, bool $huge, bool $delta = false): PDO {
+    global $apub;
     $site = $work.'/site';
     deleteProbeTree($site);
     addProbeCopy($work.'/pristine', $site);
@@ -209,6 +213,11 @@ function setProbeSite(string $work, string $base, int $port, string $step, bool 
     addProbeCopy($work.'/package', $stage);
     mkdir($stage.'/storage/update/step', 0755, true);
     file_put_contents($stage.'/storage/update/step/'.AVER.'.sql', $step);
+    if ($apub !== 'public') {
+        rename($site.'/public', $site.'/'.$apub);
+        file_put_contents($site.'/'.$apub.'/robots.txt', "User-agent: probe\n");
+        setProbeLine($stage.'/public/index.php', '# the entry of '.AVER);
+    }
     setProbeList($stage, AVER);
     if ($delta) {
         unlink($stage.'/core/apply.php');
@@ -220,10 +229,11 @@ function setProbeSite(string $work, string $base, int $port, string $step, bool 
     return setProbeBase($base, $huge);
 }
 
-# Start the built-in server on the public/ of the site copy and wait until it answers
+# Start the built-in server on the document root of the site copy and wait until it answers
 function addProbeServer(string $work, int $port): mixed {
+    global $apub;
     $log = ['file', $work.'/server.log', 'a'];
-    $cmd = [PHP_BINARY, '-d', 'opcache.revalidate_freq=0', '-d', 'max_execution_time=60', '-S', '127.0.0.1:'.$port, '-t', $work.'/site/public'];
+    $cmd = [PHP_BINARY, '-d', 'opcache.revalidate_freq=0', '-d', 'max_execution_time=60', '-S', '127.0.0.1:'.$port, '-t', $work.'/site/'.$apub];
     $proc = proc_open($cmd, [1 => $log, 2 => $log], $pipes, $work.'/site');
     set_error_handler(static fn(): bool => true);
     for ($i = 0; $i < 50 && !($test = stream_socket_client('tcp://127.0.0.1:'.$port, $no, $err, 1)); $i++) usleep(100000);
@@ -318,7 +328,7 @@ function getProbeTree(): array {
     $out = [];
     foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)) as $item) {
         $path = str_replace('\\', '/', substr($item->getPathname(), strlen($root) + 1));
-        if ($item->isFile() && !preg_match('#^(storage|uploads|public/assets)/|^config/local\.php$#', $path)) $out[$path] = hash_file('sha256', $item->getPathname());
+        if ($item->isFile() && !preg_match('#^(storage|uploads|public(_html)?/assets)/|^config/local\.php$#', $path)) $out[$path] = hash_file('sha256', $item->getPathname());
     }
     ksort($out);
     return $out;
@@ -326,8 +336,8 @@ function getProbeTree(): array {
 
 # The copy without comments of the one stylesheet the new version changes, as a visitor receives it
 function getProbeCopy(): string {
-    global $awork;
-    return (string)file_get_contents($awork.'/site/public/assets/templates/aurora/assets/css/theme.css');
+    global $apub, $awork;
+    return (string)file_get_contents($awork.'/site/'.$apub.'/assets/templates/aurora/assets/css/theme.css');
 }
 
 # The paths two hashed trees disagree on
@@ -378,14 +388,14 @@ function getProbeStart(string $tok): array {
 
 # What the site copy shows after an installation or a rollback: version, the files of the package, settings, marks, caches and the leftovers of the run
 function getProbeLook(): array {
-    global $awork;
+    global $apub, $awork;
     $site = $awork.'/site';
     $dir = $site.'/storage/update/client';
     return ['ver' => preg_match("#'SL_VERSION', '([0-9.]+)'#", (string)file_get_contents($site.'/core/version.php'), $hit) === 1 ? $hit[1] : '',
         'new' => is_file($site.'/core/probenew.php'), 'folder' => is_file($site.'/core/probe/deep/new.txt'), 'gone' => !is_file($site.'/core/probegone.php'),
         'lang' => str_contains((string)file_get_contents($site.'/lang/en.php'), 'the language of '.AVER),
-        'theme' => str_contains((string)file_get_contents($site.'/public/templates/aurora/assets/css/theme.css'), 'the theme of '.AVER),
-        'third' => is_file($site.'/public/templates/probe3/index.html'), 'rescue' => str_contains((string)file_get_contents($site.'/core/rescue.php'), 'the rescuer of '.AVER),
+        'theme' => str_contains((string)file_get_contents($site.'/'.$apub.'/templates/aurora/assets/css/theme.css'), 'the theme of '.AVER),
+        'third' => is_file($site.'/'.$apub.'/templates/probe3/index.html'), 'rescue' => str_contains((string)file_get_contents($site.'/core/rescue.php'), 'the rescuer of '.AVER),
         'executor' => !str_contains((string)file_get_contents($site.'/core/apply.php'), 'installed executor'), 'option' => isset(getProbeConf('global')['probeopt']),
         'marks' => array_keys(getProbeConf('update')['update']['steps'] ?? []), 'local' => is_file($site.'/config/local.php'), 'lock' => is_file($dir.'/apply.lock'),
         'run' => is_dir($dir.'/run'), 'stage' => is_dir($dir.'/stage'), 'now' => is_file($dir.'/rescue.now'),
@@ -548,6 +558,26 @@ function getProbeDelta(PDO $pdo): array {
         'table' => in_array(APREF.'_probe_new', $made['tabs'], true)];
 }
 
+# A document root with the name of the host: the check of the files, the installation and going back, and whether a public/ nobody serves appeared beside it
+function getProbeMoved(PDO $pdo): array {
+    global $apub, $awork;
+    $root = $awork.'/site/'.$apub;
+    $tok = getProbeLogin()['token'];
+    $tree = getProbeTree();
+    $data = getProbeData($pdo);
+    $out = ['check' => getProbeReply('POST', 'admin.php', ['name' => 'update', 'op' => 'audit', 'token' => $tok])['code']];
+    $out['audit'] = array_intersect_key(getProbeState()['audit'] ?? [], array_flip(['changed', 'missing', 'extra']));
+    $run = getProbeStart($tok);
+    $walk = getProbeWalk($run['start']['body']);
+    $out += ['walk' => array_column($walk['steps'], 'phase'), 'look' => getProbeLook(), 'twin' => is_dir($awork.'/site/public'), 'site' => getProbeReply('GET', '')['code'],
+        'entry' => str_contains((string)file_get_contents($root.'/index.php'), 'the entry of '.AVER), 'robots' => (string)file_get_contents($root.'/robots.txt')];
+    $code = getProbeCode(getProbeReply('POST', 'admin.php', ['name' => 'update', 'op' => 'revert', 'token' => $tok]));
+    $page = getProbeReply('POST', 'admin.php', ['name' => 'update', 'op' => 'back', 'token' => $tok, 'apply' => $code['apply']]);
+    getProbeWalk($page['body']);
+    return $out + ['revert' => ['look' => getProbeLook(), 'tree' => getProbeDiff($tree, getProbeTree()), 'data' => getProbeData($pdo) === $data,
+        'twin' => is_dir($awork.'/site/public'), 'site' => getProbeReply('GET', '')['code']]];
+}
+
 # The pure parts of Update in this process: the opcache rule, the steps of a package, the plan of moves and the space formula
 function getProbeUnit(string $work): array {
     define('FUNC_FILE', true);
@@ -592,9 +622,10 @@ try {
     }
     $good = "CREATE TABLE {prefix}_probe_new (id INT NOT NULL PRIMARY KEY) ENGINE={engine};\nALTER TABLE {prefix}_admins ADD COLUMN probe_col INT NOT NULL DEFAULT 0;\n";
     $runs = ['happy' => [$good, false], 'step' => [$good."INSERT INTO {prefix}_probe_nosuch (id) VALUES (1);\n", false], 'dump' => [$good, true],
-        'crashgo' => [$good, false], 'crashback' => [$good, false], 'now' => [$good, false], 'delta' => [$good, false]];
+        'crashgo' => [$good, false], 'crashback' => [$good, false], 'now' => [$good, false], 'delta' => [$good, false], 'moved' => [$good, false]];
     foreach (($amode === 'all') ? $runs : array_intersect_key($runs, [$amode => true]) as $key => [$step, $huge]) {
         $aport = getProbePort();
+        $apub = ($key === 'moved') ? 'public_html' : 'public';
         $apdo = setProbeSite($awork, $abase, $aport, $step, $huge, $key === 'delta');
         $aproc = addProbeServer($awork, $aport);
         $report['runs'][$key] = match ($key) {
@@ -604,6 +635,7 @@ try {
             'crashgo' => getProbeCrash($apdo, 'go'),
             'crashback' => getProbeCrash($apdo, 'back'),
             'delta' => getProbeDelta($apdo),
+            'moved' => getProbeMoved($apdo),
             default => getProbeNow($apdo),
         };
         $report['runs'][$key]['logs'] = array_map(static fn(string $file): string => (string)file_get_contents($file), glob($awork.'/site/storage/logs/error_{php,sql}.log',

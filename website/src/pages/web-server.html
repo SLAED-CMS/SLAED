@@ -78,8 +78,7 @@ fastcgi_pass unix:/run/php/php8.4-fpm.sock;</sample>
   <li><p>Upload the project into your home folder, the parent of <code>public_html</code>.</p></li>
   <li><p>Move the content of <code>public/</code> into <code>public_html</code> and delete the empty <code>public/</code>.</p></li>
 </ol>
-<p>Now <code>core/</code>, <code>config/</code>, <code>storage/</code> and <code>uploads/</code> lie beside <code>public_html</code>, never inside it. The entry files find the project as the parent of their own folder, so the folder may have any name.</p>
-<note kind="warn" title="The panel does not update public_html">An update from the panel writes into the folder <code>public/</code> of the project. The entry files and the themes in <code>public_html</code> stay old. On Apache or LiteSpeed take variant 2. Otherwise <a href="/upgrade.html#update-by-hand">update by hand</a> and put the content of <code>public/</code> into <code>public_html</code>.</note>
+<p>Now <code>core/</code>, <code>config/</code>, <code>storage/</code> and <code>uploads/</code> lie beside <code>public_html</code>, never inside it. The entry files find the project as the parent of their own folder, so the folder may have any name. An update from the panel writes into that folder too.</p>
 
 <h2 id="permissions">Permissions</h2>
 <p>PHP creates files in three folders: <code>config/</code>, <code>storage/</code> and <code>uploads/</code>. It is not enough to make the files inside them writable. A release has no <code>config/db.php</code>, and every save of the settings replaces a file through a temporary one.</p>

@@ -25,17 +25,27 @@ function getMasterCheck(array $in, ApiClient $cli): array {
     return ['manifest' => getMasterOffer($in['sid'], $in['ch'], $in['v']), 'keys' => $list, 'notes' => getMasterNotes($in['sid'], $in['v'])];
 }
 
-# The archive of a served release for the mode file; a release that is waiting, paused or unknown and a kind it lacks are 404
+# The archive of a served release for the mode file, without a version the highest stable one; a waiting, paused or unknown release and a kind it lacks are 404
 function getMasterFile(array $in, ApiClient $cli): array {
     global $db;
-    $res = $db->getSqlQuery('SELECT state FROM '.PREFIX_DB.'_master_release WHERE ver = :ver', ['ver' => $in['v']]);
+    $ver = $in['v'] ?? getMasterStable();
+    $res = $db->getSqlQuery('SELECT state FROM '.PREFIX_DB.'_master_release WHERE ver = :ver', ['ver' => $ver]);
     $row = $res ? $db->getSqlRow($res) : false;
     if (!$row || !in_array($row['state'], ['beta', 'stable'], true)) throw new ApiError('no_route');
-    $data = getMasterManifest($in['v'], $row['state'])['data'] ?? [];
+    $data = getMasterManifest($ver, $row['state'])['data'] ?? [];
     $from = (string)($data['delta']['from'] ?? '');
     if ($in['kind'] === 'delta' && $from === '') throw new ApiError('no_route');
-    $name = ($in['kind'] === 'full') ? 'slaed-'.$in['v'].'.zip' : 'slaed-'.$in['v'].'-from-'.$from.'.zip';
-    return ['path' => MASTER_DIR.'/'.$in['v'].'/'.$name, 'name' => $name, 'mime' => 'application/zip'];
+    $name = ($in['kind'] === 'full') ? 'slaed-'.$ver.'.zip' : 'slaed-'.$ver.'-from-'.$from.'.zip';
+    return ['path' => MASTER_DIR.'/'.$ver.'/'.$name, 'name' => $name, 'mime' => 'application/zip'];
+}
+
+# The highest release in the state stable, or '' while there is none
+function getMasterStable(): string {
+    global $db;
+    $res = $db->getSqlQuery('SELECT ver FROM '.PREFIX_DB.'_master_release WHERE state = \'stable\'');
+    $vers = array_column($res ? ($db->getSqlRows($res) ?: []) : [], 'ver');
+    usort($vers, 'version_compare');
+    return $vers ? (string)end($vers) : '';
 }
 
 # Write the row of a site: the last state it reported, the domain erased when it sends none, a failed installation kept until the next one
@@ -182,6 +192,44 @@ function setMasterState(string $ver, string $state): bool {
     $res = $db->getSqlQuery('UPDATE '.PREFIX_DB.'_master_release SET state = :state, pauseby = :by, pfail = 0, pok = 0, changed = NOW() WHERE ver = :ver',
         ['state' => $state, 'by' => ($state === 'pause') ? 'owner' : '', 'ver' => $ver]);
     return $res !== false && $db->getSqlRowCount($res) > 0;
+}
+
+# Bring the material that offers the archive to visitors up to the highest stable release, and publish it while it is a draft; false when it cannot be written
+function updateMasterNode(int $id): bool {
+    if ($id < 1) return true;
+    try {
+        $type = array_find(getNodeTypeMap(), static fn(NodeType $one): bool => getNodeReader($one)->getNodeContent($id, $one) !== null);
+        $node = ($type !== null) ? getNodeReader($type)->getNode($id, $type) : null;
+        if ($node === null || $node->status === NodeStatus::Deleted) throw new NodeException('The material does not exist', NodeException::NOTFOUND);
+        $ver = getMasterStable();
+        if ($ver === '') return true;
+        $link = Update::HOST.'/api/v1/master/file?kind=full';
+        $new = ['name' => 'slaed-'.$ver.'.zip', 'intro' => $ver.' · '.filterSize(getMasterManifest($ver, 'stable')['data']['full']['size'] ?? 0)];
+        $was = [];
+        foreach ($node->assets ?? [] as $one) {
+            $was[] = ['id' => $one->id, 'kind' => $one->kind, 'role' => $one->role, 'src' => $one->src, 'name' => $one->name, 'title' => $one->title, 'intro' => $one->intro,
+                'sort' => $one->sort];
+        }
+        $list = array_map(static fn(array $one): array => ($one['src'] === $link) ? array_replace($one, $new) : $one, $was);
+        if (!in_array($link, array_column($list, 'src'), true)) {
+            $role = array_find_key($type->settings['assets'], static fn(array $one): bool => $one['active'] && $one['canlink'] && $one['mode'] === 'download');
+            $list[] = ['id' => null, 'kind' => 'file', 'role' => (string)$role, 'src' => $link, 'title' => '', 'sort' => 0] + $new;
+        }
+        $old = (string)($node->fields['release'] ?? '');
+        $vals = (isset($type->fields['release']) ? ['release' => $ver] : []) + ($node->fields ?? []);
+        $draft = $node->status === NodeStatus::Draft;
+        if (!$draft && $list === $was && $vals == $node->fields) return true;
+        $date = ($draft || version_compare($ver, $old, '>')) ? null : $node->pubdate;
+        $rels = array_map(static fn(NodeRelation $one): array => ['rid' => $one->rid, 'type' => $one->type, 'sort' => $one->sort], $node->rels ?? []);
+        $data = new NodeInput($node->cid, $node->cids ?? [], $node->aname, $node->title, $node->intro, (string)$node->body, $vals, $node->poll, $node->home, $node->comon,
+            $node->pinned, $date, $node->expires, $rels, $list, []);
+        $node = getNodeWriter($type)->updateNode($id, $data, $node->version);
+        if ($draft) getNodeWriter($type)->updateNodeStatus($id, NodeStatus::Published, $node->version);
+        return true;
+    } catch (NodeException $err) {
+        Logger::addSite('error', 'Master: the material of the release was not updated', ['id' => $id, 'error' => $err->getMessage()]);
+        return false;
+    }
 }
 
 # The scheduler job masterclean: today's totals by channel, version, PHP and database from the sites seen in a day, then sites and totals older than their terms go

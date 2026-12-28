@@ -213,6 +213,7 @@ define('_EMODEUPLOADINFO','Les fichiers sont téléversés sur le serveur. Coche
 define('_EMOVEWIN','Déplacer la fenêtre');
 define('_ENOEMBED','Ce champ ne peut pas contenir d\'image intégrée — insérez-la par son adresse.');
 define('_ENOFILE','Aucun fichier');
+define('_ENOVISUAL','Ce texte ne s\'ouvre qu\'en mode Markdown. Il contient du code que le mode visuel ne sait pas lire.');
 define('_ETABS','Onglets');
 define('_ETEXTLONG','Le texte est plus long que ce champ ne peut contenir — %s au maximum.');
 define('_EUPLOAD','Gestionnaire de fichiers');

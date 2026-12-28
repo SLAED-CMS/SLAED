@@ -229,20 +229,17 @@ Osobno istnieje **edytor kodu** (domyślnie CodeMirror) — w polach kodu jest u
 | Edytor | Role | Format przechowywania | Przeznaczenie |
 |---|---|---|---|
 | **Plain Plus** (`plain`) | użytkownik, administrator | tekst / Markdown (HTML jest kodowany) | proste pole bez dodatków; formatowanie — przez Markdown i znaczniki specjalne; surowy HTML — tylko przez `[usehtml]` |
-| **TOAST UI** (`toastui`) | użytkownik, administrator | Markdown | edytor z dwoma trybami — **Markdown** (źródło) i **HTML WYSIWYG** (wizualny); oba tryby przy zapisie zapisują **Markdown** |
+| **TOAST UI** (`toastui`) | użytkownik, administrator | Markdown | edytor z dwoma trybami — **Markdown** (źródło) i **Wizualny**; oba tryby przy zapisie zapisują **Markdown** |
 | **CodeMirror** (`codemirror`) | użytkownik, administrator | Markdown | edytor tekstu źródłowego z podświetlaniem Markdown, wyszukiwaniem i zwijaniem. Przechowuje Markdown, tak jak TOAST UI, więc witrynę można przełączać między nimi bez zmiany tekstów |
-| **TinyMCE** (`tinymce`) | tylko administrator | HTML | wizualny WYSIWYG, przechowuje gotowy HTML |
-| **CKEditor** (`ckeditor`) | tylko administrator | HTML | wizualny WYSIWYG, przechowuje gotowy HTML |
 
 ### Jak jest przetwarzana treść
 
-* **Plain Plus, TOAST UI i CodeMirror** — wpis jest traktowany jako **tekst / źródło Markdown** i przechowywany tak, jak został wpisany. Przy wyświetlaniu przetwarza go parser: Markdown oraz znaczniki specjalne (`[hide]`, `[tabs]`, `[attach]` itd.), a znaki specjalne HTML (`<`, `>`, `&`) są pokazywane jako tekst. To bezpieczny tryb domyślny — HTML użytkownika nie może się wykonać.
-* **TinyMCE i CKEditor** — wpis jest traktowany jako **gotowy HTML**. Kodowane są tylko cudzysłowy i znaki specjalne (`"`, `$`, `'`, `\`), nawiasy ostre zostają, a przy wyświetlaniu HTML jest oddawany bez zmian. Dlatego te edytory są dostępne **tylko administratorom**.
+We wszystkich trzech edytorach wpis jest traktowany jako **tekst / źródło Markdown** i przechowywany tak, jak został wpisany. Przy wyświetlaniu przetwarza go parser: Markdown oraz znaczniki specjalne (`[hide]`, `[tabs]`, `[attach]` itd.), a znaki specjalne HTML (`<`, `>`, `&`) są pokazywane jako tekst. Dlatego HTML użytkownika nie może się wykonać.
 
 > [!NOTE]
-> TOAST UI ma dwa tryby — **Markdown** i **HTML WYSIWYG**, przełączane kartami. „HTML WYSIWYG” to wizualna edycja tego samego dokumentu Markdown (z formatowaniem, tabelami itp.), a nie osobny format przechowywania. Przy zapisie w każdym trybie zapisywany jest Markdown. Gotowy („żywy”) HTML w bazie dają tylko prawdziwe edytory HTML (TinyMCE/CKEditor).
+> TOAST UI ma dwa tryby — **Markdown** i **Wizualny**, przełączane kartami. Karta „Wizualny” pokazuje ten sam dokument Markdown od razu z formatowaniem i tabelami, nie jest to osobny format przechowywania. Przy zapisie w każdym trybie zapisywany jest Markdown.
 
-### Surowy HTML w trybach Plain Plus, TOAST UI i CodeMirror (dla administratora)
+### Surowy HTML (dla administratora)
 
 Surowy HTML w treści jest potrzebny rzadko, dlatego nie ma osobnego trybu „raw” — w pojedynczych przypadkach używa się parzystego znacznika specjalnego **usehtml**. Znacznik otwierający `[usehtml]` stawia się przed fragmentem HTML, a zamykający (taki sam znacznik, ale z ukośnikiem przed słowem) — po nim. Wszystko, co znajdzie się między nimi, zostanie przy wyświetlaniu wyrenderowane jako prawdziwy HTML. W edytorze TOAST UI ten parzysty znacznik wstawia przycisk „HTML” na pasku narzędzi — nie trzeba go wpisywać ręcznie.
 
@@ -307,11 +304,11 @@ Znacznik pisze się bez spacji po `[` i przed `]`; wszystko inne w nawiasach kwa
 ### Zalecenia dotyczące wyboru
 
 * **Użytkownikom** — zostaw `plain` lub `toastui`: treść jest zawsze kodowana, ryzyko XSS jest wykluczone.
-* **Administratorom pracującym wizualnie** — `tinymce` lub `ckeditor`.
+* **Administratorom pracującym wizualnie** — `toastui`, karta „Wizualny”.
 * **Administratorom piszącym formatowanie ręcznie** — `plain` lub `toastui` (Markdown), a dowolny HTML — przez `[usehtml]`.
 
 > [!CAUTION]
-> Nie rozszerzaj uprawnień edytora użytkownika do przechowywania surowego HTML. Treść użytkowników musi być zawsze kodowana, inaczej pojawia się ryzyko XSS. Edytory HTML są przeznaczone tylko dla zaufanych administratorów, a znaczniki `[usehtml]`/`[usephp]` — tylko dla administratora z pełnym dostępem.
+> Nie rozszerzaj uprawnień edytora użytkownika do przechowywania surowego HTML. Treść użytkowników musi być zawsze kodowana, inaczej pojawia się ryzyko XSS. Znaczniki `[usehtml]` i `[usephp]` są przeznaczone tylko dla administratora z pełnym dostępem.
 
 ---
 

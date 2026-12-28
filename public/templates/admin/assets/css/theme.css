@@ -1633,7 +1633,6 @@ pre code.hljs {
 }
 
 .sl-div-item:has(.toastui-editor-defaultUI),
-.sl-div-item:has(.ck-editor),
 .sl-div-item:has(.cm-editor),
 .sl-div-item:has(.sl-editor) {
   grid-template-columns: 1fr;
@@ -1641,7 +1640,6 @@ pre code.hljs {
 }
 
 .sl-div-item:has(.toastui-editor-defaultUI):hover,
-.sl-div-item:has(.ck-editor):hover,
 .sl-div-item:has(.cm-editor):hover,
 .sl-div-item:has(.sl-editor):hover {
   background-color: var(--sl-bg);
@@ -1802,7 +1800,6 @@ pre code.hljs {
 }
 
 .sl-div-item:has(.toastui-editor-defaultUI) .sl-div-field,
-.sl-div-item:has(.ck-editor) .sl-div-field,
 .sl-div-item:has(.cm-editor) .sl-div-field,
 .sl-div-item:has(.sl-editor) .sl-div-field {
   display: block;
@@ -1826,10 +1823,6 @@ pre code.hljs {
 .sl-div-item-full .sl-div-field .cm-editor,
 .sl-div-item-full > .sl-form-control,
 .sl-div-item-full > textarea,
-.sl-div-item-full > .tox,
-.sl-div-item-full > .tox-tinymce,
-.sl-div-item-full > .ck,
-.sl-div-item-full > [id$="_ck"],
 .sl-div-item-full > [id$="_toast"],
 .sl-div-item-full > .toastui-editor-defaultUI {
   width: 100%;
@@ -1858,12 +1851,7 @@ pre code.hljs {
   margin-top: 0;
 }
 
-/* Forms: rich editor integration (Toast UI, CKEditor, CodeMirror) inside div-based forms */
-.sl-div-form .ck.ck-editor__main > .ck-editor__editable,
-.sl-div-form .ck.ck-editor__main > .ck-editor__editable_inline {
-  min-height: var(--sl-editor-height);
-}
-
+/* Forms: rich editor integration (Toast UI, CodeMirror) inside div-based forms */
 .sl-div-form
   .sl-div-item:has(.toastui-editor-defaultUI)
   .toastui-editor-defaultUI {
@@ -1877,19 +1865,6 @@ pre code.hljs {
   min-height: 0;
 }
 
-/* The engine writes its height inline on its mount, so only !important gives the second editor of a form twice the room */
-.sl-div-form
-  .sl-div-item:has(.ck-editor):nth-child(2 of .sl-div-item:has(.ck-editor))
-  .ck.ck-editor__main
-  > .ck-editor__editable,
-.sl-div-form
-  .sl-div-item:has(.ck-editor):nth-child(2 of .sl-div-item:has(.ck-editor))
-  .ck.ck-editor__main
-  > .ck-editor__editable_inline {
-  height: calc(var(--sl-editor-height) * 2) !important;
-  min-height: calc(var(--sl-editor-height) * 2);
-}
-
 /* The floor of a code editor is its textarea's, above the floor of a full-row field; CodeMirror then keeps the height of the field */
 .sl-div-form .sl-editor .sl-editor-code {
   min-height: var(--sl-editor-height);
@@ -1900,7 +1875,6 @@ pre code.hljs {
 .sl-div-form .toastui-editor-defaultUI .toastui-editor-contents,
 .sl-div-form .toastui-editor-defaultUI .ProseMirror,
 .sl-div-form .toastui-editor-defaultUI textarea,
-.sl-div-form .ck.ck-editor__editable,
 .sl-div-form .cm-editor .cm-content {
   cursor: text;
 }
@@ -1909,16 +1883,14 @@ pre code.hljs {
 .sl-div-form .toastui-editor-defaultUI .ProseMirror,
 .sl-div-form
   .toastui-editor-defaultUI
-  textarea:not(.toastui-editor-pseudo-clipboard),
-.sl-div-form .ck.ck-editor__editable {
+  textarea:not(.toastui-editor-pseudo-clipboard) {
   font-family: Tahoma, Arial, Verdana, sans-serif;
   font-size: var(--sl-font-body);
   line-height: 16px;
 }
 
 .sl-div-form .toastui-editor-defaultUI button,
-.sl-div-form .toastui-editor-defaultUI .toastui-editor-toolbar-icons,
-.sl-div-form .ck.ck-button {
+.sl-div-form .toastui-editor-defaultUI .toastui-editor-toolbar-icons {
   cursor: pointer;
 }
 

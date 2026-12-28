@@ -237,6 +237,22 @@ final class UpdateApplyTest extends TestCase
         $this->assertFalse($run['look']['lock']);
     }
 
+    # A document root with the name of the host, such as public_html: the check of the files, the installation and going back read and write that folder alone
+    #[Test]
+    public function aDocumentRootOfAnyNameIsUpdated(): void
+    {
+        $run = $this->getRun('moved');
+        $this->assertSame([303, ['core/apply.php', 'core/system.php'], [], []], [$run['check'], ...array_values($run['audit'])], 'The check misses the files of the root');
+        $this->assertSame(['files', 'core', 'open'], $run['walk']);
+        $this->assertNewSite($run['look'], 'public_html');
+        $this->assertTrue($run['entry'], 'The entry in public_html kept its old code');
+        $this->assertSame("User-agent: probe\n", $run['robots'], 'The installation replaced the robots.txt of the site');
+        $this->assertSame([false, 200], [$run['twin'], $run['site']], 'The installation made a folder public/ nobody serves');
+        $this->assertOldSite($run['revert']['look'], 'public_html back');
+        $this->assertSame([[], true, false, 200], [$run['revert']['tree'], $run['revert']['data'], $run['revert']['twin'], $run['revert']['site']]);
+        $this->assertSame([], $run['logs'], 'The run wrote a PHP or SQL error');
+    }
+
     # A run copy that no longer matches its hash is refused by the gate, and rescue.now put by FTP rolls back without any code and is removed
     #[Test]
     public function rescueNowRollsBackABrokenExecutor(): void

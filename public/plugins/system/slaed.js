@@ -2900,7 +2900,7 @@
 
     function isQuickCovered() {
         if (document.querySelector('dialog.sl-modal[open], .sl-toastui-editor-fullscreen, [data-sl-editor][data-full]')) return true;
-        return Array.prototype.some.call(document.querySelectorAll('.toastui-editor-popup, .ck-balloon-panel_visible, .tox-dialog, .tox-menu'), function (one) {
+        return Array.prototype.some.call(document.querySelectorAll('.toastui-editor-popup'), function (one) {
             return one.offsetParent !== null;
         });
     }

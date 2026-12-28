@@ -53,6 +53,9 @@ define('_MASTER_KEYERR','Eine Schlüsselerklärung in inbox/keys/ besteht die Pr
 define('_MASTER_KEEPSITE','Stille Websites aufbewahren, Tage');
 define('_MASTER_KEEPSTAT','Tagessummen aufbewahren, Tage');
 define('_MASTER_LIMIT','Schwelle der automatischen Pause (Anteil fehlgeschlagener Installationen in Prozent)');
+define('_MASTER_NODE','Beitrag zum Release');
+define('_MASTER_NODEDESC','Die Nummer eines Beitrags im Dateikatalog. Ein stabiles Release setzt darin Version, Größe und Link zum Archiv und veröffentlicht einen Entwurf. Der Wert 0 schaltet dies aus.');
+define('_MASTER_NODEERR','Der Beitrag № %d wurde nicht aktualisiert. Der Grund steht im statischen Fehlerprotokoll.');
 define('_MASTER_JOBS','Beim Speichern werden einmalig die Planer-Aufgaben masterclean (Tagessummen und Bereinigung) und masterwatch (automatische Pause, stündlich) angelegt.');
 define('_MASTER_RELEASE','Release');
 define('_MASTER','Master');

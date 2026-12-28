@@ -150,9 +150,9 @@ async function getPageLinks(page) {
   return links.concat(picks);
 }
 
-// Everything one document has to answer for. Run per frame and not per page: TinyMCE puts its editable body in a
-// separate document, an IDREF does not cross that boundary, and a main-frame query sees the iframe and stops - so an
-// editor with no name at all reads as clean. Ids are unique per document, which is the same reason
+// Everything one document has to answer for. Run per frame and not per page: an IDREF does not cross the
+// boundary of a document, and a main-frame query sees an iframe and stops - so a field inside one with no name at all
+// reads as clean. Ids are unique per document, which is the same reason
 function getFrameFindings() {
   const LABELABLE = 'button, input:not([type="hidden"]), meter, output, progress, select, textarea';
   // `.sl-opt-line` is the third row shape: the settings page owns its own markup, so a caption, its hint and the

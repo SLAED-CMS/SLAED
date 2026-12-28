@@ -31,10 +31,11 @@ https://slaed.info/upgrade.html.
 ```
 OWNER (own machine)                MASTER slaed.net (module master)        GitHub
 ───────────────────                ────────────────────────────────        ──────
-release.php build v8.0.1           storage/update/master/                  Release v8.0.1
-sign.php      <- key password        inbox/   <- SFTP                      (archives, for people)
-rehearse.php v8.0.1                  8.0.1/   archives, manifests, signatures
-release.php publish ──SFTP──────►
+release.cmd   <- key password       storage/update/master/                  Release v8.0.1
+  release.php build v8.0.1           inbox/   <- SFTP                      (archives, for people)
+  sign.php 8.0.1                     8.0.1/   archives, manifests, signatures
+  rehearse.php v8.0.1              the material of the file catalogue
+  release.php publish ─SFTP──────►   -> master/file, the highest stable release
                     ──gh─────────────────────────────────────────────────► 
                                    Panel -> Master:
                                      Releases · Sites · Statistics · Notes · Keys · Settings
@@ -59,7 +60,7 @@ CLIENT (every site 8.x)
 | Version | `SL_VERSION` and `SL_CODENAME` in `core/version.php`; `$conf['version']` is built from both at boot |
 | API | the branch `/api/` of `public/index.php`, `ApiRouter` and its classes in `core/classes/api/` |
 | Master | the module `modules/master/`, in the repository but never in a release archive |
-| Tools | `tools/release.php`, `tools/sign.php`, `tools/rehearse.php`, CLI only, in the repository without a secret but never in a release archive: a fork takes them from the repository for its own master |
+| Tools | `tools/release.php`, `tools/sign.php`, `tools/rehearse.php`, CLI only, and the window `tools/release.cmd` over them (`release.ps1`, its look and texts in `release.xaml`); in the repository without a secret but never in a release archive: a fork takes them from the repository for its own master |
 
 A fork changes the source of its updates by code only: the host `Update::HOST` and the factory keys `Update::PRIMARY`
 and `Update::RECOVERY`. The panel has no field for a server or a key, on purpose.
@@ -70,45 +71,66 @@ the other ideas after 8.0 wait in the list of ideas of the owner.
 
 ## Releasing
 
+**The window.** On Windows the owner starts `tools/release.cmd` after the commit of step 1, picks the key file, types
+the password once and presses "Подготовить выпуск": the window runs steps 2 to 4 one after another. "Опубликовать" is
+step 5, and "Продлить подпись" signs a published release again. The window only starts the tools below, one at a time
+and without a console, so it holds no rule of its own. It reads where the release stands from `release.php state`,
+which is why it goes on after a stop or a restart from the step that is missing. The password reaches `sign.php` through
+its input as bytes, is never written, logged or passed as an argument, and is wiped after the signature; the window
+tries it in UTF-8 and in the two code pages of Windows, since a console key ceremony stored it in one of them. On
+another system, or without the window, the same commands are typed by hand.
+
 The number `8.0.1` below only shows the shape of the commands; the real 8.0.1 is the empty release described under
 this list, so a release that carries a database step is a later one.
 
 ```
-1. Prepare    tests green, docs/VERSIONS.md, SL_VERSION in core/version.php,
+1. Prepare    tests green, docs/VERSIONS.md, SL_VERSION in core/version.php, the commit,
               a database step when the schema changed (and the same change in table.sql),
               the branches of PHP, MariaDB and MySQL with their end of support in getSupportEnd() of core/monitor.php
-2. Tag        git tag v8.0.1            (local only; publish pushes it)
-3. Build      php tools/release.php build v8.0.1
-                checks: the tag exists, the tree is clean, SL_VERSION is 8.0.1 and above the previous release,
+2. Build      php tools/release.php build v8.0.1 --tag
+                sets the tag on HEAD             (local only; publish pushes it)
+                checks: the tree is clean, SL_VERSION is 8.0.1 and above the previous release,
                         no symlink and no foreign top folder in the archive,
                         the full archive grew by no more than 20 % against the previous release
                 git archive of the tag -> slaed-8.0.1.zip (with storage/update/files.json inside)
                 delta by the two files.json -> slaed-8.0.1-from-8.0.0.zip
                 manifest-beta.json and manifest-stable.json
-4. GO         php tools/sign.php 8.0.1  -> shows version, hashes, commit -> "y" -> key password
+3. GO         php tools/sign.php 8.0.1  -> shows version, hashes, commit -> "y" -> key password
                 -> the signatures of both manifests; unpublished, nobody sees them
-5. Rehearse   php tools/rehearse.php v8.0.1
+4. Rehearse   php tools/rehearse.php v8.0.1
                 the new release clean -> the previous release clean -> update by the full archive and by the delta
                 with the real signatures -> self-check, integrity, schema = schema of the clean install
                 -> "Вернуть предыдущую версию" -> rehearsal.json with the hashes of the archives
-6. Publish    php tools/release.php publish v8.0.1
+5. Publish    php tools/release.php publish v8.0.1
                 refused: no green rehearsal of these hashes, test factory keys in the archive,
-                         or origin is not the repository of Update::PAGE (github.com/SLAED-CMS/SLAED)
+                         origin is not the repository of Update::PAGE (github.com/SLAED-CMS/SLAED),
+                         or the master takes no release: no login, its module off, no answer
                 git push of the tag -> gh release create --repo (both archives, the notes, a topic in Announcements)
                 -> SFTP into inbox/ through .part and rename
-                -> downloads back from both places and compares the hashes
-7. Desk       Master -> Releases: Accept -> To beta -> (a few days later) To stable
+                -> downloads back from both places and compares the hashes -> published.json
+6. Desk       Master -> Releases: Accept -> To beta -> (a few days later) To stable
+                -> the material of the file catalogue gets the new version by itself
 ```
 
-- **Build options.** `--from=v8.0.0` names the base of the delta (default: the previous tag), `--min=8.0.0` the lowest
-  version that may update (default: the first release with an updater, the oldest tag that has `core/version.php`),
-  `--expires=45` the lifetime of the manifest in days, `--max=<MB>` confirms a size above the 20 % limit and is
-  required for the first release, `--security` sets the flag that turns the banner of the sites red. The output is
-  `storage/release/<version>/` (gitignored); a rebuild under the same number wipes the folder and its old signatures.
-- **A red rehearsal burns no number.** The tag is local, no signature is served: delete the tag, fix, then build,
+- **Build options.** `--tag` puts the tag on HEAD, or moves it there while `origin` does not hold it; a build without
+  the option takes the tag as it lies. `--from=v8.0.0` names the base of the delta (default: the previous tag),
+  `--min=8.0.0` the lowest version that may update (default: the first release with an updater, the oldest tag that has
+  `core/version.php`), `--expires=45` the lifetime of the manifest in days, `--max=<MB>` confirms a size above the 20 %
+  limit and is required for the first release, `--security` sets the flag that turns the banner of the sites red. The
+  output is `storage/release/<version>/` (gitignored); a rebuild under the same number wipes the folder and its old
+  signatures.
+- **A red rehearsal burns no number.** The tag is local, no signature is served: fix, commit, then build with `--tag`,
   sign and rehearse again under the same number.
+- **The first release, 8.0.0,** has no previous one: `build` asks for `--max`, the rehearsal installs it clean only, and
+  it goes to stable at once, since no site is there to try it in beta.
 - **The first release after 8.0 is an empty 8.0.1** that changes only the version, beta first, then stable: it proves
   the whole chain on real sites while they are few and a fault is cheap.
+- **`sign.php --check`** opens the key file and compares it with the key in force; it signs nothing, so a wrong password
+  or the recovery key shows before a build.
+- **`release.php state`** prints one line of JSON for the window: the version and the commit of HEAD, whether the tree is
+  clean, whether `origin` holds the tag, what `storage/release/<version>/` holds (built from which commit, size, signed
+  until when, rehearsed, `published.json` with the `time` of the manifest `publish` sent) and whether the master takes a
+  release. `origin` and `master` are `null` while the host does not answer.
 - **`sign.php --refresh 8.0.1`** signs the served manifests again with a new `time` and the same lifetime; once a month,
   since a manifest lives 45 days. An expired manifest is simply not accepted: no update is offered, nothing breaks.
   The tab "Выпуски" of the master warns 10 days before `expires` of a served manifest.
@@ -118,8 +140,9 @@ this list, so a release that carries a database step is a later one.
   manifest again (`sign.php --refresh`): a site that saw a fresher manifest refuses an older `time`.
 - **Settings of the owner's machine** live in `tools/.env` (gitignored): `SLAED_KEY=<path of the primary key file>`,
   `SLAED_SFTP=user@slaed.net:22`, `SLAED_SFTP_PATH=<the folder storage/update/master of slaed.net>`. The machine needs
-  PHP CLI with `sodium`, `git`, `gh` and `sftp`. Publishing goes by SFTP only (the system OpenSSH `sftp`, a login by
-  SSH key), never by FTP.
+  PHP CLI with `sodium`, `git`, `gh`, `ssh` and `sftp`. Publishing goes over SSH only (the system OpenSSH, a login by
+  key), never by FTP. The login needs a shell beside SFTP: one command makes the folder of `inbox/` and gives it to the
+  owner of `storage/update/`, the user PHP of slaed.net runs as, who has to move the accepted files on.
 - **The GitHub release** lives in the repository `Update::PAGE` names, the one the banner of every site links to, so
   `publish` refuses while `origin` points elsewhere and passes that repository to every `gh` call; the address of
   `origin` is never printed. It carries the two signed archives, byte for byte those of the master, and notes that name
@@ -292,7 +315,17 @@ force for this site `{id, body, sig}`; every `body` is the signed bytes in base6
 - **`master/file?v=8.0.1&kind=full|delta`** serves the archive from `storage/update/master/8.0.1/` through
   `getFileStream()` in the cache mode `private`: resume, HEAD, ETag. A paused or unaccepted release answers 404. The
   action only reads (a `public` action of the API): downloads are not counted; an installation shows in the
-  version of the next check.
+  version of the next check. **Without `v`** it serves the highest release in `stable`, so `master/file?kind=full` is one
+  address for people that never changes; a site always names the version of its manifest.
+- **The material for visitors.** `node` of the settings is the number of a material, on slaed.net the one of SLAED CMS in
+  the file catalogue. After every move of a release and every saving of the settings `updateMasterNode()` brings it up to
+  the highest stable release through `NodeService`: the field `release`, one `download` resource that links to
+  `master/file?kind=full` with the name and the size of the archive, the date of publication when the version rose, and
+  the publication itself while the material is a draft. The source of the resource never changes, so its counter goes on
+  over every version; text, comments and all other resources stay as they are. After an automatic pause the address
+  serves the release before at once, while the material keeps the version until the owner's next move: a job writes no
+  material. A material that cannot be written is a warning of the panel and a line of `error_site.log`; the release moves
+  all the same.
 - `v` is strictly `X.Y.Z` and `kind` only `full` or `delta`, checked by `ApiInput` before the handler, so a version
   never becomes a path outside `storage/update/master/`. Both actions are limited per address by `checkApiFlood`
   before any query.
@@ -310,7 +343,7 @@ force for this site `{id, body, sig}`; every `body` is the signed bytes in base6
 - **Оповещения:** accept from `inbox/notes/`, the notes in force, "Деактивировать".
 - **Ключи:** fingerprints of the factory keys and of the keys in force, `kseq`, the statements; read only.
 - **Конфигурации:** the retention of silent sites (180 days) and of daily totals (730 days), the threshold of the
-  automatic pause (5 %). `config/master.php` is written by the master only and is not in git. Saving the settings
+  automatic pause (5 %), the number of the material for visitors (0: none). `config/master.php` is written by the master only and is not in git. Saving the settings
   writes the two jobs into the scheduler.
 - **The journal** is the link of the header, not a tab: the entries of this module in `admin.log`, where
   `checkAdminPost()` records every action.
@@ -376,7 +409,8 @@ scheduler of slaed.net; the shipped `config/scheduler.php` holds neither.
 - **"Сверить файлы"** compares the hashes of the shipped files with `files.json` and lists PHP files in
   `admin`, `core`, `lang` and `public` that the list does not name (`Update::AUDIT`) — a detector of a break-in. The
   panel entry renamed by the installer (`$conf['security']['afile']`) is compared with the entry `public/admin.php`
-  of the list, and a `public/setup.php` or a folder `setup/` the installer deleted is no missing file.
+  of the list, and a `public/setup.php` or a folder `setup/` the installer deleted is no missing file. A document root
+  of another name, such as `public_html`, is compared with the paths of `public/`.
 
 ## Settings, Languages and Themes
 
@@ -471,7 +505,7 @@ storage/update/
                     manifest-stable.json, signatures
 storage/backup/update/8.0.0-8.0.1/   the backup of an installation: files, config/ before the merge, database dump
 storage/backup/steps/<version>/      the dump before the steps of the light mode
-storage/release/                     the owner's machine only; gitignored: builds, rehearsal.json, notes/, keys/
+storage/release/                     the owner's machine only; gitignored: builds, rehearsal.json, published.json, notes/, keys/
 ```
 
 An archive that holds anything under `storage/update/client/` or `storage/update/master/` is refused whole.
@@ -503,9 +537,10 @@ An installation never starts by itself.
 5. **Files** (`run/apply.php`, without the core): in batches by renaming — the old file into the backup, the new one from
    `stage/`; deleted files into the backup; the entries `public/*.php`, then `core/gate.php` and `core/apply.php` last,
    `core/rescue.php` untouched; then `opcache_reset()` and, with `validate_timestamps` = 1, a pause of
-   `revalidate_freq` seconds. The `public/admin.php` of the package lands on the panel entry `public/<afile>.php` of the
-   site, a `public/setup.php` the installer deleted does not return, nor do the files of `setup/` once
-   `setup/index.php` is gone, and an identical file is not touched.
+   `revalidate_freq` seconds. The folder `public/` of the package lands on the folder of the entries, whatever name the
+   host gave it (`Update::getSitePath()`), and its `admin.php` on the panel entry `<afile>.php` of the site. A
+   `public/setup.php` the installer deleted does not return, nor do the files of `setup/` once `setup/index.php` is
+   gone, and an identical file is not touched.
 6. **The new core in the light mode:** `config/` without `local.php` is copied into the backup; the database and PHP
    steps in order, then the merge of `config/`.
 7. **Cleanup:** `config/local.php` and the caches; `stage/` stays until step 8.
@@ -648,7 +683,7 @@ symlink and throws in the middle of a walk on a backslash. Files get 0644, folde
 ## Rehearsal
 
 `tools/rehearse.php v8.0.1 [--keep]` gates every publication: `release.php publish` refuses without a green
-`storage/release/<version>/rehearsal.json` holding the SHA-256 of the same archives (`checkRehearsal()`), and
+`storage/release/<version>/rehearsal.json` holding the SHA-256 of the same archives (`isRehearsed()`), and
 `sign.php` points to it after signing.
 
 - **Clean:** the new full archive is installed through its own `setup.php` into a disposable folder and database, as a
@@ -658,6 +693,7 @@ symlink and throws in the middle of a walk on a backslash. Files get 0644, folde
   архив" gives them, so the site verifies the signature itself; the panel of the site runs "Пробная установка",
   installs, runs the self-check and "Сверить файлы", compares the schema with the clean run (columns, keys,
   engine, regardless of column order), and goes back by "Вернуть предыдущую версию" to the byte in files and schema.
+  The copies in `public/assets/` are compared after the first page, because that page writes them again.
   Non-empty journals of PHP or database errors make a run red. A database step without the same change in `table.sql`
   shows here.
 - It runs on the built-in PHP server in a disposable folder and database on the server of `config/db.php` of the tree,
@@ -731,8 +767,9 @@ on the host.
 | `UpdateGateTest` | the gate of the three entries, the manual path, the light mode and its backup (`route_probe.php gate`) |
 | `UpdateApplyTest` | the installation, every rollback, the rescuer, the executor of the package (`tests/Support/apply_probe.php`); group `release`, run by `composer test:release` |
 | `BackupPartTest` | the portion dump and restore without the core (`tests/Support/dump_probe.php`) |
-| `ReleaseToolTest` | build, sign, publish, notes and key statements in a scratch repository; the tools run without OPcache, since CLI processes of one user on Windows share one cache |
-| `MasterTest` | the master: panel, `master/check`, `master/file`, acceptance, cohort, pause, the two jobs (`route_probe.php master`) |
+| `ReleaseToolTest` | build, sign, publish, notes and key statements in a scratch repository, and which files the rehearsal compares; the tools run without OPcache, since CLI processes of one user on Windows share one cache |
+| `ReleaseWindowTest` | what the window stands on: `sign.php --check`, `build --tag`, `release.php state` at each stage, and that every text, control and refusal `release.ps1` names exists |
+| `MasterTest` | the master: panel, `master/check`, `master/file`, acceptance, cohort, pause, the material for visitors, the two jobs (`route_probe.php master`) |
 | `ApiEntryTest`, `ApiRouterTest` | the branch `/api/`, the guards in their order, the envelope, the codes, the mode `file` |
 
 `tools/api.http` holds a request for every action. Contract version 1 is the strictest part: a new rescuer must restore

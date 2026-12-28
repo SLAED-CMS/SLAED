@@ -50,20 +50,18 @@ Formularz dodawania i zmiany profilu jest podzielony na bloki logiczne i zawiera
 
 ### Edytor treści: który wybrać
 
-Każdy administrator wybiera edytor indywidualnie w polu **„Edytor”**. Dostępnych jest pięć edytorów treści. Na liście pola mają pełne nazwy: „Plain Plus”, „TOAST UI Markdown 3”, „CodeMirror 6”, „TinyMCE 8 Community” i „CKEditor 5”.
+Każdy administrator wybiera edytor indywidualnie w polu **„Edytor”**. Dostępne są trzy edytory treści. Na liście pola mają pełne nazwy: „Plain Plus”, „TOAST UI Markdown 3” i „CodeMirror 6”.
 
 | Edytor | Co to jest | Dla kogo |
 |---|---|---|
 | **Plain Plus** | Proste pole tekstowe bez dodatków; formatowanie — przez Markdown i znaczniki specjalne. | Dla tych, którzy piszą szybko albo wstawiają formatowanie ręcznie. |
-| **TOAST UI** | Edytor Markdown z dwoma trybami — **Markdown** (źródło) i **HTML WYSIWYG** (wizualny); oba tryby zapisują Markdown. | Uniwersalny wybór: i wizualnie, i w źródle. |
+| **TOAST UI** | Edytor Markdown z dwoma trybami — **Markdown** (źródło) i **Wizualny**; oba tryby zapisują Markdown. | Uniwersalny wybór: i wizualnie, i w źródle. |
 | **CodeMirror** | Edytor tekstu źródłowego z podświetlaniem Markdown, wyszukiwaniem i zwijaniem; przechowuje Markdown, tak jak TOAST UI. | Dla tych, którzy piszą Markdown ręcznie i chcą widzieć formatowanie. |
-| **TinyMCE** | Wizualny edytor WYSIWYG, przechowuje gotowy HTML. | Dla tych, którzy są przyzwyczajeni do edycji „jak w Wordzie”. |
-| **CKEditor** | Wizualny edytor WYSIWYG, przechowuje gotowy HTML. | Alternatywa dla TinyMCE. |
 
 > [!NOTE]
-> Plain Plus, TOAST UI i CodeMirror zapisują tekst tak, jak został wpisany. Formatowanie Markdown i znaczniki specjalne witryna zamienia na wygląd, gdy pokazuje stronę. Znaki `<` i `>` w takim tekście są wyświetlane jako zwykłe znaki, a nie jako HTML. TinyMCE i CKEditor zapisują gotowy HTML. Pełny opis formatów przechowywania i przetwarzania — w pomocy działu „Konfiguracja”, blok „Edytory treści”.
+> Wszystkie trzy edytory zapisują tekst tak, jak został wpisany. Formatowanie Markdown i znaczniki specjalne witryna zamienia na wygląd, gdy pokazuje stronę. Znaki `<` i `>` w takim tekście są wyświetlane jako zwykłe znaki, a nie jako HTML. Pełny opis formatów przechowywania i przetwarzania — w pomocy działu „Konfiguracja”, blok „Edytory treści”.
 
-**Surowy HTML w Plain Plus, TOAST UI i CodeMirror.** Dowolny HTML w tych trybach wstawia się parzystym znacznikiem specjalnym **usehtml**. Znacznik otwierający `[usehtml]` stawia się przed fragmentem, taki sam zamykający (z ukośnikiem przed słowem) — po nim. W TOAST UI ten znacznik wstawia przycisk „HTML” na pasku narzędzi. Obok niego przycisk „PHP” wstawia parzysty znacznik **usephp** — wykonanie kodu PHP przy wyświetlaniu. Oba znaczniki są dostępne tylko dla administratora z pełnym dostępem. U pozostałych są wycinane przy zapisie, a przyciski na pasku się nie pojawiają.
+**Surowy HTML.** Dowolny HTML wstawia się parzystym znacznikiem specjalnym **usehtml**. Znacznik otwierający `[usehtml]` stawia się przed fragmentem, taki sam zamykający (z ukośnikiem przed słowem) — po nim. W TOAST UI ten znacznik wstawia przycisk „HTML” na pasku narzędzi. Obok niego przycisk „PHP” wstawia parzysty znacznik **usephp** — wykonanie kodu PHP przy wyświetlaniu. Oba znaczniki są dostępne tylko dla administratora z pełnym dostępem. U pozostałych są wycinane przy zapisie, a przyciski na pasku się nie pojawiają.
 
 **Formatowanie dostępne w treści.** Zestaw jest jednakowy dla wszystkich edytorów, bo przetwarza go jeden parser przy wyświetlaniu: Markdown (CommonMark z rozszerzeniami GFM) i znaczniki specjalne SLAED. Emoji to zwykłe znaki tekstu.
 

@@ -14,6 +14,7 @@ define('FUNC_FILE', true);
 define('BASE_DIR', str_replace('\\', '/', dirname(__DIR__)));
 define('UPDATE_DIR', BASE_DIR.'/storage/update');
 define('RELEASE_DIR', BASE_DIR.'/storage/release');
+define('SL_AGENT', 'SLAED/release');
 require_once BASE_DIR.'/core/classes/update.php';
 
 # Print the reason to the error stream and leave with a failure code
@@ -183,12 +184,20 @@ function addDelta(string $full, string $file, array $old, array $pack): int {
     return $usize + strlen($pack['list']);
 }
 
+# Put the local tag of a release on HEAD or move it there; a tag origin holds is published and never moves
+function setReleaseTag(string $tag): void {
+    if (getTagVersion('HEAD') !== substr($tag, 1)) setFailExit('core/version.php of HEAD does not name '.substr($tag, 1));
+    if (trim(getGitText(['ls-remote', '--tags', 'origin', 'refs/tags/'.$tag])) !== '') setFailExit($tag.' is on origin already, the next release takes the next number');
+    getGitText(['tag', '-f', $tag]);
+}
+
 # Build a release from its local tag: a clean tree, the version of the code, a full archive and a delta, a size check against the last release, two manifests
 function setBuild(string $tag, array $opt): void {
     $ver = substr($tag, 1);
     if (!str_starts_with($tag, 'v') || !Update::isVersion($ver)) setFailExit('the tag is vX.Y.Z');
-    if (getCommandRun(['git', 'rev-parse', '-q', '--verify', 'refs/tags/'.$tag])['code'] !== 0) setFailExit('no local tag '.$tag.'; git tag '.$tag.' first');
     if (trim(getGitText(['status', '--porcelain', '--untracked-files=no'])) !== '') setFailExit('the tree is not clean');
+    if (isset($opt['tag'])) setReleaseTag($tag);
+    if (getCommandRun(['git', 'rev-parse', '-q', '--verify', 'refs/tags/'.$tag])['code'] !== 0) setFailExit('no local tag '.$tag.'; git tag '.$tag.' or --tag');
     $code = getTagVersion($tag);
     if ($code !== $ver) setFailExit('core/version.php of '.$tag.' names '.($code === '' ? 'no version' : $code));
     $tags = getReleaseTags();
@@ -279,25 +288,46 @@ function getGhPath(): string {
     return (PHP_OS_FAMILY === 'Windows' && is_file($win)) ? $win : 'gh';
 }
 
-# Put files into one folder of inbox/ of the master by SFTP, each as .part and then renamed, and fetch each back to compare its SHA-256
+# The login, the port and the folder of the master on its server, as tools/.env names them, or a stop
+function getMasterPlace(): array {
+    $path = rtrim(getEnvValue('SLAED_SFTP_PATH'), '/');
+    $good = preg_match('#^([^@\s]+@[^:\s]+)(?::(\d+))?$#', getEnvValue('SLAED_SFTP'), $hit) === 1 && $path !== '';
+    if (!$good) setFailExit('tools/.env names no SLAED_SFTP=user@host:port and SLAED_SFTP_PATH');
+    return ['login' => $hit[1], 'port' => $hit[2] ?? '22', 'path' => $path];
+}
+
+# Make a folder of inbox/ of the master and give it and those above to the owner of the folder around the master, the user PHP of the site moves the files on as
+function addInboxDir(string $sub): string {
+    $site = getMasterPlace();
+    $dirs = [basename($site['path'])];
+    foreach (explode('/', rtrim('inbox/'.$sub, '/')) as $part) $dirs[] = end($dirs).'/'.$part;
+    $cmd = "cd '".dirname($site['path'])."' && mkdir -p '".end($dirs)."' && chown --reference=. '".implode("' '", $dirs)."'";
+    $res = getCommandRun(['ssh', '-o', 'BatchMode=yes', '-p', $site['port'], $site['login'], $cmd]);
+    if ($res['code'] !== 0) setFailExit('ssh: '.$res['err']);
+    return dirname($site['path']).'/'.end($dirs);
+}
+
+# Whether the master takes a release: its module answers at the fixed address of the core, 404 is a module that is off, null a site that does not answer
+function isMasterOn(): ?bool {
+    $code = Update::getRemote('/api/v1/master/check', [])['code'];
+    return ($code === 0) ? null : $code !== 404;
+}
+
+# Put files into one folder of inbox/ of the master by SFTP, each as .part and then renamed, and fetch each back to compare
 function setInboxUpload(string $sub, array $files): void {
-    $host = getEnvValue('SLAED_SFTP');
-    $root = rtrim(getEnvValue('SLAED_SFTP_PATH'), '/');
-    if (!preg_match('#^([^@\s]+@[^:\s]+)(?::(\d+))?$#', $host, $hit) || $root === '') setFailExit('tools/.env names no SLAED_SFTP=user@host:port and SLAED_SFTP_PATH');
-    $dest = $root.'/inbox/'.$sub;
+    $site = getMasterPlace();
+    $dest = addInboxDir($sub);
     $back = sys_get_temp_dir().'/slaed-back-'.bin2hex(random_bytes(4));
     mkdir($back);
-    $lines = ['-mkdir "'.$root.'/inbox"'];
-    $path = '';
-    foreach (explode('/', $sub) as $part) $lines[] = '-mkdir "'.$root.'/inbox'.($path .= '/'.$part).'"';
+    $lines = [];
     foreach ($files as $file) {
         $name = basename($file);
         array_push($lines, 'put "'.$file.'" "'.$dest.'/'.$name.'.part"', '-rm "'.$dest.'/'.$name.'"', 'rename "'.$dest.'/'.$name.'.part" "'.$dest.'/'.$name.'"',
             'get "'.$dest.'/'.$name.'" "'.$back.'/'.$name.'"');
     }
-    $batch = $back.'/batch.txt';
+    $batch = tempnam(sys_get_temp_dir(), 'slb');
     file_put_contents($batch, implode("\n", $lines)."\n");
-    $res = getCommandRun(['sftp', '-b', $batch, '-P', $hit[2] ?? '22', $hit[1]]);
+    $res = getCommandRun(['sftp', '-b', $batch, '-P', $site['port'], $site['login']]);
     unlink($batch);
     if ($res['code'] !== 0) setFailExit('sftp: '.$res['err']);
     foreach ($files as $file) {
@@ -337,15 +367,31 @@ function getReleaseNotes(string $repo, string $tag, array $packs): string {
     return implode("\n", $out);
 }
 
-# Stop unless tools/rehearse.php left a green record of exactly the archives the signed manifest names
-function checkRehearsal(string $dir, array $man): void {
+# Whether tools/rehearse.php left a green record of exactly the archives the manifest names
+function isRehearsed(string $dir, array $man): bool {
     $rec = is_file($dir.'/rehearsal.json') ? json_decode((string)file_get_contents($dir.'/rehearsal.json'), true) : null;
-    $green = is_array($rec) && ($rec['version'] ?? '') === $man['version'] && ($rec['full'] ?? '') === $man['full']['sha256']
+    return is_array($rec) && ($rec['version'] ?? '') === $man['version'] && ($rec['full'] ?? '') === $man['full']['sha256']
         && ($rec['delta'] ?? null) === ($man['delta']['sha256'] ?? null);
-    if (!$green) setFailExit('no green rehearsal of these archives; php tools/rehearse.php v'.$man['version']);
 }
 
-# Publish a signed release: real factory keys published in the README, valid signatures, a green rehearsal, then the tag, the GitHub release and the inbox of the master
+# How far the release core/version.php of HEAD names has come, for the window tools/release.ps1; origin and master are null while their host does not answer
+function getReleaseState(): array {
+    $ver = getTagVersion('HEAD');
+    $dir = RELEASE_DIR.'/'.$ver;
+    $name = $dir.'/manifest-stable.json';
+    $man = is_file($name) && is_file($dir.'/slaed-'.$ver.'.zip') ? json_decode((string)file_get_contents($name), true) : null;
+    $sent = is_file($dir.'/published.json') ? json_decode((string)file_get_contents($dir.'/published.json'), true) : null;
+    $tag = getCommandRun(['git', 'ls-remote', '--tags', 'origin', 'refs/tags/v'.$ver]);
+    [$hash, $date, $text] = array_pad(explode("\n", trim(getGitText(['log', '-1', '--format=%H%n%cs%n%s']))), 3, '');
+    $out = ['version' => $ver, 'commit' => $hash, 'date' => $date, 'text' => $text, 'dirty' => trim(getGitText(['status', '--porcelain', '--untracked-files=no'])) !== '',
+        'origin' => ($tag['code'] === 0) ? trim($tag['out']) !== '' : null, 'built' => '', 'size' => 0, 'security' => false, 'signed' => false, 'expires' => 0, 'green' => false,
+        'sent' => false, 'master' => isMasterOn()];
+    if (!is_array($man)) return $out;
+    return ['built' => $man['commit'], 'size' => $man['full']['size'], 'security' => $man['security'], 'signed' => is_file($name.'.sig') && is_file($dir.'/manifest-beta.json.sig'),
+        'expires' => $man['expires'], 'green' => isRehearsed($dir, $man), 'sent' => ($sent['time'] ?? 0) === $man['time']] + $out;
+}
+
+# Publish a signed release: factory keys the README names, valid signatures, a green rehearsal and a master that takes the release come before anything goes public
 function setPublish(string $tag): void {
     $ver = substr($tag, 1);
     if (!str_starts_with($tag, 'v') || !Update::isVersion($ver)) setFailExit('the tag is vX.Y.Z');
@@ -370,10 +416,12 @@ function setPublish(string $tag): void {
         }
         $files[] = $dir.'/'.$name;
     }
-    checkRehearsal($dir, $data);
-    if (getEnvValue('SLAED_SFTP') === '' || getEnvValue('SLAED_SFTP_PATH') === '') setFailExit('tools/.env names no SLAED_SFTP and SLAED_SFTP_PATH');
+    if (!isRehearsed($dir, $data)) setFailExit('no green rehearsal of these archives; php tools/rehearse.php '.$tag);
+    getMasterPlace();
     $repo = getReleaseRepo();
     checkReleaseRepo($repo);
+    if (isMasterOn() !== true) setFailExit('the master at '.Update::HOST.' takes no release, its module is off or the site does not answer');
+    addInboxDir('');
     if (trim(getGitText(['ls-remote', '--tags', 'origin', 'refs/tags/'.$tag])) === '') getGitText(['push', 'origin', 'refs/tags/'.$tag]);
     $gh = getGhPath();
     $zips = array_map(static fn(string $name): string => $dir.'/'.$name, array_keys($packs));
@@ -391,6 +439,7 @@ function setPublish(string $tag): void {
     }
     if (is_dir($back)) rmdir($back);
     setInboxUpload($ver, $files);
+    file_put_contents($dir.'/published.json', json_encode(['version' => $ver, 'time' => $data['time']])."\n");
     fwrite(STDOUT, 'Published '.$ver.'; next: Master → Releases → Accept on slaed.net'."\n");
 }
 
@@ -435,7 +484,7 @@ function addNote(array $opt): void {
     fwrite(STDOUT, 'Note '.$data['id'].' written; next: php tools/sign.php --note '.$data['id']."\n");
 }
 
-$args = getArgs($argv, ['security']);
+$args = getArgs($argv, ['security', 'tag']);
 $mode = (string)($args['pos'][0] ?? '');
 $opt = $args['opt'];
 if ($mode === 'build' && isset($args['pos'][1])) setBuild((string)$args['pos'][1], $opt);
@@ -443,8 +492,9 @@ elseif ($mode === 'publish' && isset($opt['note'])) setPublishItem('notes', (str
 elseif ($mode === 'publish' && isset($opt['keys'])) setPublishItem('keys', (string)$opt['keys']);
 elseif ($mode === 'publish' && isset($args['pos'][1])) setPublish((string)$args['pos'][1]);
 elseif ($mode === 'note') addNote($opt);
+elseif ($mode === 'state') fwrite(STDOUT, json_encode(getReleaseState(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE)."\n");
 else {
-    fwrite(STDERR, 'Usage: php tools/release.php build vX.Y.Z [--from=..] [--min=..] [--expires=45] [--max=<MB>] [--security] | publish vX.Y.Z | publish --note=<id>'
-        ." | publish --keys=<kseq> | note --level ..\n");
+    fwrite(STDERR, 'Usage: php tools/release.php build vX.Y.Z [--tag] [--from=..] [--min=..] [--expires=45] [--max=<MB>] [--security] | publish vX.Y.Z | publish --note=<id>'
+        ." | publish --keys=<kseq> | note --level .. | state\n");
     exit(1);
 }

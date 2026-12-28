@@ -207,8 +207,8 @@ final class MasterTest extends TestCase
     public function theSettingsRegisterTheJobs(): void
     {
         $run = $this->getRun()['master'];
-        $this->assertSame([[303, 303, 303, 303], false], $run['refuse'], 'a term that is a text, a minus, a long number or past its bounds wrote config/master.php');
-        $this->assertSame(['master' => ['keep' => '365', 'limit' => '7', 'silent' => '90']], $run['config']);
+        $this->assertSame([[303, 303, 303, 303, 303], false], $run['refuse'], 'a term that is a text, a minus, a long number or past its bounds wrote config/master.php');
+        $this->assertSame(['master' => ['keep' => '365', 'limit' => '7', 'node' => '0', 'silent' => '90']], $run['config']);
         $this->assertSame(['masterclean' => ['masterclean', '1'], 'masterwatch' => ['masterwatch', '1']], $run['jobs']);
         $ship = require BASE_DIR.'/config/scheduler.php';
         $this->assertArrayNotHasKey('masterclean', $ship['scheduler']['jobs'], 'The shipped scheduler carries a job of the master');
@@ -217,6 +217,34 @@ final class MasterTest extends TestCase
         foreach (['masterclean', 'masterwatch', 'modules/master'] as $word) {
             $this->assertStringNotContainsString($word, $core, 'The core names the master, which only modules/master/scheduler.php may declare');
         }
+    }
+
+    # The material named in the settings follows the highest stable release: version, size and one constant link; its text, its counter and the date of a lower version stay
+    #[Test]
+    public function theMaterialFollowsTheStableRelease(): void
+    {
+        $run = $this->getRun()['master']['node'];
+        $link = Update::HOST.'/api/v1/master/file?kind=full';
+        $this->assertSame([0, 1, []], [$run['zero']['row']['status'], $run['zero']['row']['version'], $run['zero']['files']], 'The value 0 touched a material');
+        $want = ['zero' => '8.0.2', 'first' => '8.0.2', 'lower' => '8.0.2', 'paused' => '8.0.1', 'none' => '', 'back' => '8.0.2'];
+        foreach ($want as $step => $ver) {
+            $this->assertSame([($ver === '') ? 404 : 200, $ver], $run[$step]['sent'], 'master/file without a version, step '.$step);
+            if ($step === 'zero') continue;
+            $text = ($ver === '') ? '8.0.1' : $ver;
+            $row = $run[$step]['row'];
+            $this->assertSame([2, 'SLAED CMS 8', 'Body of the release', ['release' => $text]], [$row['status'], $row['title'], $row['body'], $row['field']], 'Step '.$step);
+            $this->assertCount(1, $run[$step]['files'], 'The material holds more than one link, step '.$step);
+            $file = $run[$step]['files'][0];
+            $this->assertSame(['file', 'files', $link, 'slaed-'.$text.'.zip'], [$file['kind'], $file['role'], $file['src'], $file['name']]);
+            $this->assertStringStartsWith($text.' · 421 ', $file['intro']);
+            $this->assertSame(($step === 'first') ? 0 : 1, $file['hits'], 'The counter of the link does not go on, step '.$step);
+        }
+        $this->assertSame([302, $link], $run['go'], 'The button of the material does not lead to the archive');
+        $this->assertSame($run['first']['row']['version'], $run['lower']['row']['version'], 'A lower release wrote the material');
+        $this->assertSame('2026-01-01 10:00:00', $run['paused']['row']['published'], 'The return to a lower version moved the date');
+        $this->assertNotSame('2026-01-01 10:00:00', $run['back']['row']['published'], 'A higher version kept the old date');
+        $this->assertSame([4, $run['back']['row']['version']], [$run['gone']['row']['status'], $run['gone']['row']['version']], 'A deleted material was written');
+        $this->assertSame([1, 3, '999'], $run['wrong'], 'A deleted material and a number that names none are logged, and the panel shows the number');
     }
 
     # masterclean writes today's totals and removes what outlived the saved terms; without the module the job is disabled, never failed

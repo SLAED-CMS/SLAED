@@ -78,8 +78,7 @@ fastcgi_pass unix:/run/php/php8.4-fpm.sock;</sample>
   <li><p>Laden Sie das Projekt in Ihren Home-Ordner hoch, den übergeordneten Ordner von <code>public_html</code>.</p></li>
   <li><p>Verschieben Sie den Inhalt von <code>public/</code> nach <code>public_html</code> und löschen Sie den leeren Ordner <code>public/</code>.</p></li>
 </ol>
-<p>Jetzt liegen <code>core/</code>, <code>config/</code>, <code>storage/</code> und <code>uploads/</code> neben <code>public_html</code>, nie darin. Die Einstiegsdateien finden das Projekt im übergeordneten Ordner ihres eigenen Ordners, deshalb darf dieser Ordner beliebig heißen.</p>
-<note kind="warn" title="Das Panel aktualisiert public_html nicht">Ein Update aus dem Panel schreibt in den Ordner <code>public/</code> des Projekts. Die Einstiegsdateien und die Themes in <code>public_html</code> bleiben alt. Nehmen Sie bei Apache oder LiteSpeed Variante 2. Andernfalls <a href="/upgrade.html#update-by-hand">aktualisieren Sie von Hand</a> und legen den Inhalt von <code>public/</code> in <code>public_html</code>.</note>
+<p>Jetzt liegen <code>core/</code>, <code>config/</code>, <code>storage/</code> und <code>uploads/</code> neben <code>public_html</code>, nie darin. Die Einstiegsdateien finden das Projekt im übergeordneten Ordner ihres eigenen Ordners, deshalb darf dieser Ordner beliebig heißen. Auch ein Update aus dem Panel schreibt in diesen Ordner.</p>
 
 <h2 id="permissions">Zugriffsrechte</h2>
 <p>PHP legt Dateien in drei Ordnern an: <code>config/</code>, <code>storage/</code> und <code>uploads/</code>. Es reicht nicht, die Dateien darin beschreibbar zu machen. Eine Version enthält keine <code>config/db.php</code>, und jedes Speichern der Einstellungen ersetzt eine Datei über eine temporäre Datei.</p>

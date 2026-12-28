@@ -213,7 +213,7 @@ composer quality
 - **Backend:** PHP 8.4+
 - **Database:** `Database` class in `core/classes/pdo.php` with prepared statements and `getSql*` methods
 - **Template Runtime:** `core/classes/template.php`
-- **Editors / JS Plugins:** `Editor` class in `core/classes/editor.php`, pluggable editor system under `public/plugins/editors/` (bundled drivers: ckeditor, codemirror, plain, tinymce, toastui). Additional plugins: altcha, highlightjs, htmx, presentation, tablesort, system
+- **Editors / JS Plugins:** `Editor` class in `core/classes/editor.php`, pluggable editor system under `public/plugins/editors/` (bundled drivers: codemirror, plain, toastui). Additional plugins: altcha, highlightjs, htmx, presentation, tablesort, system
 - **Content Parsing:** `Parser` class in `core/classes/parser.php`
 - **Security Helpers:** `getVar()`, `getSiteToken()`, `checkSiteToken()`, `getPassHash()`, `checkPassHash()`
 - **Icons:** Bootstrap Icons, a local copy in each theme under `assets/vendor/bootstrap-icons/` with the stylesheet and the WOFF2 font only, rendered through `fragments/bootstrap-icon.html`
@@ -354,7 +354,7 @@ SLAED/                      # Project root, uploaded to the server as a whole
 ├── public/                 # Document root, the only folder a browser reaches
 │   ├── plugins/            # JavaScript plugins and editors
 │   │   ├── altcha/         # ALTCHA captcha, a proof of work instead of pictures
-│   │   ├── editors/        # Editors CKEditor, CodeMirror, TinyMCE, Toast UI and a plain field
+│   │   ├── editors/        # Editors CodeMirror, Toast UI and a plain field
 │   │   ├── highlightjs/    # Code highlighting by highlight.js
 │   │   ├── htmx/           # Partial page updates by htmx
 │   │   ├── presentation/   # Script of the presentation page

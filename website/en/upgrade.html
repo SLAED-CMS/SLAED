@@ -286,7 +286,6 @@
   <li><b>Free space.</b> The window <span class="sl-ui"><span>Install</span></span> says how much space the installation needs and how much is free. When space is short, the button stays off and says how much to free. When the host hides the free space, check it yourself and tick <span class="sl-ui"><span>The free space is checked by hand</span></span>.</li>
   <li><b>Rights to write.</b> A release replaces files of the whole project. After the download, the page lists the files PHP may not write, and the installation does not start. Make the account PHP runs under the owner of the project, or <a href="#update-by-hand">update by hand</a>.</li>
   <li><b>Settings are safe.</b> The files in <code>config/</code> and <code>public/robots.txt</code> belong to your site. A release never replaces them. It only adds new options.</li>
-  <li><b>A site in <code>public_html</code>.</b> In <a href="/web-server.html#variant-3-the-root-is-fixed-and-its-parent-folder-is-yours">variant 3</a> of shared hosting the content of <code>public/</code> lies in <code>public_html</code>. The panel does not update that folder. <a href="#update-by-hand">Update by hand</a> instead.</li>
 </ul>
 <div class="sl-note" data-kind="info"><svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-info-circle"></use></svg><div class="sl-note-body"><p class="sl-note-title">Language files and themes</p><p>A release replaces the language files and the themes <code>admin</code> and <code>aurora</code> as a whole, without asking. This includes edits made in the Language editor or in the file manager. The old files stay in the backup of the installation.</p></div></div>
 
@@ -371,6 +370,7 @@
   <li>Never upload the folder <code>config/</code>. It holds the settings of your site. New settings of the release do not get into your files this way, and the site uses their default values.</li>
   <li>Never upload <code>public/robots.txt</code>. It belongs to your site.</li>
   <li>Upload <code>public/admin.php</code> under the name of your panel file. Otherwise a second entry to the panel appears under a name everyone knows.</li>
+  <li>In <a href="/web-server.html#variant-3-the-root-is-fixed-and-its-parent-folder-is-yours">variant 3</a> of shared hosting upload the content of <code>public/</code> into <code>public_html</code>.</li>
   <li>Delete <code>public/setup.php</code> and the folder <code>setup/</code> after the upload.</li>
   <li>Then open the panel. The site answers 503 until an administrator with full access signs in there and presses <span class="sl-ui"><span>Apply database steps</span></span>. The panel backs up the database first.</li>
   <li>The upload does not delete files the release removed. <span class="sl-ui"><span>Compare files</span></span> shows foreign PHP files afterwards. Delete them.</li>
@@ -530,7 +530,7 @@
   </div>
 </footer>
 <p class="sl-live" role="status"></p>
-<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=376e4574">
+<dialog class="sl-search" id="sl-search" aria-label="Search the documentation" data-index="/search.json?v=0da8c1fb">
   <div class="sl-search-bar">
     <svg class="sl-icon" aria-hidden="true"><use href="/assets/icons.svg?v=332e301b#i-search"></use></svg>    <input type="search" placeholder="Search the documentation" aria-label="Search the documentation" role="combobox"
       aria-expanded="true" aria-controls="sl-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false">

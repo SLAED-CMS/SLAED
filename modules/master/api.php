@@ -19,6 +19,6 @@ return [
             'fs' => ['num', 9, 'def' => 0],
         ]],
         'file' => ['method' => 'GET', 'auth' => 'public', 'reply' => 'file', 'cache' => 3600, 'call' => 'getMasterFile',
-            'params' => ['v' => 'ver', 'kind' => ['word', ['full', 'delta']]]],
+            'params' => ['v' => ['ver', 'def' => null], 'kind' => ['word', ['full', 'delta']]]],
     ],
 ];

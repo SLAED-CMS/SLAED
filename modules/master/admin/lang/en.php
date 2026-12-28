@@ -53,6 +53,9 @@ define('_MASTER_KEYERR','A key statement in inbox/keys/ fails its check (%s); th
 define('_MASTER_KEEPSITE','Keep silent sites, days');
 define('_MASTER_KEEPSTAT','Keep daily totals, days');
 define('_MASTER_LIMIT','Automatic pause threshold (share of failed installs in percent)');
+define('_MASTER_NODE','Release material');
+define('_MASTER_NODEDESC','The number of a material in the file catalogue. A stable release sets its version, size and link to the archive, and publishes a draft. The value 0 switches this off.');
+define('_MASTER_NODEERR','Material No. %d was not updated. The reason is in the static error log.');
 define('_MASTER_JOBS','Saving also adds the scheduler jobs masterclean (daily totals and cleanup) and masterwatch (automatic pause, hourly) once.');
 define('_MASTER_RELEASE','Release');
 define('_MASTER','Master');
