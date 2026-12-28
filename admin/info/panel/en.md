@@ -2,6 +2,8 @@
 
 This page describes what is the same on all screens of the panel. These are the header and the menu, the window "Options", the quick jump Ctrl+K, the bell, the end of the session, the floating menu, lists and forms. The item **Help** in the window "Options" and in Ctrl+K opens it.
 
+If SLAED CMS helps you, you can [give the project a star on GitHub](https://github.com/SLAED-CMS/SLAED).
+
 > [!TIP]
 > Almost everything here works from the keyboard. A summary of the keys is at the end of the page.
 

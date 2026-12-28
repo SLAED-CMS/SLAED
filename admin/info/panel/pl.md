@@ -2,6 +2,8 @@
 
 Ta strona opisuje to, co jest takie samo na wszystkich ekranach panelu administratora. To nagłówek i menu, okno „Opcje”, szybkie przejście Ctrl+K, dzwonek, koniec sesji, pływające menu, listy i formularze. Otwiera ją pozycja **Pomoc** w oknie „Opcje” i w Ctrl+K.
 
+Jeśli SLAED CMS pomaga Ci w pracy, możesz [przyznać projektowi gwiazdkę na GitHubie](https://github.com/SLAED-CMS/SLAED).
+
 > [!TIP]
 > Prawie wszystko tutaj działa z klawiatury. Zestawienie klawiszy — na końcu strony.
 

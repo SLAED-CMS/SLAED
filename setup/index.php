@@ -616,7 +616,7 @@ function setSetupDone(array &$state): array {
     if ($state['note'] !== '') $alert .= getSetupAlert($state['note'], 'warn');
     $state = [];
     return ['lead' => $lead, 'alert_html' => $alert, 'is_done' => true, 'site_url' => $site['url'].'/', 'site_text' => _OPENSITE, 'panel_url' => $panel,
-        'panel_text' => _SETUP_OPENPANEL];
+        'panel_text' => _SETUP_OPENPANEL, 'star_text' => _SETUP_STAR];
 }
 
 # Refuse an installed site with no form, write or delete; a kept installer, a development copy too, leaves the warning of the panel instead

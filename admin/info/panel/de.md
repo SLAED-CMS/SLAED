@@ -2,6 +2,8 @@
 
 Diese Seite beschreibt, was auf allen Bildschirmen des Admin-Panels gleich ist. Das sind die Kopfzeile und das Menü, das Fenster „Optionen“, der Schnellzugriff Strg+K, die Glocke, das Ende der Sitzung, das schwebende Menü, die Listen und die Formulare. Sie öffnet der Menüpunkt **Hilfe** im Fenster „Optionen“ und in Strg+K.
 
+Wenn Ihnen SLAED CMS hilft, können Sie [dem Projekt auf GitHub einen Stern geben](https://github.com/SLAED-CMS/SLAED).
+
 > [!TIP]
 > Fast alles hier funktioniert mit der Tastatur. Eine Übersicht der Tasten steht am Ende der Seite.
 

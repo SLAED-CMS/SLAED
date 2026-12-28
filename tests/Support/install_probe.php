@@ -384,6 +384,8 @@ function getInstallSetup(PDO $pdo, string $base): array {
     $out['setup'] = [getInstallStop($walk),getInstallStop($run), $done['code'], getInstallStop($done), $glob['homeurl'] ?? '', $glob['language'] ?? '',
         getInstallConf('db')['db']['prefix'] ?? ''];
     $jar = (string)file_get_contents($jpath);
+    $link = 'href="https://github.com/SLAED-CMS/SLAED"';
+    $out['support'] = [str_contains($page['body'], $link), substr_count($done['body'], $link), str_contains($done['body'], 'rel="noopener noreferrer"')];
     $out['done'] = [checkInstallSaid($done, 'http://127.0.0.1:'.$iguard.'/admin.php'), is_file($isite.'/public/setup.php') || is_dir($isite.'/setup'),
         str_contains($jar, $glob['user_c'].'-language'."\t".$ilang)];
     $out['notice'] = [substr_count($done['body'], 'class="sl-alert sl-alert-'), str_contains($done['body'], 'jokes')];

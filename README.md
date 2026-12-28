@@ -7,7 +7,7 @@
   </a>
 </p>
 
-<h3 align="center">A free system for building websites. Developed since 2005.</h3>
+<h3 align="center">A self-hosted PHP CMS with a visual site builder and a built-in forum</h3>
 
 <p align="center">
   <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-8.4%2B-slateblue.svg" alt="PHP Version"></a>
@@ -19,19 +19,21 @@
 </p>
 
 <p align="center">
-  <a href="https://slaed.net">Website</a> ·
-  <a href="https://demo.slaed.info">Demo</a> ·
+  <a href="https://demo.slaed.info/admin.php">Try the admin panel</a> ·
+  <a href="https://demo.slaed.info/">Live site</a> ·
   <a href="https://slaed.info">Documentation</a> ·
-  <a href="https://slaed.net/slaed-8.0.0.zip">Download</a> ·
+  <a href="https://slaed.net/slaed-8.0.0.zip">Download the alpha</a> ·
   <a href="https://slaed.net/forum">Forum</a> ·
   <a href="https://github.com/SLAED-CMS/SLAED/discussions">Discussions</a>
 </p>
 
-With SLAED CMS you build a website and manage it in the browser, without programming.
-It suits a news site, a community with a forum or a company site.
-See it live: [slaed.net](https://slaed.net) runs on SLAED CMS 8.0.
-Try the panel without installing: [demo.slaed.info](https://demo.slaed.info), login `demo`, password `demo`, reset every hour.
-Read the documentation: [slaed.info](https://slaed.info) in English, [slaed.de](https://slaed.de) in German.
+Build a news site or a community in your browser. SLAED includes 16 content sections, member accounts and private messages in six languages.
+The project started in 2005. [slaed.net](https://slaed.net) runs on SLAED CMS 8.
+
+**Try it in a minute.** Sign in to the [demo panel](https://demo.slaed.info/admin.php) with `demo` as both the username and password.
+Open **Site builder**, move a section and undo the change. The shared demo resets every hour.
+
+If SLAED is useful to you, **star this repository** to help others discover it.
 
 > [!IMPORTANT]
 > Version 8.0 «Phoenix» is in open alpha testing. Try it on a test site, not on a live one.
@@ -49,8 +51,15 @@ Read the documentation: [slaed.info](https://slaed.info) in English, [slaed.de](
 
 ## Try It
 
-The fastest way is the [public demo](https://demo.slaed.info): open its [admin panel](https://demo.slaed.info/admin.php) and sign in with the login `demo` and the password `demo`.
-The demo goes back to a clean copy every hour, so what you change there does not stay.
+[Watch the site builder walkthrough](https://youtu.be/43vFUqjBrEA) or follow the guide in [English](https://slaed.info/site-builder.html) or [German](https://slaed.de/site-builder.html).
+
+<details>
+  <summary>See the site builder on a new installation</summary>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="website/en/assets/img/shots/site-builder-night.webp">
+    <img src="website/en/assets/img/shots/site-builder.webp" alt="Site builder showing the page structure, live layout and editing controls">
+  </picture>
+</details>
 
 To install it on your own hosting:
 
@@ -59,7 +68,7 @@ To install it on your own hosting:
 3. Install it as the guide says: [in English](INSTALL.md), [по-русски](INSTALL.ru.md), or [step by step](https://slaed.info/installation.html)
 
 Already have a website? The [migration tool](https://github.com/SLAED-CMS/slaed-migration) moves it to SLAED CMS 8 from 14 platforms, among them WordPress, Joomla, Drupal and DataLife Engine.
-One PHP script guides you through the transfer in the browser.
+One PHP script lets you review content and user counts before importing. Rehearse the transfer on a test site with a backup.
 
 Questions go to the [forum](https://slaed.net/forum) (RU) and to [GitHub Discussions](https://github.com/SLAED-CMS/SLAED/discussions) (EN).
 

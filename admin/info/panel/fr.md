@@ -2,6 +2,8 @@
 
 Cette page décrit ce qui est identique sur tous les écrans du panneau d'administration. Ce sont l'en-tête et le menu, la fenêtre « Options », l'accès rapide Ctrl+K, la cloche, la fin de session, le menu flottant, les listes et les formulaires. Elle s'ouvre par l'élément **Aide** de la fenêtre « Options » et de Ctrl+K.
 
+Si SLAED CMS vous aide, vous pouvez [donner une étoile au projet sur GitHub](https://github.com/SLAED-CMS/SLAED).
+
 > [!TIP]
 > Presque tout ici fonctionne au clavier. Le récapitulatif des touches se trouve à la fin de la page.
 

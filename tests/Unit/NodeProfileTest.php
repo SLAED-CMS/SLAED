@@ -191,6 +191,7 @@ final class NodeProfileTest extends TestCase
         $home = $run['guard'];
         $this->assertSame([true, 200, 0, true], $run['first'], 'The release carries no config/db.php: the first stop opens without it and hands out the token');
         $this->assertSame([4, 5, 200, 6, $home, 'ru', 'probe'], $run['setup']);
+        $this->assertSame([false, 1, true], $run['support'], 'Only the final step should link to the public repository without sending the installer address');
         $this->assertSame('Название сайта', $run['named'], 'The site stop of a Russian installation proposes another site name than before');
         $parts = $run['parts'];
         $num = count($parts);

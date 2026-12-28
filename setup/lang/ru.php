@@ -23,6 +23,7 @@ define('_SETUP_ACCOUNT','Аккаунт на сайте');
 define('_SETUP_ACCOUNT_TIP','С тем же ником и паролем');
 define('_SETUP_PROBE','Проверить');
 define('_SETUP_OPENPANEL','Войти в панель');
+define('_SETUP_STAR','Поставить звезду SLAED CMS на GitHub');
 define('_SETUP_FINISHED','SLAED CMS %1$s установлена: таблиц %2$s, модулей %3$s, языков %4$s.');
 define('_SETUP_PACK','Архивы %s и резервные копии');
 define('_SETUP_PANEL_URL','Адрес панели — %s. Сохраните его: ссылки на панель с сайта нет.');
