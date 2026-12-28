@@ -64,12 +64,25 @@ const DEMO_USR = [
   },
 ];
 
+/* The agent on a page of the site (assets/agt.js): one window over the floating menu, pointing at a thing, a trial before a fix */
+const DEMO_AGT = [
+  {
+    file: 'agt-01-site.html',
+    title: 'Агент на сайте',
+    note: 'Интерактивный прототип ИИ-агента на ленте новостей. Кнопка «Агент» с числом дел стоит в плавающем меню. ' +
+      'Человек показывает вещь нажатием, рамкой или правой кнопкой, видит пробную правку на том же месте и решает, пускать ли её на сайт. ' +
+      'Кнопка пульта «Прошла неделя» показывает, что агент сделал без человека. Ответы заготовлены, модели и сервера за ними нет.',
+    tags: ['показать место', 'пробная правка', 'проверки'],
+  },
+];
+
 const DEMO_SERIES = [
   { key: 'windows', title: 'Окно панели', addr: 'admin.php', items: DEMO_WIN },
   { key: 'config', title: 'Настройки раздела', addr: 'admin.php?name=search&op=config', items: DEMO_CFG },
   { key: 'forum', title: 'Окно сайта', addr: 'index.php?name=forum&op=view', items: DEMO_FORUM },
   { key: 'sitemap', title: 'Карта сайта', addr: 'index.php?name=sitemap', items: DEMO_MAP },
   { key: 'users', title: 'Топ пользователей', addr: 'index.php?name=users', items: DEMO_USR },
+  { key: 'agent', title: 'Агент на сайте', addr: 'index.php?name=news', items: DEMO_AGT },
 ];
 
 /* Which series a file belongs to, and where it stands in it. An unknown file gets the first series at index -1,

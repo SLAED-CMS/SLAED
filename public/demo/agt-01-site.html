@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Агент на сайте — стенд SLAED CMS</title>
+  <link rel="stylesheet" href="../templates/aurora/assets/vendor/bootstrap-icons/css/bootstrap-icons.min.css">
+  <!-- The theme sheets are stamped: this stand is read against the theme as it is now, the floating menu included -->
+  <script>document.write(['../templates/aurora/assets/css/base.css', '../templates/aurora/assets/css/theme.css', '../templates/aurora/assets/css/dock.css', 'assets/demo.css', 'assets/frm.css', 'assets/agt.css'].map((href) => '<link rel="stylesheet" href="' + href + '?v=' + Date.now() + '">').join(''));</script>
+  <script src="../plugins/system/global-func.js"></script>
+  <script src="../plugins/system/slaed.js"></script>
+</head>
+<body class="sl-winter" id="top">
+<!-- The list of news as an administrator sees it, with the live floating menu and an agent in it (assets/agt.js) -->
+<main class="d-page" data-demo-page data-demo-band="Новости">
+  <div class="agt-root" data-agt-root data-agt-spot="mark" data-agt-place="thing" data-agt-link="browser"></div>
+</main>
+<script>document.write(['assets/agt.js', 'assets/demo.js', '../plugins/system/dock.js'].map((src) => '<script src="' + src + '?v=' + Date.now() + '"><\/script>').join(''));</script>
+</body>
+</html>

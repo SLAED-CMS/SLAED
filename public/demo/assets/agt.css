@@ -1,0 +1,594 @@
+/* The agent on a page of the site (assets/agt.js): one window, one menu of words, the ring of the pointed thing and the
+   frame drawn over the live page. The window is .sl-pane, the button is an app of the floating menu; only the joints are here */
+
+.agt-root .sl-post {
+  position: relative;
+}
+
+.agt-list {
+  margin: var(--sl-space-4) 0 var(--sl-space-5);
+  padding-left: var(--sl-space-7);
+}
+
+.agt-fig {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--sl-space-5);
+  border-radius: var(--sl-radius-2);
+}
+
+.agt-hint summary {
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-small);
+  cursor: pointer;
+}
+
+.agt-hint p {
+  margin: var(--sl-space-3) 0 0;
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-small);
+}
+
+/* --- The button in the floating menu --------------------------------------- */
+
+.agt-app {
+  color: var(--sl-accent);
+}
+
+.agt-app[data-off] {
+  color: var(--sl-text-muted);
+}
+
+.agt-halt {
+  color: var(--sl-danger);
+}
+
+.sl-dock-app[data-agt-mark] {
+  outline: 3px solid var(--sl-primary);
+  outline-offset: 3px;
+}
+
+.agt-app[data-busy] .bi {
+  animation: agt-busy 1.1s var(--sl-ease-in-out) infinite alternate;
+}
+
+@keyframes agt-busy {
+  to { opacity: 0.35; }
+}
+
+:root[data-demo-motion="off"] .agt-app[data-busy] .bi {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agt-app[data-busy] .bi {
+    animation: none;
+  }
+}
+
+/* --- The window ------------------------------------------------------------ */
+
+.agt-win.sl-pane {
+  position: absolute;
+  z-index: var(--sl-z-popover);
+  box-sizing: border-box;
+  width: min(384px, calc(100vw - var(--sl-space-6) * 2));
+  margin: 0;
+  background: var(--sl-bg);
+  box-shadow: var(--sl-shadow-float);
+}
+
+.agt-win.sl-pane[hidden],
+.agt-menu[hidden],
+.agt-bar[hidden],
+.agt-ring[hidden],
+.agt-frame[hidden],
+.agt-gap[hidden] {
+  display: none;
+}
+
+.agt-win.sl-pane[data-fixed] {
+  position: fixed;
+}
+
+.agt-win .sl-pane-cap {
+  flex-wrap: nowrap;
+  gap: var(--sl-space-3);
+}
+
+.agt-win .sl-pane-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.agt-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sl-space-2);
+  min-width: var(--sl-size-chip);
+  height: var(--sl-size-chip);
+  padding: 0 var(--sl-space-3);
+  border: 0;
+  border-radius: var(--sl-radius-1);
+  background: transparent;
+  color: var(--sl-text-muted);
+  font: inherit;
+  font-size: var(--sl-font-small);
+  cursor: pointer;
+}
+
+.agt-tool:hover {
+  background: var(--sl-bg-subtle);
+  color: var(--sl-text);
+}
+
+.agt-tool-stop {
+  color: var(--sl-danger);
+}
+
+.agt-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sl-space-4);
+  max-height: min(58vh, 460px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.agt-body > * {
+  margin: 0;
+}
+
+.agt-body > .sl-seg {
+  justify-self: start;
+}
+
+.agt-body > .agt-lead {
+  color: var(--sl-text-strong);
+  font-size: var(--sl-font-h4);
+  font-weight: var(--sl-weight-semibold);
+  line-height: var(--sl-line-tight);
+}
+
+.agt-body > .agt-soft {
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-small);
+}
+
+.agt-quote {
+  padding: var(--sl-space-3) var(--sl-space-4);
+  border-left: 3px solid var(--sl-border-strong);
+  background: var(--sl-bg-subtle);
+}
+
+/* The way from the smallest thing under the pointer to the whole of it, every level one press away */
+.agt-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sl-space-2);
+}
+
+.agt-chain > .bi {
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-micro);
+}
+
+.agt-step {
+  padding: var(--sl-space-2) var(--sl-space-4);
+  border: 1px solid var(--sl-border-strong);
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-bg);
+  color: var(--sl-text);
+  font: inherit;
+  font-size: var(--sl-font-small);
+  cursor: pointer;
+}
+
+.agt-step:hover {
+  border-color: var(--sl-primary);
+}
+
+.agt-step[aria-pressed="true"] {
+  border-color: var(--sl-primary-strong);
+  background: var(--sl-primary-strong);
+  color: var(--sl-on-solid);
+}
+
+.agt-row {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: var(--sl-space-4);
+  width: 100%;
+  min-height: var(--sl-size-control);
+  padding: var(--sl-space-3) var(--sl-space-4);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-2);
+  background: var(--sl-bg);
+  color: var(--sl-text);
+  font: inherit;
+  text-align: left;
+}
+
+button.agt-row {
+  cursor: pointer;
+}
+
+button.agt-row:hover {
+  border-color: var(--sl-primary);
+  background: var(--sl-bg-subtle);
+}
+
+.agt-row > .bi {
+  flex: none;
+  color: var(--sl-primary-strong);
+}
+
+.agt-row > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.agt-row small {
+  display: block;
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-micro);
+}
+
+.agt-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sl-space-3);
+}
+
+.agt-acts .sl-but {
+  margin: 0;
+}
+
+.agt-plain {
+  flex: none;
+  min-height: var(--sl-size-control);
+  padding: 0 var(--sl-space-4);
+  border: 1px solid var(--sl-border-strong);
+  border-radius: var(--sl-radius-2);
+  background: transparent;
+  color: var(--sl-text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.agt-plain:hover {
+  border-color: var(--sl-primary);
+}
+
+.agt-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sl-space-2) var(--sl-space-4);
+  font-size: var(--sl-font-small);
+}
+
+.agt-facts dt {
+  color: var(--sl-text-muted);
+}
+
+.agt-facts dd {
+  margin: 0;
+}
+
+.agt-checks {
+  display: grid;
+  gap: var(--sl-space-3);
+}
+
+.agt-checks label {
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-3);
+}
+
+.agt-win .sl-seg-cell {
+  width: auto;
+  padding: 0 var(--sl-space-5);
+  font-size: var(--sl-font-small);
+}
+
+.agt-say {
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-2);
+  margin: 0;
+  padding: var(--sl-space-3) var(--sl-space-4);
+  border-top: 1px dashed var(--sl-border);
+}
+
+.agt-say input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--sl-size-control);
+  padding: 0 var(--sl-space-3);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-2);
+  background: var(--sl-bg);
+  color: var(--sl-text);
+  font: inherit;
+}
+
+.agt-say .agt-tool {
+  height: var(--sl-size-control);
+}
+
+.agt-say .agt-tool-main {
+  background: var(--sl-bg-subtle);
+  color: var(--sl-primary-strong);
+  font-weight: var(--sl-weight-semibold);
+}
+
+.agt-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sl-space-2);
+  padding: 0 var(--sl-space-2) var(--sl-space-3);
+}
+
+/* --- The menu of words under the right button ------------------------------- */
+
+.agt-menu {
+  position: absolute;
+  z-index: var(--sl-z-popover);
+  box-sizing: border-box;
+  width: 236px;
+  padding: var(--sl-space-2);
+  border: 1px solid var(--sl-border-strong);
+  border-radius: var(--sl-radius-2);
+  background: var(--sl-bg);
+  box-shadow: var(--sl-shadow-float);
+}
+
+.agt-menu p {
+  margin: 0;
+  padding: var(--sl-space-2) var(--sl-space-4);
+  color: var(--sl-text-muted);
+  font-size: var(--sl-font-micro);
+}
+
+.agt-menu hr {
+  margin: var(--sl-space-2) 0;
+  border: 0;
+  border-top: 1px dashed var(--sl-border);
+}
+
+.agt-menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-4);
+  width: 100%;
+  min-height: var(--sl-size-control);
+  padding: 0 var(--sl-space-4);
+  border: 0;
+  border-radius: var(--sl-radius-1);
+  background: transparent;
+  color: var(--sl-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.agt-menu button:is(:hover, :focus-visible) {
+  background: var(--sl-bg-subtle);
+}
+
+.agt-menu [data-agt-own] {
+  color: var(--sl-accent);
+}
+
+/* --- Pointing on the live page ---------------------------------------------- */
+
+.agt-ring {
+  position: absolute;
+  z-index: var(--sl-z-sticky);
+  box-sizing: border-box;
+  border: 2px solid var(--sl-primary);
+  border-radius: var(--sl-radius-2);
+  box-shadow: 0 0 0 4px var(--sl-ring-bg);
+  pointer-events: none;
+}
+
+.agt-ring[data-tone="draft"] {
+  border-style: dashed;
+  border-color: var(--sl-success);
+}
+
+.agt-ring[data-tone="live"] {
+  border-color: var(--sl-success);
+}
+
+.agt-ring > b {
+  position: absolute;
+  bottom: 100%;
+  left: -2px;
+  max-width: 60vw;
+  padding: var(--sl-space-1) var(--sl-space-3);
+  border-radius: var(--sl-radius-1) var(--sl-radius-1) 0 0;
+  background: var(--sl-primary-strong);
+  color: var(--sl-on-solid);
+  font-size: var(--sl-font-micro);
+  font-weight: var(--sl-weight-semibold);
+  white-space: nowrap;
+}
+
+.agt-ring:is([data-tone="draft"], [data-tone="live"]) > b {
+  background: var(--sl-success);
+}
+
+.agt-frame {
+  position: absolute;
+  z-index: var(--sl-z-sticky);
+  border: 2px dashed var(--sl-warning-strong);
+  background: color-mix(in srgb, var(--sl-warning) 12%, transparent);
+  pointer-events: none;
+}
+
+.agt-frame i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--sl-bg);
+  border-radius: var(--sl-radius-1);
+  background: var(--sl-warning-strong);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.agt-frame i[data-agt-edge="nw"] { top: -8px; left: -8px; cursor: nwse-resize; }
+.agt-frame i[data-agt-edge="ne"] { top: -8px; right: -8px; cursor: nesw-resize; }
+.agt-frame i[data-agt-edge="sw"] { bottom: -8px; left: -8px; cursor: nesw-resize; }
+.agt-frame i[data-agt-edge="se"] { right: -8px; bottom: -8px; cursor: nwse-resize; }
+
+.agt-gap {
+  position: absolute;
+  z-index: var(--sl-z-sticky);
+  height: 4px;
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-success);
+  pointer-events: none;
+}
+
+.agt-gap > b {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: var(--sl-space-1) var(--sl-space-3);
+  background: var(--sl-success);
+  color: var(--sl-on-solid);
+  font-size: var(--sl-font-micro);
+}
+
+.agt-bar {
+  position: fixed;
+  z-index: var(--sl-z-popover);
+  top: var(--sl-space-5);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--sl-space-5);
+  box-sizing: border-box;
+  max-width: calc(100vw - var(--sl-space-6) * 2);
+  padding: var(--sl-space-3) var(--sl-space-3) var(--sl-space-3) var(--sl-space-6);
+  border-radius: var(--sl-radius-pill);
+  background: var(--sl-text-strong);
+  color: var(--sl-bg);
+  box-shadow: var(--sl-shadow-float);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* A press on the words of the bar goes to the page under it */
+.agt-bar button {
+  flex: none;
+  pointer-events: auto;
+  min-height: var(--sl-size-control);
+  padding: 0 var(--sl-space-6);
+  border: 1px solid currentColor;
+  border-radius: var(--sl-radius-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* While a person points, the tools step aside and nothing of the page answers but the pointing */
+:root[data-agt-pick] :is(.sl-dock, .demo-panel, .agt-win, .agt-menu) {
+  display: none;
+}
+
+:root[data-agt-pick] body,
+:root[data-agt-pick] body * {
+  cursor: crosshair;
+}
+
+:root[data-agt-pick] .fr-desk {
+  opacity: 0.4;
+}
+
+:root[data-agt-pick] .sl-dial {
+  pointer-events: none;
+}
+
+[data-agt-edit] {
+  outline: none;
+  cursor: text;
+}
+
+/* --- A picture of the screen -------------------------------------------------- */
+
+.agt-drop {
+  display: grid;
+  justify-items: center;
+  gap: var(--sl-space-4);
+  padding: var(--sl-space-7) var(--sl-space-5);
+  border: 1px dashed var(--sl-border-strong);
+  border-radius: var(--sl-radius-2);
+  text-align: center;
+}
+
+.agt-shot {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--sl-border);
+  border-radius: var(--sl-radius-2);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.agt-shot > * {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+.agt-shot > .agt-ink {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+/* A phone: the window is a sheet at the bottom, the thing it speaks of stays above it */
+@media (max-width: 560px) {
+  .agt-win.sl-pane {
+    position: fixed;
+    inset: auto 0 0 !important;
+    width: 100%;
+    border-radius: var(--sl-radius-3) var(--sl-radius-3) 0 0;
+  }
+
+  .agt-body {
+    max-height: 38vh;
+  }
+
+  /* The panel of the stand would lie on the sheet; the theme switch of the site stays at the top */
+  .demo-panel {
+    display: none;
+  }
+
+  .agt-tool,
+  .agt-say input {
+    min-height: 40px;
+  }
+
+  .agt-say input {
+    font-size: 16px;
+  }
+
+  .agt-bar {
+    width: calc(100vw - var(--sl-space-5) * 2);
+    justify-content: space-between;
+    border-radius: var(--sl-radius-3);
+  }
+}
