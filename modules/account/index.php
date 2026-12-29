@@ -406,7 +406,7 @@ function view(): void {
                 $agentv = _HIDE;
             }
             $mailv = (($adm || $view) && $mail) ? $mail : _HIDE;
-            $sitev = ($site) ? (($adm || is_user()) ? domain($site) : _HIDE) : _NO_INFO;
+            $sitev = ($site) ? (($adm || is_user()) ? (domain($site) ?: _NO_INFO) : _HIDE) : _NO_INFO;
             $avatar = getUserAvatarUrl(['avatar' => $avatar]);
             $sign = getUserSign((string)$sig, intval($uid));
             $lang = getLangName($lang ?: $conf['language']);
@@ -1020,10 +1020,12 @@ function getPassInput(string $key): string {
     return str_replace("\0", '', trim(getVar('post', $key, 'raw', '')));
 }
 
-# Answer which form of the typed password opens the hash, '' for none: the form itself, or one of the three escaped forms login, registration and the profile used to store
+# The form of the typed password that opens the hash, '' for none; a md5 hash or no hash costs a bcrypt check too, so the time of a refusal names no account
 function getPassMatch(string $pass, string $hash): string {
     $text = filterHtml($pass);
+    $fake = str_starts_with($hash, '$2y$') ? '' : '$2y$12$a62PxcGPu/87S8ZLaVgvy.uR/sGQeSzpyXJ2xWhcQrDp5gy1ovNV.';
     foreach (array_unique([$pass, htmlspecialchars(trim(substr($text, 0, 25))), htmlspecialchars(substr($text, 0, 40)), $text]) as $form) {
+        if ($form !== '' && $fake !== '') password_verify($form, $fake);
         if ($form !== '' && checkPassHash($form, $hash)) return $form;
     }
     return '';
@@ -1065,6 +1067,7 @@ function passmail(): void {
             'prio' => 3]);
         setRedirect(getSeoUrl(['name' => $conf['name']]), false, 302, _ACCOUNT_PASSDONE);
     }
+    $from = microtime(true);
     $row = $db->getSqlRow($db->getSqlQuery('SELECT name, email, password FROM '.PREFIX_DB.'_users WHERE email = :email', ['email' => $email]));
     $fresh = CaptchaStore::increment('pi:'.CaptchaStore::getIpKey(), 3600) <= 10;
     if ($row && $fresh && CaptchaStore::increment('pm:'.strtolower($email), 3600) <= 3) {
@@ -1075,6 +1078,7 @@ function passmail(): void {
         $mailer->addQueue(['kind' => 'account', 'email' => $mail, 'title' => $conf['sitename'].' - '._PASSWORDLOST, 'body' => $message, 'sender' => $conf['adminmail'],
             'prio' => 3]);
     }
+    if ($fresh) usleep(max(0, (int)(($from + 0.3 - microtime(true)) * 1000000)));
     setRedirect($back, false, 302, _ACCOUNT_LINKSENT);
 }
 
@@ -1106,7 +1110,8 @@ function login(): void {
         ['name' => $uname]
     );
     [$uid, $nick, $pass, $blockon, $theme] = $db->getSqlRow($result);
-    $form = (!$stop && $db->getSqlRowCount($result) == 1 && $uid && $nick == $uname) ? getPassMatch($upass, (string)$pass) : '';
+    $known = $db->getSqlRowCount($result) == 1 && $uid && $nick == $uname;
+    $form = $stop ? '' : getPassMatch($upass, $known ? (string)$pass : '');
     if (!$stop && $form === '') $stop[] = _LOGININCOR;
     if (!$stop && ($form !== $upass || password_needs_rehash($pass, PASSWORD_BCRYPT))) {
         $pass = getPassHash($upass);
@@ -1963,7 +1968,7 @@ function oauthfinish(): void {
         $ures = $db->getSqlQuery('SELECT id, password FROM '.PREFIX_DB.'_users WHERE name = :name', ['name' => $uname]);
         $urow = $db->getSqlRow($ures);
         $badcap = checkCaptcha('login') || Captcha::isLoginLimited('user', $uname);
-        if ($badcap || !$uname || !$upass || !is_array($urow) || empty($urow['id']) || getPassMatch($upass, (string)$urow['password']) === '') {
+        if ($badcap || !$uname || !$upass || getPassMatch($upass, (string)($urow['password'] ?? '')) === '' || empty($urow['id'])) {
             Captcha::registerLoginFailure('user', $uname);
             addLoginLog(intval($urow['id'] ?? 0), false, $badcap ? 'blocked' : 'password', $uname);
             oauthretry(_LOGININCOR);

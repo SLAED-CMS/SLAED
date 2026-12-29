@@ -241,7 +241,25 @@ final class RequestWatchTest extends TestCase
     #[Test]
     public function everyStoredPasswordFormOpens(): void
     {
-        $this->assertSame(['raw' => true, 'login' => true, 'register' => true, 'profile' => true, 'wrong' => '', 'empty' => ''], $this->getProbe()['forms']);
+        $this->assertSame(['raw' => true, 'login' => true, 'register' => true, 'profile' => true, 'wrong' => '', 'empty' => '', 'none' => ''], $this->getProbe()['forms']);
+    }
+
+    # A name nobody has, a md5 hash and an account of a provider are refused as slowly as a bcrypt hash, and the hash they are checked against has the cost of a new one
+    #[Test]
+    public function aRefusedPasswordTakesTheSameTime(): void
+    {
+        $this->assertSame(['none' => true, 'old' => true, 'oauth' => true, 'cost' => true], $this->getProbe()['slow']);
+        $code = (string)file_get_contents(dirname(__DIR__, 2).'/modules/account/index.php');
+        $this->assertStringContainsString("getPassMatch(\$upass, \$known ? (string)\$pass : '')", $code, 'The login skips the password check of an unknown name');
+        $this->assertStringContainsString("getPassMatch(\$upass, (string)(\$urow['password'] ?? ''))", $code, 'The link of a provider skips the check of an unknown name');
+        $this->assertMatchesRegularExpression('/if \(\$fresh\) usleep\(.*\n    setRedirect\(\$back, false, 302, _ACCOUNT_LINKSENT\);/', $code, 'The recovery answers by its work');
+    }
+
+    # The site of a profile becomes a link only with http or https, whatever an old row holds
+    #[Test]
+    public function onlyWebAddressesBecomeLinks(): void
+    {
+        $this->assertSame(['link https://a.test/x, link HTTP://b.test', '', ''], $this->getProbe()['sites']);
     }
 
     # A header counts only from a listed proxy, and then only the rightmost address no proxy added: what a client wrote to the left of it is never read

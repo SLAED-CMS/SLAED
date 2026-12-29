@@ -226,12 +226,33 @@ try {
     $pdone['data']['site'] = [$site('GET', ['token' => 'body']), $site('POST', []), $site('POST', ['token' => 'body'])];
     setProbeLift($psite.'/core/system.php', 'checkPassHash', $pwork.'/lift_hash.php');
     setProbeLift($psite.'/modules/account/index.php', 'getPassMatch', $pwork.'/lift_match.php');
+    if (!defined('PASS_SALT')) define('PASS_SALT', 'probe');
     $pform = 'pa$$<w&"ord';
     $pkept = ['raw' => $pform, 'login' => htmlspecialchars(trim(substr(filterHtml($pform), 0, 25))), 'register' => htmlspecialchars(substr(filterHtml($pform), 0, 40)),
         'profile' => filterHtml($pform)];
     $pdone['data']['forms'] = array_map(fn(string $v): bool => getPassMatch($pform, password_hash($v, PASSWORD_BCRYPT)) === $v, $pkept);
     $pdone['data']['forms']['wrong'] = getPassMatch('other', password_hash($pform, PASSWORD_BCRYPT));
     $pdone['data']['forms']['empty'] = getPassMatch('', password_hash($pform, PASSWORD_BCRYPT));
+    $pdone['data']['forms']['none'] = getPassMatch('other', '');
+    $ptook = function(string $hash): float {
+        $from = hrtime(true);
+        getPassMatch('other', $hash);
+        return hrtime(true) - $from;
+    };
+    $pfull = min($ptook(password_hash($pform, PASSWORD_BCRYPT)), $ptook(password_hash($pform, PASSWORD_BCRYPT)));
+    $pdone['data']['slow'] = array_map(fn(string $v): bool => $ptook($v) > $pfull / 2, ['none' => '', 'old' => md5('other'), 'oauth' => '!'.str_repeat('a', 40)]);
+    preg_match('/\$2y\$[^\']{56}/', (string)file_get_contents($psite.'/modules/account/index.php'), $pfake);
+    $pdone['data']['slow']['cost'] = !password_needs_rehash($pfake[0] ?? '', PASSWORD_BCRYPT);
+    if (!defined('_DOWNLLINK')) define('_DOWNLLINK', 'open');
+    $pkeep = $GLOBALS['tpl'] ?? null;
+    $GLOBALS['tpl'] = new class {
+        public function getHtmlFrag(string $name, array $data): string {
+            return $name.' '.$data['href'];
+        }
+    };
+    setProbeLift($psite.'/core/system.php', 'domain', $pwork.'/lift_domain.php');
+    $pdone['data']['sites'] = [domain('javascript:alert(1), https://a.test/x,HTTP://b.test,//c.test,data:text/html;x'), domain('javascript:alert(1)'), domain('https://')];
+    $GLOBALS['tpl'] = $pkeep;
     $pdone['data']['limit'] = [];
     $_SERVER['REMOTE_ADDR'] = '203.0.113.9';
     foreach (['getIpFamily', 'getIpNorm', 'getIpCidr', 'getIpMatch', 'getIp'] as $i => $one) setProbeLift($psite.'/core/security.php', $one, $pwork.'/lift_ip'.$i.'.php');

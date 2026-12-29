@@ -118,7 +118,7 @@ function account(): void {
             ['label' => _HASH, 'value' => md5((string)$agent)],
             ['label' => _LAST_VISIT, 'value' => format_time($last, _TIMESTRING)],
             ['label' => _SPEC_GROUP, 'has_value_text' => true, 'value_text' => $gname ?: _NONE],
-            ['label' => _SITE, 'value' => $site ? filterTextHighlight(domain($site, 40), $chng) : _NONE],
+            ['label' => _SITE, 'value' => filterTextHighlight(domain((string)$site, 40), $chng) ?: _NONE],
             ['label' => _GENDER, 'value' => getGenderText($gender)],
             ['label' => _POINTS, 'value' => (string)$point],
         ], 'cells' => [

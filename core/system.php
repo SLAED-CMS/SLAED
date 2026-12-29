@@ -5369,13 +5369,15 @@ function getFootControls(string $title, string $time = '', string $lic = '', boo
     ]);
 }
 
-# Each comma-separated URL as a link opening in a new window, labelled without http:// and www. and cut to $str characters when given
+# Each comma-separated http or https address as a link opening in a new window, labelled without http:// and www. and cut to $str characters when given
 function domain(string $url, string $str = ''): string {
     global $tpl;
     $massiv = explode(',', $url);
     $str = intval($str);
     $dom = [];
     foreach ($massiv as $val) {
+        $val = trim($val);
+        if (!preg_match('#^https?://\S#i', $val)) continue;
         $label = ($str) ? cutstr(preg_replace("/http\:\/\/|www./", '', $val), $str) : preg_replace("/http\:\/\/|www./", '', $val);
         $dom[] = $tpl->getHtmlFrag('link', [
             'href' => $val,
