@@ -3,6 +3,8 @@
     if (window.SlaedPhoenix) return;
     const base = new URL('./', document.currentScript.src);
     const root = document.documentElement;
+    const once = document.currentScript.dataset.slPhoenixOnce !== undefined;
+    const seen = 'slaed-phoenix:seen';
     let active = null;
     const link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -13,11 +15,9 @@
     });
     document.head.append(link);
 
-    /* Resolve the current page theme without changing its settings */
+    /* The film is dark over a page of any theme, unless the light one is asked for by name */
     function getFilmTheme(mode) {
-        const value = mode || root.dataset.theme;
-        if (value === 'dark' || value === 'light') return value;
-        return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        return mode === 'light' ? 'light' : 'dark';
     }
 
     /* Load a named preset only from this package */
@@ -34,14 +34,43 @@
         document.dispatchEvent(new CustomEvent('slaed:phoenix:' + name, {detail: data}));
     }
 
+    /* Keep the mark of a visitor who was shown the presentation or closed it while it was loading */
+    function setFilmSeen() {
+        try { localStorage.setItem(seen, '1'); }
+        catch (error) { return; }
+    }
+
+    /* Hide the host page and hold its animations and frame loops while the film covers it */
+    function setHostRest(live, rest) {
+        if (Boolean(live.loops) === rest) return;
+        root.classList.toggle('sl-phx-rest', rest);
+        if (rest) {
+            const loops = new Map();
+            let last = 0;
+            Object.assign(live, {loops, ask: window.requestAnimationFrame, drop: window.cancelAnimationFrame});
+            window.requestAnimationFrame = (call) => { loops.set(--last, call); return last; };
+            window.cancelAnimationFrame = (num) => { if (!loops.delete(num)) live.drop.call(window, num); };
+            live.drawn = [...document.querySelectorAll('svg')].filter((node) => !node.ownerSVGElement && !node.animationsPaused());
+            live.drawn.forEach((node) => node.pauseAnimations());
+            return;
+        }
+        window.requestAnimationFrame = live.ask;
+        window.cancelAnimationFrame = live.drop;
+        live.loops.forEach((call) => window.requestAnimationFrame(call));
+        live.drawn.forEach((node) => node.unpauseAnimations());
+        live.loops = null;
+    }
+
     /* Release the modal and audio context and restore the host page */
     function setFilmDone(reason) {
         const live = active;
         if (!live) return;
         active = null;
+        if (reason === 'skip' || reason === 'close') setFilmSeen();
         clearTimeout(live.timer);
         clearTimeout(live.tail);
         live.abort.abort();
+        setHostRest(live, false);
         if (root.style.overflow === 'hidden') root.style.overflow = live.scroll;
         if (live.view?.open) live.view.close();
         live.view?.remove();
@@ -124,17 +153,30 @@
         return wait;
     }
 
-    /* Accept lifecycle notifications only from the active player and its origin */
+    /* Open by itself on the first visit, but not in a frame, for a robot or without storage */
+    function setFilmOnce() {
+        const robot = /(^|[^u])bot|crawl|spider|lighthouse/i.test(navigator.userAgent);
+        try { if (window !== window.top || robot || localStorage.getItem(seen)) return; }
+        catch (error) { return; }
+        setFilmPlay();
+    }
+
+    /* Listen to the active player alone, a frame of another colour scheme than its film gets an opaque ground */
     function setFilmMessage(event) {
         const live = active;
         const data = event.data;
         if (!live?.frame || event.source !== live.frame.contentWindow || event.origin !== base.origin || data?.channel !== 'slaed-phoenix') return;
+        if (data.theme) live.frame.style.colorScheme = data.theme === 'light' ? 'light' : 'dark';
         if (data.event === 'ready') {
             clearTimeout(live.timer);
             live.phase = 'ready';
+            setFilmSeen();
+            setHostRest(live, true);
             setFilmEvent('ready', {preset: live.preset, theme: data.theme});
-        } else if (data.event === 'reveal') {
+        } else if (data.event === 'dissolve') setHostRest(live, false);
+        else if (data.event === 'reveal') {
             live.phase = 'revealed';
+            setHostRest(live, false);
             if (live.view.open) live.view.close();
             if (root.style.overflow === 'hidden') root.style.overflow = live.scroll;
             setFilmEvent('reveal', {preset: live.preset});
@@ -161,4 +203,5 @@
     window.addEventListener('message', setFilmMessage);
     window.addEventListener('pagehide', () => setFilmDone('pagehide'));
     document.addEventListener('click', setFilmTrigger);
+    if (once) setFilmOnce();
 })();

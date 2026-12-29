@@ -2,7 +2,7 @@
     'use strict';
     const root = document.documentElement;
     const stage = document.querySelector('.sl-phx-stage');
-    const masknode = document.querySelector('#sl-phx-pixel-mask');
+    const iris = document.querySelector('.sl-phx-iris');
     const canvas = document.querySelector('.sl-phx-world');
     const ctx = canvas.getContext('2d');
     const cover = document.querySelector('.sl-phx-cover');
@@ -34,7 +34,6 @@
         from: node.querySelector('span'), arrow: node.querySelector('i'), unto: node.querySelector('b')
     }));
     const planes = panels.map((node) => ({copy: node.querySelector('.sl-phx-dna-copy'), image: node.querySelector('.sl-phx-dna-art')}));
-    const clouds = document.querySelector('.sl-phx-cloud');
     const code = document.querySelector('[data-sl-phx-code]');
     const file = document.querySelector('[data-sl-phx-file]');
     const build = document.querySelector('[data-sl-phx-build]');
@@ -74,7 +73,6 @@
     const still = motion.matches || params.get('still') === '1';
     const timing = window.PhoenixTimeline;
     const length = timing.length;
-    const beat = 60 / timing.bpm;
     const score = new window.PhoenixScore();
     const sources = [
         {
@@ -123,6 +121,7 @@
     let pending = false;
     let sound = false;
     let ended = false;
+    let opened = false;
     let spent = 0;
     let start = 0;
     let frame = 0;
@@ -133,8 +132,6 @@
     let logobox = [0, 0, 0, 0];
     let lastfile = -1;
     let lasttext = -1;
-    let maskstep = -1;
-    let pixels = [];
     let download = '';
 
     /* Clamp timeline values before interpolating scene states */
@@ -192,9 +189,6 @@
 
     /* Resize all rendering surfaces and measure the true SVG wordmark once */
     function setSceneSize() {
-        maskstep = -1;
-        pixels = [];
-        masknode.replaceChildren();
         wide = innerWidth;
         high = innerHeight;
         ratio = Math.min(devicePixelRatio || 1, 1.5);
@@ -228,7 +222,7 @@
         const count = Math.ceil(wide / space);
         const warp = idle ? 0 : activity * 0.45 + getWindow(time, 0.1, 7.1, 1.1) * 0.3 + getWindow(time, 27.5, 34.3, 1.1);
         const power = idle ? 0.09 : getWindow(time, 30.3, 42.5, 1.8);
-        const pulse = Math.exp(-(clock % beat) / 0.09) * power;
+        const pulse = Math.exp(-timing.getBeatAge(clock) / 0.09) * power;
         const center = wide / 2;
         const horizon = high * 0.56;
         ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
@@ -342,7 +336,7 @@
     function setBranchFrame(clock, activity) {
         const age = clock - timing.continuity;
         const mobile = wide < 600;
-        const levels = mobile ? [0.16, 0.23, 0.66, 0.75] : [0.23, 0.32, 0.67, 0.76];
+        const levels = mobile ? [0.16, 0.23, 0.62, 0.69] : [0.2, 0.3, 0.62, 0.69];
         const labels = ['idea', 'core', 'module', 'test'];
         ctx.font = '12px ' + face;
         ctx.lineWidth = 1;
@@ -443,13 +437,13 @@
 
     /* Assemble code, servers, interface and solved challenges around the unmodified brand mark */
     function setHistoryFrame(time) {
-        const progress = getClamp((spent - 7.1) / 5.7);
-        const past = getClamp((spent - 7.1) / 2.85);
-        const future = getClamp((spent - 10.8) / 2.05);
-        const value = spent < 9.95 ? 2005 + Math.floor(past * 22) : 2027 + Math.floor(future * 48);
+        const past = getClamp((spent - 3.67) / 4.6);
+        const future = getClamp((spent - 11.05) / 1.75);
+        const progress = past * 0.42 + future * 0.58;
+        const value = 2005 + Math.floor(past * 22) + Math.floor(future * 48);
         if (year.textContent !== String(value)) year.textContent = String(value);
         const words = ['Первая строка кода', 'Идеи становятся возможностями', 'Проблемы → поиск → решения', 'Система растёт вместе с нами', 'Время двигаться дальше'];
-        era.textContent = spent >= 10.8 ? 'Создаём дальше' : spent >= 9.95 ? '2027 / РЕЛИЗ PHOENIX' : words[Math.min(4, Math.floor(time / 1.4))];
+        era.textContent = spent >= 11.05 ? 'Создаём дальше' : spent >= 8.27 ? 'РЕЛИЗ SLAED CMS 8' : words[Math.min(4, Math.floor(time / 1.4))];
         yearbar.style.transform = 'scaleX(' + progress + ')';
         works.forEach((node, index) => {
             const focus = Math.min(3, Math.floor(time / 1.875));
@@ -486,7 +480,7 @@
         panels.forEach((node, num) => {
             const local = age - num * 3.75;
             const enter = getEase(local / 0.7);
-            const exit = getEase((local - 3.75) / 0.45);
+            const exit = getEase((local - 3.4) / 0.32);
             node.style.opacity = enter * (1 - exit);
             planes[num].copy.style.transform = 'translateX(' + ((1 - enter) * -35 - exit * 30) + 'px)';
             const scale = 0.76 + enter * 0.24 + getEase(local / 3.75) * 0.035;
@@ -496,43 +490,14 @@
         rings.style.transform = 'rotate(' + time * 8 + 'deg)';
     }
 
-    /* Animate a persistent inline alpha mask without asynchronous image replacement during the crossfade */
-    function setPixelFrame(progress) {
-        const step = still ? 0 : Math.floor(progress * 128);
-        if (step === maskstep) return;
-        maskstep = step;
-        if (!step) {
-            stage.style.maskImage = 'none';
-            return;
-        }
-        if (!pixels.length) {
-            const columns = Math.ceil(wide / 48);
-            const rows = Math.ceil(high / 48);
-            const fragment = document.createDocumentFragment();
-            for (let yy = 0; yy < rows; yy++) {
-                for (let xx = 0; xx < columns; xx++) {
-                    const node = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-                    const cx = (xx + 0.5) / columns;
-                    const cy = (yy + 0.5) / rows;
-                    node.setAttribute('x', xx / columns);
-                    node.setAttribute('y', yy / rows);
-                    node.setAttribute('width', 1 / columns + 0.0005);
-                    node.setAttribute('height', 1 / rows + 0.0005);
-                    node.setAttribute('fill', 'white');
-                    fragment.append(node);
-                    const delay = (getSeed(xx + yy * columns + 907) * 0.65 + yy / rows * 0.35) * 0.65;
-                    pixels.push({node, cx, cy, delay});
-                }
-            }
-            masknode.append(fragment);
-        }
-        pixels.forEach(({node, cx, cy, delay}) => {
-            const fade = getEase((step / 128 - delay) / 0.35);
-            const size = 1 - fade * 0.82;
-            node.setAttribute('opacity', (1 - fade * 0.65).toFixed(3));
-            node.setAttribute('transform', 'translate(' + cx + ' ' + cy + ') scale(' + size.toFixed(3) + ') translate(' + -cx + ' ' + -cy + ')');
-        });
-        stage.style.maskImage = 'url("#sl-phx-pixel-mask")';
+    /* Close the film into its sign by a ring of light, so that the page comes back from its edges */
+    function setIrisFrame(progress) {
+        const spot = 'radial-gradient(circle farthest-corner at ' + logobox[0] + 'px ' + logobox[1] + 'px, ';
+        const edge = 104 - getEase(progress) * 110;
+        const open = progress > 0 && !still;
+        stage.style.maskImage = open ? spot + 'black ' + edge + '%, transparent ' + (edge + 2) + '%)' : 'none';
+        const rim = 'transparent ' + edge * 0.84 + '%, var(--sl-primary-subtle) ' + edge * 0.94 + '%, var(--sl-primary-strong) ' + edge + '%)';
+        iris.style.backgroundImage = open ? spot + rim : 'none';
     }
 
     /* Choreograph development, particles and the original brand reveal on the edited audio clock */
@@ -543,13 +508,13 @@
         const dark = root.dataset.theme === 'dark';
         const rise = getEase((phase - 17.8) / 1.7);
         const native = getEase((phase - 19.6) / 1.25) * (1 - getEase((phase - 23.2) / 1.05));
-        const settle = getEase((phase - 25.8) / 1.4);
+        const settle = getEase((phase - 25.3) / 0.45);
         const reveal = getClamp((spent - timing.fade) / (timing.site - timing.fade));
         const origin = getWindow(time, 0.1, 6.9, 0.6);
         history.style.opacity = origin;
         history.style.transform = 'scale(' + (0.97 + getEase(time / 7.5) * 0.04) + ')';
         if (origin > 0.005) setHistoryFrame(time);
-        const principle = getWindow(time, 7.5, 22.5, 0.45);
+        const principle = getWindow(spent, timing.dna, timing.continuity - 0.4, 0.4);
         dna.style.opacity = principle;
         dna.setAttribute('aria-hidden', String(principle < 0.01));
         if (principle > 0.005) setDnaFrame(time);
@@ -564,10 +529,11 @@
         if (writing > 0.005) setCodeFrame(time);
         assemble.style.opacity = getWindow(phase, 15, 19.2, 0.25);
         assemble.style.transform = 'translateY(' + (1 - getEase((phase - 15) / 0.9)) * 30 + 'px)';
-        const scale = 0.81 + rise * 0.19;
-        const drift = still ? 0 : Math.sin(time * 1.7) * 3;
+        const pulse = still ? 0 : Math.exp(-timing.getBeatAge(spent) / 0.16) * native;
+        const scale = 0.81 + rise * 0.19 + pulse * 0.014;
+        const drift = still ? 0 : Math.sin(spent * 1.72) * high * 0.012;
         const xx = wide / 2 + pointer[0] * 7;
-        const yy = high * 0.41 + drift;
+        const yy = high * 0.39 + drift;
         bird.style.opacity = still ? 0 : native;
         bird.style.transform = 'translate(calc(-50% + ' + pointer[0] * 7 + 'px), calc(-50% + ' + drift + 'px)) scale(' + scale + ')';
         reborn.style.opacity = getWindow(phase, 20.1, 23.4, 0.7);
@@ -576,15 +542,18 @@
         const accent = getEase((time - 42.15) / 0.65);
         motto.style.opacity = accent;
         motto.style.transform = 'translateY(' + (1 - accent) * 18 + 'px) scale(' + (0.94 + accent * 0.06) + ')';
-        clouds.style.opacity = (1 - settle) * (0.25 + getEase((time - 29.5) / 1.2) * 0.75);
         const opacity = (dark ? 0.18 : 0.07) * getWindow(time, 28.3, 32.9, 1.5);
         portal.style.opacity = opacity;
         portal.style.transform = 'scale(' + (1 + getEase((time - 27.5) / 6) * 0.55) + ')';
         scan.style.opacity = still ? 0 : getWindow(time, 22.5, 29.8, 0.5) * 0.12;
         const impact = still ? 0 : Math.exp(-(((time - 33.75) / 0.13) ** 2)) * 0.62;
         flash.style.opacity = impact;
-        setPixelFrame(reveal);
-        stage.style.opacity = still ? 1 : 1 - getEase(reveal);
+        if (spent > timing.fade - 1.5 && !opened) {
+            opened = true;
+            bridge.setEvent('dissolve');
+        }
+        setIrisFrame(reveal);
+        stage.style.opacity = still ? 1 : 1 - getEase((reveal - 0.8) / 0.2);
         stage.style.transform = 'none';
         bar.style.transform = 'scaleX(' + getClamp(spent / length) + ')';
         timer.textContent = spent.toFixed(1).padStart(4, '0') + ' / ' + length.toFixed(1);
@@ -594,6 +563,7 @@
         else setWorldFrame(27.8, true);
         if (cloud && !still) {
             const markbox = [wide / 2, high * 0.45, Math.min(wide * 0.23, high * 0.37), Math.min(wide * 0.23, high * 0.37) * 1.32];
+            cloud.canvas.style.opacity = (1 - settle) * (0.25 + getEase((time - 29.5) / 1.2) * 0.75);
             cloud.setFrame(phase, [xx, yy, birdwide * scale, birdhigh * scale], logobox, markbox);
         }
         if (spent >= timing.site) setSceneEnd();
@@ -634,7 +604,7 @@
     /* Advance visuals from the audio clock whenever the anthem is playing */
     function setNextFrame(now) {
         if (!running) return;
-        const clock = sound ? score.getClock() : null;
+        const clock = sound ? score.getClock(now) : null;
         const time = clock === null ? (now - start) / 1000 : clock;
         setSceneFrame(Math.min(time, length));
         if (time >= length) setSceneEnd();
@@ -654,8 +624,9 @@
         pending = true;
         cancelAnimationFrame(frame);
         score.setStop();
-        sound = Boolean(audible && loaded && !still);
-        if (sound) sound = await score.setPlay(offset);
+        const asked = Boolean(audible && loaded && !still);
+        sound = asked && await score.setPlay(offset);
+        opened = false;
         started = true;
         ended = false;
         running = true;
@@ -671,7 +642,7 @@
         setControlState();
         pending = false;
         (stage.hidden ? pause : document.querySelector('[data-sl-phx-skip]')).focus({preventScroll: true});
-        status.textContent = 'Началась история SLAED CMS.';
+        status.textContent = asked && !sound ? 'Звук недоступен, показ идёт без звука.' : 'Началась история SLAED CMS.';
         frame = requestAnimationFrame(still ? setStillFrame : setNextFrame);
     }
 
@@ -693,6 +664,7 @@
     /* Change actual system theme tokens without restarting the narrative */
     function setSceneMode(mode) {
         root.dataset.theme = mode;
+        bridge.setEvent('theme', {theme: mode});
         document.querySelectorAll('[data-sl-phx-mode]').forEach((node) => {
             node.setAttribute('aria-pressed', String(node.dataset.slPhxMode === mode));
         });
@@ -713,7 +685,7 @@
             score.setStop();
         } else if (running) {
             pending = true;
-            await score.setPlay(spent);
+            sound = await score.setPlay(spent);
             start = performance.now() - spent * 1000;
             pending = false;
         }
@@ -725,6 +697,30 @@
         if (started) return;
         setWorldFrame((now - coverat) / 1000 * 0.25, true);
         if (!still) frame = requestAnimationFrame(setCoverFrame);
+    }
+
+    /* Draw everything heavy once behind the cover, so its first appearance loses no frames */
+    async function setWarmFrame() {
+        const list = [bird, rewrite, ...labs, cloud.canvas];
+        await Promise.all([...document.images].map((node) => node.decode().catch(() => {})));
+        if (started) return;
+        list.forEach((node) => { node.style.opacity = 0.01; });
+        cloud.setFrame(20, [wide / 2, high * 0.39, birdwide, birdhigh], logobox, logobox);
+        await new Promise((done) => { setTimeout(done, 300); });
+        if (!started) list.forEach((node) => { node.style.opacity = 0; });
+    }
+
+    /* Offer the start with sound as soon as the music is decoded, without holding back the silent one */
+    function setSoundReady(audio) {
+        loaded = audio;
+        document.querySelector('[data-sl-phx-start="sound"]').disabled = !audio;
+        track.disabled = !audio;
+        soundbtn.disabled = !audio;
+        track.title = score.kind === 'anthem' ? 'Скачать музыкальную тему SLAED · MP3' : 'Скачать резервную тему SLAED · WAV';
+        track.setAttribute('aria-label', track.title);
+        loader.textContent = still ? 'Движение уменьшено согласно настройкам устройства.' : 'Возрождение SLAED CMS';
+        if (score.kind === 'synth' && !still) loader.textContent = 'Основная музыка недоступна. Подготовлена резервная тема.';
+        if (!audio) loader.textContent = 'Музыка недоступна. Можно смотреть без звука.';
     }
 
     /* Download the same original composition used by the presentation */
@@ -766,34 +762,32 @@
     }
     frame = requestAnimationFrame(setCoverFrame);
     const assets = [
-        'images/phoenix-digital.png', 'logos/slaed-logo-wordmark-outline-blue.svg',
+        'images/phoenix-digital.webp', 'logos/slaed-logo-wordmark-outline-blue.svg',
         'logos/slaed-logo-mark-gradient-blue.svg', 'logos/slaed-logo-wordmark-gradient-blue.svg'
     ];
     const photos = [...document.querySelectorAll('.sl-phx-dna-art > img')].map((node) => node.getAttribute('src'));
-    Promise.all([Promise.all(assets.concat(photos).map(getSceneImage)), score.ready]).then(([images, audio]) => {
+    const tune = score.ready.catch(() => false);
+    const audible = params.get('sound') === '1';
+    Promise.all(assets.concat(photos).map(getSceneImage)).then(async (images) => {
         cloud = new window.PhoenixCloud(document.querySelector('.sl-phx-cloud'), {bird: images[0], logo: images[1], mark: images[2]});
-        loaded = audio;
         ready = true;
         setPalette();
         setSceneSize();
-        document.querySelectorAll('[data-sl-phx-start]').forEach((node) => { node.disabled = false; });
-        track.disabled = !audio;
-        soundbtn.disabled = !audio;
-        loader.textContent = still ? 'Движение уменьшено согласно настройкам устройства.' : 'Возрождение SLAED CMS';
-        if (score.kind === 'synth' && !still) loader.textContent = 'Основная музыка недоступна. Подготовлена резервная тема.';
-        track.title = score.kind === 'anthem' ? 'Скачать музыкальную тему SLAED · MP3' : 'Скачать резервную тему SLAED · WAV';
-        track.setAttribute('aria-label', track.title);
+        document.querySelector('[data-sl-phx-start="silent"]').disabled = false;
+        loader.textContent = 'Загружаем музыку. Без звука можно смотреть уже сейчас.';
         bridge.setEvent('ready', {theme: root.dataset.theme});
+        if (!params.has('at')) await setWarmFrame();
+        if (audible || params.get('autoplay') !== '1') setSoundReady(await tune);
+        else tune.then(setSoundReady);
         const at = Number(params.get('at'));
         if (params.has('at') && Number.isFinite(at)) {
             cancelAnimationFrame(frame);
             cover.hidden = true;
             started = true;
-            sound = params.get('sound') === '1' && loaded && !still;
+            sound = audible && loaded && !still;
             setSceneFrame(Math.max(0, Math.min(length - 0.01, at)));
             setControlState();
-        } else if (params.get('autoplay') === '1') {
-            const audible = params.get('sound') === '1';
+        } else if (params.get('autoplay') === '1' && !started) {
             if (!audible || bridge.getAudio()?.state === 'running') setScenePlay(audible);
         }
     }).catch((error) => {

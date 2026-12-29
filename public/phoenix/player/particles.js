@@ -20,7 +20,7 @@
         varying vec4 color;
         void main() {
             float birth = smoothstep(15.1 + seed * 0.9, 18.8 + seed * 0.4, clock);
-            float merge = smoothstep(23.8 + seed * 0.3, 26.8, clock);
+            float merge = smoothstep(23.8 + seed * 0.3, 25.5, clock);
             float arch = smoothstep(12.2, 14.0, clock) * (1.0 - smoothstep(14.8, 16.2, clock));
             float turn = clock * 0.45 + seed * 62.832;
             float radius = 0.16 + origin.z * 0.67;
@@ -56,7 +56,10 @@
         }
     `;
 
-    /* Sample only visible pixels of a local image into normalized particle targets */
+    /* Scatter the choice of pixels evenly, the same way on every run */
+    function getCloudSeed(index) { const val = Math.sin(index * 127.1 + 311.7) * 43758.5453; return val - Math.floor(val); }
+
+    /* Sample visible pixels of a local image from left to right, so a wing folds into the letters */
     function getPixelTargets(image, count, alpha) {
         const canvas = document.createElement('canvas');
         const wide = 960;
@@ -74,7 +77,11 @@
             }
         }
         if (!points.length) throw new Error('The presentation image has no visible pixels');
-        return Array.from({length: count}, (_, index) => points[(index * 701 + Math.floor(index / 13) * 113) % points.length]);
+        const list = Array.from({length: count}, (_, index) => {
+            const point = points[Math.floor(getCloudSeed(index + alpha * 97) * points.length)];
+            return [...point, point[0] + getCloudSeed(index + 5) * 0.07];
+        });
+        return list.sort((from, unto) => from[2] - unto[2]);
     }
 
     /* Compile one isolated GPU shader and preserve useful diagnostics */
@@ -93,15 +100,34 @@
             this.count = innerWidth < 600 ? 6500 : 16000;
             this.bird = getPixelTargets(images.bird, this.count, 120);
             this.logo = getPixelTargets(images.logo, this.count, 150);
-            this.mark = getPixelTargets(images.mark, this.count, 150);
-            this.gl = canvas.getContext('webgl', {alpha: true, antialias: false, premultipliedAlpha: true});
+            this.mark = getPixelTargets(images.mark, this.count, 140);
             this.colors = [];
             this.ratio = 1;
-            if (!this.gl) {
-                this.ctx = canvas.getContext('2d');
-                this.count = Math.min(this.count, 3500);
-                return;
+            this.drawn = false;
+            this.gl = canvas.getContext('webgl', {alpha: true, antialias: false, premultipliedAlpha: true});
+            try {
+                if (!this.gl) throw new Error('WebGL is not available');
+                this.setProgram();
+                canvas.addEventListener('webglcontextlost', () => this.setFallback(), {once: true});
+            } catch (error) {
+                console.warn('The particles are drawn without the GPU', error);
+                this.setFallback();
             }
+        }
+
+        /* Go on with a plain canvas when the GPU refuses a shader or leaves in the middle of the film */
+        setFallback() {
+            const canvas = this.canvas.cloneNode();
+            this.canvas.replaceWith(canvas);
+            this.canvas = canvas;
+            this.gl = null;
+            this.ctx = canvas.getContext('2d');
+            this.count = Math.min(this.count, 3500);
+            if (this.wide) this.setResize(this.wide, this.high);
+        }
+
+        /* Build the shaders and hand every particle its places on the arch, on the bird and on the wordmark */
+        setProgram() {
             const gl = this.gl;
             const prog = gl.createProgram();
             gl.attachShader(prog, getCloudShader(gl, gl.VERTEX_SHADER, vertex));
@@ -171,8 +197,10 @@
                 return;
             }
             const gl = this.gl;
-            gl.clear(gl.COLOR_BUFFER_BIT);
-            if (time < 10.8 || time > 28.8) return;
+            const seen = time >= 10.8 && time <= 28.8;
+            if (seen || this.drawn) gl.clear(gl.COLOR_BUFFER_BIT);
+            this.drawn = seen;
+            if (!seen) return;
             gl.useProgram(this.prog);
             gl.uniform1f(this.props.clock, time);
             gl.uniform1f(this.props.ratio, this.ratio);
@@ -188,7 +216,7 @@
         setCanvasFrame(time, birdbox, logobox) {
             const ctx = this.ctx;
             const rise = Math.max(0, Math.min(1, (time - 15) / 4));
-            const merge = Math.max(0, Math.min(1, (time - 23.8) / 3));
+            const merge = Math.max(0, Math.min(1, (time - 23.8) / 1.7));
             const alpha = Math.max(0, Math.min(1, (time - 11) / 2)) * (1 - Math.max(0, Math.min(1, (time - 27.2) / 1.6)));
             ctx.clearRect(0, 0, this.wide, this.high);
             if (alpha < 0.005) return;

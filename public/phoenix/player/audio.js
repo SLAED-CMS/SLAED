@@ -298,13 +298,22 @@
             this.source = null;
             this.level = 0.7;
             this.offset = 0;
+            this.clock = 0;
+            this.moment = 0;
             this.ready = getScoreBuffer().then(({buffer, kind}) => { this.buffer = buffer; this.kind = kind; return Boolean(buffer); });
         }
 
-        /* Start the rendered track only after a user gesture has enabled sound */
+        /* Start the track after a user gesture and answer false when this browser keeps the sound off */
         async setPlay(offset) {
-            const ready = await this.ready;
-            if (!ready) return false;
+            try { return await this.ready && await this.setSource(offset); }
+            catch (error) {
+                console.warn('The sound could not be started', error);
+                return false;
+            }
+        }
+
+        /* Connect the decoded track to an audio device that has really started */
+        async setSource(offset) {
             const audioctx = window.AudioContext || window.webkitAudioContext;
             if (!this.audio) {
                 const shared = window.PhoenixBridge.getAudio();
@@ -315,7 +324,8 @@
                 this.fade.connect(this.gain);
                 this.gain.connect(this.audio.destination);
             }
-            await this.audio.resume();
+            await Promise.race([this.audio.resume(), new Promise((done) => { setTimeout(done, 1200); })]);
+            if (this.audio.state !== 'running') return false;
             this.setStop();
             if (offset >= Math.min(length, this.buffer.duration)) return false;
             this.offset = Math.max(0, offset);
@@ -328,6 +338,8 @@
             this.fade.gain.setValueAtTime(1, now);
             this.started = this.audio.currentTime;
             this.source.start(0, this.offset);
+            this.clock = this.offset;
+            this.moment = performance.now();
             return true;
         }
 
@@ -339,10 +351,15 @@
             this.source = null;
         }
 
-        /* Use the audio device clock to keep musical impacts and visual beats aligned */
-        getClock() {
+        /* Follow what is heard with even steps, the clock of the device repeats a value on every sixth frame */
+        getClock(now = performance.now()) {
             if (!this.source || !this.audio) return null;
-            return this.offset + this.audio.currentTime - this.started;
+            const heard = this.offset + this.audio.currentTime - this.started - (this.audio.outputLatency || 0);
+            const next = this.clock + Math.max(0, now - this.moment) / 1000;
+            const miss = heard - next;
+            this.moment = now;
+            this.clock = heard <= this.offset ? this.offset : Math.abs(miss) > 0.12 ? heard : next + miss * 0.04;
+            return this.clock;
         }
 
         /* Apply a smooth volume change without rebuilding the score */

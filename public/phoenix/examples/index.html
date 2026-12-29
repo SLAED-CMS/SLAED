@@ -5,13 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SLAED Phoenix · пример подключения</title>
     <link rel="stylesheet" href="../vendor/base.css">
+    <script src="../show.js" data-sl-phoenix-goal="#sl-phx-demo-goal" defer></script>
     <script src="../embed.js" defer></script>
 </head>
 <body>
     <main>
         <h1>SLAED Phoenix</h1>
-        <p>Пример запуска поверх текущей страницы. Заполненные поля сохраняются.</p>
+        <p>Показ сжигает эту страницу и возвращает её. Заполненные поля сохраняются.</p>
         <label>Название страницы <input id="sl-phx-demo-title" value="Моя страница SLAED"></label>
+        <p><button type="button" id="sl-phx-demo-goal" data-sl-phoenix-show>Начать показ</button> <a href="#phoenix">Положить уголёк</a></p>
+        <p>Прежний фильм идёт поверх страницы в отдельном окне.</p>
         <p>
             <button type="button" data-sl-phoenix data-sl-phoenix-preset="dark" data-sl-phoenix-sound="1">Смотреть со звуком</button>
             <button type="button" data-sl-phoenix data-sl-phoenix-preset="light" data-sl-phoenix-sound="0">Смотреть без звука</button>

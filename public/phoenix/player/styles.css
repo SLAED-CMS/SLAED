@@ -7,23 +7,26 @@ html[data-embedded="true"][data-revealed="true"] .sl-phx-controls { display: non
 .sl-phx-page button:disabled { opacity: var(--sl-fade-disabled); cursor: wait; }
 .sl-phx-page button:focus-visible, .sl-phx-volume input:focus-visible { outline: 2px solid var(--sl-primary-strong); outline-offset: 4px; }
 .sl-phx-panel { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
-.sl-phx-mask-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
 .sl-phx-stage {
     position: fixed; inset: 0; z-index: var(--sl-z-overlay); overflow: hidden; isolation: isolate;
     mask-size: 100% 100%; mask-repeat: no-repeat; mask-mode: alpha; will-change: opacity;
     background: radial-gradient(ellipse at 50% 46%, var(--sl-primary-subtle), transparent 68%), var(--sl-pres-ground-bg);
     font-family: var(--sl-face-body);
 }
-.sl-phx-world, .sl-phx-cloud, .sl-phx-grain, .sl-phx-scanlines, .sl-phx-flash, .sl-phx-portal {
+.sl-phx-world, .sl-phx-cloud, .sl-phx-grain, .sl-phx-scanlines, .sl-phx-flash, .sl-phx-iris, .sl-phx-portal {
     position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
 }
 .sl-phx-world { z-index: 1; }
 .sl-phx-cloud { z-index: 3; }
 .sl-phx-portal { z-index: 0; opacity: 0; overflow: hidden; mask-image: radial-gradient(ellipse, black 20%, transparent 80%); }
 .sl-phx-portal img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-aspect-ratio: 4/3) {
+    [data-theme="light"] .sl-phx-portal img { position: absolute; inset: 0; height: auto; margin: auto; mask-image: radial-gradient(closest-side, black 30%, transparent); }
+}
 .sl-phx-grain { z-index: 8; opacity: 0.035; mix-blend-mode: soft-light; background: url("grain.svg"); }
 .sl-phx-scanlines { z-index: 8; opacity: 0; background: repeating-linear-gradient(transparent 0 3px, var(--sl-border) 3px 4px); }
 .sl-phx-flash { z-index: 9; opacity: 0; background: var(--sl-primary-strong); mix-blend-mode: screen; }
+.sl-phx-iris { z-index: 12; }
 .sl-phx-header {
     position: absolute; top: 26px; right: 34px; left: 34px; z-index: 12;
     display: flex; align-items: center; gap: 24px; font-family: var(--sl-face-body);
@@ -119,7 +122,7 @@ html[data-embedded="true"][data-revealed="true"] .sl-phx-controls { display: non
 .sl-phx-modules i { color: var(--sl-primary-strong); font-size: 21px; }
 .sl-phx-assembly { inset: auto 0 17%; text-align: center; z-index: 6; }
 .sl-phx-assembly h2 { margin: 15px 0; font-size: clamp(35px, 4.5vw, 65px); line-height: 1.1; font-weight: 400; letter-spacing: -2px; }
-.sl-phx-phoenix { inset: auto; left: 50%; top: 41%; width: min(1040px, 94vw, 112vh); aspect-ratio: 3 / 2; transform: translate(-50%, -50%); z-index: 4; }
+.sl-phx-phoenix { inset: auto; left: 50%; top: 39%; width: min(1040px, 94vw, 104vh); aspect-ratio: 3 / 2; transform: translate(-50%, -50%); z-index: 4; }
 .sl-phx-phoenix img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 18px var(--sl-pres-frame-border)); }
 .sl-phx-phoenix, .sl-phx-portal, .sl-phx-history, .sl-phx-rewrite { will-change: transform, opacity; }
 .sl-phx-reborn { inset: auto 0 12%; text-align: center; z-index: 6; }
@@ -368,7 +371,7 @@ html[data-embedded="true"][data-revealed="true"] .sl-phx-controls { display: non
     .sl-phx-modules i { font-size: 16px; }
     .sl-phx-assembly { bottom: 25%; }
     .sl-phx-assembly h2 { font-size: 38px; }
-    .sl-phx-phoenix { width: 118vw; }
+    .sl-phx-phoenix { width: 100vw; }
     .sl-phx-reborn { bottom: 22%; }
     .sl-phx-reborn h2 { font-size: 24px; letter-spacing: 3px; }
     .sl-phx-finale { top: 41%; }
@@ -687,3 +690,8 @@ html[data-embedded="true"][data-revealed="true"] .sl-phx-controls { display: non
 @media (max-width: 900px) and (max-height: 768px) and (height > 650px) {
     .sl-phx-editor { display: none; }
 }
+@media (max-height: 800px) and (height > 650px) and (width > 900px) {
+    .sl-phx-years { top: 87.5%; left: 18%; right: 18%; }
+}
+.sl-phx-header > button, .sl-phx-years, .sl-phx-dna-title b { font-size: var(--sl-font-micro); }
+.sl-phx-idea > span, .sl-phx-rack b, .sl-phx-load { font-size: var(--sl-font-micro); }

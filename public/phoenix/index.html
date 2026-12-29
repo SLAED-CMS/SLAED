@@ -6,17 +6,14 @@
     <title>SLAED CMS · PHOENIX — Код, который снова живёт</title>
     <link rel="stylesheet" href="vendor/icons.css">
     <link rel="stylesheet" href="vendor/base.css?v=2">
-    <link rel="stylesheet" href="player/styles.css?v=4">
+    <link rel="stylesheet" href="player/styles.css?v=7">
     <script src="player/bridge.js?v=1" defer></script>
-    <script src="player/timeline.js?v=2" defer></script>
-    <script src="player/audio.js?v=1" defer></script>
-    <script src="player/particles.js?v=1" defer></script>
-    <script src="player/scene.js?v=3" defer></script>
+    <script src="player/timeline.js?v=3" defer></script>
+    <script src="player/audio.js?v=2" defer></script>
+    <script src="player/particles.js?v=2" defer></script>
+    <script src="player/scene.js?v=7" defer></script>
 </head>
 <body class="sl-phx-page">
-    <svg class="sl-phx-mask-defs" width="0" height="0" aria-hidden="true" focusable="false">
-        <defs><mask id="sl-phx-pixel-mask" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" mask-type="alpha"></mask></defs>
-    </svg>
     <iframe class="sl-phx-panel" data-sl-phx-target="../" title="Страница SLAED CMS" tabindex="-1" inert></iframe>
     <main class="sl-phx-stage" aria-label="История разработки и возрождения SLAED CMS">
         <div class="sl-phx-portal" aria-hidden="true"><img src="images/development-environment.svg" alt=""></div>
@@ -25,6 +22,7 @@
         <div class="sl-phx-grain" aria-hidden="true"></div>
         <div class="sl-phx-scanlines" aria-hidden="true"></div>
         <div class="sl-phx-flash" aria-hidden="true"></div>
+        <div class="sl-phx-iris" aria-hidden="true"></div>
         <header class="sl-phx-header">
             <img src="logos/slaed-logo-wordmark-outline-blue.svg" alt="SLAED CMS">
             <span>PHOENIX</span>
@@ -62,10 +60,10 @@ $data = [<em>'title'</em> =&gt; $idea];
         <section class="sl-phx-dna" aria-label="Четыре принципа SLAED CMS" aria-hidden="true">
             <div class="sl-phx-dna-title"><span class="sl-phx-kicker">ДНК ПРОДУКТА / ХАРАКТЕР ОСТАЁТСЯ</span><b>ЧЕТЫРЕ ПРИНЦИПА · ОДНА СИСТЕМА</b></div>
             <div class="sl-phx-dna-pulse" aria-hidden="true"><i></i><i></i><i></i></div>
-            <article class="sl-phx-principle"><div class="sl-phx-dna-copy"><span>01 / ПРОСТОТА</span><h2>Управлять<br><em>легко</em></h2><p>Интуитивно понятный интерфейс, простое управление сайтом, лёгкая модификация.</p><div><b>ПОНЯТНО</b><b>УДОБНО</b><b>ГИБКО</b></div></div><div class="sl-phx-dna-art"><img src="images/principle-ease.png" alt="Простота — оригинальная иллюстрация SLAED"></div></article>
-            <article class="sl-phx-principle"><div class="sl-phx-dna-copy"><span>02 / ФУНКЦИОНАЛЬНОСТЬ</span><h2>Возможности<br><em>без границ</em></h2><p>Неограниченные возможности, масса дополнений, расширение любыми функциями.</p><div><b>МОДУЛИ</b><b>ДОПОЛНЕНИЯ</b><b>РАСШИРЕНИЕ</b></div></div><div class="sl-phx-dna-art"><img src="images/principle-functionality.png" alt="Функциональность — оригинальная иллюстрация SLAED"></div></article>
-            <article class="sl-phx-principle"><div class="sl-phx-dna-copy"><span>03 / ЭФФЕКТИВНОСТЬ</span><h2>Меньше ресурсов<br><em>и больше скорости</em></h2><p>Низкое потребление серверных ресурсов, высокая скорость работы системы.</p><div><b>СКОРОСТЬ</b><b>КЭШ</b><b>РЕСУРСЫ</b></div></div><div class="sl-phx-dna-art"><img src="images/principle-effectiveness.png" alt="Эффективность — оригинальная иллюстрация SLAED"></div></article>
-            <article class="sl-phx-principle"><div class="sl-phx-dna-copy"><span>04 / БЕЗОПАСНОСТЬ</span><h2>Защита<br><em>на каждом шаге</em></h2><p>Мощная система безопасности, гибкие настройки, логирование всех действий.</p><div><b>ЗАЩИТА</b><b>НАСТРОЙКИ</b><b>ЖУРНАЛ</b></div></div><div class="sl-phx-dna-art"><img src="images/principle-security.png" alt="Безопасность — оригинальная иллюстрация SLAED"></div></article>
+            <article class="sl-phx-principle"><div class="sl-phx-dna-copy"><span>01 / ПРОСТОТА</span><h2>Управлять<br><em>легко</em></h2><p>Интуитивно понятный интерфейс, простое управление сайтом, лёгкая модификация.</p><div><b>ПОНЯТНО</b><b>УДОБНО</b><b>ГИБКО</b></div></div><div class="sl-phx-dna-art"><img src="images/principle-ease.webp" alt="Простота — оригинальная иллюстрация SLAED"></div></article>
+            <article class="sl-phx-principle"><div class="sl-phx-dna-copy"><span>02 / ФУНКЦИОНАЛЬНОСТЬ</span><h2>Возможности<br><em>без границ</em></h2><p>Неограниченные возможности, масса дополнений, расширение любыми функциями.</p><div><b>МОДУЛИ</b><b>ДОПОЛНЕНИЯ</b><b>РАСШИРЕНИЕ</b></div></div><div class="sl-phx-dna-art"><img src="images/principle-functionality.webp" alt="Функциональность — оригинальная иллюстрация SLAED"></div></article>
+            <article class="sl-phx-principle"><div class="sl-phx-dna-copy"><span>03 / ЭФФЕКТИВНОСТЬ</span><h2>Меньше ресурсов<br><em>и больше скорости</em></h2><p>Низкое потребление серверных ресурсов, высокая скорость работы системы.</p><div><b>СКОРОСТЬ</b><b>КЭШ</b><b>РЕСУРСЫ</b></div></div><div class="sl-phx-dna-art"><img src="images/principle-effectiveness.webp" alt="Эффективность — оригинальная иллюстрация SLAED"></div></article>
+            <article class="sl-phx-principle"><div class="sl-phx-dna-copy"><span>04 / БЕЗОПАСНОСТЬ</span><h2>Защита<br><em>на каждом шаге</em></h2><p>Мощная система безопасности, гибкие настройки, логирование всех действий.</p><div><b>ЗАЩИТА</b><b>НАСТРОЙКИ</b><b>ЖУРНАЛ</b></div></div><div class="sl-phx-dna-art"><img src="images/principle-security.webp" alt="Безопасность — оригинальная иллюстрация SLAED"></div></article>
             <div class="sl-phx-dna-index"><span><i class="bi bi-sliders"></i> Простота</span><span><i class="bi bi-puzzle"></i> Функциональность</span><span><i class="bi bi-lightning-charge"></i> Эффективность</span><span><i class="bi bi-shield-check"></i> Безопасность</span></div>
         </section>
         <section class="sl-phx-continuity" aria-hidden="true">
@@ -96,7 +94,7 @@ $data = [<em>'title'</em> =&gt; $idea];
                         </div>
                         <div class="sl-phx-file-library">
                             <div class="sl-phx-library-title"><i class="bi bi-folder2-open"></i><b>Мои файлы</b><i class="bi bi-arrows-angle-expand"></i></div>
-                            <div class="sl-phx-library-body"><aside aria-hidden="true"><i class="bi bi-cloud-arrow-up"></i><i class="bi bi-link-45deg"></i><i class="bi bi-images"></i></aside><div><span>uploads / phoenix</span><div class="sl-phx-file-grid"><div><img src="images/phoenix-digital.png" alt="Феникс"><b>phoenix.png</b></div><div><img src="logos/slaed-logo-mark-gradient-blue.svg" alt="Арка SLAED"><b>slaed.svg</b></div></div></div></div>
+                            <div class="sl-phx-library-body"><aside aria-hidden="true"><i class="bi bi-cloud-arrow-up"></i><i class="bi bi-link-45deg"></i><i class="bi bi-images"></i></aside><div><span>uploads / phoenix</span><div class="sl-phx-file-grid"><div><img src="images/phoenix-digital.webp" alt="Феникс"><b>phoenix.png</b></div><div><img src="logos/slaed-logo-mark-gradient-blue.svg" alt="Арка SLAED"><b>slaed.svg</b></div></div></div></div>
                             <div class="sl-phx-library-foot"><span>Файл выбран</span><b><i class="bi bi-check2"></i> Вставить</b></div>
                         </div>
                     </div>
@@ -106,11 +104,11 @@ $data = [<em>'title'</em> =&gt; $idea];
             <div class="sl-phx-commits"><span><i class="bi bi-git"></i> РАЗРАБОТКА ПРОДОЛЖАЕТСЯ</span><b>core → database → security → templates → phoenix</b></div>
         </section>
         <section class="sl-phx-assembly" aria-hidden="true"><span class="sl-phx-kicker">КАЖДАЯ СТРОКА — ЧАСТЬ НОВОГО ЦЕЛОГО</span><h2>Код становится<br><em>живым</em></h2></section>
-        <div class="sl-phx-phoenix" aria-hidden="true"><img src="images/phoenix-digital.png" alt=""></div>
-        <section class="sl-phx-reborn" aria-hidden="true"><span class="sl-phx-kicker">ИЗ ПЕПЛА — В НОВУЮ ЭРУ</span><h2>ВОЗРОЖДЕНИЕ</h2></section>
+        <div class="sl-phx-phoenix" aria-hidden="true"><img src="images/phoenix-digital.webp" alt=""></div>
+        <section class="sl-phx-reborn" aria-hidden="true"><h2>ВОЗРОЖДЕНИЕ</h2><span class="sl-phx-kicker">ИЗ ПЕПЛА — В НОВУЮ ЭРУ</span></section>
         <section class="sl-phx-finale" aria-label="SLAED CMS Phoenix" aria-hidden="true">
             <img class="sl-phx-final-logo" src="logos/slaed-logo-wordmark-outline-blue.svg" alt="SLAED CMS">
-            <div class="sl-phx-version"><strong>PHOENIX</strong></div>
+            <div class="sl-phx-version"><strong>ВЕРСИЯ 8 · PHOENIX</strong></div>
             <p class="sl-phx-motto">Всё великое просто,<br><strong>но не примитивно!</strong></p>
             <div class="sl-phx-tech"><span><i class="bi bi-calendar2-check" aria-hidden="true"></i> РЕЛИЗ 2027</span><span><i class="bi bi-code-slash" aria-hidden="true"></i> PHP 8.4</span><span><i class="bi bi-database" aria-hidden="true"></i> MariaDB</span><span><i class="bi bi-cpu" aria-hidden="true"></i> НОВОЕ ЯДРО</span><span><i class="bi bi-circle-half" aria-hidden="true"></i> СВЕТЛАЯ / ТЁМНАЯ</span></div>
         </section>

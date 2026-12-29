@@ -1,7 +1,8 @@
 {
     "name": "SLAED Phoenix",
-    "version": "1.0.4",
-    "date": "2026-10-14",
+    "version": "2.0.0",
+    "date": "2026-12-29",
+    "show": "show.js",
     "entry": "index.html",
     "integration": "embed.js",
     "presets": ["presets/dark.json", "presets/light.json"],
@@ -21,6 +22,6 @@
         "exports/SLAED-Phoenix-dark-1920x1080.mp4"
     ],
     "examples": ["examples/index.html", "examples/nested/page.html"],
-    "requires": {"protocol": "http-or-https", "sameOrigin": true},
+    "requires": {"protocol": "http-or-https", "sameOrigin": true, "graphics": "webgl2"},
     "checksums": "checksums.json"
 }
