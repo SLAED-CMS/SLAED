@@ -1020,12 +1020,10 @@ function getPassInput(string $key): string {
     return str_replace("\0", '', trim(getVar('post', $key, 'raw', '')));
 }
 
-# The form of the typed password that opens the hash, '' for none; a md5 hash or no hash costs a bcrypt check too, so the time of a refusal names no account
+# Answer which form of the typed password opens the hash, '' for none: the form itself, or one of the three escaped forms login, registration and the profile used to store
 function getPassMatch(string $pass, string $hash): string {
     $text = filterHtml($pass);
-    $fake = str_starts_with($hash, '$2y$') ? '' : '$2y$12$a62PxcGPu/87S8ZLaVgvy.uR/sGQeSzpyXJ2xWhcQrDp5gy1ovNV.';
     foreach (array_unique([$pass, htmlspecialchars(trim(substr($text, 0, 25))), htmlspecialchars(substr($text, 0, 40)), $text]) as $form) {
-        if ($form !== '' && $fake !== '') password_verify($form, $fake);
         if ($form !== '' && checkPassHash($form, $hash)) return $form;
     }
     return '';

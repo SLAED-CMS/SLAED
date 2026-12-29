@@ -295,8 +295,9 @@ function checkAdminLogin(): void {
     }
     $lid = ($aname === $name) ? intval($aid) : 0;
     if (!$stop) {
-        $good = $aid && $aname === $name && checkPassHash($pwd, (string)$apwd);
-        $back = !$good && $aid && $aname === $name && $old !== $pwd && checkPassHash($old, (string)$apwd);
+        $hash = ($aid && $aname === $name) ? (string)$apwd : '';
+        $good = checkPassHash($pwd, $hash);
+        $back = !$good && $old !== $pwd && checkPassHash($old, $hash);
         if (!$good && !$back) $stop = _LOGININCOR;
     }
     if (!$stop) {

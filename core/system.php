@@ -4093,8 +4093,9 @@ function getPassHash(string $pass): string {
     return password_hash($pass, PASSWORD_BCRYPT);
 }
 
-# Verify a user password against a bcrypt or a legacy md5 hash; md5 stays until every stored hash has been rehashed
+# Check a password against a bcrypt or a legacy md5 hash; a md5 hash or none costs a bcrypt check too, so the time of a refusal names no account
 function checkPassHash(string $pass, string $hash): bool {
+    if (!str_starts_with($hash, '$2y$')) password_verify($pass, '$2y$12$a62PxcGPu/87S8ZLaVgvy.uR/sGQeSzpyXJ2xWhcQrDp5gy1ovNV.');
     if (password_verify($pass, $hash)) return true;
     if (strlen($hash) === 32 && ctype_xdigit($hash)) return md5(md5(PASS_SALT).md5($pass)) === $hash;
     return false;

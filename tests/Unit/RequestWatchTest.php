@@ -252,6 +252,12 @@ final class RequestWatchTest extends TestCase
         $code = (string)file_get_contents(dirname(__DIR__, 2).'/modules/account/index.php');
         $this->assertStringContainsString("getPassMatch(\$upass, \$known ? (string)\$pass : '')", $code, 'The login skips the password check of an unknown name');
         $this->assertStringContainsString("getPassMatch(\$upass, (string)(\$urow['password'] ?? ''))", $code, 'The link of a provider skips the check of an unknown name');
+        $code = (string)file_get_contents(dirname(__DIR__, 2).'/admin/index.php');
+        $this->assertStringContainsString('$good = checkPassHash($pwd, $hash);', $code, 'The panel skips the password check of an unknown name');
+        $this->assertStringContainsString('$back = !$good && $old !== $pwd && checkPassHash($old, $hash);', $code, 'The panel skips the check of the cut form');
+        $code = (string)file_get_contents(dirname(__DIR__, 2).'/admin/update.php');
+        $this->assertStringContainsString('if (!$good || !checkPassHash($pwd, $hash)) {', $code, 'The update page skips the password check of an unknown name');
+        $code = (string)file_get_contents(dirname(__DIR__, 2).'/modules/account/index.php');
         $this->assertMatchesRegularExpression('/if \(\$fresh\) usleep\(.*\n    setRedirect\(\$back, false, 302, _ACCOUNT_LINKSENT\);/', $code, 'The recovery answers by its work');
     }
 

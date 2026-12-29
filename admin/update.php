@@ -44,7 +44,8 @@ function checkUpdateLogin(): void {
     $sql = 'SELECT id, name, password, editor, super FROM '.PREFIX_DB.'_admins WHERE name = :name';
     $res = ($good && $name !== '' && $pwd !== '') ? $db->getSqlQuery($sql, ['name' => $name]) : false;
     $row = $res ? ($db->getSqlRow($res) ?: []) : [];
-    if (($row[1] ?? '') !== $name || intval($row[4] ?? 0) !== 1 || !checkPassHash($pwd, (string)($row[2] ?? ''))) {
+    $hash = (($row[1] ?? '') === $name && intval($row[4] ?? 0) === 1) ? (string)$row[2] : '';
+    if (!$good || !checkPassHash($pwd, $hash)) {
         if ($good) Captcha::registerLoginFailure('admin', $name);
         addUpdateLogin((isset($row[1]) && $row[1] === $name) ? intval($row[0]) : 0, $good ? 'password' : 'blocked', $name);
         setUpdateLogin(_LOGININCOR);

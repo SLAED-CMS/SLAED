@@ -241,7 +241,7 @@ try {
     };
     $pfull = min($ptook(password_hash($pform, PASSWORD_BCRYPT)), $ptook(password_hash($pform, PASSWORD_BCRYPT)));
     $pdone['data']['slow'] = array_map(fn(string $v): bool => $ptook($v) > $pfull / 2, ['none' => '', 'old' => md5('other'), 'oauth' => '!'.str_repeat('a', 40)]);
-    preg_match('/\$2y\$[^\']{56}/', (string)file_get_contents($psite.'/modules/account/index.php'), $pfake);
+    preg_match('/\$2y\$[^\']{56}/', (string)file_get_contents($psite.'/core/system.php'), $pfake);
     $pdone['data']['slow']['cost'] = !password_needs_rehash($pfake[0] ?? '', PASSWORD_BCRYPT);
     if (!defined('_DOWNLLINK')) define('_DOWNLLINK', 'open');
     $pkeep = $GLOBALS['tpl'] ?? null;
