@@ -6,7 +6,8 @@
     const base = new URL('../', document.currentScript.src);
     const tail = new URL(document.currentScript.src).search;
     const seats = {corner: 0, from: 1, unto: 2, ink: 3, tone: 4, feather: 1};
-    const slots = {noisemap: 0, nightmap: 1, markmap: 2, seatmap: 3, inkmap: 4, birdmap: 5, ordermap: 6, picmap: 7, logomap: 8, scene: 9, close: 10, wide: 11, streak: 12};
+    const slots = {noisemap: 0, nightmap: 1, markmap: 2, seatmap: 3, inkmap: 4, birdmap: 5, ordermap: 6, picmap: 7, logomap: 8, scene: 9, close: 10, wide: 11,
+        streak: 12, rimmap: 13, plumemap: 14};
     const ideas = ['simplicity', 'functionality', 'security', 'efficiency'];
     const shots = ['panel-home', 'site-home', 'site-builder', 'statistics', 'monitoring', 'file-manager'];
     const trial = [2, 5, 9, 12.5, 16, 20, 23, 25, 26.3, 28.3, 29.8, 32, 35, 38, 43, 44.6, 47, 53, 57, 60.6, 64, 65.2, 67, 69, 72.6, 75.5, 77.4, 78.7, 79.4];
@@ -236,9 +237,40 @@
         setMap('noisemap', maps.noise);
     }
 
-    /* Write the phrases of the show for the shape of the screen */
+    /* Draw one of the sixteen tiles of the feathers round the eye of the owl, all of them once for the whole show */
+    function setPlume(side, tile) {
+        if (!tile) {
+            if (maps.plume) gl.deleteTexture(maps.plume);
+            maps.plume = getMap(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, side, side, 0, gl.RGBA, gl.UNSIGNED_BYTE, null), 'mips');
+        }
+        const step = side / 4;
+        const frame = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, maps.plume, 0);
+        gl.viewport(0, 0, side, side);
+        gl.disable(gl.BLEND);
+        gl.enable(gl.SCISSOR_TEST);
+        gl.scissor(tile % 4 * step, (tile / 4 | 0) * step, step, step);
+        setMap('picmap', maps.security);
+        gl.useProgram(progs.plume.prog);
+        setValues(progs.plume, {side});
+        gl.bindVertexArray(sets.flat.vao);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        gl.disable(gl.SCISSOR_TEST);
+        gl.deleteFramebuffer(frame);
+        if (tile < 15) return;
+        setMap('plumemap', maps.plume);
+        gl.generateMipmap(gl.TEXTURE_2D);
+    }
+
+    /* Write the phrases of the show for the shape of the screen, and what is engraved round the lens in the eye of the owl */
     function setWords(text, font, split) {
         words.forEach((one) => gl.deleteTexture(one.map));
+        if (maps.rim) gl.deleteTexture(maps.rim);
+        const pair = (one, two) => (one + ' \u00b7 ' + two).toUpperCase();
+        const list = ['SLAED CMS 8.0 PHOENIX', pair(text.safe, text.speed), 'f/8  \u00b7  2005 \u2013 2027', pair(text.simple, text.build)];
+        maps.rim = getImageMap(stage.getRimInk(list, font), 'ink');
+        setMap('rimmap', maps.rim);
         words = new Map();
         for (const [key, phrase] of Object.entries({...text, name: 'SLAED CMS 8'})) {
             const ink = stage.getWordInk(key === 'high' ? phrase.toUpperCase() : phrase, font, split && !['name', 'release'].includes(key));
@@ -252,6 +284,7 @@
         const [wide, high] = [Math.max(2, Math.round(view.wide * ratio)), Math.max(2, Math.round(view.high * ratio))];
         canvas.width = wide;
         canvas.height = high;
+        if (scale > 1 && wide > 2600) for (let i = 0; i < 16; i++) setPlume(6144, i);
         const deep = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
         const kind = deep ? {inner: gl.RGBA16F, type: gl.HALF_FLOAT} : {inner: gl.RGBA8, type: gl.UNSIGNED_BYTE};
         if (size) {
@@ -311,7 +344,12 @@
             image.close();
             await getBreak();
         }
-        const code = stage.getCodeInk(Math.min(2048, screen.width * (window.devicePixelRatio || 1) > 1200 ? 2048 : 1024));
+        const side = screen.width * (window.devicePixelRatio || 1) > 1200 ? 2048 : 1024;
+        for (let i = 0; i < 16; i++) {
+            setPlume(side, i);
+            await getBreak();
+        }
+        const code = stage.getCodeInk(side);
         maps.code = getImageMap(code.canvas, 'clear', true);
         const digits = stage.getDigitInk(setup.font);
         await getBreak();
@@ -432,7 +470,7 @@
         }
         for (const one of now.pictures) {
             setMap('picmap', maps[one.name]);
-            setFlat('picture', now, one);
+            setFlat('picture', now, {...one, screen: [size.wide, size.high]});
         }
         if (now.sign) {
             const [high, {paint, shape}] = [now.sign.size * view.unit, maps.signs[1]];

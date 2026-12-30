@@ -193,6 +193,20 @@
         return {board: ctx.canvas, wide: (text + 96) / step, high: rows.length + 64 / step};
     }
 
+    /* Write four lines of which each fills a quarter of the ring round a lens */
+    function getRimInk(list, font) {
+        const ctx = getBoard(2048, 512);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, 2048, 512);
+        ctx.font = '86px ' + font;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.letterSpacing = '9px';
+        ctx.fillStyle = '#fff';
+        list.forEach((line, i) => ctx.fillText(line, 1024, 128 * i + 69, 1950));
+        return ctx.canvas;
+    }
+
     /* Read the outline of the painted bird from the end of its tail round to it again */
     function getBirdLine(image) {
         const wide = 384;
@@ -446,7 +460,7 @@
     }
 
     window.PhoenixStage = Object.freeze({
-        rows: lines.length, ends, getBoard, getMarkField, getDigitInk, getCodeInk, getWordInk, getBirdLine, getBirdSpots, getSeatData,
+        rows: lines.length, ends, getBoard, getMarkField, getDigitInk, getCodeInk, getWordInk, getRimInk, getBirdLine, getBirdSpots, getSeatData,
         getPageMap, isLight, getSparkData, getFeatherData
     });
 })();

@@ -344,7 +344,12 @@
 
     /* Tell how close the eye of the owl has come */
     function getEyeZoom(time, view) {
-        return Math.exp(getTrack(time, view.tall ? [[27.8, 0.03], [28.7, 0.10], [29.70, 1.60], [31.6, 1.78]] : [[27.8, 0.03], [28.7, 0.10], [29.70, 2.12], [31.6, 2.34]]));
+        return Math.exp(getTrack(time, view.tall ? [[27.8, 0.03], [28.7, 0.10], [29.70, 1.44], [31.6, 1.60]] : [[27.8, 0.03], [28.7, 0.10], [29.70, 2.12], [31.6, 2.34]]));
+    }
+
+    /* Tell how wide the lens in the eye of the owl is open, as a part of its glass */
+    function getIris(time) {
+        return getTrack(time, [[29.25, 0.12], [29.74, 0.66], [31.08, 0.69], [31.42, 0.015]]);
     }
 
     /* Tell which part of each picture of the four principles the camera sees */
@@ -376,7 +381,7 @@
         }
         if (time > film.guard && time < 32.1) {
             const rush = getSpan(time, 28.75, 29.2, 29.4, 29.8);
-            const open = getTrack(time, [[29.25, 0.14], [29.68, 0.72], [31.08, 0.76], [31.42, 0.02]]);
+            const open = getIris(time);
             list.push({...plain, name: 'security', kind: 2, crop: crops[2], gate: [...getSpot(view, crops[1], [0.43, 0.45]), getEase(film.guard - 0.02, 28.35, time), 0.9],
                 deep: [0.47, 0.40, 0.12], act: [getEase(film.guard, 28.55, time), rush], grade: 0.1, lens: [getEase(29.0, 29.35, time), open, open * 1.3 + time * 0.07]});
         }
@@ -566,7 +571,7 @@
             } : null,
             sign: time > 29.3 && time < 31.5 ? {
                 show: getEase(29.42, 29.86, time), gone: getEase(31.16, 31.40, time), sweep: (time - 29.95) * 1.3 - 0.2,
-                size: 0.0138 * getEyeZoom(time, view) * Math.max(view.wide, view.high * 16 / 9) / view.unit * (1 - 0.8 * getEase(31.08, 31.38, time))
+                size: 0.0138 * getEyeZoom(time, view) * Math.max(view.wide, view.high * 16 / 9) / view.unit * Math.min(1, getIris(time) / 0.66)
             } : null,
             ring: getRing(time, view, plan),
             dust: since > 0 && time < 48.5 ? {drop: film.drop, whole: film.whole, origin: 0}

@@ -428,36 +428,148 @@
             o.rgb += c.a * seam * mix(FIRE, ICE, .35 + .5 * n) * 1.5;
             color = o;
         }`;
+    const plume = base + `
+        uniform sampler2D picmap;
+        uniform float side;
+        out vec4 color;
+        const vec2 EYE = vec2(.4255, .181), PER = vec2(.0245, .0245 / .5625);
+        const float STEP = 1.085, MANY = 86.0;
+        vec4 dice(float id, float seed) {
+            uvec4 v = uvec4(uint(id), uint(seed), uint(id * 7.0 + seed), 7u) * 1664525u + 1013904223u;
+            v.x += v.y * v.w; v.y += v.z * v.x; v.z += v.x * v.y; v.w += v.y * v.z;
+            v ^= v >> 16u;
+            v.x += v.y * v.w; v.y += v.z * v.x; v.z += v.x * v.y; v.w += v.y * v.z;
+            return vec4(v >> 8u) / 16777216.0;
+        }
+        vec4 feather(vec2 w, vec2 root, vec2 way, float size, float wide, vec4 h, vec3 skin, float soft, inout float shade) {
+            vec2 d = (w - root) / size, cross = vec2(-way.y, way.x);
+            float s = dot(d, way), x = dot(d, cross);
+            if (s < -.02 || s > 1.25 || abs(x) > .55) return vec4(0.0);
+            x -= (h.z - .5) * .34 * s * s;
+            float hand = step(0.0, x), ax = abs(x), from = s - ax * 1.12 + ax * ax * .9;
+            if (from < 0.0 || from > 1.0) return vec4(0.0);
+            float form = wide * smoothstep(-.12, .36, from) * pow(1.0 - from * from, .62), k = from * 92.0 + hand * 26.0, f = abs(fract(k) - .5) * 2.0;
+            vec4 b = dice(floor(k) + floor(h.x * 911.0), 6.0 + hand);
+            float tie = dice(floor(k * .16 + h.y * 9.0), 23.0 + hand + floor(h.x * 31.0) * 2.0).x;
+            float even = ax / max(form, .0005), u = min(ax / max(form * (.84 + .22 * b.x - .30 * smoothstep(.72, 1.0, tie)), .0005), 4.0);
+            shade = max(shade, ease(1.75, .75, even) * smoothstep(0.0, .12, from) * ease(1.0, .93, from));
+            float gap = mix(.04, .66, u * u * u) * (.6 + .8 * b.y), edge = .20 + soft * 2.0;
+            float hair = mix(ease(1.0 - gap + edge, 1.0 - gap - edge, f), 1.0 - gap * .55, min(soft * 1.6, 1.0));
+            float solid = hair * ease(1.0 + soft * .5, .72 - soft * .5, u) * ease(1.0, .985, from);
+            float shaft = exp(-ax * ax / (.00003 + .00022 * soft)) * ease(.98, .55, s);
+            float bars = smoothstep(.15, .75, sin(from * (15.0 + 7.0 * h.y) + h.w * 6.3) * .5 + .5);
+            float lit = mix(.22, 1.10, smoothstep(.05, .85, s)) * (.68 + .60 * h.y) * mix(1.0, .55 + .55 * bars, .30 + .60 * h.x);
+            lit *= (.84 + .32 * b.z) * (.86 + .28 * tie) * (1.10 - .34 * f * f * (1.0 - soft)) * (1.0 + .26 * (hand * 2.0 - 1.0) * dot(cross, vec2(-.522, -.853)));
+            lit *= mix(.80, 1.04, smoothstep(0.0, .6, u)) + .22 * smoothstep(.70, 1.0, max(s, u * .92));
+            vec3 ink = mix(skin * lit, skin * 1.25 + vec3(.05, .06, .075), shaft * .65);
+            return vec4(ink, 1.0) * max(solid, shaft * step(s, .97) * .95);
+        }
+        vec3 plumage(vec2 w, float texel) {
+            float r = length(w), a = atan(w.y, w.x), last = floor(log(max(r, .9) / .90) / log(STEP));
+            if (r < .97) return vec3(0.0);
+            vec3 all = textureLod(picmap, EYE + w * PER, 3.0).rgb * (.18 + .30 * noise(vec2(a / PI * 9.0, r * .22)).r);
+            for (int j = 0; j < 7; j++) {
+                float row = last - float(j);
+                if (row < 0.0) break;
+                float at = .90 * pow(STEP, row), big = smoothstep(.9, 2.3, at), size = mix(.30, .80, big), wide = mix(.150, .235, big), odd = mod(row, 2.0) * .5;
+                float cell = floor((a / (2.0 * PI) + .5) * MANY + odd), soft = max(smoothstep(1.7, 2.9, r) * .5, smoothstep(.30, .75, 92.0 * texel / size));
+                float shade = 0.0;
+                vec4 sum = vec4(0.0);
+                for (int i = -4; i <= 4; i++) {
+                    float id = mod(cell + float(i), MANY) + row * 131.0;
+                    vec4 h = dice(id, 3.0), g = dice(id, 11.0);
+                    float turn = ((cell + float(i) + .5 + (h.w - .5) * .8 - odd) / MANY - .5) * 2.0 * PI, tall = size * (.78 + .44 * g.z);
+                    float lean = (g.y - .5) * .42 + sin(turn * 2.0 + 1.3) * .22 + sin(turn * 5.0 - .6) * .10;
+                    vec2 ray = vec2(cos(turn), sin(turn)), root = ray * at * (1.0 + (g.x - .5) * .10), way = ray * cos(lean) + vec2(-ray.y, ray.x) * sin(lean);
+                    vec2 spot = EYE + (root + way * tall * .55) * PER;
+                    vec3 skin = mix(textureLod(picmap, spot, 2.0).rgb, textureLod(picmap, spot, 3.5).rgb, .4) * 1.75 + vec3(.010, .012, .016);
+                    skin += BLUE * exp(-(at - .9) * 5.5) * .10;
+                    sum = over(feather(w, root, way, tall, wide * (.85 + .3 * g.w), h, skin, soft, shade), sum);
+                }
+                all = all * (1.0 - .58 * shade) * (1.0 - sum.a) + sum.rgb;
+            }
+            return all * smoothstep(.99, 1.16, r);
+        }
+        void main() {
+            float texel = 5.6 / side;
+            vec2 w = gl_FragCoord.xy * texel - 2.8;
+            vec3 all = vec3(0.0);
+            for (int i = 0; i < 4; i++) all += plumage(w + (vec2(i & 1, i >> 1) - .5) * texel * .5, texel * .5) * .25;
+            color = vec4(all, 1.0);
+        }`;
     const picture = base + `
         in vec2 uv; out vec4 color;
-        uniform sampler2D picmap;
+        uniform sampler2D picmap, plumemap, rimmap;
         uniform vec4 crop, gate;
         uniform vec3 deep;
         uniform vec3 lens;
-        uniform vec2 drift, act;
+        uniform vec2 drift, act, screen;
         uniform float grade, kind, veil;
         const vec2 KNOB = vec2(.529, .618), LEFT = vec2(.4255, .181), RIGHT = vec2(.5125, .181);
         vec3 pick(vec2 q) { return texture(picmap, q).rgb; }
-        vec3 shutter(vec2 w, float r) {
-            float hole = -9.0, lip = 9.0, face = 0.0, near = 0.0, thin = fwidth(r) * 1.2, prev = dot(w, vec2(cos(lens.z - PI / 3.0), sin(lens.z - PI / 3.0))) - lens.y;
-            for (int i = 0; i < 6; i++) {
-                float b = lens.z + float(i) * PI / 3.0, s = dot(w, vec2(cos(b), sin(b))) - lens.y;
-                if (s > 0.0 && prev <= 0.0) { lip = s; face = b; near = exp(prev * 9.0); }
+        vec2 aim(vec3 ray, vec3 at) {
+            vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), at));
+            float d = dot(ray, at);
+            return d > .05 ? vec2(dot(ray, side), dot(ray, cross(at, side))) / d : vec2(9.0);
+        }
+        float slab(vec2 h, vec2 size, float soft) { vec2 e = 1.0 - smoothstep(size - soft, size + soft, abs(h)); return e.x * e.y; }
+        float studio(vec2 n) {
+            float up = sqrt(max(0.0, 1.0 - dot(n, n)));
+            vec3 ray = vec3(2.0 * up * n, 2.0 * up * up - 1.0);
+            vec2 h = aim(ray, normalize(vec3(-.72, -.67, .16))), k = aim(ray, normalize(vec3(.98, .20, -.02)));
+            float bars = max(ease(.026, .012, abs(h.x)), ease(.030, .014, abs(h.y)));
+            return slab(h, vec2(.36, .46), .025) * (1.0 - .9 * bars) * (.45 + .55 * ease(.5, -.5, h.y)) + slab(k, vec2(.05, .72), .04) * .55;
+        }
+        vec3 optics(vec2 w, float r, float px) {
+            const vec2 SUN = vec2(-.522, -.853), MOON = vec2(.971, -.239);
+            const float TURN = PI / 4.0, BOW = 1.30;
+            float thin = px * .9, a = atan(w.y, w.x), open = lens.y, hole = -9.0, lip = 9.0, near = -9.0, id = 0.0, along = 0.0;
+            vec2 n = w / max(r, .001), v = w * (1.0 + .10 * r * r) + drift * 1.6, way = SUN, seat = vec2(cos(lens.z - TURN), sin(lens.z - TURN));
+            float sun = dot(n, SUN), high = max(0.0, sun), low = max(0.0, -sun), moon = max(0.0, dot(n, MOON)), prev = length(v + seat * (BOW - open)) - BOW;
+            for (int i = 0; i < 8; i++) {
+                float b = lens.z + float(i) * TURN;
+                seat = vec2(cos(b), sin(b));
+                vec2 from = v + seat * (BOW - open);
+                float s = length(from) - BOW;
+                if (s > 0.0 && prev <= 0.0) { lip = s; near = prev; id = float(i); way = from / (s + BOW); along = atan(seat.x * from.y - seat.y * from.x, dot(seat, from)); }
                 hole = max(hole, s);
                 prev = s;
             }
-            vec2 way = vec2(cos(face), sin(face)), sun = vec2(-.52, -.85);
-            float lean = .5 + .5 * dot(way, sun), run = dot(w, vec2(-way.y, way.x));
-            vec3 steel = mix(vec3(.012, .070, .220), vec3(.080, .420, .980), lean * .75 + .25 * smoothstep(-.6, .9, run)) * (1.0 - .62 * near) * (.80 + .34 * pulse);
-            steel += ICE * exp(-lip / thin * .55) * (.45 + .55 * lean) + BLUE * exp(-lip * 16.0) * .35;
-            vec3 deep = vec3(.004, .013, .032) + BLUE * (.10 * exp(-r * r * 3.0) + .16 * exp(hole * 11.0)) * (.6 + .6 * pulse);
-            vec3 all = mix(steel, deep, smoothstep(thin, -thin, hole));
-            float a = atan(w.y, w.x) / (2.0 * PI), tick = smoothstep(.34, .42, abs(fract(a * 72.0 - clock * .35) - .5)) * smoothstep(.885, .90, r) * smoothstep(.965, .95, r);
-            float mark = smoothstep(.40, .46, abs(fract(a * 12.0 + clock * .06) - .5)) * smoothstep(.865, .88, r) * smoothstep(.965, .95, r);
-            all = mix(all, vec3(.006, .020, .044), smoothstep(.845 - thin, .845 + thin, r));
-            all += ICE * (tick * .42 + mark * .50) + mix(ICE, BLUE, .4) * (exp(-abs(r - .845) / thin * .8) * .75 + exp(-abs(r - .985) / thin * .5) * .55);
-            all += ICE * pow(max(0.0, dot(w / max(r, .001), sun / length(sun))), 9.0) * smoothstep(.48, .74, r) * smoothstep(.84, .72, r) * .30;
-            return all;
+            if (hole < 0.0) { lip = 0.0; near = -9.0; }
+            float brush = noise(vec2(lip * 1.9 + id * .31, along * .045 + id * .17)).a - .5, face = dot(way, SUN);
+            float satin = pow(abs(face), 5.0) * .75 + pow(abs(face), 26.0) * .8 + pow(abs(dot(way, MOON)), 14.0) * .40;
+            vec3 steel = mix(vec3(.004, .034, .110), vec3(.020, .360, .860), .16 + .80 * satin) + ICE * satin * satin * .20;
+            steel *= (.82 + .55 * brush + .30 * pulse) * (1.0 - .72 * exp(near * 11.0) - .22 * exp(near * 70.0)) * (1.0 - .70 * smoothstep(.76, .848, r));
+            steel += BLUE * exp(-lip * 9.0) * (.20 + .26 * pulse) * ease(1.0, .4, r);
+            steel = mix(vec3(.004, .010, .024), steel, smoothstep(0.0, thin * 1.6 + .001, lip));
+            steel += ICE * exp(-abs(lip - thin * 1.6 - .001) / (thin + .0012)) * (.27 + .63 * smoothstep(-.2, 1.0, -face));
+            vec3 deep = vec3(.002, .007, .020) + BLUE * (.10 * exp(-r * r * 3.0) + .20 * exp(min(hole, 0.0) * 12.0)) * (.6 + .6 * pulse);
+            for (int i = 0; i < 4; i++) {
+                float at = .66 - float(i) * .115, rr = length(w * (1.0 + .05 * float(i)) - drift * (3.0 + 2.5 * float(i)));
+                deep += mix(BLUE, ICE, .35) * exp(-abs(rr - at) / (.004 + thin)) * (.10 + .55 * pow(low, 5.0) + .30 * pow(high, 12.0)) * (.55 - .09 * float(i));
+                deep += BLUE * ease(at + .03, at, rr) * smoothstep(at - .09, at, rr) * .035;
+            }
+            vec3 all = mix(steel, deep, ease(thin, -thin, hole));
+            float glass = ease(.848, .838, r), rim = pow(min(r / .846, 1.0), 5.0);
+            all += (vec3(.80, .92, 1.0) * studio(w * .93) * (.34 + .50 * rim) + mix(BLUE, vec3(.45, .25, 1.0), .45) * rim * (.05 + .16 * pow(low, 3.0))) * glass;
+            all += (vec3(.52, .22, 1.0) * studio(-w * 1.22) * .20 + vec3(.10, .85, .70) * studio(w * 1.75) * .15 + vec3(1.0, .55, .18) * studio(-w * 2.3) * .11) * glass;
+            float tooth = fract(clamp((r - .848) / .036, 0.0, 1.0) * 3.0), fine = noise(vec2(r * 1.7, .37)).a;
+            float shine = pow(abs(sun), 9.0 + 16.0 * fine) * .85 + pow(abs(dot(n, MOON)), 26.0) * .40;
+            vec3 ribs = vec3(.006, .010, .018) + vec3(.34, .50, .70) * smoothstep(.55, .95, tooth) * ease(1.0, .97, tooth) * (.05 + .8 * pow(low, 4.0) + .35 * pow(high, 9.0));
+            vec3 front = vec3(.012, .017, .027) + vec3(.34, .47, .64) * shine * (.31 + 1.1 * noise(vec2(r * 5.1, .71)).a);
+            vec3 outer = vec3(.008, .012, .020) + vec3(.42, .58, .80) * (pow(high, 3.0) * .75 + pow(moon, 6.0) * .55);
+            all = mix(mix(mix(all, ribs, smoothstep(.848 - thin, .848 + thin, r)), front, smoothstep(.884 - thin, .884 + thin, r)), outer, smoothstep(.984 - thin, .984 + thin, r));
+            float upper = pow(high, 2.0) * .9 + pow(moon, 5.0) * .6 + .05, lower = pow(low, 2.5) * .8 + pow(high, 10.0) * .5 + .06;
+            all += vec3(.62, .80, 1.0) * exp(-abs(r - .845) / (.0016 + thin)) * lower * .7;
+            all += vec3(.62, .80, 1.0) * (exp(-abs(r - .884) / (.0016 + thin)) * .8 + exp(-abs(r - .984) / (.0014 + thin)) * .7) * upper;
+            float turned = a + PI * .75 - (open - .66) * 1.15, part = turned / (PI * .5), mark = turned / PI * 60.0, lod = max(0.0, log2(px * 1399.0));
+            vec2 spot = vec2(fract(part), (mod(floor(part), 4.0) + clamp(.5 - (r - .934) / .0915, .02, .98)) / 4.0);
+            vec2 rise = vec2(dot(SUN, vec2(-n.y, n.x)) / 1.464, -sun / .366) * .0022;
+            float ink = textureLod(rimmap, spot, lod).r, dent = ink - textureLod(rimmap, spot + rise, lod).r;
+            all = mix(all, vec3(.60, .74, .90) * (.34 + .75 * shine), ink * .92) + vec3(.70, .85, 1.0) * max(0.0, -dent) * .35;
+            all *= 1.0 - .5 * max(0.0, dent) * (1.0 - ink);
+            float tick = smoothstep(.44, .46, abs(fract(mark) - .5)) * smoothstep(.888, .890, r) * ease(mod(floor(mark + .5), 5.0) < .5 ? .905 : .898, .896, r);
+            return all + vec3(.75, .88, 1.0) * tick * (.12 + .5 * shine);
         }
         void main() {
             vec2 p = vec2(uv.x, 1.0 - uv.y) * view, g = p / unit;
@@ -490,19 +602,22 @@
                 float scan = fract(clock * .55) * 1.5 - .25;
                 lit += exp(-pow((q.y - 1.0 + scan) * 26.0, 2.0)) * ease(.16, .05, abs(q.x - .43)) * .32;
             } else if (kind < 2.5) {
-                vec2 eye = q.x < .469 ? LEFT : RIGHT;
-                float d = length((q - eye) * vec2(1.0, .5625)), open = act.x;
-                float blur = max(0.0, act.y);
+                vec2 eye = q.x < .469 ? LEFT : RIGHT, w = (q - LEFT) * vec2(1.0, .5625) / .0245;
+                float d = length((q - eye) * vec2(1.0, .5625)), r = length(w), open = act.x, blur = max(0.0, act.y), close = ease(.32, .16, crop.z), px = crop.z / screen.x / .0245;
+                float grain = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
+                float full = ease(mix(1.7, 4.2, close), mix(1.0, 3.0, close), r) * ease(2.78, 2.50, pow(dot(w * w, w * w), .25)) * close;
+                vec3 down = vec3(0.0);
                 col = vec3(0.0);
-                for (int i = 0; i < 6; i++) col += pick(mix(q, LEFT, float(i) * .016 * blur));
-                col /= 6.0;
-                float iris = ease(.0245, .017, d);
-                vec3 own = pick(q);
-                col = mix(col * mix(.015, 1.0, ease(.18, .95, open)), own * (1.25 + 1.0 * pulse) + BLUE * .10, iris * ease(0.0, .22, open));
-                col += BLUE * exp(-d * 40.0) * .34 * ease(0.0, .3, open) * (.5 + .8 * pulse) * (1.0 - blur);
-                vec2 w = (q - LEFT) * vec2(1.0, .5625) / .0245;
-                float r = length(w);
-                if (lens.x > 0.0) col = mix(col * mix(1.0, .72, lens.x), shutter(w, r), lens.x * smoothstep(1.02, .99, r));
+                for (int i = 0; i < 8; i++) {
+                    float by = 1.0 - (float(i) + grain) * .0115 * blur;
+                    col += pick(LEFT + (q - LEFT) * by) / 8.0;
+                    if (close > 0.0) down += texture(plumemap, w * by / 5.6 + .5).rgb / 8.0;
+                }
+                col = mix(col, down * (1.0 + (.35 + .9 * pulse) * vec3(.10, .55, 1.0) * exp(-(r - 1.0) * 4.0)), full);
+                float iris = ease(.0245, .017, d) * (1.0 - close);
+                col = mix(col * mix(.015, 1.0, ease(.18, .95, open)), pick(q) * (1.25 + 1.0 * pulse) + BLUE * .10, iris * ease(0.0, .22, open));
+                col += BLUE * exp(-d * 40.0) * .34 * ease(0.0, .3, open) * (.5 + .8 * pulse) * (1.0 - blur) * (1.0 - .8 * full);
+                if (lens.x > 0.0 && r < 1.02) col = mix(col, optics(w, r, px), lens.x * ease(1.0 + px, 1.0 - px, r));
             } else {
                 vec2 o = (q - vec2(.585, .370)) * vec2(1.0, 1.75);
                 keep = ease(.56, .40, length(o));
@@ -899,7 +1014,7 @@
 
     window.PhoenixShaders = Object.freeze({
         noise: [flat, noisy], night: [flat, night], burn: [flat, burn], stage: [flat, stage], year: [yearvert, year], text: [textvert, text], code: [codevert, code],
-        bird: [birdvert, birdfrag], picture: [flat, picture], pane: [panevert, pane], globe: [flat, globe], ash: [ash, grain], swarm: [swarm, grain],
+        bird: [birdvert, birdfrag], plume: [flat, plume], picture: [flat, picture], pane: [panevert, pane], globe: [flat, globe], ash: [ash, grain], swarm: [swarm, grain],
         dust: [dust, grain], flake: [flake, grain], blur: [flat, blur], last: [flat, last]
     });
 })();

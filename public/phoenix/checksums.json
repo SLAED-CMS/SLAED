@@ -294,8 +294,8 @@
             "sha256": "cdde71c0b559fa4b4ea68c0fd696318240fac1999c96f7348a7ef9ae30b89eac"
         },
         "show/engine.js": {
-            "bytes": 27278,
-            "sha256": "bcb8995803e7ea58e4d9a4a3b36aa15f8012686be45e0da8811af0a310117b0c"
+            "bytes": 29179,
+            "sha256": "bed018a16752709d58c4fe7118f0d7f94ebbe77d690d1a30a1817c1dfe1e3b70"
         },
         "show/images/ember.webp": {
             "bytes": 86936,
@@ -350,12 +350,12 @@
             "sha256": "40174b318de999bed1035bcd8df93c9df530ebab7958741aec7b477bf3570712"
         },
         "show/scenes.js": {
-            "bytes": 39810,
-            "sha256": "adb94a6b0285a355664a896a422a9f7b83364b8f52815a05185f5a54b6636ae5"
+            "bytes": 39958,
+            "sha256": "edaf846505ad33ab25416eb435ce752953f14e0f3471e585048ef84b9bb1427c"
         },
         "show/shaders.js": {
-            "bytes": 60076,
-            "sha256": "37c50ad96a94be55aa42852de66c28470291139b4e1d6aae107716081fe3a649"
+            "bytes": 69863,
+            "sha256": "114f2abdd3a4971addb563f8152627c7efc7e83f547546b01c7f830fdb7ba17b"
         },
         "show/show.css": {
             "bytes": 8542,
@@ -366,8 +366,8 @@
             "sha256": "7321528e9891e1209bb1c4c22e0d1403658202f0aebb9b46ba0ae23f46544909"
         },
         "show/stage.js": {
-            "bytes": 21469,
-            "sha256": "275ef6b3935fcc20a24d8405e90b6b4d9816b64d1b6356993bb9022403bc5b22"
+            "bytes": 21999,
+            "sha256": "f7967027539a1ecbc013c09b47c1ca2467d1ba93ca2698f6f1b0d32ff9bbd79d"
         },
         "show/words.js": {
             "bytes": 7178,
