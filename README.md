@@ -72,6 +72,8 @@ One PHP script lets you review content and user counts before importing. Rehears
 
 Questions go to the [forum](https://slaed.net/forum) (RU) and to [GitHub Discussions](https://github.com/SLAED-CMS/SLAED/discussions) (EN).
 
+Want to help? Pick an [unassigned first issue](https://github.com/SLAED-CMS/SLAED/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20no%3Aassignee) and comment before you start.
+
 ---
 
 ## Quick Start from Source
