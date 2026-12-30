@@ -10,7 +10,8 @@
     const years = [2005, 2007, 2010, 2013, 2017, 2021, 2024, 2026, 2027];
     const count = beats.indexOf(film.shock);
     const tides = [9.9, 8.9, 7.8, 6.7, 5.5, 4.3, 3.2, 2.3, 1.92, 0.35, 0];
-    const core = [802, 418];
+    const core = [935.4, 579.5];
+    const hub = [810, 500];
     const owl = [0.4255, 0.181];
     const none = [0, 0, 0, 0];
 
@@ -214,7 +215,7 @@
         if (line) {
             const lift = getEase(21.35, 22.5, time);
             return {
-                box: [view.wide / 2 - 778 * whole * (1 + lift * 0.5), view.high * (0.455 - 0.34 * lift) - 485 * whole * (1 + lift * 0.5), whole * (1 + lift * 0.5), 0],
+                box: [view.wide / 2 - hub[0] * whole * (1 + lift * 0.5), view.high * (0.455 - 0.34 * lift) - hub[1] * whole * (1 + lift * 0.5), whole * (1 + lift * 0.5), 0],
                 amp: getEase(20.9, 21.5, time) * 0.95, fold: 0, near: 0, yaw: 0, show: 1, gone: 0, blaze: 0, look, beat,
                 drawn: Math.max(0.0001, (time - film.spark) / 2.5 / 1.06), wane: getEase(21.75, 22.4, time)
             };
@@ -241,7 +242,7 @@
             view.wide / 2 + Math.sin(since * 61) * shake - look[0] * 10 + slide[0],
             view.high * ((view.tall ? 0.44 : 0.445) - 0.085 * tell - (view.tall ? 0.05 : 0.082) * duck + 0.03 * pass) + Math.cos(since * 53) * shake - look[1] * 7 + slide[1]
         ];
-        spot = spot.map((num, i) => getMix(num, i ? view.high * 0.46 + 150 * size : view.mid[0] - 26 * size, close));
+        spot = spot.map((num, i) => getMix(num, i ? view.high * 0.46 + 80 * size : view.mid[0] - 115 * size, close));
         let turn = roll;
         let rear = false;
         if (away > 0 && !again) {
@@ -264,9 +265,9 @@
             turn = Math.sin(back * Math.PI) * 0.22;
         }
         return {
-            box: [spot[0] - 778 * size, spot[1] - 470 * size, size, turn], amp, fold, near, beat, look, rear, drawn: 0, wane: 0,
+            box: [spot[0] - hub[0] * size, spot[1] - hub[1] * size, size, turn], amp, fold, near, beat, look, rear, drawn: 0, wane: 0,
             yaw: (look[0] * 0.42 + Math.cos((time - film.rise) * 0.95) * 0.30 * (1 - hand * 0.6)) * fly + 0.34 * Math.sin((time - 47.9) * 1.21) * close,
-            show: again ? getEase(film.burst + 0.72, 73.35, time) : getEase(film.drop + 1.02, film.whole + 0.34, time),
+            show: again ? getClamp((time - film.burst - 0.45) / 1.15) : getClamp((time - film.drop - 0.70) / 1.55),
             gone: again ? getEase(77.45, 77.95, time) : getEase(66.35, 66.7, time),
             blaze: getTrack(time, [[film.whole, 0], [50.4, 0.15], [51.9, 0.95], [58, 0.8], [60.5, 0.35], [62, 0.8], [66, 0.9], [71.8, 0.9], [73.6, 0.5], [79, 0.35]])
         };
@@ -285,7 +286,7 @@
 
     /* Tell where the ember is among the pictures of the four principles, it is the cause of what happens there */
     function getLead(time, view) {
-        const crops = getCrops(time, view);
+        const crops = [getCrops(time, view, true)[0], ...getCrops(time, view, false).slice(1)];
         const [knob, ice, eye] = [[0.529, 0.606], [0.43, 0.45], owl].map((spot, i) => getSpot(view, crops[i], spot));
         const legs = [
             [22.45, 24.76, [-0.05 * view.wide, view.high * 0.34], knob, 0.24], [26.0, 27.4, knob, ice, -0.17], [27.95, 29.3, ice, eye, -0.12],
@@ -322,15 +323,18 @@
 
     /* Tell where the heart of the bird beats on the screen */
     function getHeart(bird) {
-        const lift = bird.amp * 20 * Math.sin(bird.beat * Math.PI - 0.9);
+        const lean = bird.amp * 0.035 * Math.sin(bird.beat * Math.PI - 0.5);
+        const [left, top] = [core[0] - 870, core[1] - 560];
+        const far = [870 + Math.cos(lean) * left - Math.sin(lean) * top - hub[0], 560 + Math.sin(lean) * left + Math.cos(lean) * top - hub[1]];
+        far[1] -= bird.amp * 20 * Math.sin(bird.beat * Math.PI - 0.9);
         const zoom = 2300 / (2300 - bird.near);
-        const [left, top] = [(core[0] - 790) * zoom * Math.cos(bird.yaw), (core[1] - lift - 430) * zoom];
         const [side, down] = [Math.sin(bird.box[3]), Math.cos(bird.box[3])];
-        return [bird.box[0] + (790 + down * left - side * top) * bird.box[2], bird.box[1] + (430 + side * left + down * top) * bird.box[2]];
+        return [bird.box[0] + (hub[0] + (down * far[0] - side * far[1]) * zoom) * bird.box[2], bird.box[1] + (hub[1] + (side * far[0] + down * far[1]) * zoom) * bird.box[2]];
     }
 
-    /* Fit a picture over the whole screen round the place that matters */
-    function getCrop(view, zoom, spot) {
+    /* Fit a picture over the whole screen round the place that matters, or the ground behind it */
+    function getCrop(view, back, near, spot) {
+        const zoom = back ? 2 / (1 + 1 / near) : near;
         const shape = view.wide / view.high / (16 / 9);
         const wide = Math.min(1, shape) / zoom;
         const high = Math.min(1, 1 / shape) / zoom;
@@ -352,14 +356,14 @@
         return getTrack(time, [[29.25, 0.12], [29.74, 0.66], [31.08, 0.69], [31.42, 0.015]]);
     }
 
-    /* Tell which part of each picture of the four principles the camera sees */
-    function getCrops(time, view) {
+    /* Tell which part of each picture of the four principles the camera sees: the ground is twice as far away as the hero and grows less */
+    function getCrops(time, view, back) {
         const near = getEase(28.5, 29.1, time);
         return [
-            getCrop(view, getTrack(time, [[22.2, 1.30], [24.6, 1.10], [26.2, 1.16]]), [getMix(0.50, 0.53, getEase(24, 26, time)), 0.46]),
-            getCrop(view, getTrack(time, [[25.9, 1.02], [27.9, 1.12]]), [0.43, 0.46]),
-            getCrop(view, getEyeZoom(time, view), [getMix(0.47, owl[0], near), getMix(0.42, owl[1], near)]),
-            getCrop(view, view.tall ? 1 : getTrack(time, [[31.4, 1.42], [33.4, 1.16]]),
+            getCrop(view, back, getTrack(time, [[22.2, 1.30], [24.6, 1.10], [26.2, 1.16]]), [getMix(0.50, 0.53, getEase(24, 26, time)), 0.46]),
+            getCrop(view, back, getTrack(time, [[25.9, 1.02], [27.9, 1.12]]), [0.43, 0.46]),
+            getCrop(view, back, getEyeZoom(time, view), [getMix(0.47, owl[0], near), getMix(0.42, owl[1], near)]),
+            getCrop(view, back, view.tall ? 1 : getTrack(time, [[31.4, 1.42], [33.4, 1.16]]),
                 [getTrack(time, view.tall ? [[31.4, 0.46], [32.2, 0.79], [33.4, 0.83]] : [[31.4, 0.40], [32.3, 0.60], [33.4, 0.66]]), 0.42])
         ];
     }
@@ -368,26 +372,29 @@
     function getPictures(time, view, look) {
         if (time < film.ease || time > 33.75) return [];
         const list = [];
-        const crops = getCrops(time, view);
+        const crops = getCrops(time, view, false);
+        const rears = getCrops(time, view, true);
         const plain = {drift: [look[0] * 0.008 + Math.sin(time * 0.5) * 0.004, look[1] * 0.006], grade: 0, veil: 0, lens: [0, 1, 0]};
         if (time < 26.9) {
             const press = getSpan(time, 24.72, 24.84, 25.2, 25.5);
-            list.push({...plain, name: 'simplicity', kind: 0, crop: crops[0], gate: [...view.mid, getEase(film.ease, 23.25, time), 0.15], deep: [0.52, 0.34, 0.09],
+            list.push({...plain, name: 'simplicity', kind: 0, crop: crops[0], rear: rears[0], gate: [...view.mid, getEase(film.ease, 23.25, time), 0.15],
                 act: [press, Math.max(0, time - 24.8)]});
         }
         if (time > film.build && time < 28.5) {
-            list.push({...plain, name: 'functionality', kind: 1, crop: crops[1], gate: [...getSpot(view, crops[0], [0.529, 0.618]), getEase(film.build - 0.02, 26.85, time), 0],
-                deep: [0.43, 0.42, 0.10], act: [(time - film.build) * 0.95, 0]});
+            list.push({...plain, name: 'functionality', kind: 1, crop: crops[1], rear: rears[1],
+                gate: [...getSpot(view, rears[0], [0.529, 0.618]), getEase(film.build - 0.02, 26.85, time), 0], act: [(time - film.build) * 0.95, 0]});
         }
         if (time > film.guard && time < 32.1) {
             const rush = getSpan(time, 28.75, 29.2, 29.4, 29.8);
             const open = getIris(time);
-            list.push({...plain, name: 'security', kind: 2, crop: crops[2], gate: [...getSpot(view, crops[1], [0.43, 0.45]), getEase(film.guard - 0.02, 28.35, time), 0.9],
-                deep: [0.47, 0.40, 0.12], act: [getEase(film.guard, 28.55, time), rush], grade: 0.1, lens: [getEase(29.0, 29.35, time), open, open * 1.3 + time * 0.07]});
+            list.push({...plain, name: 'security', kind: 2, crop: crops[2], rear: rears[2],
+                gate: [...getSpot(view, crops[1], [0.43, 0.45]), getEase(film.guard - 0.02, 28.35, time), 0.9],
+                act: [getEase(film.guard, 28.55, time), rush], grade: 0.1, lens: [getEase(29.0, 29.35, time), open, open * 1.3 + time * 0.07]});
         }
         if (time > film.speed) {
-            list.push({...plain, name: 'efficiency', kind: 3, crop: crops[3], gate: [-0.12 * view.wide, view.high * 0.42, getEase(film.speed - 0.03, 32.15, time), 0.35],
-                deep: [0.6, 0.36, 0.08], act: [0, 0.10 - 0.05 * getEase(31.5, 33, time)], grade: 0.72, veil: getEase(33.24, 33.7, time)});
+            list.push({...plain, name: 'efficiency', kind: 3, crop: crops[3], rear: rears[3],
+                gate: [-0.12 * view.wide, view.high * 0.42, getEase(film.speed - 0.03, 32.15, time), 0.35],
+                act: [0, 0.10 - 0.05 * getEase(31.5, 33, time)], grade: 0.72, veil: getEase(33.24, 33.7, time)});
         }
         return list;
     }

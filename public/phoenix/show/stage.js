@@ -215,7 +215,7 @@
         ctx.drawImage(image, 0, 0, wide, high);
         const pix = ctx.getImageData(0, 0, wide, high).data;
         const body = new Uint8Array(wide * high);
-        const pile = [104 * wide + 200];
+        const pile = [155 * wide + 217];
         let low = pile[0];
         while (pile.length) {
             const cell = pile.pop();
@@ -405,9 +405,9 @@
             const bright = (pix[i * 4] * 0.3 + pix[i * 4 + 1] * 0.55 + pix[i * 4 + 2] * 0.15) / 255;
             if (dice() < 0.10 + bright * 1.25) spots.push(i);
             const col = i % 768;
-            const out = Math.max(352 - col, col - 425);
+            const out = Math.max(380 - col, col - 500);
             const rim = pix[(i + 6) * 4 + 3] < 60 || pix[(i - 6) * 4 + 3] < 60 || pix[(i + 768 * 6) * 4 + 3] < 60;
-            if (i < 325 * 768 && out > 120 && rim && dice() < 0.02 + out / 1500) tips.push(i);
+            if (i < 350 * 768 && out > 100 && rim && dice() < 0.02 + out / 1500) tips.push(i);
         }
         return {pix, spots, tips};
     }

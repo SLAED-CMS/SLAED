@@ -13,6 +13,7 @@
         mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
         float ease(float a, float b, float x) { x = clamp((x - a) / (b - a), 0.0, 1.0); return x * x * (3.0 - 2.0 * x); }
         vec4 over(vec4 top, vec4 low) { return top + low * (1.0 - top.a); }
+        vec3 hazy(sampler2D map, vec2 at, float wide) { return textureLod(map, at, log2(float(textureSize(map, 0).x) * wide)).rgb; }
     `;
     const fire = `
         uniform vec2 click;
@@ -34,6 +35,18 @@
             return 3.20 + .47 * min(r / .02, 1.0) + 3.69 * pow(clamp((r - .02) / .40, 0.0, 1.0), .62) + 2.3 * pow(max(0.0, (r - .42) / .58), .85);
         }
     `;
+    const flare = `
+        float flare(float a, float b) {
+            vec2 x = vec2(a, b) - .05, f = sign(x) * (1.0 - exp(-abs(x) * 13.0)) / 13.0;
+            return abs(b - a) < .004 ? exp(-abs(x.x + x.y) * 6.5) : (f.y - f.x) / (b - a);
+        }
+        vec2 crack(vec2 p) {
+            vec2 g = p / unit, way = p - click;
+            float base = length(way) / unit;
+            float turn = atan(way.y, way.x) / 6.2831853 + (noise(g * 1.15).g - .5) * .30 * ease(.0, .16, base) + (noise(g * 3.1).b - .5) * .05 * ease(.0, .10, base);
+            return vec2(noise(vec2(turn * 2.0, base * .85 + .3)).g, noise(vec2(turn * 3.0 + .2, base * 1.7 + .6)).r) - .5;
+        }
+    `;
     const blow = `
         uniform vec4 blast;
         vec3 burst(vec2 p) {
@@ -51,38 +64,60 @@
         }
     `;
     const wings = `
-        uniform float amp, fold, near, yaw;
+        uniform float amp, fold, near, yaw, show;
         uniform vec2 look;
         uniform vec4 box;
-        vec3 bird(vec2 p, float beat) {
-            float side = p.x < 778.0 ? -1.0 : 1.0;
-            vec2 joint = side < 0.0 ? vec2(704.0, 372.0) : vec2(850.0, 366.0);
-            vec2 d = p - joint;
-            float far = max(0.0, d.x * side);
-            float s = clamp(far / 660.0, 0.0, 1.0);
-            float wing = smoothstep(0.0, 120.0, far) * (1.0 - smoothstep(604.0, 670.0, p.y));
-            float ph = beat * PI - s * 1.15;
-            float stroke = sin(ph) + .20 * sin(2.0 * ph + .4);
-            float a = (amp * (.05 + .33 * s) * stroke - fold * (.10 + .52 * s)) * side;
-            float w = amp * (.12 + .60 * s) * cos(ph + .5);
-            vec2 r = rot(a) * d;
-            float z = far * sin(w) * wing;
-            r.x *= cos(w);
-            vec2 q = mix(p, joint + r, wing);
-            float tail = smoothstep(570.0, 1010.0, p.y) * (1.0 - wing);
-            q.x += (.25 + amp) * tail * tail * (40.0 * sin(beat * PI * .5 - tail * 2.4) + 18.0 * sin(clock * 2.3 - tail * 5.0 + p.x * .006));
-            q.y += amp * tail * 20.0 * sin(beat * PI - 1.9);
-            float head = ease(340.0, 205.0, p.y) * (1.0 - smoothstep(110.0, 220.0, abs(p.x - 785.0)));
-            vec2 neck = vec2(772.0, 322.0);
-            q = mix(q, neck + rot(look.y * .10 + look.x * .05) * (q - neck) + vec2(look.x * 12.0, look.y * 8.0), head);
-            q.y -= amp * 20.0 * sin(beat * PI - .9);
-            vec2 mid = vec2(790.0, 430.0);
-            vec2 o = q - mid;
-            z += o.x * sin(yaw);
-            o.x *= cos(yaw);
-            q = mid + rot(box.w) * o * (2300.0 / max(300.0, 2300.0 - z - near));
-            return vec3(box.xy + q * box.z, sin(w) * wing);
+        uniform sampler2D rigmap, seedmap;
+        const vec2 MID = vec2(810.0, 500.0), HUB = vec2(870.0, 560.0), HEART = vec2(935.4, 579.5);
+        float sized(float wide, float deep) { return (2300.0 - near) / max(300.0, 2300.0 - near - (wide - MID.x) * sin(yaw) - deep); }
+        float bent(float s, float ph, float num) { return (.06 + .10 * amp) * ease(0.0, .85, s) * sin(ph * .5 - min(s, .85) * 2.2 - num * .8); }
+        vec3 pose(int n, vec2 p, float beat) {
+            vec4 seat = texelFetch(rigmap, ivec2(0, n), 0), kind = texelFetch(rigmap, ivec2(1, n), 0);
+            float ph = beat * PI, side = seat.w, num = kind.y, open = 1.0 - ease(0.0, .34, show * 1.34 - kind.w), turn = 0.0, size = 1.0, lit = 0.0;
+            vec2 at = seat.xy, own = p - at, along = vec2(cos(seat.z), sin(seat.z));
+            if (side != 0.0) {
+                bool left = side < 0.0, outer = kind.x == 5.0 || kind.x == 7.0;
+                vec2 arm = texelFetch(rigmap, ivec2(0, left ? 47 : 17), 0).xy, hand = texelFetch(rigmap, ivec2(0, left ? 48 : 18), 0).xy, bone = hand - arm;
+                float swing = amp * (.08 + .33 * sin(ph) + .06 * sin(2.0 * ph + .4)) - fold * .40, wrist = amp * (.10 - .26 * cos(ph - .25)) + fold * .36;
+                float down = amp * .22 * sin(ph - .3), upper = sized(arm.x + bone.x * .5, length(bone) * .5 * down), lower = sized(hand.x + bone.x * .4, length(bone) * 1.4 * down);
+                turn = outer ? swing + wrist : swing;
+                size = outer ? lower : upper;
+                at = arm + rot(swing * side) * (outer ? bone : seat.xy - arm) * upper;
+                if (outer) at += rot(turn * side) * (seat.xy - hand) * lower;
+                if (kind.x > 5.5) {
+                    float late = outer ? (8.0 - num) * .075 : .05, fan = outer ? (4.5 - num) / 3.5 : -.5, wide = amp * .11 * cos(ph - .2) - max(fold, 0.0) * .22;
+                    float give = -fan * wide - amp * .14 * cos(ph - .65 - late);
+                    if (outer) give *= .5 + .5 * ease(.5, 3.0, num);
+                    turn += give + wrist * (outer ? -.45 * ease(3.0, 8.5, num) : .45 * (1.0 - ease(.5, 6.0, num)));
+                    vec2 mid = seat.xy + along * kind.z * .5;
+                    size = sized(mid.x, length(mid - arm) * down);
+                    lit = give * 1.2;
+                }
+                turn *= side;
+                lit += .8 * sin(amp * (.10 - .40 * cos(ph + .3)) + fold * .25);
+            } else if (kind.x == 1.0) {
+                turn = look.y * .10 + look.x * .05 + amp * .03 * sin(ph - 1.3);
+                at += look * vec2(7.0, 5.0);
+            } else if (kind.x == 2.0) {
+                turn = amp * .09 * sin(ph - 1.5 - at.x * .01);
+            } else if (kind.x == 3.0) {
+                turn = (.035 + .045 * amp) * sin(ph * .5 - num * .7) + amp * .05 * sin(ph - 2.0 - num * .2);
+                size = sized(at.x + along.x * kind.z * .5, 0.0);
+                if (n < 23) {
+                    float a = dot(own, along), b = dot(own, vec2(-along.y, along.x)), part = a / 6.0, k = bent(a / kind.z, ph, num);
+                    vec2 line = vec2(-sin(k), cos(k)) * b;
+                    for (int i = 0; i < 6; i++) { float t = bent((float(i) + .5) * part / kind.z, ph, num); line += vec2(cos(t), sin(t)) * part; }
+                    own = along * line.x + vec2(-along.y, along.x) * line.y;
+                }
+            }
+            turn += open * open * (fract(num * .37 + kind.x * .21) - .5) * 2.4;
+            at += normalize(seat.xy - HEART + vec2(.1, 9.0)) * open * open * 210.0;
+            vec2 q = HUB + rot(amp * .035 * sin(ph - .5)) * (at + rot(turn) * own * size - HUB);
+            q.y -= amp * 20.0 * sin(ph - .9);
+            return vec3(box.xy + (MID + rot(box.w) * (q - MID) * 2300.0 / max(300.0, 2300.0 - near - open * open * 260.0)) * box.z, lit);
         }
+        int plateat(vec2 p) { return int(texelFetch(seedmap, ivec2(clamp(p * .5, vec2(0.0), vec2(767.0, 511.0))), 0).r * 255.0 + .5) - 1; }
+        vec3 bird(vec2 p, float beat) { return pose(max(plateat(p), 0), p, beat); }
     `;
     const seats = `
         uniform highp usampler2D seatmap;
@@ -174,7 +209,7 @@
             }
             color = vec4(col, 1.0);
         }`;
-    const burn = base + fire + blow + `
+    const burn = base + fire + flare + blow + `
         in vec2 uv; out vec4 color;
         uniform sampler2D nightmap, inkmap;
         uniform float dusk, grow, front, art, shape, pale;
@@ -183,7 +218,8 @@
             vec3 warm = mix(FIRE, BLUE, cold), white = mix(HOT, ICE, cold);
             float born = burnat(p), age = tide - born, sign = markfar(p);
             float edge = tide < 1.92 ? (tide - 1.92) * field / 12.0 : front * reach, gap = max(sign - edge, 0.0) / unit;
-            float slope = sign < reach * .016 ? 23.5 / reach : max(length(vec2(dFdx(born), dFdy(born))) / abs(dFdx(p.x)), .0004);
+            vec2 side = vec2(unit * .006, 0.0), rise = vec2(burnat(p + side) - burnat(p - side), burnat(p + side.yx) - burnat(p - side.yx)) / side.x * .5;
+            float slope = sign < reach * .016 ? 23.5 / reach : max(length(rise), .0004);
             float far = (tide < 3.2 || sign < 0.0 ? edge - sign : clamp(age / slope, -900.0, 900.0)) / unit, rest = ease(1.75, 2.1, tide) * ease(3.35, 3.1, tide);
             float shut = smoothstep(0.0, .0018, far);
             float grain = noise(g * 11.0).a, slow = noise(g * 2.2 + vec2(0.0, clock * .05)).r;
@@ -206,10 +242,14 @@
                 vec2 way = p - click;
                 float run = .36 * (1.0 - exp(-tide * 2.3)), soot = noise(g * 1.6 + .4).r - .5, veil = ease(mix(2.6, 1.95, cold), 1.6, tide);
                 float turn = atan(way.y, way.x) / 6.2831853 + (noise(g * 1.15).g - .5) * .30 * ease(.0, .16, base) + (noise(g * 3.1).b - .5) * .05 * ease(.0, .10, base);
-                float len = max(run * (.55 + .62 * noise(vec2(turn * 3.0, .71)).a), .001), bend = noise(vec2(turn * 2.0, base * .85 + .3)).g,
-                    fork = noise(vec2(turn * 3.0 + .2, base * 1.7 + .6)).r;
+                float len = max(run * (.55 + .62 * noise(vec2(turn * 3.0, .71)).a), .001);
                 float thin = mix(2.3, .55, clamp(base / len, 0.0, 1.0)) * unit / 900.0;
-                float one = abs(bend - .5) / max(fwidth(bend), .00001) / thin, two = abs(fork - .5) / max(fwidth(fork), .00001) / thin / .6;
+                float one = 99.0, two = 99.0;
+                if (base < len * 1.02) {
+                    vec2 step = vec2(unit * .0012, 0.0), line = crack(p), across = crack(p + step) - crack(p - step), down = crack(p + step.yx) - crack(p - step.yx);
+                    one = abs(line.x) / max(length(vec2(across.x, down.x)) / step.x * .5, .00001) / thin;
+                    two = abs(line.y) / max(length(vec2(across.y, down.y)) / step.x * .5, .00001) / thin / .6;
+                }
                 float live = ease(len * 1.02, len * .72, base) * veil, tip = exp(-abs(base - len * .90) * 60.0);
                 float line = (exp(-one * one) + .75 * exp(-two * two) * ease(.02, .07, base)) * live, aura = (exp(-one * .8) + .5 * exp(-two * 1.1)) * live;
                 float beat = .62 + .38 * noise(vec2(base * 1.3 - clock * .55, turn * 4.0)).b;
@@ -240,14 +280,15 @@
             blaze *= mix(exp(-max(age - .45, 0.0) * 2.4) * smoothstep(-1.5, -.6, age), 1.0, tide < 3.2 ? 1.0 : 0.0) * exp(-gap * 9.0) * smoothstep(.84, 1.05, tide)
                 * (1.0 - .45 * rest) * (.72 + .5 * noise(g * 3.1 + vec2(clock * .4, -clock * .3)).b);
             if (tide > .9 && age > -1.3 && age < 1.5) {
-                float flame = 0.0, lean = noise(vec2(g.x * 1.7, g.y * 1.2 + clock * .32)).g - .5;
+                float flame = 0.0, last = age, lean = noise(vec2(g.x * 1.7, g.y * 1.2 + clock * .32)).g - .5;
                 for (int i = 1; i <= 8; i++) {
                     float h = float(i) * .0165 * unit;
                     float fa = tide - burnat(p + vec2(lean * h * 1.5, h));
-                    flame += exp(-abs(fa - .05) * 13.0) * (1.0 - float(i) / 9.0);
+                    flame += flare(last, fa) * (1.0 - float(i) / 9.0);
+                    last = fa;
                 }
                 float lick = noise(vec2(g.x * 4.5, g.y * 2.3 + clock * .62)).r;
-                flame *= smoothstep(.34, .80, lick);
+                flame *= smoothstep(.34, .80, lick) * ease(-1.3, -.8, age);
                 vec3 tone = mix(mix(BLUE * .95, vec3(.05, .24, .80), cold), warm * 1.05, smoothstep(.30, 1.05, flame));
                 tone = mix(tone, white, smoothstep(1.5, 2.9, flame) * .75);
                 blaze += tone * min(flame, 1.6) * .62;
@@ -377,56 +418,86 @@
             color = vec4((col * pix.a * on + (HOT * 1.6 + FIRE * .6) * caret) * fog, pix.a * on * fog);
         }`;
     const birdvert = base + wings + `
-        in vec2 corner; out vec2 spot; out float turn;
+        in vec2 corner; out vec2 spot, own; out float turn; flat out int plate; flat out vec4 kind, sheet;
+        uniform float fine, still;
         void main() {
-            spot = corner * vec2(1536.0, 1024.0);
-            vec3 q = bird(spot, beat);
+            plate = gl_InstanceID;
+            vec4 seat = texelFetch(rigmap, ivec2(0, plate), 0), low = texelFetch(rigmap, ivec2(3, plate), 0);
+            kind = texelFetch(rigmap, ivec2(1, plate), 0);
+            sheet = texelFetch(rigmap, ivec2(2, plate), 0);
+            own = low.xy + corner * sheet.zw / fine;
+            sheet.xy -= low.xy * fine;
+            spot = seat.xy + rot(seat.z) * own;
+            vec3 q = pose(plate, spot, beat);
             turn = q.z;
-            gl_Position = vec4(q.x / view.x * 2.0 - 1.0, 1.0 - q.y / view.y * 2.0, 0.0, 1.0);
+            gl_Position = still > .5 ? vec4(spot / vec2(768.0, 512.0) - 1.0, 0.0, 1.0) : vec4(q.x / view.x * 2.0 - 1.0, 1.0 - q.y / view.y * 2.0, 0.0, 1.0);
         }`;
     const birdfrag = base + `
-        in vec2 spot; in float turn; out vec4 color;
-        uniform sampler2D birdmap, ordermap;
-        uniform float show, gone, blaze, drawn, wane;
-        float lum(vec2 q) { vec4 c = texture(birdmap, q); return dot(c.rgb, vec3(.30, .55, .15)) + smoothstep(.30, .70, c.a) * .35; }
+        in vec2 spot, own; in float turn; flat in int plate; flat in vec4 kind, sheet; out vec4 color;
+        uniform sampler2D birdmap, ordermap, seedmap;
+        uniform float show, gone, blaze, drawn, wane, amp, fine, still, reach;
+        vec4 steel(vec2 at, float lod) {
+            vec2 size = vec2(textureSize(birdmap, 0));
+            if (lod > 0.0) return textureLod(birdmap, at / size, lod);
+            vec2 mid = floor(at - .5) + .5, f = at - mid;
+            vec2 a = f * (-.5 + f * (1.0 - .5 * f)), b = 1.0 + f * f * (-2.5 + 1.5 * f), c = f * (.5 + f * (2.0 - 1.5 * f)), d = f * f * (-.5 + .5 * f), e = b + c;
+            vec2 low = (mid - 1.0) / size, top = (mid + 2.0) / size, own = (mid + c / e) / size;
+            vec4 sum = textureLod(birdmap, own, 0.0) * e.x * e.y;
+            sum += textureLod(birdmap, vec2(own.x, low.y), 0.0) * e.x * a.y + textureLod(birdmap, vec2(own.x, top.y), 0.0) * e.x * d.y;
+            sum += textureLod(birdmap, vec2(low.x, own.y), 0.0) * a.x * e.y + textureLod(birdmap, vec2(top.x, own.y), 0.0) * d.x * e.y;
+            return sum / (e.x * e.y + e.x * (a.y + d.y) + e.y * (a.x + d.x));
+        }
+        float lum(vec2 at) { vec4 c = steel(at, .01); return dot(c.rgb, vec3(.30, .55, .15)); }
+        bool seen(vec2 at) { return abs(int(texelFetch(seedmap, ivec2(at * .5), 0).r * 255.0 + .5) - 1 - plate) == 0; }
         void main() {
-            vec2 uv = spot / vec2(1536.0, 1024.0);
-            vec4 c = texture(birdmap, uv);
+            float px = min(.5 * (length(dFdx(own)) + length(dFdy(own))), 14.0);
+            vec2 at = sheet.xy + own * fine, h = spot - vec2(935.4, 579.5);
+            vec4 c = steel(at, log2(px * fine));
+            float dist = (c.a - .5) * 16.0, cover = clamp(dist / px + .5, 0.0, 1.0), bright = dot(c.rgb, vec3(.30, .55, .15));
+            vec2 edge = -vec2(dFdx(dist), dFdy(dist));
+            if (still > .5) {
+                if (dist < -reach) discard;
+                color = still > 1.5 ? vec4(vec3(float(plate + 1) / 255.0), 1.0) : vec4(c.rgb, 1.0);
+                return;
+            }
             if (drawn > 0.0) {
-                vec2 e = vec2(1.5 / 1536.0, 1.5 / 1024.0);
-                vec2 g = vec2(lum(uv + vec2(e.x, 0.0)) - lum(uv - vec2(e.x, 0.0)), lum(uv + vec2(0.0, e.y)) - lum(uv - vec2(0.0, e.y)));
-                float line = smoothstep(.10, .42, length(g));
-                float order = texture(ordermap, uv).r;
+                vec2 e = vec2(max(px, 1.3) * fine, 0.0);
+                float line = smoothstep(.07, .30, length(vec2(lum(at + e) - lum(at - e), lum(at + e.yx) - lum(at - e.yx)))) * cover * .75;
+                line = max(line, exp(-pow(dist / (px * .7 + .55), 2.0)));
+                bool top = seen(spot) || seen(spot + vec2(3.0, 0.0)) || seen(spot - vec2(3.0, 0.0)) || seen(spot + vec2(0.0, 3.0)) || seen(spot - vec2(0.0, 3.0));
+                if (!top) line = cover = 0.0;
+                float order = texture(ordermap, spot / vec2(1536.0, 1024.0)).r;
                 float since = drawn * 1.06 - order - (noise(spot * .0042).g - .5) * .05 * smoothstep(0.0, .05, order);
                 float on = smoothstep(0.0, .012, since) * (1.0 - wane);
                 vec3 ink = mix(HOT * 1.6, mix(ICE, BLUE, .30) * 1.25, smoothstep(0.0, .20, since));
-                color = vec4(ink * line * smoothstep(.12, .40, c.a) * on * (.85 + .55 * pulse) + BLUE * c.a * on * .10, 0.0);
+                color = vec4(ink * line * on * (.85 + .55 * pulse) + BLUE * cover * on * .10, 0.0);
                 return;
             }
-            if (c.a < .004) discard;
-            vec2 h = spot - vec2(802.0, 418.0);
-            float far = length(h * vec2(1.0, 1.25)) / 880.0;
-            float n = noise(spot * .0021).r - .5;
-            float key = show * 1.55 - far - n * .42 - .12;
-            float left = (1.0 - gone) * 1.55 - far - n * .5 - .16;
-            float alive = smoothstep(0.0, .05, key) * smoothstep(0.0, .06, left);
-            float seam = exp(-abs(key) * 16.0) * step(.001, show) * (1.0 - smoothstep(.6, .95, show)) * .32 + exp(-abs(left) * 20.0) * step(.001, gone) * .8;
-            float bright = dot(c.rgb, vec3(.30, .55, .15));
-            vec3 col = c.rgb * (1.02 + turn * .62) * (.82 + .18 * light);
-            float low = smoothstep(420.0, 1010.0, spot.y);
-            col += c.a * FIRE * low * bright * (.10 + .16 * pulse);
-            col += vec3(.10, .40, .95) * pow(bright, 2.6) * (.10 + .62 * pulse);
-            float core = exp(-dot(h, h) / 5200.0);
-            col += c.a * (FIRE * 1.1 + HOT * .15) * core * (.10 + .80 * pulse) * (.18 + bright);
-            vec2 e = spot - vec2(820.0, 194.0);
-            col += c.a * ICE * exp(-dot(e, e) / 46.0) * (.45 + 1.1 * pulse);
-            float tip = smoothstep(210.0, 700.0, length(h * vec2(1.0, .86)));
-            float lick = noise(spot * vec2(.0019, .0015) + vec2(0.0, clock * .55)).r * .6 + noise(spot * .0056 + vec2(clock * .1, clock * .9)).g * .5;
-            float burn = smoothstep(.42, .88, lick + tip * .30 - .12) * tip * blaze;
-            col = mix(col, (mix(FIRE, HOT, smoothstep(.55, 1.0, lick)) * (.30 + bright * 1.5)) * c.a, burn * .86);
-            vec4 o = vec4(col, c.a) * alive;
-            o.rgb += c.a * seam * mix(FIRE, ICE, .35 + .5 * n) * 1.5;
-            color = o;
+            float far = length(h * vec2(1.0, 1.15)) / 900.0, n = noise(spot * .0021).r - .5, s = clamp(own.x / kind.z, 0.0, 1.0);
+            float join = ease(0.0, .34, show * 1.34 - kind.w), left = (1.0 - gone) * 1.55 - far - n * .5 - .16;
+            float alive = smoothstep(0.0, .5, join) * smoothstep(0.0, .06, left) * cover;
+            if (alive < .003) discard;
+            float cold = smoothstep(.16, .46, c.b - c.r) * smoothstep(.55, .92, c.b), warm = smoothstep(.08, .40, c.r - c.b), wave = exp(-fract(beat - far * .55) * 4.2);
+            vec3 col = c.rgb * mix(mix(vec3(.40, .50, .66), vec3(.86, .92, 1.0), ease(.12, .80, bright)), vec3(.98, .84, .72), warm) * (1.0 + turn * .55) * (.84 + .16 * light);
+            col += c.rgb * cold * (.45 + .40 * pulse + 1.20 * wave) + BLUE * cold * wave * .25;
+            col += FIRE * warm * bright * (.12 + .50 * pulse);
+            edge *= exp(-max(dist, 0.0) / 1.8) / max(length(edge), 1e-4);
+            col += ((ICE * .45 + BLUE * .55) * max(edge.y, 0.0) * .42 + FIRE * max(-edge.y, 0.0) * .34) * (.25 + bright);
+            col += FIRE * bright * ease(520.0, 800.0, spot.y + .22 * abs(spot.x - 880.0)) * (.16 + .20 * pulse);
+            if (kind.x < .5) col += (ICE * .5 + BLUE) * exp(-dot(h, h) / 5200.0) * (.06 + .60 * pulse) * (.10 + bright);
+            vec2 e = spot - vec2(937.3, 275.9);
+            if (kind.x == 1.0) col += c.rgb * exp(-dot(e, e) / 90.0) * (.30 + .90 * pulse) + BLUE * exp(-dot(e, e) / 420.0) * (.05 + .22 * pulse);
+            float run = .5 + .95 * sin(beat * PI - .6 - kind.y * .10 - kind.x * .15);
+            col += vec3(.70, .86, 1.0) * exp(-pow((s - run) * 4.5, 2.0)) * bright * bright * 1.2 * min(amp, 1.0) * step(2.5, kind.x);
+            float lick = noise(vec2(own.x * .0016 - clock * .35, own.y * .006 + kind.y * .17)).g;
+            float heat = blaze * smoothstep(.40, 1.02, s) * step(2.5, kind.x) * (kind.x == 4.0 || kind.x == 5.0 ? .35 : 1.0) * (.45 + .75 * lick);
+            vec3 glow = mix(mix(vec3(.45, .04, .01), FIRE * 1.2, smoothstep(.2, .7, heat)), HOT * 1.25, smoothstep(.62, 1.05, heat));
+            col = mix(col, glow * (.35 + bright * 1.7), min(heat * 1.1, .92));
+            col += (FIRE * 1.3 + HOT * .5 * heat) * exp(-max(dist, 0.0) / 1.6) * heat * .8;
+            float lock = join * (1.0 - join) * 4.0;
+            col += mix(FIRE * 1.4, HOT, .4) * (exp(-max(dist, 0.0) * .45) * 1.1 + .22) * lock;
+            col += mix(FIRE, ICE, .35 + .5 * n) * exp(-abs(left) * 20.0) * step(.001, gone) * 1.2;
+            color = vec4(col, 1.0) * alive;
         }`;
     const plume = base + `
         uniform sampler2D picmap;
@@ -467,7 +538,7 @@
         vec3 plumage(vec2 w, float texel) {
             float r = length(w), a = atan(w.y, w.x), last = floor(log(max(r, .9) / .90) / log(STEP));
             if (r < .97) return vec3(0.0);
-            vec3 all = textureLod(picmap, EYE + w * PER, 3.0).rgb * (.18 + .30 * noise(vec2(a / PI * 9.0, r * .22)).r);
+            vec3 all = hazy(picmap, EYE + w * PER, .005) * (.18 + .30 * noise(vec2(a / PI * 9.0, r * .22)).r);
             for (int j = 0; j < 7; j++) {
                 float row = last - float(j);
                 if (row < 0.0) break;
@@ -482,7 +553,7 @@
                     float lean = (g.y - .5) * .42 + sin(turn * 2.0 + 1.3) * .22 + sin(turn * 5.0 - .6) * .10;
                     vec2 ray = vec2(cos(turn), sin(turn)), root = ray * at * (1.0 + (g.x - .5) * .10), way = ray * cos(lean) + vec2(-ray.y, ray.x) * sin(lean);
                     vec2 spot = EYE + (root + way * tall * .55) * PER;
-                    vec3 skin = mix(textureLod(picmap, spot, 2.0).rgb, textureLod(picmap, spot, 3.5).rgb, .4) * 1.75 + vec3(.010, .012, .016);
+                    vec3 skin = mix(hazy(picmap, spot, .0025), hazy(picmap, spot, .007071), .4) * 1.75 + vec3(.010, .012, .016);
                     skin += BLUE * exp(-(at - .9) * 5.5) * .10;
                     sum = over(feather(w, root, way, tall, wide * (.85 + .3 * g.w), h, skin, soft, shade), sum);
                 }
@@ -499,9 +570,8 @@
         }`;
     const picture = base + `
         in vec2 uv; out vec4 color;
-        uniform sampler2D picmap, plumemap, rimmap;
-        uniform vec4 crop, gate;
-        uniform vec3 deep;
+        uniform sampler2D picmap, heromap, plumemap, rimmap;
+        uniform vec4 crop, rear, gate;
         uniform vec3 lens;
         uniform vec2 drift, act, screen;
         uniform float grade, kind, veil;
@@ -571,38 +641,40 @@
             float tick = smoothstep(.44, .46, abs(fract(mark) - .5)) * smoothstep(.888, .890, r) * ease(mod(floor(mark + .5), 5.0) < .5 ? .905 : .898, .896, r);
             return all + vec3(.75, .88, 1.0) * tick * (.12 + .5 * shine);
         }
+        vec4 hero(vec2 q) { return texture(heromap, q); }
+        vec3 both(vec2 q, vec2 low) { vec4 body = hero(q); return body.rgb + pick(low) * (1.0 - body.a); }
         void main() {
-            vec2 p = vec2(uv.x, 1.0 - uv.y) * view, g = p / unit;
-            vec2 q = crop.xy + (p / view - .5) * crop.zw;
-            float body = exp(-dot((q - deep.xy) * vec2(1.6, 1.0), (q - deep.xy) * vec2(1.6, 1.0)) / deep.z);
-            q += drift * (body - .45);
+            vec2 p = vec2(uv.x, 1.0 - uv.y) * view, g = p / unit, at = p / view - .5;
+            vec2 q = crop.xy + at * crop.zw + drift * .55, low = rear.xy + at * rear.zw - drift * .45;
             vec2 to = (p - gate.xy) / unit;
             float far = length(to), n = noise(g * .9 + .3).r - .5, fine = noise(g * 3.4).a - .5;
             float edge = gate.z * 2.4 - far - n * .34 - fine * .06 + .02;
             float on = smoothstep(0.0, .012, edge);
-            vec3 col; float lit = 0.0, keep = 0.0;
+            vec3 col; float lit = 0.0, keep = 0.0, front = 0.0;
             if (kind < .5) {
                 float wing = ease(.40, .30, q.y) * smoothstep(.10, .24, abs(q.x - .535)) * ease(.46, .36, abs(q.x - .50));
                 float sway = sin(clock * 77.0) * .0045 * wing;
-                float press = act.x * exp(-pow(length((q - KNOB) * vec2(1.0, 1.5)) / .085, 4.0));
-                q.y -= press * .013;
-                vec2 flow = (q - KNOB) * vec2(1.0, 2.6);
+                float press = act.x * exp(-pow(length((low - KNOB) * vec2(1.0, 1.5)) / .085, 4.0));
+                low.y -= press * .013;
+                vec2 flow = (low - KNOB) * vec2(1.0, 2.6);
                 float ring = length(flow), wave = act.y * .95;
                 float rip = exp(-pow((ring - wave) * 24.0, 2.0)) * exp(-act.y * 1.3) * step(.001, act.y);
-                q += normalize(flow + .0001) * rip * .010;
-                col = (pick(q + vec2(0.0, sway)) + pick(q - vec2(0.0, sway * .6))) * .5;
-                lit = rip * smoothstep(.45, .56, q.y) * 1.5 + rip * .30 + act.x * exp(-ring * 15.0) * .85;
+                low += normalize(flow + .0001) * rip * .010;
+                q.y -= act.x * .012 + sin(clock * 2.1) * .003;
+                vec4 body = (hero(q + vec2(0.0, sway)) + hero(q - vec2(0.0, sway * .6))) * .5;
+                col = body.rgb + pick(low) * (1.0 - body.a);
+                lit = (rip * smoothstep(.45, .56, low.y) * 1.5 + act.x * exp(-ring * 15.0) * .85) * (1.0 - body.a) + rip * .30;
             } else if (kind < 1.5) {
-                vec2 e = vec2(1.0 / 1600.0, 1.0 / 900.0) * 1.25;
-                vec3 side = pick(q + vec2(e.x, 0.0)) - pick(q - vec2(e.x, 0.0)), down = pick(q + vec2(0.0, e.y)) - pick(q - vec2(0.0, e.y));
+                vec2 e = vec2(1.0 / 1600.0, 0.0) * 1.25, f = vec2(0.0, 1.0 / 900.0) * 1.25;
+                vec3 side = both(q + e, low + e) - both(q - e, low - e), down = both(q + f, low + f) - both(q - f, low - f);
                 float line = smoothstep(.05, .36, length(side) + length(down)), rise = act.x * 1.72 - .58 - (1.0 - q.y) - n * .24 - fine * .05;
                 vec3 plan = vec3(.004, .018, .042) + (BLUE * line * .55 + ICE * line * line * (.45 + .35 * pulse)) * mix(1.0, .22, ease(.70, .80, p.y / view.y));
-                col = mix(plan, pick(q), smoothstep(0.0, .14, rise));
+                col = mix(plan, both(q, low), smoothstep(0.0, .14, rise));
                 lit = exp(-abs(rise - .03) * 30.0) * (.40 + 1.1 * line) * step(act.x, 1.35);
                 float scan = fract(clock * .55) * 1.5 - .25;
                 lit += exp(-pow((q.y - 1.0 + scan) * 26.0, 2.0)) * ease(.16, .05, abs(q.x - .43)) * .32;
             } else if (kind < 2.5) {
-                vec2 eye = q.x < .469 ? LEFT : RIGHT, w = (q - LEFT) * vec2(1.0, .5625) / .0245;
+                vec2 eye = q.x < .469 ? LEFT : RIGHT, w = (q - LEFT) * vec2(1.0, .5625) / .0245, back = rear.xy + (LEFT - crop.xy) / crop.zw * rear.zw;
                 float d = length((q - eye) * vec2(1.0, .5625)), r = length(w), open = act.x, blur = max(0.0, act.y), close = ease(.32, .16, crop.z), px = crop.z / screen.x / .0245;
                 float grain = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
                 float full = ease(mix(1.7, 4.2, close), mix(1.0, 3.0, close), r) * ease(2.78, 2.50, pow(dot(w * w, w * w), .25)) * close;
@@ -610,28 +682,31 @@
                 col = vec3(0.0);
                 for (int i = 0; i < 8; i++) {
                     float by = 1.0 - (float(i) + grain) * .0115 * blur;
-                    col += pick(LEFT + (q - LEFT) * by) / 8.0;
+                    col += both(LEFT + (q - LEFT) * by, back + (low - back) * by) / 8.0;
                     if (close > 0.0) down += texture(plumemap, w * by / 5.6 + .5).rgb / 8.0;
                 }
                 col = mix(col, down * (1.0 + (.35 + .9 * pulse) * vec3(.10, .55, 1.0) * exp(-(r - 1.0) * 4.0)), full);
                 float iris = ease(.0245, .017, d) * (1.0 - close);
-                col = mix(col * mix(.015, 1.0, ease(.18, .95, open)), pick(q) * (1.25 + 1.0 * pulse) + BLUE * .10, iris * ease(0.0, .22, open));
+                col = mix(col * mix(.015, 1.0, ease(.18, .95, open)), hero(q).rgb * (1.25 + 1.0 * pulse) + BLUE * .10, iris * ease(0.0, .22, open));
                 col += BLUE * exp(-d * 40.0) * .34 * ease(0.0, .3, open) * (.5 + .8 * pulse) * (1.0 - blur) * (1.0 - .8 * full);
                 if (lens.x > 0.0 && r < 1.02) col = mix(col, optics(w, r, px), lens.x * ease(1.0 + px, 1.0 - px, r));
             } else {
-                vec2 o = (q - vec2(.585, .370)) * vec2(1.0, 1.75);
-                keep = ease(.56, .40, length(o));
+                vec4 body = hero(q);
+                keep = body.a;
+                front = ease(.36, .60, q.x);
+                float calm = ease(.56, .40, length((q - vec2(.585, .370)) * vec2(1.0, 1.75))) * .9, run = act.y * (1.0 - calm);
                 col = vec3(0.0);
-                for (int i = 0; i < 8; i++) { float f = (float(i) - 3.5) / 8.0; col += pick(q + vec2(f * act.y * (1.0 - keep), 0.0)); }
-                col /= 8.0;
-                col = mix(col, textureLod(picmap, q, 5.6).rgb, ease(.068, .052, length((q - vec2(.806, .578)) * vec2(1.0, .62))));
+                for (int i = 0; i < 16; i++) col += hazy(picmap, low + vec2((float(i) - 7.5) / 16.0 * run, 0.0), max(run / 16.0, rear.z / screen.x)) / 16.0;
+                col = mix(col, hazy(picmap, low, .03), ease(.085, .062, length((low - vec2(.806, .578)) * vec2(1.0, .62))));
+                col = body.rgb + col * (1.0 - body.a);
                 float line = noise(vec2(q.x * .10 + clock * .9, q.y * 5.0)).a;
-                lit = pow(line, 5.0) * (1.0 - keep * .92) * 1.35;
+                float glow = smoothstep(.40, .95, dot(body.rgb, vec3(.3, .55, .15))) * ease(.10, -.02, body.r - body.b) * ease(.54, .36, q.x);
+                lit = pow(line, 5.0) * (1.0 - calm) * (1.0 - keep * .92) * 1.35 + glow * .55;
             }
             float cold = smoothstep(.10, .55, col.b - col.r * .9);
             col += col * cold * pulse * .75;
             float mean = dot(col, vec3(.3, .55, .15));
-            float own = keep * smoothstep(-.02, .14, col.r - col.b);
+            float own = keep * max(front, smoothstep(-.02, .14, col.r - col.b));
             col = mix(col, vec3(mean) * vec3(.30, .66, 1.05), grade * .85 * (1.0 - own)) * mix(1.0, mix(.50, 1.05, own), grade);
             col = min(col, 1.0);
             col = mix(col, col * col * (3.0 - 2.0 * col), .35);
@@ -669,7 +744,7 @@
             float in1 = ease(w, -w, d);
             float scan = show * 1.25 - (1.0 - uv.y) - .10;
             float on = smoothstep(0.0, .02, scan);
-            vec3 col = texture(picmap, uv).rgb * 1.06, mass = textureLod(picmap, uv, 5.0).rgb;
+            vec3 col = texture(picmap, uv).rgb * 1.06, mass = hazy(picmap, uv, .025);
             col *= mix(1.0, .42, smoothstep(.32, .70, max(mass.r, max(mass.g, mass.b))));
             col += BLUE * .05 + ICE * exp(-pow((uv.x + uv.y * .55 - fract(clock * .22 + deep * .3) * 2.6 + .5) * 5.0, 2.0)) * .16;
             float line = exp(-abs(d + .006) / (w + .0035)) * (.55 + .35 * pulse);

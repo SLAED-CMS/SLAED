@@ -3,11 +3,12 @@
     const shaders = window.PhoenixShaders;
     const stage = window.PhoenixStage;
     const {film, getState, getWay} = window.PhoenixScenes;
+    const wings = window.PhoenixWings;
     const base = new URL('../', document.currentScript.src);
     const tail = new URL(document.currentScript.src).search;
     const seats = {corner: 0, from: 1, unto: 2, ink: 3, tone: 4, feather: 1};
     const slots = {noisemap: 0, nightmap: 1, markmap: 2, seatmap: 3, inkmap: 4, birdmap: 5, ordermap: 6, picmap: 7, logomap: 8, scene: 9, close: 10, wide: 11,
-        streak: 12, rimmap: 13, plumemap: 14};
+        streak: 12, rimmap: 13, plumemap: 14, rigmap: 16, seedmap: 17, heromap: 18};
     const ideas = ['simplicity', 'functionality', 'security', 'efficiency'];
     const shots = ['panel-home', 'site-home', 'site-builder', 'statistics', 'monitoring', 'file-manager'];
     const trial = [2, 5, 9, 12.5, 16, 20, 23, 25, 26.3, 28.3, 29.8, 32, 35, 38, 43, 44.6, 47, 53, 57, 60.6, 64, 65.2, 67, 69, 72.6, 75.5, 77.4, 78.7, 79.4];
@@ -125,17 +126,17 @@
     function getImageMap(image, kind, sharp) {
         return getMap(() => {
             gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, kind === 'clear');
-            const [inner, outer] = kind === 'ink' ? [gl.R8, gl.RED] : kind === 'clear' ? [gl.RGBA, gl.RGBA] : [gl.RGB, gl.RGB];
+            const [inner, outer] = kind === 'ink' ? [gl.R8, gl.RED] : kind === 'clear' ? [gl.RGBA, gl.RGBA] : kind === 'sheet' ? [gl.RGBA, gl.RGBA] : [gl.RGB, gl.RGB];
             gl.texImage2D(gl.TEXTURE_2D, 0, inner, outer, gl.UNSIGNED_BYTE, image);
             gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
         }, 'mips', false, sharp);
     }
 
     /* Load a picture of the package and decode it away from the page */
-    async function getPicture(path) {
+    async function getPicture(path, raw) {
         const reply = await fetch(new URL(path + tail, base));
         if (!reply.ok) throw new Error('A picture of the show is missing: ' + path);
-        return createImageBitmap(await reply.blob(), {premultiplyAlpha: 'premultiply', colorSpaceConversion: 'none'});
+        return createImageBitmap(await reply.blob(), {premultiplyAlpha: raw ? 'none' : 'premultiply', colorSpaceConversion: 'none'});
     }
 
     /* Load a drawing of the package in lines */
@@ -195,13 +196,13 @@
         return buffer;
     }
 
-    /* Build the plain square for whole scenes and the net of small tiles that lets the bird bend */
+    /* Build the plain square for whole scenes and the small net that lets every plate of the bird bend */
     function setShapes() {
         const quad = getBuffer(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));
         const corner = ['corner', 2, gl.FLOAT, false, 0];
         setPoints('flat', [[quad, 0, 0, [corner]]]);
         sets.quad = quad;
-        const [cols, rows] = [192, 128];
+        const [cols, rows] = [16, 4];
         const net = [];
         const order = [];
         for (let i = 0; i < (cols + 1) * (rows + 1); i++) net.push(i % (cols + 1) / cols, (i / (cols + 1) | 0) / rows);
@@ -210,6 +211,38 @@
             order.push(seat, seat + 1, seat + cols + 1, seat + 1, seat + cols + 2, seat + cols + 1);
         }
         setPoints('bird', [[getBuffer(new Float32Array(net)), 0, 0, [corner]]], getBuffer(new Uint32Array(order), gl.ELEMENT_ARRAY_BUFFER)).count = order.length;
+    }
+
+    /* Put the bird together once at rest: what it looks like for the sparks, and which plate lies where */
+    function getRest() {
+        const kind = {inner: gl.RGBA8, type: gl.UNSIGNED_BYTE};
+        const [look, seed] = [getSurface(768, 512, kind), getSurface(768, 512, kind)];
+        const list = wings.plates.map(([sort, side, num, left, top, turn, tall, late, ...sheet]) => [left, top, turn, side, sort, num, tall, late, ...sheet, 0, 0]);
+        maps.rig = getMap(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 4, list.length, 0, gl.RGBA, gl.FLOAT, new Float32Array(list.flat())), false);
+        setMap('birdmap', maps.bird);
+        setMap('rigmap', maps.rig);
+        gl.viewport(0, 0, 768, 512);
+        gl.disable(gl.BLEND);
+        gl.useProgram(progs.bird.prog);
+        gl.bindVertexArray(sets.bird.vao);
+        for (const [one, still, reach] of [[look, 1, 0], [seed, 2, 8], [seed, 2, 0]]) {
+            gl.bindFramebuffer(gl.FRAMEBUFFER, one.frame);
+            if (reach || one === look) gl.clearBufferfv(gl.COLOR, 0, [0, 0, 0, 0]);
+            setValues(progs.bird, {still, reach, fine: wings.fine, show: 1});
+            gl.drawElementsInstanced(gl.TRIANGLES, sets.bird.count, gl.UNSIGNED_INT, 0, list.length);
+        }
+        setValues(progs.bird, {still: 0});
+        const pix = new Uint8ClampedArray(768 * 512 * 4);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, look.frame);
+        gl.readPixels(0, 0, 768, 512, gl.RGBA, gl.UNSIGNED_BYTE, pix);
+        gl.deleteFramebuffer(look.frame);
+        gl.deleteFramebuffer(seed.frame);
+        gl.deleteTexture(look.map);
+        maps.seed = seed.map;
+        setMap('seedmap', maps.seed);
+        const ctx = stage.getBoard(768, 512);
+        ctx.putImageData(new ImageData(pix, 768, 512), 0, 0);
+        return ctx.canvas;
     }
 
     /* Hand all sparks and feathers over to the graphics */
@@ -224,7 +257,9 @@
 
     /* Draw the soft noise that fire, smoke and clouds are made of, once for the whole show */
     function setNoise() {
-        maps.noise = getMap(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 512, 512, 0, gl.RGBA, gl.UNSIGNED_BYTE, null), true, true);
+        const deep = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
+        const kind = deep ? {inner: gl.RGBA16F, type: gl.HALF_FLOAT} : {inner: gl.RGBA8, type: gl.UNSIGNED_BYTE};
+        maps.noise = getMap(() => gl.texImage2D(gl.TEXTURE_2D, 0, kind.inner, 512, 512, 0, gl.RGBA, kind.type, null), true, true);
         const frame = gl.createFramebuffer();
         gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
         gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, maps.noise, 0);
@@ -251,7 +286,7 @@
         gl.disable(gl.BLEND);
         gl.enable(gl.SCISSOR_TEST);
         gl.scissor(tile % 4 * step, (tile / 4 | 0) * step, step, step);
-        setMap('picmap', maps.security);
+        setMap('picmap', maps['hero-security']);
         gl.useProgram(progs.plume.prog);
         setValues(progs.plume, {side});
         gl.bindVertexArray(sets.flat.vao);
@@ -312,20 +347,24 @@
             preserveDrawingBuffer: Boolean(setup.keep)});
         if (!gl) throw new Error('This browser cannot draw the show');
         const pics = Promise.all([
-            getPicture('images/phoenix-digital.webp'), getPicture('show/images/land.png'),
+            getPicture('show/images/bird.webp', true), getPicture('show/images/land.png'),
             ...['mark-gradient', 'mark-duotone', 'wordmark-outline'].map((name) => getDrawing('logos/slaed-logo-' + name + '-blue.svg')),
-            ...ideas.map((name) => getPicture('show/images/idea-' + name + '.webp')), ...shots.map((name) => getPicture('show/images/shot-' + name + '.webp'))
+            ...['idea-', 'hero-'].flatMap((kind) => ideas.map((name) => getPicture('show/images/' + kind + name + '.webp'))),
+            ...shots.map((name) => getPicture('show/images/shot-' + name + '.webp'))
         ]);
         await Promise.allSettled([setPrograms(), pics]).then((list) => list.forEach((one) => { if (one.reason) throw one.reason; }));
-        const [paint, land, day, dark, brand, ...rest] = await pics;
+        const [sheet, land, day, dark, brand, ...rest] = await pics;
         setShapes();
         setNoise();
         await getBreak();
-        bird = stage.getBirdSpots(paint);
+        maps.bird = getImageMap(sheet, 'sheet');
+        sheet.close();
         await getBreak();
-        line = stage.getBirdLine(paint);
+        const whole = getRest();
+        bird = stage.getBirdSpots(whole);
+        await getBreak();
+        line = stage.getBirdLine(whole);
         maps.order = getMap(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, line.wide, line.high, 0, gl.RED, gl.UNSIGNED_BYTE, line.order), true);
-        maps.bird = getImageMap(paint, 'clear');
         await getBreak();
         maps.signs = [];
         for (const mark of [day, dark]) {
@@ -340,7 +379,7 @@
         maps.logo = getImageMap(logo.canvas, 'clear');
         await getBreak();
         for (const [i, image] of rest.entries()) {
-            maps[i < 4 ? ideas[i] : 'shot' + (i - 4)] = getImageMap(image, 'plain', i > 3);
+            maps[i < 4 ? ideas[i] : i < 8 ? 'hero-' + ideas[i - 4] : 'shot' + (i - 8)] = getImageMap(image, i > 3 && i < 8 ? 'clear' : 'plain', i > 7);
             image.close();
             await getBreak();
         }
@@ -360,7 +399,6 @@
         maps.seat = getMap(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16UI, 1024, 272, 0, gl.RG_INTEGER, gl.UNSIGNED_SHORT, data), false);
         for (let i = 0; i < clear.data.length; i += 4) clear.data[i] = clear.data[i + 3];
         maps.digit = getMap(() => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, clear), 'mips');
-        paint.close();
         land.close();
         await getBreak();
         await setTrial(setup);
@@ -405,15 +443,15 @@
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
 
-    /* Draw the painted bird or its outline */
+    /* Draw the plates of the bird or their outlines */
     function setBird(now) {
         const data = now.bird;
         if (!data || data.show <= 0 || data.gone >= 1 && !data.drawn) return;
         setMap('birdmap', maps.bird);
         setMap('ordermap', maps.order);
-        setProgram('bird', now, data);
+        setProgram('bird', now, {...data, fine: wings.fine});
         gl.bindVertexArray(sets.bird.vao);
-        gl.drawElements(gl.TRIANGLES, sets.bird.count, gl.UNSIGNED_INT, 0);
+        gl.drawElementsInstanced(gl.TRIANGLES, sets.bird.count, gl.UNSIGNED_INT, 0, wings.plates.length);
     }
 
     /* Draw a crowd of sparks as small shining strokes */
@@ -470,6 +508,7 @@
         }
         for (const one of now.pictures) {
             setMap('picmap', maps[one.name]);
+            setMap('heromap', maps['hero-' + one.name]);
             setFlat('picture', now, {...one, screen: [size.wide, size.high]});
         }
         if (now.sign) {

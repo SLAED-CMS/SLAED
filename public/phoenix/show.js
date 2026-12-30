@@ -8,7 +8,7 @@
     const hash = '#phoenix';
     const seen = 'slaed-phoenix:show';
     const font = '"Phoenix Show", Magistral, system-ui, sans-serif';
-    const parts = ['player/timeline.js', 'show/shaders.js', 'show/stage.js', 'show/scenes.js', 'show/engine.js', 'show/sound.js', 'show/play.js'];
+    const parts = ['player/timeline.js', 'show/shaders.js', 'show/stage.js', 'show/scenes.js', 'show/wings.js', 'show/engine.js', 'show/sound.js', 'show/play.js'];
     let first = null;
     let ready = null;
     let tools = null;

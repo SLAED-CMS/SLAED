@@ -2,8 +2,8 @@
     "algorithm": "SHA-256",
     "files": {
         "README.md": {
-            "bytes": 17856,
-            "sha256": "29db2308fa5fe9572ad88485a4d1de91e83bd67820d3a35bc0fa76d71f176403"
+            "bytes": 17930,
+            "sha256": "6261bc8f21702f69ff1af967f80569440a0847084cc9665dc19edd831cdf998d"
         },
         "archive/assets/SLAED-Phoenix-Anthem.mp3": {
             "bytes": 1080842,
@@ -174,8 +174,8 @@
             "sha256": "347791e03c767a8a2d592ff47f3b946902d84d32617c8e9f225c929c034291b4"
         },
         "images/phoenix-digital.webp": {
-            "bytes": 501416,
-            "sha256": "562f95b8d43d1cdfa227ed9e7e5ce1a9b7a4a32f561470419b7f74b0434bc647"
+            "bytes": 227102,
+            "sha256": "a6e5222f41a6831253a83c4737fec23c57495c6fad6192df648fa18542f68720"
         },
         "images/principle-ease.webp": {
             "bytes": 72504,
@@ -194,8 +194,8 @@
             "sha256": "77ac2557fe96c59c9fe84a7d3084cf8df4b5b56fdf47eb3c5fef285680ad5e97"
         },
         "images/share.png": {
-            "bytes": 331150,
-            "sha256": "a710c3c6008bed74e2f9dd8d1cb0e11121b77fbcd7e667896a72f42a71f66b70"
+            "bytes": 319759,
+            "sha256": "5165cb6ab48df28e3edc5f90b489d69b8b379755e055f462c435981d90f10747"
         },
         "index.html": {
             "bytes": 17598,
@@ -286,36 +286,56 @@
             "sha256": "bf831d633c0036c0f8b9ae8834249989d4880e476101e3200497b9e1cc74b00f"
         },
         "show.js": {
-            "bytes": 12731,
-            "sha256": "a4cfff2cc5a782e2f6cd200b615ccbbd2d04e2142fb402a31c2ee0dc6d0a37d2"
+            "bytes": 12748,
+            "sha256": "770948981f422e3fe0db9f3e17089be83867cdbf407f60901efd8b5549f83ace"
         },
         "show/ember.js": {
             "bytes": 6367,
             "sha256": "cdde71c0b559fa4b4ea68c0fd696318240fac1999c96f7348a7ef9ae30b89eac"
         },
         "show/engine.js": {
-            "bytes": 29179,
-            "sha256": "bed018a16752709d58c4fe7118f0d7f94ebbe77d690d1a30a1817c1dfe1e3b70"
+            "bytes": 31646,
+            "sha256": "3ee619464f4a10f5e766e4732249339a941ebad0a25838903e9aad557b73e78f"
+        },
+        "show/images/bird.webp": {
+            "bytes": 622188,
+            "sha256": "afe58f0a5aec5fe74120cc8f259bcecc6c7f46b223b551cff85dcb7320259f53"
         },
         "show/images/ember.webp": {
             "bytes": 86936,
             "sha256": "95ee27195a0100fd1fb6069b3dc3170ba5468fd6923aef2388c8fb258316c864"
         },
+        "show/images/hero-efficiency.webp": {
+            "bytes": 219984,
+            "sha256": "7f1d0d7baab881fd2041f5db05cb012a907189550f8d3cfdda09732e8245c13f"
+        },
+        "show/images/hero-functionality.webp": {
+            "bytes": 150492,
+            "sha256": "cbf7379b11b5d8d948963345bc8938fc104a94527814f895410fc460b3ef3869"
+        },
+        "show/images/hero-security.webp": {
+            "bytes": 114308,
+            "sha256": "68ac24735a822cc4b34010e88192b8b6a4dfcc92dbf1c0405201f7fb09829174"
+        },
+        "show/images/hero-simplicity.webp": {
+            "bytes": 208910,
+            "sha256": "1cf78356acb31e1892ec927956f69b67e5e113251e81b01910e68ecad8ce013f"
+        },
         "show/images/idea-efficiency.webp": {
-            "bytes": 115384,
-            "sha256": "add2e5d07fc7dbe9a809e7afc51a7cff7c7ed120665c1805dd38a85066e0f574"
+            "bytes": 48874,
+            "sha256": "e59b94f285af2635a102b81d2a580f73824a99259d5dd7dfb5660998551a264b"
         },
         "show/images/idea-functionality.webp": {
-            "bytes": 106856,
-            "sha256": "c60470e52ca2562bcf91da79489f625a3f961ff61a86c5145f3bbd3d39302cea"
+            "bytes": 20418,
+            "sha256": "5882bd2280f1b5617560cbe7adf3d08be54118390e013d85800bf15efa7b035e"
         },
         "show/images/idea-security.webp": {
-            "bytes": 105994,
-            "sha256": "adcf645d3cb897bac20cd163fc246b1fbf10203173db2ee5dc6f416edd64d8d2"
+            "bytes": 25086,
+            "sha256": "a77424086a61b3b239fd3d18911692829196644d059efc15a60b2ef7709d14eb"
         },
         "show/images/idea-simplicity.webp": {
-            "bytes": 99934,
-            "sha256": "517768a97c51d5aed3bfd4b2a3c570a6dcbc0e88f2d1e6711e4d469e94907343"
+            "bytes": 40920,
+            "sha256": "b37f55d5d5b57c7505b948016b60d7ba1f34d6b2bb29e428cba1dd9d543698dd"
         },
         "show/images/land.png": {
             "bytes": 2813,
@@ -350,12 +370,12 @@
             "sha256": "40174b318de999bed1035bcd8df93c9df530ebab7958741aec7b477bf3570712"
         },
         "show/scenes.js": {
-            "bytes": 39958,
-            "sha256": "edaf846505ad33ab25416eb435ce752953f14e0f3471e585048ef84b9bb1427c"
+            "bytes": 40482,
+            "sha256": "ebcec6de7398fd22bab392384c5c3ad6b6b3fed4853cbd3244056120f0574fba"
         },
         "show/shaders.js": {
-            "bytes": 69863,
-            "sha256": "114f2abdd3a4971addb563f8152627c7efc7e83f547546b01c7f830fdb7ba17b"
+            "bytes": 77262,
+            "sha256": "b6eccc7ce64eec49e38ce1db6433eae60206436fefc70c89ccb65ea0ea837603"
         },
         "show/show.css": {
             "bytes": 8542,
@@ -367,7 +387,11 @@
         },
         "show/stage.js": {
             "bytes": 21999,
-            "sha256": "f7967027539a1ecbc013c09b47c1ca2467d1ba93ca2698f6f1b0d32ff9bbd79d"
+            "sha256": "6c2415246abae637dd720d4df476a9ff2283e324161b47eb2d51b7ceb11786ff"
+        },
+        "show/wings.js": {
+            "bytes": 4662,
+            "sha256": "5132eacbc500853cf709aaa098f2f902075e8f9eb45ff79d40df69ad78c39a56"
         },
         "show/words.js": {
             "bytes": 7178,
