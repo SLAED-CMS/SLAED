@@ -149,6 +149,30 @@ final class DocsDriftTest extends TestCase
         $this->assertSame([], $bad, 'A German page of the documentation site left the shape of its English page');
     }
 
+    # The repository link is the same wrong typo in both guides and the shape check passes: the home actions and the installation paragraph each carry one direct link to it
+    #[Test]
+    public function bothGuidesLinkDirectlyToTheRepository(): void
+    {
+        $root = dirname(__DIR__, 2).'/website/src';
+        $repo = 'https://github.com/SLAED-CMS/SLAED';
+        $bad = [];
+        foreach (['pages', 'de/pages'] as $dir) {
+            $home = (string)file_get_contents($root.'/'.$dir.'/index.html');
+            $acts = preg_match('#<div class="sl-hero-acts">(.*?)</div>#s', $home, $hit) ? $hit[1] : '';
+            preg_match_all('#href="(https://github\.com/[^"]*)"#', $acts, $links);
+            if ($links[1] !== [$repo]) $bad[] = $dir.'/index.html: home actions link to '.($links[1] ? implode(', ', $links[1]) : 'no repository');
+            $inst = (string)file_get_contents($root.'/'.$dir.'/installation.html');
+            $para = '';
+            if (preg_match('#<h2 id="download">.*?</h2>(.*?)<sample#s', $inst, $hit)) {
+                preg_match_all('#<p>(.*?)</p>#s', $hit[1], $paras);
+                $para = implode("\n", $paras[1]);
+            }
+            preg_match_all('#href="(https://github\.com/[^"]*)"#', $para, $links);
+            if ($links[1] !== [$repo]) $bad[] = $dir.'/installation.html: download paragraph links to '.($links[1] ? implode(', ', $links[1]) : 'no repository');
+        }
+        $this->assertSame([], $bad, 'A guide does not carry exactly one direct repository link where it promises one');
+    }
+
     # A function a document names as a call exists: defined in the code, a PHP function, or a hook the core calls by its name
     #[Test]
     public function aFunctionNamedInTheDocsExists(): void
