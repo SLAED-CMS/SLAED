@@ -167,7 +167,7 @@ node tools/phoenix-video.mjs --size=1080x1920 --unto=44.28
 node tools/phoenix-video.mjs --size=3840x2160 --theme=dark --page=https://slaed.net/
 ```
 
-Один кадр в PNG, так сделана и картинка для ссылки:
+Один кадр в PNG, на нём та же сцена, что и на картинке для ссылки:
 
 ```powershell
 node tools/phoenix-video.mjs --size=1200x630 --still=60.95

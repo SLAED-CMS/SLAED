@@ -2,8 +2,8 @@
     "algorithm": "SHA-256",
     "files": {
         "README.md": {
-            "bytes": 17930,
-            "sha256": "6261bc8f21702f69ff1af967f80569440a0847084cc9665dc19edd831cdf998d"
+            "bytes": 17954,
+            "sha256": "b0a1d185a326b30033e494cf32ce40127a925f3f8575a48bdbf8d898d436fd63"
         },
         "archive/assets/SLAED-Phoenix-Anthem.mp3": {
             "bytes": 1080842,
