@@ -106,6 +106,7 @@ this list, so a release that carries a database step is a later one.
                          origin is not the repository of Update::PAGE (github.com/SLAED-CMS/SLAED),
                          or the master takes no release: no login, its module off, no answer
                 git push of the tag -> gh release create --repo (both archives, the notes, a topic in Announcements)
+                   GitHub shows the release already: nothing is sent; it holds a draft: filled and published
                 -> SFTP into inbox/ through .part and rename
                 -> downloads back from both places and compares the hashes -> published.json
 6. Desk       Master -> Releases: Accept -> To beta -> (a few days later) To stable
@@ -152,6 +153,12 @@ this list, so a release that carries a database step is a later one.
   never go to GitHub: only the master serves them. A topic in the category Announcements of Discussions opens with the
   release, and the release page links to it; `publish` names the category, so a rename on GitHub needs the same change
   in `tools/release.php`.
+- **A published release stays as it is.** The repository makes its releases immutable (the section Releases of its
+  settings): GitHub then refuses to replace an archive or to move the tag, and only the title, the notes and the marks
+  can still change. So `publish` of a version GitHub shows, as after every `--refresh`, sends nothing there. It fetches
+  the archives back, compares their SHA-256 and goes on to the master. A draft left by a broken upload is not a release
+  yet: `publish` fills and publishes it. Two rulesets of the repository guard the source: `master` takes no forced push
+  and is never deleted, and a tag `v*` neither moves nor goes.
 - **Signing never runs in CI or on a server.** Build and publish never touch a key; signing is its own command with
   its own password.
 
@@ -767,7 +774,7 @@ on the host.
 | `UpdateGateTest` | the gate of the three entries, the manual path, the light mode and its backup (`route_probe.php gate`) |
 | `UpdateApplyTest` | the installation, every rollback, the rescuer, the executor of the package (`tests/Support/apply_probe.php`); group `release`, run by `composer test:release` |
 | `BackupPartTest` | the portion dump and restore without the core (`tests/Support/dump_probe.php`) |
-| `ReleaseToolTest` | build, sign, publish, notes and key statements in a scratch repository, and which files the rehearsal compares; the tools run without OPcache, since CLI processes of one user on Windows share one cache |
+| `ReleaseToolTest` | build, sign, publish, notes and key statements in a scratch repository, a publication and its repeats against a stand-in for GitHub and the master, and which files the rehearsal compares; the tools run without OPcache, since CLI processes of one user on Windows share one cache |
 | `ReleaseWindowTest` | what the window stands on: `sign.php --check`, `build --tag`, `release.php state` at each stage, and that every text, control and refusal `release.ps1` names exists |
 | `MasterTest` | the master: panel, `master/check`, `master/file`, acceptance, cohort, pause, the material for visitors, the two jobs (`route_probe.php master`) |
 | `ApiEntryTest`, `ApiRouterTest` | the branch `/api/`, the guards in their order, the envelope, the codes, the mode `file` |

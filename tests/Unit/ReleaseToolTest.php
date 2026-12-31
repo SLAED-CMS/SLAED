@@ -40,6 +40,58 @@ final class ReleaseToolTest extends TestCase
         return $out;
     }
 
+    # A copy of release.php that reaches no network: gh, ssh, sftp and the calls of git to origin are answered from the folder hub, which refuses an upload to a published release
+    private static function addHubTool(): void
+    {
+        $fake = <<<'PHP'
+
+            function getHubAnswer(array $cmd): array {
+                $hub = dirname(BASE_DIR).'/hub';
+                $word = ($cmd[0] !== 'git' && $cmd[1] !== 'release') ? $cmd[0] : $cmd[$cmd[0] === 'git' ? 1 : 2];
+                $draft = is_file($hub.'/draft') ? trim((string)file_get_contents($hub.'/draft')) : '';
+                $good = ['code' => 0, 'out' => '', 'err' => ''];
+                $fail = ['code' => 1, 'out' => '', 'err' => 'refused by the stand-in'];
+                file_put_contents($hub.'/log', $word."\n", FILE_APPEND);
+                if ($word === 'ls-remote') return ['out' => is_file($hub.'/tag') ? 'held' : ''] + $good;
+                if ($word === 'push') file_put_contents($hub.'/tag', '');
+                if ($word === 'view') return ($draft === '') ? $fail : ['out' => $draft."\n"] + $good;
+                if ($word === 'upload' && $draft !== 'true') return $fail;
+                if ($word === 'create' || $word === 'upload') foreach (preg_grep('#\.zip$#D', $cmd) as $file) copy($file, $hub.'/'.basename($file));
+                if ($word === 'create' || $word === 'edit') file_put_contents($hub.'/draft', 'false');
+                if ($word === 'download') {
+                    $name = $cmd[array_search('--pattern', $cmd, true) + 1];
+                    $dir = $cmd[array_search('--dir', $cmd, true) + 1];
+                    if (!is_file($hub.'/'.$name)) return $fail;
+                    if (!is_dir($dir)) mkdir($dir);
+                    copy($hub.'/'.$name, $dir.'/'.$name);
+                }
+                if ($word === 'sftp') {
+                    preg_match_all('#^(put|get) "([^"]+)" "([^"]+)"#m', (string)file_get_contents($cmd[2]), $hit, PREG_SET_ORDER);
+                    foreach ($hit as $i => $one) if ($one[1] === 'get') copy($hit[$i - 1][2], $one[3]);
+                }
+                return $good;
+            }
+            PHP;
+        $swap = ['function getCommandRun(array $cmd): array {' => " if (\$cmd[0] !== 'git' || in_array(\$cmd[1], ['ls-remote', 'push'], true)) return getHubAnswer(\$cmd);",
+            'function isMasterOn(): ?bool {' => ' return true;'];
+        $code = (string)file_get_contents(BASE_DIR.'/tools/release.php');
+        foreach ($swap as $head => $line) {
+            $code = str_replace($head, $head.$line, $code, $count);
+            if ($count !== 1) throw new \RuntimeException('tools/release.php has no '.$head.' to stand in for, and the real GitHub must not be reached');
+        }
+        mkdir(self::$work.'/hub');
+        self::setFile('tools/hub.php', $code.$fake);
+    }
+
+    # One publication by that copy, with what it sent to GitHub
+    private static function getHubRun(): array
+    {
+        $log = self::$work.'/hub/log';
+        file_put_contents($log, '');
+        $res = self::getTool('hub', ['publish', 'v8.0.2']);
+        return $res + ['sent' => array_values(array_intersect(file($log, FILE_IGNORE_NEW_LINES), ['push', 'create', 'upload', 'edit', 'delete']))];
+    }
+
     # The whole history of the scratch repository, run once; every test reads its part
     private static function setScenario(): void
     {
@@ -125,6 +177,16 @@ final class ReleaseToolTest extends TestCase
         $run['noorigin'] = self::getTool('release', ['publish', 'v8.0.2']);
         self::setGit(['remote', 'add', 'origin', 'https://github.com/example/SLAED.git']);
         $run['otherorigin'] = self::getTool('release', ['publish', 'v8.0.2']);
+        self::setGit(['remote', 'set-url', 'origin', 'https://github.com/SLAED-CMS/SLAED.git']);
+        self::addHubTool();
+        $hub = self::$work.'/hub';
+        $run['hubnew'] = self::getHubRun();
+        $run['hubagain'] = self::getHubRun();
+        file_put_contents($hub.'/draft', 'true');
+        unlink($hub.'/slaed-8.0.2.zip');
+        $run['hubdraft'] = self::getHubRun() + ['draft' => file_get_contents($hub.'/draft')];
+        file_put_contents($hub.'/slaed-8.0.2.zip', 'other');
+        $run['hubother'] = self::getHubRun();
         self::setGit(['remote', 'remove', 'origin']);
         unlink($repo.'/tools/.env');
         $run['note'] = self::getTool('release', ['note', '--level', 'warn', '--ver', '<8.0.2', '--until', '2099-12-31'], "Обновитесь\n.\nPlease update\n.\n");
@@ -251,6 +313,20 @@ final class ReleaseToolTest extends TestCase
             $this->assertStringContainsString('origin is not github.com/SLAED-CMS/SLAED,', $run[$name]['out'], 'publish refused '.$what.' for another reason: '.$run[$name]['out']);
             $this->assertStringNotContainsString('example/SLAED', $run[$name]['out'], 'publish printed the address of origin');
         }
+    }
+
+    # GitHub takes a release once: the monthly refresh sends nothing there, a draft of a broken upload is filled and published, other archives under the number are refused
+    #[Test]
+    public function aPublishedReleaseStaysAsItIs(): void
+    {
+        $run = self::$run;
+        foreach (['hubnew' => ['push', 'create'], 'hubagain' => [], 'hubdraft' => ['upload', 'edit'], 'hubother' => []] as $name => $want) {
+            $this->assertSame($want, $run[$name]['sent'], $name.' sent something else to GitHub: '.$run[$name]['out']);
+            if ($name !== 'hubother') $this->assertSame(0, $run[$name]['code'], $name.' did not publish: '.$run[$name]['out']);
+        }
+        $this->assertSame('false', $run['hubdraft']['draft'], 'The draft of a broken upload stayed a draft');
+        $this->assertSame(1, $run['hubother']['code'], 'Other archives on GitHub passed for the signed ones');
+        $this->assertStringContainsString('came back from GitHub with another SHA-256', $run['hubother']['out']);
     }
 
     # The rehearsal compares the code and the settings of a site and passes by what the site writes itself: caches, uploads and the copies of public/assets/

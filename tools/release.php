@@ -391,7 +391,7 @@ function getReleaseState(): array {
         'expires' => $man['expires'], 'green' => isRehearsed($dir, $man), 'sent' => ($sent['time'] ?? 0) === $man['time']] + $out;
 }
 
-# Publish a signed release: factory keys the README names, valid signatures, a green rehearsal and a master that takes the release come before anything goes public
+# Publish a signed release after every check; one GitHub already shows stays untouched: its releases are immutable, and the monthly refresh publishes the same version again
 function setPublish(string $tag): void {
     $ver = substr($tag, 1);
     if (!str_starts_with($tag, 'v') || !Update::isVersion($ver)) setFailExit('the tag is vX.Y.Z');
@@ -425,11 +425,19 @@ function setPublish(string $tag): void {
     if (trim(getGitText(['ls-remote', '--tags', 'origin', 'refs/tags/'.$tag])) === '') getGitText(['push', 'origin', 'refs/tags/'.$tag]);
     $gh = getGhPath();
     $zips = array_map(static fn(string $name): string => $dir.'/'.$name, array_keys($packs));
-    $view = getCommandRun([$gh, 'release', 'view', $tag, '--repo', $repo]);
-    $res = ($view['code'] === 0) ? getCommandRun(array_merge([$gh, 'release', 'upload', $tag, '--clobber', '--repo', $repo], $zips))
-        : getCommandRun(array_merge([$gh, 'release', 'create', $tag, '--verify-tag', '--repo', $repo, '--title', 'SLAED CMS '.$ver,
-            '--notes', getReleaseNotes($repo, $tag, $packs), '--discussion-category', 'Announcements'], $zips));
-    if ($res['code'] !== 0) setFailExit('gh release: '.$res['err']);
+    $view = getCommandRun([$gh, 'release', 'view', $tag, '--repo', $repo, '--json', 'isDraft', '--jq', '.isDraft']);
+    $cmds = [];
+    if ($view['code'] !== 0) {
+        $cmds[] = [$gh, 'release', 'create', $tag, '--verify-tag', '--repo', $repo, '--title', 'SLAED CMS '.$ver, '--notes', getReleaseNotes($repo, $tag, $packs),
+            '--discussion-category', 'Announcements', ...$zips];
+    } elseif (trim($view['out']) === 'true') {
+        $cmds[] = [$gh, 'release', 'upload', $tag, '--clobber', '--repo', $repo, ...$zips];
+        $cmds[] = [$gh, 'release', 'edit', $tag, '--draft=false', '--discussion-category', 'Announcements', '--repo', $repo];
+    }
+    foreach ($cmds as $cmd) {
+        $res = getCommandRun($cmd);
+        if ($res['code'] !== 0) setFailExit('gh release: '.$res['err']);
+    }
     $back = sys_get_temp_dir().'/slaed-gh-'.bin2hex(random_bytes(4));
     foreach (array_keys($packs) as $name) {
         $res = getCommandRun([$gh, 'release', 'download', $tag, '--pattern', $name, '--dir', $back, '--clobber', '--repo', $repo]);
