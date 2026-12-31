@@ -234,13 +234,13 @@
         const slide = [(auto[0] * view.wide + look[0] * 0.17 * view.wide) * fly, (auto[1] * view.high + look[1] * 0.10 * view.high - 0.02 * view.high) * fly];
         const roll = (Math.cos((time - film.rise) * 0.95) * 0.16 * (1 - 0.6 * hand) + look[0] * 0.16) * fly;
         const tell = view.tall || again ? 0 : getEase(58.9, 60.0, time);
-        const duck = getSpan(time, 50.3, 51.2, 52.2, 53.2);
+        const duck = getSpan(time, 50, 50.9, 52.2, 53.2);
         const close = getSpan(time, 47.9, 48.8, 49.6, 50.5);
         const pass = getSpan(time, 55.2, 56.4, 56.7, 58.0);
-        let size = whole * push * (1 - 0.18 * tell - (view.tall ? 0.10 : 0.22) * duck) * (1 + 0.85 * close + 0.80 * pass);
+        let size = whole * push * (1 - 0.18 * tell - (view.tall ? 0.10 : 0.30) * duck) * (1 + 0.85 * close + 0.80 * pass);
         let spot = [
             view.wide / 2 + Math.sin(since * 61) * shake - look[0] * 10 + slide[0],
-            view.high * ((view.tall ? 0.44 : 0.445) - 0.085 * tell - (view.tall ? 0.05 : 0.082) * duck + 0.03 * pass) + Math.cos(since * 53) * shake - look[1] * 7 + slide[1]
+            view.high * ((view.tall ? 0.44 : 0.445) - 0.085 * tell - (view.tall ? 0.05 : 0.115) * duck + 0.03 * pass) + Math.cos(since * 53) * shake - look[1] * 7 + slide[1]
         ];
         spot = spot.map((num, i) => getMix(num, i ? view.high * 0.46 + 80 * size : view.mid[0] - 115 * size, close));
         let turn = roll;
@@ -456,7 +456,7 @@
             {key: 'hear', at: 0.5, size: view.tall ? 0.076 : 0.058, on: [42.7, 44.3], off: [44.18, 44.32], shade: 0.7, wipe: 1, down: view.tall ? 0.60 : 0.66},
             {key: 'ash', mate: 'high', loud, size: view.tall ? 0.080 : 0.084, on: [50.45, 51.7], off: [52.3, 52.9], shade: 0.8, wipe: 1, down: 0.655 + sink},
             {key: 'high', back: 0.35, at: 0.5, span: loud * (1 + 0.10 * Math.exp(-Math.max(0, time - 51.62) * 9)),
-                on: [51.60, 51.85], off: [52.9, 53.6], shade: 1, wipe: 0, down: (view.tall ? 0.735 : 0.815) + sink * 0.9},
+                on: [51.60, 51.85], off: [52.9, 53.6], shade: 1, wipe: 0, down: (view.tall ? 0.735 : 0.83) + sink * 0.9},
             {key: 'lead', at: 0.5, size: view.tall ? 0.062 : 0.054, on: [53.4, 54.2], off: [55.3, 55.7], shade: 0, wipe: 0, down: low + 0.03},
             {key: 'name', back: 1, at: 0.5, span: (view.tall ? 0.92 : Math.min(0.66, 1.18 * most)) * (1 + 0.05 * getEase(59.9, 62, time)),
                 on: [59.92, 60.3], off: [61.35, 61.8], shade: 0, wipe: 0, down: view.tall ? 0.74 : 0.79},

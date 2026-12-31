@@ -370,8 +370,8 @@
             "sha256": "40174b318de999bed1035bcd8df93c9df530ebab7958741aec7b477bf3570712"
         },
         "show/scenes.js": {
-            "bytes": 40482,
-            "sha256": "ebcec6de7398fd22bab392384c5c3ad6b6b3fed4853cbd3244056120f0574fba"
+            "bytes": 40479,
+            "sha256": "450e22311690ac4bac3c7c1aaf4fc0cb250d51584d1030740c1f6681a9a2eea3"
         },
         "show/shaders.js": {
             "bytes": 77262,
