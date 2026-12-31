@@ -437,7 +437,7 @@
         const [title, note, small] = view.tall ? [0.785, 0.875, 0.068] : [0.855, 0.945, 0.050];
         const sink = getClimb(time);
         const most = view.high / view.wide;
-        const loud = view.tall ? 0.94 : Math.min(0.70, 1.45 * most);
+        const loud = view.tall ? 0.94 : Math.min(0.70, 1.25 * most);
         const list = [
             {key: 'release', at: 0.5, size: 0.078, on: [11.85, 12.7], off: [14.2, 14.7], shade: 0, wipe: 0, down: (year.plate[1] + year.plate[3] * 0.74) / view.high},
             {key: 'line', at: 0.5, size: 0.074, on: [14.8, 16.5], off: [16.55, 16.85], shade: 0, wipe: 1, down: low},
